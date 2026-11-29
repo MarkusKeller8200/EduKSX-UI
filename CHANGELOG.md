@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.2.1] – 2026-11-29
+
 ### Behoben
 
 - **Paket-Datei automatisch am Release (#65):** `paket` läuft auch nach jedem erfolgreichen Lauf von `release` auf main
