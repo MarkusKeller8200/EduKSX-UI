@@ -10,6 +10,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - **Paket als Release-Datei (#62):** Workflow `paket` hängt `eduksx-ui-X.Y.Z.tgz` an jedes Release; Module beziehen
   `@eduksx/ui` über die Release-URL statt als git-Abhängigkeit (npm 11 führt `prepare` mit `ignore-scripts` nicht aus).
+- **EduKSX-Logo 240 × 56 (#59):** Icon und Wortmarke in Inter 700 als Pfade, Varianten hell (transparent), weiss und
+  dunkel, je SVG und PNG 1× / 2× unter `@eduksx/ui/icons/logo/`; Generator `icons/logo/build_logo.py`, Testseite ›
+  Icons › Logo. Ersetzt den Entwurf markussxch #14 (Space Grotesk).
+- **Icon EduKSX-AI (#61):** drei Funken (Orange, Blau, Violett), alle Varianten (SVG, PNG, maskable, ico), Bundle
+  `ai`; Set jetzt 28 Icons.
 
 ## [0.1.0] – 2026-11-22
 
