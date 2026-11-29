@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Behoben
+
+- **Paket-Datei automatisch am Release (#65):** `paket` läuft auch nach jedem erfolgreichen Lauf von `release` auf main
+  und hängt `eduksx-ui-X.Y.Z.tgz` an, wenn das Release zur Version in `package.json` die Datei noch nicht hat. Bisher
+  startete das Ereignis «release published» den Workflow nicht, weil `release` das Release mit dem `GITHUB_TOKEN` anlegt.
+
 ## [0.2.0] – 2026-11-29
 
 ### Neu
