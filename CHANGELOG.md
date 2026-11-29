@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.2.0] – 2026-11-29
+
 ### Neu
 
 - **Paket als Release-Datei (#62):** Workflow `paket` hängt `eduksx-ui-X.Y.Z.tgz` an jedes Release; Module beziehen
