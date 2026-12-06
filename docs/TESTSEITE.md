@@ -35,7 +35,7 @@ Tailwind 4 und Lucide sind nur Entwicklungsabhängigkeiten der Testseite, nicht 
 | Gruppe | Optionen (Lucide-Symbol) | Herkunft |
 | --- | --- | --- |
 | Farbschema | Hell (`Sun`), Dunkel (`Moon`), Wie System (`SunMoon`) | Idee #17, KONZEPT-MARKE 6.2 |
-| Theme | Auswahl EduKSX, Hoher Kontrast, Violett; setzt `data-theme` am Wurzelelement | DS11, #42 |
+| Theme | Auswahl EduKSX, Violett; setzt `data-theme` am Wurzelelement | DS11, #42 |
 | Kontrast | Schalter «Kontrast erhöht»; setzt `data-kontrast="an"`, gespeichert unter `eduksx:kontrast` | DS19 |
 | Vergleich | Beispiele hell und dunkel nebeneinander (`Columns2`); die Seite bleibt dabei hell | #15 |
 | Ansicht | Handy (`Smartphone`), Tablet (`Tablet`), Darstellungsoptimiert (`Laptop`), Breit (`MoveHorizontal`), Voll (`Maximize2`) | Idee #19, KONZEPT-TOKENS 4.3 |
