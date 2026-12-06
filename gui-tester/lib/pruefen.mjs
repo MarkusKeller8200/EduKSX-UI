@@ -196,7 +196,12 @@ export async function pruefen(adresse, ordner, fortschritt = () => {}, erlaubt =
                     const axeErg = await seite.evaluate(async () => {
                         // eslint-disable-next-line no-undef
                         const res = await axe.run(document, { resultTypes: ['violations'] });
-                        return res.violations.map((v) => ({ id: v.id, impact: v.impact, hilfe: v.help, anzahl: v.nodes.length }));
+                        // Wortmarke = Logo: keine Kontrastanforderung (WCAG 1.4.3, KONZEPT-MARKE 5.1, #86)
+                        const logo = (n) => n.target.some((t) => typeof t === 'string' && document.querySelector(t)?.closest('[data-wortmarke]'));
+                        return res.violations
+                            .map((v) => ({ ...v, nodes: v.id === 'color-contrast' ? v.nodes.filter((n) => !logo(n)) : v.nodes }))
+                            .filter((v) => v.nodes.length)
+                            .map((v) => ({ id: v.id, impact: v.impact, hilfe: v.help, anzahl: v.nodes.length }));
                     });
                     const block = axeErg.filter((v) => v.impact === 'serious' || v.impact === 'critical');
                     const rest = axeErg.filter((v) => !(v.impact === 'serious' || v.impact === 'critical'));

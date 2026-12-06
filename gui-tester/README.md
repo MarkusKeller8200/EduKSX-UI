@@ -31,7 +31,8 @@ Danach `http://127.0.0.1:4180/` – der Tester ist nur auf dem eigenen Rechner e
   den Bausteinen selbst prüfen.
 - **Pflicht-Ansichten (DS9):** Handy hoch/quer, Tablet hoch/quer, Desktop Darstellungsoptimiert, Breit und Voll,
   jeweils **hell und dunkel**, dazu 320 px für den Reflow. Je Ansicht ein Bildschirmfoto.
-- **Automatisch:** axe-core (DS7), Sprache `de-CH`, Touch-Ziele 24 × 24, Reflow, Schrift Inter und selbst gehostet,
+- **Automatisch:** axe-core (DS7; die Wortmarke `[data-wortmarke]` ist als Logo von der Kontrastprüfung ausgenommen,
+  WCAG 1.4.3), Sprache `de-CH`, Touch-Ziele 24 × 24, Reflow, Schrift Inter und selbst gehostet,
   kleinste Schrift 12 px, Kopfzeile und `<main>`, Umschalter Farbschema / Ansicht / Vollbild (DS8, DS9, DS15),
   Seitenbreite je Ansicht, Speicher nur `eduksx:farbschema` / `eduksx:ansicht` ohne Cookie (DS16, #72), kein
   Aufblitzen in Dunkel, Lesebreite, kein «ß», Schuljahr-Schreibweise (DS18), Knopftexte.
