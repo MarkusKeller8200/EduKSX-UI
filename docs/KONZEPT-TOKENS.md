@@ -123,7 +123,9 @@ eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe
    «Breit» und «Voll» auf 1152 px und zentriert; Listen und Tabellen nutzen die gewählte Breite. Welche Seiten das
    sind, legt das Modul in seinem Konzept fest.
 3. Die Wahl gilt für Website und Administration gemeinsam und wird **nur im Browser** gespeichert (`localStorage`, feste
-   Werte, ohne Personenbezug, kein Cookie, nicht im Konto).
+   Werte, ohne Personenbezug, kein Cookie, nicht im Konto). **Gleicher Speicher in allen Modulen (#72):** Schlüssel
+   `eduksx:ansicht` mit den Werten `mobile` / `optimized` / `wide` / `full`; ein bisheriger Modul-Schlüssel
+   (Glossary `view-width`, Registry `registry:ansicht`) wird beim ersten Laden einmalig übernommen und danach gelöscht.
 4. **Eigenständig:** Die Ansicht setzt keine EduKSX-Plattform voraus (kein Ident, Connect oder Leitstand); sie
    funktioniert in jedem Modul allein, auch in öffentlichen Modulen ohne EduKSX-Kontext (z. B. Registry).
 5. Fliesstext bleibt in jeder Ansicht auf Lesebreite (`max-w-prose`).
@@ -141,8 +143,9 @@ Kopfzeile rechts, auf dem Handy ausgeblendet (`desk:`). Testseite: «ViewWidthTo
 Optionen nach DS8: **Hell**, **Dunkel**, **Wie System** (Vorgabe), Baustein `ColorSchemeToggle` mit `useColorScheme()`.
 Für alle Module verbindlich – Weg der Registry (AD20/AD21):
 
-1. **Nur `localStorage`** (`eduksx:farbschema`, feste Werte `light` / `dark` / `system`), **kein Cookie**, nicht im
-   Konto, ohne Personenbezug. Kein Server-Code nötig; läuft ohne EduKSX-Plattform.
+1. **Nur `localStorage`**, **gleicher Speicher in allen Modulen** (#72): Schlüssel `eduksx:farbschema`, feste Werte
+   `light` / `dark` / `system`; **kein Cookie**, nicht im Konto, ohne Personenbezug. Kein Server-Code nötig; läuft
+   ohne EduKSX-Plattform. Ein bisheriger Wert (Glossary `appearance`) wird einmalig übernommen.
 2. **Kein Aufblitzen:** Inline-Skript im `<head>` vor dem CSS (`colorSchemeInitScript()`), setzt `.dark` und
    `color-scheme` vor dem ersten Zeichnen. Es liest weder `location` noch `location.hash`; bei Script-CSP mit Nonce.
 3. **PDFs und Ausdrucke bleiben immer hell**, unabhängig von der Wahl.

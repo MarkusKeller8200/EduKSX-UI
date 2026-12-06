@@ -13,6 +13,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   (KONZEPT-TOKENS 4.3, Guideline §4).
 - **Farbschema verbindlich (#71, DS16):** nur `localStorage`, kein Cookie, Skript gegen Aufblitzen, PDFs immer hell;
   Zugänge für Externe mit denselben Umschaltern (KONZEPT-TOKENS 4.4).
+- **Gleicher Speicher (#72):** alle Module speichern Ansicht und Farbschema unter `eduksx:ansicht` bzw.
+  `eduksx:farbschema`; alte Modul-Schlüssel werden einmalig übernommen.
 
 ### Neu
 
