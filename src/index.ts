@@ -16,6 +16,8 @@ export type { AppHeaderProps } from './components/app-header';
 export { HistoryList, ACTION_LABELS } from './components/history-list';
 export type { HistoryEntry, HistoryListProps } from './components/history-list';
 export { formatDateTime } from './lib/format';
+export { formatSchoolYear, schoolYearOf, parseSchoolYear, SCHOOL_YEAR_CUTOFF_DEFAULT } from './lib/school-year';
+export type { SchoolYearStyle, SchoolYearCutoff } from './lib/school-year';
 export { cn } from './lib/cn';
 // Grundbausteine (#27, docs/KONZEPT-BAUSTEINE.md)
 export { Button, IconButton, buttonClasses, BUTTON_VARIANTS, BUTTON_SIZES } from './components/button';
