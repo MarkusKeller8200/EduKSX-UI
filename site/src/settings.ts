@@ -7,8 +7,8 @@ import { useCallback, useEffect, useSyncExternalStore } from 'react';
 export type Schema = 'hell' | 'dunkel' | 'system';
 export type Ansicht = 'handy' | 'tablet' | 'optimiert' | 'breit' | 'voll';
 export type Ausrichtung = 'hoch' | 'quer';
-/** Theme der Vorschau (DS11): Standard EduKSX oder ein mitgeliefertes Theme. */
-export type Theme = 'eduksx' | 'violett';
+/** Theme der Vorschau (DS11, #105): Standard «EduKSX - Orange» oder ein mitgeliefertes Theme. */
+export type Theme = 'eduksx' | 'blau' | 'violett' | 'neutral';
 
 type Settings = { schema: Schema; theme: Theme; vergleich: boolean; ansicht: Ansicht; ausrichtung: Ausrichtung };
 
@@ -16,7 +16,7 @@ const PREFIX = 'eduksx-testseite:';
 const DEFAULTS: Settings = { schema: 'system', theme: 'eduksx', vergleich: false, ansicht: 'optimiert', ausrichtung: 'hoch' };
 const ALLOWED = {
     schema: ['hell', 'dunkel', 'system'],
-    theme: ['eduksx', 'violett'],
+    theme: ['eduksx', 'blau', 'violett', 'neutral'],
     ansicht: ['handy', 'tablet', 'optimiert', 'breit', 'voll'],
     ausrichtung: ['hoch', 'quer'],
 } as const;

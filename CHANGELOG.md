@@ -13,6 +13,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Je Wortmarkenfarbe ein Theme (#105, DS11):** «EduKSX - Orange» (Standard, bisher «EduKSX»), neu «EduKSX - Blau»
+  (`blau`, Primär hell `#007BB6`) und «EduKSX - Neutral» (`neutral`, `#222222` / `#F2F5F8`); «Violett» heisst jetzt
+  «EduKSX - Violett» und folgt der Markenfarbe `#7952B3` / `#B59AFF`. Themes können in `kontrast` eigene Werte für den
+  Kontrastmodus mitgeben; im Kontrastmodus behält jedes Theme seinen Farbton. Kontrastprüfung ohne und mit Kontrastmodus.
+
 - **Kontrastmodus (DS19):** `ContrastToggle`, `useContrast()`, `tokens/kontrast.json`; Schlüssel `eduksx:kontrast`,
   Attribut `data-kontrast="an"` (auch im Init-Skript), Zusatzregeln ohne Schatten, 3-px-Fokus, unterstrichene Links.
 - **Eine App (#97):** Hauptmenü (Startseite der Testseite mit Kacheln, lokal mit Stand und letzten Berichten),

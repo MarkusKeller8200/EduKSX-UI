@@ -15,7 +15,9 @@ describe('Kontrastmodus', () => {
 
     it('steht in tokens.css nach den Themes, hell und dunkel', () => {
         const kontrast = TOKENS_CSS.indexOf(':root[data-kontrast="an"] {');
-        expect(kontrast).toBeGreaterThan(TOKENS_CSS.lastIndexOf('[data-theme='));
+        expect(kontrast).toBeGreaterThan(TOKENS_CSS.lastIndexOf('/* Theme «'));
+        // Kontrastmodus je Theme (#105) folgt danach und ist spezifischer.
+        expect(TOKENS_CSS.indexOf('/* Kontrastmodus im Theme «')).toBeGreaterThan(kontrast);
         expect(TOKENS_CSS).toContain(':root.dark[data-kontrast="an"] {');
     });
 

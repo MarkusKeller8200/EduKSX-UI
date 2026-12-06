@@ -57,7 +57,7 @@ function PreviewBar() {
                             onChange={(e) => setSetting('theme', e.target.value as Theme)}
                             className="min-h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground"
                         >
-                            <option value="eduksx">EduKSX</option>
+                            <option value="eduksx">EduKSX - Orange</option>
                             {BUILTIN_THEMES.map((t) => (
                                 <option key={t.key} value={t.key}>
                                     {t.name}
