@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.3.0] – 2026-12-06
+
 ### Behoben
 
 - **Testseite (#86, Funde des GUI-Testers):** kein waagrechtes Scrollen mehr bei 320 px (Tabellen-Bereich `relative`,
