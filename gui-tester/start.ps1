@@ -59,7 +59,7 @@ try {
     }
     $zweig = (& git branch --show-current 2>$null)
     Schritt "Stand: Branch $zweig, Commit $((& git rev-parse --short HEAD 2>$null))"
-    Schritt "Hauptmenü: $Adresse  (Testseite ${Adresse}testseite/, GUI-Tester ${Adresse}tester/) – beenden mit Ctrl+C"
+    Schritt "Testseite mit Hauptmenü: $Adresse  (GUI-Tester: ${Adresse}#/gui-tester) – beenden mit Ctrl+C"
     node server.mjs
 }
 finally {

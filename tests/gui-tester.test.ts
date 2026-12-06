@@ -1,4 +1,3 @@
-import { colorSchemeInitScript } from '../src';
 // @ts-expect-error – .mjs ohne Typen
 import { ANSICHTEN, BEREICHE, REGELN } from '../gui-tester/lib/regeln.mjs';
 // @ts-expect-error – .mjs ohne Typen
@@ -56,11 +55,6 @@ describe('GUI-Tester (#82)', () => {
         expect(() => issueLink(bericht, 'https://evil.example/x')).toThrow();
     });
 
-    it('Oberfläche nutzt dasselbe Skript gegen Aufblitzen wie @eduksx/ui', () => {
-        const roh = Object.values(import.meta.glob('../gui-tester/public/farbschema-init.js', { query: '?raw', import: 'default', eager: true }))[0] as string;
-        const datei = roh.split('\n').filter((z: string) => z && !z.startsWith('//')).join('');
-        expect(datei).toBe(colorSchemeInitScript());
-    });
 
     it('gibt nach aussen nur feste Meldungen weiter, nie Stack oder Pfade (#89)', () => {
         const still = vi.spyOn(console, 'error').mockImplementation(() => {});

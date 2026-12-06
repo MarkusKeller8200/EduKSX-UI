@@ -19,8 +19,9 @@ Windows (PowerShell, ohne WSL), im Repo-Ordner:
 
 Das Skript merkt sich den gebauten Stand (Commit und lokale Änderungen). Nach `git pull` oder einem Branch-Wechsel
 baut es Bibliothek und Testseite von selbst neu, nach einer geänderten `package-lock.json` installiert es die
-Abhängigkeiten neu. Es öffnet das **Hauptmenü** (`http://127.0.0.1:4180/`) mit Stand (Version, Branch, Commit), den Einträgen
-**Testseite** (`/testseite/`), **GUI-Tester** (`/tester/`) und Prüfseiten sowie den letzten Berichten. `.\gui-tester\start.ps1` geht weiterhin.
+Abhängigkeiten neu. Es öffnet `http://127.0.0.1:4180/`: die **Testseite** mit Hauptmenü (Stand mit Version, Branch und Commit, letzte
+Berichte). Der **GUI-Tester** ist dort eine Seite (`#/gui-tester`, Gruppe «Werkzeuge»), gebaut mit den Bausteinen von
+`@eduksx/ui` (#97). Prüfziel für die Bausteine bleibt `/testseite/`. `.\gui-tester\start.ps1` geht weiterhin.
 
 Blockiert PowerShell das Skript, einmalig für diese Sitzung erlauben:
 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.

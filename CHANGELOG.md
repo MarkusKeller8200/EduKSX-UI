@@ -10,6 +10,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - **Kontrastmodus (DS19):** `ContrastToggle`, `useContrast()`, `tokens/kontrast.json`; Schlüssel `eduksx:kontrast`,
   Attribut `data-kontrast="an"` (auch im Init-Skript), Zusatzregeln ohne Schatten, 3-px-Fokus, unterstrichene Links.
+- **Eine App (#97):** Hauptmenü (Startseite der Testseite mit Kacheln, lokal mit Stand und letzten Berichten),
+  GUI-Tester als Seite `#/gui-tester` (Gruppe «Werkzeuge») und Prüfseite Schriftgewichte sind jetzt Teil der Testseite
+  und mit den Bausteinen von `@eduksx/ui` gebaut. Der Server liefert die Testseite unter `/`; die eigene
+  Tester-Oberfläche (`gui-tester/public/`) und `docs/pruefseiten/` entfallen, `/tester/` leitet weiter.
 - **Ein Start für alles:** `start.ps1` / `start.sh` im Repo baut bei geändertem Stand (Commit, lokale Änderungen,
   `package-lock.json`) selbst neu und startet Testseite und GUI-Tester zusammen.
 - `Button` Grösse `icon-xs` (28 px) und `TOGGLE_GROUP_CLASSES` für Umschalter-Leisten.

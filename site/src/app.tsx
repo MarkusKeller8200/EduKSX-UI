@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
-    ArrowLeft,
     Columns2,
     Expand,
     Laptop,
@@ -30,24 +29,12 @@ import { EntryContext } from './entry-context';
 
 const START = 'uebersicht';
 
-/** Lokal über den GUI-Tester-Server (/testseite/) gibt es ein Hauptmenü; auf GitHub Pages nicht (#97). */
-const HAUPTMENUE = typeof window !== 'undefined' && window.location.pathname.startsWith('/testseite/') ? '/' : null;
-
 function PreviewBar() {
     const s = useSettings();
     const device = s.ansicht === 'handy' || s.ansicht === 'tablet';
     return (
         <header className="sticky top-0 z-40 border-b border-border bg-sidebar text-sidebar-foreground">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2">
-                {HAUPTMENUE && (
-                    <a
-                        href={HAUPTMENUE}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground hover:bg-muted"
-                    >
-                        <ArrowLeft className="size-4" aria-hidden="true" />
-                        Hauptmenü
-                    </a>
-                )}
                 <a href="#/uebersicht" className="mr-auto flex items-baseline gap-2 rounded-md">
                     <BrandWordmark suffix="UI" className="text-lg" />
                     <span className="text-sm text-muted-foreground">Testseite · {pkg.version}</span>
@@ -173,7 +160,7 @@ function Nav({ route, onPick }: { route: string; onPick?: () => void }) {
                 aria-current={route === START ? 'page' : undefined}
                 className={cn('block rounded-md px-2 py-1.5 hover:bg-sidebar-accent', route === START && 'bg-sidebar-accent font-semibold')}
             >
-                Übersicht
+                Hauptmenü
             </a>
             {GROUPS.map((g) => (
                 <div key={g} className="space-y-1">
@@ -246,7 +233,7 @@ function Content() {
     // Neue Seite: nach oben, Fokus auf den Inhalt (Tastatur und Bildschirmleser).
     useEffect(() => {
         window.scrollTo(0, 0);
-        document.title = `${entry?.title ?? 'Übersicht'} – EduKSX-UI Testseite`;
+        document.title = `${entry?.title ?? 'Hauptmenü'} – EduKSX-UI Testseite`;
         if (EMBEDDED && window.parent !== window) {
             try {
                 window.parent.history.replaceState(null, '', `#/${route}`);
@@ -271,7 +258,7 @@ function Content() {
                     {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
                     Inhalt
                 </button>
-                <span className="truncate text-sm text-muted-foreground">{entry?.title ?? 'Übersicht'}</span>
+                <span className="truncate text-sm text-muted-foreground">{entry?.title ?? 'Hauptmenü'}</span>
             </nav>
             {menuOpen && (
                 <div id="testseite-nav" className="border-b border-border bg-sidebar p-4 lg:hidden">
