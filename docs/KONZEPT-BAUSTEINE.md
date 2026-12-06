@@ -114,6 +114,27 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
   Info als `status` (höflich). Mit der Seite geladene Hinweise werden nicht angesagt.
 - Optional `action` (Knopf zur Behebung) und `onDismiss` (Symbol-Knopf «Hinweis schliessen»).
 
+### 2.8 Kleinzahl in Statistiken (#73, DS17) – `StatCount`, `StatCountLegend`
+
+**Verbindlich für jedes Modul, das in Statistiken Personen zählt** (Entscheid Markus 06.12.2026; Vorschlag aus
+EduKSX-Registry U33). Läuft ohne EduKSX-Plattform.
+
+| Wert | Anzeige | Bildschirmleser |
+| --- | --- | --- |
+| 0 | `0` | «0» |
+| 1 bis Schwelle − 1 | `< 5` | «weniger als 5» |
+| sekundär unterdrückt (würde eine Kleinzahl rückrechenbar machen, z. B. über Totale oder Differenzen) | `–` | «ausgeblendet» |
+| ab Schwelle | Zahl, `de-CH` (1’250) | Zahl |
+
+- **Schwelle:** Vorgabe **5**; ein Modul darf eine andere Schwelle in seinem Konzept festlegen (`threshold`).
+- **Unterdrücken im Backend:** Kleinzahlen und sekundär unterdrückte Werte verlassen den Server nie als Zahl; der
+  Baustein erhält `{ suppressed: 'small' }` bzw. `{ suppressed: 'secondary' }`. Die sekundäre Unterdrückung (Totale,
+  Differenzen, Filter) rechnet das Modul.
+- **Legende Pflicht:** `StatCountLegend` unter jeder Statistik mit Kleinzahlregel; der Tooltip (`title`) ist nur Zusatz.
+- **Jede Ausgabe:** Die Regel gilt auch für Druck, PDF und Export. Ob ein Modul überhaupt exportiert, entscheidet sein
+  Konzept (Registry: kein Export, AD18).
+- Nur für Zählungen von Personen; Nutzungszahlen ohne Personenbezug (z. B. Aufrufe im Glossary) brauchen die Regel nicht.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -140,6 +161,7 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
 | B2 | Namen und Varianten im Code | wie shadcn/ui / eigene deutsche Namen | wie shadcn/ui, deutsche Begriffe in der Doku | BESCHLOSSEN 22.11.2026 |
 | B3 | Umfang Meldungen | Hinweisbox, Rückfrage, Tooltip / zusätzlich Toast | Hinweisbox, Rückfrage, Tooltip; Toast als eigenes Issue | BESCHLOSSEN 22.11.2026 |
 | B4 | Token für Schrift auf `destructive` (#11) | `destructive-contrast` / `on-destructive` / vorerst `text-white` | `destructive-contrast` | BESCHLOSSEN 22.11.2026 |
+| B5 | Kleinzahl in Statistiken (#73) | eigener Baustein, Pflicht / nur Baustein / verwerfen; Anzeige sekundär; Schwelle; Null | Baustein `StatCount`, **Pflicht** für Personen-Statistiken (DS17); «< 5» und «–»; Schwelle je Modul, Vorgabe 5; 0 sichtbar | BESCHLOSSEN 06.12.2026 |
 
 ## 5. Issues
 
@@ -149,7 +171,9 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
 | #11 | Token für Schrift auf Fehlerfläche | `_3 Beta-Test` (B4, PR #34) |
 | #14 | axe-core in der CI | umgesetzt (DS7) |
 | #15 | Musterseite der Bausteine | eigener Thread |
+| #73 | Kleinzahl «< 5» für Statistiken | `_3 Beta-Test` |
 
 ## 6. Verlauf
 
 - 2026-11-22: Konzept angelegt, Bausteine umgesetzt (PR #34 gemergt); B1–B4 von Markus mit dem Merge bestätigt.
+- 2026-12-06: 2.8 Kleinzahl in Statistiken (`StatCount`, B5, DS17), Vorschlag Registry U33 (#73).

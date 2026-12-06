@@ -23,6 +23,7 @@ import { FieldSeite } from './sections/bausteine/field';
 import { TableSeite } from './sections/bausteine/table';
 import { DialogSeite } from './sections/bausteine/dialog';
 import { AlertSeite } from './sections/bausteine/alert';
+import { StatCountSeite } from './sections/bausteine/stat-count';
 import { Schriftgewichte } from './sections/pruefseiten';
 
 export type Group = 'Grundlagen' | 'Marke' | 'Bausteine' | 'Prüfseiten';
@@ -70,5 +71,6 @@ export const ENTRIES: Entry[] = [
     { id: 'tabelle', title: 'Tabelle', group: 'Bausteine', status: 'beta', summary: 'Einfache Tabelle mit Sortierknopf, Auswahl, Zahlenspalten und leerem Zustand.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.4' }, issues: [27], Page: TableSeite },
     { id: 'dialog', title: 'Dialog und Rückfrage', group: 'Bausteine', status: 'beta', summary: 'Dialog und Rückfrage (AlertDialog) auf dem nativen <dialog>.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.5' }, issues: [27], Page: DialogSeite },
     { id: 'hinweisbox', title: 'Hinweisbox', group: 'Bausteine', status: 'beta', summary: 'Info, Erfolg, Warnung und Fehler, immer mit Symbol und Text.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.7' }, issues: [27, 11], Page: AlertSeite },
+    { id: 'kleinzahl', title: 'StatCount (Kleinzahl)', group: 'Bausteine', status: 'beta', summary: 'Fallzahlen in Statistiken mit Personen: «< 5» für 1–4, «–» für sekundär unterdrückte Zellen, 0 sichtbar.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.8' }, issues: [73], Page: StatCountSeite },
     { id: 'schriftgewichte', title: 'Schriftgewichte (M7)', group: 'Prüfseiten', status: 'freigegeben', summary: 'Vergleich der Inter-Gewichte, Grundlage von Entscheid M7.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §3.4' }, issues: [], Page: Schriftgewichte },
 ];

@@ -62,6 +62,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 | Löschen, Unumkehrbares bestätigen | `AlertDialog` (Rückfrage) | Browser-`confirm()` |
 | Kurze Rückmeldung nach einer Aktion | `Alert` mit `announce` (Toast folgt später) | Meldung, die nach Sekunden verschwindet, ohne Alternative |
 | Daten in Zeilen und Spalten | `Table` | Tabelle für Layout |
+| Fallzahlen von Personen in Statistiken | `StatCount` mit `StatCountLegend` (Pflicht, DS17) | rohe Kleinzahlen im Browser; eigene Darstellung von «< 5» |
 | Änderungen eines Eintrags | `HistoryList` (Verlauf) | eigene Verlaufsansicht |
 | Kopfzeile | `AppHeader` mit `ModuleSwitcher` | eigene Kopfzeile je Modul |
 | Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |

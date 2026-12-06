@@ -23,6 +23,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Neu
 
+- **`StatCount`, `StatCountLegend` (#73, DS17):** Kleinzahlregel für Personen-Statistiken – «< 5» für 1–4, «–» für
+  sekundär unterdrückte Zellen, 0 sichtbar, Schwelle je Modul (Vorgabe 5); Testseite › StatCount.
+
 - `colorSchemeInitScript()`: Inline-Skript gegen das Aufblitzen beim Laden.
 - `viewWidthClass(view, optimizedPage)`: Breite des Seitenbereichs inkl. Regel für darstellungsoptimierte Seiten.
 - `useViewWidth()` liest einen gespeicherten Glossary-Wert `narrow` als `optimized`.
