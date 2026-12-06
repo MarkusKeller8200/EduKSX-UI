@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.3.0] – 2026-12-06
+
 ### Behoben
 
 - **Testseite (#86, Funde des GUI-Testers):** kein waagrechtes Scrollen mehr bei 320 px (Tabellen-Bereich `relative`,
@@ -22,6 +24,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- Abhängigkeiten: `lucide-react` 1.79.0, `@types/react` 19.3.1 (Dependabot #68).
 - KONZEPT-MARKE 6.1a: Logo 240 × 56 (#59) gilt als beschlossen.
 - `BrandWordmark` trägt `data-wortmarke`: Logo nach WCAG 1.4.3, Prüfwerkzeuge nehmen es von der Kontrastprüfung aus
   (KONZEPT-MARKE 5.1, beschlossen 06.12.2026).
