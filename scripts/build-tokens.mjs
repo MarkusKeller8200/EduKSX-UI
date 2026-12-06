@@ -23,13 +23,19 @@ const colors = Object.entries(tokens.color).map(([name, t]) => {
 const known = new Set(colors.map((c) => c.name));
 const themes = Object.entries(themeFile).map(([key, t]) => {
     if (!/^[a-z0-9-]+$/.test(key)) throw new Error(`Theme ${key}: Schlüssel nur a-z, 0-9, -`);
-    for (const mode of ['light', 'dark']) {
-        for (const [name, value] of Object.entries(t[mode] ?? {})) {
-            if (!known.has(name)) throw new Error(`Theme ${key}: unbekanntes Token ${name}`);
-            if (!HEX.test(value)) throw new Error(`Theme ${key}: ${name} muss #rrggbb sein`);
+    const check = (label, set) => {
+        for (const [name, value] of Object.entries(set ?? {})) {
+            if (!known.has(name)) throw new Error(`Theme ${key}${label}: unbekanntes Token ${name}`);
+            if (!HEX.test(value)) throw new Error(`Theme ${key}${label}: ${name} muss #rrggbb sein`);
         }
+    };
+    for (const mode of ['light', 'dark']) {
+        check('', t[mode]);
+        check(' (Kontrastmodus)', t.kontrast?.[mode]);
     }
-    return { key, name: t.name, description: t.description, light: t.light ?? {}, dark: t.dark ?? {} };
+    // kontrast: Abweichungen vom Kontrastmodus in diesem Theme (#105), z. B. eine dunklere Hauptfarbe im Ton des Themes.
+    const kontrast = { light: t.kontrast?.light ?? {}, dark: t.kontrast?.dark ?? {} };
+    return { key, name: t.name, description: t.description, light: t.light ?? {}, dark: t.dark ?? {}, kontrast };
 });
 // Kontrastmodus (DS19): Abweichungen hell und dunkel, nur bekannte Tokens, nur #rrggbb.
 const kontrast = { light: kontrastFile.light ?? {}, dark: kontrastFile.dark ?? {} };
@@ -130,7 +136,7 @@ const tokensCss =
     `@media (prefers-reduced-motion: reduce) {\n    :root {\n${lines(
         durations.map((d) => `        --duration-${d.name}: 0ms;`),
     )}\n    }\n}\n` +
-    '\n/* Standard «EduKSX» ausdrücklich, z. B. für einen Bereich in einer Seite mit anderem Theme. */\n' +
+    '\n/* Standard «EduKSX - Orange» ausdrücklich, z. B. für einen Bereich in einer Seite mit anderem Theme. */\n' +
     `[data-theme="eduksx"] {\n${decl('light')}\n}\n\n` +
     `.dark[data-theme="eduksx"],\n.dark [data-theme="eduksx"],\n[data-theme="eduksx"] .dark {\n${decl('dark')}\n}\n` +
     themes
@@ -149,6 +155,21 @@ const tokensCss =
     '\n/* Kontrast erhöht (DS19): data-kontrast="an" am Wurzelelement, über jedem Theme, hell und dunkel. */\n' +
     `:root[data-kontrast="an"] {\n${lines(Object.entries(kontrast.light).map(([n, v]) => `    --${n}: ${v};`))}\n}\n\n` +
     `:root.dark[data-kontrast="an"] {\n${lines(Object.entries(kontrast.dark).map(([n, v]) => `    --${n}: ${v};`))}\n}\n\n` +
+    // Kontrastmodus je Theme (#105): volles Farbset (Standard + Theme + Kontrastmodus + Abweichungen des Themes), am
+    // Wurzelelement und an einem Bereich mit data-theme; höhere Spezifität als Theme und allgemeiner Kontrastmodus.
+    [{ key: 'eduksx', name: 'EduKSX - Orange', light: {}, dark: {}, kontrast: { light: {}, dark: {} } }, ...themes]
+        .map((t) => {
+            const vars = (mode) =>
+                lines(colors.map((c) => `    --${c.name}: ${t.kontrast[mode][c.name] ?? kontrast[mode][c.name] ?? t[mode][c.name] ?? c[mode]};`));
+            const sel = `[data-theme="${t.key}"]`;
+            return (
+                `\n/* Kontrastmodus im Theme «${t.name}» (#105). */\n` +
+                `:root[data-kontrast="an"]${sel},\n:root[data-kontrast="an"] ${sel} {\n${vars('light')}\n}\n\n` +
+                `:root.dark[data-kontrast="an"]${sel},\n:root.dark[data-kontrast="an"] ${sel},\n:root[data-kontrast="an"] .dark ${sel},\n:root[data-kontrast="an"] ${sel} .dark {\n${vars('dark')}\n}\n`
+            );
+        })
+        .join('') +
+    '\n' +
     '/* Ohne Schatten und Transparenz, deutlicher Fokus, Links unterstrichen, gewählte Umschalter mit Ring (wie GUI-EX). */\n' +
     ':root[data-kontrast="an"] * {\n    box-shadow: none !important;\n    text-shadow: none !important;\n    backdrop-filter: none !important;\n}\n\n' +
     ':root[data-kontrast="an"] :focus-visible {\n    outline: 3px solid var(--ring) !important;\n    outline-offset: 2px !important;\n}\n\n' +

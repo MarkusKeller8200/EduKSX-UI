@@ -1,38 +1,130 @@
 {
-  "$description": "Mitgelieferte Themes neben dem Standard EduKSX (DS11, #42). Nur Abweichungen von tokens.json, nur bekannte Farb-Tokens, #rrggbb. Werte übernommen aus dem INTRANET (Vorlage «Violett», Stand 22.11.2026; «Hoher Kontrast» ist seit DS19 der Kontrastmodus, tokens/kontrast.json) und auf die Token-Namen von EduKSX-UI angepasst. Jedes Theme muss die Kontrastprüfung bestehen (tests/themes.test.ts).",
+  "$description": "Mitgelieferte Themes neben dem Standard «EduKSX - Orange» (DS11, #42, #105): je Farbe der Wortmarke ein Theme (KONZEPT-MARKE 5.1). Nur Abweichungen von tokens.json, nur bekannte Farb-Tokens, #rrggbb. Die Wortmarke bleibt in jedem Theme in den CI-Farben (KONZEPT-MARKE 5.3). «kontrast» enthält die Abweichungen vom Kontrastmodus (tokens/kontrast.json), damit die Hauptfarbe auch dort zum Theme passt. Jedes Theme muss die Kontrastprüfung bestehen, ohne und mit Kontrastmodus (tests/themes.test.ts).",
   "themes": {
-    "violett": {
-      "name": "Violett",
-      "description": "Violette Hauptfarbe statt Orange; Marke, Status und Links bleiben wie im Standard.",
+    "blau": {
+      "name": "EduKSX - Blau",
+      "description": "Hauptfarbe Blau der Wortmarke. Hell #007BB6 statt Markenblau #007EBB (4,47 : 1), damit weisse Schrift 4,5 : 1 erreicht; dunkel Markenblau #32B8F2.",
       "light": {
-        "primary": "#6d28d9",
+        "primary": "#007bb6",
         "primary-foreground": "#ffffff",
-        "ring": "#7c3aed",
-        "secondary": "#f6f2fe",
-        "secondary-foreground": "#3b1a78",
-        "accent": "#f3eefe",
-        "accent-foreground": "#3b1a78",
-        "sidebar-primary": "#6d28d9",
+        "secondary": "#e6f3fa",
+        "secondary-foreground": "#08415f",
+        "sidebar-primary": "#007bb6",
         "sidebar-primary-foreground": "#ffffff",
-        "sidebar-accent": "#f3eefe",
-        "sidebar-accent-foreground": "#3b1a78",
-        "sidebar-ring": "#7c3aed",
-        "chart-1": "#7c3aed"
+        "sidebar-accent": "#e6f3fa",
+        "sidebar-accent-foreground": "#08415f",
+        "chart-1": "#007ebb"
       },
       "dark": {
-        "primary": "#a78bfa",
+        "primary": "#32b8f2",
         "primary-foreground": "#151b24",
-        "ring": "#a78bfa",
+        "secondary": "#12324a",
+        "secondary-foreground": "#d6eefb",
+        "sidebar-primary": "#32b8f2",
+        "sidebar-primary-foreground": "#151b24",
+        "sidebar-accent": "#12324a",
+        "sidebar-accent-foreground": "#d6eefb",
+        "chart-1": "#32b8f2"
+      },
+      "kontrast": {
+        "light": {
+          "primary": "#005a87",
+          "secondary": "#cce6f4",
+          "sidebar-primary": "#005a87"
+        },
+        "dark": {
+          "primary": "#32b8f2",
+          "secondary": "#00304a",
+          "sidebar-primary": "#32b8f2"
+        }
+      }
+    },
+    "violett": {
+      "name": "EduKSX - Violett",
+      "description": "Hauptfarbe Violett der Wortmarke (#7952B3 hell, #B59AFF dunkel, angeglichen 06.12.2026).",
+      "light": {
+        "primary": "#7952b3",
+        "primary-foreground": "#ffffff",
+        "ring": "#7952b3",
+        "secondary": "#f3eefa",
+        "secondary-foreground": "#3b1a78",
+        "accent": "#f3eefa",
+        "accent-foreground": "#3b1a78",
+        "sidebar-primary": "#7952b3",
+        "sidebar-primary-foreground": "#ffffff",
+        "sidebar-accent": "#f3eefa",
+        "sidebar-accent-foreground": "#3b1a78",
+        "sidebar-ring": "#7952b3",
+        "chart-1": "#7952b3"
+      },
+      "dark": {
+        "primary": "#b59aff",
+        "primary-foreground": "#151b24",
+        "ring": "#b59aff",
         "secondary": "#261c42",
         "secondary-foreground": "#ede9fe",
         "accent": "#2e2250",
         "accent-foreground": "#ede9fe",
-        "sidebar-primary": "#a78bfa",
+        "sidebar-primary": "#b59aff",
         "sidebar-primary-foreground": "#151b24",
         "sidebar-accent": "#2e2250",
         "sidebar-accent-foreground": "#ede9fe",
-        "sidebar-ring": "#a78bfa",
-        "chart-1": "#a78bfa"
+        "sidebar-ring": "#b59aff",
+        "chart-1": "#b59aff"
+      },
+      "kontrast": {
+        "light": {
+          "primary": "#5b3a91",
+          "secondary": "#e4d9f5",
+          "sidebar-primary": "#5b3a91"
+        },
+        "dark": {
+          "primary": "#b59aff",
+          "secondary": "#2e1f4d",
+          "sidebar-primary": "#b59aff"
+        }
+      }
+    },
+    "neutral": {
+      "name": "EduKSX - Neutral",
+      "description": "Ohne Buntfarbe: Hauptfarbe Neutral der Wortmarke (#222222 hell, #F2F5F8 dunkel); Status und Links bleiben farbig.",
+      "light": {
+        "primary": "#222222",
+        "primary-foreground": "#ffffff",
+        "secondary": "#eceff3",
+        "secondary-foreground": "#222222",
+        "accent": "#eceff3",
+        "accent-foreground": "#222222",
+        "sidebar-primary": "#222222",
+        "sidebar-primary-foreground": "#ffffff",
+        "sidebar-accent": "#eceff3",
+        "sidebar-accent-foreground": "#222222",
+        "chart-1": "#5a6678"
+      },
+      "dark": {
+        "primary": "#f2f5f8",
+        "primary-foreground": "#151b24",
+        "secondary": "#2a3441",
+        "secondary-foreground": "#f2f5f8",
+        "accent": "#2a3441",
+        "accent-foreground": "#f2f5f8",
+        "sidebar-primary": "#f2f5f8",
+        "sidebar-primary-foreground": "#151b24",
+        "sidebar-accent": "#2a3441",
+        "sidebar-accent-foreground": "#f2f5f8",
+        "chart-1": "#aab6c7"
+      },
+      "kontrast": {
+        "light": {
+          "primary": "#000000",
+          "secondary": "#e0e0e0",
+          "sidebar-primary": "#000000"
+        },
+        "dark": {
+          "primary": "#ffffff",
+          "secondary": "#333333",
+          "sidebar-primary": "#ffffff"
+        }
       }
     }
   }
