@@ -23,12 +23,13 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Neu
 
+- **Icon EduKSX-Registry (#75):** Blatt mit drei Register-Reitern, alle Varianten (SVG, PNG, maskable, ico), Bundle
+  `registry`; Set jetzt 29 Icons.
 - **`StatCount`, `StatCountLegend` (#73, DS17):** Kleinzahlregel für Personen-Statistiken – «< 5» für 1–4, «–» für
   sekundär unterdrückte Zellen, 0 sichtbar, Schwelle je Modul (Vorgabe 5); Testseite › StatCount.
 - **Schuljahr (#74, DS18):** `formatSchoolYear()` («SJ 27/28» / «Schuljahr 2027/28»), `schoolYearOf()` mit Stichtag
   je Modul (Vorgabe 1. August), `parseSchoolYear()`; Regel und PHP-Muster in Guideline §6.1, Testseite › Wortmarken
   und Schreibweisen.
-
 - `colorSchemeInitScript()`: Inline-Skript gegen das Aufblitzen beim Laden.
 - `viewWidthClass(view, optimizedPage)`: Breite des Seitenbereichs inkl. Regel für darstellungsoptimierte Seiten.
 - `useViewWidth()` liest einen gespeicherten Glossary-Wert `narrow` als `optimized`.
