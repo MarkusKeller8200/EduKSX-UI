@@ -29,6 +29,8 @@ export type { TableProps, TableRowProps, TableHeadProps, TableCellProps, SortDir
 export { Dialog, AlertDialog } from './components/dialog';
 export type { DialogProps, AlertDialogProps } from './components/dialog';
 export { Alert, ALERT_LABELS } from './components/alert';
+export { StatCount, StatCountLegend, STAT_THRESHOLD_DEFAULT } from './components/stat-count';
+export type { StatValue, StatCountProps, StatCountLegendProps } from './components/stat-count';
 export type { AlertProps, AlertVariant } from './components/alert';
 export { ColorSchemeToggle, useColorScheme, resolveDark, COLOR_SCHEMES, COLOR_SCHEME_LABELS, COLOR_SCHEME_STORAGE_KEY, colorSchemeInitScript } from './components/color-scheme-toggle';
 export type { ColorScheme, ColorSchemeToggleProps } from './components/color-scheme-toggle';
