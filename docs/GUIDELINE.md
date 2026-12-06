@@ -64,7 +64,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 | Daten in Zeilen und Spalten | `Table` | Tabelle für Layout |
 | Änderungen eines Eintrags | `HistoryList` (Verlauf) | eigene Verlaufsansicht |
 | Kopfzeile | `AppHeader` mit `ModuleSwitcher` | eigene Kopfzeile je Modul |
-| Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8) | Umschalter nur in den Einstellungen |
+| Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |
 | Seitenbreite, Vollbild | `ViewWidthToggle`, `FullscreenButton` (Pflicht auf dem Desktop, DS9) | feste Seitenbreite |
 
 - **Knopf-Reihenfolge:** Hauptaktion zuletzt (rechts), «Abbrechen» davor als `outline`. Auf dem Handy untereinander,
@@ -77,8 +77,11 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 
 - **Kopfzeile** auf allen Seiten gleich, von links: Wortmarke des Moduls (oder Logo der Instanz, M3), danach rechts
   Suche, Ansicht, Farbschema, Modulwechsel, Person. Auf dem Handy bricht sie um; die Ansicht entfällt dort.
-- **Seitenbreite:** Inhalt zentriert in der gewählten Ansicht (`VIEW_WIDTH_CLASSES`): Darstellungsoptimiert 1152 px
-  (Vorgabe), Breit 1536 px, Voll. Detailseiten, Konto, Anmeldung und Formulare bleiben immer bei 1152 px.
+  Zugänge für Externe haben dieselben Umschalter für Ansicht und Farbschema (#71). PDFs bleiben immer hell.
+- **Seitenbreite (verbindlich, DS15, #70):** vier Stufen wie in EduKSX-Glossary – Mobil 384 px, Darstellungsoptimiert
+  1152 px (Vorgabe), Breit 1536 px, Voll. Inhalt zentriert (`viewWidthClass`). Detailseiten, Konto, Anmeldung und
+  Formulare bleiben bei Breit und Voll auf 1152 px. Gilt für alle Module, auch ohne EduKSX-Plattform
+  (KONZEPT-TOKENS 4.3).
 - **Lesebreite:** Fliesstext höchstens `max-w-prose` (65 Zeichen); Tabellen, Listen und Kacheln dürfen breiter sein.
 - **Raster 4 px.** Abstände: innerhalb eines Bausteins `gap-1`/`gap-2`, zwischen Bausteinen `gap-4`, in Karten
   `p-4`/`p-6`, **zwischen Abschnitten** `gap-6`/`gap-8` (bzw. `space-y-8`). Seitenrand auf dem Handy `p-4`, ab
