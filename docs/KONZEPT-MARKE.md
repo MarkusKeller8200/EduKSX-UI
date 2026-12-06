@@ -164,6 +164,12 @@ verändert; bei Kontrastproblemen helfen Grösse, Gewicht, Hintergrund oder eine
 
 Im dunklen Modus erreichen alle Markenfarben auf `#151B24` mehr als 7 : 1.
 
+**Wortmarke als Logo (EMPFOHLEN 06.12.2026, #86, Bestätigung Markus offen):** Die Wortmarke (`BrandWordmark`) ist ein
+Logo im Sinn von WCAG 1.4.3 («Text, der Teil eines Logos oder Markennamens ist, hat keine Kontrastanforderung») – sonst
+wäre schon das orange «K» (2,36 : 1) nie erlaubt. Sie trägt `data-wortmarke`; Prüfwerkzeuge (GUI-Tester) nehmen sie von
+der Kontrastprüfung aus. Die Grenzen dieser Tabelle («nie als Text», «nur grosse Schrift») gelten für Markenfarben
+**ausserhalb** der Wortmarke. Der Gesamtname bleibt für Bildschirmleser lesbar (`aria-label`).
+
 ### 5.2 Funktionale Farben des Standards «EduKSX» (BESCHLOSSEN 22.11.2026, KONZEPT-DESIGN §3, Glossary DEC-015)
 
 «UI-Farben sind nicht identisch mit den Logo-Farben» (CI §5). Die Werte stehen in `tokens/tokens.json`; hier die

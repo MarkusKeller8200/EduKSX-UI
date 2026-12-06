@@ -24,10 +24,36 @@ const ALLOWED = {
 /** In der eingebetteten Seite (iframe der Geräte-Ansicht) läuft nur der Inhalt, ohne Vorschau-Leiste. */
 export const EMBEDDED = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('embed') === '1';
 
+/**
+ * Gleicher Speicher wie in jedem Modul (#72, #86): Farbschema unter `eduksx:farbschema`, die Desktop-Ansichten unter
+ * `eduksx:ansicht`. Nur die Geräte-Vorschau (Handy, Tablet) und die übrigen Werkzeug-Einstellungen bleiben unter
+ * `eduksx-testseite:…`. So prüft der GUI-Tester die Testseite wie ein Modul.
+ */
+const SCHEMA_ZU_MODUL: Record<string, string> = { hell: 'light', dunkel: 'dark', system: 'system' };
+const SCHEMA_VON_MODUL: Record<string, string> = { light: 'hell', dark: 'dunkel', system: 'system' };
+const ANSICHT_ZU_MODUL: Record<string, string> = { optimiert: 'optimized', breit: 'wide', voll: 'full' };
+const ANSICHT_VON_MODUL: Record<string, string> = { optimized: 'optimiert', wide: 'breit', full: 'voll', mobile: 'handy' };
+
+function stored(key: keyof Settings): string | null {
+    const ls = window.localStorage;
+    if (key === 'schema') {
+        const m = ls.getItem('eduksx:farbschema');
+        if (m && SCHEMA_VON_MODUL[m]) return SCHEMA_VON_MODUL[m];
+        return ls.getItem(PREFIX + key); // ältere Wahl der Testseite
+    }
+    if (key === 'ansicht') {
+        const geraet = ls.getItem(PREFIX + key);
+        if (geraet === 'handy' || geraet === 'tablet') return geraet;
+        const m = ls.getItem('eduksx:ansicht');
+        return m && ANSICHT_VON_MODUL[m] ? ANSICHT_VON_MODUL[m] : geraet;
+    }
+    return ls.getItem(PREFIX + key);
+}
+
 function read<K extends keyof Settings>(key: K): Settings[K] {
     let raw: string | null = null;
     try {
-        raw = new URLSearchParams(window.location.search).get(key) ?? window.localStorage.getItem(PREFIX + key);
+        raw = new URLSearchParams(window.location.search).get(key) ?? stored(key);
     } catch {
         raw = null;
     }
@@ -48,7 +74,7 @@ function emit() {
 }
 function subscribe(listener: () => void) {
     listeners.add(listener);
-    const onStorage = (e: StorageEvent) => e.key?.startsWith(PREFIX) && emit();
+    const onStorage = (e: StorageEvent) => (e.key?.startsWith(PREFIX) || e.key === 'eduksx:farbschema' || e.key === 'eduksx:ansicht') && emit();
     window.addEventListener('storage', onStorage);
     return () => {
         listeners.delete(listener);
@@ -58,7 +84,16 @@ function subscribe(listener: () => void) {
 
 export function setSetting<K extends keyof Settings>(key: K, value: Settings[K]) {
     try {
-        window.localStorage.setItem(PREFIX + key, key === 'vergleich' ? (value ? '1' : '0') : String(value));
+        const ls = window.localStorage;
+        if (key === 'schema') {
+            ls.setItem('eduksx:farbschema', SCHEMA_ZU_MODUL[String(value)] ?? 'system');
+            ls.removeItem(PREFIX + key);
+        } else if (key === 'ansicht' && ANSICHT_ZU_MODUL[String(value)]) {
+            ls.setItem('eduksx:ansicht', ANSICHT_ZU_MODUL[String(value)]);
+            ls.removeItem(PREFIX + key);
+        } else {
+            ls.setItem(PREFIX + key, key === 'vergleich' ? (value ? '1' : '0') : String(value));
+        }
     } catch {
         /* privater Modus: gilt nur bis zum Neuladen */
     }
