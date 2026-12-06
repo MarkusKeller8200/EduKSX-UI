@@ -4,6 +4,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { Hinweis } from './fehler.mjs';
 import { BEREICHE, REGELN } from './regeln.mjs';
 
 export const STATUS_TEXT = {
@@ -34,7 +35,7 @@ export function offenePunkte(bericht) {
 
 /** Vorbefüllter Link «Neues Issue» im gewählten Repo (Owner/Repo), Text gekürzt auf GitHub-taugliche Länge. */
 export function issueLink(bericht, repo = 'MarkusKeller8200/EduKSX-UI') {
-    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('Repo als «Owner/Name» angeben.');
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Hinweis('Repo als «Owner/Name» angeben.');
     const offen = offenePunkte(bericht);
     const host = new URL(bericht.adresse).host;
     const zeilen = [

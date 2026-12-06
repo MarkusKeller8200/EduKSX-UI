@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { ladefehler } from './fehler.mjs';
 import { ANSICHTEN, REGELN, SCHEMATA } from './regeln.mjs';
 
 const require = createRequire(import.meta.url);
@@ -212,7 +213,7 @@ export async function pruefen(adresse, ordner, fortschritt = () => {}, erlaubt =
                     await seite.screenshot({ path: join(ordner, datei) });
                     fotos.push({ datei, ansicht: ansicht.titel, schema: schema.titel });
                 } catch (e) {
-                    lauf.fehler = String(e.message || e).split('\n')[0];
+                    lauf.fehler = ladefehler(e);
                 }
                 laeufe.push(lauf);
                 await kontext.close();
@@ -230,7 +231,7 @@ export async function pruefen(adresse, ordner, fortschritt = () => {}, erlaubt =
             await seite.screenshot({ path: join(ordner, 'reflow-320.png') });
             fotos.push({ datei: 'reflow-320.png', ansicht: '320 px (Reflow)', schema: 'Hell' });
         } catch (e) {
-            lauf.fehler = String(e.message || e).split('\n')[0];
+            lauf.fehler = ladefehler(e);
         }
         laeufe.push(lauf);
         await kontext.close();

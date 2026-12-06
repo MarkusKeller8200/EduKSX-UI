@@ -15,6 +15,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Sicherheit
 
+- **GUI-Tester (#89, CodeQL `js/stack-trace-exposure`):** Oberfläche und Bericht zeigen nur feste Meldungen;
+  technische Fehler (Stack, Pfade) stehen nur im Fenster des Servers.
 - `colorSchemeInitScript()` liefert einen festen Text ohne eingesetzten Schlüssel (CodeQL `js/bad-code-sanitization`,
   #77); der Parameter `storageKey` entfällt, der Schlüssel ist nach #72 überall `eduksx:farbschema`.
 

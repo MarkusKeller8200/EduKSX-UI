@@ -5,6 +5,8 @@ import { ANSICHTEN, BEREICHE, REGELN } from '../gui-tester/lib/regeln.mjs';
 import { umgebungPruefen, zielErlaubt } from '../gui-tester/lib/umgebung.mjs';
 // @ts-expect-error – .mjs ohne Typen
 import { esc, issueLink, zaehlen } from '../gui-tester/lib/bericht.mjs';
+// @ts-expect-error – .mjs ohne Typen
+import { Hinweis, fuerOberflaeche, ladefehler } from '../gui-tester/lib/fehler.mjs';
 
 type Regel = { id: string; bereich: string; art: string; schwere: string; titel: string; quelle: string };
 
@@ -58,5 +60,15 @@ describe('GUI-Tester (#82)', () => {
         const roh = Object.values(import.meta.glob('../gui-tester/public/farbschema-init.js', { query: '?raw', import: 'default', eager: true }))[0] as string;
         const datei = roh.split('\n').filter((z: string) => z && !z.startsWith('//')).join('');
         expect(datei).toBe(colorSchemeInitScript());
+    });
+
+    it('gibt nach aussen nur feste Meldungen weiter, nie Stack oder Pfade (#89)', () => {
+        const still = vi.spyOn(console, 'error').mockImplementation(() => {});
+        expect(fuerOberflaeche(new Hinweis('Bericht nicht gefunden.'))).toBe('Bericht nicht gefunden.');
+        const technisch = new Error("ENOENT: no such file or directory, open '/home/x/berichte/a/bericht.json'");
+        expect(fuerOberflaeche(technisch)).not.toMatch(/ENOENT|\/home/);
+        expect(ladefehler(new Error('page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:9/\nCall log: …'))).toMatch(/Verbindung abgelehnt/);
+        expect(ladefehler(new Error('at Object.<anonymous> (/app/x.js:1:1)'))).not.toMatch(/\/app/);
+        still.mockRestore();
     });
 });
