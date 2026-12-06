@@ -1,5 +1,10 @@
 # EduKSX-UI – Projektstand
 
+> Stand 06.12.2026 (17:05): Version 0.5.0 (PR «Version 0.5.0», #103). Meilenstein 0.4.0 ohne eigenes Release geschlossen
+> (#100–#102, #105). Neu seit 0.3.0: UI-Orange #D97400 und Kontrastmodus (DS19), Themes je Wortmarkenfarbe (#105, DS11),
+> Testseite als eine App, Fenster «Erscheinungsbild» mit Dichte/Bewegung/Transparenz (#107), CommandPalette (#108),
+> Kacheln und Cockpit (#109), KONZEPT-OBERFLAECHE (#110, DS20–DS24). Danach: Glossary #625 / Registry #57 auf 0.5.0 (#104).
+>
 > Stand 06.12.2026 (13:15): Meilenstein 0.3.0 geschlossen (DS15–DS18 verbindlich, StatCount, Schuljahr, Icon Registry,
 > GUI-Tester, Wortmarke = Logo), Release 0.3.0 noch zu erstellen. `main` per Ruleset geschützt, Blueprint-Konformität
 > 29/29. Weiterarbeit im Projekt «EduKSX-UI_Koordinator» (Übergabe in UEBERGABE.md).
