@@ -55,12 +55,11 @@ try {
     $env:GUI_TESTER_PORT = "$Port"
     $Adresse = "http://127.0.0.1:$Port/"
     if (-not $OhneBrowser) {
-        Start-Job -ScriptBlock { param($u) Start-Sleep -Seconds 2; Start-Process "${u}testseite/"; Start-Process $u } -ArgumentList $Adresse | Out-Null
+        Start-Job -ScriptBlock { param($u) Start-Sleep -Seconds 2; Start-Process $u } -ArgumentList $Adresse | Out-Null
     }
     $zweig = (& git branch --show-current 2>$null)
     Schritt "Stand: Branch $zweig, Commit $((& git rev-parse --short HEAD 2>$null))"
-    Schritt "Testseite: ${Adresse}testseite/"
-    Schritt "GUI-Tester läuft auf $Adresse – beenden mit Ctrl+C"
+    Schritt "Hauptmenü: $Adresse  (Testseite ${Adresse}testseite/, GUI-Tester ${Adresse}tester/) – beenden mit Ctrl+C"
     node server.mjs
 }
 finally {

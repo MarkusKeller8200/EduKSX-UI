@@ -19,15 +19,15 @@ Windows (PowerShell, ohne WSL), im Repo-Ordner:
 
 Das Skript merkt sich den gebauten Stand (Commit und lokale Änderungen). Nach `git pull` oder einem Branch-Wechsel
 baut es Bibliothek und Testseite von selbst neu, nach einer geänderten `package-lock.json` installiert es die
-Abhängigkeiten neu. Es öffnet die **Testseite** (`http://127.0.0.1:4180/testseite/`) und den **GUI-Tester**
-(`http://127.0.0.1:4180/`) im Browser. `.\gui-tester\start.ps1` geht weiterhin.
+Abhängigkeiten neu. Es öffnet das **Hauptmenü** (`http://127.0.0.1:4180/`) mit Stand (Version, Branch, Commit), den Einträgen
+**Testseite** (`/testseite/`), **GUI-Tester** (`/tester/`) und Prüfseiten sowie den letzten Berichten. `.\gui-tester\start.ps1` geht weiterhin.
 
 Blockiert PowerShell das Skript, einmalig für diese Sitzung erlauben:
 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
 macOS/Linux: `./start.sh` (gleiche Optionen: `--neu-bauen`, `--port`, `--ohne-browser`).
 
-Danach `http://127.0.0.1:4180/` – der Tester ist nur auf dem eigenen Rechner erreichbar.
+Danach `http://127.0.0.1:4180/` (Hauptmenü) – nur auf dem eigenen Rechner erreichbar.
 
 ## Was geprüft wird
 

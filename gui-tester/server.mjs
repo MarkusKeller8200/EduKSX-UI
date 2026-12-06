@@ -6,11 +6,13 @@
  *   GUI_TESTER_ENV=dev              DEV-System hinter Cloudflare Access bzw. eigenem Schutz, nur GUI_TESTER_ZIELE
  *   alles andere (prod, test …)     Start verweigert
  *
- * Seiten:  /            Oberfläche (Regelkatalog, Prüfung, Bericht)
+ * Seiten:  /            Hauptmenü (Testseite, GUI-Tester, Prüfseiten, letzte Berichte)
+ *          /tester/     Oberfläche (Regelkatalog, Prüfung, Bericht)
  *          /testseite/  gebaute Testseite (dist-site), damit die Regeln an den Bausteinen live geprüft werden können
  */
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { berichtSchreiben, issueLink, zaehlen } from './lib/bericht.mjs';
@@ -136,6 +138,19 @@ async function pruefungStarten(adresse) {
     }
 }
 
+/** Stand für das Hauptmenü: Paketversion, Branch, Commit und die letzten Berichte (#97). */
+function git(...a) {
+    try { return execFileSync('git', a, { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; }
+}
+function info() {
+    const version = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8')).version;
+    const berichte = existsSync(BERICHTE)
+        ? readdirSync(BERICHTE).filter((id) => /^[\w.-]+$/.test(id) && existsSync(join(BERICHTE, id, 'bericht.json'))).sort().reverse().slice(0, 10)
+            .map((id) => { const b = berichtLaden(id); return { id, adresse: b.adresse, zeit: b.zeit, zaehler: b.zaehler }; })
+        : [];
+    return { umgebung, version, branch: git('branch', '--show-current'), commit: git('rev-parse', '--short', 'HEAD'), berichte };
+}
+
 function berichtLaden(id) {
     if (!/^[\w.-]+$/.test(id)) throw new Hinweis('Ungültige Kennung.');
     const datei = join(BERICHTE, id, 'bericht.json');
@@ -148,6 +163,8 @@ const server = createServer(async (req, res) => {
     const pfad = url.pathname;
     try {
         if (req.method === 'GET' && pfad === '/api/katalog') return senden(res, 200, { ...katalog(), umgebung });
+        if (req.method === 'GET' && pfad === '/api/info') return senden(res, 200, info());
+        if (req.method === 'GET' && pfad === '/tester') return senden(res, 301, '', 'text/plain', { Location: '/tester/' });
         if (req.method === 'GET' && pfad === '/api/stand') return senden(res, 200, auftrag ?? { status: 'leer' });
         if (req.method === 'POST' && pfad === '/api/pruefen') {
             if (req.headers['content-type']?.split(';')[0] !== 'application/json') return senden(res, 415, { fehler: 'JSON erwartet.' });

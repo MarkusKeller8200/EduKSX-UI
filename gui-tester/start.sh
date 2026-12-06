@@ -36,9 +36,9 @@ npx playwright install chromium
 export GUI_TESTER_ENV=local GUI_TESTER_PORT="$PORT"
 URL="http://127.0.0.1:$PORT/"
 if [ "$BROWSER" = 1 ]; then
-  ( sleep 2; for u in "${URL}testseite/" "$URL"; do command -v open >/dev/null && open "$u" || xdg-open "$u" >/dev/null 2>&1 || true; done ) &
+  ( sleep 2; command -v open >/dev/null && open "$URL" || xdg-open "$URL" >/dev/null 2>&1 || true ) &
 fi
 echo "Stand: Branch $(git -C "$REPO" branch --show-current), Commit $(git -C "$REPO" rev-parse --short HEAD)"
-echo "Testseite: ${URL}testseite/"
+echo "Hauptmenü: $URL  (Testseite ${URL}testseite/, GUI-Tester ${URL}tester/)"
 echo "GUI-Tester läuft auf $URL – beenden mit Ctrl+C"
 exec node server.mjs
