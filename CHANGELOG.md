@@ -6,6 +6,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Sicherheit
+
+- `colorSchemeInitScript()` liefert einen festen Text ohne eingesetzten Schlüssel (CodeQL `js/bad-code-sanitization`,
+  #77); der Parameter `storageKey` entfällt, der Schlüssel ist nach #72 überall `eduksx:farbschema`.
+
 ### Geändert
 
 - **Ansicht verbindlich (#70, DS15):** Das Konzept der Seitenbreite aus EduKSX-Glossary (vier Stufen Mobil,

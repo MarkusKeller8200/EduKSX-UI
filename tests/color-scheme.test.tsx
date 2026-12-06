@@ -63,6 +63,10 @@ describe('colorSchemeInitScript (#71)', () => {
         expect(document.documentElement.classList.contains('dark')).toBe(false);
     });
 
+    it('nutzt den festen Schlüssel ohne eingesetzte Werte (#77)', () => {
+        expect(colorSchemeInitScript()).toContain(`'${COLOR_SCHEME_STORAGE_KEY}'`);
+    });
+
     it('ignoriert ungültige Werte', () => {
         window.localStorage.setItem('eduksx:farbschema', '<script>');
         expect(() => new Function(colorSchemeInitScript())()).not.toThrow();
