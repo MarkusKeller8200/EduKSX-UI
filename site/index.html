@@ -8,10 +8,11 @@
         <link rel="icon" type="image/png" href="./favicon.png" />
         <link rel="stylesheet" href="./fonts/fonts.css" />
         <script>
-            // Farbschema vor dem ersten Zeichnen setzen, damit nichts aufblitzt (#17).
+            // Farbschema vor dem ersten Zeichnen setzen, damit nichts aufblitzt (#17); Speicher wie in den Modulen (#72, #86).
             try {
                 var q = new URLSearchParams(location.search);
-                var s = q.get('schema') || localStorage.getItem('eduksx-testseite:schema') || 'system';
+                var m = { light: 'hell', dark: 'dunkel', system: 'system' }[localStorage.getItem('eduksx:farbschema')];
+                var s = q.get('schema') || m || localStorage.getItem('eduksx-testseite:schema') || 'system';
                 var v = q.get('vergleich') === '1' || localStorage.getItem('eduksx-testseite:vergleich') === '1';
                 var dark = !v && (s === 'dunkel' || (s === 'system' && matchMedia('(prefers-color-scheme: dark)').matches));
                 document.documentElement.classList.toggle('dark', dark);

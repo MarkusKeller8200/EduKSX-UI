@@ -6,6 +6,13 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Behoben
+
+- **Testseite (#86, Funde des GUI-Testers):** kein waagrechtes Scrollen mehr bei 320 px (Tabellen-Bereich `relative`,
+  die versteckte Beschriftung trieb die Seite auf 606 px), Vorschau-Leiste als `<header>` (Landmark), Versions-Link im
+  Fuss mindestens 24 px hoch, Farbschema und Desktop-Ansicht unter `eduksx:farbschema` / `eduksx:ansicht` wie in jedem
+  Modul (#72), damit «Voll» und «Breit» auch beim Prüfen greifen.
+
 ### Sicherheit
 
 - `colorSchemeInitScript()` liefert einen festen Text ohne eingesetzten Schlüssel (CodeQL `js/bad-code-sanitization`,
@@ -13,6 +20,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- `BrandWordmark` trägt `data-wortmarke`: Logo nach WCAG 1.4.3, Prüfwerkzeuge nehmen es von der Kontrastprüfung aus
+  (KONZEPT-MARKE 5.1, beschlossen 06.12.2026).
 - **Ansicht verbindlich (#70, DS15):** Das Konzept der Seitenbreite aus EduKSX-Glossary (vier Stufen Mobil,
   Darstellungsoptimiert, Breit, Voll; darstellungsoptimierte Seiten bleiben schmal) ist für alle Module Pflicht
   (KONZEPT-TOKENS 4.3, Guideline §4).

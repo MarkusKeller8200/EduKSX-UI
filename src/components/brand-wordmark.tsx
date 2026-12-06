@@ -4,6 +4,8 @@ import { cn } from '../lib/cn';
 /**
  * Wortmarke nach CI MarKusSXCH (CI-Manual v1.0, Abschnitte 3, 4 und 10; Markenfortschreibung v1.1).
  * Segmente in fester Reihenfolge, Farben nur über Tokens, Gesamtname für Bildschirmleser, Segmente dekorativ.
+ * `data-wortmarke` kennzeichnet den Schriftzug als Logo (WCAG 1.4.3: keine Kontrastanforderung, KONZEPT-MARKE 5.1);
+ * Prüfwerkzeuge wie der GUI-Tester nehmen ihn von der Kontrastprüfung aus (#86).
  */
 type Tone = 'violet' | 'orange' | 'blue' | 'neutral';
 type Segment = { text: string; tone: Tone };
@@ -47,7 +49,7 @@ export function BrandWordmark({ brand = 'education', suffix, className }: BrandW
     ];
     const name = segments.map((s) => s.text).join('');
     return (
-        <span role="img" aria-label={name} translate="no" className={cn('font-semibold whitespace-nowrap', className)}>
+        <span role="img" aria-label={name} translate="no" data-wortmarke="" className={cn('font-semibold whitespace-nowrap', className)}>
             {segments.map((s, i) => (
                 <span key={i} aria-hidden="true" data-tone={s.tone} className={COLOR[s.tone]}>
                     {s.text}

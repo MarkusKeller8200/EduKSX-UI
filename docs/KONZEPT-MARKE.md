@@ -164,6 +164,12 @@ verändert; bei Kontrastproblemen helfen Grösse, Gewicht, Hintergrund oder eine
 
 Im dunklen Modus erreichen alle Markenfarben auf `#151B24` mehr als 7 : 1.
 
+**Wortmarke als Logo (BESCHLOSSEN 06.12.2026, #86, Entscheid Markus):** Die Wortmarke (`BrandWordmark`) ist ein
+Logo im Sinn von WCAG 1.4.3 («Text, der Teil eines Logos oder Markennamens ist, hat keine Kontrastanforderung») – sonst
+wäre schon das orange «K» (2,36 : 1) nie erlaubt. Sie trägt `data-wortmarke`; Prüfwerkzeuge (GUI-Tester) nehmen sie von
+der Kontrastprüfung aus. Die Grenzen dieser Tabelle («nie als Text», «nur grosse Schrift») gelten für Markenfarben
+**ausserhalb** der Wortmarke. Der Gesamtname bleibt für Bildschirmleser lesbar (`aria-label`).
+
 ### 5.2 Funktionale Farben des Standards «EduKSX» (BESCHLOSSEN 22.11.2026, KONZEPT-DESIGN §3, Glossary DEC-015)
 
 «UI-Farben sind nicht identisch mit den Logo-Farben» (CI §5). Die Werte stehen in `tokens/tokens.json`; hier die
@@ -462,3 +468,4 @@ Nach dem Entscheid: M3 ändert ggf. DS4 in `KONZEPT-DESIGN.md` (EduKSX-Architekt
 - 23.11.2026: 6.1a Logo 240 × 56 in Inter neu in EduKSX-UI (#59); markussxch #14 (Space Grotesk) geschlossen.
 - 23.11.2026: Icon EduKSX-AI (#61), Motiv «drei Funken» von Markus gewählt; Bundle `ai`. Abnahme im Beta-Test.
 - 06.12.2026: Icon EduKSX-Registry (#75), Motiv «Ordner mit Reitern» von Markus gewählt; Bundle `registry`. Abnahme im Beta-Test.
+- 06.12.2026: Wortmarke gilt als Logo (WCAG 1.4.3), keine Kontrastanforderung; `data-wortmarke` (#86, Entscheid Markus).

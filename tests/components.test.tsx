@@ -8,6 +8,7 @@ describe('BrandWordmark', () => {
         const mark = screen.getByRole('img', { name: 'EduKSX-Glossary' });
         const tones = [...mark.querySelectorAll('[data-tone]')].map((s) => `${s.textContent}:${s.getAttribute('data-tone')}`);
         expect(tones).toEqual(['E:violet', 'du:neutral', 'K:orange', 'SX:blue', '-Glossary:neutral']);
+        expect(mark).toHaveAttribute('data-wortmarke'); // Logo, WCAG 1.4.3 (#86)
     });
 });
 
