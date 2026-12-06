@@ -28,14 +28,14 @@ export function Themes() {
     return (
         <div className="space-y-8">
             <p className="max-w-prose">
-                Mitgeliefert werden immer <strong>EduKSX</strong> (Standard) und die zwei Alternativen <strong>Hoher Kontrast</strong> und{' '}
-                <strong>Violett</strong> (DS11). Ein Theme enthält nur Abweichungen vom Standard und gilt über{' '}
+                Mitgeliefert werden immer <strong>EduKSX</strong> (Standard) und die Alternative <strong>Violett</strong> (DS11). Hoher
+                Kontrast ist kein Theme mehr, sondern der eigene Schalter <strong>Kontrastmodus</strong> (DS19), der in jedem Theme wirkt. Ein Theme enthält nur Abweichungen vom Standard und gilt über{' '}
                 <Code>data-theme</Code> am Wurzelelement oder an einem Bereich. Weitere Themes legt eine Organisation an; die Person
                 wählt aus den Themes, die der Admin der Organisation freigegeben hat. In der Vorschau-Leiste oben lässt sich die ganze
                 Testseite in einem Theme anschauen.
             </p>
             <Block title="Nebeneinander" note="Jede Fläche setzt ihr Theme selbst; hell oder dunkel kommt aus der Vorschau-Leiste.">
-                <div className="grid gap-4 md:grid-cols-3">
+                <div className="grid gap-4 md:grid-cols-2">
                     <Example label="EduKSX (Standard)">
                         <Muster theme="eduksx" />
                     </Example>

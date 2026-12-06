@@ -204,7 +204,7 @@ markenrelevanten:
 
 ### 5.3 Themes
 
-Standard «EduKSX» nur aus `tokens.json`; «Hoher Kontrast» als Vorlage; Theme der Organisation mit allen bekannten
+Standard «EduKSX» nur aus `tokens.json`; hoher Kontrast nicht als Theme, sondern als Kontrastmodus (DS19, `tokens/kontrast.json`), der in jedem Theme wirkt; Theme der Organisation mit allen bekannten
 Tokens, aktivierbar erst nach bestandener Kontrastprüfung (DS4). **Wortmarke, Icons und Signets bleiben in jedem
 Theme in den CI-Farben.** **Marke links oben (M3, BESCHLOSSEN 22.11.2026):** entweder die EduKSX-Wortmarke des Moduls oder ein **eigenes Logo der
 Instanz** (Logo hell, optional dunkel, quadratisches Signet; SVG ohne Skripte, PNG, JPEG, WebP, höchstens 1 MB), das die

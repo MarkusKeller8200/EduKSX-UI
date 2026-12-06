@@ -8,7 +8,7 @@ export type Schema = 'hell' | 'dunkel' | 'system';
 export type Ansicht = 'handy' | 'tablet' | 'optimiert' | 'breit' | 'voll';
 export type Ausrichtung = 'hoch' | 'quer';
 /** Theme der Vorschau (DS11): Standard EduKSX oder ein mitgeliefertes Theme. */
-export type Theme = 'eduksx' | 'hoher-kontrast' | 'violett';
+export type Theme = 'eduksx' | 'violett';
 
 type Settings = { schema: Schema; theme: Theme; vergleich: boolean; ansicht: Ansicht; ausrichtung: Ausrichtung };
 
@@ -16,7 +16,7 @@ const PREFIX = 'eduksx-testseite:';
 const DEFAULTS: Settings = { schema: 'system', theme: 'eduksx', vergleich: false, ansicht: 'optimiert', ausrichtung: 'hoch' };
 const ALLOWED = {
     schema: ['hell', 'dunkel', 'system'],
-    theme: ['eduksx', 'hoher-kontrast', 'violett'],
+    theme: ['eduksx', 'violett'],
     ansicht: ['handy', 'tablet', 'optimiert', 'breit', 'voll'],
     ausrichtung: ['hoch', 'quer'],
 } as const;

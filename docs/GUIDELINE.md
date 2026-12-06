@@ -45,7 +45,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 
 - **Orange ist nie Schrift** auf heller Fläche (2,36 : 1) und **nie der einzige Hinweis** auf einen Zustand.
 - **Keine Farbe je Modul** (DS6): Module unterscheiden sich über ihr Icon.
-- **Themes** (DS11): Mitgeliefert sind EduKSX, Hoher Kontrast und Violett; ein Modul setzt nur `data-theme`, nie
+- **Themes** (DS11): Mitgeliefert sind EduKSX und Violett; hoher Kontrast ist der Kontrastmodus (DS19, eigener Schalter, in jedem Theme); ein Modul setzt nur `data-theme`, nie
   eigene Farben. Wortmarke und Icons bleiben in jedem Theme in den CI-Farben.
 
 ## 3. Bausteine: wann welcher (BESCHLOSSEN, KONZEPT-BAUSTEINE)
