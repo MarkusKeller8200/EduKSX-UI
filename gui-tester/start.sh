@@ -39,6 +39,6 @@ if [ "$BROWSER" = 1 ]; then
   ( sleep 2; command -v open >/dev/null && open "$URL" || xdg-open "$URL" >/dev/null 2>&1 || true ) &
 fi
 echo "Stand: Branch $(git -C "$REPO" branch --show-current), Commit $(git -C "$REPO" rev-parse --short HEAD)"
-echo "Hauptmenü: $URL  (Testseite ${URL}testseite/, GUI-Tester ${URL}tester/)"
+echo "Testseite mit Hauptmenü: $URL  (GUI-Tester: ${URL}#/gui-tester)"
 echo "GUI-Tester läuft auf $URL – beenden mit Ctrl+C"
 exec node server.mjs

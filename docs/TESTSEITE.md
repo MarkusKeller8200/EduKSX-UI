@@ -21,7 +21,8 @@ abnahmebereit, wenn er dort hell und dunkel und in allen Pflicht-Ansichten (§3)
 | Hilfsbausteine | `site/src/ui.tsx` | `Example`, `Block`, `Table`, `StatusBadge`, `Swatch` |
 | Seiten | `site/src/sections/` | Grundlagen, Marke; Bausteine unter `sections/bausteine/` |
 | Schriften | `site/public/fonts/` | Inter und JetBrains Mono, selbst gehostet (M6), OFL-Lizenztexte daneben |
-| Statische Prüfseiten | `docs/pruefseiten/*.html` | beim Bau nach `pruefseiten/` übernommen (`site/vite.config.ts`) |
+| Prüfseiten und Werkzeuge | `site/src/sections/` (z. B. `schriftgewichte.tsx`, `gui-tester.tsx`) | Seiten der App wie alle anderen; keine eigenen HTML-Seiten mehr (#97) |
+| Lokaler Server | `gui-tester/server.mjs` | liefert die gebaute Testseite unter `/` (mit Hauptmenü und GUI-Tester) und `/testseite/` (Prüfziel), dazu `/api/…` und `/berichte/` |
 | Prüfung | `scripts/check-site.mjs`, `tests/testseite.test.tsx` | keine fremden Schriftabrufe; jede Seite zeichnet sich |
 | Ausrollen | `.github/workflows/testseite.yml` | PR: bauen; `main`: bauen und auf GitHub Pages ausrollen |
 
@@ -56,8 +57,9 @@ Darstellungsoptimiert, Breit, Voll – jeweils hell und dunkel.
    `freigegeben`), Konzept und Issues.
 3. `npm run check` – der Test zeichnet jede Seite und prüft die Überschrift.
 
-Neue Grundlagen (Tokens) oder Prüfseiten genauso; statische HTML-Prüfseiten zusätzlich in `PRUEFSEITEN`
-(`site/vite.config.ts`) eintragen und Schriften über `../../site/public/fonts/fonts.css` laden.
+Neue Grundlagen (Tokens), Prüfseiten und Werkzeuge genauso, immer als Seite der App mit den Bausteinen von
+`@eduksx/ui` (keine eigenen HTML-Seiten, #97). Neue Hauptbereiche bekommen zusätzlich eine Kachel im Hauptmenü
+(`KACHELN` in `site/src/sections/uebersicht.tsx`).
 
 ## 5. Entscheide
 

@@ -1,4 +1,5 @@
 import { ENTRIES, GROUPS } from '../registry';
+import { berichtUrl, useLokal } from '../lokal';
 import { Block, Code, docUrl, IssueLinks, StatusBadge, Table } from '../ui';
 import { stand, VERSION_STATUS_LABELS } from '../versionen';
 import { wuenscheUrl } from './bausteine/vorlage';
@@ -13,6 +14,7 @@ export function Uebersicht() {
                     auf Handy, Tablet und Desktop.
                 </p>
             </header>
+            <Hauptmenue />
             <Block title="So prüfen">
                 <ol className="max-w-prose list-decimal space-y-2 pl-5">
                     <li>
@@ -78,5 +80,55 @@ export function Uebersicht() {
                 </p>
             </Block>
         </div>
+    );
+}
+
+const KACHELN: { id: string; titel: string; text: string }[] = [
+    { id: 'guideline', titel: 'Guideline', text: 'Wann was eingesetzt wird, mit Beispielen.' },
+    { id: 'farben', titel: 'Grundlagen', text: 'Farben, Kontrast, Themes, Typografie, Abstände, Ansichten.' },
+    { id: 'wortmarken', titel: 'Marke', text: 'Wortmarken, Schreibweisen und Icons.' },
+    { id: 'button', titel: 'Bausteine', text: 'Alle Bausteine von @eduksx/ui zum Ausprobieren.' },
+    { id: 'gui-tester', titel: 'GUI-Tester', text: 'Oberflächen gegen alle Regeln prüfen (nur lokal).' },
+    { id: 'schriftgewichte', titel: 'Prüfseiten', text: 'Schriftgewichte (M7) und weitere Vergleiche.' },
+];
+
+/** Hauptmenü (#97): Einstieg in alle Teile; lokal zusätzlich Stand und letzte Berichte des GUI-Testers. */
+function Hauptmenue() {
+    const lokal = useLokal();
+    return (
+        <Block title="Hauptmenü">
+            {lokal && (
+                <p className="text-sm text-muted-foreground">
+                    Lokal ({lokal.umgebung === 'dev' ? 'DEV' : 'lokal'}) · @eduksx/ui {lokal.version} · Branch {lokal.branch || '–'} · Commit {lokal.commit || '–'}
+                </p>
+            )}
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {KACHELN.map((k) => (
+                    <li key={k.id}>
+                        <a href={`#/${k.id}`} className="grid h-full gap-1 rounded-lg border border-border bg-card p-4 text-card-foreground hover:border-primary hover:bg-accent">
+                            <span className="font-semibold text-link">{k.titel}</span>
+                            <span className="text-sm text-muted-foreground">{k.text}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            {lokal && (
+                <div className="space-y-2">
+                    <h3 className="typo-h3">Letzte Berichte des GUI-Testers</h3>
+                    {lokal.berichte.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">Noch keine Berichte.</p>
+                    ) : (
+                        <ul className="list-disc space-y-1 pl-5 text-sm">
+                            {lokal.berichte.map((b) => (
+                                <li key={b.id}>
+                                    <a href={berichtUrl(b.id)} className="text-link underline-offset-2 hover:underline">{b.adresse}</a>
+                                    <span className="text-muted-foreground">{` · ${b.zeit} · Fehler ${b.zaehler.fehler}, Warnungen ${b.zaehler.warnung}`}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            )}
+        </Block>
     );
 }
