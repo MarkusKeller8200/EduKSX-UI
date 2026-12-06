@@ -18,7 +18,7 @@ type DialogBaseProps = {
     className?: string;
 };
 
-function useModal(open: boolean) {
+export function useModal(open: boolean) {
     const ref = useRef<HTMLDialogElement>(null);
     const returnTo = useRef<HTMLElement | null>(null);
     useEffect(() => {

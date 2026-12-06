@@ -57,3 +57,17 @@ export {
     TRANSPARENCY_STORAGE_KEY,
 } from './components/appearance';
 export type { Appearance, AppearanceButtonProps, AppearanceDialogProps, Density, ThemeOption } from './components/appearance';
+export {
+    CommandPalette,
+    CommandPaletteButton,
+    useCommandPaletteShortcut,
+    filterCommands,
+    APPEARANCE_COMMAND,
+    APPEARANCE_OPEN_EVENT,
+    COMMAND_PALETTE_EVENT,
+} from './components/command-palette';
+export type { CommandItem, CommandPaletteProps, CommandPaletteButtonProps } from './components/command-palette';
+export { Tile, TileGrid, Dock } from './components/tile';
+export type { TileProps, DockAction } from './components/tile';
+export { ProgressRing, TrendLine } from './components/cockpit';
+export type { ProgressRingProps, TrendLineProps } from './components/cockpit';

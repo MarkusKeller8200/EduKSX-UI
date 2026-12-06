@@ -70,7 +70,7 @@ export function Typografie() {
             </Block>
             <Block title="Code und IDs">
                 <Example label="Monospace">
-                    <pre className="overflow-x-auto rounded-md bg-muted p-3 text-sm">
+                    <pre tabIndex={0} aria-label="Beispielcode" className="overflow-x-auto rounded-md bg-muted p-3 text-sm focus-visible:outline-2 focus-visible:outline-ring">
                         <code>{`import { BrandWordmark } from '@eduksx/ui';\n// Modulschlüssel: glossary · Prüfsumme 9f86d081 · 0O 1lI`}</code>
                     </pre>
                     <p className="mt-2 text-sm">

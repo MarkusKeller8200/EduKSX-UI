@@ -45,6 +45,8 @@ export const REGELN = [
     { id: 'vollbild', bereich: 'ansicht', art: 'auto', schwere: 'fehler', titel: 'Knopf «Vollbild» auf dem Desktop', quelle: 'KONZEPT-DESIGN DS9', nur: 'desktop' },
     { id: 'seitenbreite', bereich: 'ansicht', art: 'auto', schwere: 'fehler', titel: 'Seitenbreite folgt der Ansicht (1152 / 1536 px / voll)', quelle: 'KONZEPT-TOKENS 4.3, DS15', nur: 'desktop' },
     { id: 'speicher', bereich: 'ansicht', art: 'auto', schwere: 'fehler', titel: 'Ansicht und Farbschema nur in localStorage (eduksx:ansicht, eduksx:farbschema), kein Cookie', quelle: 'KONZEPT-TOKENS 4.3/4.4, DS16, #72' },
+    { id: 'dichte', bereich: 'ansicht', art: 'auto', schwere: 'warnung', titel: 'Dichte aus «Erscheinungsbild» wirkt (data-dichte am Wurzelelement)', quelle: 'KONZEPT-OBERFLAECHE §2.2, DS21' },
+    { id: 'suche', bereich: 'ansicht', art: 'auto', schwere: 'warnung', titel: 'Suche und Befehle mit Ctrl/⌘ K', quelle: 'KONZEPT-OBERFLAECHE §3.1, DS23' },
     { id: 'aufblitzen', bereich: 'ansicht', art: 'auto', schwere: 'fehler', titel: 'Dunkel ohne Aufblitzen beim Laden', quelle: 'KONZEPT-TOKENS 4.4, DS16' },
     { id: 'lesebreite', bereich: 'ansicht', art: 'auto', schwere: 'warnung', titel: 'Fliesstext auf Lesebreite (höchstens etwa 75 Zeichen)', quelle: 'KONZEPT-TOKENS 4.3, GUIDELINE §4' },
     { id: 'externe', bereich: 'ansicht', art: 'hand', schwere: 'fehler', titel: 'Zugänge für Externe (Link ohne Konto) haben dieselben Umschalter', quelle: 'KONZEPT-TOKENS 4.3 Regel 6, DS16' },
@@ -78,6 +80,12 @@ export const ANSICHTEN = [
     { id: 'desktop-voll', titel: 'Desktop · Voll', breite: 1920, hoehe: 1080, ansicht: 'full' },
 ];
 
+/** Zusätzliche Läufe in der Dichte Kompakt und Komfortabel (DS21, #107), Desktop Darstellungsoptimiert, hell. */
+export const DICHTEN = [
+    { id: 'kompakt', titel: 'Dichte Kompakt' },
+    { id: 'komfortabel', titel: 'Dichte Komfortabel' },
+];
+
 export const SCHEMATA = [
     { id: 'hell', titel: 'Hell', wert: 'light' },
     { id: 'dunkel', titel: 'Dunkel', wert: 'dark' },
@@ -85,5 +93,5 @@ export const SCHEMATA = [
 
 /** Katalog ohne Funktionen, für die Oberfläche. */
 export function katalog() {
-    return { bereiche: BEREICHE, regeln: REGELN, ansichten: ANSICHTEN, schemata: SCHEMATA };
+    return { bereiche: BEREICHE, regeln: REGELN, ansichten: ANSICHTEN, schemata: SCHEMATA, dichten: DICHTEN };
 }

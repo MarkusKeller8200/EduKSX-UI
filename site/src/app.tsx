@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
     Columns2,
     Expand,
@@ -19,6 +19,7 @@ import pkg from '../../package.json';
 import { BrandWordmark } from '../../src/components/brand-wordmark';
 import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
 import { AppearanceButton, useAppearance } from '../../src/components/appearance';
+import { APPEARANCE_COMMAND, CommandPaletteButton, type CommandItem } from '../../src/components/command-palette';
 import { cn } from '../../src/lib/cn';
 import { deviceFrame } from './devices';
 import { ENTRIES, GROUPS, type Entry } from './registry';
@@ -30,8 +31,35 @@ import { EntryContext } from './entry-context';
 
 const START = 'uebersicht';
 
+/** Suche der Testseite (DS23): Seiten, Farbschema, Themes, Erscheinungsbild. */
+function useTestseiteBefehle(): CommandItem[] {
+    return useMemo(
+        () => [
+            ...ENTRIES.map((e) => ({ id: `seite-${e.id}`, group: 'Seiten', label: e.title, hint: e.group, keywords: e.summary, onSelect: () => (window.location.hash = `/${e.id}`) })),
+            ...(['hell', 'dunkel', 'system'] as Schema[]).map((v) => ({
+                id: `schema-${v}`,
+                group: 'Einstellungen',
+                label: `Farbschema: ${v === 'system' ? 'Wie System' : v === 'hell' ? 'Hell' : 'Dunkel'}`,
+                keywords: 'farbschema modus thema',
+                onSelect: () => setSetting('schema', v),
+            })),
+            ...[{ key: 'eduksx', name: 'EduKSX - Orange' }, ...BUILTIN_THEMES].map((t) => ({
+                id: `theme-${t.key}`,
+                group: 'Einstellungen',
+                label: `Theme: ${t.name}`,
+                keywords: 'theme farbe akzent',
+                onSelect: () => setSetting('theme', t.key as Theme),
+            })),
+            APPEARANCE_COMMAND,
+            { id: 'start', group: 'Seiten', label: 'Hauptmenü', suggested: true, onSelect: () => (window.location.hash = '/uebersicht') },
+        ],
+        [],
+    );
+}
+
 function PreviewBar() {
     const s = useSettings();
+    const befehle = useTestseiteBefehle();
     const device = s.ansicht === 'handy' || s.ansicht === 'tablet';
     return (
         <header className="sticky top-0 z-40 border-b border-border bg-sidebar text-sidebar-foreground">
@@ -41,6 +69,7 @@ function PreviewBar() {
                     <span className="text-sm text-muted-foreground">Testseite · {pkg.version}</span>
                 </a>
                 <div role="toolbar" aria-label="Vorschau" className="flex flex-wrap items-center gap-2">
+                    <CommandPaletteButton items={befehle} />
                     <ToggleGroupBar
                         label="Farbschema"
                         value={s.schema}

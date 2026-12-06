@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { ladefehler } from './fehler.mjs';
-import { ANSICHTEN, REGELN, SCHEMATA } from './regeln.mjs';
+import { ANSICHTEN, DICHTEN, REGELN, SCHEMATA } from './regeln.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -15,10 +15,11 @@ function axeQuelle() {
 }
 
 /** Läuft vor jedem Skript der Seite: setzt die Wahl wie eine Person und merkt sich, ob beim ersten Zeichnen dunkel galt. */
-function vorbereitung({ schema, ansicht }) {
+function vorbereitung({ schema, ansicht, dichte }) {
     try {
         localStorage.setItem('eduksx:farbschema', schema);
         if (ansicht) localStorage.setItem('eduksx:ansicht', ansicht);
+        if (dichte) localStorage.setItem('eduksx:dichte', dichte);
     } catch {
         /* ohne Speicher */
     }
@@ -158,67 +159,79 @@ export async function pruefen(adresse, ordner, fortschritt = () => {}, erlaubt =
     const axe = axeQuelle();
     const laeufe = [];
     const fotos = [];
-    const gesamt = ANSICHTEN.length * SCHEMATA.length + 1;
+    const gesamt = ANSICHTEN.length * SCHEMATA.length + DICHTEN.length + 1;
     let n = 0;
+    async function einLauf(ansicht, schema, dichte) {
+        n++;
+        fortschritt(`${ansicht.titel} · ${schema.titel}${dichte ? ` · ${dichte.titel}` : ''}`, n / gesamt);
+        const kontext = await browser.newContext({
+            viewport: { width: ansicht.breite, height: ansicht.hoehe },
+            isMobile: !!ansicht.mobil,
+            hasTouch: !!ansicht.mobil,
+            colorScheme: schema.wert,
+            locale: 'de-CH',
+            timezoneId: 'Europe/Zurich',
+            bypassCSP: true, // nur damit axe-core in die geprüfte Seite geladen werden kann
+        });
+        await kontext.addInitScript(vorbereitung, { schema: schema.wert, ansicht: ansicht.ansicht ?? null, dichte: dichte?.id ?? null });
+        await schuetzen(kontext, erlaubt);
+        const seite = await kontext.newPage();
+        const ursprung = new URL(adresse).origin;
+        const fremdeSchriften = new Set();
+        seite.on('request', (req) => {
+            const u = req.url();
+            if ((req.resourceType() === 'font' || /fonts\.(googleapis|gstatic)\.com|use\.typekit|fonts\.bunny/.test(u)) && !u.startsWith(ursprung)) {
+                fremdeSchriften.add(new URL(u).host);
+            }
+        });
+        const lauf = { ansicht: dichte ? `${ansicht.id}-${dichte.id}` : ansicht.id, schema: schema.id, ergebnisse: {}, fehler: null };
+        try {
+            await seite.goto(adresse, { waitUntil: 'networkidle', timeout: 30000 });
+            await seite.evaluate(() => document.fonts && document.fonts.ready);
+            lauf.ergebnisse = await seite.evaluate(imBrowser, { ansicht, schema: schema.wert });
+            if (dichte) {
+                const gesetzt = await seite.evaluate(() => document.documentElement.getAttribute('data-dichte'));
+                lauf.ergebnisse.dichte = { ok: gesetzt === dichte.id, detail: gesetzt === dichte.id ? `data-dichte="${gesetzt}"` : `eduksx:dichte=${dichte.id} gespeichert, data-dichte fehlt` };
+                await seite.keyboard.press('Control+k');
+                await seite.waitForTimeout(300);
+                const suche = await seite.evaluate(() => !!document.querySelector('dialog[open] [role="combobox"], [role="dialog"] [role="combobox"]'));
+                lauf.ergebnisse.suche = { ok: suche, detail: suche ? 'Ctrl+K öffnet die Suche' : 'Ctrl+K öffnet keine Suche (Kombinationsfeld im Dialog)' };
+                await seite.keyboard.press('Escape');
+            }
+            lauf.ergebnisse['schrift-fremd'] = { ok: fremdeSchriften.size === 0, detail: fremdeSchriften.size ? `Abrufe bei ${[...fremdeSchriften].join(', ')}` : 'nur eigene Schriften' };
+            const cookies = (await kontext.cookies()).map((c) => c.name).filter((c) => /appearance|farbschema|ansicht|view-width|theme/i.test(c));
+            if (cookies.length) lauf.ergebnisse.speicher = { ok: false, detail: `Cookie: ${cookies.join(', ')}` };
+            await seite.addScriptTag({ content: axe });
+            const axeErg = await seite.evaluate(async () => {
+                // eslint-disable-next-line no-undef
+                const res = await axe.run(document, { resultTypes: ['violations'] });
+                // Wortmarke = Logo: keine Kontrastanforderung (WCAG 1.4.3, KONZEPT-MARKE 5.1, #86)
+                const logo = (n) => n.target.some((t) => typeof t === 'string' && document.querySelector(t)?.closest('[data-wortmarke]'));
+                return res.violations
+                    .map((v) => ({ ...v, nodes: v.id === 'color-contrast' ? v.nodes.filter((n) => !logo(n)) : v.nodes }))
+                    .filter((v) => v.nodes.length)
+                    .map((v) => ({ id: v.id, impact: v.impact, hilfe: v.help, anzahl: v.nodes.length }));
+            });
+            const block = axeErg.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+            const rest = axeErg.filter((v) => !(v.impact === 'serious' || v.impact === 'critical'));
+            const fmt = (l) => l.map((v) => `${v.id} (${v.impact}, ${v.anzahl}×): ${v.hilfe}`).join('; ');
+            lauf.ergebnisse['axe-blockierend'] = { ok: block.length === 0, detail: block.length ? fmt(block) : 'keine' };
+            lauf.ergebnisse['axe-hinweise'] = { ok: rest.length === 0, detail: rest.length ? fmt(rest) : 'keine' };
+            const datei = `${lauf.ansicht}-${schema.id}.png`;
+            await seite.screenshot({ path: join(ordner, datei) });
+            fotos.push({ datei, ansicht: dichte ? `${ansicht.titel} · ${dichte.titel}` : ansicht.titel, schema: schema.titel });
+        } catch (e) {
+            lauf.fehler = ladefehler(e);
+        }
+        laeufe.push(lauf);
+        await kontext.close();
+    }
     try {
         for (const ansicht of ANSICHTEN) {
-            for (const schema of SCHEMATA) {
-                n++;
-                fortschritt(`${ansicht.titel} · ${schema.titel}`, n / gesamt);
-                const kontext = await browser.newContext({
-                    viewport: { width: ansicht.breite, height: ansicht.hoehe },
-                    isMobile: !!ansicht.mobil,
-                    hasTouch: !!ansicht.mobil,
-                    colorScheme: schema.wert,
-                    locale: 'de-CH',
-                    timezoneId: 'Europe/Zurich',
-                    bypassCSP: true, // nur damit axe-core in die geprüfte Seite geladen werden kann
-                });
-                await kontext.addInitScript(vorbereitung, { schema: schema.wert, ansicht: ansicht.ansicht ?? null });
-                await schuetzen(kontext, erlaubt);
-                const seite = await kontext.newPage();
-                const ursprung = new URL(adresse).origin;
-                const fremdeSchriften = new Set();
-                seite.on('request', (req) => {
-                    const u = req.url();
-                    if ((req.resourceType() === 'font' || /fonts\.(googleapis|gstatic)\.com|use\.typekit|fonts\.bunny/.test(u)) && !u.startsWith(ursprung)) {
-                        fremdeSchriften.add(new URL(u).host);
-                    }
-                });
-                const lauf = { ansicht: ansicht.id, schema: schema.id, ergebnisse: {}, fehler: null };
-                try {
-                    await seite.goto(adresse, { waitUntil: 'networkidle', timeout: 30000 });
-                    await seite.evaluate(() => document.fonts && document.fonts.ready);
-                    lauf.ergebnisse = await seite.evaluate(imBrowser, { ansicht, schema: schema.wert });
-                    lauf.ergebnisse['schrift-fremd'] = { ok: fremdeSchriften.size === 0, detail: fremdeSchriften.size ? `Abrufe bei ${[...fremdeSchriften].join(', ')}` : 'nur eigene Schriften' };
-                    const cookies = (await kontext.cookies()).map((c) => c.name).filter((c) => /appearance|farbschema|ansicht|view-width|theme/i.test(c));
-                    if (cookies.length) lauf.ergebnisse.speicher = { ok: false, detail: `Cookie: ${cookies.join(', ')}` };
-                    await seite.addScriptTag({ content: axe });
-                    const axeErg = await seite.evaluate(async () => {
-                        // eslint-disable-next-line no-undef
-                        const res = await axe.run(document, { resultTypes: ['violations'] });
-                        // Wortmarke = Logo: keine Kontrastanforderung (WCAG 1.4.3, KONZEPT-MARKE 5.1, #86)
-                        const logo = (n) => n.target.some((t) => typeof t === 'string' && document.querySelector(t)?.closest('[data-wortmarke]'));
-                        return res.violations
-                            .map((v) => ({ ...v, nodes: v.id === 'color-contrast' ? v.nodes.filter((n) => !logo(n)) : v.nodes }))
-                            .filter((v) => v.nodes.length)
-                            .map((v) => ({ id: v.id, impact: v.impact, hilfe: v.help, anzahl: v.nodes.length }));
-                    });
-                    const block = axeErg.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-                    const rest = axeErg.filter((v) => !(v.impact === 'serious' || v.impact === 'critical'));
-                    const fmt = (l) => l.map((v) => `${v.id} (${v.impact}, ${v.anzahl}×): ${v.hilfe}`).join('; ');
-                    lauf.ergebnisse['axe-blockierend'] = { ok: block.length === 0, detail: block.length ? fmt(block) : 'keine' };
-                    lauf.ergebnisse['axe-hinweise'] = { ok: rest.length === 0, detail: rest.length ? fmt(rest) : 'keine' };
-                    const datei = `${ansicht.id}-${schema.id}.png`;
-                    await seite.screenshot({ path: join(ordner, datei) });
-                    fotos.push({ datei, ansicht: ansicht.titel, schema: schema.titel });
-                } catch (e) {
-                    lauf.fehler = ladefehler(e);
-                }
-                laeufe.push(lauf);
-                await kontext.close();
-            }
+            for (const schema of SCHEMATA) await einLauf(ansicht, schema, null);
         }
+        const desktop = ANSICHTEN.find((a) => a.id === 'desktop-optimiert');
+        for (const dichte of DICHTEN) await einLauf(desktop, SCHEMATA[0], dichte);
         n++;
         fortschritt('Reflow 320 px', n / gesamt);
         const kontext = await browser.newContext({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true, locale: 'de-CH' });
