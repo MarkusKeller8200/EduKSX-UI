@@ -291,6 +291,17 @@ export const eduksxIcons = {
       { tag: "circle", role: "e", fill: true, attrs: {"cx": 18.5, "cy": 18.5, "r": 1.5} },
     ],
   },
+  "registry": {
+    name: "EduKSX-Registry",
+    meaning: "Blatt mit Register-Reitern: Klasseneinteilung, Schullaufbahn und Statistik",
+    elements: [
+      { tag: "rect", role: "base", fill: false, attrs: {"x": 4, "y": 3.5, "width": 13, "height": 17, "rx": 2} },
+      { tag: "path", role: "base", fill: false, attrs: {"d": "M7.5 8h6M7.5 11.5h6M7.5 15h4"} },
+      { tag: "rect", role: "k", fill: true, attrs: {"x": 17, "y": 5, "width": 3.5, "height": 3.5, "rx": 1} },
+      { tag: "rect", role: "sx", fill: true, attrs: {"x": 17, "y": 10, "width": 3.5, "height": 3.5, "rx": 1} },
+      { tag: "rect", role: "e", fill: true, attrs: {"x": 17, "y": 15, "width": 3.5, "height": 3.5, "rx": 1} },
+    ],
+  },
 } satisfies Record<string, EduksxIconDef>;
 
 export type EduksxIconName = keyof typeof eduksxIcons;
