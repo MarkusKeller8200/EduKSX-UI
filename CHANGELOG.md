@@ -14,6 +14,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   anhängen (HTTP 422; v0.3.0 und v0.5.0 haben darum kein Paket). Jetzt lädt `paket` das Paket bei jedem Push auf main
   als Artefakt `npm-paket` hoch, und `release` hängt es beim Anlegen an (`release_nach`, `[release_dateien]`).
   Module beziehen `@eduksx/ui` ab 0.5.1.
+- **Blueprint:** `.github/blueprint/release_checks.py` ergänzt (nötig mit `[release_dateien]`, sonst bricht `release` ab).
 
 ## [0.5.0] – 2026-12-06
 
