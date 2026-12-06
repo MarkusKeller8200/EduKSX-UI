@@ -127,12 +127,30 @@ eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe
 4. **Eigenständig:** Die Ansicht setzt keine EduKSX-Plattform voraus (kein Ident, Connect oder Leitstand); sie
    funktioniert in jedem Modul allein, auch in öffentlichen Modulen ohne EduKSX-Kontext (z. B. Registry).
 5. Fliesstext bleibt in jeder Ansicht auf Lesebreite (`max-w-prose`).
+6. **Zugänge für Externe** (z. B. Link mit Token für Lehrpersonen ohne Konto) haben dieselben Umschalter wie alle
+   anderen: Ansicht und Farbschema, ohne Einschränkung (Entscheid Markus 06.12.2026, #71).
 
 **Baustein (#19, #70):** `ViewWidthToggle` mit `useViewWidth()` (gespeichert als `eduksx:ansicht`, Vorgabe
 Darstellungsoptimiert; ein gespeichertes `narrow` gilt als `optimized`), `viewWidthClass(view, optimizedPage)` für den
 Seitenbereich (entspricht `pageWidthClass` im Glossary) bzw. `VIEW_WIDTH_CLASSES`; dazu `FullscreenButton`. In der
 Kopfzeile rechts, auf dem Handy ausgeblendet (`desk:`). Testseite: «ViewWidthToggle». Module, die eigene Hooks haben
 (Glossary, Registry), behalten sie, solange Stufen, Breiten und Regeln gleich sind.
+
+### 4.4 Farbschema hell / dunkel (BESCHLOSSEN 06.12.2026, #71, DS16: verbindlich für alle Module)
+
+Optionen nach DS8: **Hell**, **Dunkel**, **Wie System** (Vorgabe), Baustein `ColorSchemeToggle` mit `useColorScheme()`.
+Für alle Module verbindlich – Weg der Registry (AD20/AD21):
+
+1. **Nur `localStorage`** (`eduksx:farbschema`, feste Werte `light` / `dark` / `system`), **kein Cookie**, nicht im
+   Konto, ohne Personenbezug. Kein Server-Code nötig; läuft ohne EduKSX-Plattform.
+2. **Kein Aufblitzen:** Inline-Skript im `<head>` vor dem CSS (`colorSchemeInitScript()`), setzt `.dark` und
+   `color-scheme` vor dem ersten Zeichnen. Es liest weder `location` noch `location.hash`; bei Script-CSP mit Nonce.
+3. **PDFs und Ausdrucke bleiben immer hell**, unabhängig von der Wahl.
+4. **Zugänge für Externe** zeigen dieselben Umschalter (Farbschema und Ansicht) wie alle anderen.
+5. Farben nur über die Tokens von `@eduksx/ui` (Klasse `.dark`); Modul-eigene Dunkelfarben sind nicht erlaubt.
+
+Ablösung: EduKSX-Glossary speichert heute zusätzlich ein Cookie `appearance` und rendert `.dark` auf dem Server; es
+stellt auf diesen Weg um (Issue im Glossary).
 
 ## 5. Animation (#26, BESCHLOSSEN 22.11.2026)
 

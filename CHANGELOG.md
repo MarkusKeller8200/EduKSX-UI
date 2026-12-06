@@ -11,9 +11,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Ansicht verbindlich (#70, DS15):** Das Konzept der Seitenbreite aus EduKSX-Glossary (vier Stufen Mobil,
   Darstellungsoptimiert, Breit, Voll; darstellungsoptimierte Seiten bleiben schmal) ist für alle Module Pflicht
   (KONZEPT-TOKENS 4.3, Guideline §4).
+- **Farbschema verbindlich (#71, DS16):** nur `localStorage`, kein Cookie, Skript gegen Aufblitzen, PDFs immer hell;
+  Zugänge für Externe mit denselben Umschaltern (KONZEPT-TOKENS 4.4).
 
 ### Neu
 
+- `colorSchemeInitScript()`: Inline-Skript gegen das Aufblitzen beim Laden.
 - `viewWidthClass(view, optimizedPage)`: Breite des Seitenbereichs inkl. Regel für darstellungsoptimierte Seiten.
 - `useViewWidth()` liest einen gespeicherten Glossary-Wert `narrow` als `optimized`.
 
