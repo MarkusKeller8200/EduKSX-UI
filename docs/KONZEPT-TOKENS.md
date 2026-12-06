@@ -169,6 +169,13 @@ beiden Farbschemata.
    Umschalter-Leiste mit Rahmen, gewählte Option zusätzlich mit 2-px-Kontur.
 5. **Baustein:** `ContrastToggle` mit `useContrast()`, Symbol Lucide `Contrast`, in der Kopfzeile neben dem Farbschema.
 
+### 4.6 Dichte, Animationen, Transparenz, Fenster «Erscheinungsbild» (BESCHLOSSEN 06.12.2026, DS20–DS22)
+
+Weitere Schalter neben Farbschema, Ansicht und Kontrast: Dichte Kompakt / Normal / Komfortabel (`eduksx:dichte`,
+Kompakt nur ab `desk`), «Animationen reduzieren» (`eduksx:bewegung`, setzt `--duration-*` auf 0 ms wie
+`prefers-reduced-motion`) und «Transparenz deaktivieren» (`eduksx:transparenz`), gebündelt im Fenster
+«Erscheinungsbild». Regeln und Kombinationen: `KONZEPT-OBERFLAECHE.md` §2.
+
 ## 5. Animation (#26, BESCHLOSSEN 22.11.2026)
 
 | Token | Wert | Verwendung |
@@ -203,7 +210,7 @@ Geprüft mit Tailwind 4.3 (22.11.2026): `text-sm`, `p-4`, `rounded-md`, `shadow-
 | T1 | Grundgrösse Bedienung und Tabellen | 14 px, Fliesstext 16 px / 16 px überall | 14 px Bedienung, 16 px Fliesstext, 12 px nur Zusatzinfo | BESCHLOSSEN 22.11.2026 |
 | T2 | Titelstufen H1–H4 | wie Intranet 30/20/18/16 / gleichmässig 36/30/24/20 | wie Intranet: H1 30 (mobil 24), H2 20, H3 18, H4 16 | BESCHLOSSEN 22.11.2026 |
 | T3 | Variante `desk` für alle Module | ins Paket übernehmen / nur Standard-Breakpoints | übernehmen | BESCHLOSSEN 22.11.2026 |
-| T4 | Dichtere Darstellung für die Administration | – | mit den GUI-Profilen (Idee #23) | OFFEN |
+| T4 | Dichtere Darstellung für die Administration | – | GUI-Profile (DS12) plus Schalter Dichte (DS21, §4.6) | BESCHLOSSEN 06.12.2026 |
 
 ## 8. Abstimmung mit dem Glossary
 
