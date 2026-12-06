@@ -155,7 +155,7 @@ Für alle Module verbindlich – Weg der Registry (AD20/AD21):
 Ablösung: EduKSX-Glossary speichert heute zusätzlich ein Cookie `appearance` und rendert `.dark` auf dem Server; es
 stellt auf diesen Weg um (Issue im Glossary).
 
-### 4.5 Kontrastmodus (VORGESCHLAGEN 06.12.2026, DS19, Abnahme durch Markus)
+### 4.5 Kontrastmodus (BESCHLOSSEN 06.12.2026, DS19)
 
 Eigener Schalter neben Hell/Dunkel, wie im Prototyp EduKSX-Experience (GUI-EX). Er gilt in jedem Theme und in
 beiden Farbschemata.
