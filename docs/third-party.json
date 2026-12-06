@@ -71,7 +71,7 @@
       "id": "axe-core",
       "group": "entwicklung",
       "name": "axe-core",
-      "use": "Barrierefreiheitsprüfung in den Tests (DS7, #14); nicht im Paket enthalten",
+      "use": "Barrierefreiheitsprüfung in den Tests (DS7, #14) und im GUI-Tester (#82); nicht im Paket enthalten",
       "license": "MPL-2.0",
       "url": "https://github.com/dequelabs/axe-core"
     },
@@ -178,6 +178,38 @@
       "use": "Format von tokens/tokens.json",
       "license": "W3C Community Group",
       "url": "https://www.designtokens.org"
+    },
+    {
+      "id": "playwright",
+      "group": "entwicklung",
+      "name": "Playwright",
+      "use": "GUI-Tester (#82): Prüf-Browser Chromium, nur lokal bzw. DEV; nicht im Paket",
+      "license": "Apache-2.0",
+      "url": "https://playwright.dev"
+    },
+    {
+      "id": "cloudflare-containers",
+      "group": "entwicklung",
+      "name": "@cloudflare/containers",
+      "use": "GUI-Tester auf DEV (Cloudflare Containers), vorbereitet; nicht im Paket",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/cloudflare/containers"
+    },
+    {
+      "id": "wrangler",
+      "group": "entwicklung",
+      "name": "Wrangler",
+      "use": "Ausrollen des GUI-Testers auf DEV (Cloudflare), vorbereitet",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/cloudflare/workers-sdk"
+    },
+    {
+      "id": "playwright-docker",
+      "group": "entwicklung",
+      "name": "Playwright Docker-Abbild",
+      "use": "Basis des DEV-Abbilds des GUI-Testers (gui-tester/Dockerfile)",
+      "license": "Apache-2.0",
+      "url": "https://mcr.microsoft.com/en-us/artifact/mar/playwright"
     }
   ]
 }

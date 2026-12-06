@@ -32,6 +32,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Neu
 
+- **GUI-Tester (#82):** `gui-tester/` prüft Modul-Adressen und die Testseite gegen alle Regeln (automatisch in allen
+  Pflicht-Ansichten hell/dunkel, Rest von Hand), Bericht mit Bildschirmfotos und Issue-Entwurf; Start lokal mit
+  `start.ps1` / `start.sh`; DEV vorbereitet (Cloudflare Containers + Access, eigener Server mit Docker), nie PROD/TEST.
+
 - **Icon EduKSX-Registry (#75):** Blatt mit drei Register-Reitern, alle Varianten (SVG, PNG, maskable, ico), Bundle
   `registry`; Set jetzt 29 Icons.
 - **`StatCount`, `StatCountLegend` (#73, DS17):** Kleinzahlregel für Personen-Statistiken – «< 5» für 1–4, «–» für

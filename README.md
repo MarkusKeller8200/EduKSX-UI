@@ -55,6 +55,12 @@ Alle grafischen und UI-Entscheide sind auf der Testseite sichtbar und prüfbar �
 Pflicht-Ansichten Handy, Tablet und Desktop: **https://markuskeller8200.github.io/EduKSX-UI/** (nach Aktivierung von
 GitHub Pages). Lokal: `npm run site`. Aufbau und neue Bausteine ergänzen: [docs/TESTSEITE.md](docs/TESTSEITE.md).
 
+## GUI-Tester
+
+Prüft eine laufende Oberfläche (z. B. ein Modul auf `localhost`) oder die Testseite gegen alle Regeln, in allen
+Pflicht-Ansichten hell und dunkel: Windows `.\gui-tester\start.ps1`, sonst `./gui-tester/start.sh`. Nur lokal bzw.
+auf einem DEV-System, nie PROD oder TEST – siehe [`gui-tester/README.md`](gui-tester/README.md).
+
 ## Entwickeln
 
 ```bash
