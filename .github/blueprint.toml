@@ -61,8 +61,8 @@ nur_doku = false                  # reines Dokumentations-Repository: tests/test
 sichtbarkeit = "oeffentlich"
 standard_branch = "main"          # Workflows des Blueprints erwarten «main»
 beschreibung = "Design-System der EduKSX-Plattform: Design-Tokens (tokens.json, DTCG), Kontrastprüfung und React-Bausteine als npm-Paket @eduksx/ui für alle EduKSX-Module." # Text bei «About»
-webseite = ""
-themen = []                       # Topics, z. B. ["schule", "laravel"]
+webseite = "https://markuskeller8200.github.io/EduKSX-UI/"
+themen = ["eduksx", "design-system", "design-tokens", "react", "schule"] # Topics, z. B. ["schule", "laravel"]
 vorlage = false                   # als Template-Repository markieren
 issues = true
 projekte = true
@@ -378,6 +378,9 @@ recht = []                        # anwendbares Recht, z. B. ["IDG (Kanton Züri
 oeffentliches_organ = false       # Anwendung für ein öffentliches Organ (Schule, Gemeinde, Kanton, Bund)
 
 [betrieb]
+# Trennung von Entwicklung, Test und Produktion. [] = bewusst keine: @eduksx/ui ist ein npm-Paket ohne eigenen
+# Betrieb; ausgeliefert wird über Releases bzw. npm, die Testseite läuft auf GitHub Pages.
+umgebungen = []
 # Desktop: Kanäle statt Umgebungen – «entwicklung» (Developer Release: Artefakte aus main), «beta» (Vorabversion
 # X.Y.Z-beta.N, Pre-Release) und «stabil» (finale Version X.Y.Z)
 kanaele = ["entwicklung", "beta", "stabil"]
