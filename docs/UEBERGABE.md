@@ -70,8 +70,8 @@ GUI-Richtlinie (Designsystem) für die Produktsuite EduKSX, Paket `@eduksx/ui`.
 
 ### 4. Stand
 
-- Releases veröffentlicht: 0.1.0, 0.2.0, 0.2.1. **Meilenstein 0.3.0 geschlossen (10 Issues: #70–75, #77, #82, #86,
-  #89) – Release 0.3.0 noch nicht erstellt** (nächster Schritt: PR «Version 0.3.0», danach Markus «Publish»).
+- Releases veröffentlicht: 0.1.0, 0.2.0, 0.2.1, 0.3.0; 0.5.0 per PR «Version 0.5.0» (#103). Meilenstein 0.4.0 ohne
+  eigenes Release geschlossen (Entscheid Markus 06.12.2026), Inhalt geht in 0.5.0 auf.
 - **GUI-Tester** (`gui-tester/`, #82): prüft Modul-Adressen bzw. die Testseite gegen 35 Regeln in allen
   Pflicht-Ansichten hell/dunkel; Bericht + Issue-Entwurf; Start `.\gui-tester\start.ps1`. DEV vorbereitet
   (Cloudflare Containers + Access unter `ui-dev.markussx.ch` oder eigener Server per Docker), **Entscheid offen**,
@@ -84,10 +84,8 @@ GUI-Richtlinie (Designsystem) für die Produktsuite EduKSX, Paket `@eduksx/ui`.
 
 | Wo | Was |
 |---|---|
-| EduKSX-UI | Release 0.3.0 vorbereiten (PR «Version 0.3.0»), Markus klickt «Publish» |
-| EduKSX-UI | Dependabot-PR #68 «Bump the npm group» prüfen/mergen |
-| EduKSX-UI | KONZEPT-MARKE §6.1a «Logo 240 × 56» steht noch auf «Freigabe ausstehend», obwohl #59 geschlossen ist → auf BESCHLOSSEN setzen |
 | EduKSX-UI | DEV-System des GUI-Testers: Cloudflare oder eigener Server (Entscheid Markus) |
+| EduKSX-UI #104 | Glossary PR #625 und Registry PR #57 auf `@eduksx/ui` 0.5.0 nachziehen |
 | EduKSX-Glossary #622 | Farbschema ohne Cookie, `eduksx:ansicht`/`eduksx:farbschema` (DS16, #72) |
 | EduKSX-Registry #54 | Stufe «Breit», KLP-Zugang mit allen Umschaltern, Schlüssel `eduksx:ansicht` (DS15/16, #72) |
 | EduKSX-Registry #55 | Statistik mit `StatCount` (DS17), AD17-Schwelle 5 |

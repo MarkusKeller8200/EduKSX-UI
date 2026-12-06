@@ -6,10 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.5.0] – 2026-12-06
+
 ### Entfernt
 
 - **Theme «Hoher Kontrast»** (DS11): geht im Kontrastmodus auf (DS19, Entscheid Markus 06.12.2026). Mitgeliefert bleiben
-  EduKSX und Violett; der Kontrastmodus wirkt in jedem Theme. `data-theme="hoher-kontrast"` fällt auf den Standard zurück.
+  je Wortmarkenfarbe ein Theme (#105); der Kontrastmodus wirkt in jedem Theme. `data-theme="hoher-kontrast"` fällt auf den Standard zurück.
 
 ### Hinzugefügt
 
