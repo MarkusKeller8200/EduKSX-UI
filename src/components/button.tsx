@@ -8,7 +8,7 @@ import { Tooltip } from './tooltip';
  * `default` Hauptknopf · `secondary` Nebenknopf · `outline` Umriss · `ghost` Text · `destructive` Gefahr · `link`.
  */
 export type ButtonVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link';
-export type ButtonSize = 'sm' | 'default' | 'lg' | 'icon' | 'icon-sm';
+export type ButtonSize = 'sm' | 'default' | 'lg' | 'icon' | 'icon-sm' | 'icon-xs';
 
 /**
  * Zustände Normal, Hover, Fokus, Gedrückt, Deaktiviert (KONZEPT-MARKE 5.4) – nur über Tokens.
@@ -24,7 +24,7 @@ const BASE =
 
 export const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     default:
-        'bg-primary text-primary-foreground shadow-xs hover:bg-[color-mix(in_srgb,var(--primary)_85%,white)] active:bg-[color-mix(in_srgb,var(--primary)_90%,black)] aria-pressed:ring-2 aria-pressed:ring-foreground',
+        'bg-primary text-primary-foreground shadow-xs hover:bg-[color-mix(in_srgb,var(--primary)_85%,white)] active:bg-[color-mix(in_srgb,var(--primary)_90%,black)] aria-pressed:ring-1 aria-pressed:ring-foreground',
     secondary:
         'bg-secondary text-secondary-foreground shadow-xs hover:bg-[color-mix(in_srgb,var(--secondary)_92%,var(--secondary-foreground))] active:bg-[color-mix(in_srgb,var(--secondary)_85%,var(--secondary-foreground))]',
     outline:
@@ -42,7 +42,16 @@ export const BUTTON_SIZES: Record<ButtonSize, string> = {
     lg: 'h-10 px-6 text-base [&_svg:not([class*=size-])]:size-5',
     icon: 'size-9 [&_svg:not([class*=size-])]:size-4',
     'icon-sm': 'size-8 [&_svg:not([class*=size-])]:size-4',
+    /** nur in Umschalter-Gruppen (28 px in der 36 px hohen Leiste, über dem Mindestziel 24 px, WCAG 2.5.8) */
+    'icon-xs': 'size-7 [&_svg:not([class*=size-])]:size-4',
 };
+
+/**
+ * Leiste für Umschalter-Gruppen (`ViewWidthToggle`, `ColorSchemeToggle`): 36 px hoch wie `default`/`icon`, damit alle
+ * Bedienelemente einer Kopfzeile gleich hoch sind; die gewählte Option sitzt mit 4 px Abstand als Fläche in der Leiste
+ * (Knöpfe `icon-xs`).
+ */
+export const TOGGLE_GROUP_CLASSES = 'inline-flex h-9 items-center gap-0.5 rounded-md bg-muted p-1';
 
 /** Klassen eines Knopfs, z. B. für einen Link, der wie ein Knopf aussieht (`<a className={buttonClasses()}>`). */
 export function buttonClasses({ variant = 'default', size = 'default', className }: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {

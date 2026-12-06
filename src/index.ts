@@ -20,7 +20,7 @@ export { formatSchoolYear, schoolYearOf, parseSchoolYear, SCHOOL_YEAR_CUTOFF_DEF
 export type { SchoolYearStyle, SchoolYearCutoff } from './lib/school-year';
 export { cn } from './lib/cn';
 // Grundbausteine (#27, docs/KONZEPT-BAUSTEINE.md)
-export { Button, IconButton, buttonClasses, BUTTON_VARIANTS, BUTTON_SIZES } from './components/button';
+export { Button, IconButton, buttonClasses, BUTTON_VARIANTS, BUTTON_SIZES, TOGGLE_GROUP_CLASSES } from './components/button';
 export type { ButtonProps, IconButtonProps, ButtonVariant, ButtonSize } from './components/button';
 export { Tooltip } from './components/tooltip';
 export type { TooltipProps } from './components/tooltip';

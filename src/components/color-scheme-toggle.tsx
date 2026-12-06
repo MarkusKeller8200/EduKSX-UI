@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { cn } from '../lib/cn';
-import { IconButton } from './button';
+import { IconButton, TOGGLE_GROUP_CLASSES } from './button';
 import { MoonSymbol, SunMoonSymbol, SunSymbol } from './symbols';
 
 /** Farbschema der Person: hell, dunkel oder wie das Betriebssystem (Vorgabe). */
@@ -101,7 +101,7 @@ const ICONS: Record<ColorScheme, typeof SunSymbol> = { light: SunSymbol, dark: M
  */
 export function ColorSchemeToggle({ value, onChange, label = 'Farbschema', tooltipSide = 'bottom', className }: ColorSchemeToggleProps) {
     return (
-        <div role="group" aria-label={label} className={cn('inline-flex gap-0.5 rounded-md border border-border bg-background p-0.5', className)}>
+        <div role="group" aria-label={label} className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {COLOR_SCHEMES.map((s) => {
                 const Icon = ICONS[s];
                 const active = s === value;
@@ -111,7 +111,7 @@ export function ColorSchemeToggle({ value, onChange, label = 'Farbschema', toolt
                         label={COLOR_SCHEME_LABELS[s]}
                         icon={<Icon />}
                         pressed={active}
-                        size="icon-sm"
+                        size="icon-xs"
                         variant={active ? 'default' : 'ghost'}
                         tooltipSide={tooltipSide}
                         onClick={() => onChange(s)}
