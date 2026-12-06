@@ -84,8 +84,6 @@ GUI-Richtlinie (Designsystem) für die Produktsuite EduKSX, Paket `@eduksx/ui`.
 
 | Wo | Was |
 |---|---|
-| EduKSX-UI | Dependabot-PR #68 «Bump the npm group» prüfen/mergen |
-| EduKSX-UI | KONZEPT-MARKE §6.1a «Logo 240 × 56» steht noch auf «Freigabe ausstehend», obwohl #59 geschlossen ist → auf BESCHLOSSEN setzen |
 | EduKSX-UI | DEV-System des GUI-Testers: Cloudflare oder eigener Server (Entscheid Markus) |
 | EduKSX-UI #104 | Glossary PR #625 und Registry PR #57 auf `@eduksx/ui` 0.5.0 nachziehen |
 | EduKSX-Glossary #622 | Farbschema ohne Cookie, `eduksx:ansicht`/`eduksx:farbschema` (DS16, #72) |
