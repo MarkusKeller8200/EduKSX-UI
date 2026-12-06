@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { berichtSchreiben, issueLink, zaehlen } from './lib/bericht.mjs';
+import { fuerOberflaeche, Hinweis } from './lib/fehler.mjs';
 import { katalog } from './lib/regeln.mjs';
 import { umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
 
@@ -77,9 +78,13 @@ async function lesenJson(req) {
     let roh = '';
     for await (const teil of req) {
         roh += teil;
-        if (roh.length > 64_000) throw new Error('Anfrage zu gross.');
+        if (roh.length > 64_000) throw new Hinweis('Anfrage zu gross.');
     }
-    return JSON.parse(roh || '{}');
+    try {
+        return JSON.parse(roh || '{}');
+    } catch {
+        throw new Hinweis('Anfrage ist kein gültiges JSON.');
+    }
 }
 
 /** Eine Prüfung zur Zeit; Stand für die Oberfläche. */
@@ -120,18 +125,21 @@ async function pruefungStarten(adresse) {
         berichtSchreiben(ordner, bericht);
         Object.assign(auftrag, { status: 'fertig', anteil: 1, schritt: 'Fertig' });
     } catch (e) {
-        const meldung = String(e.message || e);
+        const chromiumFehlt = /Executable doesn't exist|playwright install/i.test(String(e?.message ?? ''));
+        if (!chromiumFehlt) console.error(e);
         Object.assign(auftrag, {
             status: 'fehler',
-            fehler: /Executable doesn't exist|playwright/i.test(meldung) ? 'Chromium fehlt: im Ordner gui-tester «npx playwright install chromium» ausführen (das Startskript macht das).' : meldung.split('\n')[0],
+            fehler: chromiumFehlt
+                ? 'Chromium fehlt: im Ordner gui-tester «npx playwright install chromium» ausführen (das Startskript macht das).'
+                : 'Prüfung abgebrochen. Details im Fenster des GUI-Testers.',
         });
     }
 }
 
 function berichtLaden(id) {
-    if (!/^[\w.-]+$/.test(id)) throw new Error('Ungültige Kennung.');
+    if (!/^[\w.-]+$/.test(id)) throw new Hinweis('Ungültige Kennung.');
     const datei = join(BERICHTE, id, 'bericht.json');
-    if (!existsSync(datei)) throw new Error('Bericht nicht gefunden.');
+    if (!existsSync(datei)) throw new Hinweis('Bericht nicht gefunden.');
     return JSON.parse(readFileSync(datei, 'utf8'));
 }
 
@@ -168,7 +176,7 @@ const server = createServer(async (req, res) => {
         if (req.method === 'GET' || req.method === 'HEAD') return statisch(req, res, pfad);
         return senden(res, 405, { fehler: 'Methode nicht erlaubt.' });
     } catch (e) {
-        return senden(res, 400, { fehler: String(e.message || e) });
+        return senden(res, e instanceof Hinweis ? 400 : 500, { fehler: fuerOberflaeche(e) });
     }
 });
 
