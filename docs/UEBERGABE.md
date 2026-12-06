@@ -70,7 +70,7 @@ GUI-Richtlinie (Designsystem) für die Produktsuite EduKSX, Paket `@eduksx/ui`.
 
 ### 4. Stand
 
-- Releases veröffentlicht: 0.1.0, 0.2.0, 0.2.1, 0.3.0; 0.5.0 per PR «Version 0.5.0» (#103). Meilenstein 0.4.0 ohne
+- Releases veröffentlicht: 0.1.0, 0.2.0, 0.2.1, 0.3.0; 0.5.0 (ohne npm-Paket), 0.5.1 mit Paket am Release. Meilenstein 0.4.0 ohne
   eigenes Release geschlossen (Entscheid Markus 06.12.2026), Inhalt geht in 0.5.0 auf.
 - **GUI-Tester** (`gui-tester/`, #82): prüft Modul-Adressen bzw. die Testseite gegen 35 Regeln in allen
   Pflicht-Ansichten hell/dunkel; Bericht + Issue-Entwurf; Start `.\gui-tester\start.ps1`. DEV vorbereitet
