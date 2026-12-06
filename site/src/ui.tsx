@@ -94,7 +94,7 @@ export function Code({ children }: { children: ReactNode }) {
 /** Tabelle in eigenem Scrollbereich (WCAG 1.4.10: nur Tabellen dürfen waagrecht scrollen). */
 export function Table({ head, children, caption }: { head: ReactNode[]; children: ReactNode; caption?: string }) {
     return (
-        <div className="overflow-x-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label={caption}>
+        <div className="relative overflow-x-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label={caption}>
             <table className="w-full border-collapse text-sm">
                 {caption && <caption className="sr-only">{caption}</caption>}
                 <thead className="bg-muted text-left">

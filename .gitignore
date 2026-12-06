@@ -6,3 +6,8 @@ dist-site/
 # Screenshots lokaler Prüfungen
 /*.png
 __pycache__/
+
+# GUI-Tester: Berichte und Abhängigkeiten
+gui-tester/berichte/
+gui-tester/node_modules/
+gui-tester/deploy/cloudflare/node_modules/

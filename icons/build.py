@@ -356,11 +356,28 @@ EXTRA_AI = {
 }
 
 
+# EduKSX-Registry (#75, Motiv B «Ordner mit Reitern», gewählt von Markus 06.12.2026)
+EXTRA_REGISTRY = {
+    "eduksx-registry": {
+        "name": "EduKSX-Registry",
+        "meaning": "Blatt mit Register-Reitern: Klasseneinteilung, Schullaufbahn und Statistik",
+        "els": [
+            ("rect", "base", dict(x=4, y=3.5, width=13, height=17, rx=2), "s"),
+            ("path", "base", dict(d="M7.5 8h6M7.5 11.5h6M7.5 15h4"), "s"),
+            ("rect", "k", dict(x=17, y=5, width=3.5, height=3.5, rx=1), "f"),
+            ("rect", "sx", dict(x=17, y=10, width=3.5, height=3.5, rx=1), "f"),
+            ("rect", "e", dict(x=17, y=15, width=3.5, height=3.5, rx=1), "f"),
+        ],
+    },
+}
+
+
 ICONS.update(EXTRA)
 ICONS.update(EXTRA_FLOW)
 ICONS.update(EXTRA_PLANNER)
 ICONS.update(EXTRA_NEU)
 ICONS.update(EXTRA_AI)
+ICONS.update(EXTRA_REGISTRY)
 DRAFTS = {}  # neue Entwürfe hier eintragen; erscheinen nicht in EduksxIcon
 
 

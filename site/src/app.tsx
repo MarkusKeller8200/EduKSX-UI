@@ -32,7 +32,7 @@ function PreviewBar() {
     const s = useSettings();
     const device = s.ansicht === 'handy' || s.ansicht === 'tablet';
     return (
-        <div className="sticky top-0 z-40 border-b border-border bg-sidebar text-sidebar-foreground">
+        <header className="sticky top-0 z-40 border-b border-border bg-sidebar text-sidebar-foreground">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2">
                 <a href="#/uebersicht" className="mr-auto flex items-baseline gap-2 rounded-md">
                     <BrandWordmark suffix="UI" className="text-lg" />
@@ -117,7 +117,7 @@ function PreviewBar() {
                     Vergleich: Die Seite bleibt hell, jedes Beispiel erscheint hell und dunkel nebeneinander.
                 </p>
             )}
-        </div>
+        </header>
     );
 }
 
@@ -245,7 +245,7 @@ function Content() {
 
     return (
         <div className={cn('mx-auto w-full', width)}>
-            <div className="flex items-center gap-2 border-b border-border px-4 py-2 lg:hidden">
+            <nav aria-label="Seiten (Handy)" className="flex items-center gap-2 border-b border-border px-4 py-2 lg:hidden">
                 <button
                     type="button"
                     aria-expanded={menuOpen}
@@ -257,7 +257,7 @@ function Content() {
                     Inhalt
                 </button>
                 <span className="truncate text-sm text-muted-foreground">{entry?.title ?? 'Übersicht'}</span>
-            </div>
+            </nav>
             {menuOpen && (
                 <div id="testseite-nav" className="border-b border-border bg-sidebar p-4 lg:hidden">
                     <Nav route={route} onPick={() => setMenuOpen(false)} />
@@ -281,7 +281,7 @@ function Content() {
                         <Uebersicht />
                     )}
                     <footer className="border-t border-border pt-4 text-xs text-muted-foreground">
-                        <a href={REPO} className="underline-offset-2 hover:underline">
+                        <a href={REPO} className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">
                             @eduksx/ui {pkg.version}
                         </a>{' '}
                         · Developed by <BrandWordmark brand="developer" />

@@ -1,0 +1,74 @@
+import { colorSchemeInitScript } from '../src';
+// @ts-expect-error – .mjs ohne Typen
+import { ANSICHTEN, BEREICHE, REGELN } from '../gui-tester/lib/regeln.mjs';
+// @ts-expect-error – .mjs ohne Typen
+import { umgebungPruefen, zielErlaubt } from '../gui-tester/lib/umgebung.mjs';
+// @ts-expect-error – .mjs ohne Typen
+import { esc, issueLink, zaehlen } from '../gui-tester/lib/bericht.mjs';
+// @ts-expect-error – .mjs ohne Typen
+import { Hinweis, fuerOberflaeche, ladefehler } from '../gui-tester/lib/fehler.mjs';
+
+type Regel = { id: string; bereich: string; art: string; schwere: string; titel: string; quelle: string };
+
+describe('GUI-Tester (#82)', () => {
+    it('Regelkatalog: eindeutige Kennungen, Bereich, Prüfart, Quelle', () => {
+        const ids = (REGELN as Regel[]).map((r) => r.id);
+        expect(new Set(ids).size).toBe(ids.length);
+        for (const r of REGELN as Regel[]) {
+            expect(Object.keys(BEREICHE), r.id).toContain(r.bereich);
+            expect(['auto', 'hand'], r.id).toContain(r.art);
+            expect(['fehler', 'warnung'], r.id).toContain(r.schwere);
+            expect(r.quelle.length, r.id).toBeGreaterThan(3);
+        }
+        expect(ANSICHTEN.map((a: { id: string }) => a.id)).toEqual(['handy-hoch', 'handy-quer', 'tablet-hoch', 'tablet-quer', 'desktop-optimiert', 'desktop-breit', 'desktop-voll']);
+    });
+
+    it('startet nur lokal oder auf DEV, nie PROD oder TEST', () => {
+        expect(umgebungPruefen({})).toBe('local');
+        expect(umgebungPruefen({ GUI_TESTER_ENV: 'dev', GUI_TESTER_PUBLIC_HOST: 'ui-dev.markussx.ch' })).toBe('dev');
+        for (const env of ['prod', 'production', 'test', 'staging', '']) {
+            expect(() => umgebungPruefen({ GUI_TESTER_ENV: env || 'x' })).toThrow();
+        }
+        expect(() => umgebungPruefen({ GUI_TESTER_ENV: 'dev' })).toThrow(/PUBLIC_HOST/);
+        expect(() => umgebungPruefen({ GUI_TESTER_ENV: 'dev', GUI_TESTER_PUBLIC_HOST: 'ui.markussx.ch' })).toThrow(/kein DEV-Host/);
+        expect(() => umgebungPruefen({ GUI_TESTER_ENV: 'dev', GUI_TESTER_PUBLIC_HOST: 'ui-dev.test.markussx.ch' })).toThrow();
+    });
+
+    it('prüft nur erlaubte Ziele (kein Sprungbrett)', () => {
+        expect(zielErlaubt('http://localhost:8000/', 'local', {}).ok).toBe(true);
+        expect(zielErlaubt('http://glossary.localhost/', 'local', {}).ok).toBe(true);
+        expect(zielErlaubt('https://example.com/', 'local', {}).ok).toBe(false);
+        expect(zielErlaubt('http://localhost:8000/', 'dev', {}).ok).toBe(false);
+        expect(zielErlaubt('https://glossary-dev.markussx.ch/', 'dev', { GUI_TESTER_ZIELE: 'glossary-dev.markussx.ch' }).ok).toBe(true);
+        expect(zielErlaubt('https://glossary.markussx.ch/', 'dev', { GUI_TESTER_ZIELE: 'glossary-dev.markussx.ch' }).ok).toBe(false);
+        expect(zielErlaubt('https://glossary-prod.markussx.ch/', 'local', { GUI_TESTER_ZIELE: 'glossary-prod.markussx.ch' }).ok).toBe(false);
+        expect(zielErlaubt('file:///etc/passwd', 'local', {}).ok).toBe(false);
+        expect(zielErlaubt('http://user:pw@localhost/', 'local', {}).ok).toBe(false);
+    });
+
+    it('Bericht maskiert Texte und baut einen Issue-Link nur für «Owner/Repo»', () => {
+        expect(esc('<img onerror=x>"')).toBe('&lt;img onerror=x&gt;&quot;');
+        const ergebnisse = { sprache: { status: 'fehler', funde: [{ ansicht: 'handy-hoch', schema: 'hell', detail: 'lang fehlt' }] } };
+        const bericht = { id: 'x', adresse: 'http://localhost:8000/', zeit: 'jetzt', ergebnisse, hand: { tastatur: false }, zaehler: zaehlen(ergebnisse, { tastatur: false }) };
+        const link = issueLink(bericht, 'MarkusKeller8200/EduKSX-UI');
+        expect(link).toMatch(/^https:\/\/github\.com\/MarkusKeller8200\/EduKSX-UI\/issues\/new\?title=/);
+        expect(decodeURIComponent(link)).toContain('- [ ] Seitensprache gesetzt');
+        expect(() => issueLink(bericht, 'https://evil.example/x')).toThrow();
+    });
+
+    it('Oberfläche nutzt dasselbe Skript gegen Aufblitzen wie @eduksx/ui', () => {
+        const roh = Object.values(import.meta.glob('../gui-tester/public/farbschema-init.js', { query: '?raw', import: 'default', eager: true }))[0] as string;
+        const datei = roh.split('\n').filter((z: string) => z && !z.startsWith('//')).join('');
+        expect(datei).toBe(colorSchemeInitScript());
+    });
+
+    it('gibt nach aussen nur feste Meldungen weiter, nie Stack oder Pfade (#89)', () => {
+        const still = vi.spyOn(console, 'error').mockImplementation(() => {});
+        expect(fuerOberflaeche(new Hinweis('Bericht nicht gefunden.'))).toBe('Bericht nicht gefunden.');
+        const technisch = new Error("ENOENT: no such file or directory, open '/home/x/berichte/a/bericht.json'");
+        expect(fuerOberflaeche(technisch)).not.toMatch(/ENOENT|\/home/);
+        expect(ladefehler(new Error('page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:9/\nCall log: …'))).toMatch(/Verbindung abgelehnt/);
+        expect(ladefehler(new Error('at Object.<anonymous> (/app/x.js:1:1)'))).not.toMatch(/\/app/);
+        still.mockRestore();
+    });
+});

@@ -16,6 +16,8 @@ export type { AppHeaderProps } from './components/app-header';
 export { HistoryList, ACTION_LABELS } from './components/history-list';
 export type { HistoryEntry, HistoryListProps } from './components/history-list';
 export { formatDateTime } from './lib/format';
+export { formatSchoolYear, schoolYearOf, parseSchoolYear, SCHOOL_YEAR_CUTOFF_DEFAULT } from './lib/school-year';
+export type { SchoolYearStyle, SchoolYearCutoff } from './lib/school-year';
 export { cn } from './lib/cn';
 // Grundbausteine (#27, docs/KONZEPT-BAUSTEINE.md)
 export { Button, IconButton, buttonClasses, BUTTON_VARIANTS, BUTTON_SIZES } from './components/button';
@@ -29,8 +31,10 @@ export type { TableProps, TableRowProps, TableHeadProps, TableCellProps, SortDir
 export { Dialog, AlertDialog } from './components/dialog';
 export type { DialogProps, AlertDialogProps } from './components/dialog';
 export { Alert, ALERT_LABELS } from './components/alert';
+export { StatCount, StatCountLegend, STAT_THRESHOLD_DEFAULT } from './components/stat-count';
+export type { StatValue, StatCountProps, StatCountLegendProps } from './components/stat-count';
 export type { AlertProps, AlertVariant } from './components/alert';
-export { ColorSchemeToggle, useColorScheme, resolveDark, COLOR_SCHEMES, COLOR_SCHEME_LABELS, COLOR_SCHEME_STORAGE_KEY } from './components/color-scheme-toggle';
+export { ColorSchemeToggle, useColorScheme, resolveDark, COLOR_SCHEMES, COLOR_SCHEME_LABELS, COLOR_SCHEME_STORAGE_KEY, colorSchemeInitScript } from './components/color-scheme-toggle';
 export type { ColorScheme, ColorSchemeToggleProps } from './components/color-scheme-toggle';
-export { ViewWidthToggle, FullscreenButton, useViewWidth, VIEW_WIDTHS, VIEW_WIDTH_LABELS, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY } from './components/view-width-toggle';
+export { ViewWidthToggle, FullscreenButton, useViewWidth, VIEW_WIDTHS, VIEW_WIDTH_LABELS, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, viewWidthClass } from './components/view-width-toggle';
 export type { ViewWidth, ViewWidthToggleProps, FullscreenButtonProps } from './components/view-width-toggle';

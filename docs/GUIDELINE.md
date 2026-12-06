@@ -62,9 +62,10 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 | Löschen, Unumkehrbares bestätigen | `AlertDialog` (Rückfrage) | Browser-`confirm()` |
 | Kurze Rückmeldung nach einer Aktion | `Alert` mit `announce` (Toast folgt später) | Meldung, die nach Sekunden verschwindet, ohne Alternative |
 | Daten in Zeilen und Spalten | `Table` | Tabelle für Layout |
+| Fallzahlen von Personen in Statistiken | `StatCount` mit `StatCountLegend` (Pflicht, DS17) | rohe Kleinzahlen im Browser; eigene Darstellung von «< 5» |
 | Änderungen eines Eintrags | `HistoryList` (Verlauf) | eigene Verlaufsansicht |
 | Kopfzeile | `AppHeader` mit `ModuleSwitcher` | eigene Kopfzeile je Modul |
-| Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8) | Umschalter nur in den Einstellungen |
+| Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |
 | Seitenbreite, Vollbild | `ViewWidthToggle`, `FullscreenButton` (Pflicht auf dem Desktop, DS9) | feste Seitenbreite |
 
 - **Knopf-Reihenfolge:** Hauptaktion zuletzt (rechts), «Abbrechen» davor als `outline`. Auf dem Handy untereinander,
@@ -77,8 +78,11 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 
 - **Kopfzeile** auf allen Seiten gleich, von links: Wortmarke des Moduls (oder Logo der Instanz, M3), danach rechts
   Suche, Ansicht, Farbschema, Modulwechsel, Person. Auf dem Handy bricht sie um; die Ansicht entfällt dort.
-- **Seitenbreite:** Inhalt zentriert in der gewählten Ansicht (`VIEW_WIDTH_CLASSES`): Darstellungsoptimiert 1152 px
-  (Vorgabe), Breit 1536 px, Voll. Detailseiten, Konto, Anmeldung und Formulare bleiben immer bei 1152 px.
+  Zugänge für Externe haben dieselben Umschalter für Ansicht und Farbschema (#71). PDFs bleiben immer hell.
+- **Seitenbreite (verbindlich, DS15, #70):** vier Stufen wie in EduKSX-Glossary – Mobil 384 px, Darstellungsoptimiert
+  1152 px (Vorgabe), Breit 1536 px, Voll. Inhalt zentriert (`viewWidthClass`). Detailseiten, Konto, Anmeldung und
+  Formulare bleiben bei Breit und Voll auf 1152 px. Gilt für alle Module, auch ohne EduKSX-Plattform
+  (KONZEPT-TOKENS 4.3).
 - **Lesebreite:** Fliesstext höchstens `max-w-prose` (65 Zeichen); Tabellen, Listen und Kacheln dürfen breiter sein.
 - **Raster 4 px.** Abstände: innerhalb eines Bausteins `gap-1`/`gap-2`, zwischen Bausteinen `gap-4`, in Karten
   `p-4`/`p-6`, **zwischen Abschnitten** `gap-6`/`gap-8` (bzw. `space-y-8`). Seitenrand auf dem Handy `p-4`, ab
@@ -142,6 +146,54 @@ erlaubt nur, die Dichte und die Auswahl der Bausteine anzupassen.
   Termine oder Funktionsversprechen.
 - **Übersetzung:** Im Code stehen deutsche Texte; übersetzt werden auch Tooltips, Platzhalter, `aria-label` und `alt`.
   Daten (Namen, Titel, Inhalte) werden nicht übersetzt und mit `translate="no"` geschützt.
+
+### 6.1 Schuljahr (BESCHLOSSEN 06.12.2026, #74, DS18: verbindlich für alle Module mit Schuljahren)
+
+| Form | Schreibweise | Verwendung |
+| --- | --- | --- |
+| kurz | **SJ 27/28** | Tabellen, Namen, Knöpfe, Filter (z. B. «Einschulung SJ 27/28») |
+| lang | **Schuljahr 2027/28** | Titel, Fliesstext, Dokumente, PDFs |
+
+Nicht: «27/28», «SJ 2027/28», «2027–2028», «Schuljahr 27/28». Zwischen «SJ» bzw. «Schuljahr» und der Zahl steht ein
+geschütztes Leerzeichen.
+
+- **Speichern:** nur das **Startjahr** als ganze Zahl (`2027` für 2027/28), nie Text.
+- **Stichtag** (ab wann ein Datum zum neuen Schuljahr gehört): **je Modul einstellbar, Vorgabe 1. August**. Der Admin
+  entscheidet **einmalig je Modul**, woher er kommt: aus der eigenen Einstellung oder – wenn vorhanden – aus einem
+  zentralen Modul mit Schuljahresdaten (holen oder abgleichen; bei Abweichung zeigt das Modul sie dem Admin an).
+  Ohne zentrales Modul gilt die eigene Einstellung; die Regel setzt keine EduKSX-Plattform voraus.
+- **TypeScript:** `formatSchoolYear(start, 'kurz' | 'lang')`, `schoolYearOf(datum, stichtag)`,
+  `parseSchoolYear(text)` aus `@eduksx/ui`.
+- **PHP (Muster, kein eigenes Paket):** in PHP-Modulen gleich umsetzen und mit denselben Testfällen prüfen:
+
+```php
+/** Schuljahr nach EduKSX-UI Guideline §6.1 (DS18). */
+final class SchoolYear
+{
+    public static function format(int $start, string $style = 'kurz'): string
+    {
+        $two = fn (int $n): string => str_pad((string) ($n % 100), 2, '0', STR_PAD_LEFT);
+
+        return $style === 'lang'
+            ? "Schuljahr\u{00A0}{$start}/".$two($start + 1)
+            : "SJ\u{00A0}".$two($start).'/'.$two($start + 1);
+    }
+
+    /** Startjahr zu einem Datum; Stichtag aus der Einstellung des Moduls (Vorgabe 1. August). */
+    public static function of(\DateTimeInterface $date, int $month = 8, int $day = 1): int
+    {
+        $local = \DateTimeImmutable::createFromInterface($date)->setTimezone(new \DateTimeZone('Europe/Zurich'));
+        $y = (int) $local->format('Y');
+        $after = (int) $local->format('n') > $month
+            || ((int) $local->format('n') === $month && (int) $local->format('j') >= $day);
+
+        return $after ? $y : $y - 1;
+    }
+}
+```
+
+Testfälle (TS und PHP): 2027 → «SJ 27/28» / «Schuljahr 2027/28»; 2099 → «SJ 99/00»; 31.07.2027 → 2026; 01.08.2027 →
+2027; 15.01.2028 → 2027; Stichtag 16.08.: 10.08.2027 → 2026, 16.08.2027 → 2027.
 
 ## 7. Prüfen vor dem Merge
 

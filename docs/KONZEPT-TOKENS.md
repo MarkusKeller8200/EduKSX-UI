@@ -16,7 +16,7 @@ gemeinsame Skalen für Schrift, Abstände, Radien, Schatten, Breakpoints und Ani
 Werte, damit bestehende Seiten unverändert bleiben und der Umstieg auf `@eduksx/ui` nichts verschiebt.
 
 **Nichtziele:** Schriftdateien (Module hosten Inter und JetBrains Mono selbst, M6); eine dichtere Variante für die
-Administration (gehört zu den GUI-Profilen, Idee #23); der Umschalter der Ansichten (Idee #19).
+Administration (gehört zu den GUI-Profilen, Idee #23); der Umschalter der Ansichten (Idee #19; Regel siehe 4.3).
 
 ## 2. Schrift (#25)
 
@@ -101,22 +101,59 @@ Desktop-Bedienung (Navigation, Seitenleiste) `desk:` statt `sm:` verwenden; `sm:
 }
 ```
 
-### 4.3 Seitenbreiten (EMPFOHLEN, aus Glossary DEC-023; Pflicht-Ansichten folgen mit Idee #19)
+### 4.3 Seitenbreiten – Ansicht (BESCHLOSSEN 06.12.2026, #70, DS15: verbindlich für alle Module)
 
-| Ansicht | Token | Breite | Tailwind |
-| --- | --- | --- | --- |
-| Mobil | `container.page-mobile` | 384 px | `max-w-page-mobile` |
-| Darstellungsoptimiert (Standard) | `container.page-optimized` | 1152 px | `max-w-page-optimized` |
-| Breit | `container.page-wide` | 1536 px | `max-w-page-wide` |
-| Voll | – | ganze Fensterbreite | `max-w-none` |
-| Lesebreite | `container.prose` | 65 Zeichen | `max-w-prose` |
+Alle EduKSX-Module übernehmen das Konzept der Ansicht aus **EduKSX-Glossary** (DEC-023, #76, #144): **vier Stufen**,
+gleiche Breiten, gleiche Regel für darstellungsoptimierte Seiten. Weniger Stufen oder andere Breiten sind nicht erlaubt;
+eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe), nicht nur im Modul.
 
-Darstellungsoptimierte Seiten (Detailseite, Konto, Anmeldung, Formulare) bleiben auch bei «Breit» und «Voll» auf
-1152 px und zentriert.
+| Ansicht | Schlüssel | Token | Breite | Tailwind |
+| --- | --- | --- | --- | --- |
+| Mobil | `mobile` | `container.page-mobile` | 384 px | `max-w-page-mobile` |
+| Darstellungsoptimiert (**Vorgabe**) | `optimized` (Glossary: `narrow`) | `container.page-optimized` | 1152 px | `max-w-page-optimized` |
+| Breit | `wide` | `container.page-wide` | 1536 px | `max-w-page-wide` |
+| Voll | `full` | – | ganze Fensterbreite | `max-w-none` |
+| Lesebreite | – | `container.prose` | 65 Zeichen | `max-w-prose` |
 
-**Baustein (#19):** `ViewWidthToggle` mit `useViewWidth()` (gespeichert als `eduksx:ansicht`, Vorgabe
-Darstellungsoptimiert) und `VIEW_WIDTH_CLASSES` für die Breite des Seitenbereichs; dazu `FullscreenButton`. In der
-Kopfzeile rechts, auf dem Handy ausgeblendet (`desk:`). Testseite: «ViewWidthToggle».
+**Pflicht in jedem Modul:**
+
+1. Alle vier Stufen werden angeboten, Vorgabe «Darstellungsoptimiert». «Mobil» darf auf dem Handy entfallen (dort ist
+   die Seite ohnehin schmal); auf dem Desktop sind alle vier und der Vollbild-Knopf Pflicht (DS9).
+2. **Darstellungsoptimierte Seiten** (Detailseite, Konto, Anmeldung, Formulare, Formulare der Administration) bleiben bei
+   «Breit» und «Voll» auf 1152 px und zentriert; Listen und Tabellen nutzen die gewählte Breite. Welche Seiten das
+   sind, legt das Modul in seinem Konzept fest.
+3. Die Wahl gilt für Website und Administration gemeinsam und wird **nur im Browser** gespeichert (`localStorage`, feste
+   Werte, ohne Personenbezug, kein Cookie, nicht im Konto). **Gleicher Speicher in allen Modulen (#72):** Schlüssel
+   `eduksx:ansicht` mit den Werten `mobile` / `optimized` / `wide` / `full`; ein bisheriger Modul-Schlüssel
+   (Glossary `view-width`, Registry `registry:ansicht`) wird beim ersten Laden einmalig übernommen und danach gelöscht.
+4. **Eigenständig:** Die Ansicht setzt keine EduKSX-Plattform voraus (kein Ident, Connect oder Leitstand); sie
+   funktioniert in jedem Modul allein, auch in öffentlichen Modulen ohne EduKSX-Kontext (z. B. Registry).
+5. Fliesstext bleibt in jeder Ansicht auf Lesebreite (`max-w-prose`).
+6. **Zugänge für Externe** (z. B. Link mit Token für Lehrpersonen ohne Konto) haben dieselben Umschalter wie alle
+   anderen: Ansicht und Farbschema, ohne Einschränkung (Entscheid Markus 06.12.2026, #71).
+
+**Baustein (#19, #70):** `ViewWidthToggle` mit `useViewWidth()` (gespeichert als `eduksx:ansicht`, Vorgabe
+Darstellungsoptimiert; ein gespeichertes `narrow` gilt als `optimized`), `viewWidthClass(view, optimizedPage)` für den
+Seitenbereich (entspricht `pageWidthClass` im Glossary) bzw. `VIEW_WIDTH_CLASSES`; dazu `FullscreenButton`. In der
+Kopfzeile rechts, auf dem Handy ausgeblendet (`desk:`). Testseite: «ViewWidthToggle». Module, die eigene Hooks haben
+(Glossary, Registry), behalten sie, solange Stufen, Breiten und Regeln gleich sind.
+
+### 4.4 Farbschema hell / dunkel (BESCHLOSSEN 06.12.2026, #71, DS16: verbindlich für alle Module)
+
+Optionen nach DS8: **Hell**, **Dunkel**, **Wie System** (Vorgabe), Baustein `ColorSchemeToggle` mit `useColorScheme()`.
+Für alle Module verbindlich – Weg der Registry (AD20/AD21):
+
+1. **Nur `localStorage`**, **gleicher Speicher in allen Modulen** (#72): Schlüssel `eduksx:farbschema`, feste Werte
+   `light` / `dark` / `system`; **kein Cookie**, nicht im Konto, ohne Personenbezug. Kein Server-Code nötig; läuft
+   ohne EduKSX-Plattform. Ein bisheriger Wert (Glossary `appearance`) wird einmalig übernommen.
+2. **Kein Aufblitzen:** Inline-Skript im `<head>` vor dem CSS (`colorSchemeInitScript()`), setzt `.dark` und
+   `color-scheme` vor dem ersten Zeichnen. Es liest weder `location` noch `location.hash`; bei Script-CSP mit Nonce.
+3. **PDFs und Ausdrucke bleiben immer hell**, unabhängig von der Wahl.
+4. **Zugänge für Externe** zeigen dieselben Umschalter (Farbschema und Ansicht) wie alle anderen.
+5. Farben nur über die Tokens von `@eduksx/ui` (Klasse `.dark`); Modul-eigene Dunkelfarben sind nicht erlaubt.
+
+Ablösung: EduKSX-Glossary speichert heute zusätzlich ein Cookie `appearance` und rendert `.dark` auf dem Server; es
+stellt auf diesen Weg um (Issue im Glossary).
 
 ## 5. Animation (#26, BESCHLOSSEN 22.11.2026)
 

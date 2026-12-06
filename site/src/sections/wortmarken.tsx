@@ -1,4 +1,5 @@
 import { BrandWordmark } from '../../../src/components/brand-wordmark';
+import { formatSchoolYear } from '../../../src/lib/school-year';
 import { Block, Example, Table } from '../ui';
 
 const SPELLINGS = [
@@ -44,6 +45,25 @@ export function Wortmarken() {
                             <td className="text-muted-foreground">{c}</td>
                         </tr>
                     ))}
+                </Table>
+            </Block>
+            <Block title="Schuljahr" note="Verbindlich für alle Module mit Schuljahren (#74). Gespeichert wird nur das Startjahr; formatSchoolYear() schreibt beide Formen, mit geschütztem Leerzeichen.">
+                <Table head={['Form', 'Beispiel', 'Verwendung']} caption="Schreibweise Schuljahr">
+                    <tr>
+                        <td className="font-medium">kurz</td>
+                        <td>{formatSchoolYear(2027)}</td>
+                        <td>Tabellen, Namen, Knöpfe, Filter (z. B. «Einschulung {formatSchoolYear(2027)}»)</td>
+                    </tr>
+                    <tr>
+                        <td className="font-medium">lang</td>
+                        <td>{formatSchoolYear(2027, 'lang')}</td>
+                        <td>Titel, Fliesstext, Dokumente und PDFs</td>
+                    </tr>
+                    <tr>
+                        <td className="font-medium">nicht</td>
+                        <td className="text-muted-foreground">27/28 · SJ 2027/28 · 2027–2028 · Schuljahr 27/28</td>
+                        <td className="text-muted-foreground">–</td>
+                    </tr>
                 </Table>
             </Block>
         </div>

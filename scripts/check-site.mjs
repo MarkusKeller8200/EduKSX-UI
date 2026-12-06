@@ -1,8 +1,10 @@
 // Prüft die gebaute Testseite (dist-site/): keine Fremdabrufe von Schriften (M6), alle Seiten und Schriften vorhanden.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const out = new URL('../dist-site/', import.meta.url).pathname;
+// fileURLToPath statt .pathname: unter Windows sonst «S:\S:\…» (#82)
+const out = fileURLToPath(new URL('../dist-site/', import.meta.url));
 const errors = [];
 const files = [];
 const walk = (dir) => {

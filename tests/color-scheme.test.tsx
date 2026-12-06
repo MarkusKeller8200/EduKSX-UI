@@ -1,7 +1,7 @@
 import { act, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { COLOR_SCHEME_STORAGE_KEY, ColorSchemeToggle, useColorScheme, type ColorScheme } from '../src';
+import { COLOR_SCHEME_STORAGE_KEY, ColorSchemeToggle, useColorScheme, type ColorScheme, colorSchemeInitScript } from '../src';
 
 function Demo({ initial = 'system' as ColorScheme }) {
     const [v, setV] = useState<ColorScheme>(initial);
@@ -43,5 +43,32 @@ describe('ColorSchemeToggle (#17)', () => {
         expect(renderHook(() => useColorScheme()).result.current[0]).toBe('dark');
         window.localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, 'lila');
         expect(renderHook(() => useColorScheme()).result.current[0]).toBe('system');
+    });
+});
+
+describe('colorSchemeInitScript (#71)', () => {
+    afterEach(() => {
+        window.localStorage.clear();
+        document.documentElement.classList.remove('dark');
+    });
+
+    it('setzt dunkel vor dem Zeichnen, nur aus localStorage', () => {
+        const code = colorSchemeInitScript();
+        expect(code).not.toMatch(/cookie|location/);
+        window.localStorage.setItem('eduksx:farbschema', 'dark');
+        new Function(code)();
+        expect(document.documentElement.classList.contains('dark')).toBe(true);
+        window.localStorage.setItem('eduksx:farbschema', 'light');
+        new Function(code)();
+        expect(document.documentElement.classList.contains('dark')).toBe(false);
+    });
+
+    it('nutzt den festen Schlüssel ohne eingesetzte Werte (#77)', () => {
+        expect(colorSchemeInitScript()).toContain(`'${COLOR_SCHEME_STORAGE_KEY}'`);
+    });
+
+    it('ignoriert ungültige Werte', () => {
+        window.localStorage.setItem('eduksx:farbschema', '<script>');
+        expect(() => new Function(colorSchemeInitScript())()).not.toThrow();
     });
 });

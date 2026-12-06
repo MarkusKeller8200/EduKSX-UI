@@ -1,5 +1,9 @@
 # EduKSX-UI – Projektstand
 
+> Stand 06.12.2026 (13:15): Meilenstein 0.3.0 geschlossen (DS15–DS18 verbindlich, StatCount, Schuljahr, Icon Registry,
+> GUI-Tester, Wortmarke = Logo), Release 0.3.0 noch zu erstellen. `main` per Ruleset geschützt, Blueprint-Konformität
+> 29/29. Weiterarbeit im Projekt «EduKSX-UI_Koordinator» (Übergabe in UEBERGABE.md).
+>
 > Stand 23.11.2026 (11:30): Release 0.1.0 veröffentlicht, Meilenstein 0.2.0 offen. PR #60 (Beta-Test): Logo 240 × 56 in
 > Inter (#59, ersetzt markussxch #14, dort geschlossen) und Icon EduKSX-AI «drei Funken» (#61, Bundle `ai`, Set 28 Icons).
 > Release 0.2.0 erst, wenn #59 und #61 abgehakt sind (Entscheid Markus).

@@ -89,6 +89,14 @@ zeigt «Freigaben & Status» aller Bausteine.
 - Freigeben darf Projektverantwortliche:r; Status `freigegeben` im Inhaltsverzeichnis erst nach der Freigabe einer
   Version.
 
+## 5c. GUI-Tester lokal und DEV (#82)
+
+Eigenes Werkzeug im Ordner `gui-tester/` (README dort): prüft eine Modul-Adresse oder die Testseite gegen **alle
+Regeln** – automatisch in allen Pflicht-Ansichten hell und dunkel (axe-core, Schrift, Touch-Ziele, Reflow, Umschalter,
+Seitenbreite, Speicher, Aufblitzen, Texte), dazu eine Liste zum Abhaken von Hand; Bericht HTML/JSON mit
+Bildschirmfotos und Issue-Entwurf. Start lokal mit `gui-tester\start.ps1` (Windows) bzw. `gui-tester/start.sh`.
+DEV vorbereitet für Cloudflare (Containers + Access) und eigenen Server (Docker); startet nie mit PROD oder TEST.
+
 ## 6. Später
 
 - Ausbau zum GUI-Tester (#21): je Baustein Reiter Beispiele, Versionen & Status, Überarbeitung, Wünsche (#44).

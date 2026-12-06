@@ -6,6 +6,49 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Behoben
+
+- **Testseite (#86, Funde des GUI-Testers):** kein waagrechtes Scrollen mehr bei 320 px (Tabellen-Bereich `relative`,
+  die versteckte Beschriftung trieb die Seite auf 606 px), Vorschau-Leiste als `<header>` (Landmark), Versions-Link im
+  Fuss mindestens 24 px hoch, Farbschema und Desktop-Ansicht unter `eduksx:farbschema` / `eduksx:ansicht` wie in jedem
+  Modul (#72), damit «Voll» und «Breit» auch beim Prüfen greifen.
+
+### Sicherheit
+
+- **GUI-Tester (#89, CodeQL `js/stack-trace-exposure`):** Oberfläche und Bericht zeigen nur feste Meldungen;
+  technische Fehler (Stack, Pfade) stehen nur im Fenster des Servers.
+- `colorSchemeInitScript()` liefert einen festen Text ohne eingesetzten Schlüssel (CodeQL `js/bad-code-sanitization`,
+  #77); der Parameter `storageKey` entfällt, der Schlüssel ist nach #72 überall `eduksx:farbschema`.
+
+### Geändert
+
+- `BrandWordmark` trägt `data-wortmarke`: Logo nach WCAG 1.4.3, Prüfwerkzeuge nehmen es von der Kontrastprüfung aus
+  (KONZEPT-MARKE 5.1, beschlossen 06.12.2026).
+- **Ansicht verbindlich (#70, DS15):** Das Konzept der Seitenbreite aus EduKSX-Glossary (vier Stufen Mobil,
+  Darstellungsoptimiert, Breit, Voll; darstellungsoptimierte Seiten bleiben schmal) ist für alle Module Pflicht
+  (KONZEPT-TOKENS 4.3, Guideline §4).
+- **Farbschema verbindlich (#71, DS16):** nur `localStorage`, kein Cookie, Skript gegen Aufblitzen, PDFs immer hell;
+  Zugänge für Externe mit denselben Umschaltern (KONZEPT-TOKENS 4.4).
+- **Gleicher Speicher (#72):** alle Module speichern Ansicht und Farbschema unter `eduksx:ansicht` bzw.
+  `eduksx:farbschema`; alte Modul-Schlüssel werden einmalig übernommen.
+
+### Neu
+
+- **GUI-Tester (#82):** `gui-tester/` prüft Modul-Adressen und die Testseite gegen alle Regeln (automatisch in allen
+  Pflicht-Ansichten hell/dunkel, Rest von Hand), Bericht mit Bildschirmfotos und Issue-Entwurf; Start lokal mit
+  `start.ps1` / `start.sh`; DEV vorbereitet (Cloudflare Containers + Access, eigener Server mit Docker), nie PROD/TEST.
+
+- **Icon EduKSX-Registry (#75):** Blatt mit drei Register-Reitern, alle Varianten (SVG, PNG, maskable, ico), Bundle
+  `registry`; Set jetzt 29 Icons.
+- **`StatCount`, `StatCountLegend` (#73, DS17):** Kleinzahlregel für Personen-Statistiken – «< 5» für 1–4, «–» für
+  sekundär unterdrückte Zellen, 0 sichtbar, Schwelle je Modul (Vorgabe 5); Testseite › StatCount.
+- **Schuljahr (#74, DS18):** `formatSchoolYear()` («SJ 27/28» / «Schuljahr 2027/28»), `schoolYearOf()` mit Stichtag
+  je Modul (Vorgabe 1. August), `parseSchoolYear()`; Regel und PHP-Muster in Guideline §6.1, Testseite › Wortmarken
+  und Schreibweisen.
+- `colorSchemeInitScript()`: Inline-Skript gegen das Aufblitzen beim Laden.
+- `viewWidthClass(view, optimizedPage)`: Breite des Seitenbereichs inkl. Regel für darstellungsoptimierte Seiten.
+- `useViewWidth()` liest einen gespeicherten Glossary-Wert `narrow` als `optimized`.
+
 ## [0.2.1] – 2026-11-29
 
 ### Behoben
