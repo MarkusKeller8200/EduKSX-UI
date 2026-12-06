@@ -148,6 +148,25 @@ EduKSX-Registry U33). Läuft ohne EduKSX-Plattform.
   die Vorgabe. Mehrere Stellen einer Seite und andere Tabs bleiben gleich (Ereignis `eduksx:erscheinungsbild`).
 - Öffentliche Leseseiten setzen `data-dichte-fest` am Inhalt. Regeln: `KONZEPT-OBERFLAECHE.md` §2.
 
+### 2.10 Suchen und Befehle (#108, DS23) – `CommandPalette`, `CommandPaletteButton`, `filterCommands`
+
+- Pflicht in jedem Modul: Knopf «Suchen» (Lupe) zuerst in der Kopfzeile; `Ctrl/⌘ K` und `/` (ausser beim Tippen)
+  öffnen das Fenster, ebenso das Ereignis `eduksx:suche-oeffnen`.
+- Einträge (`CommandItem`) mit Gruppe, Titel, Hinweis, Suchwörtern, optional Symbol; leere Eingabe zeigt die
+  Vorschläge (`suggested`). Alle Wörter müssen passen (Titel, Hinweis, Suchwörter, Gruppe).
+- Bedienung: Pfeiltasten, Pos1/Ende, Enter, Escape; Muster Combobox mit Liste (ARIA). Handy: Vollbild mit
+  «Schliessen», ab sm zentriert. `APPEARANCE_COMMAND` öffnet das Fenster «Erscheinungsbild».
+- Regeln: `KONZEPT-OBERFLAECHE.md` §3.1.
+
+### 2.11 Startseite (#109, DS23) – `Tile`, `TileGrid`, `Dock`, `ProgressRing`, `TrendLine`
+
+- Kacheln: `TileGrid` (eine Spalte, ab sm automatisch ab 16rem), `Tile` mit Titel, Symbol, Inhalt und Link über die
+  ganze Kachel (Zielgrösse mind. 44 px) oder eigener Aktion. `Dock`: höchstens fünf Aktionen unten auf Handy und
+  Tablet, ab desk ausgeblendet; aktuelle Seite fett mit Balken (nicht nur Farbe).
+- Cockpit: `ProgressRing` (Wert/Maximum, Text in der Mitte, Beschreibung als Text) und `TrendLine` (Verlauf mit
+  optionalem Sollwert, «Werte als Text» zum Aufklappen). Kein fester Dunkel-Stil, Farben aus Theme und Farbschema.
+- Regeln: `KONZEPT-OBERFLAECHE.md` §3.2.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und

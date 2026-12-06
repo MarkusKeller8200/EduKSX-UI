@@ -253,6 +253,12 @@ export type AppearanceButtonProps = {
 export function AppearanceButton({ defaults = APPEARANCE_DEFAULTS, themes = APPEARANCE_THEMES, defaultsLabel, tooltipSide = 'bottom', className }: AppearanceButtonProps) {
     const [open, setOpen] = useState(false);
     const [value, set, reset] = useAppearance(defaults, themes);
+    // gemeinsamer Befehl «Erscheinungsbild …» aus der Suche (DS23)
+    useEffect(() => {
+        const show = () => setOpen(true);
+        window.addEventListener('eduksx:erscheinungsbild-oeffnen', show);
+        return () => window.removeEventListener('eduksx:erscheinungsbild-oeffnen', show);
+    }, []);
     return (
         <>
             <IconButton

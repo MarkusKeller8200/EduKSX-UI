@@ -13,6 +13,16 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Suchen und Befehle** (#108, DS23): `CommandPalette`, `CommandPaletteButton`, `filterCommands`,
+  `useCommandPaletteShortcut` (`Ctrl/⌘ K`, `/`), Ereignisse `eduksx:suche-oeffnen` und
+  `eduksx:erscheinungsbild-oeffnen`. Testseite: Suche in der Vorschau-Leiste (Seiten, Farbschema, Themes,
+  Erscheinungsbild), Seite «CommandPalette».
+
+- **Startseite: Kacheln und Cockpit** (#109, DS23): `Tile`, `TileGrid`, `Dock`, `ProgressRing`, `TrendLine`.
+  Testseite: Seite «Startseite».
+
+- **GUI-Tester:** zusätzliche Läufe mit Dichte Kompakt und Komfortabel (Desktop), Prüfungen «dichte» und «suche».
+
 - **Fenster «Erscheinungsbild»** (#107, DS20–DS22): `AppearanceButton`, `AppearanceDialog`, `useAppearance` mit Theme
   (`eduksx:theme`), Dichte Kompakt / Normal / Komfortabel (`eduksx:dichte`, `data-dichte`, Kompakt nur mit Maus ab
   sm, `data-dichte-fest` für Leseseiten), «Animationen reduzieren» (`eduksx:bewegung`) und «Transparenz deaktivieren»

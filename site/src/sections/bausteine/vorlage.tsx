@@ -108,7 +108,7 @@ export function BausteinSeite({ beispiele, code, pruefen }: { beispiele: ReactNo
         <div className="space-y-8">
             <Block title="Beispiele">{beispiele}</Block>
             <Block title="Verwendung">
-                <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm">
+                <pre tabIndex={0} aria-label="Beispielcode" className="overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm focus-visible:outline-2 focus-visible:outline-ring">
                     <code>{code.trim()}</code>
                 </pre>
             </Block>
