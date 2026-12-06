@@ -10,6 +10,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - **Kontrastmodus (DS19):** `ContrastToggle`, `useContrast()`, `tokens/kontrast.json`; Schlüssel `eduksx:kontrast`,
   Attribut `data-kontrast="an"` (auch im Init-Skript), Zusatzregeln ohne Schatten, 3-px-Fokus, unterstrichene Links.
+- **Ein Start für alles:** `start.ps1` / `start.sh` im Repo baut bei geändertem Stand (Commit, lokale Änderungen,
+  `package-lock.json`) selbst neu und startet Testseite und GUI-Tester zusammen.
 - `Button` Grösse `icon-xs` (28 px) und `TOGGLE_GROUP_CLASSES` für Umschalter-Leisten.
 
 ### Geändert
