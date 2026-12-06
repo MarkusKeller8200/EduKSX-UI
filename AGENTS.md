@@ -64,6 +64,9 @@ Aus dem GitHub-Blueprint, Details in `docs/GITHUB-ABLAUF.md`.
   Secrets trägt Projektverantwortliche:r selbst ein.
 - **Übergabe:** `docs/UEBERGABE.md` und `docs/PROJEKTSTAND.md` am Ende jeder Sitzung bzw. vor einem Chatwechsel nachführen (neueste Einträge oben, Älteres nach `docs/PROJEKTSTAND-ARCHIV.md`).
 - **Web:** Ausrollen auf «produktion» nur über die Umgebung mit Freigabe; keine echten Personendaten in Tests, Protokollen oder Bildschirmfotos.
+- **Fremde Vorlagen (docx, pdf …):** nie unter `public/` bzw. im ausgelieferten Web-Ordner ablegen; vor dem Einchecken Metadaten bereinigen (`python3 .github/blueprint/vorlagen_bereinigen.py datei.docx`) und nur über eine Allowlist hinter der Anmeldung ausliefern (#65).
+- **Testdaten:** nur erfundene Daten; E-Mails nur an `.example`-Adressen (z. B. `name@schule.example`). In Feldern, die Tests auf Personendaten prüfen (z. B. Schulhaus- oder Ortsname neben Kindernamen), keine zufälligen Personennamen aus Faker o. Ä. – sonst schlagen Tests zufällig fehl; feste, erfundene Werte verwenden (#64).
+- **Prüfungen nie mit `paths-ignore`:** Workflows mit Pflichtprüfungen laufen bei jedem Pull Request; reine Doku-Änderungen überspringt der Job selbst (bleibt grün), sonst blockiert die fehlende Prüfung den Merge (#63, `docs/GITHUB-ABLAUF.md` §6).
 - Barrierefreiheit: Oberfläche nach WCAG 2.1 AA (eCH-0059) gestalten und prüfen
 - Nichtziel: keine Fachlogik der Module
 - Nichtziel: keine Gestaltung am Code vorbei (Entwürfe nur als Vorschlag)
