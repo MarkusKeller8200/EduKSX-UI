@@ -13,6 +13,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **KONZEPT-OBERFLAECHE.md** (#110, DS20–DS24): Erscheinungsbild (Dichte, Animationen, Transparenz, Fenster
+  «Erscheinungsbild», keine Stile, Theme = Akzent) und Bedienmuster aus dem Prototyp GUI-EX (Suche `Ctrl/⌘ K`,
+  Kacheln, Cockpit, Zeitstrahl, Tabelle, Dossier mit Tabs, Detailspalte, Arbeitsfläche) als Regeln.
+
 - **Je Wortmarkenfarbe ein Theme (#105, DS11):** «EduKSX - Orange» (Standard, bisher «EduKSX»), neu «EduKSX - Blau»
   (`blau`, Primär hell `#007BB6`) und «EduKSX - Neutral» (`neutral`, `#222222` / `#F2F5F8`); «Violett» heisst jetzt
   «EduKSX - Violett» und folgt der Markenfarbe `#7952B3` / `#B59AFF`. Themes können in `kontrast` eigene Werte für den

@@ -48,6 +48,10 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 - **Themes** (DS11): Mitgeliefert ist je Wortmarkenfarbe ein Theme: EduKSX - Orange (Standard), - Blau (`blau`), - Violett (`violett`), - Neutral (`neutral`) (#105); hoher Kontrast ist der Kontrastmodus (DS19, eigener Schalter, in jedem Theme); ein Modul setzt nur `data-theme`, nie
   eigene Farben. Wortmarke und Icons bleiben in jedem Theme in den CI-Farben.
 
+- **Erscheinungsbild und Bedienmuster** (DS20–DS24): Dichte, Animationen, Transparenz im Fenster «Erscheinungsbild»;
+  Suche und Befehle (`Ctrl/⌘ K`) in jedem Modul; Ansichten je Art der Arbeit (Kacheln, Cockpit, Zeitstrahl, Tabelle,
+  Dossier mit Tabs, Detailspalte, Arbeitsfläche) – siehe `KONZEPT-OBERFLAECHE.md`.
+
 ## 3. Bausteine: wann welcher (BESCHLOSSEN, KONZEPT-BAUSTEINE)
 
 | Situation | Baustein | Nicht |
