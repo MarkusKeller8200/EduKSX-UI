@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.5.1] – 2026-12-06
+
 ### Behoben
 
 - **npm-Paket am Release:** Releases sind unveränderlich, `paket` konnte `eduksx-ui-X.Y.Z.tgz` nicht mehr nachträglich
