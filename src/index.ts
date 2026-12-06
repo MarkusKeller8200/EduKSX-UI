@@ -40,3 +40,20 @@ export { ContrastToggle, useContrast, CONTRAST_STORAGE_KEY } from './components/
 export type { ContrastToggleProps } from './components/contrast-toggle';
 export { ViewWidthToggle, FullscreenButton, useViewWidth, VIEW_WIDTHS, VIEW_WIDTH_LABELS, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, viewWidthClass } from './components/view-width-toggle';
 export type { ViewWidth, ViewWidthToggleProps, FullscreenButtonProps } from './components/view-width-toggle';
+export {
+    AppearanceButton,
+    AppearanceDialog,
+    useAppearance,
+    readAppearance,
+    applyAppearance,
+    APPEARANCE_DEFAULTS,
+    APPEARANCE_THEMES,
+    APPEARANCE_EVENT,
+    DENSITIES,
+    DENSITY_LABELS,
+    THEME_STORAGE_KEY,
+    DENSITY_STORAGE_KEY,
+    MOTION_STORAGE_KEY,
+    TRANSPARENCY_STORAGE_KEY,
+} from './components/appearance';
+export type { Appearance, AppearanceButtonProps, AppearanceDialogProps, Density, ThemeOption } from './components/appearance';

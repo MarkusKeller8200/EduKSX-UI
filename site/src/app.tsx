@@ -18,6 +18,7 @@ import {
 import pkg from '../../package.json';
 import { BrandWordmark } from '../../src/components/brand-wordmark';
 import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
+import { AppearanceButton, useAppearance } from '../../src/components/appearance';
 import { cn } from '../../src/lib/cn';
 import { deviceFrame } from './devices';
 import { ENTRIES, GROUPS, type Entry } from './registry';
@@ -66,6 +67,7 @@ function PreviewBar() {
                         </select>
                     </label>
                     <KontrastSchalter />
+                    <AppearanceButton defaultsLabel="Vorgabe der Testseite: EduKSX - Orange, Normal, Animationen und Transparenz wie System." />
                     <button
                         type="button"
                         aria-pressed={s.vergleich}
@@ -351,6 +353,7 @@ function KontrastSchalter() {
 export function App() {
     useApplyScheme();
     useContrast();
+    useAppearance();
     const s = useSettings();
     if (EMBEDDED) return <Content />;
     const size = deviceFrame(s.ansicht, s.ausrichtung);

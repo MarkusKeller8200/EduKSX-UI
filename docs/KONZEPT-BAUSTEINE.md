@@ -139,6 +139,15 @@ EduKSX-Registry U33). Läuft ohne EduKSX-Plattform.
   Konzept (Registry: kein Export, AD18).
 - Nur für Zählungen von Personen; Nutzungszahlen ohne Personenbezug (z. B. Aufrufe im Glossary) brauchen die Regel nicht.
 
+### 2.9 Erscheinungsbild (#107, DS20–DS22) – `AppearanceButton`, `AppearanceDialog`, `useAppearance`
+
+- Knopf «Erscheinungsbild» (Lucide `Palette`) in der Kopfzeile neben Farbschema, Kontrast und Ansicht; öffnet das
+  Fenster mit Theme, Dichte, «Animationen reduzieren», «Transparenz deaktivieren» und «Auf Vorgabe zurücksetzen».
+- `defaults` = Vorgabe von Organisation bzw. Modul, `themes` = freigegebene Themes (DS11). Gespeichert nur in
+  `localStorage` (`eduksx:theme`, `eduksx:dichte`, `eduksx:bewegung`, `eduksx:transparenz`); fehlt ein Schlüssel, gilt
+  die Vorgabe. Mehrere Stellen einer Seite und andere Tabs bleiben gleich (Ereignis `eduksx:erscheinungsbild`).
+- Öffentliche Leseseiten setzen `data-dichte-fest` am Inhalt. Regeln: `KONZEPT-OBERFLAECHE.md` §2.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
+import { APPEARANCE_EVENT, THEME_STORAGE_KEY } from '../../src/components/appearance';
 
 /**
  * Einstellungen der Vorschau-Leiste (#17, #19, #21). Gespeichert je Browser in localStorage; die eingebettete Seite
@@ -47,6 +48,8 @@ function stored(key: keyof Settings): string | null {
         const m = ls.getItem('eduksx:ansicht');
         return m && ANSICHT_VON_MODUL[m] ? ANSICHT_VON_MODUL[m] : geraet;
     }
+    // Theme: gleicher Speicher wie das Fenster «Erscheinungsbild» in jedem Modul (DS20, #107).
+    if (key === 'theme') return ls.getItem(THEME_STORAGE_KEY);
     return ls.getItem(PREFIX + key);
 }
 
@@ -74,11 +77,14 @@ function emit() {
 }
 function subscribe(listener: () => void) {
     listeners.add(listener);
-    const onStorage = (e: StorageEvent) => (e.key?.startsWith(PREFIX) || e.key === 'eduksx:farbschema' || e.key === 'eduksx:ansicht') && emit();
+    const onStorage = (e: StorageEvent) =>
+        (e.key?.startsWith(PREFIX) || e.key === 'eduksx:farbschema' || e.key === 'eduksx:ansicht' || e.key === THEME_STORAGE_KEY) && emit();
     window.addEventListener('storage', onStorage);
+    window.addEventListener(APPEARANCE_EVENT, emit);
     return () => {
         listeners.delete(listener);
         window.removeEventListener('storage', onStorage);
+        window.removeEventListener(APPEARANCE_EVENT, emit);
     };
 }
 
@@ -87,6 +93,9 @@ export function setSetting<K extends keyof Settings>(key: K, value: Settings[K])
         const ls = window.localStorage;
         if (key === 'schema') {
             ls.setItem('eduksx:farbschema', SCHEMA_ZU_MODUL[String(value)] ?? 'system');
+            ls.removeItem(PREFIX + key);
+        } else if (key === 'theme') {
+            ls.setItem(THEME_STORAGE_KEY, String(value));
             ls.removeItem(PREFIX + key);
         } else if (key === 'ansicht' && ANSICHT_ZU_MODUL[String(value)]) {
             ls.setItem('eduksx:ansicht', ANSICHT_ZU_MODUL[String(value)]);
@@ -103,7 +112,8 @@ export function setSetting<K extends keyof Settings>(key: K, value: Settings[K])
         url.searchParams.delete(key);
         window.history.replaceState(null, '', url);
     }
-    emit();
+    if (key === 'theme') window.dispatchEvent(new Event(APPEARANCE_EVENT));
+    else emit();
 }
 
 export function useSettings(): Settings {
@@ -114,13 +124,9 @@ function prefersDark(): boolean {
     return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
-/** Setzt `.dark` am Wurzelelement. Im Vergleich «Hell und Dunkel» bleibt die Seite hell, die Beispiele zeigen beides. */
+/** Setzt `.dark` am Wurzelelement (das Theme setzt `useAppearance`, DS20). Im Vergleich «Hell und Dunkel» bleibt die Seite hell, die Beispiele zeigen beides. */
 export function useApplyScheme() {
-    const { schema, vergleich, theme } = useSettings();
-    useEffect(() => {
-        if (theme === 'eduksx') document.documentElement.removeAttribute('data-theme');
-        else document.documentElement.setAttribute('data-theme', theme);
-    }, [theme]);
+    const { schema, vergleich } = useSettings();
     useEffect(() => {
         const apply = () => {
             const dark = !vergleich && (schema === 'dunkel' || (schema === 'system' && prefersDark()));
