@@ -6,6 +6,13 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Behoben
+
+- **npm-Paket am Release:** Releases sind unveränderlich, `paket` konnte `eduksx-ui-X.Y.Z.tgz` nicht mehr nachträglich
+  anhängen (HTTP 422; v0.3.0 und v0.5.0 haben darum kein Paket). Jetzt lädt `paket` das Paket bei jedem Push auf main
+  als Artefakt `npm-paket` hoch, und `release` hängt es beim Anlegen an (`release_nach`, `[release_dateien]`).
+  Module beziehen `@eduksx/ui` ab 0.5.1.
+
 ## [0.5.0] – 2026-12-06
 
 ### Entfernt

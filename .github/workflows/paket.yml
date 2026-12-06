@@ -1,73 +1,30 @@
 name: paket
 
-# Gebautes npm-Paket (eduksx-ui-X.Y.Z.tgz) an das Release hängen, damit Module @eduksx/ui ohne Skripte beim
-# Installieren beziehen können (npm 11 mit ignore-scripts führt prepare von git-Abhängigkeiten nicht aus).
-# Auslöser (#65): «release» legt das Release mit dem GITHUB_TOKEN an – solche Ereignisse starten keine weiteren
-# Workflows, «release: published» greift dann nicht. Darum läuft dieser Workflow zusätzlich nach jedem erfolgreichen
-# Lauf von «release» auf main und hängt die Datei an, wenn es zur Version in package.json ein Release ohne Datei gibt.
-# Von Hand: Actions › paket › Run workflow mit dem Tag, z. B. v0.1.0.
+# Gebautes npm-Paket (eduksx-ui-X.Y.Z.tgz) für das Release, damit Module @eduksx/ui ohne Skripte beim Installieren
+# beziehen können (npm 11 mit ignore-scripts führt prepare von git-Abhängigkeiten nicht aus).
+# Seit 0.5.0 sind Releases unveränderlich (immutable releases): Dateien lassen sich nach dem Veröffentlichen nicht mehr
+# anhängen (HTTP 422). Darum lädt dieser Workflow das Paket bei jedem Push auf main als Artefakt «npm-paket» hoch;
+# «release» wartet auf ihn (versionierung.release_nach) und hängt das Artefakt beim Anlegen des Releases an
+# ([release_dateien] artefakte in .github/blueprint.toml).
 on:
-  workflow_run:
-    workflows: [release]
-    types: [completed]
+  push:
     branches: [main]
-  release:
-    types: [published]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Tag des Releases, z. B. v0.1.0"
-        required: true
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: paket-${{ github.event.release.tag_name || inputs.tag || github.event.workflow_run.head_sha }}
+  group: paket-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
-  ermitteln:
-    # Welches Release braucht die Datei? Nach «release»: Version aus package.json des Commits, nur wenn es das
-    # Release gibt und die Datei noch fehlt. Sonst der Tag aus dem Release-Ereignis bzw. der Eingabe.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      tag: ${{ steps.tag.outputs.tag }}
-    steps:
-      - name: Tag bestimmen
-        id: tag
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-          TAG_EREIGNIS: ${{ github.event.release.tag_name || inputs.tag }}
-          SHA: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          if [ "$EVENT" != "workflow_run" ]; then
-            echo "tag=$TAG_EREIGNIS" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          version=$(gh api "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$SHA" --jq '.content' | base64 -d | jq -r '.version')
-          tag="v$version"
-          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName >/dev/null 2>&1; then
-            echo "Kein Release $tag – nichts zu tun."; exit 0
-          fi
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx "eduksx-ui-$version.tgz"; then
-            echo "Release $tag hat die Datei schon – nichts zu tun."; exit 0
-          fi
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-
   paket:
-    needs: ermitteln
-    if: needs.ermitteln.outputs.tag != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      TAG: ${{ needs.ermitteln.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.TAG }}
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -77,7 +34,10 @@ jobs:
           npm ci
           npm pack
           ls -l eduksx-ui-*.tgz
-      - name: An das Release hängen
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" eduksx-ui-*.tgz --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Als Artefakt hochladen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-paket
+          path: eduksx-ui-*.tgz
+          if-no-files-found: error
+          retention-days: 30
