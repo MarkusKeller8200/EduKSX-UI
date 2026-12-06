@@ -3,7 +3,11 @@ import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { ExpandSymbol, LaptopSymbol, Maximize2Symbol, MoveHorizontalSymbol, ShrinkSymbol, SmartphoneSymbol } from './symbols';
 
-/** Seitenbreite der Ansicht (KONZEPT-TOKENS 4.3, #19): Mobil, Darstellungsoptimiert (Vorgabe), Breit, Voll. */
+/**
+ * Seitenbreite der Ansicht (KONZEPT-TOKENS 4.3, #19, verbindlich für alle Module seit #70 / DS15): Mobil,
+ * Darstellungsoptimiert (Vorgabe), Breit, Voll – das Konzept von EduKSX-Glossary. Glossary nennt «Darstellungsoptimiert»
+ * intern `narrow`; gespeicherte Werte `narrow` werden als `optimized` gelesen.
+ */
 export type ViewWidth = 'mobile' | 'optimized' | 'wide' | 'full';
 
 export const VIEW_WIDTHS: ViewWidth[] = ['mobile', 'optimized', 'wide', 'full'];
@@ -26,11 +30,22 @@ export const VIEW_WIDTH_CLASSES: Record<ViewWidth, string> = {
     full: 'max-w-none',
 };
 
+/**
+ * Breite des Seitenbereichs für eine Seite (#70, DS15): Darstellungsoptimierte Seiten (Detailseite, Konto, Anmeldung,
+ * Formulare) bleiben bei «Breit» und «Voll» auf der optimierten Breite und zentriert; nur «Mobil» macht sie schmaler.
+ * Listen und Tabellen nutzen die gewählte Breite. Entspricht `pageWidthClass` in EduKSX-Glossary.
+ */
+export function viewWidthClass(view: ViewWidth, optimizedPage = false): string {
+    if (optimizedPage && view !== 'mobile') return VIEW_WIDTH_CLASSES.optimized;
+    return VIEW_WIDTH_CLASSES[view];
+}
+
 export const VIEW_WIDTH_STORAGE_KEY = 'eduksx:ansicht';
 
 function readStored(key: string): ViewWidth {
     try {
         const raw = window.localStorage.getItem(key);
+        if (raw === 'narrow') return 'optimized';
         return raw && (VIEW_WIDTHS as string[]).includes(raw) ? (raw as ViewWidth) : 'optimized';
     } catch {
         return 'optimized';
