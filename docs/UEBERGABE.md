@@ -1,8 +1,108 @@
 # Übergabe an einen neuen Chat – EduKSX-UI
 
-Stand: **22.11.2026 (03:50)** – Grundgerüst `@eduksx/ui` 0.1 im PR (Meilenstein «0.1.0 – Grundgerüst»), noch kein Release.
+Stand: **06.12.2026 (13:15)** – siehe «Start nächster Chat» unten; ältere Abschnitte darunter sind Verlauf. Vorher: 22.11.2026 (03:50) – Grundgerüst `@eduksx/ui` 0.1 im PR (Meilenstein «0.1.0 – Grundgerüst»), noch kein Release.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), Konzepte: EduKSX-Architektur `docs/KONZEPT-DESIGN.md`. Bei jeder Übergabe
 nachführen.
+
+
+## Start nächster Chat (Übergabe 06.12.2026, 13:15 – Projekt «EduKSX-UI_Koordinator»)
+
+Für den neuen Chat: Diese Datei zuerst lesen. Danach im Repo `MarkusKeller8200/EduKSX-UI` `CLAUDE.md` → `AGENTS.md` →
+`docs/UEBERGABE.md` → `docs/PROJEKTSTAND.md` und die passende `docs/KONZEPT-*.md`. Antworten auf Deutsch.
+
+### 1. Ziel und Repos
+
+GUI-Richtlinie (Designsystem) für die Produktsuite EduKSX, Paket `@eduksx/ui`.
+
+| Repo (GitHub MarkusKeller8200) | Rolle |
+|---|---|
+| **EduKSX-UI** | Hauptrepo: Tokens, Bausteine, Icons, Logo, Testseite (GitHub Pages), **GUI-Tester** |
+| EduKSX-Architektur | `docs/KONZEPT-DESIGN.md` mit den DS-Entscheiden (DS1–DS18) |
+| EduKSX-Glossary | Vorbild für viele Regeln (Ansicht, Wortmarke), Token-Glossar |
+| EduKSX-Registry | zweites öffentliches Modul, eigenständig (ohne Plattform); eigener Team-Prozess mit Subagents |
+| my-github-blueprint | GitHub-Blueprint (Einstellungen, Konformität, Workflows) für alle Repos |
+| sek-intranet, EduKSX-Prototyp, markussxch | Quelle GUI-Regeln (fällt weg), Prototyp, Dachmarke (Lovable) |
+
+### 2. Verbindliche Regeln (Arbeitsweise)
+
+1. Alle EduKSX-Module folgen dem UI-Konzept. Abweichung: zuerst prüfen, ob die Regel ins UI-Konzept gehört; sonst im
+   Modul mit Begründung. Marke/Farben: `docs/KONZEPT-MARKE.md`.
+2. Inhalte aus sek-intranet nie nur verlinken, sondern ins UI-Konzept übernehmen.
+3. **Icons:** `EduKSX-UI/icons` ist die einzige Quelle; kein Repo hält eigene Icons. Je Modul ein Bundle; Stil UI-Set
+   (gefüllte Akzente). Neue Motive brauchen Freigabe von Markus (Entwürfe als Bild zur Wahl vorlegen).
+4. Alle grafischen Entscheide visuell prüfbar (Testseite, GUI-Tester).
+5. Issues erst schliessen, wenn Markus die Testliste abgehakt hat (Beta-Test); Testliste vorher an die Umsetzung
+   anpassen; danach in den passenden Meilenstein.
+6. Merge-Freigabe gibt Markus (oft pauschal: «alles mergen», «abhaken und schliessen» = auch mergen).
+7. Ideen («Idee: …») → Issue mit Label `idee`, Vorlage idee.yml, ohne Meilenstein; Sichtung vor neuem Meilenstein.
+8. Releases/Tags: PR «Version X.Y.Z» (`python3 .github/blueprint/release.py set X.Y.Z --commit`); Release dann von
+   `release.yml` bzw. vorbefüllt, Markus klickt «Publish».
+9. **PR-Texte nur mit «Refs #n»**, nie «Fixes/Closes #n»: «Auto-close issues» ist jetzt an und würde sonst vor dem Test
+   schliessen (Ausnahme: automatische CodeQL-Issues).
+10. **`main` ist geschützt** (Ruleset): nur per PR, Pflicht-Prüfung `pruefungen`, lineare Historie; Tags `v*`
+    unveränderlich. Force-Push nur auf eigene PR-Branches.
+11. Repository-Einstellungen nur über `.github/blueprint.toml` (PR); «Einstellungen anwenden» setzt sie (Secret
+    `BLUEPRINT_ADMIN_TOKEN` ist eingetragen). Einstellungen ohne API: `python3 .github/blueprint/von_hand.py` – im
+    eingebauten Browser nur mit Zustimmung; Passkey bestätigt Markus; Kennung danach in
+    `[konformitaet] von_hand_erledigt`.
+12. Markus arbeitet unter **Windows ohne WSL** → lokale Skripte als PowerShell (UTF-8 mit BOM). Mag klickbare
+    Entscheidungskarten. In Texten «kostenlos» statt «gratis».
+
+### 3. Entscheide (Auswahl, Details in den Konzepten)
+
+- Schrift Inter + JetBrains Mono (selbst gehostet), Gewichte 400/500/600/700.
+- Modulnamen: EduKSX-Englisch + deutscher Untertitel (z. B. EduKSX-Planner «Jahresplanung»).
+- **DS15 Ansicht** (KONZEPT-TOKENS 4.3): vier Stufen Mobil 384 / Darstellungsoptimiert 1152 (Vorgabe) / Breit 1536 /
+  Voll; Detail-, Konto-, Anmelde- und Formularseiten bleiben schmal; ohne Plattform lauffähig; **Externe** (Link ohne
+  Konto) haben dieselben Umschalter.
+- **DS16 Farbschema** (4.4): Hell / Dunkel / Wie System, nur `localStorage`, kein Cookie, Skript gegen Aufblitzen
+  `colorSchemeInitScript()` (fester Text), PDFs immer hell.
+- **#72 Gleicher Speicher:** `eduksx:ansicht` (mobile/optimized/wide/full) und `eduksx:farbschema` in allen Modulen.
+- **DS17 Kleinzahl** (KONZEPT-BAUSTEINE 2.8): Baustein `StatCount`, 1–4 → «< 5», sekundär unterdrückt → «–», 0 sichtbar,
+  Schwelle je Modul (Vorgabe 5), Unterdrückung im Backend, gilt für jede Ausgabe.
+- **DS18 Schuljahr** (GUIDELINE §6.1): «SJ 27/28» kurz, «Schuljahr 2027/28» lang, gespeichert Startjahr; Stichtag je
+  Modul (Vorgabe 1. August), Quelle einmalig vom Admin (eigene Einstellung oder zentrales Modul); TS in `@eduksx/ui`,
+  PHP als Muster.
+- **Wortmarke = Logo** (KONZEPT-MARKE 5.1, WCAG 1.4.3): keine Kontrastanforderung, `data-wortmarke`; Grenzen der
+  Markenfarben gelten nur ausserhalb der Wortmarke.
+- Icons: 29 im Set, u. a. EduKSX-AI «drei Funken», EduKSX-Registry «Ordner mit Reitern». Logo 240 × 56 in Inter
+  (`icons/logo/`).
+
+### 4. Stand
+
+- Releases veröffentlicht: 0.1.0, 0.2.0, 0.2.1. **Meilenstein 0.3.0 geschlossen (10 Issues: #70–75, #77, #82, #86,
+  #89) – Release 0.3.0 noch nicht erstellt** (nächster Schritt: PR «Version 0.3.0», danach Markus «Publish»).
+- **GUI-Tester** (`gui-tester/`, #82): prüft Modul-Adressen bzw. die Testseite gegen 35 Regeln in allen
+  Pflicht-Ansichten hell/dunkel; Bericht + Issue-Entwurf; Start `.\gui-tester\start.ps1`. DEV vorbereitet
+  (Cloudflare Containers + Access unter `ui-dev.markussx.ch` oder eigener Server per Docker), **Entscheid offen**,
+  nie PROD/TEST. Testseite besteht ihn mit 0 Fehlern.
+- Konformität Blueprint: 29 bestanden, 0 nicht bestanden. Rulesets aktiv, Einstellungen angewendet, Einstellungen von
+  Hand erledigt.
+- Blueprint: neue Gruppen «Schutz» und «Von Hand», `von_hand.py`, Probelauf-Fix (PR #69, #70 gemergt).
+
+### 5. Offen
+
+| Wo | Was |
+|---|---|
+| EduKSX-UI | Release 0.3.0 vorbereiten (PR «Version 0.3.0»), Markus klickt «Publish» |
+| EduKSX-UI | Dependabot-PR #68 «Bump the npm group» prüfen/mergen |
+| EduKSX-UI | KONZEPT-MARKE §6.1a «Logo 240 × 56» steht noch auf «Freigabe ausstehend», obwohl #59 geschlossen ist → auf BESCHLOSSEN setzen |
+| EduKSX-UI | DEV-System des GUI-Testers: Cloudflare oder eigener Server (Entscheid Markus) |
+| EduKSX-Glossary #622 | Farbschema ohne Cookie, `eduksx:ansicht`/`eduksx:farbschema` (DS16, #72) |
+| EduKSX-Registry #54 | Stufe «Breit», KLP-Zugang mit allen Umschaltern, Schlüssel `eduksx:ansicht` (DS15/16, #72) |
+| EduKSX-Registry #55 | Statistik mit `StatCount` (DS17), AD17-Schwelle 5 |
+| EduKSX-Registry #56 | Schuljahr einheitlich (DS18), Stichtag-Einstellung |
+| markussxch | Branch `claude/eduksx-logo` (vom geschlossenen #14) – löschen nur nach Rückfrage; #22 macht Markus selbst |
+| Andere Repos | Blueprint-Stand mit `apply.py --ziel ../projekt --aktualisieren --nur-dateien` nachziehen; Secret `BLUEPRINT_ADMIN_TOKEN` je Repo eintragen, sonst zeigt die Konformität «Schutz» als nicht bestanden |
+
+### 6. Technisches
+
+- `npm run check` (Typen, Tests, Build, Testseite) vor jedem PR; CI `pruefungen` ist Pflicht-Check.
+- Icons: `icons/build.py` (Motive), `--ts` für die Daten, `node icons/raster.mjs --alle` (bestehende PNG danach mit
+  `git checkout -- icons/png icons/ico` zurücksetzen, nur neue behalten).
+- Prüf-Browser in der Cloud: Playwright aus `gui-tester/node_modules` (einmal `npx playwright install chromium`).
+- Cloud-Grenzen: Repository-Einstellungen per API gesperrt → «Einstellungen anwenden» bzw. eingebauter Browser mit
+  Zustimmung; Releases/Tags legt `release.yml` an.
 
 ## Nachtrag 23.11.2026 (11:30)
 
