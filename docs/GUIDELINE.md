@@ -67,17 +67,19 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 | Kopfzeile | `AppHeader` mit `ModuleSwitcher` | eigene Kopfzeile je Modul |
 | Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |
 | Seitenbreite, Vollbild | `ViewWidthToggle`, `FullscreenButton` (Pflicht auf dem Desktop, DS9) | feste Seitenbreite |
+| Erhöhter Kontrast | `ContrastToggle` mit `useContrast()`, nur `localStorage` `eduksx:kontrast` (DS19) | eigene Kontrastfarben im Modul |
 
 - **Knopf-Reihenfolge:** Hauptaktion zuletzt (rechts), «Abbrechen» davor als `outline`. Auf dem Handy untereinander,
   Hauptaktion oben.
 - **Symbole:** Lucide für Bedienung, EduKSX-Icons für Module; feste Zuordnungen in `KONZEPT-MARKE.md` §6.2 (DS10).
   Jede Option eines Umschalters hat ein eigenes Symbol.
 - **Grössen:** Knöpfe `default` (36 px), in dichten Ansichten `sm` (32 px); Touch-Ziele nie unter 24 × 24 px.
+  In einer Zeile haben alle Knöpfe dieselbe Höhe; die Kopfzeile verwendet durchgehend 36 px.
 
 ## 4. Seitenaufbau und Layout (BESCHLOSSEN, KONZEPT-DESIGN 6, KONZEPT-TOKENS §3–4)
 
 - **Kopfzeile** auf allen Seiten gleich, von links: Wortmarke des Moduls (oder Logo der Instanz, M3), danach rechts
-  Suche, Ansicht, Farbschema, Modulwechsel, Person. Auf dem Handy bricht sie um; die Ansicht entfällt dort.
+  Suche, Ansicht, Farbschema, Kontrast, Modulwechsel, Person. Auf dem Handy bricht sie um; die Ansicht entfällt dort.
   Zugänge für Externe haben dieselben Umschalter für Ansicht und Farbschema (#71). PDFs bleiben immer hell.
 - **Seitenbreite (verbindlich, DS15, #70):** vier Stufen wie in EduKSX-Glossary – Mobil 384 px, Darstellungsoptimiert
   1152 px (Vorgabe), Breit 1536 px, Voll. Inhalt zentriert (`viewWidthClass`). Detailseiten, Konto, Anmeldung und

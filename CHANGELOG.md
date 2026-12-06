@@ -6,6 +6,19 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Kontrastmodus (DS19):** `ContrastToggle`, `useContrast()`, `tokens/kontrast.json`; Schlüssel `eduksx:kontrast`,
+  Attribut `data-kontrast="an"` (auch im Init-Skript), Zusatzregeln ohne Schatten, 3-px-Fokus, unterstrichene Links.
+- `Button` Grösse `icon-xs` (28 px) und `TOGGLE_GROUP_CLASSES` für Umschalter-Leisten.
+
+### Geändert
+
+- **Primär hell `#D97400`** (UI-Orange) statt `#FF8A00`: Knöpfe und gewählte Optionen heben sich vom hellen Grund ab
+  (WCAG 1.4.11). Marken-Orange bleibt für Wortmarke, Icons und dunkel. Neue Kontrastpaare in `contrast-pairs.json`.
+- **Umschalter (Variante B):** Leiste auf `muted` mit Abstand, 36 px hoch wie alle Kopfzeilen-Knöpfe, gewählte Option
+  ohne Ring.
+
 ## [0.3.0] – 2026-12-06
 
 ### Behoben

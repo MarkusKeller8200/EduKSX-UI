@@ -30,11 +30,11 @@ export function resolveDark(scheme: ColorScheme): boolean {
  * Skript gegen das Aufblitzen beim Laden (#71, DS16): als Inline-`<script>` im `<head>` vor dem CSS einsetzen. Liest
  * nur den festen Schlüssel `eduksx:farbschema` aus `localStorage` (gleicher Speicher in allen Modulen, #72; kein
  * Cookie, nie `location` oder `location.hash`) und setzt `.dark` und `color-scheme`, bevor die Seite gezeichnet wird.
- * Der Text ist fest, ohne eingesetzte Werte (#77, CodeQL js/bad-code-sanitization). Bei einer Script-CSP mit Nonce
+ * Setzt auch den Kontrastmodus (`eduksx:kontrast`, DS19). Der Text ist fest, ohne eingesetzte Werte (#77, CodeQL js/bad-code-sanitization). Bei einer Script-CSP mit Nonce
  * einbinden.
  */
 const COLOR_SCHEME_INIT_SCRIPT =
-    "(function(){try{var s=localStorage.getItem('eduksx:farbschema');if(s!=='light'&&s!=='dark')s='system';var d=s==='dark'||(s==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();";
+    "(function(){try{var s=localStorage.getItem('eduksx:farbschema');if(s!=='light'&&s!=='dark')s='system';var d=s==='dark'||(s==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';if(localStorage.getItem('eduksx:kontrast')==='an')r.setAttribute('data-kontrast','an');}catch(e){}})();";
 
 export function colorSchemeInitScript(): string {
     return COLOR_SCHEME_INIT_SCRIPT;
@@ -101,7 +101,7 @@ const ICONS: Record<ColorScheme, typeof SunSymbol> = { light: SunSymbol, dark: M
  */
 export function ColorSchemeToggle({ value, onChange, label = 'Farbschema', tooltipSide = 'bottom', className }: ColorSchemeToggleProps) {
     return (
-        <div role="group" aria-label={label} className={cn(TOGGLE_GROUP_CLASSES, className)}>
+        <div role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {COLOR_SCHEMES.map((s) => {
                 const Icon = ICONS[s];
                 const active = s === value;

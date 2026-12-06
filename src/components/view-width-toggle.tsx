@@ -92,7 +92,7 @@ const ICONS: Record<ViewWidth, typeof LaptopSymbol> = {
  */
 export function ViewWidthToggle({ value, onChange, label = 'Ansicht', options = VIEW_WIDTHS, tooltipSide = 'bottom', className }: ViewWidthToggleProps) {
     return (
-        <div role="group" aria-label={label} className={cn(TOGGLE_GROUP_CLASSES, className)}>
+        <div role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {options.map((v) => {
                 const Icon = ICONS[v];
                 const active = v === value;

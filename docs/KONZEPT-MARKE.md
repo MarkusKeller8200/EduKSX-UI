@@ -177,7 +177,7 @@ markenrelevanten:
 
 | Rolle | Token | Hell | Dunkel | Regel |
 | --- | --- | --- | --- | --- |
-| Hauptknopf | `primary` / `primary-foreground` | `#FF8A00` / `#222222` | `#FF8A00` / `#151B24` | Orange als **Fläche** mit dunkler Schrift (6,73 : 1), nie weisse Schrift |
+| Hauptknopf | `primary` / `primary-foreground` | `#D97400` / `#222222` | `#FF8A00` / `#151B24` | UI-Orange als **Fläche** mit dunkler Schrift (4,89 : 1), hebt sich vom hellen Grund ab (3,26 : 1 auf Weiss, 3,01 auf `muted`, WCAG 1.4.11). Marken-Orange `#FF8A00` hell nur für Wortmarke und Icons (DS19, VORGESCHLAGEN 06.12.2026) |
 | Link, Fokus, Info | `link`, `ring`, `info` | `#0272AD` | `#32B8F2` | funktionales Blau statt Markenblau (5,23 : 1) |
 | Sekundärtext | `muted-foreground` | `#5A6678` | `#AAB6C7` | ersetzt CI `text.muted` `#64748B` («ggf. prüfen») |
 | Begriff unterstrichen | `term-underline` | `#7952B3` | `#B59AFF` | Violett als Akzent |

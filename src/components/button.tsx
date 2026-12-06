@@ -24,7 +24,7 @@ const BASE =
 
 export const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     default:
-        'bg-primary text-primary-foreground shadow-xs hover:bg-[color-mix(in_srgb,var(--primary)_85%,white)] active:bg-[color-mix(in_srgb,var(--primary)_90%,black)] aria-pressed:ring-1 aria-pressed:ring-foreground',
+        'bg-primary text-primary-foreground shadow-xs hover:bg-[color-mix(in_srgb,var(--primary)_85%,white)] active:bg-[color-mix(in_srgb,var(--primary)_75%,white)]',
     secondary:
         'bg-secondary text-secondary-foreground shadow-xs hover:bg-[color-mix(in_srgb,var(--secondary)_92%,var(--secondary-foreground))] active:bg-[color-mix(in_srgb,var(--secondary)_85%,var(--secondary-foreground))]',
     outline:

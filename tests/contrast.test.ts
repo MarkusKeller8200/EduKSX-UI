@@ -29,7 +29,9 @@ describe('Kontrast', () => {
 
     it('kennt die Standardwerte aus dem Glossary', () => {
         expect(KNOWN_TOKENS).toContain('primary');
-        expect(defaultColors('light').primary).toBe('#ff8a00');
+        // UI-Orange hell (DS19): 3 : 1 zu Hintergrund und Leiste; Marken-Orange #ff8a00 nur Wortmarke und dunkel
+        expect(defaultColors('light').primary).toBe('#d97400');
+        expect(defaultColors('dark').primary).toBe('#ff8a00');
         expect(defaultColors('dark').background).toBe('#151b24');
     });
 });

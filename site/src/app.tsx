@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import pkg from '../../package.json';
 import { BrandWordmark } from '../../src/components/brand-wordmark';
+import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
 import { cn } from '../../src/lib/cn';
 import { deviceFrame } from './devices';
 import { ENTRIES, GROUPS, type Entry } from './registry';
@@ -64,6 +65,7 @@ function PreviewBar() {
                             ))}
                         </select>
                     </label>
+                    <KontrastSchalter />
                     <button
                         type="button"
                         aria-pressed={s.vergleich}
@@ -340,8 +342,15 @@ function DeviceFrame({ w, h }: { w: number; h: number }) {
     );
 }
 
+/** Kontrastmodus (DS19): gleicher Speicher wie in jedem Modul (`eduksx:kontrast`). */
+function KontrastSchalter() {
+    const [kontrast, setKontrast] = useContrast();
+    return <ContrastToggle value={kontrast} onChange={setKontrast} />;
+}
+
 export function App() {
     useApplyScheme();
+    useContrast();
     const s = useSettings();
     if (EMBEDDED) return <Content />;
     const size = deviceFrame(s.ansicht, s.ausrichtung);

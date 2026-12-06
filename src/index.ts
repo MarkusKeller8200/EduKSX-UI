@@ -1,4 +1,4 @@
-export { TOKENS, CONTRAST_PAIRS, BUILTIN_THEMES } from './generated/tokens';
+export { TOKENS, CONTRAST_PAIRS, BUILTIN_THEMES, CONTRAST_MODE } from './generated/tokens';
 export { luminance, contrastRatio, checkTheme, defaultColors, KNOWN_TOKENS } from './contrast';
 export type { Mode, ThemeColors, ContrastFinding } from './contrast';
 export { BrandWordmark } from './components/brand-wordmark';
@@ -36,5 +36,7 @@ export type { StatValue, StatCountProps, StatCountLegendProps } from './componen
 export type { AlertProps, AlertVariant } from './components/alert';
 export { ColorSchemeToggle, useColorScheme, resolveDark, COLOR_SCHEMES, COLOR_SCHEME_LABELS, COLOR_SCHEME_STORAGE_KEY, colorSchemeInitScript } from './components/color-scheme-toggle';
 export type { ColorScheme, ColorSchemeToggleProps } from './components/color-scheme-toggle';
+export { ContrastToggle, useContrast, CONTRAST_STORAGE_KEY } from './components/contrast-toggle';
+export type { ContrastToggleProps } from './components/contrast-toggle';
 export { ViewWidthToggle, FullscreenButton, useViewWidth, VIEW_WIDTHS, VIEW_WIDTH_LABELS, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, viewWidthClass } from './components/view-width-toggle';
 export type { ViewWidth, ViewWidthToggleProps, FullscreenButtonProps } from './components/view-width-toggle';

@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tokens = JSON.parse(readFileSync(join(root, 'tokens/tokens.json'), 'utf8'));
 const pairs = JSON.parse(readFileSync(join(root, 'tokens/contrast-pairs.json'), 'utf8')).pairs;
 const themeFile = JSON.parse(readFileSync(join(root, 'tokens/themes.json'), 'utf8')).themes;
+const kontrastFile = JSON.parse(readFileSync(join(root, 'tokens/kontrast.json'), 'utf8'));
 
 const HEX = /^#[0-9a-f]{6}$/;
 const colors = Object.entries(tokens.color).map(([name, t]) => {
@@ -30,6 +31,14 @@ const themes = Object.entries(themeFile).map(([key, t]) => {
     }
     return { key, name: t.name, description: t.description, light: t.light ?? {}, dark: t.dark ?? {} };
 });
+// Kontrastmodus (DS19): Abweichungen hell und dunkel, nur bekannte Tokens, nur #rrggbb.
+const kontrast = { light: kontrastFile.light ?? {}, dark: kontrastFile.dark ?? {} };
+for (const mode of ['light', 'dark']) {
+    for (const [name, value] of Object.entries(kontrast[mode])) {
+        if (!known.has(name)) throw new Error(`Kontrastmodus: unbekanntes Token ${name}`);
+        if (!HEX.test(value)) throw new Error(`Kontrastmodus: ${name} muss #rrggbb sein`);
+    }
+}
 const fontStack = (font) => font.$value.map((f) => (/\s/.test(f) ? `"${f}"` : f)).join(', ');
 const fontSans = fontStack(tokens.font.sans);
 const fontMono = fontStack(tokens.font.mono);
@@ -135,7 +144,17 @@ const tokensCss =
                 `.dark${sel},\n.dark ${sel},\n${sel} .dark {\n${vars('dark')}\n}\n`
             );
         })
-        .join('');
+        .join('') +
+    // Kontrastmodus nach den Themes und mit höherer Spezifität (:root), damit er über jedem Theme wirkt.
+    '\n/* Kontrast erhöht (DS19): data-kontrast="an" am Wurzelelement, über jedem Theme, hell und dunkel. */\n' +
+    `:root[data-kontrast="an"] {\n${lines(Object.entries(kontrast.light).map(([n, v]) => `    --${n}: ${v};`))}\n}\n\n` +
+    `:root.dark[data-kontrast="an"] {\n${lines(Object.entries(kontrast.dark).map(([n, v]) => `    --${n}: ${v};`))}\n}\n\n` +
+    '/* Ohne Schatten und Transparenz, deutlicher Fokus, Links unterstrichen, gewählte Umschalter mit Ring (wie GUI-EX). */\n' +
+    ':root[data-kontrast="an"] * {\n    box-shadow: none !important;\n    text-shadow: none !important;\n    backdrop-filter: none !important;\n}\n\n' +
+    ':root[data-kontrast="an"] :focus-visible {\n    outline: 3px solid var(--ring) !important;\n    outline-offset: 2px !important;\n}\n\n' +
+    ':root[data-kontrast="an"] a {\n    text-decoration-line: underline;\n}\n\n' +
+    ':root[data-kontrast="an"] [data-slot="toggle-group"] {\n    outline: 1px solid var(--border);\n}\n\n' +
+    ':root[data-kontrast="an"] [data-slot="toggle-group"] [aria-pressed="true"] {\n    box-shadow: 0 0 0 2px var(--foreground) !important;\n}\n';
 
 // Tailwind 4: Farben als Theme (bg-primary, text-muted-foreground …). Basis-Tokens als «reference»: Tailwind
 // erzeugt die Klassen (text-sm, rounded-md, shadow-sm, max-w-page-optimized, ease-out …), die Werte kommen aus
@@ -192,7 +211,9 @@ const generated =
     '// Erzeugt aus tokens/tokens.json – nicht von Hand ändern (npm run tokens).\n' +
     `export const TOKENS = ${JSON.stringify(colors, null, 4)} as const;\n\n` +
     `export const CONTRAST_PAIRS = ${JSON.stringify(pairs, null, 4)} as const;\n\n` +
-    `export const BUILTIN_THEMES = ${JSON.stringify(themes, null, 4)} as const;\n`;
+    `export const BUILTIN_THEMES = ${JSON.stringify(themes, null, 4)} as const;\n\n` +
+    `/** Kontrastmodus «Kontrast erhöht» (DS19): Abweichungen hell und dunkel, wirkt über jedem Theme. */\n` +
+    `export const CONTRAST_MODE = ${JSON.stringify(kontrast, null, 4)} as const;\n`;
 
 mkdirSync(join(root, 'dist'), { recursive: true });
 mkdirSync(join(root, 'src/generated'), { recursive: true });
