@@ -22,6 +22,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- KONZEPT-MARKE 6.1a: Logo 240 × 56 (#59) gilt als beschlossen.
 - `BrandWordmark` trägt `data-wortmarke`: Logo nach WCAG 1.4.3, Prüfwerkzeuge nehmen es von der Kontrastprüfung aus
   (KONZEPT-MARKE 5.1, beschlossen 06.12.2026).
 - **Ansicht verbindlich (#70, DS15):** Das Konzept der Seitenbreite aus EduKSX-Glossary (vier Stufen Mobil,

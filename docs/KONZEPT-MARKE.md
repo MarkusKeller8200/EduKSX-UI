@@ -274,7 +274,7 @@ mit hell/dunkel:
 src/components/eduksx-icons.data.ts` (Baustein) und die Rasterdateien neu erzeugen
 (`node icons/raster.mjs --alle`). Ein Test prüft, dass Dateien und Baustein übereinstimmen. Jede Änderung braucht eine neue Freigabe.
 
-### 6.1a Logo 240 × 56 (Issue #59, Freigabe ausstehend im Beta-Test)
+### 6.1a Logo 240 × 56 (BESCHLOSSEN 29.11.2026, Issue #59 abgenommen)
 
 Für Oberflächen mit einem Logo-Feld von 240 × 56 px: Icon **EduKSX** (vier Bausteine) und Wortmarke **EduKSX** in
 **Inter 700** (M6), als Pfade gesetzt – die Dateien brauchen keine Schrift. Farben aus den `brand-*`-Tokens (E violett ·
@@ -469,3 +469,4 @@ Nach dem Entscheid: M3 ändert ggf. DS4 in `KONZEPT-DESIGN.md` (EduKSX-Architekt
 - 23.11.2026: Icon EduKSX-AI (#61), Motiv «drei Funken» von Markus gewählt; Bundle `ai`. Abnahme im Beta-Test.
 - 06.12.2026: Icon EduKSX-Registry (#75), Motiv «Ordner mit Reitern» von Markus gewählt; Bundle `registry`. Abnahme im Beta-Test.
 - 06.12.2026: Wortmarke gilt als Logo (WCAG 1.4.3), keine Kontrastanforderung; `data-wortmarke` (#86, Entscheid Markus).
+- 06.12.2026: 6.1a Logo 240 × 56 auf BESCHLOSSEN gesetzt (#59 am 29.11.2026 nach Beta-Test geschlossen).
