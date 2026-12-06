@@ -21,7 +21,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Geändert
 
 - `BrandWordmark` trägt `data-wortmarke`: Logo nach WCAG 1.4.3, Prüfwerkzeuge nehmen es von der Kontrastprüfung aus
-  (KONZEPT-MARKE 5.1, Bestätigung offen).
+  (KONZEPT-MARKE 5.1, beschlossen 06.12.2026).
 - **Ansicht verbindlich (#70, DS15):** Das Konzept der Seitenbreite aus EduKSX-Glossary (vier Stufen Mobil,
   Darstellungsoptimiert, Breit, Voll; darstellungsoptimierte Seiten bleiben schmal) ist für alle Module Pflicht
   (KONZEPT-TOKENS 4.3, Guideline §4).
