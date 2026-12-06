@@ -6,11 +6,13 @@
  *   GUI_TESTER_ENV=dev              DEV-System hinter Cloudflare Access bzw. eigenem Schutz, nur GUI_TESTER_ZIELE
  *   alles andere (prod, test …)     Start verweigert
  *
- * Seiten:  /            Oberfläche (Regelkatalog, Prüfung, Bericht)
- *          /testseite/  gebaute Testseite (dist-site), damit die Regeln an den Bausteinen live geprüft werden können
+ * Seiten:  /            gebaute Testseite (dist-site) mit Hauptmenü; der GUI-Tester ist dort die Seite #/gui-tester (#97)
+ *          /testseite/  dieselbe Testseite als Prüfziel, damit die Regeln an den Bausteinen live geprüft werden können
+ *          /api/…       Katalog, Prüfung, Berichte, Stand für das Hauptmenü
  */
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { berichtSchreiben, issueLink, zaehlen } from './lib/bericht.mjs';
@@ -39,9 +41,7 @@ const TYPEN = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const WURZELN = [
     ['/berichte/', BERICHTE],
     ['/testseite/', join(REPO, 'dist-site')],
-    ['/fonts/', join(REPO, 'site', 'public', 'fonts')],
-    ['/ui/', join(REPO, 'dist')],
-    ['/', join(HIER, 'public')],
+    ['/', join(REPO, 'dist-site')],
 ];
 
 const SICHERHEIT = {
@@ -50,7 +50,6 @@ const SICHERHEIT = {
     'X-Robots-Tag': 'noindex, nofollow',
     'Cross-Origin-Opener-Policy': 'same-origin',
 };
-const CSP_TESTER = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 
 function senden(res, status, body, typ = 'application/json; charset=utf-8', extra = {}) {
     res.writeHead(status, { 'Content-Type': typ, 'Cache-Control': 'no-store', ...SICHERHEIT, ...extra });
@@ -65,10 +64,10 @@ function statisch(req, res, pfad) {
         const datei = normalize(join(ordner, rel));
         if (!datei.startsWith(ordner + sep) && datei !== ordner) return senden(res, 403, { fehler: 'Pfad nicht erlaubt.' });
         if (!existsSync(datei) || !statSync(datei).isFile()) {
-            if (praefix === '/testseite/') return senden(res, 404, 'Testseite nicht gebaut: im Repo «npm run site:build» ausführen (das Startskript macht das).', 'text/plain; charset=utf-8');
+            if (praefix !== '/berichte/') return senden(res, 404, 'Testseite nicht gebaut: im Repo «npm run site:build» ausführen (das Startskript macht das).', 'text/plain; charset=utf-8');
             continue;
         }
-        const extra = praefix === '/' || praefix === '/berichte/' ? { 'Content-Security-Policy': praefix === '/berichte/' ? "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'self'" : CSP_TESTER } : {};
+        const extra = praefix === '/berichte/' ? { 'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'self'" } : {};
         return senden(res, 200, readFileSync(datei), TYPEN[extname(datei)] ?? 'application/octet-stream', extra);
     }
     return senden(res, 404, { fehler: 'Nicht gefunden.' });
@@ -136,6 +135,19 @@ async function pruefungStarten(adresse) {
     }
 }
 
+/** Stand für das Hauptmenü: Paketversion, Branch, Commit und die letzten Berichte (#97). */
+function git(...a) {
+    try { return execFileSync('git', a, { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; }
+}
+function info() {
+    const version = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8')).version;
+    const berichte = existsSync(BERICHTE)
+        ? readdirSync(BERICHTE).filter((id) => /^[\w.-]+$/.test(id) && existsSync(join(BERICHTE, id, 'bericht.json'))).sort().reverse().slice(0, 10)
+            .map((id) => { const b = berichtLaden(id); return { id, adresse: b.adresse, zeit: b.zeit, zaehler: b.zaehler }; })
+        : [];
+    return { umgebung, version, branch: git('branch', '--show-current'), commit: git('rev-parse', '--short', 'HEAD'), berichte };
+}
+
 function berichtLaden(id) {
     if (!/^[\w.-]+$/.test(id)) throw new Hinweis('Ungültige Kennung.');
     const datei = join(BERICHTE, id, 'bericht.json');
@@ -148,6 +160,8 @@ const server = createServer(async (req, res) => {
     const pfad = url.pathname;
     try {
         if (req.method === 'GET' && pfad === '/api/katalog') return senden(res, 200, { ...katalog(), umgebung });
+        if (req.method === 'GET' && pfad === '/api/info') return senden(res, 200, info());
+        if (req.method === 'GET' && (pfad === '/tester' || pfad === '/tester/')) return senden(res, 302, '', 'text/plain', { Location: '/#/gui-tester' });
         if (req.method === 'GET' && pfad === '/api/stand') return senden(res, 200, auftrag ?? { status: 'leer' });
         if (req.method === 'POST' && pfad === '/api/pruefen') {
             if (req.headers['content-type']?.split(';')[0] !== 'application/json') return senden(res, 415, { fehler: 'JSON erwartet.' });

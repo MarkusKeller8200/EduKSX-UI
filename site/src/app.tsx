@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import pkg from '../../package.json';
 import { BrandWordmark } from '../../src/components/brand-wordmark';
+import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
 import { cn } from '../../src/lib/cn';
 import { deviceFrame } from './devices';
 import { ENTRIES, GROUPS, type Entry } from './registry';
@@ -64,6 +65,7 @@ function PreviewBar() {
                             ))}
                         </select>
                     </label>
+                    <KontrastSchalter />
                     <button
                         type="button"
                         aria-pressed={s.vergleich}
@@ -158,7 +160,7 @@ function Nav({ route, onPick }: { route: string; onPick?: () => void }) {
                 aria-current={route === START ? 'page' : undefined}
                 className={cn('block rounded-md px-2 py-1.5 hover:bg-sidebar-accent', route === START && 'bg-sidebar-accent font-semibold')}
             >
-                Übersicht
+                Hauptmenü
             </a>
             {GROUPS.map((g) => (
                 <div key={g} className="space-y-1">
@@ -231,7 +233,7 @@ function Content() {
     // Neue Seite: nach oben, Fokus auf den Inhalt (Tastatur und Bildschirmleser).
     useEffect(() => {
         window.scrollTo(0, 0);
-        document.title = `${entry?.title ?? 'Übersicht'} – EduKSX-UI Testseite`;
+        document.title = `${entry?.title ?? 'Hauptmenü'} – EduKSX-UI Testseite`;
         if (EMBEDDED && window.parent !== window) {
             try {
                 window.parent.history.replaceState(null, '', `#/${route}`);
@@ -256,7 +258,7 @@ function Content() {
                     {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
                     Inhalt
                 </button>
-                <span className="truncate text-sm text-muted-foreground">{entry?.title ?? 'Übersicht'}</span>
+                <span className="truncate text-sm text-muted-foreground">{entry?.title ?? 'Hauptmenü'}</span>
             </nav>
             {menuOpen && (
                 <div id="testseite-nav" className="border-b border-border bg-sidebar p-4 lg:hidden">
@@ -340,8 +342,15 @@ function DeviceFrame({ w, h }: { w: number; h: number }) {
     );
 }
 
+/** Kontrastmodus (DS19): gleicher Speicher wie in jedem Modul (`eduksx:kontrast`). */
+function KontrastSchalter() {
+    const [kontrast, setKontrast] = useContrast();
+    return <ContrastToggle value={kontrast} onChange={setKontrast} />;
+}
+
 export function App() {
     useApplyScheme();
+    useContrast();
     const s = useSettings();
     if (EMBEDDED) return <Content />;
     const size = deviceFrame(s.ansicht, s.ausrichtung);

@@ -1,5 +1,5 @@
 {
-  "$description": "Farbpaare der Kontrastprüfung (Text 4,5:1, Linien und Fokus 3:1), übernommen aus EduKSX-Glossary tests/Unit/ContrastTest.php, ergänzt um input/background 3:1 (WCAG 1.4.11); Gefahr-Knopf und Hinweisboxen (#27)",
+  "$description": "Farbpaare der Kontrastprüfung (Text 4,5:1, Linien und Fokus 3:1), übernommen aus EduKSX-Glossary tests/Unit/ContrastTest.php, ergänzt um input/background 3:1 (WCAG 1.4.11); Gefahr-Knopf und Hinweisboxen (#27); primary als Markierung 3:1 zu Hintergrund, Leiste und Karte (DS19)",
   "pairs": [
     {
       "foreground": "foreground",
@@ -125,6 +125,21 @@
       "foreground": "foreground",
       "background": "destructive-soft",
       "min": 4.5
+    },
+    {
+      "foreground": "primary",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "primary",
+      "background": "muted",
+      "min": 3
+    },
+    {
+      "foreground": "primary",
+      "background": "card",
+      "min": 3
     }
   ]
 }

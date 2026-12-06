@@ -1,4 +1,4 @@
-export { TOKENS, CONTRAST_PAIRS, BUILTIN_THEMES } from './generated/tokens';
+export { TOKENS, CONTRAST_PAIRS, BUILTIN_THEMES, CONTRAST_MODE } from './generated/tokens';
 export { luminance, contrastRatio, checkTheme, defaultColors, KNOWN_TOKENS } from './contrast';
 export type { Mode, ThemeColors, ContrastFinding } from './contrast';
 export { BrandWordmark } from './components/brand-wordmark';
@@ -20,7 +20,7 @@ export { formatSchoolYear, schoolYearOf, parseSchoolYear, SCHOOL_YEAR_CUTOFF_DEF
 export type { SchoolYearStyle, SchoolYearCutoff } from './lib/school-year';
 export { cn } from './lib/cn';
 // Grundbausteine (#27, docs/KONZEPT-BAUSTEINE.md)
-export { Button, IconButton, buttonClasses, BUTTON_VARIANTS, BUTTON_SIZES } from './components/button';
+export { Button, IconButton, buttonClasses, BUTTON_VARIANTS, BUTTON_SIZES, TOGGLE_GROUP_CLASSES } from './components/button';
 export type { ButtonProps, IconButtonProps, ButtonVariant, ButtonSize } from './components/button';
 export { Tooltip } from './components/tooltip';
 export type { TooltipProps } from './components/tooltip';
@@ -36,5 +36,7 @@ export type { StatValue, StatCountProps, StatCountLegendProps } from './componen
 export type { AlertProps, AlertVariant } from './components/alert';
 export { ColorSchemeToggle, useColorScheme, resolveDark, COLOR_SCHEMES, COLOR_SCHEME_LABELS, COLOR_SCHEME_STORAGE_KEY, colorSchemeInitScript } from './components/color-scheme-toggle';
 export type { ColorScheme, ColorSchemeToggleProps } from './components/color-scheme-toggle';
+export { ContrastToggle, useContrast, CONTRAST_STORAGE_KEY } from './components/contrast-toggle';
+export type { ContrastToggleProps } from './components/contrast-toggle';
 export { ViewWidthToggle, FullscreenButton, useViewWidth, VIEW_WIDTHS, VIEW_WIDTH_LABELS, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, viewWidthClass } from './components/view-width-toggle';
 export type { ViewWidth, ViewWidthToggleProps, FullscreenButtonProps } from './components/view-width-toggle';

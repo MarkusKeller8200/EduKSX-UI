@@ -182,3 +182,10 @@ export const ShrinkSymbol = make(
         <path d="M9 4.2V9m0 0H4.2M9 9 3 3" />
     </>,
 );
+/** Lucide `Contrast` – Kontrast erhöht (DS19) */
+export const ContrastSymbol = make(
+    <>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 18a6 6 0 0 0 0-12v12z" />
+    </>,
+);

@@ -17,9 +17,19 @@ done
 command -v node >/dev/null || { echo "Node.js fehlt (20 oder neuer)."; exit 1; }
 [ "$(node -p "process.versions.node.split('.')[0]")" -ge 20 ] || { echo "Node.js 20 oder neuer nötig."; exit 1; }
 cd "$REPO"
-[ -d node_modules ] || npm ci --no-audit --no-fund
-{ [ "$NEU" = 1 ] || [ ! -f dist/tokens.css ]; } && npm run build
-{ [ "$NEU" = 1 ] || [ ! -f dist-site/index.html ]; } && npm run site:build
+# Stand = Commit + lokale Änderungen an Quellen; weicht er vom letzten Bau ab, wird neu gebaut (#97).
+STAND="$(git rev-parse HEAD 2>/dev/null || true)
+$(git status --porcelain -- src site tokens icons scripts package.json package-lock.json 2>/dev/null || true)"
+STAND="$(printf '%s' "$STAND")"  # Zeilenumbrüche am Ende wie beim Einlesen entfernen
+LOCK="$(sha256sum package-lock.json 2>/dev/null || shasum -a 256 package-lock.json)"; LOCK="${LOCK%% *}"
+if [ ! -d node_modules ] || [ "$(cat node_modules/.bau-lock 2>/dev/null)" != "$LOCK" ]; then
+  npm ci --no-audit --no-fund && printf '%s' "$LOCK" > node_modules/.bau-lock
+fi
+if [ "$NEU" = 1 ] || [ ! -f dist-site/index.html ] || [ "$(cat dist-site/.bau-stand 2>/dev/null)" != "$STAND" ]; then
+  npm run build && npm run site:build && printf '%s' "$STAND" > dist-site/.bau-stand
+else
+  echo "Build ist aktuell (gleicher Stand wie beim letzten Start)"
+fi
 cd "$HIER"
 [ -d node_modules ] || npm ci --no-audit --no-fund
 npx playwright install chromium
@@ -28,5 +38,7 @@ URL="http://127.0.0.1:$PORT/"
 if [ "$BROWSER" = 1 ]; then
   ( sleep 2; command -v open >/dev/null && open "$URL" || xdg-open "$URL" >/dev/null 2>&1 || true ) &
 fi
+echo "Stand: Branch $(git -C "$REPO" branch --show-current), Commit $(git -C "$REPO" rev-parse --short HEAD)"
+echo "Testseite mit Hauptmenü: $URL  (GUI-Tester: ${URL}#/gui-tester)"
 echo "GUI-Tester läuft auf $URL – beenden mit Ctrl+C"
 exec node server.mjs

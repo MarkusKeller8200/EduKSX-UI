@@ -33,16 +33,20 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
 | `destructive` | Gefahr | Rot als Fläche, Schrift `destructive-contrast` | Löschen, Unumkehrbares |
 | `link` | Link | funktionales Blau, **immer unterstrichen** | Navigation im Text |
 
-- **Grössen** (`size`): `sm` 32 px, `default` 36 px, `lg` 40 px (16 px Schrift), `icon` 36 × 36, `icon-sm` 32 × 32.
+- **Grössen** (`size`): `sm` 32 px, `default` 36 px, `lg` 40 px (16 px Schrift), `icon` 36 × 36, `icon-sm` 32 × 32,
+  `icon-xs` 28 × 28 (nur innerhalb einer Umschalter-Leiste).
   Alle über dem Mindestziel 24 × 24 px (WCAG 2.5.8).
 - **Zustände** (KONZEPT-MARKE 5.4): Normal · Hover (Fläche heller bzw. dunkler gemischt) · Fokus (Ring) · Gedrückt
   (Fläche stärker gemischt) · Deaktiviert (`disabled`, 50 % Deckkraft) · Lädt (`loading`: Ladeanzeige, bleibt
-  fokussierbar, `aria-busy` und `aria-disabled`, löst nichts aus) · Umschalter (`aria-pressed`, Rahmen/Ring, nicht
-  nur Farbe). Die Mischung `color-mix(in srgb, …)` ist so gewählt, dass die Schrift in jedem Zustand mind. 4,5 : 1
+  fokussierbar, `aria-busy` und `aria-disabled`, löst nichts aus) · Umschalter (`aria-pressed`, gewählte Option als
+  Fläche in `primary`, kein Ring; Kontrastmodus ergänzt eine Kontur). Die Mischung `color-mix(in srgb, …)` ist so gewählt, dass die Schrift in jedem Zustand mind. 4,5 : 1
   behält; der Test rechnet das hell und dunkel nach.
 - `type="button"` ist Vorgabe (kein ungewolltes Absenden). Symbol vor dem Text mit `icon={…}` (Lucide, 16 px).
 - **`IconButton`** (nur Symbol): `label` ist Pflicht und wird `aria-label` **und** Tooltip (KONZEPT-MARKE 6.2); das
   Symbol ist `aria-hidden`; `pressed` für Umschalter.
+- **Umschalter-Leiste** (`TOGGLE_GROUP_CLASSES`, `data-slot="toggle-group"`): Fläche `muted`, 36 px hoch, innen 4 px
+  Abstand, Optionen `icon-xs`. So sind alle Knöpfe einer Kopfzeile 36 px hoch (`ViewWidthToggle`,
+  `ColorSchemeToggle`, `FullscreenButton`, `ContrastToggle`, Knöpfe `default`).
 - **Links, die wie Knöpfe aussehen:** `<a className={buttonClasses({ variant: 'outline' })}>`.
 
 ### 2.2 Tooltip (4.1) – `Tooltip`

@@ -177,7 +177,7 @@ markenrelevanten:
 
 | Rolle | Token | Hell | Dunkel | Regel |
 | --- | --- | --- | --- | --- |
-| Hauptknopf | `primary` / `primary-foreground` | `#FF8A00` / `#222222` | `#FF8A00` / `#151B24` | Orange als **Fläche** mit dunkler Schrift (6,73 : 1), nie weisse Schrift |
+| Hauptknopf | `primary` / `primary-foreground` | `#D97400` / `#222222` | `#FF8A00` / `#151B24` | UI-Orange als **Fläche** mit dunkler Schrift (4,89 : 1), hebt sich vom hellen Grund ab (3,26 : 1 auf Weiss, 3,01 auf `muted`, WCAG 1.4.11). Marken-Orange `#FF8A00` hell nur für Wortmarke und Icons (DS19, BESCHLOSSEN 06.12.2026) |
 | Link, Fokus, Info | `link`, `ring`, `info` | `#0272AD` | `#32B8F2` | funktionales Blau statt Markenblau (5,23 : 1) |
 | Sekundärtext | `muted-foreground` | `#5A6678` | `#AAB6C7` | ersetzt CI `text.muted` `#64748B` («ggf. prüfen») |
 | Begriff unterstrichen | `term-underline` | `#7952B3` | `#B59AFF` | Violett als Akzent |
@@ -405,7 +405,7 @@ EduKSX-Architektur #89 (A10, A12, A13, DS4 nach M3), EduKSX-Prototyp #72 (A11 na
 | M4 | Signatur «Developed by MarKusSXCH» | abschaltbar (Vorgabe ein) / immer sichtbar | abschaltbar durch Admin der Instanz, Vorgabe eingeschaltet | BESCHLOSSEN 22.11.2026 |
 | M5 | GitHub-Vorschaubilder | CI-Farben im Blueprint / bleibt neutral | CI-Farben: `[social_preview]` mit `farbe = "#151b24"`, `akzent = "#ff8a00"` in jedem EduKSX-Repo; Vorschlag als Vorgabe im Blueprint | BESCHLOSSEN 22.11.2026 |
 | M6 | Schriften (3.4) | Aptos als Rückfall wie CI / nur freie, selbst gehostete Schriften | keine plattformabhängigen Schriften; Inter für Oberfläche, JetBrains Mono für Code und IDs, Rückfall nur generische System-Stacks; kein Aptos | BESCHLOSSEN 22.11.2026 |
-| M7 | Schriftgewichte (3.4) | 450/550 mit Inter Variable / 400/500/600/700 statisch | statisch 400, 500, 600, 700; keine Zwischengewichte, Inter Variable nicht Pflicht (geprüft mit `docs/pruefseiten/schriftgewichte.html`) | BESCHLOSSEN 22.11.2026 |
+| M7 | Schriftgewichte (3.4) | 450/550 mit Inter Variable / 400/500/600/700 statisch | statisch 400, 500, 600, 700; keine Zwischengewichte, Inter Variable nicht Pflicht (geprüft mit der Prüfseite «Schriftgewichte» der Testseite) | BESCHLOSSEN 22.11.2026 |
 
 Nach dem Entscheid: M3 ändert ggf. DS4 in `KONZEPT-DESIGN.md` (EduKSX-Architektur); M1/M2 das Modulregister.
 Änderungen in anderen Repos als EduKSX-UI erst nach Rückfrage.

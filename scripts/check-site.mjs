@@ -19,7 +19,7 @@ const FORBIDDEN = /fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit\.net|
 for (const f of files.filter((f) => /\.(html|css|js)$/.test(f))) {
     if (FORBIDDEN.test(readFileSync(f, 'utf8'))) errors.push(`${f.slice(out.length)}: lädt Schriften von einem fremden Dienst (M6: selbst hosten)`);
 }
-for (const need of ['index.html', 'fonts/fonts.css', 'fonts/inter-latin-opsz-normal.woff2', 'fonts/jetbrains-mono-latin-wght-normal.woff2', 'pruefseiten/schriftgewichte.html']) {
+for (const need of ['index.html', 'fonts/fonts.css', 'fonts/inter-latin-opsz-normal.woff2', 'fonts/jetbrains-mono-latin-wght-normal.woff2']) {
     if (!existsSync(join(out, need))) errors.push(`${need} fehlt`);
 }
 if (errors.length) {

@@ -1,7 +1,9 @@
 ﻿<#
   GUI-Tester von EduKSX-UI starten (Windows, PowerShell; #82).
-  Aufruf im Repo:  .\gui-tester\start.ps1            (baut bei Bedarf und öffnet den Browser)
-                   .\gui-tester\start.ps1 -NeuBauen  (Bibliothek und Testseite neu bauen)
+  Aufruf im Repo:  .\start.ps1  oder  .\gui-tester\start.ps1
+                   (baut automatisch neu, wenn sich der Stand geändert hat, z. B. nach git pull oder Branch-Wechsel;
+                    öffnet Testseite und GUI-Tester im Browser)
+                   .\gui-tester\start.ps1 -NeuBauen  (Neubau erzwingen)
                    .\gui-tester\start.ps1 -Port 4181
   Läuft nur lokal (127.0.0.1). Nie auf PROD oder TEST.
 #>
@@ -28,9 +30,21 @@ if ($version -lt 20) { throw "Node.js $version ist zu alt, nötig ist 20 oder ne
 
 Push-Location $Repo
 try {
-    if (-not (Test-Path 'node_modules')) { Schritt 'Abhängigkeiten von EduKSX-UI installieren'; Ausfuehren 'npm' @('ci', '--no-audit', '--no-fund') }
-    if ($NeuBauen -or -not (Test-Path 'dist/tokens.css')) { Schritt 'Bibliothek bauen'; Ausfuehren 'npm' @('run', 'build') }
-    if ($NeuBauen -or -not (Test-Path 'dist-site/index.html')) { Schritt 'Testseite bauen'; Ausfuehren 'npm' @('run', 'site:build') }
+    # Stand = Commit + lokale Änderungen an Quellen; weicht er vom letzten Bau ab, wird neu gebaut (#97).
+    $stand = (& git rev-parse HEAD 2>$null) + "`n" + ((& git status --porcelain -- src site tokens icons scripts package.json package-lock.json 2>$null) -join "`n")
+    $standDatei = 'dist-site/.bau-stand'
+    $alterStand = if (Test-Path $standDatei) { Get-Content $standDatei -Raw } else { '' }
+    $lock = (Get-FileHash 'package-lock.json').Hash
+    $lockDatei = 'node_modules/.bau-lock'
+    if (-not (Test-Path 'node_modules') -or -not (Test-Path $lockDatei) -or (Get-Content $lockDatei -Raw).Trim() -ne $lock) {
+        Schritt 'Abhängigkeiten von EduKSX-UI installieren'; Ausfuehren 'npm' @('ci', '--no-audit', '--no-fund')
+        Set-Content -Path $lockDatei -Value $lock -NoNewline
+    }
+    if ($NeuBauen -or -not (Test-Path 'dist-site/index.html') -or $alterStand.Trim() -ne $stand.Trim()) {
+        Schritt 'Bibliothek bauen'; Ausfuehren 'npm' @('run', 'build')
+        Schritt 'Testseite bauen'; Ausfuehren 'npm' @('run', 'site:build')
+        Set-Content -Path $standDatei -Value $stand -NoNewline
+    } else { Schritt 'Build ist aktuell (gleicher Stand wie beim letzten Start)' }
 
     Set-Location $Hier
     if (-not (Test-Path 'node_modules')) { Schritt 'Abhängigkeiten des GUI-Testers installieren'; Ausfuehren 'npm' @('ci', '--no-audit', '--no-fund') }
@@ -43,7 +57,9 @@ try {
     if (-not $OhneBrowser) {
         Start-Job -ScriptBlock { param($u) Start-Sleep -Seconds 2; Start-Process $u } -ArgumentList $Adresse | Out-Null
     }
-    Schritt "GUI-Tester läuft auf $Adresse – beenden mit Ctrl+C"
+    $zweig = (& git branch --show-current 2>$null)
+    Schritt "Stand: Branch $zweig, Commit $((& git rev-parse --short HEAD 2>$null))"
+    Schritt "Testseite mit Hauptmenü: $Adresse  (GUI-Tester: ${Adresse}#/gui-tester) – beenden mit Ctrl+C"
     node server.mjs
 }
 finally {

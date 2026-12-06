@@ -12,17 +12,23 @@ prod/test/staging im Namen.
 Windows (PowerShell, ohne WSL), im Repo-Ordner:
 
 ```powershell
-.\gui-tester\start.ps1            # baut bei Bedarf, lädt Chromium einmalig, öffnet den Browser
-.\gui-tester\start.ps1 -NeuBauen  # Bibliothek und Testseite neu bauen (nach einem git pull)
-.\gui-tester\start.ps1 -Port 4181
+.\start.ps1                        # alles in einem: baut bei Bedarf, startet Testseite und GUI-Tester
+.\start.ps1 -NeuBauen              # Neubau erzwingen
+.\start.ps1 -Port 4181
 ```
+
+Das Skript merkt sich den gebauten Stand (Commit und lokale Änderungen). Nach `git pull` oder einem Branch-Wechsel
+baut es Bibliothek und Testseite von selbst neu, nach einer geänderten `package-lock.json` installiert es die
+Abhängigkeiten neu. Es öffnet `http://127.0.0.1:4180/`: die **Testseite** mit Hauptmenü (Stand mit Version, Branch und Commit, letzte
+Berichte). Der **GUI-Tester** ist dort eine Seite (`#/gui-tester`, Gruppe «Werkzeuge»), gebaut mit den Bausteinen von
+`@eduksx/ui` (#97). Prüfziel für die Bausteine bleibt `/testseite/`. `.\gui-tester\start.ps1` geht weiterhin.
 
 Blockiert PowerShell das Skript, einmalig für diese Sitzung erlauben:
 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
-macOS/Linux: `./gui-tester/start.sh` (gleiche Optionen: `--neu-bauen`, `--port`, `--ohne-browser`).
+macOS/Linux: `./start.sh` (gleiche Optionen: `--neu-bauen`, `--port`, `--ohne-browser`).
 
-Danach `http://127.0.0.1:4180/` – der Tester ist nur auf dem eigenen Rechner erreichbar.
+Danach `http://127.0.0.1:4180/` (Hauptmenü) – nur auf dem eigenen Rechner erreichbar.
 
 ## Was geprüft wird
 

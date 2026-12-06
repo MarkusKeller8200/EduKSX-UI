@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { cn } from '../lib/cn';
-import { IconButton } from './button';
+import { IconButton, TOGGLE_GROUP_CLASSES } from './button';
 import { ExpandSymbol, LaptopSymbol, Maximize2Symbol, MoveHorizontalSymbol, ShrinkSymbol, SmartphoneSymbol } from './symbols';
 
 /**
@@ -92,7 +92,7 @@ const ICONS: Record<ViewWidth, typeof LaptopSymbol> = {
  */
 export function ViewWidthToggle({ value, onChange, label = 'Ansicht', options = VIEW_WIDTHS, tooltipSide = 'bottom', className }: ViewWidthToggleProps) {
     return (
-        <div role="group" aria-label={label} className={cn('inline-flex gap-0.5 rounded-md border border-border bg-background p-0.5', className)}>
+        <div role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {options.map((v) => {
                 const Icon = ICONS[v];
                 const active = v === value;
@@ -102,7 +102,7 @@ export function ViewWidthToggle({ value, onChange, label = 'Ansicht', options = 
                         label={VIEW_WIDTH_LABELS[v]}
                         icon={<Icon />}
                         pressed={active}
-                        size="icon-sm"
+                        size="icon-xs"
                         variant={active ? 'default' : 'ghost'}
                         tooltipSide={tooltipSide}
                         onClick={() => onChange(v)}
@@ -133,7 +133,7 @@ export function FullscreenButton({ tooltipSide = 'bottom', className }: Fullscre
         <IconButton
             label={active ? 'Vollbild beenden' : 'Vollbild'}
             icon={active ? <ShrinkSymbol /> : <ExpandSymbol />}
-            size="icon-sm"
+            size="icon"
             variant="outline"
             tooltipSide={tooltipSide}
             className={className}

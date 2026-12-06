@@ -155,6 +155,20 @@ Für alle Module verbindlich – Weg der Registry (AD20/AD21):
 Ablösung: EduKSX-Glossary speichert heute zusätzlich ein Cookie `appearance` und rendert `.dark` auf dem Server; es
 stellt auf diesen Weg um (Issue im Glossary).
 
+### 4.5 Kontrastmodus (BESCHLOSSEN 06.12.2026, DS19)
+
+Eigener Schalter neben Hell/Dunkel, wie im Prototyp EduKSX-Experience (GUI-EX). Er gilt in jedem Theme und in
+beiden Farbschemata.
+
+1. **Speicher:** `localStorage` `eduksx:kontrast` = `an`; aus = Schlüssel fehlt. Kein Cookie, ohne Personenbezug.
+2. **Kein Aufblitzen:** `colorSchemeInitScript()` setzt `data-kontrast="an"` am Wurzelelement vor dem ersten Zeichnen.
+3. **Werte:** `tokens/kontrast.json`, ausgegeben als `:root[data-kontrast="an"]` und `:root.dark[data-kontrast="an"]`.
+   Hell: Schrift und Rahmen schwarz, Primär `#A85400` mit weisser Schrift (5,34 : 1), Links `#0037A6`.
+   Dunkel: Hintergrund schwarz, Primär `#FF8A00` mit schwarzer Schrift, Fokus gelb `#FFD400`.
+4. **Zusatzregeln:** keine Schatten und kein Weichzeichnen, Fokusrahmen 3 px, Links immer unterstrichen,
+   Umschalter-Leiste mit Rahmen, gewählte Option zusätzlich mit 2-px-Kontur.
+5. **Baustein:** `ContrastToggle` mit `useContrast()`, Symbol Lucide `Contrast`, in der Kopfzeile neben dem Farbschema.
+
 ## 5. Animation (#26, BESCHLOSSEN 22.11.2026)
 
 | Token | Wert | Verwendung |
