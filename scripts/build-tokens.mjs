@@ -136,6 +136,17 @@ const tokensCss =
     `@media (prefers-reduced-motion: reduce) {\n    :root {\n${lines(
         durations.map((d) => `        --duration-${d.name}: 0ms;`),
     )}\n    }\n}\n` +
+    '\n/* Dichte (DS21): data-dichte am Wurzelelement verschiebt das Abstandsraster. Kompakt nur mit Maus/Trackpad ab sm\n' +
+    '   (nie auf Touch); data-dichte-fest an einem Bereich (z. B. öffentliche Leseseite) hält ihn auf Normal. */\n' +
+    `@media (min-width: ${tokens.breakpoint.sm.$value}) and (pointer: fine) {\n    :root[data-dichte="kompakt"] {\n        --spacing: ${tokens.size.density.kompakt.$value};\n    }\n}\n\n` +
+    `:root[data-dichte="komfortabel"] {\n    --spacing: ${tokens.size.density.komfortabel.$value};\n}\n\n` +
+    `[data-dichte-fest] {\n    --spacing: ${spacing};\n}\n\n` +
+    '/* Animationen reduzieren (DS22): wie prefers-reduced-motion, als Schalter der Person (data-bewegung="aus"). */\n' +
+    `:root[data-bewegung="aus"] {\n${lines(durations.map((d) => `    --duration-${d.name}: 0ms;`))}\n}\n\n` +
+    ':root[data-bewegung="aus"] *,\n:root[data-bewegung="aus"] *::before,\n:root[data-bewegung="aus"] *::after {\n    animation-duration: 0ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0ms !important;\n    scroll-behavior: auto !important;\n}\n\n' +
+    '/* Transparenz deaktivieren (DS22): kein Weichzeichnen, deckender Hintergrund hinter Dialogen (data-transparenz="aus"). */\n' +
+    ':root[data-transparenz="aus"] *,\n:root[data-transparenz="aus"] *::backdrop {\n    backdrop-filter: none !important;\n}\n\n' +
+    ':root[data-transparenz="aus"] dialog::backdrop {\n    background-color: color-mix(in srgb, black 70%, var(--background)) !important;\n}\n' +
     '\n/* Standard «EduKSX - Orange» ausdrücklich, z. B. für einen Bereich in einer Seite mit anderem Theme. */\n' +
     `[data-theme="eduksx"] {\n${decl('light')}\n}\n\n` +
     `.dark[data-theme="eduksx"],\n.dark [data-theme="eduksx"],\n[data-theme="eduksx"] .dark {\n${decl('dark')}\n}\n` +

@@ -13,6 +13,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Fenster «Erscheinungsbild»** (#107, DS20–DS22): `AppearanceButton`, `AppearanceDialog`, `useAppearance` mit Theme
+  (`eduksx:theme`), Dichte Kompakt / Normal / Komfortabel (`eduksx:dichte`, `data-dichte`, Kompakt nur mit Maus ab
+  sm, `data-dichte-fest` für Leseseiten), «Animationen reduzieren» (`eduksx:bewegung`) und «Transparenz deaktivieren»
+  (`eduksx:transparenz`); `colorSchemeInitScript()` setzt alles vor dem ersten Zeichnen. Tokens `size.density.*`.
+  Testseite: Knopf in der Vorschau-Leiste (Theme-Auswahl nutzt jetzt `eduksx:theme`), Seite «AppearanceDialog».
+
 - **KONZEPT-OBERFLAECHE.md** (#110, DS20–DS24): Erscheinungsbild (Dichte, Animationen, Transparenz, Fenster
   «Erscheinungsbild», keine Stile, Theme = Akzent) und Bedienmuster aus dem Prototyp GUI-EX (Suche `Ctrl/⌘ K`,
   Kacheln, Cockpit, Zeitstrahl, Tabelle, Dossier mit Tabs, Detailspalte, Arbeitsfläche) als Regeln.

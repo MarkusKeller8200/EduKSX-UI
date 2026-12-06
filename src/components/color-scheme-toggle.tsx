@@ -30,11 +30,12 @@ export function resolveDark(scheme: ColorScheme): boolean {
  * Skript gegen das Aufblitzen beim Laden (#71, DS16): als Inline-`<script>` im `<head>` vor dem CSS einsetzen. Liest
  * nur den festen Schlüssel `eduksx:farbschema` aus `localStorage` (gleicher Speicher in allen Modulen, #72; kein
  * Cookie, nie `location` oder `location.hash`) und setzt `.dark` und `color-scheme`, bevor die Seite gezeichnet wird.
- * Setzt auch den Kontrastmodus (`eduksx:kontrast`, DS19). Der Text ist fest, ohne eingesetzte Werte (#77, CodeQL js/bad-code-sanitization). Bei einer Script-CSP mit Nonce
+ * Setzt auch den Kontrastmodus (`eduksx:kontrast`, DS19) und das Erscheinungsbild (`eduksx:theme`, `eduksx:dichte`,
+ * `eduksx:bewegung`, `eduksx:transparenz`, DS20–DS22). Der Text ist fest, ohne eingesetzte Werte (#77, CodeQL js/bad-code-sanitization). Bei einer Script-CSP mit Nonce
  * einbinden.
  */
 const COLOR_SCHEME_INIT_SCRIPT =
-    "(function(){try{var s=localStorage.getItem('eduksx:farbschema');if(s!=='light'&&s!=='dark')s='system';var d=s==='dark'||(s==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';if(localStorage.getItem('eduksx:kontrast')==='an')r.setAttribute('data-kontrast','an');}catch(e){}})();";
+    "(function(){try{var s=localStorage.getItem('eduksx:farbschema');if(s!=='light'&&s!=='dark')s='system';var d=s==='dark'||(s==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';if(localStorage.getItem('eduksx:kontrast')==='an')r.setAttribute('data-kontrast','an');var t=localStorage.getItem('eduksx:theme');if(t==='eduksx')r.removeAttribute('data-theme');else if(t&&/^[a-z0-9-]{1,40}$/.test(t))r.setAttribute('data-theme',t);var k=localStorage.getItem('eduksx:dichte');if(k==='normal')r.removeAttribute('data-dichte');else if(k==='kompakt'||k==='komfortabel')r.setAttribute('data-dichte',k);if(localStorage.getItem('eduksx:bewegung')==='aus')r.setAttribute('data-bewegung','aus');if(localStorage.getItem('eduksx:transparenz')==='aus')r.setAttribute('data-transparenz','aus');}catch(e){}})();";
 
 export function colorSchemeInitScript(): string {
     return COLOR_SCHEME_INIT_SCRIPT;
