@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de-CH">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <title>GUI-Tester – EduKSX-UI</title>
+        <script src="farbschema-init.js"></script>
+        <link rel="stylesheet" href="/fonts/fonts.css" />
+        <link rel="stylesheet" href="/ui/tokens.css" />
+        <link rel="stylesheet" href="app.css" />
+        <link rel="icon" href="/testseite/favicon.png" />
+    </head>
+    <body>
+        <header class="kopf">
+            <div class="marke"><span class="w-e">Edu</span><span class="w-k">K</span><span class="w-sx">SX</span>-UI <span class="leise">GUI-Tester</span></div>
+            <span id="umgebung" class="badge"></span>
+            <div class="rechts">
+                <div role="group" aria-label="Ansicht" class="gruppe desk" id="ansicht"></div>
+                <div role="group" aria-label="Farbschema" class="gruppe" id="farbschema"></div>
+                <button type="button" class="knopf rahmen desk" id="vollbild" aria-label="Vollbild" title="Vollbild">⤢</button>
+            </div>
+        </header>
+        <main id="haupt">
+            <div class="inhalt">
+                <section aria-labelledby="t-pruefen" class="karte">
+                    <h1 id="t-pruefen">Oberfläche prüfen</h1>
+                    <p class="leise">Prüft eine Adresse in allen Pflicht-Ansichten hell und dunkel gegen die Regeln von EduKSX-UI. Lokal nur localhost, *.localhost, *.test und freigegebene Hosts; nie PROD oder TEST.</p>
+                    <form id="form" class="formular">
+                        <label for="adresse">Adresse</label>
+                        <input id="adresse" name="adresse" type="url" required autocomplete="url" />
+                        <div class="knoepfe">
+                            <button type="button" class="knopf rahmen" id="testseite">Testseite eintragen</button>
+                            <button type="submit" class="knopf haupt" id="start">Prüfen</button>
+                        </div>
+                    </form>
+                    <div id="stand" class="stand" role="status" aria-live="polite"></div>
+                    <progress id="balken" max="1" value="0" hidden></progress>
+                </section>
+
+                <section aria-labelledby="t-ergebnis" class="karte" id="ergebnis" hidden>
+                    <h2 id="t-ergebnis">Ergebnis</h2>
+                    <p id="zaehler" class="zaehler"></p>
+                    <div class="knoepfe">
+                        <label for="repo" class="klein">Repo für das Issue</label>
+                        <input id="repo" class="kurz" value="MarkusKeller8200/EduKSX-UI" />
+                        <button type="button" class="knopf rahmen" id="issue">Issue-Entwurf öffnen</button>
+                        <a class="knopf rahmen" id="bericht-link" target="_blank" rel="noopener">Bericht öffnen</a>
+                        <button type="button" class="knopf haupt" id="hand-speichern">Handprüfung speichern</button>
+                    </div>
+                    <div id="abbrueche"></div>
+                </section>
+
+                <section aria-labelledby="t-regeln" class="karte">
+                    <h2 id="t-regeln">Regeln</h2>
+                    <p class="leise">Automatisch geprüfte Regeln zeigen nach einer Prüfung ihr Ergebnis; Regeln «von Hand» hakst du selbst ab und speicherst sie im Bericht.</p>
+                    <div class="tabelle" tabindex="0" role="region" aria-label="Regeltabelle">
+                        <table>
+                            <caption class="sr-only">Regelkatalog</caption>
+                            <thead><tr><th scope="col">Status</th><th scope="col">Regel</th><th scope="col">Prüfart</th><th scope="col">Quelle</th></tr></thead>
+                            <tbody id="regeln"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section aria-labelledby="t-fotos" class="karte" id="fotos-teil" hidden>
+                    <h2 id="t-fotos">Bildschirmfotos</h2>
+                    <div id="fotos" class="fotos"></div>
+                </section>
+            </div>
+        </main>
+        <script type="module" src="app.js"></script>
+    </body>
+</html>

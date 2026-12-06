@@ -1,0 +1,9 @@
+node_modules
+gui-tester/node_modules
+gui-tester/berichte
+dist
+dist-site
+.git
+*.png
+!icons/**/*.png
+!site/public/*.png
