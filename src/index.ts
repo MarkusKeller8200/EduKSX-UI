@@ -167,5 +167,11 @@ export { Term, TermText, GlossaryProvider, findTerms, splitTerms, useTermHighlig
 export type { TermEntry } from './components/term';
 // Druck (#143, KONZEPT-TOKENS §5b)
 export { PrintHeader, printDate } from './components/print';
+export { Wizard } from './components/wizard';
+export type { WizardStep, WizardProps } from './components/wizard';
+export { ErrorSummary, FormActions, useUnsavedChanges } from './components/form-page';
+export type { FormError, ErrorSummaryProps, FormActionsProps } from './components/form-page';
+export { ColumnMapping, guessMapping, missingTargets, parseCsv } from './components/column-mapping';
+export type { ImportTarget, ColumnMap, ColumnMappingProps } from './components/column-mapping';
 export { AuthLayout, LoginForm } from './components/auth';
 export type { AuthLayoutProps, LoginFormProps, LoginValues } from './components/auth';

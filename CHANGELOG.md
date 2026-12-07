@@ -8,6 +8,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Seitenmuster** (#146–#149, DS28): Regeln für Liste, Detail, Liste mit Detail, Formular, Assistent, Einstellungen,
+  Suchtreffer und Import/Export in KONZEPT-OBERFLAECHE §3.8–§3.15 (Entscheide O11–O15). Neue Bausteine `Wizard`
+  (Assistent mit Prüfung je Schritt und Übersicht), `ErrorSummary` (Fehlerübersicht mit Links zu den Feldern),
+  `FormActions` und `useUnsavedChanges` (Speichern-Leiste, ungespeicherte Änderungen), `ColumnMapping` mit `parseCsv`,
+  `guessMapping`, `missingTargets` (Spaltenzuordnung beim Import). Testseite: neue Gruppe «Seitenmuster» mit acht
+  Beispielseiten.
 - **Anmeldung statt Basic Auth auf DEV** (#166, KONZEPT-BAUSTEINE §2.47): Bausteine `AuthLayout` und `LoginForm`
   (Passwort anzeigen, Feststelltaste, allgemeine Fehlermeldung), Seite «Anmeldung» auf der Testseite, Anmeldeseite
   `/anmelden` der App. Der Server prüft gegen einen scrypt-Hash (`DEV_PASSWORT_HASH`), setzt ein signiertes Cookie und

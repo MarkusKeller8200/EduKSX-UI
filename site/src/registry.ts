@@ -40,9 +40,12 @@ import { AnmeldungSeite } from './sections/bausteine/anmeldung';
 import { Schriftgewichte } from './sections/schriftgewichte';
 import { GuiTester } from './sections/gui-tester';
 import { CoreMailSeite } from './sections/core/mail';
+import { MusterDetailSeite, MusterListeDetailSeite, MusterListeSeite } from './sections/muster/liste';
+import { MusterAssistentSeite, MusterFormularSeite } from './sections/muster/formular';
+import { MusterEinstellungenSeite, MusterImportExportSeite, MusterSuchtrefferSeite } from './sections/muster/weitere';
 
-export type Group = 'Grundlagen' | 'Marke' | 'Bausteine' | 'Core' | 'Werkzeuge' | 'Prüfseiten';
-export const GROUPS: Group[] = ['Grundlagen', 'Marke', 'Bausteine', 'Core', 'Werkzeuge', 'Prüfseiten'];
+export type Group = 'Grundlagen' | 'Marke' | 'Bausteine' | 'Seitenmuster' | 'Core' | 'Werkzeuge' | 'Prüfseiten';
+export const GROUPS: Group[] = ['Grundlagen', 'Marke', 'Bausteine', 'Seitenmuster', 'Core', 'Werkzeuge', 'Prüfseiten'];
 
 /**
  * Inhaltsverzeichnis der Testseite. Eine Zeile je Seite; neue Bausteine (#27) bekommen eine Datei unter
@@ -134,6 +137,14 @@ export const ENTRIES: Entry[] = [
     { id: 'neue-version', title: 'Neue Version', group: 'Bausteine', status: 'entwicklung', summary: 'Hinweis «Neue Version verfügbar» mit «Neu laden», sobald eine neue Version ausgerollt ist.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.48' }, issues: [162], Page: NeueVersionSeite },
     { id: 'ladezustaende', title: 'Ladezustände', group: 'Bausteine', status: 'entwicklung', summary: 'Spinner und Platzhalter (Skeleton) in der Form des Inhalts.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.13' }, issues: [139], Page: LadezustaendeSeite },
     { id: 'anmeldung', title: 'Anmeldung (LoginForm)', group: 'Bausteine', status: 'entwicklung', summary: 'Anmeldeseite mit Marke, Benutzername und Passwort, Passwort anzeigen, allgemeiner Fehlermeldung und Rückkehr zur aufgerufenen Seite.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.47' }, issues: [166], Page: AnmeldungSeite },
+    { id: 'muster-liste', title: 'Liste', group: 'Seitenmuster', status: 'entwicklung', summary: 'Suche, Filter, Sortierung, gesetzte Filter, Anzahl, zwei Leerzustände und Seiten.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.8' }, issues: [146, 147], Page: MusterListeSeite },
+    { id: 'muster-detail', title: 'Detail', group: 'Seitenmuster', status: 'entwicklung', summary: 'Pfad, Seitenkopf mit Status und Aktionen, Abschnitte als Karten, Verlauf.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.9' }, issues: [146, 147], Page: MusterDetailSeite },
+    { id: 'muster-liste-detail', title: 'Liste mit Detail', group: 'Seitenmuster', status: 'entwicklung', summary: 'Breit nebeneinander mit verschiebbarer Trennlinie, schmal Detail als eigene Seite.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.10' }, issues: [146, 147], Page: MusterListeDetailSeite },
+    { id: 'muster-formular', title: 'Formular', group: 'Seitenmuster', status: 'entwicklung', summary: 'Abschnitte, Pflichtfelder, Fehlerübersicht, Speichern/Abbrechen und ungespeicherte Änderungen.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.11' }, issues: [146, 148], Page: MusterFormularSeite },
+    { id: 'muster-assistent', title: 'Assistent', group: 'Seitenmuster', status: 'entwicklung', summary: 'Schritte mit Zurück/Weiter, Prüfung je Schritt und Übersicht vor dem Abschluss (Wizard).', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.12' }, issues: [146, 148], Page: MusterAssistentSeite },
+    { id: 'muster-einstellungen', title: 'Einstellungen', group: 'Seitenmuster', status: 'entwicklung', summary: 'Gruppen mit Schaltern, die sofort gelten, und Gruppen mit eigenem Speichern.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.13' }, issues: [146, 149], Page: MusterEinstellungenSeite },
+    { id: 'muster-suchtreffer', title: 'Suchtreffer', group: 'Seitenmuster', status: 'entwicklung', summary: 'Volle Trefferliste aus der Suche mit Filter nach Art und hervorgehobenem Begriff.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.14' }, issues: [146, 149], Page: MusterSuchtrefferSeite },
+    { id: 'muster-import-export', title: 'Import/Export', group: 'Seitenmuster', status: 'entwicklung', summary: 'Import als Assistent mit Datei, Spaltenzuordnung, Prüfung und Rückfrage; Export mit Format und Umfang.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.15' }, issues: [146, 149], Page: MusterImportExportSeite },
     { id: 'core-mail', title: 'E-Mail-Versand (MailConnections)', group: 'Core', status: 'entwicklung', summary: 'Test-UI für EduKSX-Core: Verbindungen für den E-Mail-Versand mit SMTP, Microsoft 365 und Google Workspace, Standard, Signatur und Testmail; mit Beispieldaten oder gegen den Core-Testhost.', concept: { path: 'https://github.com/MarkusKeller8200/EduKSX-Core/issues/85', label: 'EduKSX-Core #85' }, issues: [129], Page: CoreMailSeite },
     { id: 'gui-tester', title: 'GUI-Tester', group: 'Werkzeuge', status: 'beta', summary: 'Eine Oberfläche gegen alle Regeln von EduKSX-UI prüfen und einen Bericht erstellen (nur lokal über start.ps1).', concept: { path: 'gui-tester/README.md', label: 'GUI-Tester' }, issues: [82], Page: GuiTester },
     { id: 'schriftgewichte', title: 'Schriftgewichte (M7)', group: 'Prüfseiten', status: 'freigegeben', summary: 'Vergleich der Inter-Gewichte, Grundlage von Entscheid M7.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §3.4' }, issues: [], Page: Schriftgewichte },
