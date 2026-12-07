@@ -1,9 +1,10 @@
 # EduKSX-UI auf dem eigenen DEV-Server (#135, KONZEPT-BAUSTEINE §6.7): App (Testseite, GUI-Tester, Prüfseiten) und
 # Server mit SQLite für die GUI-Prototypen. Nie PROD oder TEST: der Server startet nur mit «dev» im Hostnamen.
 #
-# Ausrollen von Windows aus: .\gui-tester\deploy\server\deploy-dev.ps1 -Server deploy@<server>
-# Einstellungen in .env neben dieser Datei (Vorlage .env.beispiel). Abbild aus der GitHub Container Registry,
-# gebaut bei jedem Merge auf main (Workflow «DEV-Abbild»).
+# Server: Hostinger-VPS der DEV-Umgebungen (neben Intranet, Glossary und Registry), Ordner /docker/eduksx-ui, hinter dem
+# vorhandenen Traefik (läuft mit network_mode: host und findet den Container über die Labels; kein eigenes Netz nötig).
+# Ausrollen: Workflow «DEV-Abbild» nach jedem Merge auf main per SSH (ui-deploy.sh), Anleitung gui-tester/README.md.
+# Einstellungen in .env neben dieser Datei (Vorlage .env.beispiel).
 services:
   eduksx-ui:
     image: ${EDUKSX_UI_IMAGE:-ghcr.io/markuskeller8200/eduksx-ui-dev:latest}
@@ -15,7 +16,7 @@ services:
       GUI_PROTOTYP_PERSON: ${GUI_PROTOTYP_PERSON:-Markus Keller}
       GUI_PROTOTYP_GITHUB_TOKEN: ${GUI_PROTOTYP_GITHUB_TOKEN:-}
       GUI_PROTOTYP_GITHUB_REPO: ${GUI_PROTOTYP_GITHUB_REPO:-MarkusKeller8200/EduKSX-UI}
-    # Nur auf dem Server selbst erreichbar (Prüfung, SSH-Tunnel); von aussen nur über Traefik mit Anmeldung.
+    # Nur auf dem Server selbst erreichbar (Prüfung beim Ausrollen, SSH-Tunnel); von aussen nur über Traefik mit Anmeldung.
     ports:
       - "127.0.0.1:${DEV_PORT:-4180}:4180"
     volumes:
@@ -25,12 +26,8 @@ services:
       - /tmp
     security_opt:
       - no-new-privileges:true
-    networks:
-      - default
-      - traefik
     labels:
       traefik.enable: "true"
-      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik}
       traefik.http.routers.eduksx-ui-dev.rule: Host(`${DEV_HOST}`)
       traefik.http.routers.eduksx-ui-dev.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
       traefik.http.routers.eduksx-ui-dev.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
@@ -41,7 +38,3 @@ services:
       traefik.http.services.eduksx-ui-dev.loadbalancer.server.port: "4180"
 volumes:
   daten:
-networks:
-  traefik:
-    external: true
-    name: ${TRAEFIK_NETWORK:-traefik}

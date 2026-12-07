@@ -1,15 +1,16 @@
 ﻿<#
-  EduKSX-UI auf den eigenen DEV-Server ausrollen (#135). Nie PROD oder TEST.
-  Kopiert docker-compose.yml und sichern.sh per SSH in den Ordner auf dem Server, holt das neueste Abbild aus der
+  EduKSX-UI von Hand auf den DEV-Server ausrollen (#135). Nie PROD oder TEST. Normalfall ist der Workflow
+  «DEV-Abbild», der nach jedem Merge auf main selbst ausrollt; dieses Skript nur als Ausweg mit eigenem SSH-Zugang.
+  Kopiert compose.yaml und sichern.sh per SSH in den Ordner auf dem Server, holt das neueste Abbild aus der
   GitHub Container Registry und startet es neu. Die Daten (SQLite, Berichte) bleiben im Volume erhalten.
 
-  Einmal vorher auf dem Server: .env aus .env.beispiel anlegen, «docker login ghcr.io» (Token mit read:packages),
-  Traefik läuft. Danach von Windows aus:
-    .\gui-tester\deploy\server\deploy-dev.ps1 -Server deploy@<server>
+  Einmal vorher auf dem Server: .env aus .env.beispiel anlegen (gui-tester/README.md › DEV-Server). Danach von
+  Windows aus:
+    .\gui-tester\deploy\server\deploy-dev.ps1 -Server root@76.13.156.138
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Server,
-    [string]$Ordner = '/docker/eduksx-ui-dev',
+    [string]$Ordner = '/docker/eduksx-ui',
     [int]$Port = 4180
 )
 $ErrorActionPreference = 'Stop'
@@ -30,7 +31,7 @@ Schritt "Ordner $Ordner auf $Server vorbereiten"
 Ssh "mkdir -p '$Ordner'"
 
 Schritt 'Dateien kopieren'
-& scp (Join-Path $hier 'docker-compose.yml') (Join-Path $hier 'sichern.sh') (Join-Path $hier '.env.beispiel') "${Server}:$Ordner/"
+& scp (Join-Path $hier 'compose.yaml') (Join-Path $hier 'sichern.sh') (Join-Path $hier '.env.beispiel') "${Server}:$Ordner/"
 if ($LASTEXITCODE -ne 0) { throw 'Kopieren fehlgeschlagen.' }
 Ssh "chmod +x '$Ordner/sichern.sh'"
 

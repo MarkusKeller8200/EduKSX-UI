@@ -21,8 +21,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   (`scripts/verwendung-module.json`: Glossary, Registry) und schreibt `site/src/verwendung.json`; Workflow
   «Verwendet in» schlägt montags einen PR vor. Nach einer Freigabe werden diese Seiten zur Überarbeitung vorgemerkt.
 - **DEV-Server** (#135): Workflow «DEV-Abbild» stellt die App mit Server als `ghcr.io/markuskeller8200/eduksx-ui-dev`
-  bereit; `gui-tester/deploy/server/` mit Compose-Datei für Traefik mit Anmeldung, `.env.beispiel`, `deploy-dev.ps1`
-  und `sichern.sh`.
+  bereit und rollt nach jedem Merge auf den Hostinger-VPS der DEV-Umgebungen aus (`ui-dev.markussx.ch`, Traefik,
+  Muster wie Glossary/Registry); `gui-tester/deploy/server/` mit `compose.yaml`, `.env.beispiel`, `ui-deploy.sh`
+  (erzwungener Befehl), `sichern.sh` und `deploy-dev.ps1` (Ausweg).
 
 - **Rückmeldung aus dem INTRANET** (#139, KONZEPT-BAUSTEINE 2.12–2.16): `Banner`, `Spinner`/`Skeleton`/`SkeletonText`,
   `Popover`, `HoverCard` (Vorschaukarte), `ToastProvider`/`useToast` (kurze Meldungen), je mit Seite in der App.

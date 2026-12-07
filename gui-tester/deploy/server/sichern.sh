@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tägliche Sicherung der GUI-Prototypen auf dem DEV-Server (#135). Läuft auf dem Server (Linux), z. B. per cron:
-#   30 2 * * * /docker/eduksx-ui-dev/sichern.sh >> /docker/eduksx-ui-dev/sichern.log 2>&1
+#   30 2 * * * /docker/eduksx-ui/sichern.sh >> /docker/eduksx-ui/sichern.log 2>&1
 # Schreibt eine konsistente Kopie der SQLite-Datei (VACUUM INTO) nach /data/sicherungen und behält 14 Tage.
 set -euo pipefail
 cd "$(dirname "$0")"

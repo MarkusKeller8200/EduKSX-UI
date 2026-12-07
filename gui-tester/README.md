@@ -73,32 +73,77 @@ wird automatisch angelegt.
 
 ## DEV-Server (#135, Entscheid Markus 07.12.2026)
 
-Die App läuft als Docker-Abbild auf dem **eigenen DEV-Server** hinter Traefik mit Anmeldung (Cloudflare-Weg
-entfallen). Nie auf PROD oder TEST: Der Server startet nur mit `GUI_TESTER_ENV=dev` und einem Host mit «dev» im Namen.
+Die App läuft als Docker-Abbild auf dem **Hostinger-VPS der DEV-Umgebungen** (`76.13.156.138`, neben Intranet,
+Glossary-dev und Registry-dev) hinter dem vorhandenen Traefik, mit Anmeldung. Gleiches Muster wie Glossary und Registry:
+GitHub baut das Abbild, ein Workflow meldet sich per SSH als `deploy` an und darf dort nur `/usr/local/bin/ui-deploy`
+ausführen. Kein neuer Server und kein neuer Traefik nötig, nur ein eigener Ordner. Nie auf PROD oder TEST: Der Server
+startet nur mit `GUI_TESTER_ENV=dev` und einem Host mit «dev» im Namen.
 
-- **Abbild:** Workflow «DEV-Abbild» baut `gui-tester/Dockerfile` bei jedem Merge auf `main` und stellt es als
-  `ghcr.io/markuskeller8200/eduksx-ui-dev:latest` (und `:<commit>`) bereit; bei PRs nur Probelauf.
-- **Dateien:** `deploy/server/` – `docker-compose.yml` (Traefik-Labels, Anmeldung, Volume `/data`), `.env.beispiel`,
-  `deploy-dev.ps1` (Ausrollen von Windows), `sichern.sh` (tägliche Sicherung der SQLite-Datei).
+| Umgebung | Server | Adresse | Wann | Daten |
+|---|---|---|---|---|
+| dev | Hostinger-VPS (Traefik) | `ui-dev.markussx.ch` | jeder Merge auf `main` (Workflow «DEV-Abbild») | GUI-Prototypen (SQLite), nur erfundene Beispiele |
+
+- **Abbild:** `ghcr.io/markuskeller8200/eduksx-ui-dev:latest` und `:<commit>`; bei PRs nur Probelauf.
+- **Dateien:** `deploy/server/` – `compose.yaml` (Traefik-Labels, Anmeldung, Volume `/data`), `.env.beispiel`,
+  `ui-deploy.sh` (erzwungener Befehl), `sichern.sh` (tägliche Sicherung), `deploy-dev.ps1` (Ausweg von Hand).
 - **Daten:** Volume `daten` → `/data/prototypen.sqlite` (GUI-Prototypen), `/data/berichte`, `/data/sicherungen`.
+- **Traefik** läuft dort mit `network_mode: host` (aus dem Intranet-Setup); er findet den Container über die Labels,
+  ein gemeinsames Netz braucht es nicht. Einstiegspunkt `websecure`, Zertifikat `letsencrypt`.
 
-Einmal auf dem Server (Ordner z. B. `/docker/eduksx-ui-dev`):
+### Einmalig auf dem Server (hPanel → VPS → Browser-Terminal, als root)
 
-1. DNS `ui-dev…` auf den Server, Traefik läuft (Netzwerk, Einstiegspunkt und Zertifikat wie in `.env.beispiel`).
-2. `docker login ghcr.io` mit einem Token mit `read:packages` (das Paket ist privat).
-3. `.env` aus `.env.beispiel` anlegen: `DEV_HOST`, `DEV_ANMELDUNG` (`htpasswd -nbB markus '<passwort>'`, jedes `$`
-   verdoppeln), optional `GUI_PROTOTYP_GITHUB_TOKEN` für den Abgleich (#133).
-4. Sicherung per cron: `30 2 * * * /docker/eduksx-ui-dev/sichern.sh >> /docker/eduksx-ui-dev/sichern.log 2>&1`
-   (behält 14 Tage im Volume; das Volume gehört in die Server-Sicherung, z. B. restic).
+Der Benutzer `deploy` besteht bereits (Glossary, Registry).
 
-Danach bei jedem neuen Stand von Windows aus:
+```bash
+# 1. Ordner und Umgebung (Passwort für die Anmeldung frei wählen)
+install -d -m 750 -o deploy -g deploy /docker/eduksx-ui
+cd /docker/eduksx-ui
+curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/.env.beispiel -o .env
+docker run --rm httpd:2-alpine htpasswd -nbB markus 'PASSWORT' | sed 's/\$/$$/g'   # → DEV_ANMELDUNG
+nano .env                                          # DEV_HOST und DEV_ANMELDUNG eintragen
+chown deploy:deploy .env && chmod 600 .env
 
-```powershell
-.\gui-tester\deploy\server\deploy-dev.ps1 -Server deploy@<server>
+# 2. Erzwungener Befehl
+curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/ui-deploy.sh -o /tmp/ui-deploy.sh
+less /tmp/ui-deploy.sh                             # kurz ansehen
+install -m 755 -o root -g root /tmp/ui-deploy.sh /usr/local/bin/ui-deploy
+
+# 3. Schlüssel nur für EduKSX-UI, darf nur ui-deploy ausführen
+ssh-keygen -t ed25519 -N "" -C "github-deploy-eduksx-ui" -f /root/ui-deploy-neu
+printf 'command="/usr/local/bin/ui-deploy",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty %s\n' \
+  "$(cat /root/ui-deploy-neu.pub)" >> /home/deploy/.ssh/authorized_keys
+cat /root/ui-deploy-neu                            # → Secret VPS_SSH_KEY (ganzer Inhalt)
+
+# 4. Sicherung (nach dem ersten Ausrollen)
+( crontab -l 2>/dev/null; echo '30 2 * * * /docker/eduksx-ui/sichern.sh >> /docker/eduksx-ui/sichern.log 2>&1' ) | crontab -
 ```
 
-Das Skript kopiert Compose-Datei und Sicherung, holt das neueste Abbild, startet neu und zeigt Version, Commit und
-Adresse. Die Daten bleiben erhalten.
+### DNS (markussx.ch)
+
+`A ui-dev → 76.13.156.138` (gleiche IP wie glossary-dev), **nur DNS** (graue Wolke), damit Traefik das Zertifikat bezieht.
+
+### GitHub (EduKSX-UI)
+
+| Wo | Eintrag |
+|---|---|
+| Settings → Environments → **New environment** `dev` → Secrets | `VPS_SSH_KEY` = Inhalt von `/root/ui-deploy-neu`; `VPS_KNOWN_HOSTS` = gleicher Wert wie im Glossary |
+| Environment **dev** → Variables | `VPS_HOST=76.13.156.138`, `VPS_USER=deploy`, `DEV_HOST=ui-dev.markussx.ch` |
+| Settings → Secrets and variables → Actions → **Variables** (Repository) | `DEPLOY_ENABLED=true` |
+
+Optional für den Abgleich der Freigaben (#133): fein eingeschränktes Token nur für EduKSX-UI (Contents und Pull
+requests lesen/schreiben) **auf dem Server** in `.env` als `GUI_PROTOTYP_GITHUB_TOKEN` – nie in GitHub oder im Chat.
+
+### Erstes Ausrollen
+
+1. Actions → **DEV-Abbild** → Run workflow (`main`). Baut, prüft, veröffentlicht und rollt aus.
+2. Nach dem ersten Lauf ist das Paket privat: GitHub → Profil → Packages → `eduksx-ui-dev` → Package settings →
+   Change visibility → **Public** (der Server holt ohne Anmeldung; im Abbild stehen keine Geheimnisse). Danach den
+   Workflow nochmals starten.
+3. Prüfen: `https://ui-dev.markussx.ch/` fragt nach der Anmeldung und zeigt das Hauptmenü.
+4. Aufräumen: `shred -u /root/ui-deploy-neu` (privater Schlüssel nur noch in GitHub).
+
+Danach rollt jeder Merge auf `main` selbst aus; bei einem Fehler startet wieder das vorherige Abbild. Die Daten bleiben
+im Volume erhalten. Von Hand (Ausweg): `.\gui-tester\deploy\server\deploy-dev.ps1 -Server root@76.13.156.138`.
 
 ## Sicherheit
 
