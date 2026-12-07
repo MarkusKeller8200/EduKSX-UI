@@ -13,6 +13,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Ansichten Breit und Voll, sonst Ersatz (`fallback`: Tabs, Detailspalte). Ganz per Tastatur: Griffe mit Pfeiltasten,
   `Alt+Bild↓/↑` wechselt das Fenster; Fenster mit Titel und Rolle `dialog`, nicht modal. Dazu `useDesk()`,
   `workspaceAvailable()`, `arrangeWindows()` und vier Bediensymbole. Testseite «Workspace (Arbeitsfläche)».
+- **Fusszeile für alle Module** (#123): `AppFooter`, `footerLinks()`, `FOOTER_LABELS`. Version, Pflichtlinks Hilfe ·
+  Datenschutz · Rechtliches · (Modullinks) · Quellcode (AGPL-3.0) · Fehler melden, Signatur «Developed by MarKusSXCH»
+  (abschaltbar, M4), sticky, Breite wie der Seiteninhalt; auf dem Handy eingeklappt mit Ausklapp-Knopf. Regeln in
+  `docs/GUIDELINE.md` §4.1, Testseite: Seite «AppFooter».
 
 ## [0.5.1] – 2026-12-06
 
