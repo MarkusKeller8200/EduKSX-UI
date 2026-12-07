@@ -11,6 +11,11 @@ const repo = fileURLToPath(new URL('..', import.meta.url));
 export default defineConfig({
     root,
     base: './',
+    // Beta-Stempel hinter der Version: Stufe aus EDUKSX_STUFE (Vorgabe «beta», «stabil» = ohne), Build = kurzer Commit
+    define: {
+        __EDUKSX_STUFE__: JSON.stringify(process.env.EDUKSX_STUFE ?? 'beta'),
+        __EDUKSX_BUILD__: JSON.stringify((process.env.EDUKSX_UI_COMMIT ?? process.env.GITHUB_SHA ?? '').slice(0, 7)),
+    },
     plugins: [react(), tailwindcss()],
     // Test-UI «Core» (#129): /core/… → Testhost von EduKSX-Core (wie gui-tester/server.mjs)
     server: {

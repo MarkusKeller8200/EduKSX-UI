@@ -16,6 +16,11 @@ import {
     X,
 } from 'lucide-react';
 import pkg from '../../package.json';
+import { StageBadge, versionWithStage } from '../../src/components/badge';
+
+/* Beta-Stempel (Wunsch Markus 07.12.2026): jeder Build zeigt seine Stufe hinter der Version. */
+const STUFE = typeof __EDUKSX_STUFE__ === 'string' ? __EDUKSX_STUFE__ : 'beta';
+const BUILD = typeof __EDUKSX_BUILD__ === 'string' ? __EDUKSX_BUILD__ : '';
 import { BrandWordmark } from '../../src/components/brand-wordmark';
 import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
 import { AppearanceButton, useAppearance } from '../../src/components/appearance';
@@ -67,6 +72,7 @@ function PreviewBar() {
                 <a href="#/uebersicht" className="mr-auto flex items-baseline gap-2 rounded-md">
                     <BrandWordmark suffix="UI" className="text-lg" />
                     <span className="text-sm text-muted-foreground">Testseite · {pkg.version}</span>
+                    <StageBadge stage={STUFE} build={BUILD} className="self-center" />
                 </a>
                 <div role="toolbar" aria-label="Vorschau" className="flex flex-wrap items-center gap-2">
                     <CommandPaletteButton items={befehle} />
@@ -315,7 +321,8 @@ function Content() {
                     )}
                     <footer className="border-t border-border pt-4 text-xs text-muted-foreground">
                         <a href={REPO} className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">
-                            @eduksx/ui {pkg.version}
+                            @eduksx/ui {versionWithStage(pkg.version, STUFE)}
+                            {BUILD && ` (${BUILD})`}
                         </a>{' '}
                         · Developed by <BrandWordmark brand="developer" />
                     </footer>

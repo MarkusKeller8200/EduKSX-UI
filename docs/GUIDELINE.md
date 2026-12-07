@@ -129,6 +129,10 @@ Fusszeile von EduKSX-Glossary.
 - **Links:** Text `foreground` auf `background`, unterstrichen (nicht nur über Farbe erkennbar, WCAG 1.4.1),
   Fokus sichtbar; externe Links (Quellcode, Fehler melden) öffnen in neuem Tab.
 - Alle sechs Links sind Pflicht, auch «Hilfe» und «Fehler melden» (Entscheid Markus 07.12.2026).
+- **Beta-Stempel** (Wunsch Markus 07.12.2026): Jeder Build vor der stabilen Version zeigt seine Stufe als Stempel
+  hinter der Version (`StageBadge`, Text «Beta», «Alpha» oder «RC», auch auf dem Handy neben «vX.Y.Z»); im Text der
+  Version `0.7.0-beta` (`versionWithStage`). Die Stufe setzt der Build (`AppFooter stage="beta" build="<commit>"`),
+  der kurze Commit steht im Tooltip. Erst die stabile Version (`stage="stabil"` oder leer) kommt ohne Stempel.
 
 ## 5. GUI-Profile nach Modul- und Ansichtsart (DS12, Idee #23)
 
@@ -241,5 +245,6 @@ Testfälle (TS und PHP): 2027 → «SJ 27/28» / «Schuljahr 2027/28»; 2099 →
 
 ## 8. Verlauf
 
+- 07.12.2026: §4.1 Beta-Stempel hinter der Version (`StageBadge`).
 - 07.12.2026: §4.1 Fusszeile mit `AppFooter` und Pflichtlinks (#123); Hilfe und Fehler melden Pflicht (Entscheid Markus).
 - 22.11.2026: Angelegt (#28) mit GUI-Profilen (#43, DS12).

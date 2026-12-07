@@ -33,6 +33,36 @@ export function Badge({ variant = 'default', className, ...rest }: HTMLAttribute
     );
 }
 
+/** Entwicklungsstufe eines Builds; «stabil» (bzw. leer) zeigt keinen Stempel. */
+export type ReleaseStage = 'alpha' | 'beta' | 'rc' | 'stabil' | '';
+
+const STAGE_LABEL: Record<Exclude<ReleaseStage, 'stabil' | ''>, string> = { alpha: 'Alpha', beta: 'Beta', rc: 'RC' };
+
+/** Versionstext mit Stufe, z. B. «0.7.0-beta» (für Titel, Protokolle, Berichte). */
+export function versionWithStage(version: string, stage?: ReleaseStage | string): string {
+    return stage && stage !== 'stabil' ? `${version}-${stage}` : version;
+}
+
+/**
+ * Stempel hinter der Version (Beta-Stempel): jeder Build vor der stabilen Version zeigt seine Stufe sichtbar neben der
+ * Versionsnummer, in Kopf- und Fusszeile. Optional mit Build (kurzer Commit) als Tooltip und für Bildschirmleser.
+ */
+export function StageBadge({ stage = 'beta', build, className }: { stage?: ReleaseStage | string; build?: string; className?: string }) {
+    if (!stage || stage === 'stabil') return null;
+    const label = STAGE_LABEL[stage as keyof typeof STAGE_LABEL] ?? stage;
+    return (
+        <span
+            data-slot="stage-badge"
+            data-stage={stage}
+            title={build ? `${label}, Build ${build}` : label}
+            className={cn('inline-flex h-5 shrink-0 items-center rounded-md border border-warning bg-warning-soft px-1.5 text-[11px] font-semibold uppercase tracking-wide text-foreground', className)}
+        >
+            {label}
+            {build && <span className="sr-only">, Build {build}</span>}
+        </span>
+    );
+}
+
 /** Farben des Farbkonzepts für Auswahlwerte (hell/dunkel mit Kontrast AA). */
 export const VALUE_COLORS = ['brand', 'slate', 'sky', 'cyan', 'teal', 'emerald', 'amber', 'orange', 'rose', 'violet', 'indigo'] as const;
 export type ValueColor = (typeof VALUE_COLORS)[number];

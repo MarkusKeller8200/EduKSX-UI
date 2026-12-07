@@ -10,7 +10,7 @@ COPY package.json package-lock.json ./
 # --ignore-scripts: «prepare» baut sonst schon vor dem Kopieren der Quellen
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY . .
-RUN npm run build && npm run site:build
+RUN EDUKSX_UI_COMMIT="$COMMIT" npm run build && EDUKSX_UI_COMMIT="$COMMIT" npm run site:build
 
 WORKDIR /app/gui-tester
 RUN npm ci --omit=dev --no-audit --no-fund
