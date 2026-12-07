@@ -59,6 +59,12 @@ EduKSX-Core `docs/TESTEN.md`). Erste Seite: «E-Mail-Versand» (`MailConnections
 Vorschlag für weitere Seiten (erst nach Freigabe): Einstellungen, Rollenanträge, Servicekonten, Mail- und
 Sicherheitsprotokoll, Archivangebote.
 
+## 3b. Gruppe «Seitenmuster» (#146–#149, DS28)
+
+Ganze Seiten aus den Bausteinen als **Vorlage** für die Module (KONZEPT-OBERFLAECHE §3.8–§3.15): Liste, Detail, Liste
+mit Detail, Formular, Assistent, Einstellungen, Suchtreffer, Import/Export. Dateien unter `site/src/sections/muster/`,
+Gerüst `MusterSeite` (Beispiel in `<Example>`, Aufbau, Verwendung, Zum Prüfen). Nur erfundene Daten (Geräte, Klassen).
+
 ## 4. Neuen Baustein ergänzen (z. B. aus #27)
 
 1. Seite `site/src/sections/bausteine/<name>.tsx` mit dem Gerüst `BausteinSeite` (Beispiele, Verwendung, Zum Prüfen).

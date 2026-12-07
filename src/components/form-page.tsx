@@ -1,0 +1,132 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { cn } from '../lib/cn';
+import { Button } from './button';
+import { ErrorSymbol } from './symbols';
+
+/*
+ * Bausteine für das Seitenmuster «Formular» (KONZEPT-OBERFLAECHE 3.11, KONZEPT-BAUSTEINE 2.49, 2.50):
+ * - `ErrorSummary`: Fehlerübersicht über dem Formular nach «Speichern». Bekommt den Fokus, nennt die Anzahl und
+ *   verlinkt jedes Feld; ein Klick setzt den Fokus ins Feld (WCAG 3.3.1, 3.3.3).
+ * - `FormActions`: Leiste mit «Speichern» (rechts) und «Abbrechen», dazu der Hinweis «Ungespeicherte Änderungen»
+ *   (mit Symbol und Text, nie nur Farbe). Wahlweise am unteren Rand angeheftet (`sticky`) für lange Formulare.
+ * - `useUnsavedChanges`: warnt beim Schliessen oder Neuladen des Tabs, solange `dirty` gilt. Wechsel innerhalb des
+ *   Moduls fragt das Modul selbst mit der Rückfrage (`AlertDialog`) «Änderungen verwerfen?».
+ */
+
+export type FormError = { /** id des Felds (wie bei `Field id`) */ field: string; message: ReactNode };
+
+export type ErrorSummaryProps = {
+    errors: FormError[];
+    title?: string;
+    /** Fokus beim Erscheinen und bei jeder neuen Prüfung (Vorgabe: ja) */
+    autoFocus?: boolean;
+    /** zählt hoch bei jedem «Speichern», damit der Fokus auch bei gleichen Fehlern wieder hierher springt */
+    attempt?: number;
+    className?: string;
+};
+
+export function ErrorSummary({ errors, title, autoFocus = true, attempt = 0, className }: ErrorSummaryProps) {
+    const ref = useRef<HTMLDivElement>(null);
+    const anzahl = errors.length;
+    useEffect(() => {
+        if (autoFocus && anzahl > 0) ref.current?.focus();
+    }, [autoFocus, anzahl, attempt]);
+    if (anzahl === 0) return null;
+    const text = title ?? (anzahl === 1 ? 'Bitte 1 Angabe korrigieren' : `Bitte ${anzahl} Angaben korrigieren`);
+    return (
+        <div
+            ref={ref}
+            tabIndex={-1}
+            role="alert"
+            data-slot="error-summary"
+            className={cn('grid gap-2 rounded-lg border border-destructive bg-destructive-soft p-4 text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring', className)}
+        >
+            <p className="flex items-center gap-2 font-semibold">
+                <ErrorSymbol className="size-5 shrink-0 text-destructive-foreground" />
+                {text}
+            </p>
+            <ul className="list-disc space-y-1 pl-9 text-sm">
+                {errors.map((e) => (
+                    <li key={e.field}>
+                        <a
+                            href={`#${e.field}`}
+                            className="text-link underline underline-offset-2"
+                            onClick={(ev) => {
+                                const el = document.getElementById(e.field);
+                                if (!el) return;
+                                ev.preventDefault();
+                                el.focus();
+                                el.scrollIntoView?.({ block: 'center' });
+                            }}
+                        >
+                            {e.message}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+export type FormActionsProps = {
+    /** Es gibt Änderungen, die noch nicht gespeichert sind */
+    dirty?: boolean;
+    saving?: boolean;
+    saveLabel?: string;
+    cancelLabel?: string;
+    /** ohne `onSave` ist «Speichern» ein Absende-Knopf (`type="submit"`) des umgebenden Formulars */
+    onSave?: () => void;
+    onCancel?: () => void;
+    /** am unteren Rand angeheftet (lange Formulare) */
+    sticky?: boolean;
+    /** weitere Knöpfe links, z. B. «Löschen» */
+    extra?: ReactNode;
+    className?: string;
+};
+
+export function FormActions({ dirty = false, saving = false, saveLabel = 'Speichern', cancelLabel = 'Abbrechen', onSave, onCancel, sticky = false, extra, className }: FormActionsProps) {
+    return (
+        <div
+            data-slot="form-actions"
+            data-dirty={dirty || undefined}
+            className={cn(
+                'flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4',
+                sticky && 'sticky bottom-0 z-(--layer-raised) -mx-4 bg-background/95 px-4 pb-4 backdrop-blur-sm',
+                className,
+            )}
+        >
+            <div className="flex flex-wrap items-center gap-2">{extra}</div>
+            <div className="flex flex-wrap items-center gap-3">
+                <p role="status" className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    {dirty && (
+                        <>
+                            <span aria-hidden="true" className="size-2 rounded-full bg-warning" />
+                            Ungespeicherte Änderungen
+                        </>
+                    )}
+                </p>
+                {onCancel && (
+                    <Button variant="outline" onClick={onCancel} disabled={saving}>
+                        {cancelLabel}
+                    </Button>
+                )}
+                <Button type={onSave ? 'button' : 'submit'} onClick={onSave} loading={saving}>
+                    {saveLabel}
+                </Button>
+            </div>
+        </div>
+    );
+}
+
+/** Warnung des Browsers beim Schliessen oder Neuladen, solange `dirty` gilt. */
+export function useUnsavedChanges(dirty: boolean) {
+    useEffect(() => {
+        if (!dirty) return;
+        const warnen = (e: BeforeUnloadEvent) => {
+            e.preventDefault();
+            e.returnValue = '';
+        };
+        window.addEventListener('beforeunload', warnen);
+        return () => window.removeEventListener('beforeunload', warnen);
+    }, [dirty]);
+}

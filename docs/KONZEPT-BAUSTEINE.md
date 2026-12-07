@@ -457,6 +457,33 @@ Eingabefeldern, Code oder Links; der gespeicherte Text bleibt unverändert. **Ab
 «Begriffe hervorheben», `eduksx:begriffe`); dann, ohne Recht auf das Glossar oder bei unbekanntem Begriff normaler
 Text. Die Begriffe liefert das Modul an `GlossaryProvider`.
 
+### 2.48 Assistent (#148) – `Wizard`
+
+Ablauf in Schritten für das Seitenmuster Assistent (KONZEPT-OBERFLAECHE 3.12): `Stepper` oben, Überschrift des Schritts
+(bekommt beim Wechsel den Fokus), Inhalt, unten «Zurück» links und «Weiter» bzw. die Abschluss-Aktion rechts. Jeder
+Schritt prüft sich mit `validate` (Fehlermeldung oder nichts). Mit `summary` folgt eine Übersicht mit «Ändern» je Schritt
+(`goTo`). `onFinish` darf ein Promise liefern: Knopf zeigt «lädt», ein Fehler bleibt als Hinweisbox im Assistenten.
+
+### 2.49 Fehlerübersicht (#148) – `ErrorSummary`
+
+Über dem Formular nach «Speichern» mit Fehlern (KONZEPT-OBERFLAECHE 3.11): rote Hinweisbox mit Symbol, «Bitte n Angaben
+korrigieren» und je Fehler ein Link aufs Feld (`field` = id des Felds); Klick setzt den Fokus ins Feld. Bekommt beim
+Erscheinen und bei jedem neuen Versuch (`attempt`) den Fokus, `role="alert"`.
+
+### 2.50 Speichern-Leiste (#148) – `FormActions`, `useUnsavedChanges`
+
+«Speichern» rechts als Hauptknopf, «Abbrechen» daneben, links Platz für weitere Knöpfe; Hinweis «Ungespeicherte
+Änderungen» mit Punkt und Text (`dirty`). `sticky` heftet die Leiste für lange Formulare unten an. `useUnsavedChanges(dirty)`
+lässt den Browser beim Schliessen oder Neuladen warnen; innerhalb des Moduls fragt das Modul mit `AlertDialog`.
+
+### 2.51 Spaltenzuordnung (#149) – `ColumnMapping`, `parseCsv`, `guessMapping`
+
+Für den Import (KONZEPT-OBERFLAECHE 3.15): Tabelle «Feld – Spalte der Datei – Beispiel», je Zielfeld eine Auswahl;
+Pflichtfelder mit `*`, fehlende Zuordnung als Text «Pflichtfeld: Spalte wählen». `guessMapping` schlägt nach Name,
+Bezeichnung und `aliases` vor (ohne Akzente, Gross/Klein, Satzzeichen), jede Spalte höchstens einmal. `parseCsv` liest
+CSV mit Semikolon, Tabulator oder Komma (erkennt das Trennzeichen an der ersten Zeile), Anführungszeichen und BOM.
+`missingTargets` liefert die Pflichtfelder ohne Zuordnung.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und

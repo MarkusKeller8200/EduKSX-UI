@@ -1,5 +1,10 @@
 # EduKSX-UI – Projektstand
 
+> Stand 07.12.2026 (spät): Meilenstein 0.8.0 Seitenmuster (#146–#149) im PR: Konzept KONZEPT-OBERFLAECHE §3.8–§3.15
+> (O11 Vorlagen + wenige Bausteine, O13 Einstellungen: Schalter sofort, Rest je Gruppe speichern, O15 Import: gültige
+> Zeilen nach Rückfrage), Bausteine `Wizard`, `ErrorSummary`, `FormActions`/`useUnsavedChanges`, `ColumnMapping`/`parseCsv`,
+> Testseite Gruppe «Seitenmuster» (8 Seiten). Offen in 0.8.0: #162 Hinweis neue Version (PR #165).
+>
 > Stand 07.12.2026 (23:45): Meilenstein 0.7.0 im PR #160 umgesetzt: Ebenen-Tokens `layer.*` ohne festen z-index (#142),
 > Druckregeln in `tokens.css` mit `PrintHeader` (#143), feste Zustandsmerkmale im Code mit `PendingBadge` und
 > Offline-Banner (#141), Prüfseiten «Ebenen», «Zustände», «Druck». Bildvergleichstests (#144): 56 Baustein-Seiten × 4

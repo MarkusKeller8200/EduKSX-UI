@@ -100,6 +100,23 @@ Ein Modul bietet die Ansichten an, die zu seinen Daten passen (z. B. Staffing: T
 | Kurz ansehen oder ändern, ohne die Liste zu verlassen | Detailspalte (§3.6) | – | Blatt von unten | Regeln; Baustein bei Bedarf |
 | Vergleichen, mehrere Dinge parallel | Arbeitsfläche (§3.7) | `Workspace` | entfällt | optional ab grossem Bildschirm, Baustein jetzt (#111) |
 
+**Seitenmuster (DS28, Meilenstein 0.8.0, #146–#149):** Aufbau ganzer Seiten aus den Bausteinen, damit gleiche Aufgaben
+in allen Modulen gleich aussehen und sich gleich bedienen. Die Muster sind **Vorlagen** (Beispiel auf der Testseite,
+Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, was sonst jedes Modul selbst bauen müsste:
+`Wizard`, `ErrorSummary`, `FormActions` mit `useUnsavedChanges`, `ColumnMapping` mit `parseCsv`/`guessMapping`
+(BESCHLOSSEN 07.12.2026, O11).
+
+| Aufgabe | Seitenmuster | Pflicht-Bausteine | Handy |
+| --- | --- | --- | --- |
+| Datensätze finden und auswählen | Liste (§3.8) | `PageHeader`, `SearchField`, `Item`/`Table`, `Pagination`, `EmptyState` | Karten statt Spalten, Filter im `Sheet` |
+| Einen Datensatz ansehen | Detail (§3.9) | `Breadcrumbs`, `PageHeader`, `Card`, `MoreMenu` | Abschnitte untereinander, Aktionen im Menü |
+| Liste durchgehen und nebenbei ansehen | Liste mit Detail (§3.10) | `SplitView`, `Item` | Detail als eigene Seite mit «Zurück» |
+| Erfassen und bearbeiten | Formular (§3.11) | `Field`, `FieldGroup`, `ErrorSummary`, `FormActions` | einspaltig, Speichern unten |
+| Ablauf in Schritten | Assistent (§3.12) | `Wizard` (mit `Stepper`) | Schritte untereinander |
+| Einstellungen | Einstellungen (§3.13) | `SettingRow`, `Switch`, `FieldGroup`, `FormActions`, `Toast` | Gruppen untereinander |
+| Suchen über alles | Suchtreffer (§3.14) | `SearchField`, `ToggleGroup`, `Item`, `Pagination` | Filter als Auswahl über der Liste |
+| Daten hinein und hinaus | Import/Export (§3.15) | `Wizard`, `FileDrop`, `ColumnMapping`, `Table`, `AlertDialog` | Zuordnung als Liste, Vorschau scrollt |
+
 ### 3.1 Suche und Befehle (DS23, Pflicht in jedem Modul)
 
 - Öffnet mit `Ctrl/⌘ K`, mit `/` (nicht, wenn der Fokus in einem Eingabefeld steht) und über die Lupe in der Kopfzeile.
@@ -172,6 +189,89 @@ Ein Modul bietet die Ansichten an, die zu seinen Daten passen (z. B. Staffing: T
   (16 px, mit Shift 64 px); − minimiert, × schliesst. Fenster bleiben innerhalb der Fläche, mindestens 240 × 160 px.
   Lage und Grösse gelten nur bis zum Neuladen (speichern kann das Modul später, falls nötig).
 
+### 3.8 Liste (DS28, #147)
+
+- **Aufbau:** Seitenkopf (`PageHeader`) mit Titel, Anzahl und Hauptaktion («Erfassen»); darunter Werkzeugleiste mit
+  Suche, Filtern und Sortierung; dann die Liste; unten «Seite x von y» (`Pagination`).
+- **Filter:** wenige häufige Filter direkt sichtbar (Auswahl), weitere in einem Seitenpanel «Filter». Gesetzte Filter
+  stehen als entfernbare Kennzeichen über der Liste, mit «Alle zurücksetzen».
+- **Sortierung:** Auswahl «Sortieren nach» (Liste) oder Spaltenkopf (Tabelle, §3.4); die gewählte Sortierung ist sichtbar.
+- **Leerzustand:** zwei Fälle unterscheiden – «Noch keine Einträge» (mit Hauptaktion) und «Keine Treffer» (mit
+  «Filter zurücksetzen»). Nie eine leere Fläche.
+- **Seiten:** seitenweise, Vorgabe 25 je Seite (wählbar 25/50/100), kein endloses Nachladen (EMPFOHLEN, O14). Suche,
+  Filter, Sortierung und Seite stehen in der Adresse (Link teilbar, Zurück-Taste stimmt).
+- **Anzahl** der Treffer als Text, für Bildschirmleser angesagt (`role="status"`).
+- **Handy:** Einträge als Karten (`Item`), Filter im Seitenpanel von unten; die Hauptaktion bleibt sichtbar.
+
+### 3.9 Detail (DS28, #147)
+
+- **Aufbau:** `Breadcrumbs` (Liste › Datensatz), Seitenkopf mit Titel, Status als Kennzeichen (Symbol + Text) und
+  Aktionen: eine Hauptaktion («Bearbeiten»), Weiteres im Menü «…» (`MoreMenu`), Löschen zuletzt und mit Rückfrage.
+- **Abschnitte** als Karten mit Überschrift; Angaben als Begriff/Wert-Liste. Leere Angaben werden zusammengefasst
+  («Keine weiteren Angaben») statt vieler «–». Viele Abschnitte: Abschnittsmenü oder Reiter (`Tabs`), heikle Angaben
+  nach §3.5 (Datenschutz).
+- Verlauf (`HistoryList`) als letzter Abschnitt oder eigener Reiter.
+- **Handy:** Abschnitte untereinander, Aktionen im Menü «…» bis auf die Hauptaktion.
+
+### 3.10 Liste mit Detail (DS28, #147)
+
+- Liste links, Detail des gewählten Eintrags rechts in derselben Seite (`SplitView`), Trennlinie verschiebbar.
+- Nur in den Ansichten Breit und Voll bzw. ab `desk`; schmal öffnet ein Eintrag das Detail als **eigene Seite** mit
+  «Zurück zur Liste» (Detailspalte §3.6 bleibt für kurzes Ansehen über dem Inhalt).
+- Gewählter Eintrag ist markiert (`aria-current`), ↑/↓ wechselt in der Liste, Enter öffnet; die Auswahl steht in der
+  Adresse. Ohne Auswahl zeigt die Detailseite «Eintrag links wählen».
+
+### 3.11 Formular (DS28, #148)
+
+- **Abschnitte** als `FieldGroup` mit Überschrift; einspaltig, auf breiten Bildschirmen kurze Felder nebeneinander.
+- **Pflichtfelder** mit `*` und Hinweis oben «Felder mit * sind Pflicht». Freiwillige Felder nicht extra markieren.
+- **Prüfen** beim Verlassen eines Felds nur, wenn schon einmal etwas drin war; sonst beim Speichern. Nach «Speichern» mit
+  Fehlern: `ErrorSummary` oben bekommt den Fokus, nennt die Anzahl und verlinkt jedes Feld; das Feld zeigt den Fehler
+  mit Symbol und Text (sagt, wie es richtig geht).
+- **Speichern/Abbrechen** in `FormActions`: Speichern rechts als Hauptknopf, Abbrechen daneben; lange Formulare mit
+  angehefteter Leiste. Erfolg als kurze Meldung (`Toast`), danach zurück zur Detailseite.
+- **Ungespeicherte Änderungen:** Hinweis in der Leiste; Verlassen innerhalb des Moduls fragt «Änderungen verwerfen?»
+  (`AlertDialog`), Schliessen des Tabs warnt der Browser (`useUnsavedChanges`). Kein automatisches Speichern ohne
+  Hinweis (O12).
+
+### 3.12 Assistent (DS28, #148)
+
+- Für Abläufe mit 3–7 Schritten, die aufeinander aufbauen (Import, Einrichten, Geräteausgabe). Bis 2 Schritte: Formular.
+- `Wizard`: Schrittanzeige oben, je Schritt eine Überschrift (bekommt beim Wechsel den Fokus), unten «Zurück» links und
+  «Weiter» rechts. «Weiter» prüft den Schritt; Fehler stehen über dem Inhalt.
+- Vor dem Abschluss eine **Übersicht** mit «Ändern» je Schritt; die Abschluss-Aktion heisst nach dem, was passiert
+  («Importieren», «Ausgeben»). Abbrechen fragt nach, wenn schon etwas eingegeben ist.
+- Zurück verliert keine Eingaben. Handy: Schritte untereinander, Knöpfe in voller Breite erlaubt.
+
+### 3.13 Einstellungen (DS28, #149)
+
+- Gruppen (`FieldGroup` bzw. Karten) mit Überschrift; je Einstellung eine `SettingRow` (Beschriftung, Hinweis, Steuerelement rechts).
+- **Wann gilt eine Änderung (BESCHLOSSEN 07.12.2026, O13):** Schalter (`Switch`) und einfache Auswahl ohne Folgen gelten
+  **sofort** und melden das kurz («Gespeichert», `Toast`). Gruppen mit Eingaben oder Folgen (z. B. Mailserver,
+  Schuljahr wechseln) haben ein **eigenes Speichern** je Gruppe (`FormActions`) und den Hinweis auf ungespeicherte
+  Änderungen. In einer Gruppe nie beides mischen.
+- Persönliche Einstellungen (nur diese Person, z. B. Erscheinungsbild) und Einstellungen für alle (Modul/Schule) stehen
+  getrennt und sind so beschriftet. Gefährliches («Alle Daten löschen») zuunterst in eigener Gruppe mit Rückfrage.
+
+### 3.14 Suchtreffer (DS28, #149)
+
+- Volle Trefferseite, wenn die Suche (§3.1, `CommandPalette`) mehr findet, als sie zeigt («Alle Treffer für …»), oder
+  bei Enter ohne Auswahl.
+- Suchfeld oben mit der Eingabe, darunter Filter nach Art (Alle, Personen, Dokumente, Seiten …) mit Anzahl; Treffer
+  gruppiert nach Art, Suchbegriff im Treffer hervorgehoben (`<mark>`, nicht nur Farbe), Ort/Modul als Zusatz.
+- Keine Treffer: Hinweis mit Vorschlägen (Schreibweise prüfen, Filter «Alle»). Nur Treffer, die die Person sehen darf.
+
+### 3.15 Import/Export (DS28, #149)
+
+- **Import als Assistent** (`Wizard`): 1. Datei wählen (`FileDrop`, Typ und Grösse geprüft, Vorlage zum Herunterladen),
+  2. Spalten zuordnen (`ColumnMapping`, Vorschlag nach Spaltennamen, Pflichtfelder markiert), 3. Prüfen (Vorschau der
+  ersten Zeilen, Zählung gültig/fehlerhaft, fehlerhafte Zeilen mit Grund), 4. Ergebnis.
+- **Fehlerhafte Zeilen (BESCHLOSSEN 07.12.2026, O15):** Die gültigen Zeilen werden erst nach Rückfrage importiert
+  («12 von 14 Zeilen importieren?»); die fehlerhaften lassen sich als CSV herunterladen, korrigieren und erneut importieren.
+- **Export:** Format wählen (CSV mit Semikolon für Excel, später XLSX/PDF), Umfang (alle / aktuelle Auswahl / Filter),
+  Spalten; Dateiname mit Modul und Datum (`eduksx-<modul>-JJJJ-MM-TT.csv`). Personendaten nur, wenn die Rolle sie sehen darf.
+- Import ist rückgängig zu machen oder wird im Verlauf protokolliert (Modul entscheidet; ZU PRÜFEN je Modul).
+
 ## 4. Entscheide
 
 | Nr. | Frage | Entscheid | Status |
@@ -186,6 +286,11 @@ Ein Modul bietet die Ansichten an, die zu seinen Daten passen (z. B. Staffing: T
 | O8 | Arbeitsfläche | optional ab grossem Bildschirm | BESCHLOSSEN 06.12.2026 (DS24) |
 | O9 | Tabelle, Dossier, Detailspalte | Regeln jetzt, Bausteine bei Bedarf | BESCHLOSSEN 06.12.2026 (DS24) |
 | O10 | Zeitstrahl | Regeln jetzt, Baustein mit Planner/Flow | BESCHLOSSEN 06.12.2026 (DS24) |
+| O11 | Seitenmuster: Form im Paket | Vorlagen auf der Testseite plus wenige neue Bausteine (`Wizard`, `ErrorSummary`, `FormActions`, `ColumnMapping`) | BESCHLOSSEN 07.12.2026 (DS28) |
+| O12 | Ungespeicherte Änderungen | Hinweis in der Speichern-Leiste, Rückfrage beim Verlassen, kein stilles automatisches Speichern | EMPFOHLEN |
+| O13 | Einstellungen: wann gilt eine Änderung | Schalter und einfache Auswahl sofort, Gruppen mit Eingaben oder Folgen mit eigenem Speichern | BESCHLOSSEN 07.12.2026 (DS28) |
+| O14 | Lange Listen | seitenweise (25/50/100), kein endloses Nachladen | EMPFOHLEN |
+| O15 | Import mit fehlerhaften Zeilen | gültige Zeilen nach Rückfrage importieren, Fehlerliste als CSV | BESCHLOSSEN 07.12.2026 (DS28) |
 
 ## 5. Issues
 
@@ -196,8 +301,13 @@ Ein Modul bietet die Ansichten an, die zu seinen Daten passen (z. B. Staffing: T
 | #109 | Startseite: Kacheln und Cockpit | 0.5.0 |
 | #110 | Dieses Konzept | 0.5.0 |
 | #111 | Arbeitsfläche, optional | Funktionen |
+| #146 | Konzept Seitenmuster (§3.8–§3.15) | 0.8.0 |
+| #147 | Seitenmuster Liste, Detail, Liste mit Detail | 0.8.0 |
+| #148 | Seitenmuster Formular und Assistent | 0.8.0 |
+| #149 | Seitenmuster Einstellungen, Suchtreffer, Import/Export | 0.8.0 |
 
 ## 6. Verlauf
 
+- 2026-12-07: Seitenmuster §3.8–§3.15 (DS28, #146–#149), Entscheide O11–O15; Bausteine `Wizard`, `ErrorSummary`, `FormActions`, `ColumnMapping`; Testseite Gruppe «Seitenmuster».
 - 2026-12-07: Baustein `Workspace` für die Arbeitsfläche (#111), Testseite «Workspace (Arbeitsfläche)».
 - 2026-12-06: Angelegt aus dem Prototyp GUI-EX 0.6.0; zehn Entscheide von Markus (DS20–DS24, EduKSX-Architektur).

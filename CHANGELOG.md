@@ -6,6 +6,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Seitenmuster** (#146–#149, DS28): Regeln für Liste, Detail, Liste mit Detail, Formular, Assistent, Einstellungen,
+  Suchtreffer und Import/Export in KONZEPT-OBERFLAECHE §3.8–§3.15 (Entscheide O11–O15). Neue Bausteine `Wizard`
+  (Assistent mit Prüfung je Schritt und Übersicht), `ErrorSummary` (Fehlerübersicht mit Links zu den Feldern),
+  `FormActions` und `useUnsavedChanges` (Speichern-Leiste, ungespeicherte Änderungen), `ColumnMapping` mit `parseCsv`,
+  `guessMapping`, `missingTargets` (Spaltenzuordnung beim Import). Testseite: neue Gruppe «Seitenmuster» mit acht
+  Beispielseiten.
+
 ## [0.7.0] – 2026-12-07
 
 ### Hinzugefügt

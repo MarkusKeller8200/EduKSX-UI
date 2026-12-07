@@ -1,0 +1,151 @@
+import { useId } from 'react';
+import { cn } from '../lib/cn';
+import { normalizeSearch } from './combobox';
+import { NativeSelect } from './field';
+
+/*
+ * Baustein «Spaltenzuordnung» (Seitenmuster Import/Export, KONZEPT-OBERFLAECHE 3.15, KONZEPT-BAUSTEINE 2.51):
+ * ordnet die Spalten einer hochgeladenen Datei den Feldern des Moduls zu. Je Zielfeld eine Zeile mit Auswahl der
+ * Spalte und einem Beispielwert aus der ersten Datenzeile. Pflichtfelder sind markiert; fehlt eine Zuordnung, steht
+ * es als Text da. `guessMapping` schlägt die Zuordnung nach Namen und Alternativnamen vor (ohne Akzente, Gross/Klein).
+ * `parseCsv` liest CSV mit Semikolon oder Komma (Excel-Schweiz speichert mit Semikolon), Anführungszeichen erlaubt.
+ */
+
+export type ImportTarget = { key: string; label: string; required?: boolean; /** weitere Spaltennamen, die passen */ aliases?: string[]; hint?: string };
+/** Zielfeld → Spaltenindex der Datei (oder `null` = nicht importieren) */
+export type ColumnMap = Record<string, number | null>;
+
+export function parseCsv(text: string, delimiter?: ';' | ',' | '\t'): string[][] {
+    const inhalt = text.replace(/^﻿/, '');
+    const ersteZeile = inhalt.split(/\r?\n/, 1)[0] ?? '';
+    const trenner = delimiter ?? ([';', '\t', ','] as const).reduce((best, d) => (ersteZeile.split(d).length > ersteZeile.split(best).length ? d : best), ';' as ';' | ',' | '\t');
+    const zeilen: string[][] = [];
+    let zeile: string[] = [];
+    let feld = '';
+    let inQuotes = false;
+    for (let i = 0; i < inhalt.length; i++) {
+        const c = inhalt[i];
+        if (inQuotes) {
+            if (c === '"' && inhalt[i + 1] === '"') {
+                feld += '"';
+                i++;
+            } else if (c === '"') inQuotes = false;
+            else feld += c;
+        } else if (c === '"') inQuotes = true;
+        else if (c === trenner) {
+            zeile.push(feld);
+            feld = '';
+        } else if (c === '\n' || c === '\r') {
+            if (c === '\r' && inhalt[i + 1] === '\n') i++;
+            zeile.push(feld);
+            zeilen.push(zeile);
+            zeile = [];
+            feld = '';
+        } else feld += c;
+    }
+    if (feld !== '' || zeile.length > 0) {
+        zeile.push(feld);
+        zeilen.push(zeile);
+    }
+    return zeilen.filter((z) => z.some((f) => f.trim() !== ''));
+}
+
+export function guessMapping(headers: string[], targets: ImportTarget[]): ColumnMap {
+    const norm = headers.map((h) => normalizeSearch(h).replace(/[^a-z0-9]/g, ''));
+    const vergeben = new Set<number>();
+    const map: ColumnMap = {};
+    for (const t of targets) {
+        const namen = [t.key, t.label, ...(t.aliases ?? [])].map((n) => normalizeSearch(n).replace(/[^a-z0-9]/g, ''));
+        const i = norm.findIndex((h, idx) => !vergeben.has(idx) && namen.includes(h));
+        map[t.key] = i >= 0 ? i : null;
+        if (i >= 0) vergeben.add(i);
+    }
+    return map;
+}
+
+/** Pflichtfelder ohne Zuordnung */
+export function missingTargets(targets: ImportTarget[], map: ColumnMap): ImportTarget[] {
+    return targets.filter((t) => t.required && (map[t.key] === null || map[t.key] === undefined));
+}
+
+export type ColumnMappingProps = {
+    headers: string[];
+    targets: ImportTarget[];
+    mapping: ColumnMap;
+    onMappingChange: (mapping: ColumnMap) => void;
+    /** erste Datenzeile für die Beispielwerte */
+    sample?: string[];
+    caption?: string;
+    className?: string;
+};
+
+export function ColumnMapping({ headers, targets, mapping, onMappingChange, sample, caption = 'Spalten zuordnen', className }: ColumnMappingProps) {
+    const base = useId();
+    return (
+        <div data-slot="column-mapping" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
+            <table className="w-full border-collapse text-sm">
+                <caption className="sr-only">{caption}</caption>
+                <thead className="bg-muted text-left">
+                    <tr>
+                        <th scope="col" className="px-3 py-2 font-medium">
+                            Feld
+                        </th>
+                        <th scope="col" className="px-3 py-2 font-medium">
+                            Spalte der Datei
+                        </th>
+                        {sample && (
+                            <th scope="col" className="px-3 py-2 font-medium">
+                                Beispiel
+                            </th>
+                        )}
+                    </tr>
+                </thead>
+                <tbody>
+                    {targets.map((t) => {
+                        const id = `${base}-${t.key}`;
+                        const wert = mapping[t.key];
+                        const fehlt = t.required && (wert === null || wert === undefined);
+                        return (
+                            <tr key={t.key} className="border-t border-border align-top" data-missing={fehlt || undefined}>
+                                <th scope="row" className="px-3 py-2 text-left font-normal">
+                                    <label htmlFor={id} className="font-medium">
+                                        {t.label}
+                                        {t.required && (
+                                            <span aria-hidden="true" className="ml-0.5 text-destructive-foreground">
+                                                *
+                                            </span>
+                                        )}
+                                    </label>
+                                    {t.hint && <p className="text-xs text-muted-foreground">{t.hint}</p>}
+                                </th>
+                                <td className="min-w-44 px-3 py-2">
+                                    <NativeSelect
+                                        id={id}
+                                        required={t.required}
+                                        aria-invalid={fehlt || undefined}
+                                        aria-describedby={fehlt ? `${id}-fehlt` : undefined}
+                                        value={wert === null || wert === undefined ? '' : String(wert)}
+                                        onChange={(e) => onMappingChange({ ...mapping, [t.key]: e.target.value === '' ? null : Number(e.target.value) })}
+                                    >
+                                        <option value="">{t.required ? '– Spalte wählen –' : 'nicht importieren'}</option>
+                                        {headers.map((h, i) => (
+                                            <option key={i} value={i}>
+                                                {h || `Spalte ${i + 1}`}
+                                            </option>
+                                        ))}
+                                    </NativeSelect>
+                                    {fehlt && (
+                                        <p id={`${id}-fehlt`} className="mt-1 text-xs font-medium text-destructive-foreground">
+                                            Pflichtfeld: Spalte wählen
+                                        </p>
+                                    )}
+                                </td>
+                                {sample && <td className="px-3 py-2 break-all text-muted-foreground">{wert === null || wert === undefined ? '–' : sample[wert] || '(leer)'}</td>}
+                            </tr>
+                        );
+                    })}
+                </tbody>
+            </table>
+        </div>
+    );
+}
