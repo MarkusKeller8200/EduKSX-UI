@@ -54,7 +54,9 @@ else
 fi
 
 schritt "4/4 Sicherung jede Nacht um 02:30"
-( crontab -l 2>/dev/null | grep -v "$ORDNER/sichern.sh"; echo "30 2 * * * $ORDNER/sichern.sh >> $ORDNER/sichern.log 2>&1" ) | crontab -
+# crontab -l scheitert ohne vorhandene Tabelle, grep -v ohne Treffer: beides darf das Skript nicht abbrechen
+alt="$(crontab -l 2>/dev/null | grep -v "$ORDNER/sichern.sh" || true)"
+printf '%s\n30 2 * * * %s/sichern.sh >> %s/sichern.log 2>&1\n' "$alt" "$ORDNER" "$ORDNER" | sed '/^$/d' | crontab -
 echo "cron eingetragen."
 
 printf '\n\033[1;32mServer fertig.\033[0m Jetzt in GitHub (EduKSX-UI → Settings → Environments → dev → Secrets):\n'
