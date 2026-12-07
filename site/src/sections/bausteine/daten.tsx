@@ -1,0 +1,496 @@
+import { useState } from 'react';
+import { Accordion } from '../../../../src/components/accordion';
+import { Avatar, AvatarGroup, Badge, CountBadge, ValueBadge } from '../../../../src/components/badge';
+import { Button } from '../../../../src/components/button';
+import { Card, CardContent, CardFooter, CardHeader, EmptyState, Metric, PageHeader } from '../../../../src/components/card';
+import { BarChart, DonutChart, LineChart } from '../../../../src/components/charts';
+import { CodeBlock } from '../../../../src/components/code-block';
+import { DataTable, type DataColumn, type DataRow } from '../../../../src/components/data-table';
+import { Item, ItemList } from '../../../../src/components/item';
+import { MeterBar, Progress } from '../../../../src/components/progress';
+import { ScrollArea } from '../../../../src/components/scroll-area';
+import { Switch } from '../../../../src/components/switch';
+import { EllipsisSymbol, FileSymbol, SearchSymbol } from '../../../../src/components/symbols';
+import { GlossaryProvider, Term, TermText, useTermHighlight, type TermEntry } from '../../../../src/components/term';
+import { Timeline } from '../../../../src/components/timeline';
+import { Blockquote, Heading, InlineCode, KbdGroup, Lead, Separator, Text } from '../../../../src/components/typography';
+import { Example } from '../../ui';
+import { BausteinSeite } from './vorlage';
+
+/* Seiten der Bausteine «Daten anzeigen» aus dem INTRANET (#138). Alle Namen und Werte erfunden. */
+
+type Person = DataRow & { name: string; vorname: string; rolle: string; klasse: string; pensum: number; ort: string };
+
+const ROLLEN = ['Lehrperson', 'Schulleitung', 'Verwaltung', 'ICT'];
+const PERSONEN: Person[] = [
+    ['Muster', 'Anna', 'Lehrperson', '1a', 80, 'Nord'],
+    ['Beispiel', 'Ben', 'Lehrperson', '2b', 100, 'Süd'],
+    ['Rossi', 'Chiara', 'Schulleitung', '', 60, 'Nord'],
+    ['Keller', 'Dario', 'ICT', '', 40, 'Süd'],
+    ['Yilmaz', 'Elif', 'Lehrperson', '3a', 55, 'Nord'],
+    ['Müller', 'Fabienne', 'Verwaltung', '', 70, 'Nord'],
+    ['Bernasconi', 'Gian', 'Lehrperson', '1b', 90, 'Süd'],
+    ['Zürcher', 'Hanna', 'Lehrperson', '2a', 30, 'Süd'],
+    ['Berisha', 'Ilir', 'Lehrperson', '3b', 100, 'Nord'],
+    ['Novák', 'Jana', 'Verwaltung', '', 50, 'Süd'],
+].map(([name, vorname, rolle, klasse, pensum, ort], i) => ({ id: `p${i}`, name, vorname, rolle, klasse, pensum, ort }) as Person);
+
+const SPALTEN: DataColumn<Person>[] = [
+    { key: 'name', label: 'Name' },
+    { key: 'vorname', label: 'Vorname' },
+    { key: 'rolle', label: 'Rolle', type: 'select', options: ROLLEN, colors: { Lehrperson: 'amber', Schulleitung: 'violet', Verwaltung: 'emerald', ICT: 'cyan' } },
+    { key: 'klasse', label: 'Klasse' },
+    { key: 'pensum', label: 'Pensum %', type: 'number' },
+    { key: 'ort', label: 'Standort', type: 'select', options: ['Nord', 'Süd'], hidden: true },
+];
+
+export function TabellenSeite() {
+    const [rows, setRows] = useState(PERSONEN);
+    return (
+        <BausteinSeite
+            beispiele={
+                <Example label="Bearbeitbare Tabelle (Personen)">
+                    <DataTable
+                        caption="Personen (erfundene Beispieldaten)"
+                        columns={SPALTEN}
+                        rows={rows}
+                        onRowsChange={setRows}
+                        selectable
+                        exportName="personen"
+                        views={[
+                            { id: 'lp', label: 'Lehrpersonen nach Pensum', filters: { rolle: 'Lehrperson' }, sort: [{ key: 'pensum', dir: 'desc' }] },
+                            { id: 'ort', label: 'Mit Standort', columns: ['name', 'vorname', 'rolle', 'ort'], sort: [{ key: 'ort', dir: 'asc' }, { key: 'name', dir: 'asc' }] },
+                        ]}
+                    />
+                </Example>
+            }
+            code={`
+import { DataTable, type DataColumn } from '@eduksx/ui';
+
+const spalten: DataColumn<Person>[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'rolle', label: 'Rolle', type: 'select', options: ROLLEN, colors: { Lehrperson: 'amber' } },
+  { key: 'pensum', label: 'Pensum %', type: 'number' },
+];
+<DataTable caption="Personen" columns={spalten} rows={rows} onRowsChange={setRows} selectable views={ansichten} />
+`}
+            pruefen={[
+                'Suche und Filter je Spalte (Zahl auch «>50»), Anzahl Zeilen wird angesagt',
+                'Klick sortiert auf/ab/aus, Umschalt+Klick fügt Stufen hinzu (Nummer neben dem Pfeil)',
+                'Zelle mit Pfeiltasten wählen, lostippen oder Enter bearbeitet, Enter/Tab speichert, Esc bricht ab, Ctrl+Z',
+                'Spalten ein-/ausblenden, Ansicht wählen, Export als CSV öffnet in Excel richtig',
+                'Kopfzeile bleibt beim Scrollen stehen; einfache Tabelle für kurze Listen: Baustein «Tabelle»',
+            ]}
+        />
+    );
+}
+
+export function TextSeite() {
+    return (
+        <BausteinSeite
+            beispiele={
+                <Example label="Typografie" className="grid gap-4">
+                    <Heading level={1}>Mitteilung an alle</Heading>
+                    <Lead>Die Einleitung fasst in einem Satz zusammen, worum es geht.</Lead>
+                    <Heading level={2}>Ablauf</Heading>
+                    <Text>
+                        Fliesstext in Grundgrösse. Den Befehl <InlineCode>start.ps1</InlineCode> im Ordner ausführen und mit <KbdGroup keys={['Ctrl', 'K']} /> die Suche öffnen.
+                    </Text>
+                    <ul className="list-disc pl-6 marker:text-muted-foreground">
+                        <li>Listen mit Punkten für Aufzählungen</li>
+                        <li>Nummern nur, wenn die Reihenfolge zählt</li>
+                    </ul>
+                    <Blockquote cite="Anna Muster">Kurze Zitate setzen sich mit einer Linie ab.</Blockquote>
+                    <Separator />
+                    <Heading level={3}>Nebeninformation</Heading>
+                    <Text size="small" muted>
+                        Leiser und kleiner Text für Hinweise, Quellen und Stand.
+                    </Text>
+                    <Heading level={4}>Überschrift Ebene 4</Heading>
+                </Example>
+            }
+            code={`
+import { Heading, Lead, Text, InlineCode, KbdGroup, Blockquote, Separator, Prose } from '@eduksx/ui';
+
+<Heading level={1}>Mitteilung</Heading>
+<Lead>Einleitung …</Lead>
+<Text>… <InlineCode>start.ps1</InlineCode> … <KbdGroup keys={['Ctrl', 'K']} /></Text>
+<Prose dangerouslySetInnerHTML={{ __html: html }} />  {/* Text aus Markdown */}
+`}
+            pruefen={['H1 nur einmal je Seite, keine Ebene übersprungen', 'Zeilenlänge höchstens etwa 70 Zeichen', 'Code und Tasten nicht übersetzt, gut lesbar in hell, dunkel, Kontrast', 'Grundlage: Seite «Typografie» unter Grundlagen (Schriften, Grössen)']}
+        />
+    );
+}
+
+export function EintragSeite() {
+    const aktionen = (name: string) => (
+        <Button variant="ghost" size="icon-sm" aria-label={`Aktionen für ${name}`}>
+            <EllipsisSymbol />
+        </Button>
+    );
+    return (
+        <BausteinSeite
+            beispiele={
+                <div className="grid gap-4">
+                    <Example label="Liste mit Trennlinien">
+                        <ItemList label="Personen">
+                            {PERSONEN.slice(0, 3).map((p) => (
+                                <Item key={p.id} variant="plain" media={<Avatar name={`${p.vorname} ${p.name}`} size="lg" />} title={`${p.vorname} ${p.name}`} description={`${p.rolle}${p.klasse ? `, Klasse ${p.klasse}` : ''}`} meta={`${p.pensum} %`} actions={aktionen(p.vorname)} href="#" />
+                            ))}
+                        </ItemList>
+                    </Example>
+                    <Example label="Mit Kennzeichen und Aktionen" className="grid gap-2">
+                        <ul className="grid gap-2">
+                            <Item media={<FileSymbol />} title={<>Reglement Mediennutzung <Badge variant="success">Freigegeben</Badge></>} description="PDF, 240 KB, geändert am 03.12.2026" actions={<Button variant="outline" size="sm">Öffnen</Button>} />
+                            <Item variant="muted" media={<FileSymbol />} title={<>Entwurf Elternbrief <Badge variant="secondary">Entwurf</Badge></>} description="Gedämpfte Variante für Nebeninformation" />
+                        </ul>
+                    </Example>
+                </div>
+            }
+            code={`
+import { Item, ItemList, Avatar } from '@eduksx/ui';
+
+<ItemList label="Personen">
+  <Item variant="plain" media={<Avatar name="Anna Muster" />} title="Anna Muster" description="Lehrperson" meta="80 %" actions={…} href="/personen/1" />
+</ItemList>
+`}
+            pruefen={['Ganzer Eintrag klickbar, Aktionen bleiben eigene Ziele', 'Beschreibung einzeilig gekürzt; Zusatzangabe erst ab Tablet', 'Aktionsknöpfe mit Namen («Aktionen für Anna»)']}
+        />
+    );
+}
+
+export function KartenSeite() {
+    return (
+        <BausteinSeite
+            beispiele={
+                <div className="grid gap-4">
+                    <Example label="Seitenkopf mit Aktion">
+                        <PageHeader title="Geräte" description="Alle Geräte der Schule mit Ausleihe und Zustand." actions={<Button>Gerät erfassen</Button>} />
+                    </Example>
+                    <Example label="Karte und Kennzahlen" className="grid gap-4 md:grid-cols-[2fr_1fr]">
+                        <Card>
+                            <CardHeader title="Offene Tickets" description="Stand heute, 08:00" action={<Button variant="ghost" size="sm">Alle</Button>} />
+                            <CardContent>
+                                <p>3 Tickets warten auf eine Antwort, eines davon seit mehr als zwei Tagen.</p>
+                            </CardContent>
+                            <CardFooter>
+                                <Button variant="outline" size="sm">Ticket erfassen</Button>
+                            </CardFooter>
+                        </Card>
+                        <div className="grid gap-3">
+                            <Metric label="Lizenzen zugewiesen" value="412" change={12} changeText="seit Vormonat" />
+                            <Metric label="Defekte Geräte" value="7" change={-3} changeUnit="" changeText="seit Vorwoche" higherIsBetter={false} />
+                        </div>
+                    </Example>
+                    <Example label="Leerer Zustand">
+                        <EmptyState icon={<SearchSymbol />} title="Noch keine Geräte" description="Hier erscheinen die Geräte, sobald sie erfasst oder importiert sind." action={<Button>Gerät erfassen</Button>} />
+                    </Example>
+                </div>
+            }
+            code={`
+import { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptyState } from '@eduksx/ui';
+
+<PageHeader title="Geräte" description="…" actions={<Button>Gerät erfassen</Button>} />
+<Card><CardHeader title="Offene Tickets" /><CardContent>…</CardContent></Card>
+<Metric label="Lizenzen" value="412" change={12} changeText="seit Vormonat" />
+<EmptyState title="Noch keine Geräte" description="…" action={…} />
+`}
+            pruefen={['Ein H1 je Seite im Seitenkopf, Aktion auf dem Handy unter dem Titel', 'Veränderung mit Vorzeichen und Text, nicht nur Farbe', 'Leerer Zustand sagt warum und bietet den nächsten Schritt']}
+        />
+    );
+}
+
+export function BadgesSeite() {
+    return (
+        <BausteinSeite
+            beispiele={
+                <div className="grid gap-4">
+                    <Example label="Grundformen und Zähler" className="flex flex-wrap items-center gap-2">
+                        <Badge>Neu</Badge>
+                        <Badge variant="secondary">Entwurf</Badge>
+                        <Badge variant="outline">Vorgabe</Badge>
+                        <Badge variant="success">Freigegeben</Badge>
+                        <Badge variant="warning">Prüfung</Badge>
+                        <Badge variant="info">Hinweis</Badge>
+                        <Badge variant="destructive">Fehler</Badge>
+                        <span className="inline-flex items-center gap-2 text-sm">
+                            Nachrichten <CountBadge count={3} label="ungelesen" />
+                        </span>
+                        <CountBadge count={140} label="offen" />
+                    </Example>
+                    <Example label="Auswahlwerte im Farbkonzept" className="flex flex-wrap items-center gap-2">
+                        <ValueBadge color="amber">Entwicklung</ValueBadge>
+                        <ValueBadge color="sky">Prüfung</ValueBadge>
+                        <ValueBadge color="emerald">Freigegeben</ValueBadge>
+                        <ValueBadge color="violet">Schulleitung</ValueBadge>
+                        <ValueBadge color="teal" dot>
+                            Standort Nord
+                        </ValueBadge>
+                    </Example>
+                    <Example label="Avatar mit Initialen" className="flex flex-wrap items-center gap-3">
+                        <Avatar name="Anna Muster" size="sm" />
+                        <Avatar name="Ben Beispiel" />
+                        <Avatar name="Chiara Rossi" size="lg" />
+                        <AvatarGroup names={['Anna Muster', 'Ben Beispiel', 'Chiara Rossi', 'Dario Keller', 'Elif Yilmaz', 'Fabienne Müller']} />
+                    </Example>
+                </div>
+            }
+            code={`
+import { Badge, ValueBadge, CountBadge, Avatar, AvatarGroup } from '@eduksx/ui';
+
+<Badge variant="success">Freigegeben</Badge>
+<ValueBadge color={farben[wert]}>{wert}</ValueBadge>   {/* Farbe aus den Einstellungen des Moduls */}
+<CountBadge count={3} label="ungelesen" />
+<Avatar name="Anna Muster" />
+`}
+            pruefen={['Status immer mit Text, Farbe nur zusätzlich', 'Farbe der Auswahlwerte aus den Einstellungen, nie fest im Code', 'Zähler ab 100 als «99+», Bildschirmleser hört die Zahl mit Bezeichnung', 'Avatar: Initialen statt Fotos von Schülerinnen und Schülern']}
+        />
+    );
+}
+
+export function AkkordeonSeite() {
+    const fragen = [
+        { id: 'a', title: 'Wie setze ich mein Passwort zurück?', content: 'Auf der Anmeldeseite «Passwort vergessen» wählen und dem Link in der E-Mail folgen.' },
+        { id: 'b', title: 'Wer sieht meine Telefonnummer?', content: 'Nur Personen der eigenen Schule, und nur die Schul-Nummer.' },
+        { id: 'c', title: 'Wie melde ich ein defektes Gerät?', content: 'Im Modul Tickets ein neues Ticket erfassen und die Inventarnummer angeben.' },
+    ];
+    return (
+        <BausteinSeite
+            beispiele={
+                <div className="grid gap-4 md:grid-cols-2">
+                    <Example label="Nur einer offen">
+                        <Accordion items={fragen} defaultOpen={['a']} />
+                    </Example>
+                    <Example label="Mehrere offen">
+                        <Accordion items={fragen} multiple defaultOpen={['a', 'c']} />
+                    </Example>
+                </div>
+            }
+            code={`
+import { Accordion } from '@eduksx/ui';
+
+<Accordion items={[{ id: 'a', title: 'Frage', content: 'Antwort' }]} />
+<Accordion items={…} multiple level={2} />
+`}
+            pruefen={['Überschrift ist ein Knopf in einer echten Überschrift (Bildschirmleser-Liste)', 'aria-expanded wechselt, Pfeil auf/ab, Pos1, Ende springen', 'Ein einzelner Bereich: Baustein «Umschalter und Aufklappen»']}
+        />
+    );
+}
+
+export function FortschrittSeite() {
+    const [wert, setWert] = useState(45);
+    return (
+        <BausteinSeite
+            beispiele={
+                <div className="grid gap-4 md:grid-cols-2">
+                    <Example label="Mit Prozent" className="grid gap-3">
+                        <Progress label="Import der Personen" value={wert} hint={`${Math.round((wert / 100) * 240)} von 240 Zeilen`} />
+                        <div className="flex gap-2">
+                            <Button variant="outline" size="sm" onClick={() => setWert((w) => Math.max(0, w - 15))}>
+                                −15
+                            </Button>
+                            <Button variant="outline" size="sm" onClick={() => setWert((w) => Math.min(100, w + 15))}>
+                                +15
+                            </Button>
+                        </div>
+                    </Example>
+                    <Example label="Unbestimmt (Dauer unbekannt)">
+                        <Progress label="Versand wird vorbereitet" hint="Das kann einen Moment dauern." />
+                    </Example>
+                    <Example label="Kennzahl mit Balken" className="grid gap-4 md:col-span-2 md:grid-cols-3">
+                        <MeterBar label="Lizenzen Office" value={38} max={50} />
+                        <MeterBar label="Lizenzen Zeichnen" value={47} max={50} />
+                        <MeterBar label="Speicher" value={100} max={100} unit="GB" />
+                    </Example>
+                </div>
+            }
+            code={`
+import { Progress, MeterBar } from '@eduksx/ui';
+
+<Progress label="Import" value={45} />
+<Progress label="Versand wird vorbereitet" />   {/* unbestimmt */}
+<MeterBar label="Lizenzen" value={38} max={50} />
+`}
+            pruefen={['Prozent oder «von» als Text neben dem Balken', 'Unbestimmt ohne Wert; bei «Bewegung reduzieren» ruhig', 'Ab 90 % Warnfarbe, voll mit Text «(voll)»']}
+        />
+    );
+}
+
+export function DiagrammeSeite() {
+    return (
+        <BausteinSeite
+            beispiele={
+                <div className="grid gap-4 md:grid-cols-2">
+                    <Example label="Einfache Balken">
+                        <BarChart title="Geräte nach Art" valueLabel="Geräte" data={[{ label: 'Laptops', value: 312 }, { label: 'Tablets', value: 184 }, { label: 'Beamer', value: 46 }, { label: 'Drucker', value: 12 }]} />
+                    </Example>
+                    <Example label="Zwei Werte je Zeile">
+                        <BarChart title="Lizenzen" valueLabel="zugewiesen" secondaryLabel="gekauft" data={[{ label: 'Office', value: 412, secondary: 450 }, { label: 'Zeichnen', value: 47, secondary: 50 }, { label: 'Lernplattform', value: 820, secondary: 1000 }]} />
+                    </Example>
+                    <Example label="Verlauf als Linien">
+                        <LineChart title="Tickets je Monat" labels={['Aug', 'Sep', 'Okt', 'Nov', 'Dez']} series={[{ label: 'neu', values: [24, 41, 33, 28, 19] }, { label: 'erledigt', values: [20, 35, 38, 30, 22] }]} />
+                    </Example>
+                    <Example label="Anteile als Ring">
+                        <DonutChart title="Geräte nach Zustand" data={[{ label: 'in Betrieb', value: 498 }, { label: 'in Reparatur', value: 21 }, { label: 'ausgemustert', value: 35 }]} />
+                    </Example>
+                </div>
+            }
+            code={`
+import { BarChart, LineChart, DonutChart } from '@eduksx/ui';
+
+<BarChart title="Lizenzen" valueLabel="zugewiesen" secondaryLabel="gekauft" data={[{ label: 'Office', value: 412, secondary: 450 }]} />
+<LineChart title="Tickets je Monat" labels={monate} series={[{ label: 'neu', values }]} />
+<DonutChart title="Geräte nach Zustand" data={…} />
+`}
+            pruefen={['Jedes Diagramm hat einen Titel und «Als Tabelle»', 'Werte als Zahl sichtbar, nicht nur Farbe', 'Farben chart-1…5 in hell, dunkel und Kontrast unterscheidbar', 'Achse beginnt bei 0']}
+        />
+    );
+}
+
+export function ZeitleisteSeite() {
+    return (
+        <BausteinSeite
+            beispiele={
+                <Example label="Verlauf (neueste oben)">
+                    <Timeline
+                        label="Verlauf der Bestellung"
+                        entries={[
+                            { id: '1', date: '2026-11-28T09:15', title: 'Bestellung erfasst', description: '12 Laptops für die Klassen 2a und 2b' },
+                            { id: '2', date: '2026-11-30T14:02', title: 'Bewilligt', description: 'durch die Schulleitung', tone: 'success' },
+                            { id: '3', date: '2026-12-04T08:40', title: 'Lieferung verzögert', description: 'neuer Termin 15.12.2026', tone: 'warning' },
+                            { id: '4', date: '2026-12-06T10:00', title: 'Hinweis an ICT', tone: 'info' },
+                        ]}
+                    />
+                </Example>
+            }
+            code={`
+import { Timeline } from '@eduksx/ui';
+
+<Timeline label="Verlauf" entries={[{ id: '1', date: '2026-11-30T14:02', title: 'Bewilligt', tone: 'success' }]} />
+`}
+            pruefen={['Neueste oben, Datum als TT.MM.JJJJ HH:MM', 'Art auch als Text für Bildschirmleser (Erfolg, Warnung, Hinweis)', 'Änderungen an Datensätzen: Baustein «HistoryList»']}
+        />
+    );
+}
+
+export function ScrollbereichSeite() {
+    return (
+        <BausteinSeite
+            beispiele={
+                <div className="grid gap-4 md:grid-cols-2">
+                    <Example label="Senkrecht (lange Liste)">
+                        <ScrollArea label="Klassenliste" className="h-56">
+                            <ul className="divide-y divide-border text-sm">
+                                {Array.from({ length: 24 }, (_, i) => (
+                                    <li key={i} className="px-3 py-2">
+                                        Klasse {Math.floor(i / 3) + 1}
+                                        {'abc'[i % 3]} – {18 + (i % 6)} Schülerinnen und Schüler
+                                    </li>
+                                ))}
+                            </ul>
+                        </ScrollArea>
+                    </Example>
+                    <Example label="Waagrecht (Kacheln)">
+                        <ScrollArea label="Klassen" orientation="horizontal">
+                            <div className="flex w-max gap-3 p-3">
+                                {['1a', '1b', '1c', '2a', '2b', '2c', '3a', '3b', '3c'].map((k) => (
+                                    <div key={k} className="grid size-24 place-items-center rounded-lg border border-border bg-card text-lg font-semibold">
+                                        {k}
+                                    </div>
+                                ))}
+                            </div>
+                        </ScrollArea>
+                    </Example>
+                </div>
+            }
+            code={`
+import { ScrollArea } from '@eduksx/ui';
+
+<ScrollArea label="Klassenliste" className="h-56">…</ScrollArea>
+<ScrollArea label="Klassen" orientation="horizontal">…</ScrollArea>
+`}
+            pruefen={['Mit Tab erreichbar, Fokusrahmen sichtbar, Pfeiltasten scrollen', 'Bereich hat einen Namen', 'Schmale Bildlaufleiste in hell und dunkel', 'Nie ganze Seiten in einen Scrollbereich']}
+        />
+    );
+}
+
+export function CodeblockSeite() {
+    return (
+        <BausteinSeite
+            beispiele={
+                <div className="grid gap-4">
+                    <Example label="Mit Zeilennummern">
+                        <CodeBlock title="geraete.json" lineNumbers code={`{\n  "inventar": "LT-0412",\n  "art": "Laptop",\n  "zustand": "in Betrieb"\n}`} />
+                    </Example>
+                    <Example label="Konsolenausgabe">
+                        <CodeBlock variant="console" code={`$ .\\start.ps1\nStand unverändert, Build übersprungen\nServer läuft auf http://localhost:4180`} />
+                    </Example>
+                    <Example label="Vergleich (+/−)">
+                        <CodeBlock variant="diff" title="Einstellung" code={`  "sprache": "de-CH",\n- "theme": "blau",\n+ "theme": "eduksx",\n  "dichte": "normal"`} />
+                    </Example>
+                </div>
+            }
+            code={`
+import { CodeBlock } from '@eduksx/ui';
+
+<CodeBlock title="geraete.json" lineNumbers code={json} />
+<CodeBlock variant="console" code={'$ npm test'} />
+<CodeBlock variant="diff" code={vergleich} />
+`}
+            pruefen={['«Kopieren» übernimmt ohne Zeilennummern, beim Vergleich den neuen Stand', 'Lange Zeilen scrollen im Block, mit Tab erreichbar', 'Vergleich auch ohne Farbe lesbar (Zeichen + und −, durchgestrichen)']}
+        />
+    );
+}
+
+const GLOSSAR: TermEntry[] = [
+    { id: 'lp21', abk: 'LP21', bez: 'Lehrplan 21', kurz: 'Gemeinsamer Lehrplan der deutsch- und mehrsprachigen Kantone.' },
+    { id: 'sl', abk: 'SL', bez: 'Schulleitung', kurz: 'Leitet eine Schule pädagogisch und organisatorisch.' },
+    { id: 'sl2', abk: 'SL', bez: 'Schullager', kurz: 'Mehrtägiger Aufenthalt einer Klasse ausserhalb der Schule.' },
+    { id: 'ict', abk: 'ICT', bez: 'Informations- und Kommunikationstechnik', kurz: 'Geräte, Netz und Dienste der Schule.', aliases: ['IT'] },
+];
+
+export function BegriffSeite() {
+    const [an, setAn] = useTermHighlight();
+    return (
+        <BausteinSeite
+            beispiele={
+                <GlossaryProvider entries={GLOSSAR} href={(id) => `#begriff-${id}`}>
+                    <div className="grid gap-4">
+                        <Example label="Einstellung je Person">
+                            <Switch checked={an} onCheckedChange={setAn} label="Begriffe hervorheben" hint="Gilt für alle Module in diesem Browser." />
+                        </Example>
+                        <Example label="Begriff im Code">
+                            <p className="text-sm">
+                                Die Kompetenzen richten sich nach dem <Term id="lp21" />, Fragen zu Geräten beantwortet die <Term match="ICT" />.
+                            </p>
+                        </Example>
+                        <Example label="Mehrdeutige Abkürzung (alle Bedeutungen)">
+                            <p className="text-sm">
+                                Bitte die Anmeldung bis Freitag an die <Term match="SL" /> senden.
+                            </p>
+                        </Example>
+                        <Example label="Begriffe im Freitext">
+                            <p className="text-sm">
+                                <TermText text="Die SL informiert über das neue IT-Konzept und den Stand der Umsetzung des LP21." />
+                            </p>
+                        </Example>
+                    </div>
+                </GlossaryProvider>
+            }
+            code={`
+import { GlossaryProvider, Term, TermText } from '@eduksx/ui';
+
+<GlossaryProvider entries={begriffe} href={(id) => \`/glossar/\${id}\`}>
+  … nach dem <Term id="lp21" /> …
+  <TermText text={mitteilung.text} />
+</GlossaryProvider>
+`}
+            pruefen={[
+                'Fein gepunktet unterstrichen in der Theme-Farbe, beim Darüberfahren kräftiger',
+                'Tooltip bei Maus, Fokus und erstem Antippen; Klick öffnet den Eintrag, Esc schliesst',
+                'Mehrdeutige Abkürzung zeigt alle Bedeutungen, Pfeil ab/Enter führt in die Liste',
+                'Ausgeschaltet erscheint normaler Text; Freitext nie in Eingabefeldern, Code oder Links',
+            ]}
+        />
+    );
+}

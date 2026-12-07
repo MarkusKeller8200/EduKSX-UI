@@ -300,3 +300,26 @@ export const FileSymbol = make(
         <path d="M14 2v4a2 2 0 0 0 2 2h4" />
     </>,
 );
+
+export const DownloadSymbol = make(
+    <>
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" x2="12" y1="15" y2="3" />
+    </>,
+);
+
+export const ColumnsSymbol = make(
+    <>
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+        <path d="M15 3v18" />
+    </>,
+);
+
+export const UndoSymbol = make(
+    <>
+        <path d="M9 14 4 9l5-5" />
+        <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+    </>,
+);

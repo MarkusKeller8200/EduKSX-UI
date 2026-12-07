@@ -61,6 +61,18 @@ export const DATEI_ZU_BAUSTEIN = {
     slider: 'schieberegler',
     sortable: 'drag-drop',
     questionnaire: 'fragebogen',
+    'data-table': 'tabellen',
+    typography: 'text',
+    item: 'eintrag',
+    card: 'karten',
+    badge: 'badges',
+    accordion: 'akkordeon',
+    progress: 'fortschritt',
+    charts: 'diagramme',
+    timeline: 'zeitleiste',
+    'scroll-area': 'scrollbereich',
+    'code-block': 'codeblock',
+    term: 'begriff',
 };
 
 /** Ausnahmen, wenn eine Datei Teile mehrerer Bausteine enthält. */

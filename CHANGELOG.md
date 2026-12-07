@@ -8,6 +8,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Daten anzeigen aus dem INTRANET** (#138, KONZEPT-BAUSTEINE §2.4a, §2.36–2.46): bearbeitbare Tabelle `DataTable`
+  (Suche, Filter je Spalte, Sortierung in Stufen, Spalten, Ansichten, Auswahl, CSV-Export, Bearbeiten wie in Excel
+  mit Rückgängig), Typografie (`Heading`, `Lead`, `Text`, `Blockquote`, `InlineCode`, `Kbd`, `Separator`, `Prose`),
+  `Item`/`ItemList`, Karten & Seitenkopf (`PageHeader`, `Card`, `Metric`, `EmptyState`), `Badge`, `ValueBadge`
+  (Farbkonzept), `CountBadge`, `Avatar`, `Accordion`, `Progress`/`MeterBar`, Diagramme (`BarChart`, `LineChart`,
+  `DonutChart`, immer auch als Tabelle), `Timeline`, `ScrollArea`, `CodeBlock`, Begriff (`Term`, `TermText`,
+  `GlossaryProvider`, abschaltbar mit `eduksx:begriffe`). Neue Symbole `Download`, `Columns`, `Undo`. Zwölf Seiten
+  auf der Testseite.
 - **GUI-Prototypen mit Speicher** (#131, #132, DS25, KONZEPT-BAUSTEINE §6): Der Server der App speichert Versionen,
   Status, Wünsche und Überarbeitungen je Baustein in SQLite (`gui-tester/daten/prototypen.sqlite`, auf DEV
   `/data/prototypen.sqlite`). In den Reitern «Versionen & Status», «Überarbeitung» und «Wünsche» gibt es Knöpfe: neue
