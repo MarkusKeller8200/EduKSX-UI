@@ -50,9 +50,20 @@ jobs:
         run: |
           set -euo pipefail
           if docker run --rm -e GUI_TESTER_ENV=prod "$NAME:latest"; then echo "Start mit prod darf nicht gelingen"; exit 1; fi
-          docker run -d --name probe -e GUI_TESTER_PUBLIC_HOST=ui-dev.example.ch -p 127.0.0.1:4180:4180 "$NAME:latest"
+          # Ohne Passwort-Hash startet die App auf DEV nicht (Anmeldung, #166)
+          if docker run --rm -e GUI_TESTER_PUBLIC_HOST=ui-dev.example.ch "$NAME:latest"; then echo "Start ohne DEV_PASSWORT_HASH darf nicht gelingen"; exit 1; fi
+          probe_pw="probe-$(openssl rand -hex 12)"
+          hash="$(printf '%s' "$probe_pw" | docker run --rm -i "$NAME:latest" node lib/anmeldung.mjs hash)"
+          docker run -d --name probe -e GUI_TESTER_PUBLIC_HOST=ui-dev.example.ch -e DEV_PASSWORT_HASH="$hash" -p 127.0.0.1:4180:4180 "$NAME:latest"
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4180/api/info && break; sleep 2; done
-          curl -fsS http://127.0.0.1:4180/api/prototypen | head -c 200; echo
+          echo
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4180/api/prototypen)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Accept: text/html' http://127.0.0.1:4180/)" = 302
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4180/anmelden)" = 200
+          # Cookie ist «Secure» (DEV läuft hinter HTTPS): hier von Hand mitgeben
+          sitzung="$(curl -fsS -D - -o /dev/null -H 'Content-Type: application/json' -d "{\"benutzer\":\"markus\",\"passwort\":\"$probe_pw\"}" http://127.0.0.1:4180/api/anmelden | sed -n 's/^[Ss]et-[Cc]ookie: \(eduksx_dev_sitzung=[^;]*\).*/\1/p')"
+          test -n "$sitzung"
+          curl -fsS -H "Cookie: $sitzung" http://127.0.0.1:4180/api/prototypen | head -c 200; echo
           docker rm -f probe
       - name: Veröffentlichen
         if: ${{ github.event_name != 'pull_request' }}
