@@ -8,6 +8,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Daten anzeigen aus dem INTRANET** (#138, KONZEPT-BAUSTEINE §2.4a, §2.36–2.46): bearbeitbare Tabelle `DataTable`
+  (Suche, Filter je Spalte, Sortierung in Stufen, Spalten, Ansichten, Auswahl, CSV-Export, Bearbeiten wie in Excel
+  mit Rückgängig), Typografie (`Heading`, `Lead`, `Text`, `Blockquote`, `InlineCode`, `Kbd`, `Separator`, `Prose`),
+  `Item`/`ItemList`, Karten & Seitenkopf (`PageHeader`, `Card`, `Metric`, `EmptyState`), `Badge`, `ValueBadge`
+  (Farbkonzept), `CountBadge`, `Avatar`, `Accordion`, `Progress`/`MeterBar`, Diagramme (`BarChart`, `LineChart`,
+  `DonutChart`, immer auch als Tabelle), `Timeline`, `ScrollArea`, `CodeBlock`, Begriff (`Term`, `TermText`,
+  `GlossaryProvider`, abschaltbar mit `eduksx:begriffe`). Neue Symbole `Download`, `Columns`, `Undo`. Zwölf Seiten
+  auf der Testseite.
 - **GUI-Prototypen mit Speicher** (#131, #132, DS25, KONZEPT-BAUSTEINE §6): Der Server der App speichert Versionen,
   Status, Wünsche und Überarbeitungen je Baustein in SQLite (`gui-tester/daten/prototypen.sqlite`, auf DEV
   `/data/prototypen.sqlite`). In den Reitern «Versionen & Status», «Überarbeitung» und «Wünsche» gibt es Knöpfe: neue
@@ -25,6 +33,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Muster wie Glossary/Registry); `gui-tester/deploy/server/` mit `compose.yaml`, `.env.beispiel`, `ui-deploy.sh`
   (erzwungener Befehl), `sichern.sh` und `deploy-dev.ps1` (Ausweg).
 
+- **Eingabe aus dem INTRANET** (#137, KONZEPT-BAUSTEINE 2.25–2.35): `ButtonGroup`, `InputGroup`/`SearchField`/`CopyField`,
+  `RadioGroup`, `Switch`, `Slider`, `Combobox`, `MultiSelect`, `DatePicker`, `FileDrop`/`Attachment`,
+  `SortableList`/`AssignBoard` (Drag & Drop ohne Bibliothek, alles auch per Tastatur), `Questionnaire`; `FieldGroup`
+  und `SettingRow` bei den Formularfeldern; je Seite in der App.
 - **Navigation & Aufbau aus dem INTRANET** (#136, KONZEPT-BAUSTEINE 2.17–2.24): `SideNav`, `DropdownMenu`, `MoreMenu`,
   `Breadcrumbs`, `NavMenu`, `Sheet` (Seitenpanel), `Tabs` (Reiter jetzt im Paket), `Pagination`, `Stepper`,
   `ToggleGroup`/`Toggle`/`Collapsible`, `ContextMenu`, `SplitView`, je mit Seite in der App; `CommandPalette` abgeglichen.

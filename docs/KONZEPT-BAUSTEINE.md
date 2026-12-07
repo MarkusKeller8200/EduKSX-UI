@@ -93,6 +93,30 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
   plus Balken links (nicht nur Farbe). **Leer:** `TableEmpty` mit «Keine Einträge.».
 - Schrift 14 px (T1), Zeilen ohne feste Höhe (Text darf umbrechen).
 
+### 2.4a Bearbeitbare Tabelle (3.1, #138) – `DataTable`
+
+Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Listen ohne Bearbeiten.
+- **Werkzeugleiste:** Suche über alle sichtbaren Spalten (ohne Akzente, Gross/Klein egal), «Ansicht» (gespeicherte
+  Spalten, Sortierung, Filter), «Spalten» (ein-/ausblenden, mindestens eine bleibt), «Export» (sichtbare Zeilen und
+  Spalten als CSV mit Semikolon, UTF-8 mit BOM für Excel), «Rückgängig». Anzahl «x von y Zeilen» und Auswahl werden
+  angesagt (aria-live).
+- **Filter je Spalte** unter dem Kopf: Text enthält; Zahl auch mit Vergleich (`>5`, `<=3`, `=80`, Apostroph erlaubt);
+  Auswahl genau («Alle» = kein Filter).
+- **Sortieren:** Klick im Kopf auf → ab → aus; Umschalt+Klick fügt eine Stufe hinzu (höchstens drei, Nummer neben
+  dem Pfeil); `aria-sort` am Kopf. Zahlen numerisch, Text nach de-CH.
+- **Bearbeiten wie in Excel** (mit `onRowsChange`): Tabelle als `grid`, eine Zelle im Tab-Ablauf (roving tabindex).
+  Pfeile, Pos1/Ende (mit Ctrl ganz oben/unten) wählen; Enter, F2, Doppelklick oder direkt lostippen bearbeitet;
+  Enter speichert und geht nach unten (Umschalt nach oben), Tab nach rechts, Esc bricht ab; Entf leert; Ctrl/⌘ Z
+  macht die letzten 50 Änderungen rückgängig. Spalten mit `editable: false` sind gesperrt.
+- **Auswahl** (`selectable`): Kästchen je Zeile mit Namen, Kopf-Kästchen «alle sichtbaren» (teilweise = gemischt).
+- **Farbige Werte** (`colors` je Spalte) als `ValueBadge` (2.39). Kopfzeile bleibt beim Scrollen stehen, der Bereich
+  scrollt in sich (höchstens 32 rem hoch).
+- **Aus dem INTRANET noch offen** (nach Bedarf, je eigene Version): Kopieren/Einfügen von Bereichen (auch aus Excel),
+  Bereiche mit Umschalt wählen, Ctrl+Y, Gruppieren (auch nach Mehrfachwerten), Spalten verschieben (Einrastpunkt),
+  fixieren, Breite ziehen/automatisch, Kachelansicht, Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
+  Zeile, Tabelle und Kopf mit eigenen Zeilen-Einträgen, «Neue Zeile», eigene Exporte, Editoren für Mehrfachauswahl
+  (Häkchen-Liste) und Datum (Kalender, Leeren, Heute), Sortieren-Dialog mit drei Stufen.
+
 ### 2.5 Dialog (4.1) – `Dialog`
 
 - Natives `<dialog>` mit `showModal()`: Seite dahinter gesperrt, Fokus bleibt im Dialog, Esc schliesst; der Baustein
@@ -273,6 +297,165 @@ grösste Breite (Vorgabe 20–80 %). Unter Tablet-Breite stehen die Bereiche unt
 
 **Befehlspalette** (#136 abgeglichen): `CommandPalette` (2.10, KONZEPT-OBERFLAECHE K1) erfüllt die Regeln des
 INTRANET bereits – Ctrl+K (Mac: Cmd+K) oder Knopf, Tippen filtert, Gruppen nach Art, Pfeiltasten und Enter.
+
+### 2.25 Knopfgruppe (aus dem INTRANET, #137) – `ButtonGroup`
+
+Zusammengehörende Knöpfe ohne Abstand in einem gemeinsamen Rahmen: Aktionen (Export CSV / Excel mit Menü «Weitere»),
+Auswahl der Ansicht (Liste / Kacheln, `aria-pressed`) und Ein/Aus-Knöpfe (Fett, Kursiv). Die Gruppe ist benannt
+(`role="group"`), der Fokus liegt sichtbar über den Nachbarn. Höchstens drei bis vier Knöpfe, sonst Menü «Weitere».
+Für eine Auswahl aus Optionen in der Kopfzeile gilt die Umschaltgruppe (2.22).
+
+### 2.26 Eingabegruppe (#137) – `InputGroup`, `SearchField`, `CopyField`
+
+Feld mit Symbol, Text davor/danach oder Knopf in einem Rahmen: Suche mit Symbol und «Leeren» (auch Esc), Text davor
+und danach («CHF», «@schule.example»; Bildschirmleser hören ihn mit), Knopf im Feld (Kopieren, meldet «Kopiert»). Der
+Rahmen zeigt Fokus und Fehler des Felds. Funktioniert in `Field` wie jedes Feld (2.3).
+
+### 2.27 Dropdown und Optionsfelder (#137) – `NativeSelect`, `RadioGroup`
+
+- **Dropdown:** das Auswahlfeld des Browsers (2.3) ohne Vorauswahl («Bitte wählen»), mit Vorauswahl, gesperrt, mit
+  Fehler. Bis etwa 15 Einträge; länger: Auswahl mit Suche (2.30). Kurze Mehrfachauswahl: 2.31.
+- **Optionsfelder:** genau eine Wahl aus 2–5 sichtbaren Möglichkeiten (Zielgruppe, Art der Abgabe). Native Radios in
+  `fieldset`/`legend`: Pfeiltasten wechseln, Tab springt in die Gruppe und hinaus. Untereinander (Vorgabe) oder
+  nebeneinander, Hinweis je Möglichkeit, gesperrte Möglichkeit sichtbar, Fehler für die ganze Gruppe.
+
+### 2.28 Schalter (#137) – `Switch`
+
+Ein/Aus für Einstellungen, die **sofort gelten** (Benachrichtigungen). In Formularen mit «Speichern» das
+Kontrollkästchen verwenden. `role="switch"` mit `aria-checked`, Beschriftung und Hinweis rechts, gesperrt möglich; der
+Zustand ist ohne Farbe erkennbar (Lage, optional «Ein»/«Aus»). Einstellungen als Zeile: `SettingRow` (2.3).
+
+### 2.29 Schieberegler (#137) – `Slider`
+
+Wert in einem Bereich (Anzahl Geräte, Prozent). Der Wert steht **immer daneben** mit Einheit und wird mit Einheit
+vorgelesen. Natives `input type="range"`: Pfeile im Schritt, Bild auf/ab, Pos1/Ende. Für genaue Werte zusätzlich ein
+Zahlenfeld.
+
+### 2.30 Auswahl mit Suche (#137) – `Combobox`
+
+Auswahl aus langen Listen (eine Person aus 500, ein Gerät). Tippen filtert **ohne Akzente und Gross/Klein**
+(`normalizeSearch`: «zurcher» findet «Zürcher»), mehrere Wörter grenzen ein. Zusatzangabe je Eintrag rechts (Klasse).
+Pfeile, Enter wählt, Esc schliesst; die Anzahl Treffer wird angesagt. Höchstens 50 Treffer sichtbar.
+
+### 2.31 Mehrfachauswahl (#137) – `MultiSelect`
+
+Mehrere Werte (Klassen, Zielgruppen): Knopf mit Anzahl, Liste mit Suche und Kontrollkästchen, **«Alle» / «Keine»**
+(bei Suche nur für die Treffer), gewählte Werte als **Kennzeichen**, einzeln entfernbar (Knopf 24 px, WCAG 2.5.8).
+
+### 2.32 Datumsauswahl (#137) – `DatePicker`
+
+Datum **eintippen** (TT.MM.JJJJ, auch «15.3.27») oder im **Kalender** wählen. Woche beginnt am Montag, heute ist
+markiert, frühestes/spätestes Datum gesperrt und beim Eintippen geprüft (Fehler sagt den erlaubten Bereich). Kalender:
+Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat (Shift: Jahr), Pos1/Ende, Enter, Esc. Werte als `JJJJ-MM-TT`.
+
+### 2.33 Datei hochladen (#137) – `FileDrop`, `Attachment`
+
+Ablagefläche zum Hineinziehen oder Anklicken (Liste, Export aus einem Fremdsystem, Dokument, PDF). Eine oder mehrere
+Dateien, erlaubte Typen und Höchstgrösse stehen auf der Fläche und werden **im Browser geprüft** (Fehler mit
+Dateiname). Die Dateien bleiben im Browser, bis das Formular gesendet wird. Liste mit Entfernen; `Attachment` zeigt
+Vorschaubild (Bilder), Grösse, Fortschritt und Fehler.
+
+### 2.34 Drag & Drop (#137) – `SortableList`, `AssignBoard`
+
+Ziehen und Ablegen: Liste umsortieren, Zuordnen (Personen → Gruppen) und Kanban (Status von Tickets, Bestellungen).
+Eigenbau ohne Bibliothek (B1, statt dnd-kit im INTRANET). **Alles geht auch ohne Ziehen:** Griff fokussieren,
+Leertaste hebt an, Pfeile verschieben, Leertaste legt ab, Esc bricht ab; dazu Knöpfe «Nach oben/unten» bzw. «Nach …»
+mit der Zielspalte. Jede Änderung wird angesagt. Dateien: 2.33; Tabellen-Spalten im Spaltenmenü (2.4).
+
+### 2.35 Fragebogen (#137) – `Questionnaire`
+
+Umfrage in Schritten (Modul «Umfragen») mit Einfach-, Mehrfachauswahl und Freitext. Eine Frage pro Schritt mit
+«Frage x von y» und Balken; Pflichtfragen melden einen Fehler, freiwillige haben «Überspringen». Am Schluss eine
+**Übersicht mit «Ändern»** je Frage vor «Absenden». Beim Wechsel geht der Fokus auf die Überschrift der Frage.
+
+**Abgeglichen (#137):** `Button` (2.1) erfüllt die Regeln bereits (Varianten, Grössen, mit Symbol, nur Symbol mit
+Tooltip, lädt, gesperrt). Formularfelder (2.3) sind ergänzt um `FieldGroup` (Feldgruppe mit Überschrift) und
+`SettingRow` (Einstellung als Zeile); Zahl und Datum nutzen `Input type="number"/"date"`.
+
+### 2.36 Typografie (#138) – `Heading`, `Lead`, `Text`, `Blockquote`, `InlineCode`, `Kbd`, `KbdGroup`, `Separator`, `Prose`
+
+Grundlage für Mitteilungen und Handbuch; Schriften, Grössen und Gewichte in KONZEPT-TOKENS §2 (Seite «Typografie»).
+Überschriften H1–H4 nach der Gliederung (ein H1 je Seite, keine Ebene überspringen); `Lead` als Einleitung unter
+dem Titel; Fliesstext höchstens etwa 70 Zeichen breit; Listen mit Punkten, Nummern nur bei Reihenfolge; Zitat mit
+Linie und Quelle; leiser und kleiner Text für Hinweise. Code im Text und Tasten (`Kbd`, «Ctrl + K») werden nicht
+übersetzt. Trennlinie dekorativ (für Bildschirmleser unsichtbar), ausser sie trennt Inhalte. Text aus Markdown in
+`Prose`, dann gelten dieselben Regeln ohne eigene Klassen.
+
+### 2.37 Eintrag (#138) – `Item`, `ItemList`, `ItemGroup`
+
+Zeile mit Symbol oder Bild, Titel, Beschreibung, Zusatzangabe und Aktionen – für Personen, Dokumente, Plugins.
+Beschreibung einzeilig gekürzt, Zusatzangabe erst ab Tablet. Mit `href` ist der ganze Eintrag das Klickziel, die
+Aktionen bleiben eigene Ziele mit Namen («Aktionen für Anna»); mehr als zwei Aktionen ins Menü «…». Varianten: mit
+Rahmen, ohne (in `ItemList` mit Trennlinien), gedämpft.
+
+### 2.38 Karten & Seitenkopf (#138) – `PageHeader`, `Card`, `CardHeader`, `CardContent`, `CardFooter`, `Metric`, `EmptyState`
+
+**Seitenkopf:** H1, Beschreibung in einem Satz, Hauptaktion rechts (Handy: darunter). **Karte:** Kopf mit Titel,
+Beschreibung und Aktion, Inhalt, Fuss mit Aktionen; Überschriftenebene passt zur Seite (`level`). **Kennzahl:**
+Bezeichnung, Wert gross, Veränderung mit Vorzeichen und Text («+12 % seit Vormonat»); Farbe (Erfolg/Fehler) nur
+zusätzlich, `higherIsBetter` legt fest, was gut ist. **Leerer Zustand:** sagt, warum nichts da ist, und bietet den
+nächsten Schritt. Kacheln der Startseite bleiben `Tile` (K2, 2.11).
+
+### 2.39 Badges, Status & Avatar (#138) – `Badge`, `ValueBadge`, `CountBadge`, `Avatar`, `AvatarGroup`
+
+Badge: ein bis zwei Wörter, Varianten Haupt, Neben, Umriss, Erfolg, Warnung, Hinweis, Fehler – Status immer mit
+Text (WCAG 1.4.1). **Auswahlwerte im Farbkonzept:** `ValueBadge` mit den Farben brand, slate, sky, cyan, teal,
+emerald, amber, orange, rose, violet, indigo (hell/dunkel mit Kontrast AA); welcher Wert welche Farbe hat, steht in
+den Einstellungen des Moduls, nie fest im Code; `dot` für ruhige Listen. **Zähler:** ab 100 «99+», Name mit Zahl und
+Bezeichnung («3 ungelesen»). **Avatar:** Bild oder Initialen (erster und letzter Namensteil); nie Fotos von
+Schülerinnen und Schülern. Gruppe überlappend mit «+n».
+
+### 2.40 Akkordeon (#138) – `Accordion`
+
+Mehrere aufklappbare Abschnitte (Fragen & Antworten im Handbuch, selten gebrauchte Angaben). Vorgabe: nur einer
+offen; `multiple` für mehrere. Die Überschrift ist ein Knopf **in einer echten Überschrift** (`level`, Vorgabe h3),
+mit `aria-expanded`/`aria-controls`; der Inhalt ist eine benannte Region. Pfeil auf/ab, Pos1, Ende springen zwischen
+den Überschriften. Ein einzelner Bereich: `Collapsible` (2.22).
+
+### 2.41 Fortschritt (#138) – `Progress`, `MeterBar`
+
+Balken für Import, Versand oder Abgabe: **bestimmt** mit Prozent als Text (und optional «120 von 240 Zeilen»),
+**unbestimmt** ohne Wert (Dauer unbekannt; ohne `aria-valuenow`, bei «Bewegung reduzieren» ruhig). **Kennzahl mit
+Balken** (`MeterBar`, z. B. Lizenzen): «38 von 50» als Text, ab 90 % Warnfarbe, voll mit Fehlerfarbe und «(voll)».
+Ringe im Cockpit bleiben `ProgressRing`.
+
+### 2.42 Diagramme (#138) – `BarChart`, `LineChart`, `DonutChart`
+
+Eigenbau ohne Bibliothek (B1), Farben `chart-1…5`, höchstens fünf Reihen bzw. Teile. Jedes Diagramm hat einen
+Titel und ist **immer auch als Tabelle** lesbar (Umschalter «Als Tabelle»; beim Ring ist die Legende die Tabelle mit
+Wert, Anteil und Total). Werte stehen als Zahl daneben, nie nur Farbe; Zahlen im Schweizer Format, Einheit nach der
+Zahl, Achse ab 0. Formen: einfache Balken, zwei Werte je Zeile (gekauft/zugewiesen), Verlauf als Linien, Anteile als
+Ring (Prozent ergeben genau 100). Kleine Verläufe im Cockpit: `TrendLine`.
+
+### 2.43 Zeitleiste (#138) – `Timeline`
+
+Verlauf mit Datum (Versionen, Änderungen, Status einer Bestellung), **neueste oben**. Eintrag mit Datum (`<time>`,
+TT.MM.JJJJ HH:MM), Titel, Beschreibung; Punkt in der Farbe nach Art (Erfolg, Warnung, Hinweis, Fehler), die Art steht
+zusätzlich für Bildschirmleser im Text. Änderungen an Datensätzen mit Feldern: `HistoryList`.
+
+### 2.44 Scrollbereich (#138) – `ScrollArea`
+
+Bereich mit fester Höhe oder Breite (lange Liste, Kacheln waagrecht) und schmaler Bildlaufleiste in der Farbe
+`border`. Pflicht: Name (`label`), mit Tab erreichbar, Pfeiltasten scrollen, Fokusrahmen sichtbar (WCAG 2.1.1). Nie
+ganze Seiten in einen Scrollbereich; auf dem Handy lieber die Seite scrollen lassen.
+
+### 2.45 Codeblock (#138) – `CodeBlock`
+
+Code, Konsolenausgabe und Vergleich (API-Tester, Plugins, Skripte) mit Kopfzeile (Titel oder Sprache) und
+«Kopieren». JetBrains Mono, `translate="no"`, lange Zeilen scrollen im Block (mit Tab erreichbar). Zeilennummern
+optional und nicht kopiert. **Konsole** dunkel in beiden Modi, Eingaben mit «$». **Vergleich:** «+» neu (Erfolgsfläche),
+«−/-» entfernt (Fehlerfläche, durchgestrichen) – auch ohne Farbe lesbar; «Kopieren» übernimmt den neuen Stand.
+
+### 2.46 Begriff (#138) – `Term`, `TermText`, `GlossaryProvider`
+
+Begriff aus dem Glossar (EduKSX-Glossary): fein gepunktet unterstrichen in `term-underline` (Theme, beim Darüberfahren
+`term-underline-hover`). Tooltip beim Darüberfahren, beim Fokus und beim ersten Antippen mit Abkürzung, Bezeichnung
+und Kurzbeschreibung; Klick bzw. zweites Antippen öffnet den Eintrag; Esc schliesst. **Mehrdeutige Abkürzungen**
+(«SL») zeigen alle Bedeutungen: Knopf mit Liste, Pfeil ab/Enter führt hinein. Im Code `<Term id>` oder
+`<Term match>`, **im Freitext automatisch** mit `<TermText>` (ganze Wörter, längste zuerst) – nur in Anzeigen, nie in
+Eingabefeldern, Code oder Links; der gespeicherte Text bleibt unverändert. **Abschaltbar je Person** (Einstellung
+«Begriffe hervorheben», `eduksx:begriffe`); dann, ohne Recht auf das Glossar oder bei unbekanntem Begriff normaler
+Text. Die Begriffe liefert das Modul an `GlossaryProvider`.
 
 ## 3. Technik und Tokens
 

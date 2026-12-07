@@ -1,0 +1,212 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import {
+    Accordion,
+    Avatar,
+    BarChart,
+    CodeBlock,
+    copyText,
+    countText,
+    DataTable,
+    DonutChart,
+    filterRows,
+    formatChange,
+    formatTimelineDate,
+    GlossaryProvider,
+    initials,
+    matchesFilter,
+    MeterBar,
+    nextSort,
+    percentOf,
+    Progress,
+    ScrollArea,
+    sharePercents,
+    sortRows,
+    sortTimeline,
+    splitTerms,
+    Term,
+    TermText,
+    Timeline,
+    toCsv,
+    toggleOpen,
+    type DataColumn,
+    type DataRow,
+    type TermEntry,
+} from '../src';
+import { expectAccessible } from './a11y';
+
+type P = DataRow & { name: string; rolle: string; pensum: number };
+const ROWS: P[] = [
+    { id: '1', name: 'Zürcher', rolle: 'Lehrperson', pensum: 30 },
+    { id: '2', name: 'Muster', rolle: 'ICT', pensum: 80 },
+    { id: '3', name: 'Ämmer', rolle: 'Lehrperson', pensum: 100 },
+];
+const COLS: DataColumn<P>[] = [
+    { key: 'name', label: 'Name' },
+    { key: 'rolle', label: 'Rolle', type: 'select', options: ['Lehrperson', 'ICT'] },
+    { key: 'pensum', label: 'Pensum', type: 'number' },
+];
+
+describe('Daten anzeigen aus dem INTRANET (#138)', () => {
+    it('Tabelle: Filter, Zahlenvergleich, Suche ohne Akzente', () => {
+        expect(matchesFilter(80, '>50', 'number')).toBe(true);
+        expect(matchesFilter(30, '>=50', 'number')).toBe(false);
+        expect(matchesFilter(1000, "1'000", 'number')).toBe(true);
+        expect(matchesFilter('Lehrperson', 'Lehr', 'select')).toBe(false);
+        expect(filterRows(ROWS, COLS, 'zurcher', {}).map((r) => r.id)).toEqual(['1']);
+        expect(filterRows(ROWS, COLS, '', { rolle: 'Lehrperson', pensum: '>50' }).map((r) => r.id)).toEqual(['3']);
+    });
+
+    it('Tabelle: Sortierung in Stufen und CSV', () => {
+        expect(sortRows(ROWS, [{ key: 'name', dir: 'asc' }]).map((r) => r.name)).toEqual(['Ämmer', 'Muster', 'Zürcher']);
+        expect(sortRows(ROWS, [{ key: 'rolle', dir: 'asc' }, { key: 'pensum', dir: 'desc' }]).map((r) => r.id)).toEqual(['2', '3', '1']);
+        let s = nextSort([], 'name', false);
+        expect(s).toEqual([{ key: 'name', dir: 'asc' }]);
+        s = nextSort(s, 'pensum', true);
+        expect(s).toEqual([{ key: 'name', dir: 'asc' }, { key: 'pensum', dir: 'asc' }]);
+        s = nextSort(s, 'name', true);
+        expect(s[0]).toEqual({ key: 'name', dir: 'desc' });
+        expect(nextSort([{ key: 'name', dir: 'desc' }], 'name', false)).toEqual([]);
+        expect(toCsv([{ id: 'x', name: 'A;B "C"', rolle: 'ICT', pensum: 5 }], COLS)).toBe('Name;Rolle;Pensum\r\n"A;B ""C""";ICT;5');
+    });
+
+    it('Tabelle: Zelle mit Tastatur bearbeiten, Esc bricht ab, Ctrl+Z', async () => {
+        function T() {
+            const [rows, setRows] = useState(ROWS);
+            return <DataTable caption="Personen" columns={COLS} rows={rows} onRowsChange={setRows} />;
+        }
+        const user = userEvent.setup();
+        render(<T />);
+        const grid = screen.getByRole('grid');
+        const first = within(grid).getAllByRole('gridcell')[0]!;
+        first.focus();
+        await user.keyboard('{ArrowRight}{ArrowRight}');
+        await user.keyboard('9');
+        const input = screen.getByRole('textbox', { name: 'Pensum' });
+        await user.type(input, '5{Enter}');
+        expect(within(grid).getAllByRole('row')[2]).toHaveTextContent('95');
+        await user.keyboard('{Control>}z{/Control}');
+        expect(within(grid).getAllByRole('row')[2]).toHaveTextContent('30');
+        await user.keyboard('{ArrowUp}{Enter}');
+        await user.keyboard('{Escape}');
+        expect(screen.queryByRole('textbox', { name: 'Pensum' })).not.toBeInTheDocument();
+    });
+
+    it('Tabelle: Suche zählt, Auswahl aller sichtbaren, Sortierknopf mit aria-sort', async () => {
+        const user = userEvent.setup();
+        render(<DataTable caption="Personen" columns={COLS} rows={ROWS} selectable />);
+        await user.type(screen.getByRole('searchbox', { name: 'In der Tabelle suchen' }), 'lehr');
+        expect(screen.getByText('2 von 3 Zeilen')).toBeInTheDocument();
+        await user.click(screen.getByRole('checkbox', { name: 'Alle sichtbaren Zeilen auswählen' }));
+        expect(screen.getByText(/2 ausgewählt/)).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: /^Name/ }));
+        expect(screen.getByRole('columnheader', { name: /Name/ })).toHaveAttribute('aria-sort', 'ascending');
+    });
+
+    it('Akkordeon: einer oder mehrere offen, Pfeiltasten', async () => {
+        expect(toggleOpen(['a'], 'b', false)).toEqual(['b']);
+        expect(toggleOpen(['a'], 'b', true)).toEqual(['a', 'b']);
+        const user = userEvent.setup();
+        render(<Accordion items={[{ id: 'a', title: 'Frage A', content: 'Antwort A' }, { id: 'b', title: 'Frage B', content: 'Antwort B' }]} />);
+        const a = screen.getByRole('button', { name: 'Frage A' });
+        expect(screen.getByRole('heading', { name: 'Frage A', level: 3 })).toBeInTheDocument();
+        await user.click(a);
+        expect(a).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getByRole('region', { name: 'Frage A' })).toHaveTextContent('Antwort A');
+        await user.keyboard('{ArrowDown}');
+        expect(screen.getByRole('button', { name: 'Frage B' })).toHaveFocus();
+    });
+
+    it('Badges, Avatar, Kennzahl, Fortschritt', () => {
+        expect(initials('Anna Muster')).toBe('AM');
+        expect(initials('Gian-Luca Bernasconi')).toBe('GB');
+        expect(countText(140)).toBe('99+');
+        expect(formatChange(-3, '')).toBe('−3');
+        expect(formatChange(12)).toBe('+12 %');
+        expect(percentOf(38, 50)).toBe(76);
+        render(
+            <>
+                <Avatar name="Anna Muster" />
+                <Progress label="Import" value={45} />
+                <Progress label="Versand" />
+                <MeterBar label="Lizenzen" value={50} max={50} />
+            </>,
+        );
+        expect(screen.getByRole('img', { name: 'Anna Muster' })).toHaveTextContent('AM');
+        expect(screen.getByRole('progressbar', { name: 'Import' })).toHaveAttribute('aria-valuenow', '45');
+        expect(screen.getByRole('progressbar', { name: 'Versand' })).not.toHaveAttribute('aria-valuenow');
+        expect(screen.getByText('(voll)')).toBeInTheDocument();
+    });
+
+    it('Diagramme: immer auch als Tabelle, Anteile ergeben 100', async () => {
+        expect(sharePercents([1, 1, 1])).toEqual([34, 33, 33]);
+        expect(sharePercents([0, 0])).toEqual([0, 0]);
+        const user = userEvent.setup();
+        render(<BarChart title="Lizenzen" valueLabel="zugewiesen" secondaryLabel="gekauft" data={[{ label: 'Office', value: 412, secondary: 450 }]} />);
+        await user.click(screen.getByRole('button', { name: 'Als Tabelle' }));
+        expect(screen.getByRole('table')).toHaveTextContent('Office450412');
+        render(<DonutChart title="Zustand" data={[{ label: 'in Betrieb', value: 3 }, { label: 'defekt', value: 1 }]} />);
+        expect(screen.getByRole('table', { name: 'Zustand' })).toHaveTextContent('75 %');
+    });
+
+    it('Zeitleiste: neueste oben, Datum TT.MM.JJJJ', () => {
+        expect(formatTimelineDate('2026-12-04T08:40')).toBe('04.12.2026 08:40');
+        const e = [{ id: 'a', date: '2026-01-01', title: 'alt' }, { id: 'b', date: '2026-02-01', title: 'neu', tone: 'success' as const }];
+        expect(sortTimeline(e).map((x) => x.id)).toEqual(['b', 'a']);
+        render(<Timeline entries={e} label="Verlauf" />);
+        expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('Erfolg: neu');
+    });
+
+    it('Codeblock: Kopieren ohne entfernte Zeilen', () => {
+        expect(copyText('  a\n- b\n+ c\n', 'diff')).toBe(' a\n c');
+        render(<CodeBlock variant="diff" code={'- alt\n+ neu'} />);
+        expect(screen.getByText('entfernt:', { exact: false })).toBeInTheDocument();
+    });
+
+    it('Begriff: Tooltip bei Fokus, mehrdeutig mit Liste, Freitext, abschaltbar', async () => {
+        const G: TermEntry[] = [
+            { id: 'lp21', abk: 'LP21', bez: 'Lehrplan 21', kurz: 'Gemeinsamer Lehrplan.' },
+            { id: 'sl', abk: 'SL', bez: 'Schulleitung' },
+            { id: 'sl2', abk: 'SL', bez: 'Schullager' },
+        ];
+        expect(splitTerms('Die SL und LP21, nicht SLX.', G)).toEqual(['Die ', { term: 'SL' }, ' und ', { term: 'LP21' }, ', nicht SLX.']);
+        const user = userEvent.setup();
+        const { unmount } = render(
+            <GlossaryProvider entries={G} enabled href={(id) => `/g/${id}`}>
+                <Term id="lp21" /> <Term match="SL" /> <TermText text="Info der SL" />
+            </GlossaryProvider>,
+        );
+        await user.tab();
+        expect(await screen.findByRole('tooltip')).toHaveTextContent('LP21 – Lehrplan 21');
+        expect(screen.getByRole('link', { name: 'LP21' })).toHaveAttribute('href', '/g/lp21');
+        await user.keyboard('{Escape}');
+        await user.tab();
+        await user.keyboard('{Enter}');
+        expect(screen.getByRole('group', { name: 'Mehrere Bedeutungen' })).toHaveTextContent('Schullager');
+        expect(screen.getAllByRole('button', { name: 'SL' })).toHaveLength(2);
+        unmount();
+        render(
+            <GlossaryProvider entries={G} enabled={false}>
+                <TermText text="Info der SL" />
+            </GlossaryProvider>,
+        );
+        expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    });
+
+    it('Barrierefreiheit (axe)', async () => {
+        const { container } = render(
+            <>
+                <DataTable caption="Personen" columns={COLS} rows={ROWS} onRowsChange={() => undefined} selectable />
+                <Accordion items={[{ id: 'a', title: 'Frage', content: 'Antwort' }]} defaultOpen={['a']} />
+                <ScrollArea label="Liste">
+                    <p>Inhalt</p>
+                </ScrollArea>
+                <CodeBlock code="echo 1" lineNumbers />
+                <BarChart title="Geräte" data={[{ label: 'Laptops', value: 3 }]} />
+                <DonutChart title="Anteile" data={[{ label: 'A', value: 1 }]} />
+            </>,
+        );
+        await expectAccessible(container);
+    });
+});
