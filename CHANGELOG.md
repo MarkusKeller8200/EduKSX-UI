@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.7.0] – 2026-12-07
+
 ### Hinzugefügt
 
 - **Neue Version mit «Neu laden»** (#162, DS30, KONZEPT-BAUSTEINE 2.47): `NewVersionNotice`, `NewVersionBanner`,
@@ -61,6 +63,13 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `ToggleGroup`/`Toggle`/`Collapsible`, `ContextMenu`, `SplitView`, je mit Seite in der App; `CommandPalette` abgeglichen.
 - **Rückmeldung aus dem INTRANET** (#139, KONZEPT-BAUSTEINE 2.12–2.16): `Banner`, `Spinner`/`Skeleton`/`SkeletonText`,
   `Popover`, `HoverCard` (Vorschaukarte), `ToastProvider`/`useToast` (kurze Meldungen), je mit Seite in der App.
+
+### Geändert
+
+- **Testseite mit Kopf- und Fusszeile der Module** (#163): `AppHeader` (Suche, Ansicht, Vollbild, Farbschema, Kontrast,
+  Erscheinungsbild) und `AppFooter` (Version, Beta-Stempel, Hilfe, Quellcode, Fehler melden, Signatur) statt eigener
+  Leiste und Fusszeile. Gerät, Ausrichtung und Vergleich stehen in einer Vorschau-Leiste darunter; die Theme-Auswahl
+  ist im Fenster «Erscheinungsbild» und in der Suche.
 
 ### Entfernt
 
