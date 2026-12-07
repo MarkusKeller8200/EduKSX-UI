@@ -14,7 +14,17 @@ const PRESETS: MailOverview['presets'] = {
     'Eigener SMTP-Server': { provider: 'smtp', port: 587, encryption: 'starttls', hint: 'Angaben des eigenen Servers.' },
 };
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Grobe Prüfung ohne Regex mit Rückverfolgung (CodeQL): genau ein @, Domäne mit Punkt, kein Leerraum */
+const EMAIL = {
+    test(v: string): boolean {
+        if (v.length > 190 || /\s/.test(v)) return false;
+        const at = v.indexOf('@');
+        if (at < 1 || at !== v.lastIndexOf('@')) return false;
+        const domain = v.slice(at + 1);
+        const dot = domain.lastIndexOf('.');
+        return dot > 0 && dot < domain.length - 1;
+    },
+};
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function beispielVerbindungen(): MailConnection[] {

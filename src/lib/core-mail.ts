@@ -139,7 +139,8 @@ function cookie(name: string): string | null {
  * Middleware `web` schickt er das XSRF-Token aus dem Cookie mit, wie Laravel es erwartet.
  */
 export function createCoreMailClient(baseUrl: string, options: CoreMailClientOptions = {}): MailClient {
-    const base = baseUrl.replace(/\/+$/, '');
+    let base = baseUrl;
+    while (base.endsWith('/')) base = base.slice(0, -1);   // ohne Regex (CodeQL: polynomielle Laufzeit)
     const doFetch = options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args));
 
     async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
