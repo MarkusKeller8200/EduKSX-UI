@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 07.12.2026: `AppFooter` als gemeinsame Fusszeile (#123) im PR; Pflichtlinks in GUIDELINE §4.1 beschlossen
+> (auch Hilfe und Fehler melden). Danach: Registry #93 und Glossary auf `AppFooter` umstellen.
+>
 > Stand 06.12.2026 (17:05): Version 0.5.0 (PR «Version 0.5.0», #103). Meilenstein 0.4.0 ohne eigenes Release geschlossen
 > (#100–#102, #105). Neu seit 0.3.0: UI-Orange #D97400 und Kontrastmodus (DS19), Themes je Wortmarkenfarbe (#105, DS11),
 > Testseite als eine App, Fenster «Erscheinungsbild» mit Dichte/Bewegung/Transparenz (#107), CommandPalette (#108),
@@ -27,6 +30,7 @@
 | Kontrastprüfung `checkTheme()` | im Beta-Test | 0.1.0 | KONZEPT-DESIGN 3, 5 |
 | `BrandWordmark` | im Beta-Test | 0.1.0 | KONZEPT-DESIGN 4, CI-Manual §10 |
 | `AppHeader`, `ModuleSwitcher` | im Beta-Test | 0.1.0 | KONZEPT-DESIGN 4, Plattform S7 |
+| `AppFooter` (#123) | im PR | – | GUIDELINE §4.1 |
 | `HistoryList` | im Beta-Test | 0.1.0 | KONZEPT-DESIGN 4, DB A7 |
 | `EduksxIcon` und Icon-Dateien `icons/` (#31) | im PR | 0.1.0 | KONZEPT-MARKE 6, 6.1 |
 | Typografie- und Basis-Tokens (#25, #26) | im Beta-Test | 0.1.0 | KONZEPT-TOKENS |

@@ -13,6 +13,8 @@ export { ModuleSwitcher } from './components/module-switcher';
 export type { ModuleLink, ModuleSwitcherProps } from './components/module-switcher';
 export { AppHeader } from './components/app-header';
 export type { AppHeaderProps } from './components/app-header';
+export { AppFooter, footerLinks, FOOTER_LABELS } from './components/app-footer';
+export type { AppFooterProps, FooterLink } from './components/app-footer';
 export { HistoryList, ACTION_LABELS } from './components/history-list';
 export type { HistoryEntry, HistoryListProps } from './components/history-list';
 export { formatDateTime } from './lib/format';

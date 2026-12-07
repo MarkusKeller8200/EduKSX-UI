@@ -69,6 +69,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 | Fallzahlen von Personen in Statistiken | `StatCount` mit `StatCountLegend` (Pflicht, DS17) | rohe Kleinzahlen im Browser; eigene Darstellung von «< 5» |
 | Änderungen eines Eintrags | `HistoryList` (Verlauf) | eigene Verlaufsansicht |
 | Kopfzeile | `AppHeader` mit `ModuleSwitcher` | eigene Kopfzeile je Modul |
+| Fusszeile | `AppFooter` (§4.1) | eigene Fusszeile je Modul; Links nur auf der Startseite |
 | Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |
 | Seitenbreite, Vollbild | `ViewWidthToggle`, `FullscreenButton` (Pflicht auf dem Desktop, DS9) | feste Seitenbreite |
 | Erhöhter Kontrast | `ContrastToggle` mit `useContrast()`, nur `localStorage` `eduksx:kontrast` (DS19) | eigene Kontrastfarben im Modul |
@@ -98,6 +99,36 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 - **Seitenleiste** und Desktop-Navigation über die Variante `desk:` (nicht Handy), nicht über `sm:`.
 - **Leere Zustände** sagen, warum nichts da ist, und bieten den nächsten Schritt an («Noch keine Begriffe.
   Begriff anlegen»).
+
+### 4.1 Fusszeile (BESCHLOSSEN 07.12.2026, #123)
+
+Alle Module verwenden `AppFooter` aus `@eduksx/ui`, auf **jeder** Seite (nicht nur auf der Startseite). Vorbild ist die
+Fusszeile von EduKSX-Glossary.
+
+- **Aufbau:** links Version und Links, getrennt mit « · »; rechts die Signatur «Developed by MarKusSXCH» mit Wortmarke
+  `developer` und Link auf `https://markussx.ch/eduksx` (KONZEPT-MARKE §3.3; abschaltbar nach M4, kein Arbeitgeber).
+- **Position und Breite:** bleibt bei langen Seiten unten sichtbar (`sticky`, Vorgabe), mit Linie oben und
+  Seitenhintergrund; der Inhalt hat dieselbe Breite wie der Seiteninhalt (`widthClassName={viewWidthClass(view)}`).
+  Die Fusszeile verdeckt keinen Inhalt: sie steht im Fluss am Ende der Seite, nicht `fixed`.
+- **Pflichtlinks in dieser Reihenfolge** (Texte fest, `FOOTER_LABELS`):
+
+  | # | Text | Ziel | Prop |
+  | --- | --- | --- | --- |
+  | 1 | Version X.Y.Z | Versionsseite des Moduls (Änderungen) | `version`, `versionHref` |
+  | 2 | Hilfe | Hilfe bzw. Anleitung | `helpHref` |
+  | 3 | Datenschutz | Datenschutzerklärung der Instanz | `privacyHref` |
+  | 4 | Rechtliches | Impressum und Nutzungsbedingungen (Klartext «Markus Keller», KONZEPT-MARKE §3.3) | `legalHref` |
+  | – | *modulspezifisch* | z. B. API, Entwickler, Daten CC BY 4.0 – wählt das Modul | `links` |
+  | 5 | Quellcode (AGPL-3.0) | Quellcode **der laufenden Version** (Tag), AGPL-3.0 §13 | `sourceUrl`, `sourceLicense` |
+  | 6 | Fehler melden | Issue-Formular des Moduls | `issuesUrl` |
+
+  Fehlt eine Adresse, entfällt der Link; ein Modul ohne Pflichtlink vermerkt das als Abweichung (KONZEPT-MARKE §8).
+- **Handy** (ohne `desk:`): eingeklappt – Kurzversion «vX.Y.Z», Ausklapp-Knopf und Signatur. Der Knopf ist ein
+  `IconButton` mit `aria-expanded` und `aria-controls` («Version und Links anzeigen» / «… ausblenden») und klappt
+  Version und Links unter der Zeile auf. **Tablet und Desktop** (`desk:`): immer ausgeklappt, kein Knopf.
+- **Links:** Text `foreground` auf `background`, unterstrichen (nicht nur über Farbe erkennbar, WCAG 1.4.1),
+  Fokus sichtbar; externe Links (Quellcode, Fehler melden) öffnen in neuem Tab.
+- Alle sechs Links sind Pflicht, auch «Hilfe» und «Fehler melden» (Entscheid Markus 07.12.2026).
 
 ## 5. GUI-Profile nach Modul- und Ansichtsart (DS12, Idee #23)
 
@@ -210,4 +241,5 @@ Testfälle (TS und PHP): 2027 → «SJ 27/28» / «Schuljahr 2027/28»; 2099 →
 
 ## 8. Verlauf
 
+- 07.12.2026: §4.1 Fusszeile mit `AppFooter` und Pflichtlinks (#123); Hilfe und Fehler melden Pflicht (Entscheid Markus).
 - 22.11.2026: Angelegt (#28) mit GUI-Profilen (#43, DS12).
