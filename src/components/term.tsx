@@ -210,7 +210,7 @@ function TermTrigger({ entries, href, children, className }: { entries: TermEntr
                         onFocus={() => later(() => setOpen(true), 0)}
                         onBlur={hide}
                         style={{ top: pos.top, left: pos.left, width: WIDTH }}
-                        className="fixed z-50 grid gap-3 rounded-md border border-border bg-popover p-3 text-sm text-popover-foreground shadow-md"
+                        className="fixed z-(--layer-tooltip) grid gap-3 rounded-md border border-border bg-popover p-3 text-sm text-popover-foreground shadow-md"
                     >
                         {!single && <p className="text-xs text-muted-foreground">Mehrere Bedeutungen</p>}
                         {entries.map((e) => (

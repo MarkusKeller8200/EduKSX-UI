@@ -164,6 +164,7 @@ export function DatePicker({ value, onChange, min, max, className, ...rest }: Da
                         disabled={p.disabled}
                         aria-haspopup="dialog"
                         aria-expanded={offen}
+                        data-state={offen ? 'open' : 'closed'}
                         onClick={() => {
                             setFokus(begrenzen(value ?? heute()));
                             setOffen(!offen);
@@ -188,7 +189,7 @@ export function DatePicker({ value, onChange, min, max, className, ...rest }: Da
                             knopfFokus();
                         }
                     }}
-                    className="absolute top-11 left-0 z-50 w-72 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg"
+                    className="absolute top-11 left-0 z-(--layer-dropdown) w-72 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg"
                 >
                     <div className="mb-2 flex items-center justify-between">
                         <IconButton label="Vorheriger Monat" icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => setFokus(begrenzen(plusMonate(fokus, -1)))} />

@@ -80,6 +80,7 @@ export function Collapsible({ title, children, open: offenVon, defaultOpen = fal
             <button
                 type="button"
                 aria-expanded={open}
+                data-state={open ? 'open' : 'closed'}
                 aria-controls={id}
                 onClick={() => {
                     if (offenVon === undefined) setEigen(!open);

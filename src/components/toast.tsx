@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { ErrorSymbol, InfoSymbol, SuccessSymbol, WarningSymbol, XSymbol } from './symbols';
@@ -45,13 +45,30 @@ export function ToastProvider({ children, label = 'Meldungen' }: { children: Rea
         return id;
     }, []);
     const wert = useMemo(() => ({ toast, dismiss }), [toast, dismiss]);
+    // Ebenen (#142): Ein offener Dialog (showModal) liegt in der obersten Ebene des Browsers, über jedem z-index. Damit
+    // Meldungen trotzdem über allem liegen, ist der Bereich ein Popover (manual) und wird bei jeder neuen Meldung neu
+    // nach oben gelegt. Ohne Popover-API (ältere Browser, Tests) gilt der Token-Wert z-(--layer-toast).
+    const bereich = useRef<HTMLElement>(null);
+    const letzte = liste.at(-1)?.id;
+    useLayoutEffect(() => {
+        const el = bereich.current;
+        if (!el || typeof el.showPopover !== 'function') return;
+        try {
+            if (!el.hasAttribute('popover')) el.setAttribute('popover', 'manual');
+            if (el.matches(':popover-open')) el.hidePopover();
+            el.showPopover();
+        } catch {
+            /* Popover nicht möglich: Token-Wert gilt */
+        }
+    }, [letzte]);
     return (
         <Ctx.Provider value={wert}>
             {children}
             <section
+                ref={bereich}
                 aria-label={label}
                 data-slot="toaster"
-                className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-stretch gap-2 p-4 sm:inset-x-auto sm:right-0 sm:w-96"
+                className="pointer-events-none fixed inset-x-0 top-auto bottom-0 z-(--layer-toast) m-0 flex h-auto w-auto flex-col items-stretch gap-2 overflow-visible border-0 bg-transparent p-4 text-inherit sm:inset-x-auto sm:right-0 sm:w-96"
             >
                 {liste.map((t) => (
                     <ToastItem key={t.id} eintrag={t} onDismiss={() => dismiss(t.id)} />

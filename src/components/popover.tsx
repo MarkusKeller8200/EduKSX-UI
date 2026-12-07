@@ -8,7 +8,7 @@ import { cn } from '../lib/cn';
  * Seitenpanel verwenden.
  */
 
-type TriggerProps = { 'aria-expanded'?: boolean; 'aria-controls'?: string; 'aria-haspopup'?: 'dialog'; onClick?: (e: unknown) => void };
+type TriggerProps = { 'aria-expanded'?: boolean; 'data-state'?: 'open' | 'closed'; 'aria-controls'?: string; 'aria-haspopup'?: 'dialog'; onClick?: (e: unknown) => void };
 
 export type PopoverProps = {
     /** Genau ein Knopf, der das Popover öffnet */
@@ -74,6 +74,7 @@ export function Popover({ trigger, children, label, side = 'bottom', align = 'st
         <span ref={rahmen} className="relative inline-flex" data-slot="popover">
             {cloneElement(trigger, {
                 'aria-expanded': open,
+                'data-state': open ? 'open' : 'closed',
                 'aria-controls': open ? id : undefined,
                 'aria-haspopup': 'dialog',
                 // @ts-expect-error – data-Attribut für den Fokus beim Schliessen
@@ -97,7 +98,7 @@ export function Popover({ trigger, children, label, side = 'bottom', align = 'st
                         if (rahmen.current && e.relatedTarget && !rahmen.current.contains(e.relatedTarget as Node)) setOpen(false);
                     }}
                     className={cn(
-                        'absolute z-50 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-4 text-sm text-popover-foreground shadow-lg outline-none',
+                        'absolute z-(--layer-dropdown) w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-4 text-sm text-popover-foreground shadow-lg outline-none',
                         side === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2',
                         align === 'start' ? 'left-0' : 'right-0',
                         className,

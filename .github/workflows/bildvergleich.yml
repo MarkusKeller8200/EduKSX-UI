@@ -1,0 +1,68 @@
+name: bildvergleich
+
+# Bildvergleichstests (#144, DS27, TESTSEITE §5d): jede Baustein-Seite der Testseite gegen ihre Referenzbilder
+# (gui-tester/bildvergleich/referenz/) – hell, dunkel und Kontrast auf dem Desktop, hell auf dem Handy.
+# Weicht ein Bild ab, scheitert der Lauf; Ist-, Referenz- und Differenzbilder liegen als Artefakt «bildvergleich» am Lauf.
+# Referenzbilder bewusst aktualisieren: «Run workflow» auf dem PR-Branch mit «aktualisieren» (oder bildvergleich.ps1);
+# der Lauf schreibt die neuen Bilder als Commit auf den Branch – die Änderung ist im PR sichtbar. Nie auf main.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      aktualisieren:
+        description: Referenzbilder neu schreiben und auf den Branch committen
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bildvergleich-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bildvergleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run site:build
+      - name: GUI-Tester und Chromium
+        working-directory: gui-tester
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Vergleichen
+        if: ${{ !inputs.aktualisieren }}
+        working-directory: gui-tester
+        run: node bildvergleich.mjs
+      - name: Differenzbilder
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bildvergleich
+          path: gui-tester/bildvergleich/ergebnis/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Referenzbilder aktualisieren
+        if: ${{ inputs.aktualisieren && github.ref != 'refs/heads/main' }}
+        working-directory: gui-tester
+        run: |
+          node bildvergleich.mjs --aktualisieren
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bildvergleich/referenz
+          if git diff --cached --quiet; then
+            echo "Referenzbilder unverändert."
+          else
+            git commit -m "Referenzbilder Bildvergleich aktualisiert (#144)"
+            git push
+          fi

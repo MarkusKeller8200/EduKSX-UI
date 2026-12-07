@@ -116,9 +116,10 @@ export function AppFooter({
 
     return (
         <footer
+            data-slot="app-footer"
             className={cn(
                 'border-t border-border bg-background text-sm text-muted-foreground',
-                sticky && 'sticky bottom-0 z-10',
+                sticky && 'sticky bottom-0 z-(--layer-raised)',
                 className,
             )}
         >
@@ -151,6 +152,7 @@ export function AppFooter({
                     <IconButton
                         label={open ? FOOTER_LABELS.toggleOpen : FOOTER_LABELS.toggleClosed}
                         aria-expanded={open}
+                        data-state={open ? 'open' : 'closed'}
                         aria-controls={panelId}
                         onClick={() => setOpen((o) => !o)}
                         icon={<ChevronDownSymbol className={cn('size-4 transition-transform', open && 'rotate-180')} />}

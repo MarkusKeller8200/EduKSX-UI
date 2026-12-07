@@ -25,7 +25,7 @@ export function ButtonGroup({ label, children, className }: ButtonGroupProps) {
                 'inline-flex items-stretch',
                 // Ränder verbinden: innere Ecken gerade, Rahmen nicht doppelt; Fokus liegt oben
                 '[&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none',
-                '[&>*:not(:first-child)_button]:rounded-l-none [&>*:not(:last-child)_button]:rounded-r-none [&_button:focus-visible]:relative [&_button:focus-visible]:z-10 [&>button:focus-visible]:z-10',
+                '[&>*:not(:first-child)_button]:rounded-l-none [&>*:not(:last-child)_button]:rounded-r-none [&_button:focus-visible]:relative [&_button:focus-visible]:z-(--layer-raised) [&>button:focus-visible]:z-(--layer-raised)',
                 className,
             )}
         >

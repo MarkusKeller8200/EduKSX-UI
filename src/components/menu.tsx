@@ -80,7 +80,7 @@ function MenuList({ items, label, onClose, autoFocus, className, style, listRef 
             data-slot="menu"
             onKeyDown={onKey}
             style={style}
-            className={cn('z-50 min-w-48 max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg', className)}
+            className={cn('z-(--layer-dropdown) min-w-48 max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg', className)}
         >
             {liste.map((item) => (
                 <div key={item.id} role="none">
@@ -133,7 +133,7 @@ export type DropdownMenuProps = {
     /** Klassen des Knopfs (Vorgabe: wie Button outline) */
     triggerClassName?: string;
     /** eigener Knopf statt `trigger` (bekommt die ARIA-Attribute) */
-    renderTrigger?: (props: { 'aria-haspopup': 'menu'; 'aria-expanded': boolean; 'aria-controls'?: string; onClick: () => void; onKeyDown: (e: KeyboardEvent) => void }) => ReactNode;
+    renderTrigger?: (props: { 'aria-haspopup': 'menu'; 'aria-expanded': boolean; 'data-state': 'open' | 'closed'; 'aria-controls'?: string; onClick: () => void; onKeyDown: (e: KeyboardEvent) => void }) => ReactNode;
 };
 
 export function DropdownMenu({ trigger, label, items, align = 'start', triggerClassName, renderTrigger }: DropdownMenuProps) {
@@ -148,6 +148,7 @@ export function DropdownMenu({ trigger, label, items, align = 'start', triggerCl
     const props = {
         'aria-haspopup': 'menu' as const,
         'aria-expanded': Boolean(offen),
+        'data-state': (offen ? 'open' : 'closed') as 'open' | 'closed',
         'aria-controls': offen ? id : undefined,
         onClick: () => setOffen(offen ? false : 'first'),
         onKeyDown: (e: KeyboardEvent) => {
@@ -178,7 +179,7 @@ export function DropdownMenu({ trigger, label, items, align = 'start', triggerCl
                 </button>
             )}
             {offen && (
-                <div id={id} className={cn('absolute top-full z-50 mt-1', align === 'start' ? 'left-0' : 'right-0')}>
+                <div id={id} className={cn('absolute top-full z-(--layer-dropdown) mt-1', align === 'start' ? 'left-0' : 'right-0')}>
                     <MenuList items={items} label={label} autoFocus={offen} onClose={schliessen} />
                 </div>
             )}
@@ -438,7 +439,7 @@ export function NavMenu({ groups, current, label = 'Navigation', className }: Na
                                         <ChevronDownSymbol className={cn('transition-transform', auf === g.id && 'rotate-180')} />
                                     </button>
                                     {auf === g.id && (
-                                        <ul className="absolute top-full left-0 z-50 mt-1 grid min-w-56 gap-0.5 rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
+                                        <ul className="absolute top-full left-0 z-(--layer-dropdown) mt-1 grid min-w-56 gap-0.5 rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
                                             {g.items.map((it) => (
                                                 <li key={it.id}>
                                                     <a

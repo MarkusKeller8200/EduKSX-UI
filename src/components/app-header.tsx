@@ -26,7 +26,7 @@ export function AppHeader({
     children,
 }: AppHeaderProps) {
     return (
-        <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-background px-4 py-2 text-foreground">
+        <header data-slot="app-header" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-background px-4 py-2 text-foreground">
             <a href={homeUrl} className="flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-ring">
                 <BrandWordmark brand={brand} suffix={product} className="text-lg" />
             </a>

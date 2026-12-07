@@ -32,6 +32,7 @@ export function Switch({ checked, onCheckedChange, label, hint, disabled, showSt
                 role="switch"
                 id={sid}
                 aria-checked={checked}
+                data-state={checked ? 'checked' : 'unchecked'}
                 aria-describedby={hintId}
                 disabled={disabled}
                 onClick={() => onCheckedChange(!checked)}

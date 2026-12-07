@@ -49,7 +49,7 @@ export function Item({ media, title, description, meta, actions, variant = 'outl
                 {description && <div className="truncate text-muted-foreground">{description}</div>}
             </div>
             {meta && <div className="hidden shrink-0 text-xs text-muted-foreground tabular-nums sm:block">{meta}</div>}
-            {actions && <div className="relative z-10 flex shrink-0 items-center gap-1">{actions}</div>}
+            {actions && <div className="relative z-(--layer-raised) flex shrink-0 items-center gap-1">{actions}</div>}
         </Root>
     );
 }

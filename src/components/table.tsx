@@ -118,7 +118,7 @@ export function TableCell({ className, numeric, ...rest }: TableCellProps) {
 /** Leere Tabelle: eine Zeile über alle Spalten mit Hinweis. */
 export function TableEmpty({ colSpan, children = 'Keine Einträge.' }: { colSpan: number; children?: ReactNode }) {
     return (
-        <tr data-slot="table-empty">
+        <tr data-slot="table-empty" data-empty="">
             <td colSpan={colSpan} className="p-6 text-center text-sm text-muted-foreground">
                 {children}
             </td>

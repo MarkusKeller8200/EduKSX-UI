@@ -69,9 +69,10 @@ export type DockAction = { label: string; icon: ReactNode; href?: string; onClic
 export function Dock({ actions, label = 'Hauptaktionen', preview = false, className }: { actions: DockAction[]; label?: string; /** Nur Vorschau (Testseite): im Fluss statt fest unten, immer sichtbar */ preview?: boolean; className?: string }) {
     return (
         <nav
+            data-slot="dock"
             aria-label={label}
             className={cn(
-                preview ? 'rounded-md border border-border bg-background' : 'fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] desk:hidden',
+                preview ? 'rounded-md border border-border bg-background' : 'fixed inset-x-0 bottom-0 z-(--layer-header) border-t border-border bg-background pb-[env(safe-area-inset-bottom)] desk:hidden',
                 className,
             )}
         >

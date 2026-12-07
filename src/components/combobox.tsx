@@ -88,6 +88,7 @@ export function Combobox({ options, value, onChange, placeholder = 'Suchen …',
                 autoComplete="off"
                 aria-autocomplete="list"
                 aria-expanded={offen}
+                data-state={offen ? 'open' : 'closed'}
                 aria-controls={listId}
                 aria-activedescendant={offen && treffer[aktiv] ? optId(aktiv) : undefined}
                 placeholder={placeholder}
@@ -125,7 +126,7 @@ export function Combobox({ options, value, onChange, placeholder = 'Suchen …',
             />
             <ChevronDownSymbol className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
             {offen && (
-                <ul id={listId} role="listbox" className="absolute top-full right-0 left-0 z-50 mt-1 max-h-64 overflow-auto rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
+                <ul id={listId} role="listbox" className="absolute top-full right-0 left-0 z-(--layer-dropdown) mt-1 max-h-64 overflow-auto rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
                     {treffer.length === 0 && (
                         <li role="presentation" className="px-2 py-3 text-center text-muted-foreground">
                             {emptyText}
@@ -192,6 +193,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
             <button
                 type="button"
                 aria-expanded={offen}
+                data-state={offen ? 'open' : 'closed'}
                 aria-controls={panelId}
                 onClick={() => setOffen(!offen)}
                 className={cn(FIELD_CONTROL_CLASSES, 'flex h-9 cursor-pointer items-center justify-between gap-2 px-3 text-left')}
@@ -213,7 +215,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
                             rahmen.current?.querySelector<HTMLElement>('button[aria-expanded]')?.focus();
                         }
                     }}
-                    className="absolute top-11 right-0 left-0 z-50 grid gap-2 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow-lg"
+                    className="absolute top-11 right-0 left-0 z-(--layer-dropdown) grid gap-2 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow-lg"
                 >
                     <div className="relative">
                         <SearchSymbol className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />

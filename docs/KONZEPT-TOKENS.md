@@ -195,7 +195,8 @@ Kompakt nur ab `desk`), «Animationen reduzieren» (`eduksx:bewegung`, setzt `--
 ## 5a. Ebenen (BESCHLOSSEN 07.12.2026, DS27, #142)
 
 Überlagerungen haben eine feste Reihenfolge. Im Code steht **nie ein fester `z-index`**, sondern immer ein Token
-`layer.*` (CSS `--layer-*`, Tailwind `z-(--layer-dialog)`). Werte (EMPFOHLEN, endgültig mit #142):
+`layer.*` (CSS `--layer-*`, Tailwind `z-(--layer-dialog)`). Werte (in `tokens/tokens.json` seit #142; ein Test
+prüft, dass in `src/components` kein fester `z-…`-Wert mehr steht):
 
 | Token | Wert | Verwendung |
 | --- | --- | --- |
@@ -209,6 +210,12 @@ Kompakt nur ab `desk`), «Animationen reduzieren» (`eduksx:bewegung`, setzt `--
 | `layer.tooltip` | 70 | Tooltip, immer zuoberst |
 
 Ein Menü oder Tooltip innerhalb eines Dialogs liegt über dem Dialog (gerendert im Portal, eigener Wert gemäss Tabelle).
+
+Dialog und Seitenpanel nutzen das native `<dialog>` mit `showModal()` und liegen damit in der obersten Ebene des
+Browsers (über jedem `z-index`). Darum liegen Menü und Tooltip **im** Dialog, und der Meldungsbereich (`ToastProvider`)
+ist ein Popover (`popover="manual"`), das bei jeder neuen Meldung nach oben gelegt wird – so gilt «Toast über allem»
+auch bei offenem Dialog. Solange ein Dialog offen ist, ist die Seite dahinter gesperrt (inert): die Meldung ist
+sichtbar, ihre Knöpfe sind erst nach dem Schliessen bedienbar. Prüfseite: Testseite › Grundlagen › Ebenen.
 
 ## 5b. Druck (BESCHLOSSEN 07.12.2026, DS27, #143)
 
