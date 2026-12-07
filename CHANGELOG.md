@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.6.0] – 2026-12-07
+
 ### Hinzugefügt
 
 - **Fusszeile für alle Module** (#123): `AppFooter`, `footerLinks()`, `FOOTER_LABELS`. Version, Pflichtlinks Hilfe ·
