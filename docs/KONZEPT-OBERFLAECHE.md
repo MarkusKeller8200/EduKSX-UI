@@ -98,7 +98,7 @@ Ein Modul bietet die Ansichten an, die zu seinen Daten passen (z. B. Staffing: T
 | Massendaten erfassen und korrigieren | Tabelle/Raster (§3.4) | heute `Table`, später `DataGrid` | Liste mit Karten | Regeln; Baustein bei Bedarf |
 | An einzelnen Datensätzen arbeiten | Dossier mit Tabs (§3.5) | – | Auswahlliste statt Tabs | Regeln; Baustein bei Bedarf |
 | Kurz ansehen oder ändern, ohne die Liste zu verlassen | Detailspalte (§3.6) | – | Blatt von unten | Regeln; Baustein bei Bedarf |
-| Vergleichen, mehrere Dinge parallel | Arbeitsfläche (§3.7) | – | entfällt | optional ab grossem Bildschirm (#111) |
+| Vergleichen, mehrere Dinge parallel | Arbeitsfläche (§3.7) | `Workspace` | entfällt | optional ab grossem Bildschirm, Baustein jetzt (#111) |
 
 ### 3.1 Suche und Befehle (DS23, Pflicht in jedem Modul)
 
@@ -167,6 +167,10 @@ Ein Modul bietet die Ansichten an, die zu seinen Daten passen (z. B. Staffing: T
 - **Nur auf dem Desktop (`desk`) in den Ansichten Breit und Voll** und nur, wenn das Modul sie anbietet; sonst gelten
   Tabs (§3.5) und Detailspalte (§3.6).
 - Ganz per Tastatur bedienbar: Fenster wechseln, verschieben, schliessen; Fenster mit Titel, nicht modal.
+- Baustein `Workspace` (#111): `view` = gewählte Ansicht, `fallback` = Tabs/Detailspalte des Moduls. Tastatur: Taskleiste
+  mit Tab; `Alt+Bild↓` / `Alt+Bild↑` wechselt das Fenster; Griff «verschieben» bzw. «Grösse ändern» mit Pfeiltasten
+  (16 px, mit Shift 64 px); − minimiert, × schliesst. Fenster bleiben innerhalb der Fläche, mindestens 240 × 160 px.
+  Lage und Grösse gelten nur bis zum Neuladen (speichern kann das Modul später, falls nötig).
 
 ## 4. Entscheide
 
@@ -195,4 +199,5 @@ Ein Modul bietet die Ansichten an, die zu seinen Daten passen (z. B. Staffing: T
 
 ## 6. Verlauf
 
+- 2026-12-07: Baustein `Workspace` für die Arbeitsfläche (#111), Testseite «Workspace (Arbeitsfläche)».
 - 2026-12-06: Angelegt aus dem Prototyp GUI-EX 0.6.0; zehn Entscheide von Markus (DS20–DS24, EduKSX-Architektur).

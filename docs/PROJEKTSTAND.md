@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 07.12.2026: Arbeitsfläche `Workspace` (#111, DS24 §3.7) im PR: Fenster, Taskleiste, «Anordnen», nur Desktop in
+> Breit/Voll, ganz per Tastatur; Testseite «Workspace (Arbeitsfläche)». Unveröffentlicht (nach 0.5.1).
+>
 > Stand 07.12.2026: `AppFooter` als gemeinsame Fusszeile (#123) im PR; Pflichtlinks in GUIDELINE §4.1 beschlossen
 > (auch Hilfe und Fehler melden). Danach: Registry #93 und Glossary auf `AppFooter` umstellen.
 >

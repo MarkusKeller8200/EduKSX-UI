@@ -28,6 +28,7 @@ import { StatCountSeite } from './sections/bausteine/stat-count';
 import { ErscheinungsbildSeite } from './sections/bausteine/erscheinungsbild';
 import { SucheSeite } from './sections/bausteine/suche';
 import { StartseiteSeite } from './sections/bausteine/startseite';
+import { ArbeitsflaecheSeite } from './sections/bausteine/arbeitsflaeche';
 import { Schriftgewichte } from './sections/schriftgewichte';
 import { GuiTester } from './sections/gui-tester';
 
@@ -74,6 +75,7 @@ export const ENTRIES: Entry[] = [
     { id: 'erscheinungsbild', title: 'AppearanceDialog (Erscheinungsbild)', group: 'Bausteine', status: 'entwicklung', summary: 'Fenster «Erscheinungsbild»: Theme, Dichte Kompakt / Normal / Komfortabel, Animationen reduzieren, Transparenz deaktivieren.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §2' }, issues: [107], Page: ErscheinungsbildSeite },
     { id: 'suche', title: 'CommandPalette (Suche)', group: 'Bausteine', status: 'entwicklung', summary: 'Suche und Befehle mit Ctrl/⌘ K und /, Pflicht in jedem Modul; Treffer in Gruppen, ganz per Tastatur.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.1' }, issues: [108], Page: SucheSeite },
     { id: 'startseite', title: 'Startseite: Kacheln und Cockpit', group: 'Bausteine', status: 'entwicklung', summary: 'Tile, TileGrid und Dock für die Startseite; ProgressRing und TrendLine für das Cockpit.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.2' }, issues: [109], Page: StartseiteSeite },
+    { id: 'arbeitsflaeche', title: 'Workspace (Arbeitsfläche)', group: 'Bausteine', status: 'entwicklung', summary: 'Optionale Arbeitsfläche mit verschiebbaren Fenstern, Taskleiste und «Anordnen», nur auf dem Desktop in Breit und Voll; ganz per Tastatur.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.7' }, issues: [111], Page: ArbeitsflaecheSeite },
     { id: 'button', title: 'Button', group: 'Bausteine', status: 'beta', summary: 'Haupt-, Neben-, Umriss-, Text-, Gefahr-Knopf und Link, Symbol-Knöpfe mit Tooltip.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.1' }, issues: [27], Page: ButtonSeite },
     { id: 'tooltip', title: 'Tooltip', group: 'Bausteine', status: 'beta', summary: 'Zusatzinfo beim Darüberfahren und beim Fokus (WCAG 1.4.13).', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.2' }, issues: [27], Page: TooltipSeite },
     { id: 'formularfelder', title: 'Formularfelder', group: 'Bausteine', status: 'beta', summary: 'Field mit Beschriftung, Hinweis und Fehler; Input, Textarea, NativeSelect, Checkbox.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.3' }, issues: [27], Page: FieldSeite },
