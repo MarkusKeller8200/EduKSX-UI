@@ -8,6 +8,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Neue Version mit «Neu laden»** (#162, DS30, KONZEPT-BAUSTEINE 2.47): `NewVersionNotice`, `NewVersionBanner`,
+  `useNewVersion`, `fetchAppVersion`, `isNewVersion`. Die geöffnete App fragt `version.json` ab (alle 5 min und beim
+  Zurückkehren in den Tab, ohne Cache) und zeigt «Neue Version verfügbar» mit «Neu laden» und «Später»; nie
+  automatisch. Die Testseite legt `version.json` beim Bauen an und nutzt den Baustein (GitHub Pages und DEV); neue
+  Seite «Neue Version».
 - **Zustände, Ebenen, Druck, Bildvergleich** (#141–#144, DS26/DS27): Ebenen-Tokens `layer.*` (`--layer-*`, kein
   fester `z-index` mehr in den Bausteinen, Test wacht darüber; Meldungen liegen auch über einem offenen Dialog).
   Druckregeln in `tokens.css` (`@media print`: hell, ohne Bedienung, Tabellenkopf je Seite, Links mit Adresse,

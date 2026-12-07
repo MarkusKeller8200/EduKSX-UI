@@ -101,6 +101,9 @@ export { HoverCard } from './components/hover-card';
 export type { HoverCardProps } from './components/hover-card';
 export { ToastProvider, useToast, TOAST_DURATION_DEFAULT } from './components/toast';
 export type { ToastInput, ToastVariant } from './components/toast';
+// Neue Version (#162, KONZEPT-BAUSTEINE 2.47)
+export { NewVersionBanner, NewVersionNotice, useNewVersion, fetchAppVersion, isNewVersion, versionKey, NEW_VERSION_LABELS, NEW_VERSION_INTERVAL_DEFAULT, NEW_VERSION_STORAGE_KEY } from './components/new-version';
+export type { AppVersion, NewVersionBannerProps, NewVersionNoticeProps, UseNewVersionOptions } from './components/new-version';
 // Navigation & Aufbau aus dem INTRANET (#136, KONZEPT-BAUSTEINE 2.17–2.24)
 export { DropdownMenu, MoreMenu, ContextMenu, Breadcrumbs, SideNav, NavMenu, orderMenuItems, LONG_PRESS_MS } from './components/menu';
 export type { MenuItem, DropdownMenuProps, ContextMenuProps, BreadcrumbItem, BreadcrumbsProps, NavLink, NavGroup, SideNavProps, NavMenuProps } from './components/menu';

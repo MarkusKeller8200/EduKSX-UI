@@ -22,6 +22,7 @@ import { StageBadge, versionWithStage } from '../../src/components/badge';
 const STUFE = typeof __EDUKSX_STUFE__ === 'string' ? __EDUKSX_STUFE__ : 'beta';
 const BUILD = typeof __EDUKSX_BUILD__ === 'string' ? __EDUKSX_BUILD__ : '';
 import { BrandWordmark } from '../../src/components/brand-wordmark';
+import { NewVersionNotice } from '../../src/components/new-version';
 import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
 import { AppearanceButton, useAppearance } from '../../src/components/appearance';
 import { APPEARANCE_COMMAND, CommandPaletteButton, type CommandItem } from '../../src/components/command-palette';
@@ -402,6 +403,8 @@ export function App() {
             >
                 Zum Inhalt
             </button>
+            {/* Neue Version (#162): nur im gebauten Stand (Pages, DEV, start.ps1), nicht im Entwicklungsserver */}
+            <NewVersionNotice current={{ version: pkg.version, stage: STUFE, build: BUILD }} enabled={!import.meta.env.DEV} />
             <PreviewBar />
             {size ? <DeviceFrame w={size.w} h={size.h} /> : <Content />}
         </>

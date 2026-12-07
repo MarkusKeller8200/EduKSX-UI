@@ -457,6 +457,26 @@ Eingabefeldern, Code oder Links; der gespeicherte Text bleibt unverändert. **Ab
 «Begriffe hervorheben», `eduksx:begriffe`); dann, ohne Recht auf das Glossar oder bei unbekanntem Begriff normaler
 Text. Die Begriffe liefert das Modul an `GlossaryProvider`.
 
+### 2.47 Neue Version (#162, DS30) – `NewVersionNotice`, `NewVersionBanner`, `useNewVersion`
+
+**Gilt für alle Module.** Wird eine neue Version ausgerollt, merkt das die geöffnete App und zeigt oben über der
+Kopfzeile das Banner «Neue Version verfügbar: Version X ist bereit. Vor dem Neuladen nicht gespeicherte Eingaben
+sichern.» mit **«Neu laden»** (Hauptaktion) und **«Später»**. **Nie automatisch neu laden** (Entscheid Markus
+07.12.2026), damit keine Eingaben verloren gehen. «Später» gilt für diese Version und diese Sitzung
+(`sessionStorage` `eduksx:neue-version-spaeter`); bei der nächsten neueren Version erscheint das Banner wieder.
+Bildschirmleser hören den Hinweis einmal (höfliche Live-Region). Das Banner hat Vorrang vor anderen Bannern
+(höchstens eines je Seite, §2.12).
+
+- **`version.json`:** Jedes Modul legt beim Bauen neben die Startseite eine Datei
+  `{ "version": "0.8.0", "stage": "beta", "build": "abc1234" }` (Version ohne «v», Stufe wie der Beta-Stempel, Build =
+  kurzer Commit) und gibt dieselben Werte der App mit (`current`). Server liefern sie ohne Cache aus; die App hängt
+  zusätzlich einen Zeitstempel an (CDN wie GitHub Pages).
+- **Vergleich:** Mit Build auf beiden Seiten zählt der Build (DEV rollt dieselbe Version mehrfach aus), sonst die
+  Version. Auch ein Zurückrollen gilt als neu.
+- **Abfrage:** beim Start, alle 5 Minuten (nur bei sichtbarem Tab), beim Zurückkehren in den Tab und wieder online.
+  Fehlt die Datei oder ist die App offline, passiert nichts. Im Entwicklungsserver ausgeschaltet (`enabled`).
+- Module ohne React (z. B. PHP) folgen derselben Regel mit derselben Datei und denselben Texten.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -589,3 +609,4 @@ wenn mehrere Personen prüfen (**OFFEN**).
 - 2026-12-06: 2.8 Kleinzahl in Statistiken (`StatCount`, B5, DS17), Vorschlag Registry U33 (#73).
 - 2026-12-07: §6 Lebenszyklus der Bausteine (GUI-Prototypen live auf DEV, DS25, #131).
 - 2026-12-07: 2.12–2.16 Banner, Ladezustände, Popover, Vorschaukarte, kurze Meldungen (#139, aus dem INTRANET).
+- 2026-12-07: 2.47 Neue Version mit «Neu laden» für alle Module (#162, DS30).
