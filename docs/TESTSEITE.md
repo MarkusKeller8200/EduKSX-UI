@@ -16,7 +16,7 @@ abnahmebereit, wenn er dort hell und dunkel und in allen Pflicht-Ansichten (§3)
 | Teil | Datei | Inhalt |
 | --- | --- | --- |
 | Inhaltsverzeichnis | `site/src/registry.ts` | eine Zeile je Seite: Gruppe, Status, Konzept, Issues, Komponente |
-| Vorschau-Leiste und Rahmen | `site/src/app.tsx` | Farbschema, Vergleich, Ansicht, Ausrichtung, Vollbild; Navigation |
+| Kopfzeile, Vorschau-Leiste, Fusszeile, Rahmen | `site/src/app.tsx` | `AppHeader`/`AppFooter` wie in den Modulen; Gerät, Ausrichtung, Vergleich; Navigation |
 | Einstellungen | `site/src/settings.ts` | je Browser in `localStorage`, nur Anzeige, ändert nichts für andere |
 | Hilfsbausteine | `site/src/ui.tsx` | `Example`, `Block`, `Table`, `StatusBadge`, `Swatch` |
 | Seiten | `site/src/sections/` | Grundlagen, Marke; Bausteine unter `sections/bausteine/` |
@@ -30,20 +30,26 @@ Werkzeug (BESCHLOSSEN 22.11.2026): eigene Vite-Seite mit React statt Storybook �
 zeigt die echten Bausteine im EduKSX-Look und lässt sich zum GUI-Tester nach Intranet-Vorbild ausbauen (#21).
 Tailwind 4 und Lucide sind nur Entwicklungsabhängigkeiten der Testseite, nicht des Pakets.
 
-## 3. Vorschau-Leiste
+## 3. Kopfzeile, Vorschau-Leiste und Fusszeile
 
-| Gruppe | Optionen (Lucide-Symbol) | Herkunft |
-| --- | --- | --- |
-| Farbschema | Hell (`Sun`), Dunkel (`Moon`), Wie System (`SunMoon`) | Idee #17, KONZEPT-MARKE 6.2 |
-| Theme | Auswahl EduKSX - Orange, - Blau, - Violett, - Neutral; setzt `data-theme` am Wurzelelement | DS11, #42, #105 |
-| Kontrast | Schalter «Kontrast erhöht»; setzt `data-kontrast="an"`, gespeichert unter `eduksx:kontrast` | DS19 |
-| Vergleich | Beispiele hell und dunkel nebeneinander (`Columns2`); die Seite bleibt dabei hell | #15 |
-| Ansicht | Handy (`Smartphone`), Tablet (`Tablet`), Darstellungsoptimiert (`Laptop`), Breit (`MoveHorizontal`), Voll (`Maximize2`) | Idee #19, KONZEPT-TOKENS 4.3 |
-| Ausrichtung (Handy, Tablet) | Hochformat (`RectangleVertical`), Querformat (`RectangleHorizontal`) | Idee #19 |
-| Vollbild (Desktop) | `Expand`, Escape beendet | Idee #19 |
+Seit #163 hat die Testseiten-App dieselbe **Kopfzeile** und **Fusszeile** wie jedes Modul (GUIDELINE §4 und §4.1,
+Vorbild EduKSX-Registry): `AppHeader` mit Wortmarke «EduKSX-UI», rechts Suche, Ansicht und Vollbild, Farbschema,
+Kontrast, Erscheinungsbild; unten `AppFooter` mit Version, Beta-Stempel, Hilfe, Quellcode (MIT), Fehler melden und
+Signatur. Die Werkzeuge nur der Testseite stehen in einer schmalen **Vorschau-Leiste** unter der Kopfzeile.
+
+| Ort | Gruppe | Optionen | Herkunft |
+| --- | --- | --- | --- |
+| Kopfzeile | Suche | `CommandPaletteButton` (Seiten, Farbschema, Themes, Erscheinungsbild) | DS23 |
+| Kopfzeile | Ansicht (Desktop) | `ViewWidthToggle` Darstellungsoptimiert, Breit, Voll, dazu `FullscreenButton` | Idee #19, DS15 |
+| Kopfzeile | Farbschema | `ColorSchemeToggle` Hell, Dunkel, Wie System | Idee #17, DS16 |
+| Kopfzeile | Kontrast | `ContrastToggle`, `data-kontrast="an"`, gespeichert unter `eduksx:kontrast` | DS19 |
+| Kopfzeile | Erscheinungsbild | `AppearanceButton`: Theme (EduKSX - Orange, Blau, Violett, Neutral), Dichte, Animationen, Transparenz | DS11, DS20 |
+| Vorschau-Leiste | Gerät | Desktop (`Monitor`), Handy (`Smartphone`), Tablet (`Tablet`) | Idee #19 |
+| Vorschau-Leiste | Ausrichtung (Handy, Tablet) | Hochformat (`RectangleVertical`), Querformat (`RectangleHorizontal`) | Idee #19 |
+| Vorschau-Leiste | Vergleich | Beispiele hell und dunkel nebeneinander (`Columns2`); die Seite bleibt dabei hell | #15 |
 
 Handy und Tablet zeigen dieselbe Seite in einem `iframe` in Gerätegrösse, damit Breakpoints und `desk:` wirklich
-greifen; passt das Gerät nicht ins Fenster, wird es verkleinert (Angabe in Prozent). Gerätegrössen (EMPFOHLEN):
+greifen (mit Kopf- und Fusszeile in der Handy-Form); passt das Gerät nicht ins Fenster, wird es verkleinert (Angabe in Prozent). Gerätegrössen (EMPFOHLEN):
 Handy 390 × 844, Tablet 820 × 1180 CSS-Pixel (`site/src/devices.ts`).
 
 **Pflicht-Ansichten** (aus Idee #19, für jede Oberfläche): Handy hoch und quer, Tablet hoch und quer,

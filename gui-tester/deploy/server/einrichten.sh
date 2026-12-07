@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Einmalige Einrichtung von EduKSX-UI auf dem Hostinger-VPS der DEV-Umgebungen (#135). Als root im Browser-Terminal
-# (hPanel → VPS → Browser-Terminal). Fragt nur das Passwort für die Anmeldung ab; alles andere ist fest.
+# (hPanel → VPS → Browser-Terminal). Fragt nur das Passwort für die Anmeldung ab (passwort.sh); alles andere ist fest.
 # Kann gefahrlos nochmals laufen: vorhandene .env und vorhandener Schlüssel bleiben.
 #
 #   curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/<branch>/gui-tester/deploy/server/einrichten.sh -o /tmp/einrichten.sh
@@ -22,19 +22,13 @@ chmod 755 "$ORDNER/sichern.sh"
 if [ -f "$ORDNER/.env" ]; then
     echo ".env besteht schon – bleibt unverändert."
 else
-    echo "Passwort für die Anmeldung auf https://$HOST (Benutzer markus, mindestens 12 Zeichen, wird nicht angezeigt):"
-    while true; do
-        read -rs -p "Passwort: " p1; echo
-        read -rs -p "Wiederholen: " p2; echo
-        if [ "${#p1}" -ge 12 ] && [ "$p1" = "$p2" ]; then break; fi
-        echo "Zu kurz oder nicht gleich – nochmals."
-    done
-    zeile="$(docker run --rm httpd:2-alpine htpasswd -nbB markus "$p1" | tr -d '\r\n' | sed 's/\$/$$/g')"
-    unset p1 p2
-    sed -e "s|^DEV_HOST=.*|DEV_HOST=$HOST|" -e "s|^DEV_ANMELDUNG=.*|DEV_ANMELDUNG=$zeile|" "$ORDNER/.env.beispiel" > "$ORDNER/.env"
+    sed -e "s|^DEV_HOST=.*|DEV_HOST=$HOST|" "$ORDNER/.env.beispiel" > "$ORDNER/.env"
     echo "EDUKSX_UI_IMAGE=ghcr.io/markuskeller8200/eduksx-ui-dev:latest" >> "$ORDNER/.env"
     chown deploy:deploy "$ORDNER/.env" && chmod 600 "$ORDNER/.env"
     echo ".env angelegt."
+fi
+if ! grep -q '^DEV_PASSWORT_HASH=scrypt:' "$ORDNER/.env"; then
+    curl -fsSL "$QUELLE/passwort.sh" -o /tmp/passwort.sh && bash /tmp/passwort.sh "$ORDNER" && rm -f /tmp/passwort.sh
 fi
 chown deploy:deploy "$ORDNER" "$ORDNER"/compose.yaml "$ORDNER"/.env.beispiel "$ORDNER"/sichern.sh
 

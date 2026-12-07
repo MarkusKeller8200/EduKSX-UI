@@ -1,31 +1,19 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import {
-    Columns2,
-    Expand,
-    Laptop,
-    Maximize2,
-    Menu,
-    Moon,
-    MoveHorizontal,
-    RectangleHorizontal,
-    RectangleVertical,
-    Smartphone,
-    Sun,
-    SunMoon,
-    Tablet,
-    X,
-} from 'lucide-react';
+import { Columns2, Menu, Monitor, RectangleHorizontal, RectangleVertical, Smartphone, Sun, Tablet, X } from 'lucide-react';
 import pkg from '../../package.json';
-import { StageBadge, versionWithStage } from '../../src/components/badge';
+import { AppFooter } from '../../src/components/app-footer';
+import { AppHeader } from '../../src/components/app-header';
+import { AppearanceButton, useAppearance } from '../../src/components/appearance';
+import { IconButton, TOGGLE_GROUP_CLASSES } from '../../src/components/button';
+import { ColorSchemeToggle, type ColorScheme } from '../../src/components/color-scheme-toggle';
+import { APPEARANCE_COMMAND, CommandPaletteButton, type CommandItem } from '../../src/components/command-palette';
+import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
+import { FullscreenButton, ViewWidthToggle, type ViewWidth } from '../../src/components/view-width-toggle';
+import { cn } from '../../src/lib/cn';
 
 /* Beta-Stempel (Wunsch Markus 07.12.2026): jeder Build zeigt seine Stufe hinter der Version. */
 const STUFE = typeof __EDUKSX_STUFE__ === 'string' ? __EDUKSX_STUFE__ : 'beta';
 const BUILD = typeof __EDUKSX_BUILD__ === 'string' ? __EDUKSX_BUILD__ : '';
-import { BrandWordmark } from '../../src/components/brand-wordmark';
-import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
-import { AppearanceButton, useAppearance } from '../../src/components/appearance';
-import { APPEARANCE_COMMAND, CommandPaletteButton, type CommandItem } from '../../src/components/command-palette';
-import { cn } from '../../src/lib/cn';
 import { deviceFrame } from './devices';
 import { ENTRIES, GROUPS, type Entry } from './registry';
 import { EMBEDDED, setSetting, useApplyScheme, useRoute, useSettings, type Ansicht, type Ausrichtung, type Schema, type Theme } from './settings';
@@ -62,126 +50,133 @@ function useTestseiteBefehle(): CommandItem[] {
     );
 }
 
-function PreviewBar() {
+/** Desktop-Ansichten der Testseite ↔ Baustein `ViewWidthToggle` (gleicher Speicher `eduksx:ansicht` wie jedes Modul). */
+const ZU_BREITE: Partial<Record<Ansicht, ViewWidth>> = { optimiert: 'optimized', breit: 'wide', voll: 'full' };
+const VON_BREITE: Record<ViewWidth, Ansicht> = { mobile: 'handy', optimized: 'optimiert', wide: 'breit', full: 'voll' };
+const ZU_SCHEMA: Record<Schema, ColorScheme> = { hell: 'light', dunkel: 'dark', system: 'system' };
+const VON_SCHEMA: Record<ColorScheme, Schema> = { light: 'hell', dark: 'dunkel', system: 'system' };
+
+/** Zuletzt gewählte Desktop-Ansicht (für «Desktop» in der Vorschau-Leiste). */
+function letzteDesktopAnsicht(): Ansicht {
+    try {
+        const m = window.localStorage.getItem('eduksx:ansicht');
+        return m === 'wide' ? 'breit' : m === 'full' ? 'voll' : 'optimiert';
+    } catch {
+        return 'optimiert';
+    }
+}
+
+/** Höhe der Kopfzeile als CSS-Variable --kopf-hoehe, damit die Seitenleiste darunter klebt (wie EduKSX-Glossary). */
+function useKopfHoehe() {
+    const ref = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const setzen = () => document.documentElement.style.setProperty('--kopf-hoehe', `${el.offsetHeight}px`);
+        setzen();
+        if (typeof ResizeObserver === 'undefined') return;
+        const ro = new ResizeObserver(setzen);
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+    return ref;
+}
+
+/**
+ * Kopfzeile wie in jedem Modul (GUIDELINE §4): `AppHeader` mit Wortmarke «EduKSX-UI», rechts Suche, Ansicht und
+ * Vollbild, Farbschema, Kontrast, Erscheinungsbild. Darunter (nur Testseite) die Vorschau-Leiste.
+ */
+function Kopf() {
     const s = useSettings();
     const befehle = useTestseiteBefehle();
+    const ref = useKopfHoehe();
+    const breite = ZU_BREITE[s.ansicht];
+    return (
+        <div ref={ref} data-print="hide" data-slot="testseite-kopf" className="sticky top-0 z-(--layer-header)">
+            <AppHeader product="UI" homeUrl="#/uebersicht">
+                <CommandPaletteButton items={befehle} />
+                <div className="hidden items-center gap-2 desk:inline-flex">
+                    <ViewWidthToggle
+                        // In der Geräte-Vorschau ist keine Desktop-Ansicht gewählt.
+                        value={breite ?? 'mobile'}
+                        options={['optimized', 'wide', 'full']}
+                        onChange={(v) => setSetting('ansicht', VON_BREITE[v])}
+                    />
+                    <FullscreenButton />
+                </div>
+                <ColorSchemeToggle value={ZU_SCHEMA[s.schema]} onChange={(v) => setSetting('schema', VON_SCHEMA[v])} />
+                <KontrastSchalter />
+                <AppearanceButton defaultsLabel="Vorgabe der Testseite: EduKSX - Orange, Normal, Animationen und Transparenz wie System." />
+            </AppHeader>
+            {!EMBEDDED && <VorschauLeiste />}
+        </div>
+    );
+}
+
+/**
+ * Werkzeuge nur der Testseite (#17, #19, #21): Gerät (Desktop, Handy, Tablet), Ausrichtung und Vergleich hell/dunkel.
+ * Steht unter der Kopfzeile, damit diese genau wie in den Modulen aussieht.
+ */
+function VorschauLeiste() {
+    const s = useSettings();
     const device = s.ansicht === 'handy' || s.ansicht === 'tablet';
     return (
-        <header data-print="hide" className="sticky top-0 z-(--layer-header) border-b border-border bg-sidebar text-sidebar-foreground">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2">
-                <a href="#/uebersicht" className="mr-auto flex items-baseline gap-2 rounded-md">
-                    <BrandWordmark suffix="UI" className="text-lg" />
-                    <span className="text-sm text-muted-foreground">Testseite · {pkg.version}</span>
-                    <StageBadge stage={STUFE} build={BUILD} className="self-center" />
-                </a>
-                <div role="toolbar" aria-label="Vorschau" className="flex flex-wrap items-center gap-2">
-                    <CommandPaletteButton items={befehle} />
-                    <ToggleGroupBar
-                        label="Farbschema"
-                        value={s.schema}
-                        onChange={(v) => setSetting('schema', v as Schema)}
-                        options={[
-                            { value: 'hell', label: 'Hell', icon: Sun },
-                            { value: 'dunkel', label: 'Dunkel', icon: Moon },
-                            { value: 'system', label: 'Wie System', icon: SunMoon },
-                        ]}
-                    />
-                    <label className="inline-flex items-center gap-1.5 text-sm">
-                        <span className="sr-only desk:not-sr-only">Theme</span>
-                        <select
-                            value={s.theme}
-                            onChange={(e) => setSetting('theme', e.target.value as Theme)}
-                            className="min-h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground"
-                        >
-                            <option value="eduksx">EduKSX - Orange</option>
-                            {BUILTIN_THEMES.map((t) => (
-                                <option key={t.key} value={t.key}>
-                                    {t.name}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
-                    <KontrastSchalter />
-                    <AppearanceButton defaultsLabel="Vorgabe der Testseite: EduKSX - Orange, Normal, Animationen und Transparenz wie System." />
-                    <button
-                        type="button"
-                        aria-pressed={s.vergleich}
-                        title="Beispiele hell und dunkel nebeneinander"
-                        aria-label="Beispiele hell und dunkel nebeneinander"
-                        onClick={() => setSetting('vergleich', !s.vergleich)}
-                        className={cn(
-                            'inline-flex min-h-9 min-w-9 items-center justify-center rounded-md border border-border transition-colors',
-                            s.vergleich ? 'bg-primary text-primary-foreground' : 'bg-background hover:bg-accent',
-                        )}
-                    >
-                        <Columns2 className="size-4" aria-hidden="true" />
-                    </button>
-                    <ToggleGroupBar
-                        label="Ansicht"
-                        value={s.ansicht}
-                        onChange={(v) => setSetting('ansicht', v as Ansicht)}
-                        options={[
-                            { value: 'handy', label: 'Handy', icon: Smartphone },
-                            { value: 'tablet', label: 'Tablet', icon: Tablet },
-                            { value: 'optimiert', label: 'Darstellungsoptimiert', icon: Laptop },
-                            { value: 'breit', label: 'Breit', icon: MoveHorizontal },
-                            { value: 'voll', label: 'Voll', icon: Maximize2 },
-                        ]}
-                    />
-                    {device ? (
-                        <ToggleGroupBar
-                            label="Ausrichtung"
-                            value={s.ausrichtung}
-                            onChange={(v) => setSetting('ausrichtung', v as Ausrichtung)}
-                            options={[
-                                { value: 'hoch', label: 'Hochformat', icon: RectangleVertical },
-                                { value: 'quer', label: 'Querformat', icon: RectangleHorizontal },
-                            ]}
-                        />
-                    ) : (
-                        <button
-                            type="button"
-                            title="Vollbild (Escape beendet)"
-                            aria-label="Vollbild"
-                            onClick={() => document.documentElement.requestFullscreen?.()}
-                            className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-md border border-border bg-background transition-colors hover:bg-accent"
-                        >
-                            <Expand className="size-4" aria-hidden="true" />
-                        </button>
-                    )}
-                </div>
-            </div>
-            {s.vergleich && (
-                <p className="border-t border-border px-4 py-1 text-xs text-muted-foreground">
-                    Vergleich: Die Seite bleibt hell, jedes Beispiel erscheint hell und dunkel nebeneinander.
-                </p>
+        <div role="toolbar" aria-label="Vorschau" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-sidebar px-4 py-1.5 text-sidebar-foreground">
+            <span className="text-sm text-muted-foreground">Vorschau</span>
+            <ToggleGroupBar
+                label="Gerät"
+                value={device ? s.ansicht : 'desktop'}
+                onChange={(v) => setSetting('ansicht', v === 'desktop' ? letzteDesktopAnsicht() : (v as Ansicht))}
+                options={[
+                    { value: 'desktop', label: 'Desktop', icon: Monitor },
+                    { value: 'handy', label: 'Handy', icon: Smartphone },
+                    { value: 'tablet', label: 'Tablet', icon: Tablet },
+                ]}
+            />
+            {device && (
+                <ToggleGroupBar
+                    label="Ausrichtung"
+                    value={s.ausrichtung}
+                    onChange={(v) => setSetting('ausrichtung', v as Ausrichtung)}
+                    options={[
+                        { value: 'hoch', label: 'Hochformat', icon: RectangleVertical },
+                        { value: 'quer', label: 'Querformat', icon: RectangleHorizontal },
+                    ]}
+                />
             )}
-        </header>
+            <IconButton
+                label="Beispiele hell und dunkel nebeneinander"
+                icon={<Columns2 />}
+                pressed={s.vergleich}
+                variant={s.vergleich ? 'default' : 'outline'}
+                size="icon"
+                tooltipSide="bottom"
+                onClick={() => setSetting('vergleich', !s.vergleich)}
+            />
+            {s.vergleich && <span className="text-xs text-muted-foreground">Vergleich: Die Seite bleibt hell, jedes Beispiel erscheint hell und dunkel nebeneinander.</span>}
+        </div>
     );
 }
 
 type Opt = { value: string; label: string; icon: typeof Sun };
+/** Umschalter der Vorschau-Leiste im Aussehen von `ViewWidthToggle` (Variante B, DS16). */
 function ToggleGroupBar({ label, value, options, onChange }: { label: string; value: string; options: Opt[]; onChange: (v: string) => void }) {
     return (
-        <div role="group" aria-label={label} className="inline-flex rounded-md border border-border bg-background p-0.5">
+        <div role="group" aria-label={label} data-slot="toggle-group" className={TOGGLE_GROUP_CLASSES}>
             {options.map((o) => {
                 const Icon = o.icon;
                 const active = o.value === value;
                 return (
-                    <button
+                    <IconButton
                         key={o.value}
-                        type="button"
-                        aria-pressed={active}
-                        aria-label={o.label}
-                        title={`${label}: ${o.label}`}
+                        label={o.label}
+                        icon={<Icon />}
+                        pressed={active}
+                        size="icon-xs"
+                        variant={active ? 'default' : 'ghost'}
+                        tooltipSide="bottom"
                         onClick={() => onChange(o.value)}
-                        className={cn(
-                            'inline-flex min-h-8 min-w-8 items-center justify-center rounded-sm transition-colors',
-                            active ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-accent hover:text-accent-foreground',
-                        )}
-                    >
-                        <Icon className="size-4" aria-hidden="true" />
-                    </button>
+                    />
                 );
             })}
         </div>
@@ -260,6 +255,33 @@ function PageHead({ entry }: { entry: Entry }) {
     );
 }
 
+/** Breite von Inhalt und Fusszeile je Ansicht (wie `viewWidthClass` in den Modulen). */
+function seitenBreite(ansicht: Ansicht): string {
+    return EMBEDDED ? 'max-w-none' : ansicht === 'breit' ? 'max-w-page-wide' : ansicht === 'voll' ? 'max-w-none' : 'max-w-page-optimized';
+}
+
+/**
+ * Fusszeile wie in jedem Modul (GUIDELINE §4.1): `AppFooter` mit Version, Beta-Stempel und Build, Hilfe, Quellcode und
+ * «Fehler melden»; rechts die Signatur. Datenschutz und Rechtliches entfallen (keine Personendaten, kein Betrieb).
+ */
+function Fuss() {
+    const { ansicht } = useSettings();
+    return (
+        <AppFooter
+            version={pkg.version}
+            stage={STUFE}
+            build={BUILD}
+            versionHref={`${REPO}/releases`}
+            helpHref={docUrl('docs/TESTSEITE.md')}
+            sourceUrl={BUILD ? `${REPO}/tree/${BUILD}` : REPO}
+            sourceLicense="MIT"
+            issuesUrl={`${REPO}/issues/new/choose`}
+            widthClassName={seitenBreite(ansicht)}
+            className="testseite-fuss"
+        />
+    );
+}
+
 function Content() {
     const [route] = useRoute(START);
     const { ansicht } = useSettings();
@@ -280,7 +302,7 @@ function Content() {
         }
     }, [route, entry]);
 
-    const width = EMBEDDED ? 'max-w-none' : ansicht === 'breit' ? 'max-w-page-wide' : ansicht === 'voll' ? 'max-w-none' : 'max-w-page-optimized';
+    const width = seitenBreite(ansicht);
 
     return (
         <div className={cn('mx-auto w-full', width)}>
@@ -304,7 +326,7 @@ function Content() {
             )}
             <div data-slot="testseite-raster" className="lg:grid lg:grid-cols-[15rem_1fr] print:block">
                 <aside data-print="hide" className="hidden border-r border-border bg-sidebar p-4 lg:block">
-                    <div className={EMBEDDED ? "sticky top-4" : "sticky top-20"}>
+                    <div className="sticky top-[calc(var(--kopf-hoehe,4rem)+1rem)]">
                         <Nav route={route} />
                     </div>
                 </aside>
@@ -319,13 +341,6 @@ function Content() {
                     ) : (
                         <Uebersicht />
                     )}
-                    <footer data-print="hide" className="border-t border-border pt-4 text-xs text-muted-foreground">
-                        <a href={REPO} className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">
-                            @eduksx/ui {versionWithStage(pkg.version, STUFE)}
-                            {BUILD && ` (${BUILD})`}
-                        </a>{' '}
-                        · Developed by <BrandWordmark brand="developer" />
-                    </footer>
                 </main>
             </div>
         </div>
@@ -391,10 +406,9 @@ export function App() {
     useContrast();
     useAppearance();
     const s = useSettings();
-    if (EMBEDDED) return <Content />;
-    const size = deviceFrame(s.ansicht, s.ausrichtung);
+    const size = EMBEDDED ? null : deviceFrame(s.ansicht, s.ausrichtung);
     return (
-        <>
+        <div className="flex min-h-screen flex-col">
             <button
                 type="button"
                 onClick={() => document.getElementById('inhalt')?.focus()}
@@ -402,8 +416,10 @@ export function App() {
             >
                 Zum Inhalt
             </button>
-            <PreviewBar />
-            {size ? <DeviceFrame w={size.w} h={size.h} /> : <Content />}
-        </>
+            <Kopf />
+            <div className="flex-1">{size ? <DeviceFrame w={size.w} h={size.h} /> : <Content />}</div>
+            {/* In der Geräte-Vorschau zeigt die eingebettete Seite ihre eigene Fusszeile. */}
+            {!size && <Fuss />}
+        </div>
     );
 }

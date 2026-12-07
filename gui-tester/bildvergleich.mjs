@@ -190,6 +190,7 @@ function server() {
 const RUHIG = `
     *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
     header[data-print="hide"], aside[data-print="hide"], nav[data-print="hide"], footer[data-print="hide"] { display: none !important; }
+    [data-slot="testseite-kopf"], .testseite-fuss { display: none !important; }
     [data-slot="testseite-raster"] { display: block !important; }
 `;
 

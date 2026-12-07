@@ -170,3 +170,5 @@ export { ErrorSummary, FormActions, useUnsavedChanges } from './components/form-
 export type { FormError, ErrorSummaryProps, FormActionsProps } from './components/form-page';
 export { ColumnMapping, guessMapping, missingTargets, parseCsv } from './components/column-mapping';
 export type { ImportTarget, ColumnMap, ColumnMappingProps } from './components/column-mapping';
+export { AuthLayout, LoginForm } from './components/auth';
+export type { AuthLayoutProps, LoginFormProps, LoginValues } from './components/auth';

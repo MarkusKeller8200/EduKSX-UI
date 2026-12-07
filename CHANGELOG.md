@@ -14,6 +14,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `FormActions` und `useUnsavedChanges` (Speichern-Leiste, ungespeicherte Änderungen), `ColumnMapping` mit `parseCsv`,
   `guessMapping`, `missingTargets` (Spaltenzuordnung beim Import). Testseite: neue Gruppe «Seitenmuster» mit acht
   Beispielseiten.
+- **Anmeldung statt Basic Auth auf DEV** (#166, KONZEPT-BAUSTEINE §2.47): Bausteine `AuthLayout` und `LoginForm`
+  (Passwort anzeigen, Feststelltaste, allgemeine Fehlermeldung), Seite «Anmeldung» auf der Testseite, Anmeldeseite
+  `/anmelden` der App. Der Server prüft gegen einen scrypt-Hash (`DEV_PASSWORT_HASH`), setzt ein signiertes Cookie und
+  sperrt nach Fehlversuchen; `compose.yaml` ohne Basic Auth, neu `passwort.sh`.
 
 ## [0.7.0] – 2026-12-07
 
@@ -67,6 +71,13 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `ToggleGroup`/`Toggle`/`Collapsible`, `ContextMenu`, `SplitView`, je mit Seite in der App; `CommandPalette` abgeglichen.
 - **Rückmeldung aus dem INTRANET** (#139, KONZEPT-BAUSTEINE 2.12–2.16): `Banner`, `Spinner`/`Skeleton`/`SkeletonText`,
   `Popover`, `HoverCard` (Vorschaukarte), `ToastProvider`/`useToast` (kurze Meldungen), je mit Seite in der App.
+
+### Geändert
+
+- **Testseite mit Kopf- und Fusszeile der Module** (#163): `AppHeader` (Suche, Ansicht, Vollbild, Farbschema, Kontrast,
+  Erscheinungsbild) und `AppFooter` (Version, Beta-Stempel, Hilfe, Quellcode, Fehler melden, Signatur) statt eigener
+  Leiste und Fusszeile. Gerät, Ausrichtung und Vergleich stehen in einer Vorschau-Leiste darunter; die Theme-Auswahl
+  ist im Fenster «Erscheinungsbild» und in der Suche.
 
 ### Entfernt
 
