@@ -3,7 +3,7 @@
  * GUI-Tester von EduKSX-UI (#82) – kleiner Server ohne Framework.
  *
  *   GUI_TESTER_ENV=local (Vorgabe)  nur auf 127.0.0.1, prüft localhost/*.localhost/*.test und GUI_TESTER_ZIELE
- *   GUI_TESTER_ENV=dev              DEV-System hinter Cloudflare Access bzw. eigenem Schutz, nur GUI_TESTER_ZIELE
+ *   GUI_TESTER_ENV=dev              eigener DEV-Server hinter Traefik mit Anmeldung (#135), nur GUI_TESTER_ZIELE
  *   alles andere (prod, test …)     Start verweigert
  *
  * Seiten:  /            gebaute Testseite (dist-site) mit Hauptmenü; der GUI-Tester ist dort die Seite #/gui-tester (#97)
@@ -21,6 +21,7 @@ import { fuerOberflaeche, Hinweis } from './lib/fehler.mjs';
 import { katalog } from './lib/regeln.mjs';
 import { coreWeiterleiten, coreZiel } from './lib/core-proxy.mjs';
 import { umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
+import { githubEinstellungen, standNachGithub } from './lib/github-abgleich.mjs';
 import { ablageOeffnen, schluesselPruefen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
@@ -42,6 +43,7 @@ const CORE = umgebung === 'local' ? coreZiel() : null;
 const STAND_DATEI = join(REPO, 'site', 'src', 'stand.json');
 const VERWENDUNG_DATEI = join(REPO, 'site', 'src', 'verwendung.json');
 const PERSON = (process.env.GUI_PROTOTYP_PERSON ?? 'Markus Keller').trim() || 'Markus Keller';
+const GITHUB = githubEinstellungen();
 let ablage = null;
 let ablageFehler = null;
 try {
@@ -164,7 +166,7 @@ function info() {
         ? readdirSync(BERICHTE).filter((id) => /^[\w.-]+$/.test(id) && existsSync(join(BERICHTE, id, 'bericht.json'))).sort().reverse().slice(0, 10)
             .map((id) => { const b = berichtLaden(id); return { id, adresse: b.adresse, zeit: b.zeit, zaehler: b.zaehler }; })
         : [];
-    return { umgebung, version, branch: git('branch', '--show-current'), commit: git('rev-parse', '--short', 'HEAD'), berichte, core: CORE ? CORE.origin : null };
+    return { umgebung, version, branch: git('branch', '--show-current') || (process.env.EDUKSX_UI_COMMIT ? 'main' : ''), commit: git('rev-parse', '--short', 'HEAD') || (process.env.EDUKSX_UI_COMMIT ?? ''), berichte, core: CORE ? CORE.origin : null };
 }
 
 function berichtLaden(id) {
@@ -188,7 +190,12 @@ function schreibenErlaubt(req) {
 
 async function prototypen(req, res, pfad) {
     if (!ablage) return senden(res, 503, { fehler: ablageFehler ?? 'Speicher der GUI-Prototypen fehlt.' });
-    if (req.method === 'GET' && pfad === '/api/prototypen') return senden(res, 200, { schreiben: true, person: PERSON, stand: ablage.alle(), verwendung: verwendungLaden(VERWENDUNG_DATEI) });
+    if (req.method === 'GET' && pfad === '/api/prototypen') return senden(res, 200, { schreiben: true, person: PERSON, github: Boolean(GITHUB), stand: ablage.alle(), verwendung: verwendungLaden(VERWENDUNG_DATEI) });
+    if (req.method === 'POST' && pfad === '/api/prototypen/github') {
+        if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
+        if (!GITHUB) return senden(res, 400, { fehler: 'Kein GitHub-Token auf diesem Server (GUI_PROTOTYP_GITHUB_TOKEN). Stand lokal bleibt erhalten.' });
+        return senden(res, 200, { github: await standNachGithub(ablage.alle(), GITHUB, { person: PERSON }) });
+    }
     const m = pfad.match(/^\/api\/prototypen\/([^/]+)\/(version|status|wunsch|ueberarbeitung)$/);
     if (!m || req.method !== 'POST') return senden(res, 404, { fehler: 'Nicht gefunden.' });
     if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
@@ -201,7 +208,16 @@ async function prototypen(req, res, pfad) {
         : m[2] === 'status' ? statusWechseln(alt, { ...basis, aktion: daten.aktion, bemerkung: daten.bemerkung, verwendung: verwendungLaden(VERWENDUNG_DATEI)[key] ?? [] })
         : m[2] === 'wunsch' ? wunschErfassen(alt, { ...basis, text: daten.text })
         : ueberarbeitungAbhaken(alt, { ...basis, modul: String(daten.modul ?? ''), seite: String(daten.seite ?? ''), erledigt: daten.erledigt !== false });
-    return senden(res, 200, { key, stand: ablage.speichern(key, neu) });
+    const stand = ablage.speichern(key, neu);
+    // Bei einer Freigabe geht der Stand gleich nach GitHub (#133); ein Fehler dort macht die Freigabe nicht rückgängig.
+    if (m[2] === 'status' && daten.aktion === 'freigeben' && GITHUB) {
+        try {
+            return senden(res, 200, { key, stand, github: await standNachGithub(ablage.alle(), GITHUB, { person: PERSON }) });
+        } catch (e) {
+            return senden(res, 200, { key, stand, githubFehler: fuerOberflaeche(e) });
+        }
+    }
+    return senden(res, 200, { key, stand });
 }
 
 const server = createServer(async (req, res) => {

@@ -1,0 +1,652 @@
+{
+  "ansicht": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/view-width-tabs.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/registry-footer.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/view-width-tabs.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/hooks/use-view-width.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/admin-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/administration-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/info-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/transition-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/start.tsx"
+    }
+  ],
+  "app-footer": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/registry-footer.tsx"
+    }
+  ],
+  "app-header": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/admin-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/administration-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/info-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/transition-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/start.tsx"
+    }
+  ],
+  "brand-wordmark": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/auth-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/start.tsx"
+    }
+  ],
+  "button": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/escola-login.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/role-request-table.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/test-mode-bar.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/admin-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/administration-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/info-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/transition-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/bestaetigen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/system.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/organisationen/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/organisationen/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/login.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/passwort-setzen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/recovery-codes.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/two-factor-challenge.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/two-factor-setup.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/hilfe.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/start.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/code.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/klasse.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/rueckseite.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/escola/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/escola/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/create.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/mapping.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/preview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/kinder/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx"
+    }
+  ],
+  "dialog": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/organisationen/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/organisationen/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/escola/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/escola/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/preview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/kinder/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx"
+    }
+  ],
+  "eduksx-icon": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/glossary-icon.tsx"
+    }
+  ],
+  "farbschema": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/appearance-tabs.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/app.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/appearance-tabs.tsx"
+    }
+  ],
+  "formularfelder": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/career-event-fields.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/escola-login.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/round-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/test-mode-bar.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/bestaetigen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/organisationen/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/organisationen/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/statistik.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/login.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/passwort-setzen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/two-factor-challenge.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/two-factor-setup.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/code.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/rueckseite.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/escola/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/create.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/mapping.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/preview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/kinder/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx"
+    }
+  ],
+  "hinweisbox": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/escola-login.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/admin-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/administration-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/auth-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/layouts/transition-layout.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/system.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/organisationen/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/rollenantraege.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/statistik.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/recovery-codes.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/two-factor-setup.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/start.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/code.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/klasse.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/rueckseite.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/start.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/escola/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/escola/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/create.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/mapping.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/preview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/kinder/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx"
+    }
+  ],
+  "kleinzahl": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/organisationen/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/statistik.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/uebersicht.tsx"
+    }
+  ],
+  "startseite": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/start.tsx"
+    }
+  ],
+  "tabelle": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/role-request-table.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/system.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/organisationen/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/statistik.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/klasse.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/escola/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/escola/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/preview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/klassen/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx"
+    }
+  ]
+}

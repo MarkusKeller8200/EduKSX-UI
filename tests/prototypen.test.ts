@@ -1,4 +1,6 @@
 // @vitest-environment node
+// @ts-expect-error – ohne @types/node
+import { Buffer } from "node:buffer";
 // @ts-expect-error – ohne @types/node (wie die .mjs-Importe)
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 // @ts-expect-error – ohne @types/node
@@ -87,5 +89,77 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
             expect(r.versionen.filter((v) => v.status === 'entwicklung' || v.status === 'pruefung').length, key).toBeLessThanOrEqual(1);
             for (const v of r.versionen) expect(['entwicklung', 'pruefung', 'freigegeben', 'abgeloest']).toContain(v.status);
         }
+    });
+});
+
+// @ts-expect-error – .mjs ohne Typen
+import { exporteLesen, importeFinden } from '../scripts/verwendung.mjs';
+import INDEX from '../src/index.ts?raw';
+
+describe('Verwendet in (#134)', () => {
+    it('ordnet Exporte von @eduksx/ui den Baustein-Seiten zu', () => {
+        const namen = exporteLesen(INDEX);
+        expect(namen).toMatchObject({ Button: 'button', IconButton: 'button', Field: 'formularfelder', Table: 'tabelle', AlertDialog: 'dialog', Alert: 'hinweisbox', ViewWidthToggle: 'ansicht', CommandPalette: 'suche' });
+        expect(namen.cn).toBeUndefined();
+    });
+
+    it('findet Importe, ohne «import type» und mit Umbenennung', () => {
+        const code = `import { Button, Field as F } from '@eduksx/ui';\nimport type { ButtonProps } from '@eduksx/ui';\nimport { type TableProps, Table } from "@eduksx/ui";\nimport { x } from './y';`;
+        expect(importeFinden(code).sort()).toEqual(['Button', 'Field', 'Table']);
+    });
+});
+
+// @ts-expect-error – .mjs ohne Typen
+import { BRANCH, githubEinstellungen, standNachGithub, standText } from '../gui-tester/lib/github-abgleich.mjs';
+
+describe('Abgleich zu GitHub (#133)', () => {
+    type Aufruf = { url: string; method: string; body?: Record<string, unknown> };
+    const fake = (antworten: Record<string, unknown>) => {
+        const aufrufe: Aufruf[] = [];
+        const holen = async (url: string, opt: { method?: string; body?: string } = {}) => {
+            const method = opt.method ?? 'GET';
+            aufrufe.push({ url, method, body: opt.body ? JSON.parse(opt.body) : undefined });
+            const key = `${method} ${url.replace('https://api.github.com/repos/o/r', '')}`;
+            const treffer = Object.entries(antworten).find(([k]) => key.startsWith(k));
+            if (!treffer || treffer[1] === 404) return new Response('{}', { status: 404 });
+            return new Response(JSON.stringify(treffer[1]), { status: 200 });
+        };
+        return { holen, aufrufe };
+    };
+    const alle = { button: { versionen: [{ version: '1.0.0', status: 'freigegeben', issues: [], verlauf: [] }] } };
+
+    it('ohne Token kein Abgleich; Repo-Name geprüft', () => {
+        expect(githubEinstellungen({})).toBeNull();
+        expect(githubEinstellungen({ GUI_PROTOTYP_GITHUB_TOKEN: 't' })).toEqual({ token: 't', repo: 'MarkusKeller8200/EduKSX-UI' });
+        expect(() => githubEinstellungen({ GUI_PROTOTYP_GITHUB_REPO: 'x y' })).toThrow();
+    });
+
+    it('neuer Branch, Datei schreiben, PR öffnen', async () => {
+        const { holen, aufrufe } = fake({
+            'GET /git/ref/heads/main': { object: { sha: 'abc' } },
+            'GET /pulls': [],
+            [`GET /git/ref/heads/${BRANCH}`]: 404,
+            'POST /git/refs': {},
+            'GET /contents/': { sha: 'f1', content: Buffer.from('{}').toString('base64') },
+            'PUT /contents/': {},
+            'POST /pulls': { html_url: 'https://github.com/o/r/pull/9' },
+        });
+        const r = await standNachGithub(alle, { token: 't', repo: 'o/r' }, { holen });
+        expect(r).toEqual({ status: 'neu', url: 'https://github.com/o/r/pull/9' });
+        const put = aufrufe.find((a) => a.method === 'PUT');
+        expect(Buffer.from(String(put?.body?.content), 'base64').toString()).toBe(standText(alle));
+        expect(put?.body).toMatchObject({ branch: BRANCH, sha: 'f1' });
+        expect(aufrufe.find((a) => a.method === 'POST' && a.url.endsWith('/git/refs'))?.body).toMatchObject({ sha: 'abc' });
+    });
+
+    it('gleicher Stand: nichts schreiben', async () => {
+        const { holen, aufrufe } = fake({
+            'GET /git/ref/heads/main': { object: { sha: 'abc' } },
+            'GET /pulls': [{ html_url: 'u' }],
+            [`GET /git/ref/heads/${BRANCH}`]: { object: { sha: 'b' } },
+            'GET /contents/': { sha: 'f1', content: Buffer.from(standText(alle)).toString('base64') },
+        });
+        expect(await standNachGithub(alle, { token: 't', repo: 'o/r' }, { holen })).toEqual({ status: 'unveraendert', url: 'u' });
+        expect(aufrufe.some((a) => a.method !== 'GET')).toBe(false);
     });
 });

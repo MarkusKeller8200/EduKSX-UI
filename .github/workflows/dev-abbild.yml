@@ -1,0 +1,56 @@
+# DEV-Abbild (#135, KONZEPT-BAUSTEINE §6.7): baut die App mit Server (gui-tester/Dockerfile) und stellt sie bei jedem
+# Merge auf main in die GitHub Container Registry. Ausrollen macht Markus selbst (deploy-dev.ps1). Nie PROD oder TEST.
+# Bei Pull Requests, die das Abbild betreffen, wird nur gebaut (keine Veröffentlichung). Keine Pflichtprüfung.
+name: DEV-Abbild
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "gui-tester/**"
+      - ".dockerignore"
+      - ".github/workflows/dev-abbild.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: dev-abbild-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  abbild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bauen
+        run: |
+          set -euo pipefail
+          name="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/eduksx-ui-dev"
+          kurz="${GITHUB_SHA::7}"
+          docker build -f gui-tester/Dockerfile --build-arg COMMIT="$kurz" -t "$name:latest" -t "$name:$kurz" .
+          echo "NAME=$name" >> "$GITHUB_ENV"
+          echo "KURZ=$kurz" >> "$GITHUB_ENV"
+      - name: Startet nur auf DEV
+        run: |
+          set -euo pipefail
+          if docker run --rm -e GUI_TESTER_ENV=prod "$NAME:latest"; then echo "Start mit prod darf nicht gelingen"; exit 1; fi
+          docker run -d --name probe -e GUI_TESTER_PUBLIC_HOST=ui-dev.example.ch -p 127.0.0.1:4180:4180 "$NAME:latest"
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4180/api/info && break; sleep 2; done
+          curl -fsS http://127.0.0.1:4180/api/prototypen | head -c 200; echo
+          docker rm -f probe
+      - name: Veröffentlichen
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$NAME:$KURZ"
+          docker push "$NAME:latest"

@@ -227,7 +227,7 @@ Jede Baustein-Seite der App (Testseite, GUI-Tester, Prüfseiten) hat die Reiter:
 | **Beispiele** | Beispiele in der Vorschau-Leiste (hell, dunkel, Kontrast, Theme, Ansichten, Geräte), Beispielcode, «Zum Prüfen» |
 | **Versionen & Status** | verbindliche und offene Version, je Version Änderungen, Issues und Verlauf (Datum, Person, Status, Bemerkung) |
 | **Überarbeitung** | nach einer Freigabe die Modulseiten, die angepasst werden müssen, mit Abhaken |
-| **Verwendet in** | Modulseiten, die den Baustein heute verwenden, unabhängig von einer Freigabe (#134) |
+| **Verwendet in** | Modulseiten, die den Baustein heute importieren, unabhängig von einer Freigabe; `site/src/verwendung.json`, wöchentlich per Workflow aus den Modul-Repos (#134) |
 | **Wünsche** | Verbesserungswünsche mit Text, Person, Datum und Version, in die sie eingeflossen sind |
 
 Die Übersicht «Freigaben & Status» im Hauptmenü zeigt je Baustein verbindliche Version, Version in Arbeit, offene
@@ -273,7 +273,8 @@ ist kein Entwicklungsauftrag.
 
 - Ohne Server (GitHub Pages) zeigt die App den Stand aus `stand.json`, ohne Knöpfe.
 - GitHub kann die Datenbank auf dem DEV-Server nicht lesen: Der Server schickt den Stand. Bei einer Freigabe (und
-  per Knopf «Stand nach GitHub») schreibt er `stand.json` und öffnet einen PR (#133). Der Merge ist der Nachweis.
+  per Knopf «Stand nach GitHub») schreibt er `stand.json` auf den Branch `gui-prototypen/stand` und öffnet einen PR
+  (oder ergänzt den offenen, #133). Der Merge ist der Nachweis.
 - Ein leerer Server übernimmt beim ersten Start die Ausgangslage aus `stand.json`.
 - Das GitHub-Token liegt nur auf dem DEV-Server, fein eingeschränkt auf dieses Repo, nie im Repo oder im Chat.
 

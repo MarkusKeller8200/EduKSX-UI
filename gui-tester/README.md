@@ -71,33 +71,34 @@ Bildschirmfotos (nicht im Repo). Handprüfungen in der Oberfläche abhaken und *
 **«Issue-Entwurf öffnen»** öffnet ein neues GitHub-Issue im gewählten Repo mit den offenen Punkten als Testliste – nichts
 wird automatisch angelegt.
 
-## DEV-System (vorbereitet, Entscheid offen)
+## DEV-Server (#135, Entscheid Markus 07.12.2026)
 
-Beide Wege nutzen dasselbe Abbild (`gui-tester/Dockerfile`, Playwright-Basis mit Chromium):
+Die App läuft als Docker-Abbild auf dem **eigenen DEV-Server** hinter Traefik mit Anmeldung (Cloudflare-Weg
+entfallen). Nie auf PROD oder TEST: Der Server startet nur mit `GUI_TESTER_ENV=dev` und einem Host mit «dev» im Namen.
 
-| Weg | Dateien | Schutz |
-| --- | --- | --- |
-| **Cloudflare** (Containers) | `deploy/cloudflare/` (`wrangler.jsonc`, `worker.js`) | Cloudflare Access; der Worker prüft das Access-Token zusätzlich (`ACCESS_AUD`) |
-| **Eigener Server** (Docker) | `deploy/server/docker-compose.yml` | nur `127.0.0.1:4180`; davor Cloudflare Tunnel mit Access oder Caddy mit Anmeldung |
+- **Abbild:** Workflow «DEV-Abbild» baut `gui-tester/Dockerfile` bei jedem Merge auf `main` und stellt es als
+  `ghcr.io/markuskeller8200/eduksx-ui-dev:latest` (und `:<commit>`) bereit; bei PRs nur Probelauf.
+- **Dateien:** `deploy/server/` – `docker-compose.yml` (Traefik-Labels, Anmeldung, Volume `/data`), `.env.beispiel`,
+  `deploy-dev.ps1` (Ausrollen von Windows), `sichern.sh` (tägliche Sicherung der SQLite-Datei).
+- **Daten:** Volume `daten` → `/data/prototypen.sqlite` (GUI-Prototypen), `/data/berichte`, `/data/sicherungen`.
 
-Gemeinsam: `GUI_TESTER_ENV=dev`, `GUI_TESTER_PUBLIC_HOST=<host mit dev>`, Ziele nur aus `GUI_TESTER_ZIELE`, keine
-Umgebung für PROD oder TEST, kein automatisches Ausrollen (kein Workflow). Berichte im Volume `/data/berichte`.
+Einmal auf dem Server (Ordner z. B. `/docker/eduksx-ui-dev`):
 
-Cloudflare (sobald entschieden):
+1. DNS `ui-dev…` auf den Server, Traefik läuft (Netzwerk, Einstiegspunkt und Zertifikat wie in `.env.beispiel`).
+2. `docker login ghcr.io` mit einem Token mit `read:packages` (das Paket ist privat).
+3. `.env` aus `.env.beispiel` anlegen: `DEV_HOST`, `DEV_ANMELDUNG` (`htpasswd -nbB markus '<passwort>'`, jedes `$`
+   verdoppeln), optional `GUI_PROTOTYP_GITHUB_TOKEN` für den Abgleich (#133).
+4. Sicherung per cron: `30 2 * * * /docker/eduksx-ui-dev/sichern.sh >> /docker/eduksx-ui-dev/sichern.log 2>&1`
+   (behält 14 Tage im Volume; das Volume gehört in die Server-Sicherung, z. B. restic).
 
-```bash
-cd gui-tester/deploy/cloudflare
-npm install
-npx wrangler secret put ACCESS_AUD   # AUD-Tag der Access-Anwendung für ui-dev.markussx.ch
-npx wrangler deploy
+Danach bei jedem neuen Stand von Windows aus:
+
+```powershell
+.\gui-tester\deploy\server\deploy-dev.ps1 -Server deploy@<server>
 ```
 
-Eigener Server:
-
-```bash
-GUI_TESTER_PUBLIC_HOST=ui-dev.example.ch GUI_TESTER_ZIELE=glossary-dev.example.ch \
-  docker compose -f gui-tester/deploy/server/docker-compose.yml up -d --build
-```
+Das Skript kopiert Compose-Datei und Sicherung, holt das neueste Abbild, startet neu und zeigt Version, Commit und
+Adresse. Die Daten bleiben erhalten.
 
 ## Sicherheit
 
@@ -109,5 +110,5 @@ GUI_TESTER_PUBLIC_HOST=ui-dev.example.ch GUI_TESTER_ZIELE=glossary-dev.example.c
 
 ## Abhängigkeiten
 
-Eigenes `package.json` (nicht Teil von `@eduksx/ui`): Playwright (Apache-2.0) und axe-core (MPL-2.0); für Cloudflare
-zusätzlich `@cloudflare/containers` und Wrangler. Eingetragen in `docs/third-party.json`.
+Eigenes `package.json` (nicht Teil von `@eduksx/ui`): Playwright (Apache-2.0) und axe-core (MPL-2.0). SQLite kommt
+mit Node (`node:sqlite`). Eingetragen in `docs/third-party.json`.

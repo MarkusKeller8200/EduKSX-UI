@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { api } from './lokal';
 import START from './stand.json';
+import VERWENDUNG from './verwendung.json';
 
 /**
  * GUI-Prototypen (DS13, DS25, KONZEPT-BAUSTEINE §6): Versionen, Status, Überarbeitungen und Wünsche je Baustein.
@@ -31,11 +32,13 @@ export type ProtoDaten = {
     /** true: Server mit Speicher erreichbar (lokal, DEV) – Knöpfe sichtbar */
     schreiben: boolean;
     person?: string;
+    /** Server hat ein GitHub-Token: Freigaben gehen als PR nach GitHub (#133) */
+    github?: boolean;
     stand: Record<string, BausteinStand>;
     verwendung: Record<string, Verwendung[]>;
 };
 
-const STATISCH: ProtoDaten = { schreiben: false, stand: START as unknown as Record<string, BausteinStand>, verwendung: {} };
+const STATISCH: ProtoDaten = { schreiben: false, stand: START as unknown as Record<string, BausteinStand>, verwendung: VERWENDUNG as Record<string, Verwendung[]> };
 
 /** Ausgangslage eines Bausteins ohne Eintrag: 1.0.0 in Entwicklung (der bestehende Baustein). */
 export const AUSGANGSLAGE: BausteinStand = {
@@ -72,11 +75,25 @@ async function laden() {
     geladen = true;
     try {
         const d = await api<ProtoDaten>('/api/prototypen');
-        if (d && d.stand) setzen({ ...d, schreiben: Boolean(d.schreiben), verwendung: d.verwendung ?? {} });
+        if (d && d.stand) setzen({ ...d, schreiben: Boolean(d.schreiben), verwendung: d.verwendung ?? STATISCH.verwendung });
     } catch {
         /* kein Server (GitHub Pages): statischer Stand bleibt */
     }
 }
+
+export type GithubErgebnis = { status: 'unveraendert' | 'aktualisiert' | 'neu'; url?: string };
+export type GithubAntwort = { github?: GithubErgebnis; githubFehler?: string };
+
+/** Stand nach GitHub schicken (#133): PR mit site/src/stand.json. */
+export async function standNachGithub(): Promise<GithubErgebnis> {
+    return (await api<{ github: GithubErgebnis }>('/api/prototypen/github', { method: 'POST', body: '{}' })).github;
+}
+
+export const GITHUB_TEXTE: Record<GithubErgebnis['status'], string> = {
+    neu: 'Pull Request mit dem Stand geöffnet.',
+    aktualisiert: 'Offenen Pull Request mit dem Stand ergänzt.',
+    unveraendert: 'GitHub hat schon diesen Stand.',
+};
 
 export type Schrittart = 'version' | 'status' | 'wunsch' | 'ueberarbeitung';
 
@@ -87,8 +104,9 @@ export function usePrototypen() {
         void laden();
     }, []);
     const ausfuehren = useCallback(async (id: string, art: Schrittart, body: Record<string, unknown>) => {
-        const r = await api<{ key: string; stand: BausteinStand }>(`/api/prototypen/${encodeURIComponent(id)}/${art}`, { method: 'POST', body: JSON.stringify(body) });
+        const r = await api<{ key: string; stand: BausteinStand } & GithubAntwort>(`/api/prototypen/${encodeURIComponent(id)}/${art}`, { method: 'POST', body: JSON.stringify(body) });
         setzen({ ...aktuell, stand: { ...aktuell.stand, [r.key]: r.stand } });
+        return { github: r.github, githubFehler: r.githubFehler };
     }, []);
     return { daten, ausfuehren };
 }

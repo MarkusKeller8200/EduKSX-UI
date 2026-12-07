@@ -1,26 +1,47 @@
-# GUI-Tester auf einem eigenen Server – DEV (#82). Nie PROD oder TEST.
-# Der Tester ist nur auf 127.0.0.1 erreichbar; davor gehört ein Schutz (Cloudflare Tunnel mit Access oder Caddy mit
-# Anmeldung, siehe README.md). Start im Repo-Ordner:
-#   GUI_TESTER_PUBLIC_HOST=ui-dev.example.ch GUI_TESTER_ZIELE=glossary-dev.example.ch docker compose -f gui-tester/deploy/server/docker-compose.yml up -d --build
+# EduKSX-UI auf dem eigenen DEV-Server (#135, KONZEPT-BAUSTEINE §6.7): App (Testseite, GUI-Tester, Prüfseiten) und
+# Server mit SQLite für die GUI-Prototypen. Nie PROD oder TEST: der Server startet nur mit «dev» im Hostnamen.
+#
+# Ausrollen von Windows aus: .\gui-tester\deploy\server\deploy-dev.ps1 -Server deploy@<server>
+# Einstellungen in .env neben dieser Datei (Vorlage .env.beispiel). Abbild aus der GitHub Container Registry,
+# gebaut bei jedem Merge auf main (Workflow «DEV-Abbild»).
 services:
-  gui-tester:
-    build:
-      context: ../../..
-      dockerfile: gui-tester/Dockerfile
-    image: eduksx-gui-tester:dev
+  eduksx-ui:
+    image: ${EDUKSX_UI_IMAGE:-ghcr.io/markuskeller8200/eduksx-ui-dev:latest}
     restart: unless-stopped
     environment:
       GUI_TESTER_ENV: dev
-      GUI_TESTER_PUBLIC_HOST: ${GUI_TESTER_PUBLIC_HOST:?Host des DEV-Systems setzen, z. B. ui-dev.example.ch}
+      GUI_TESTER_PUBLIC_HOST: ${DEV_HOST:?DEV_HOST setzen, z. B. ui-dev.markussx.ch}
       GUI_TESTER_ZIELE: ${GUI_TESTER_ZIELE:-}
+      GUI_PROTOTYP_PERSON: ${GUI_PROTOTYP_PERSON:-Markus Keller}
+      GUI_PROTOTYP_GITHUB_TOKEN: ${GUI_PROTOTYP_GITHUB_TOKEN:-}
+      GUI_PROTOTYP_GITHUB_REPO: ${GUI_PROTOTYP_GITHUB_REPO:-MarkusKeller8200/EduKSX-UI}
+    # Nur auf dem Server selbst erreichbar (Prüfung, SSH-Tunnel); von aussen nur über Traefik mit Anmeldung.
     ports:
-      - "127.0.0.1:4180:4180"
+      - "127.0.0.1:${DEV_PORT:-4180}:4180"
     volumes:
-      - berichte:/data/berichte
+      - daten:/data
     read_only: true
     tmpfs:
       - /tmp
     security_opt:
       - no-new-privileges:true
+    networks:
+      - default
+      - traefik
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik}
+      traefik.http.routers.eduksx-ui-dev.rule: Host(`${DEV_HOST}`)
+      traefik.http.routers.eduksx-ui-dev.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
+      traefik.http.routers.eduksx-ui-dev.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      traefik.http.routers.eduksx-ui-dev.middlewares: eduksx-ui-dev-anmeldung,eduksx-ui-dev-kopf
+      # Anmeldung für die ganze App (htpasswd-Zeile, «$» in .env verdoppeln)
+      traefik.http.middlewares.eduksx-ui-dev-anmeldung.basicauth.users: ${DEV_ANMELDUNG:?DEV_ANMELDUNG setzen (htpasswd -nbB markus <passwort>)}
+      traefik.http.middlewares.eduksx-ui-dev-kopf.headers.customresponseheaders.X-Robots-Tag: noindex, nofollow
+      traefik.http.services.eduksx-ui-dev.loadbalancer.server.port: "4180"
 volumes:
-  berichte:
+  daten:
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik}

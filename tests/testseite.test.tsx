@@ -34,12 +34,12 @@ describe('Testseite', () => {
         }
     });
 
-    it('zeigt Baustein-Seiten als GUI-Tester mit vier Reitern, per Pfeiltaste bedienbar (#44)', async () => {
+    it('zeigt Baustein-Seiten als GUI-Tester mit fünf Reitern, per Pfeiltaste bedienbar (#44)', async () => {
         const user = userEvent.setup();
         window.location.hash = '/button';
         render(<App />);
         const tabs = screen.getAllByRole('tab').map((t) => t.textContent);
-        expect(tabs).toEqual(['Beispiele', 'Versionen & Status', 'Überarbeitung', 'Wünsche']);
+        expect(tabs).toEqual(['Beispiele', 'Versionen & Status', 'Überarbeitung', 'Verwendet in', 'Wünsche']);
         screen.getByRole('tab', { name: 'Beispiele' }).focus();
         await user.keyboard('{ArrowRight}');
         expect(screen.getByRole('tab', { name: 'Versionen & Status' })).toHaveAttribute('aria-selected', 'true');

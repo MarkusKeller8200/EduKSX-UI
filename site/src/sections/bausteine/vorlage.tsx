@@ -5,7 +5,7 @@ import { Checkbox, Field, NativeSelect, Textarea } from '../../../../src/compone
 import { useEntry } from '../../entry-context';
 import { Tabs } from '../../tabs';
 import { Block, IssueLinks, REPO, Table } from '../../ui';
-import { stand, usePrototypen, VERSION_STATUS_LABELS, type Schrittart, type VersionStatus } from '../../versionen';
+import { GITHUB_TEXTE, stand, usePrototypen, VERSION_STATUS_LABELS, type Schrittart, type VersionStatus } from '../../versionen';
 
 /** Status einer Version mit Text (nie nur Farbe). */
 export function VersionBadge({ status }: { status: VersionStatus }) {
@@ -21,14 +21,18 @@ function useSchritt() {
     const { daten, ausfuehren } = usePrototypen();
     const [fehler, setFehler] = useState<string | null>(null);
     const [meldung, setMeldung] = useState<string | null>(null);
+    const [link, setLink] = useState<string | null>(null);
     const [laeuft, setLaeuft] = useState(false);
     const los = async (id: string, art: Schrittart, body: Record<string, unknown>, erfolg: string) => {
         setLaeuft(true);
         setFehler(null);
         setMeldung(null);
+        setLink(null);
         try {
-            await ausfuehren(id, art, body);
-            setMeldung(erfolg);
+            const r = await ausfuehren(id, art, body);
+            setMeldung([erfolg, r.github && GITHUB_TEXTE[r.github.status]].filter(Boolean).join(' '));
+            setLink(r.github?.url ?? null);
+            if (r.githubFehler) setFehler(`Nach GitHub nicht übertragen: ${r.githubFehler}`);
             return true;
         } catch (e) {
             setFehler(e instanceof Error ? e.message : String(e));
@@ -47,6 +51,14 @@ function useSchritt() {
             {meldung && (
                 <Alert variant="success" announce onDismiss={() => setMeldung(null)}>
                     {meldung}
+                    {link && (
+                        <>
+                            {' '}
+                            <a href={link} className="text-link underline">
+                                Pull Request öffnen
+                            </a>
+                        </>
+                    )}
                 </Alert>
             )}
         </>
@@ -236,6 +248,38 @@ function Ueberarbeitung({ id }: { id: string }) {
     );
 }
 
+/** Reiter «Verwendet in» (#134): Modulseiten, die den Baustein heute importieren, unabhängig von einer Freigabe. */
+function VerwendetIn({ id }: { id: string }) {
+    const { daten } = usePrototypen();
+    const { verwendung } = stand(id, daten);
+    const module = [...new Set(verwendung.map((v) => v.modul))];
+    return (
+        <div className="space-y-4">
+            <p className="max-w-prose">
+                Seiten der Module, die den Baustein aus <code>@eduksx/ui</code> importieren. Nach einer Freigabe werden sie zur
+                Überarbeitung vorgemerkt. Der Stand kommt wöchentlich aus den Modul-Repos (Workflow «Verwendet in»).
+            </p>
+            {verwendung.length === 0 ? (
+                <p className="text-sm text-muted-foreground">Noch in keinem Modul verwendet.</p>
+            ) : (
+                <>
+                    <p className="text-sm text-muted-foreground">
+                        {verwendung.length} {verwendung.length === 1 ? 'Seite' : 'Seiten'} in {module.join(', ')}
+                    </p>
+                    <Table head={['Modul', 'Datei']} caption={`Verwendet in (${verwendung.length})`}>
+                        {verwendung.map((v) => (
+                            <tr key={`${v.modul}-${v.seite}`}>
+                                <td className="whitespace-nowrap">{v.modul}</td>
+                                <td className="break-all font-mono text-sm">{v.seite}</td>
+                            </tr>
+                        ))}
+                    </Table>
+                </>
+            )}
+        </div>
+    );
+}
+
 function Wuensche({ id, title }: { id: string; title: string }) {
     const { daten, los, laeuft, rueckmeldung } = useSchritt();
     const { wuensche } = stand(id, daten);
@@ -293,7 +337,7 @@ function Wuensche({ id, title }: { id: string; title: string }) {
 
 /**
  * Gerüst einer Baustein-Seite nach dem GUI-Tester des INTRANET (DS13, #44): Reiter Beispiele, Versionen & Status,
- * Überarbeitung, Wünsche. Beispiele immer in <Example>, damit hell/dunkel, Theme und Vergleich greifen.
+ * Überarbeitung, Verwendet in, Wünsche. Beispiele immer in <Example>, damit hell/dunkel, Theme und Vergleich greifen.
  */
 export function BausteinSeite({ beispiele, code, pruefen }: { beispiele: ReactNode; code: string; pruefen: string[] }) {
     const entry = useEntry();
@@ -323,6 +367,7 @@ export function BausteinSeite({ beispiele, code, pruefen }: { beispiele: ReactNo
                 { id: 'beispiele', title: 'Beispiele', content: beispielTeil },
                 { id: 'versionen', title: 'Versionen & Status', content: <Versionen id={id} /> },
                 { id: 'ueberarbeitung', title: 'Überarbeitung', content: <Ueberarbeitung id={id} /> },
+                { id: 'verwendet', title: 'Verwendet in', content: <VerwendetIn id={id} /> },
                 { id: 'wuensche', title: 'Wünsche', content: <Wuensche id={id} title={title} /> },
             ]}
         />

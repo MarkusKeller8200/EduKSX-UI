@@ -1,0 +1,54 @@
+# «Verwendet in» (#134, KONZEPT-BAUSTEINE §6.2): sucht in den Modul-Repos (scripts/verwendung-module.json) die
+# Importe aus @eduksx/ui und schlägt eine aktualisierte site/src/verwendung.json als Pull Request vor.
+# Kein Ändern von main ohne PR; der Merge ist der Nachweis.
+name: Verwendet in
+
+on:
+  schedule:
+    - cron: "41 5 * * 1" # montags
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: verwendung
+  cancel-in-progress: false
+
+jobs:
+  verwendung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: EduKSX-UI
+          persist-credentials: false
+      - name: Module holen (öffentlich, nur lesen)
+        run: |
+          set -euo pipefail
+          for repo in $(python3 -c "import json;print(' '.join(m['repo'] for m in json.load(open('EduKSX-UI/scripts/verwendung-module.json'))))"); do
+            git clone --depth 1 --quiet "https://github.com/${repo}.git" "${repo##*/}"
+          done
+      - name: Verwendung ermitteln
+        working-directory: EduKSX-UI
+        run: node scripts/verwendung.mjs
+      - name: Pull Request vorschlagen
+        working-directory: EduKSX-UI
+        env:
+          GH_TOKEN: ${{ secrets.BLUEPRINT_ADMIN_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- site/src/verwendung.json; then echo "Keine Änderung."; exit 0; fi
+          branch="verwendung/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add site/src/verwendung.json
+          git commit -m "Verwendet in: Stand der Module aktualisieren" -m "Refs #134"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          if [ "$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${branch}&state=open" --jq length)" = "0" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Verwendet in: Stand der Module" -f head="$branch" -f base=main \
+              -f body="Automatisch: Importe aus @eduksx/ui in den Modulen (scripts/verwendung-module.json). Refs #134"
+          fi
