@@ -58,6 +58,7 @@ export function ModuleSwitcher({ modules, current, label = 'Module' }: ModuleSwi
                 ref={button}
                 type="button"
                 aria-expanded={open}
+                data-state={open ? 'open' : 'closed'}
                 aria-controls={listId}
                 onClick={() => setOpen((o) => !o)}
                 className="rounded-md px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
@@ -68,7 +69,7 @@ export function ModuleSwitcher({ modules, current, label = 'Module' }: ModuleSwi
                 <div
                     ref={panel}
                     id={listId}
-                    className="absolute right-0 z-50 mt-2 min-w-56 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md"
+                    className="absolute right-0 z-(--layer-dropdown) mt-2 min-w-56 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md"
                 >
                     <ul>
                         {modules.map((m) => (

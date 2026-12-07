@@ -72,6 +72,7 @@ export function FileDrop({ files, onFilesChange, label = 'Datei hierher ziehen o
                 disabled={disabled}
                 aria-describedby={hinweis ? hinweisId : undefined}
                 onClick={() => feld.current?.click()}
+                data-drop-target={(ueber && !disabled) || undefined}
                 onDragOver={(e) => {
                     e.preventDefault();
                     setUeber(true);
@@ -85,11 +86,11 @@ export function FileDrop({ files, onFilesChange, label = 'Datei hierher ziehen o
                 className={cn(
                     'grid cursor-pointer place-items-center gap-2 rounded-lg border-2 border-dashed border-input bg-background px-6 py-8 text-center text-sm transition-colors',
                     'hover:border-muted-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50',
-                    ueber && 'border-primary bg-accent',
+                    ueber && 'border-ring bg-accent',
                 )}
             >
                 <UploadSymbol className="size-6 text-muted-foreground" />
-                <span className="font-medium text-foreground">{label}</span>
+                <span className="font-medium text-foreground">{ueber && !disabled ? 'Hier ablegen' : label}</span>
                 {hinweis && (
                     <span id={hinweisId} className="text-muted-foreground">
                         {hinweis}

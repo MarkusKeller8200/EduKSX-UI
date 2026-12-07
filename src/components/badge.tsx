@@ -1,5 +1,6 @@
 import { useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { ClockSymbol } from './symbols';
 
 /*
  * Baustein «Badges, Status & Avatar» (Daten anzeigen, KONZEPT-BAUSTEINE 2.39).
@@ -27,6 +28,7 @@ export function Badge({ variant = 'default', className, ...rest }: HTMLAttribute
         <span
             data-slot="badge"
             data-variant={variant}
+            data-status={variant === 'success' || variant === 'warning' ? variant : undefined}
             className={cn('inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium [&_svg]:size-3', BADGE[variant], className)}
             {...rest}
         />
@@ -97,6 +99,16 @@ export function ValueBadge({ color = 'slate', dot = false, children, className }
             {dot && <span className={cn('size-2 rounded-full', c.dot)} aria-hidden="true" />}
             {children}
         </span>
+    );
+}
+
+/** Zustand «Wartet» (DS26, #141): Uhr-Symbol und Text, `data-state="pending"`, z. B. Freigabe oder Abgleich. */
+export function PendingBadge({ children = 'wird geprüft', className }: { children?: ReactNode; className?: string }) {
+    return (
+        <Badge variant="outline" data-state="pending" className={className}>
+            <ClockSymbol aria-hidden="true" />
+            {children}
+        </Badge>
     );
 }
 

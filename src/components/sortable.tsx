@@ -153,13 +153,14 @@ export function AssignBoard({ columns, items, onMove, label, className }: Assign
                             setUeber(c.id);
                         }}
                         onDragLeave={() => setUeber(null)}
+                        data-drop-target={ueber === c.id || undefined}
                         onDrop={(e) => {
                             e.preventDefault();
                             setUeber(null);
                             const it = items.find((i) => i.id === e.dataTransfer.getData('text/plain'));
                             if (it && it.column !== c.id) bewegen(it, c);
                         }}
-                        className={cn('grid min-h-32 content-start gap-2 rounded-lg border border-border bg-muted p-2', ueber === c.id && 'border-primary bg-accent')}
+                        className={cn('grid min-h-32 content-start gap-2 rounded-lg border border-border bg-muted p-2', ueber === c.id && 'border-dashed border-ring bg-accent')}
                     >
                         <h3 className="flex items-center justify-between px-1 text-sm font-semibold">
                             {c.title}

@@ -345,7 +345,10 @@ export function BausteinSeite({ beispiele, code, pruefen }: { beispiele: ReactNo
     const title = entry?.title ?? 'Baustein';
     const beispielTeil = (
         <div className="space-y-8">
-            <Block title="Beispiele">{beispiele}</Block>
+            {/* Bildvergleich (#144) nimmt genau diesen Bereich auf */}
+            <div data-slot="baustein-beispiele">
+                <Block title="Beispiele">{beispiele}</Block>
+            </div>
             <Block title="Verwendung">
                 <pre tabIndex={0} aria-label="Beispielcode" className="overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm focus-visible:outline-2 focus-visible:outline-ring">
                     <code>{code.trim()}</code>

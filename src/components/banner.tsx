@@ -1,22 +1,23 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
-import { InfoSymbol, SuccessSymbol, WarningSymbol, XSymbol } from './symbols';
+import { InfoSymbol, SuccessSymbol, WarningSymbol, WifiOffSymbol, XSymbol } from './symbols';
 
 /*
  * Baustein «Banner» (Rückmeldung, KONZEPT-BAUSTEINE 2.12): Hinweis über die ganze Breite oben auf der Seite, z. B.
  * Wartung, Prototyp, neue Version. Immer mit Symbol und Text, nie nur Farbe. Höchstens ein Banner je Seite.
  */
 
-export type BannerVariant = 'info' | 'warning' | 'success';
+export type BannerVariant = 'info' | 'warning' | 'success' | 'offline';
 
 const VARIANTS: Record<BannerVariant, { box: string; icon: string; Symbol: typeof InfoSymbol; label: string }> = {
     info: { box: 'border-info bg-info-soft', icon: 'text-info', Symbol: InfoSymbol, label: 'Hinweis' },
     warning: { box: 'border-warning bg-warning-soft', icon: 'text-warning', Symbol: WarningSymbol, label: 'Warnung' },
     success: { box: 'border-success bg-success-soft', icon: 'text-success', Symbol: SuccessSymbol, label: 'Erfolg' },
+    offline: { box: 'border-border bg-muted', icon: 'text-foreground', Symbol: WifiOffSymbol, label: 'Offline' },
 };
 
-export const BANNER_LABELS: Record<BannerVariant, string> = { info: 'Hinweis', warning: 'Warnung', success: 'Erfolg' };
+export const BANNER_LABELS: Record<BannerVariant, string> = { info: 'Hinweis', warning: 'Warnung', success: 'Erfolg', offline: 'Offline' };
 
 export type BannerProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
     variant?: BannerVariant;
@@ -36,6 +37,7 @@ export function Banner({ variant = 'info', title, action, onDismiss, dismissLabe
         <div
             data-slot="banner"
             data-variant={variant}
+            data-offline={variant === 'offline' || undefined}
             role="region"
             aria-label={rest['aria-label'] ?? v.label}
             className={cn('flex w-full flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2.5 text-sm text-foreground', v.box, className)}

@@ -115,7 +115,33 @@ DEV: Hostinger-VPS der DEV-Umgebungen per Docker hinter Traefik mit Anmeldung, `
 Jede Baustein-Seite wird bei jedem PR mit Referenzbildern verglichen (Playwright `toHaveScreenshot`): hell, dunkel und
 Kontrast, Desktop und Handy. Weicht ein Bild ab, scheitert die CI; die Differenzbilder liegen als Artefakt am Lauf.
 Referenzbilder liegen im Repo und werden **nur bewusst** aktualisiert (eigener Befehl, Änderung im PR sichtbar und vom
-Verantwortlichen abgenommen). Einzelheiten und Befehle folgen mit #144.
+Verantwortlichen abgenommen).
+
+**Umsetzung (#144).** `gui-tester/bildvergleich.mjs` baut auf dem Playwright des GUI-Testers auf (keine neue
+Abhängigkeit, B1; PNG lesen und schreiben mit `node:zlib`) und nimmt von jeder Seite der Gruppe «Bausteine» den Bereich
+«Beispiele» auf (`data-slot="baustein-beispiele"` in der Vorlage) – in vier Varianten:
+
+| Variante | Fenster | Einstellung |
+| --- | --- | --- |
+| `desktop-hell` | 1280 × 800 | `eduksx:farbschema` = light |
+| `desktop-dunkel` | 1280 × 800 | dark |
+| `desktop-kontrast` | 1280 × 800 | light, `eduksx:kontrast` = an |
+| `handy-hell` | 390 × 844 | light |
+
+Ruhig gestellt: Animationen aus, feste Uhrzeit (07.12.2026 10:00, Europe/Zurich), Schrift geladen. Ein Pixel gilt als
+anders, wenn ein Farbkanal um mehr als 40 abweicht; erlaubt sind 0,01 % abweichende Pixel je Bild, andere Grösse ist
+immer eine Abweichung.
+
+- **Referenzbilder:** `gui-tester/bildvergleich/referenz/<variante>/<seite>.png`, im Repo.
+- **CI:** Workflow `bildvergleich` bei jedem PR. Abweichung → Lauf rot, Artefakt «bildvergleich» mit
+  `<seite>-ist.png`, `-referenz.png` und `-diff.png` (rot = anders) je Variante.
+- **Bewusst aktualisieren:** am PR das Label `bildvergleich-aktualisieren` setzen oder auf dem PR-Branch «Run workflow»
+  mit «aktualisieren» (nie auf `main`); der Lauf schreibt die neuen Bilder als Commit auf den Branch (Änderung im PR
+  sichtbar) und entfernt das Label wieder. Aus PowerShell:
+  `.\gui-tester\bildvergleich.ps1 -Aktualisieren` (mit GitHub CLI, sonst öffnet sich die Workflow-Seite).
+- **Lokal ansehen:** `.\gui-tester\bildvergleich.ps1 -Lokal [-Seite tabellen]` bzw. `npm run bildvergleich` im
+  Ordner `gui-tester`. Referenz ist Linux in der CI; unter Windows weichen Schriften leicht ab, lokal also nur ansehen.
+- **Neue Baustein-Seite:** Ohne Referenzbild scheitert der Lauf («Referenzbild fehlte») – einmal «aktualisieren».
 
 ## 6. Später
 

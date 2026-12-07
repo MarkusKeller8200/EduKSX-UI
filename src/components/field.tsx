@@ -28,7 +28,7 @@ const CONTROL =
     'placeholder:text-muted-foreground hover:border-muted-foreground ' +
     'focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring ' +
     'aria-invalid:border-destructive aria-invalid:hover:border-destructive ' +
-    'disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60 read-only:bg-muted md:text-sm';
+    'disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60 read-only:bg-muted read-only:hover:border-input md:text-sm';
 
 export const FIELD_CONTROL_CLASSES = CONTROL;
 
@@ -125,7 +125,7 @@ export type InputProps = InputHTMLAttributes<HTMLInputElement>;
 /** Textfeld, Zahl, E-Mail, Datum … (natives `input`). */
 export function Input({ className, type = 'text', ...props }: InputProps) {
     const p = useFieldControl(props);
-    return <input type={type} data-slot="input" className={cn(CONTROL, 'h-9 px-3 py-1', className)} {...p} />;
+    return <input type={type} data-slot="input" data-readonly={props.readOnly || undefined} className={cn(CONTROL, 'h-9 px-3 py-1', className)} {...p} />;
 }
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
@@ -133,7 +133,7 @@ export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
 /** Textbereich, in der Höhe verstellbar. */
 export function Textarea({ className, rows = 3, ...props }: TextareaProps) {
     const p = useFieldControl(props);
-    return <textarea rows={rows} data-slot="textarea" className={cn(CONTROL, 'min-h-16 resize-y px-3 py-2', className)} {...p} />;
+    return <textarea rows={rows} data-slot="textarea" data-readonly={props.readOnly || undefined} className={cn(CONTROL, 'min-h-16 resize-y px-3 py-2', className)} {...p} />;
 }
 
 export type NativeSelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
@@ -186,6 +186,7 @@ export function Checkbox({ label, hint, error, indeterminate = false, id, classN
                 disabled={disabled}
                 aria-describedby={[describedBy, hintId, errorId].filter(Boolean).join(' ') || undefined}
                 aria-invalid={error ? true : ariaInvalid}
+                data-state={indeterminate ? 'indeterminate' : rest.checked === undefined ? undefined : rest.checked ? 'checked' : 'unchecked'}
                 className="peer mt-0.5 size-4 cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60"
                 {...rest}
             />

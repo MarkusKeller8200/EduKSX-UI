@@ -224,3 +224,12 @@ describe('Beta-Stempel hinter der Version', () => {
         expect(screen.getAllByText('Beta').length).toBeGreaterThan(0);
     });
 });
+
+describe('Ebenen als Tokens (#142)', () => {
+    it('kein fester z-index in den Bausteinen', () => {
+        const dateien = import.meta.glob('../src/components/*.tsx', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+        const treffer = Object.entries(dateien).flatMap(([f, text]) => (text.match(/(?<![\w-])z-(\d+|\[[^\]]+\])/g) ?? []).map((m) => `${f}: ${m}`));
+        expect(Object.keys(dateien).length).toBeGreaterThan(40);
+        expect(treffer).toEqual([]);
+    });
+});

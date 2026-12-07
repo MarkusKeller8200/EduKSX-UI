@@ -66,6 +66,7 @@ export function Tabs({ label, tabs, value, defaultValue, onValueChange, classNam
                             role="tab"
                             id={`${base}-tab-${t.id}`}
                             aria-selected={on}
+                            data-state={on ? 'selected' : undefined}
                             aria-controls={`${base}-panel-${t.id}`}
                             aria-disabled={t.disabled || undefined}
                             tabIndex={on ? 0 : -1}

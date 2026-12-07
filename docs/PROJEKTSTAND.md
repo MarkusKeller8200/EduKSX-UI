@@ -1,5 +1,11 @@
 # EduKSX-UI – Projektstand
 
+> Stand 07.12.2026 (23:45): Meilenstein 0.7.0 im PR #160 umgesetzt: Ebenen-Tokens `layer.*` ohne festen z-index (#142),
+> Druckregeln in `tokens.css` mit `PrintHeader` (#143), feste Zustandsmerkmale im Code mit `PendingBadge` und
+> Offline-Banner (#141), Prüfseiten «Ebenen», «Zustände», «Druck». Bildvergleichstests (#144): 56 Baustein-Seiten × 4
+> Varianten, Workflow `bildvergleich`, Referenzbilder in `gui-tester/bildvergleich/referenz/` (erzeugt in der CI),
+> Aktualisieren per Label `bildvergleich-aktualisieren`.
+>
 > Stand 07.12.2026 (19:00): Externer Komponentenkatalog geprüft, Entscheide DS26–DS29 (Architektur PR #154): Zustände in
 > KONZEPT-MARKE 5.4 (#141), Ebenen und Druck in KONZEPT-TOKENS §5a/§5b (#142, #143), Bildvergleichstests (#144),
 > Lückenliste `docs/KATALOG-LUECKEN.md` (#145). Neue Meilensteine 0.8.0 Seitenmuster (#146–#149) und 0.9.0 Planner- und

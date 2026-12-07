@@ -58,7 +58,7 @@ export function HoverCard({ children, content, delay = 500, side = 'bottom', cla
                     role="tooltip"
                     data-slot="hover-card-content"
                     className={cn(
-                        'absolute left-0 z-50 block w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-4 text-sm font-normal text-popover-foreground shadow-lg',
+                        'absolute left-0 z-(--layer-dropdown) block w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-4 text-sm font-normal text-popover-foreground shadow-lg',
                         side === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2',
                         className,
                     )}

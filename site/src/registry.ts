@@ -8,6 +8,9 @@ import { Typografie } from './sections/typografie';
 import { Abstaende } from './sections/abstaende';
 import { Ansichten } from './sections/ansichten';
 import { Animation } from './sections/animation';
+import { Ebenen } from './sections/ebenen';
+import { Druck } from './sections/druck';
+import { Zustaende } from './sections/zustaende';
 import { Wortmarken } from './sections/wortmarken';
 import { Icons } from './sections/icons';
 import { BrandWordmarkSeite } from './sections/bausteine/brand-wordmark';
@@ -67,6 +70,9 @@ export const ENTRIES: Entry[] = [
     { id: 'abstaende', title: 'Abstände, Radien, Schatten', group: 'Grundlagen', status: 'freigegeben', summary: '4-px-Raster, fünf Radien und vier Schatten (im Dunkelmodus kräftiger).', concept: { path: 'docs/KONZEPT-TOKENS.md', label: 'KONZEPT-TOKENS §3' }, issues: [26], Page: Abstaende },
     { id: 'ansichten', title: 'Breakpoints und Ansichten', group: 'Grundlagen', status: 'entwicklung', summary: 'Breakpoints, Variante desk, Seitenbreiten und die Pflicht-Ansichten Handy, Tablet und Desktop.', concept: { path: 'docs/KONZEPT-TOKENS.md', label: 'KONZEPT-TOKENS §4' }, issues: [26, 19], Page: Ansichten },
     { id: 'animation', title: 'Animation', group: 'Grundlagen', status: 'freigegeben', summary: 'Dauern und Kurven, weniger Bewegung auf Wunsch (WCAG 2.3.3).', concept: { path: 'docs/KONZEPT-TOKENS.md', label: 'KONZEPT-TOKENS §5' }, issues: [26], Page: Animation },
+    { id: 'ebenen', title: 'Ebenen', group: 'Grundlagen', status: 'entwicklung', summary: 'Feste Reihenfolge der Überlagerungen als Tokens layer.*: alle Ebenen übereinander und Live-Test mit Dialog, Tooltip, Menü und Meldung.', concept: { path: 'docs/KONZEPT-TOKENS.md', label: 'KONZEPT-TOKENS §5a' }, issues: [142], Page: Ebenen },
+    { id: 'zustaende', title: 'Zustände', group: 'Grundlagen', status: 'entwicklung', summary: 'Ausgewählt, Angehakt, Aufgeklappt, Nur lesen, Pflicht, Ungültig, Erfolg/Warnung, Wartet, Lädt, Leer, Offline, Ziehen und Ablegen – je mit Merkmal im Code.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §5.4' }, issues: [141], Page: Zustaende },
+    { id: 'druck', title: 'Druck', group: 'Grundlagen', status: 'entwicklung', summary: 'Gemeinsame Druckregeln: hell, ohne Bedienung, Tabellenkopf auf jeder Seite, Wortmarke und Titel oben, Druckdatum und Seitenzahl unten.', concept: { path: 'docs/KONZEPT-TOKENS.md', label: 'KONZEPT-TOKENS §5b' }, issues: [143], Page: Druck },
     { id: 'wortmarken', title: 'Wortmarken und Schreibweisen', group: 'Marke', status: 'freigegeben', summary: 'EduKSX, EduKSX-<Begriff> und MarKusSXCH mit Farbsegmenten, Grössen und Signatur.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §3' }, issues: [5], Page: Wortmarken },
     { id: 'icons', title: 'Icons', group: 'Marke', status: 'freigegeben', summary: 'Freigegebenes Icon-Set: farbig, einfarbig, Kachel hell und dunkel, Dateien im Paket.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §6' }, issues: [31, 30, 49, 59, 61, 75], Page: Icons },
     { id: 'brand-wordmark', title: 'BrandWordmark', group: 'Bausteine', status: 'beta', summary: 'Wortmarke als Text mit Farbsegmenten, ein Name für Bildschirmleser.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §3.3' }, issues: [5], Page: BrandWordmarkSeite },

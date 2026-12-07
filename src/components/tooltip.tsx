@@ -70,7 +70,7 @@ export function Tooltip({ content, children, side = 'top', delay = 300, describe
                     data-slot="tooltip"
                     data-side={side}
                     className={cn(
-                        'absolute left-1/2 z-50 w-max max-w-xs -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-xs font-medium text-background shadow-md',
+                        'absolute left-1/2 z-(--layer-tooltip) w-max max-w-xs -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-xs font-medium text-background shadow-md',
                         side === 'top' ? 'bottom-full mb-1.5' : 'top-full mt-1.5',
                         className,
                     )}

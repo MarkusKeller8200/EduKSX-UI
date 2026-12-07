@@ -47,6 +47,7 @@ export function Alert({ variant = 'info', title, announce = false, action, onDis
         <div
             data-slot="alert"
             data-variant={variant}
+            data-status={variant === 'success' || variant === 'warning' ? variant : undefined}
             role={role}
             className={cn('flex items-start gap-3 rounded-lg border border-l-4 p-4 text-sm text-foreground', v.box, className)}
             {...rest}

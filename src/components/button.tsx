@@ -84,6 +84,7 @@ export function Button({ variant = 'default', size = 'default', loading = false,
             className={buttonClasses({ variant, size, className })}
             aria-disabled={loading || undefined}
             aria-busy={loading || undefined}
+            data-loading={loading || undefined}
             onClick={handleClick}
             {...rest}
         >

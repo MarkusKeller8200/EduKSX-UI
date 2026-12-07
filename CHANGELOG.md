@@ -8,6 +8,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Zustände, Ebenen, Druck, Bildvergleich** (#141–#144, DS26/DS27): Ebenen-Tokens `layer.*` (`--layer-*`, kein
+  fester `z-index` mehr in den Bausteinen, Test wacht darüber; Meldungen liegen auch über einem offenen Dialog).
+  Druckregeln in `tokens.css` (`@media print`: hell, ohne Bedienung, Tabellenkopf je Seite, Links mit Adresse,
+  Seitenzahl) und `PrintHeader`/`printDate` (Wortmarke und Titel oben, Druckdatum unten). Zustände mit festem Merkmal
+  im Code: `data-state` (selected, checked, indeterminate, open/closed, pending), `data-readonly`, `data-loading`,
+  `data-empty`, `data-status`, `data-offline`, `data-drop-target`; neu `PendingBadge` und `Banner variant="offline"`.
+  Prüfseiten «Ebenen», «Zustände» und «Druck». Bildvergleichstests aller Baustein-Seiten
+  (`gui-tester/bildvergleich.mjs`, Workflow `bildvergleich`, `bildvergleich.ps1`).
 - **Regeln aus dem externen Komponentenkatalog** (DS26–DS29, #141–#145): weitere Zustände der Bausteine
   (KONZEPT-MARKE 5.4), Ebenen-Skala und Druckregeln (KONZEPT-TOKENS §5a/§5b), Bildvergleichstests (TESTSEITE §5d),
   Lückenliste `docs/KATALOG-LUECKEN.md`. Umsetzung im Code folgt mit den Issues.

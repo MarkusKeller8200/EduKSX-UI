@@ -260,7 +260,7 @@ export function DataTable<T extends DataRow>({ caption, columns, rows, onRowsCha
     const SORT_ARIA = { asc: 'ascending', desc: 'descending' } as const;
 
     return (
-        <div data-slot="data-table" className={cn('grid gap-3', className)}>
+        <div data-slot="data-table" data-empty={shown.length === 0 || undefined} className={cn('grid gap-3', className)}>
             <div className="flex flex-wrap items-center gap-2">
                 <label className="relative min-w-48 flex-1 sm:max-w-xs">
                     <span className="sr-only">In der Tabelle suchen</span>
@@ -328,7 +328,7 @@ export function DataTable<T extends DataRow>({ caption, columns, rows, onRowsCha
                         {caption}
                         {editable && '. Zelle mit Pfeiltasten wählen, Enter bearbeitet, Esc bricht ab.'}
                     </caption>
-                    <thead className="sticky top-0 z-10 bg-background shadow-[0_1px_0_var(--color-border)]">
+                    <thead className="sticky top-0 z-(--layer-raised) bg-background shadow-[0_1px_0_var(--color-border)]">
                         <tr>
                             {selectable && (
                                 <th scope="col" className="w-10 px-2">
@@ -395,7 +395,7 @@ export function DataTable<T extends DataRow>({ caption, columns, rows, onRowsCha
                     </thead>
                     <tbody>
                         {shown.length === 0 && (
-                            <tr>
+                            <tr data-slot="table-empty">
                                 <td colSpan={cols.length + (selectable ? 1 : 0)} className="p-6 text-center text-muted-foreground">
                                     Keine Zeilen für diese Suche oder Filter.
                                 </td>

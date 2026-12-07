@@ -56,7 +56,7 @@ const resolve = (v) => {
     if (!t) throw new Error(`Unbekannter Verweis ${v}`);
     return resolve(t.$value);
 };
-const entries = (group) => Object.entries(group ?? {});
+const entries = (group) => Object.entries(group ?? {}).filter(([k]) => !k.startsWith("$"));
 const REM = /^-?\d+(\.\d+)?rem$/;
 
 // Basis-Tokens (#25, #26): Grössen in rem, damit 200 % Zoom und Browser-Schriftgrösse greifen (WCAG 1.4.4).
@@ -74,6 +74,7 @@ const breakpoints = entries(tokens.breakpoint).map(([name, t]) => {
 });
 const containers = entries(tokens.container).map(([name, t]) => ({ name, value: t.$value }));
 const durations = entries(tokens.duration).map(([name, t]) => ({ name, value: t.$value }));
+const layers = entries(tokens.layer).map(([name, t]) => ({ name, value: t.$value }));
 const easings = entries(tokens.easing).map(([name, t]) => ({ name, value: `cubic-bezier(${t.$value.join(', ')})` }));
 const rgba = (hex) => {
     if (!/^#[0-9a-f]{8}$/.test(hex)) throw new Error(`Schattenfarbe ${hex}: #rrggbbaa erwartet`);
@@ -122,7 +123,32 @@ const baseVars = [
     ...containers.map((c) => [`container-${c.name}`, c.value]),
     ...durations.map((d) => [`duration-${d.name}`, d.value]),
     ...easings.map((e) => [`ease-${e.name}`, e.value]),
+    ...layers.map((l) => [`layer-${l.name}`, String(l.value)]),
 ];
+
+
+// Druck (#143, DS27, KONZEPT-TOKENS §5b): immer hell und schwarz auf weiss, ohne Bedienelemente, Kopf je Seite.
+const printCss =
+    '/* Druck (#143): hell, schwarz auf weiss, ohne Bedienung – unabhängig von Farbschema, Theme, Kontrast, Dichte. */\n' +
+    '@media print {\n' +
+    `    :root, :root *, .dark, .dark * {\n${decl('light').split('\n').map((l) => '    ' + l.replace(/;$/, ' !important;')).join('\n')}\n        --foreground: #000000 !important;\n        --muted-foreground: #333333 !important;\n        --background: #ffffff !important;\n        --card: #ffffff !important;\n        --border: #999999 !important;\n        color-scheme: light !important;\n    }\n` +
+    '    @page {\n        margin: 15mm 12mm 18mm;\n        @bottom-right {\n            content: "Seite " counter(page) " von " counter(pages);\n            font: 9pt sans-serif;\n        }\n    }\n' +
+    '    html, body {\n        background: #ffffff !important;\n        color: #000000 !important;\n        font-size: 10.5pt;\n    }\n' +
+    '    *, *::before, *::after {\n        box-shadow: none !important;\n        text-shadow: none !important;\n        backdrop-filter: none !important;\n        animation: none !important;\n        transition: none !important;\n    }\n' +
+    '    [data-print="hide"], [data-slot="app-header"], [data-slot="app-footer"], [data-slot="side-nav"], [data-slot="nav-menu"],\n' +
+    '    [data-slot="breadcrumbs"], [data-slot="command-palette"], [data-slot="tooltip"], [data-slot="toaster"], [data-slot="workspace-taskbar"],\n' +
+    '    [data-slot="dock"], [role="switch"], [role="toolbar"], [data-slot="data-table"] input, [data-slot="data-table"] select,\n' +
+    '    button:not([data-accordion-trigger]):not(th button), dialog:not([open]) {\n        display: none !important;\n    }\n' +
+    '    [data-print="only"] {\n        display: block !important;\n    }\n' +
+    '    [data-slot="scroll-area"], [data-slot="table-container"], [data-slot="data-table"] > div {\n        max-height: none !important;\n        overflow: visible !important;\n    }\n' +
+    '    thead {\n        display: table-header-group;\n    }\n' +
+    '    tr, img, figure, [data-slot="card"], [data-slot="metric"], [data-slot="item"], [data-slot="chart"], [data-slot="code-block"] {\n        break-inside: avoid;\n    }\n' +
+    '    h1, h2, h3, h4 {\n        break-after: avoid;\n    }\n' +
+    '    a[href^="http"]::after {\n        content: " (" attr(href) ")";\n        font-size: 0.85em;\n        overflow-wrap: anywhere;\n    }\n' +
+    '    a {\n        color: #000000 !important;\n        text-decoration: underline !important;\n    }\n' +
+    '}\n\n' +
+    '/* Nur im Druck sichtbar: Kopf mit Wortmarke und Titel, Druckdatum (PrintHeader). */\n' +
+    '@media screen {\n    [data-print="only"] {\n        display: none !important;\n    }\n}\n';
 
 const tokensCss =
     header +
@@ -186,7 +212,8 @@ const tokensCss =
     ':root[data-kontrast="an"] :focus-visible {\n    outline: 3px solid var(--ring) !important;\n    outline-offset: 2px !important;\n}\n\n' +
     ':root[data-kontrast="an"] a {\n    text-decoration-line: underline;\n}\n\n' +
     ':root[data-kontrast="an"] [data-slot="toggle-group"] {\n    outline: 1px solid var(--border);\n}\n\n' +
-    ':root[data-kontrast="an"] [data-slot="toggle-group"] [aria-pressed="true"] {\n    box-shadow: 0 0 0 2px var(--foreground) !important;\n}\n';
+    ':root[data-kontrast="an"] [data-slot="toggle-group"] [aria-pressed="true"] {\n    box-shadow: 0 0 0 2px var(--foreground) !important;\n}\n\n' +
+    printCss;
 
 // Tailwind 4: Farben als Theme (bg-primary, text-muted-foreground …). Basis-Tokens als «reference»: Tailwind
 // erzeugt die Klassen (text-sm, rounded-md, shadow-sm, max-w-page-optimized, ease-out …), die Werte kommen aus

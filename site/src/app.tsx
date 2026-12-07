@@ -67,7 +67,7 @@ function PreviewBar() {
     const befehle = useTestseiteBefehle();
     const device = s.ansicht === 'handy' || s.ansicht === 'tablet';
     return (
-        <header className="sticky top-0 z-40 border-b border-border bg-sidebar text-sidebar-foreground">
+        <header data-print="hide" className="sticky top-0 z-(--layer-header) border-b border-border bg-sidebar text-sidebar-foreground">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2">
                 <a href="#/uebersicht" className="mr-auto flex items-baseline gap-2 rounded-md">
                     <BrandWordmark suffix="UI" className="text-lg" />
@@ -284,7 +284,7 @@ function Content() {
 
     return (
         <div className={cn('mx-auto w-full', width)}>
-            <nav aria-label="Seiten (Handy)" className="flex items-center gap-2 border-b border-border px-4 py-2 lg:hidden">
+            <nav data-print="hide" aria-label="Seiten (Handy)" className="flex items-center gap-2 border-b border-border px-4 py-2 lg:hidden">
                 <button
                     type="button"
                     aria-expanded={menuOpen}
@@ -302,8 +302,8 @@ function Content() {
                     <Nav route={route} onPick={() => setMenuOpen(false)} />
                 </div>
             )}
-            <div className="lg:grid lg:grid-cols-[15rem_1fr]">
-                <aside className="hidden border-r border-border bg-sidebar p-4 lg:block">
+            <div data-slot="testseite-raster" className="lg:grid lg:grid-cols-[15rem_1fr] print:block">
+                <aside data-print="hide" className="hidden border-r border-border bg-sidebar p-4 lg:block">
                     <div className={EMBEDDED ? "sticky top-4" : "sticky top-20"}>
                         <Nav route={route} />
                     </div>
@@ -319,7 +319,7 @@ function Content() {
                     ) : (
                         <Uebersicht />
                     )}
-                    <footer className="border-t border-border pt-4 text-xs text-muted-foreground">
+                    <footer data-print="hide" className="border-t border-border pt-4 text-xs text-muted-foreground">
                         <a href={REPO} className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">
                             @eduksx/ui {versionWithStage(pkg.version, STUFE)}
                             {BUILD && ` (${BUILD})`}
@@ -398,7 +398,7 @@ export function App() {
             <button
                 type="button"
                 onClick={() => document.getElementById('inhalt')?.focus()}
-                className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:p-2"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-(--layer-tooltip) focus:rounded-md focus:bg-background focus:p-2"
             >
                 Zum Inhalt
             </button>

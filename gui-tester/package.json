@@ -7,7 +7,9 @@
   "license": "MIT",
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.mjs",
-    "browser": "playwright install chromium"
+    "browser": "playwright install chromium",
+    "bildvergleich": "node bildvergleich.mjs",
+    "bildvergleich:aktualisieren": "node bildvergleich.mjs --aktualisieren"
   },
   "dependencies": {
     "axe-core": "4.14.1",

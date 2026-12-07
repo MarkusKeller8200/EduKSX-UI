@@ -147,7 +147,7 @@ export { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptySta
 export type { MetricProps } from './components/card';
 export { StageBadge, versionWithStage } from './components/badge';
 export type { ReleaseStage } from './components/badge';
-export { Badge, ValueBadge, CountBadge, Avatar, AvatarGroup, initials, countText, VALUE_COLORS, VALUE_COLOR_CLASSES } from './components/badge';
+export { Badge, PendingBadge, ValueBadge, CountBadge, Avatar, AvatarGroup, initials, countText, VALUE_COLORS, VALUE_COLOR_CLASSES } from './components/badge';
 export type { BadgeVariant, ValueColor } from './components/badge';
 export { Accordion, toggleOpen } from './components/accordion';
 export type { AccordionItem, AccordionProps } from './components/accordion';
@@ -162,3 +162,5 @@ export { CodeBlock, copyText, diffKind } from './components/code-block';
 export type { CodeVariant } from './components/code-block';
 export { Term, TermText, GlossaryProvider, findTerms, splitTerms, useTermHighlight, readTermHighlight, writeTermHighlight, TERM_STORAGE_KEY } from './components/term';
 export type { TermEntry } from './components/term';
+// Druck (#143, KONZEPT-TOKENS §5b)
+export { PrintHeader, printDate } from './components/print';
