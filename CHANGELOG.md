@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Regeln aus dem externen Komponentenkatalog** (DS26–DS29, #141–#145): weitere Zustände der Bausteine
+  (KONZEPT-MARKE 5.4), Ebenen-Skala und Druckregeln (KONZEPT-TOKENS §5a/§5b), Bildvergleichstests (TESTSEITE §5d),
+  Lückenliste `docs/KATALOG-LUECKEN.md`. Umsetzung im Code folgt mit den Issues.
 - **Test-UI für EduKSX-Core, erster Baustein E-Mail-Versand** (#129, Core #85, #88–#92): gemeinsames Formular
   `MailConnections` (Liste mit Standard und aktiv/inaktiv, SMTP, Microsoft 365 über Graph, Google Workspace über die
   Gmail-API, Vorlagen, Signatur, Antwortadresse, Testmail; Zugangsdaten nur «gesetzt», leer = behalten) und Client

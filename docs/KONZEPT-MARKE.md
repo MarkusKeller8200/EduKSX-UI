@@ -202,6 +202,32 @@ markenrelevanten:
   ersetzt (5.2).
 - Prüfen: Kontrast, Name für Bildschirmleser, Tastaturbedienung, sichtbarer Fokusrahmen, Zoom bis 200 %.
 
+**Weitere Zustände (BESCHLOSSEN 07.12.2026, DS26, #141).** Neben den fünf Grundzuständen kennt jeder Baustein die
+folgenden Zustände, **soweit sie für ihn Sinn ergeben**. Jeder Zustand ist ohne Farbe erkennbar und hat ein festes
+Merkmal im Code, damit Tests und GUI-Tester ihn finden. Der GUI-Tester zeigt je Baustein alle seine Zustände im Reiter
+«Beispiele».
+
+| Zustand | Merkmal im Code | Erkennbar an | Typische Bausteine |
+| --- | --- | --- | --- |
+| Ausgewählt | `aria-selected` / `aria-current`, `data-state="selected"` | Fläche `accent`, Rahmen oder Haken | Tabs, Menü, Liste, Tabellenzeile |
+| Angehakt | `aria-checked="true"`, `data-state="checked"` | Haken, gefüllter Schalter | Kontrollkästchen, Schalter, Menüpunkt |
+| Teilweise angehakt | `aria-checked="mixed"`, `data-state="indeterminate"` | Strich statt Haken | Kontrollkästchen «alle», Baum |
+| Aufgeklappt / Zugeklappt | `aria-expanded`, `data-state="open"`/`"closed"` | Pfeil gedreht | Akkordeon, Menü, Baum, Seitenpanel |
+| Nur lesen | `readonly` / `aria-readonly`, `data-readonly` | ohne Feldrahmen-Hover, Text normal lesbar (nicht grau) | Formularfelder, Tabelle |
+| Pflicht | `required` / `aria-required` | Stern mit Text «Pflicht» für Bildschirmleser | Formularfelder |
+| Ungültig | `aria-invalid="true"`, `data-invalid` | Rahmen `destructive`, Symbol und Fehlertext (`FieldError`) | Formularfelder |
+| Erfolg / Warnung | `data-status="success"`/`"warning"` | Statusfarbe **und** Symbol und Text (5.2) | Alert, Badge, Felder |
+| Leer | `data-empty` | Leerzustand mit Satz und nächster Aktion (z. B. `TableEmpty`) | Tabelle, Liste, Suche |
+| Lädt | `aria-busy="true"`, `data-loading` | Drehsymbol oder Platzhalter, Bedienung gesperrt | Button, Tabelle, Seite |
+| Wartet | `data-state="pending"` | Uhr-Symbol und Text («wird geprüft») | Freigaben, Abgleich, Upload |
+| Offline | `data-offline` | Banner und gesperrte Aktionen, die Netz brauchen | Seite, Formular |
+| Wird gezogen | `data-dragging` | angehoben (`shadow.lg`), Platzhalter an alter Stelle | Drag & Drop |
+| Ablageziel | `data-drop-target` | gestrichelter Rahmen `ring`, Text «Hier ablegen» | Drag & Drop, Datei hochladen |
+
+- Gesperrt (Deaktiviert) und Nur lesen sind verschieden: Gesperrt heisst «geht gerade nicht» (mit Grund im Tooltip
+  oder Hinweis), Nur lesen heisst «darf hier nicht geändert werden» und bleibt gut lesbar und kopierbar.
+- Fehlt einem Baustein ein Zustand, den er braucht, wird er im Baustein ergänzt, nicht im Modul.
+
 ### 5.3 Themes
 
 Je Farbe der Wortmarke ein mitgeliefertes Theme (#105, Entscheid Markus 06.12.2026): Standard «EduKSX - Orange» nur aus `tokens.json`, dazu «EduKSX - Blau» (`blau`, Primär hell `#007BB6` statt `#007EBB`, damit weisse Schrift 4,5 : 1 erreicht), «EduKSX - Violett» (`violett`, `#7952B3` / `#B59AFF`) und «EduKSX - Neutral» (`neutral`, `#222222` / `#F2F5F8`), jedes mit eigenen Werten für den Kontrastmodus im eigenen Farbton; hoher Kontrast nicht als Theme, sondern als Kontrastmodus (DS19, `tokens/kontrast.json`), der in jedem Theme wirkt; Theme der Organisation mit allen bekannten

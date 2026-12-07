@@ -110,6 +110,13 @@ Seitenbreite, Speicher, Aufblitzen, Texte), dazu eine Liste zum Abhaken von Hand
 Bildschirmfotos und Issue-Entwurf. Start lokal mit `gui-tester\start.ps1` (Windows) bzw. `gui-tester/start.sh`.
 DEV vorbereitet für Cloudflare (Containers + Access) und eigenen Server (Docker); startet nie mit PROD oder TEST.
 
+## 5d. Bildvergleichstests (BESCHLOSSEN 07.12.2026, DS27, #144)
+
+Jede Baustein-Seite wird bei jedem PR mit Referenzbildern verglichen (Playwright `toHaveScreenshot`): hell, dunkel und
+Kontrast, Desktop und Handy. Weicht ein Bild ab, scheitert die CI; die Differenzbilder liegen als Artefakt am Lauf.
+Referenzbilder liegen im Repo und werden **nur bewusst** aktualisiert (eigener Befehl, Änderung im PR sichtbar und vom
+Verantwortlichen abgenommen). Einzelheiten und Befehle folgen mit #144.
+
 ## 6. Später
 
 - Ausbau zum GUI-Tester (#21): je Baustein Reiter Beispiele, Versionen & Status, Überarbeitung, Wünsche (#44).

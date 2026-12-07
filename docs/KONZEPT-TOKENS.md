@@ -192,6 +192,37 @@ Kompakt nur ab `desk`), «Animationen reduzieren» (`eduksx:bewegung`, setzt `--
   keine festen `duration-300`.
 - Nichts blinkt oder bewegt sich länger als 5 Sekunden von selbst (WCAG 2.2.2); Ladeanzeigen ausgenommen.
 
+## 5a. Ebenen (BESCHLOSSEN 07.12.2026, DS27, #142)
+
+Überlagerungen haben eine feste Reihenfolge. Im Code steht **nie ein fester `z-index`**, sondern immer ein Token
+`layer.*` (CSS `--layer-*`, Tailwind `z-(--layer-dialog)`). Werte (EMPFOHLEN, endgültig mit #142):
+
+| Token | Wert | Verwendung |
+| --- | --- | --- |
+| `layer.base` | 0 | normaler Inhalt |
+| `layer.raised` | 10 | angeheftete Tabellenköpfe, Detailspalte, Fenster der Arbeitsfläche |
+| `layer.header` | 20 | Kopfzeile, Taskleiste |
+| `layer.dropdown` | 30 | Menüs, Popover, Auswahllisten |
+| `layer.overlay` | 40 | Abdunkelung hinter Dialogen und Seitenpanel |
+| `layer.dialog` | 50 | Dialog, Rückfrage, Seitenpanel, Befehlspalette |
+| `layer.toast` | 60 | Meldungen (Toast) |
+| `layer.tooltip` | 70 | Tooltip, immer zuoberst |
+
+Ein Menü oder Tooltip innerhalb eines Dialogs liegt über dem Dialog (gerendert im Portal, eigener Wert gemäss Tabelle).
+
+## 5b. Druck (BESCHLOSSEN 07.12.2026, DS27, #143)
+
+Gemeinsame Druckregeln im Paket (`@media print`), damit alle Module gleich drucken:
+
+- Gedruckt wird **immer hell und schwarz auf weiss**, unabhängig von Farbschema, Theme, Kontrastmodus und Dichte.
+- Weg fallen Kopfzeile, Navigation, Fusszeile, Knöpfe, Schalter, Befehlspalette, Tooltips und die Arbeitsfläche
+  (`data-print="hide"` für eigene Bedienelemente des Moduls).
+- Oben stehen Wortmarke (bzw. Logo der Instanz) und Seitentitel, unten Druckdatum (`DD.MM.YYYY`) und Seitenzahl.
+- Tabellen wiederholen den Kopf auf jeder Seite; Zeilen, Karten und Abschnitte werden nicht geteilt
+  (`break-inside: avoid`); Überschriften bleiben beim folgenden Inhalt.
+- Links zeigen ihre Adresse in Klammern, ausser interne Links der Bedienung.
+- Hintergrundflächen und Schatten entfallen; Statusfarben bleiben nur als Rahmen, Symbol und Text erkennbar (5.2).
+
 ## 6. Ausgabe im Build
 
 | Datei | Inhalt |
