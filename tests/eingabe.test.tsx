@@ -1,0 +1,126 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { acceptsFile, checkFiles, Combobox, DatePicker, filterOptions, formatBytes, formatDate, moveItem, MultiSelect, normalizeSearch, parseDate, Questionnaire, RadioGroup, SearchField, Slider, SortableList, Switch, type SortableItem } from '../src';
+
+describe('Eingabe aus dem INTRANET (#137)', () => {
+    it('Suche ohne Akzente und Gross/Klein', () => {
+        expect(normalizeSearch('  Zürich  Ost ')).toBe('zurich ost');
+        expect(filterOptions([{ value: 'a', label: 'Hanna Zürcher', hint: '3a' }, { value: 'b', label: 'Ben' }], 'zurcher 3a').map((o) => o.value)).toEqual(['a']);
+    });
+
+    it('Combobox: Tippen filtert, Pfeile, Enter wählt, Esc schliesst', async () => {
+        const user = userEvent.setup();
+        const fn = vi.fn();
+        render(<Combobox aria-label="Person" options={[{ value: 'a', label: 'Anna' }, { value: 'b', label: 'Ben' }, { value: 'c', label: 'Benno' }]} value={null} onChange={fn} />);
+        const box = screen.getByRole('combobox');
+        await user.type(box, 'ben');
+        expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Ben', 'Benno']);
+        await user.keyboard('{ArrowDown}{Enter}');
+        expect(fn).toHaveBeenCalledWith('c');
+        expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    });
+
+    it('Mehrfachauswahl: Alle, Kennzeichen entfernen', async () => {
+        function T() {
+            const [v, setV] = useState<string[]>([]);
+            return <MultiSelect label="Klassen" options={[{ value: '1a', label: '1a' }, { value: '1b', label: '1b' }]} value={v} onChange={setV} />;
+        }
+        const user = userEvent.setup();
+        render(<T />);
+        await user.click(screen.getByRole('button', { name: /Auswählen/ }));
+        await user.click(screen.getByRole('button', { name: 'Alle' }));
+        expect(screen.getByRole('list', { name: 'Gewählte Klassen' })).toHaveTextContent('1a1b');
+        await user.click(screen.getByRole('button', { name: '1a entfernen' }));
+        expect(screen.getByRole('list', { name: 'Gewählte Klassen' })).not.toHaveTextContent('1a');
+    });
+
+    it('Datum: eintippen, prüfen, Kalender mit Montag zuerst', async () => {
+        expect(parseDate('15.3.27')).toBe('2027-03-15');
+        expect(parseDate('31.02.2027')).toBeNull();
+        expect(formatDate('2027-03-05')).toBe('05.03.2027');
+        const user = userEvent.setup();
+        const fn = vi.fn();
+        render(<DatePicker aria-label="Datum" value="2027-03-15" onChange={fn} min="2027-03-01" />);
+        const feld = screen.getByRole('textbox');
+        await user.clear(feld);
+        await user.type(feld, '15.02.2027{Enter}');
+        expect(screen.getByText(/Datum zwischen 01.03.2027/)).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: 'Kalender öffnen' }));
+        expect(screen.getAllByRole('columnheader')[0]).toHaveTextContent('Mo');
+        expect(screen.getByRole('button', { name: 'Montag, 15. März 2027' })).toHaveFocus();
+        await user.keyboard('{ArrowRight}{Enter}');
+        expect(fn).toHaveBeenLastCalledWith('2027-03-16');
+    });
+
+    it('Datei: Typ und Grösse', () => {
+        const f = new File(['x'.repeat(10)], 'liste.CSV', { type: 'text/csv' });
+        expect(acceptsFile(f, '.csv,.xlsx')).toBe(true);
+        expect(acceptsFile(f, 'application/pdf')).toBe(false);
+        expect(checkFiles([f], { maxSize: 5 })[0].error).toMatch(/zu gross/);
+        expect(formatBytes(1_250_000)).toBe('1,2 MB');
+    });
+
+    it('Optionsfelder, Schalter, Schieberegler, Suche', async () => {
+        const user = userEvent.setup();
+        const r = vi.fn();
+        const s = vi.fn();
+        const q = vi.fn();
+        render(
+            <>
+                <RadioGroup legend="Zielgruppe" value="a" onChange={r} error="Fehlt" options={[{ value: 'a', label: 'Alle' }, { value: 'b', label: 'Lehrpersonen' }]} />
+                <Switch checked={false} onCheckedChange={s} label="E-Mail" />
+                <Slider label="Anzahl" value={5} onValueChange={() => undefined} unit="Geräte" />
+                <SearchField aria-label="Suche" value="abc" onValueChange={q} />
+            </>,
+        );
+        expect(screen.getByRole('group', { name: 'Zielgruppe' })).toHaveAttribute('data-invalid', 'true');
+        await user.click(screen.getByRole('radio', { name: 'Lehrpersonen' }));
+        expect(r).toHaveBeenCalledWith('b');
+        await user.click(screen.getByRole('switch', { name: 'E-Mail' }));
+        expect(s).toHaveBeenCalledWith(true);
+        expect(screen.getByRole('slider', { name: 'Anzahl' })).toHaveAttribute('aria-valuetext', '5 Geräte');
+        await user.click(screen.getByRole('button', { name: 'Suche leeren' }));
+        expect(q).toHaveBeenCalledWith('');
+    });
+
+    it('Liste umsortieren ohne Ziehen: Leertaste, Pfeil, Leertaste; Esc bricht ab', async () => {
+        expect(moveItem([1, 2, 3], 0, 2)).toEqual([2, 3, 1]);
+        function T() {
+            const [l, setL] = useState<SortableItem[]>([{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }, { id: 'c', label: 'C' }]);
+            return <SortableList label="Liste" items={l} onReorder={setL} />;
+        }
+        const user = userEvent.setup();
+        render(<T />);
+        screen.getByRole('button', { name: 'A verschieben' }).focus();
+        await user.keyboard(' {ArrowDown} ');
+        const reihe = () => screen.getAllByRole('button', { name: / verschieben$/ }).map((b) => b.getAttribute('aria-label')?.charAt(0));
+        expect(reihe()).toEqual(['B', 'A', 'C']);
+        await user.click(screen.getByRole('button', { name: 'C nach oben' }));
+        expect(reihe()).toEqual(['B', 'C', 'A']);
+    });
+
+    it('Fragebogen: Pflicht, Überspringen, Übersicht, Absenden', async () => {
+        const user = userEvent.setup();
+        const fn = vi.fn();
+        render(
+            <Questionnaire
+                onSubmit={fn}
+                questions={[
+                    { id: 'a', type: 'single', title: 'Zufrieden?', required: true, options: [{ value: 'j', label: 'Ja' }, { value: 'n', label: 'Nein' }] },
+                    { id: 'b', type: 'text', title: 'Wunsch?' },
+                ]}
+            />,
+        );
+        expect(screen.getByText('Frage 1 von 2')).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: 'Weiter' }));
+        expect(screen.getByText(/Diese Frage ist Pflicht/)).toBeInTheDocument();
+        await user.click(screen.getByRole('radio', { name: 'Ja' }));
+        await user.click(screen.getByRole('button', { name: 'Weiter' }));
+        await user.click(screen.getByRole('button', { name: 'Überspringen' }));
+        expect(screen.getByRole('heading', { name: 'Ihre Antworten' })).toHaveFocus();
+        expect(screen.getByText('Übersprungen')).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: 'Absenden' }));
+        expect(fn).toHaveBeenCalledWith({ a: 'j', b: undefined });
+    });
+});

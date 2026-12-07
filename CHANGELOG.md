@@ -25,6 +25,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Muster wie Glossary/Registry); `gui-tester/deploy/server/` mit `compose.yaml`, `.env.beispiel`, `ui-deploy.sh`
   (erzwungener Befehl), `sichern.sh` und `deploy-dev.ps1` (Ausweg).
 
+- **Eingabe aus dem INTRANET** (#137, KONZEPT-BAUSTEINE 2.25–2.35): `ButtonGroup`, `InputGroup`/`SearchField`/`CopyField`,
+  `RadioGroup`, `Switch`, `Slider`, `Combobox`, `MultiSelect`, `DatePicker`, `FileDrop`/`Attachment`,
+  `SortableList`/`AssignBoard` (Drag & Drop ohne Bibliothek, alles auch per Tastatur), `Questionnaire`; `FieldGroup`
+  und `SettingRow` bei den Formularfeldern; je Seite in der App.
 - **Navigation & Aufbau aus dem INTRANET** (#136, KONZEPT-BAUSTEINE 2.17–2.24): `SideNav`, `DropdownMenu`, `MoreMenu`,
   `Breadcrumbs`, `NavMenu`, `Sheet` (Seitenpanel), `Tabs` (Reiter jetzt im Paket), `Pagination`, `Stepper`,
   `ToggleGroup`/`Toggle`/`Collapsible`, `ContextMenu`, `SplitView`, je mit Seite in der App; `CommandPalette` abgeglichen.

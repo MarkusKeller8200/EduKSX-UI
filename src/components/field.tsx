@@ -104,8 +104,8 @@ export function FieldError({ className, children, ...rest }: { id?: string; clas
     );
 }
 
-/** Verbindet ein Feld mit `Field` (falls vorhanden); eigene Angaben haben Vorrang. */
-function useFieldControl<P extends { id?: string; required?: boolean; disabled?: boolean; 'aria-describedby'?: string; 'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling' }>(props: P): P {
+/** Verbindet ein Feld mit `Field` (falls vorhanden); eigene Angaben haben Vorrang. Auch für eigene Felder anderer Bausteine. */
+export function useFieldControl<P extends { id?: string; required?: boolean; disabled?: boolean; 'aria-describedby'?: string; 'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling' }>(props: P): P {
     const ctx = useContext(FieldContext);
     if (!ctx) return props;
     const describedBy = [props['aria-describedby'], ctx.hintId, ctx.errorId].filter(Boolean).join(' ') || undefined;
@@ -202,6 +202,50 @@ export function Checkbox({ label, hint, error, indeterminate = false, id, classN
                     {error}
                 </FieldError>
             )}
+        </div>
+    );
+}
+
+export type FieldGroupProps = {
+    /** Überschrift der Gruppe (legend) */
+    title: ReactNode;
+    description?: ReactNode;
+    children: ReactNode;
+    className?: string;
+};
+
+/** Feldgruppe mit Überschrift (fieldset/legend), z. B. «Adresse»; Bildschirmleser lesen die Überschrift mit jedem Feld. */
+export function FieldGroup({ title, description, children, className }: FieldGroupProps) {
+    return (
+        <fieldset data-slot="field-group" className={cn('grid gap-4 rounded-lg border border-border p-4', className)}>
+            <legend className="px-1 text-sm font-semibold text-foreground">{title}</legend>
+            {description && <p className="-mt-2 text-sm text-muted-foreground">{description}</p>}
+            {children}
+        </fieldset>
+    );
+}
+
+export type SettingRowProps = {
+    label: ReactNode;
+    hint?: ReactNode;
+    /** Steuerelement rechts (Schalter, Auswahl, Knopf); muss selbst beschriftet sein oder `aria-labelledby` nutzen */
+    children: ReactNode;
+    /** id der Beschriftung, für `aria-labelledby` am Steuerelement */
+    labelId?: string;
+    className?: string;
+};
+
+/** Einstellung als Zeile: Beschriftung und Hinweis links, Steuerelement rechts; auf dem Handy untereinander. */
+export function SettingRow({ label, hint, children, labelId, className }: SettingRowProps) {
+    return (
+        <div data-slot="setting-row" className={cn('flex flex-col gap-2 border-b border-border py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6', className)}>
+            <div className="min-w-0">
+                <p id={labelId} className="text-sm font-medium text-foreground">
+                    {label}
+                </p>
+                {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
+            </div>
+            <div className="shrink-0">{children}</div>
         </div>
     );
 }

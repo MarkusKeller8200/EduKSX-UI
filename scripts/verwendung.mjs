@@ -51,12 +51,23 @@ export const DATEI_ZU_BAUSTEIN = {
     stepper: 'schrittanzeige',
     toggle: 'umschalter',
     'split-view': 'geteilte-ansicht',
+    'button-group': 'knopfgruppe',
+    'input-group': 'eingabegruppe',
+    'radio-group': 'optionsfelder',
+    switch: 'schalter',
+    combobox: 'auswahl-suche',
+    'date-picker': 'datumsauswahl',
+    'file-upload': 'datei-hochladen',
+    slider: 'schieberegler',
+    sortable: 'drag-drop',
+    questionnaire: 'fragebogen',
 };
 
 /** Ausnahmen, wenn eine Datei Teile mehrerer Bausteine enthält. */
 export const NAME_ZU_BAUSTEIN = {
     ContextMenu: 'kontextmenue',
     LONG_PRESS_MS: 'kontextmenue',
+    MultiSelect: 'mehrfachauswahl',
 };
 
 /** Exportierte Namen aus src/index.ts → Baustein (nur Komponenten-Dateien, keine Typen). */

@@ -274,6 +274,80 @@ grösste Breite (Vorgabe 20–80 %). Unter Tablet-Breite stehen die Bereiche unt
 **Befehlspalette** (#136 abgeglichen): `CommandPalette` (2.10, KONZEPT-OBERFLAECHE K1) erfüllt die Regeln des
 INTRANET bereits – Ctrl+K (Mac: Cmd+K) oder Knopf, Tippen filtert, Gruppen nach Art, Pfeiltasten und Enter.
 
+### 2.25 Knopfgruppe (aus dem INTRANET, #137) – `ButtonGroup`
+
+Zusammengehörende Knöpfe ohne Abstand in einem gemeinsamen Rahmen: Aktionen (Export CSV / Excel mit Menü «Weitere»),
+Auswahl der Ansicht (Liste / Kacheln, `aria-pressed`) und Ein/Aus-Knöpfe (Fett, Kursiv). Die Gruppe ist benannt
+(`role="group"`), der Fokus liegt sichtbar über den Nachbarn. Höchstens drei bis vier Knöpfe, sonst Menü «Weitere».
+Für eine Auswahl aus Optionen in der Kopfzeile gilt die Umschaltgruppe (2.22).
+
+### 2.26 Eingabegruppe (#137) – `InputGroup`, `SearchField`, `CopyField`
+
+Feld mit Symbol, Text davor/danach oder Knopf in einem Rahmen: Suche mit Symbol und «Leeren» (auch Esc), Text davor
+und danach («CHF», «@schule.example»; Bildschirmleser hören ihn mit), Knopf im Feld (Kopieren, meldet «Kopiert»). Der
+Rahmen zeigt Fokus und Fehler des Felds. Funktioniert in `Field` wie jedes Feld (2.3).
+
+### 2.27 Dropdown und Optionsfelder (#137) – `NativeSelect`, `RadioGroup`
+
+- **Dropdown:** das Auswahlfeld des Browsers (2.3) ohne Vorauswahl («Bitte wählen»), mit Vorauswahl, gesperrt, mit
+  Fehler. Bis etwa 15 Einträge; länger: Auswahl mit Suche (2.30). Kurze Mehrfachauswahl: 2.31.
+- **Optionsfelder:** genau eine Wahl aus 2–5 sichtbaren Möglichkeiten (Zielgruppe, Art der Abgabe). Native Radios in
+  `fieldset`/`legend`: Pfeiltasten wechseln, Tab springt in die Gruppe und hinaus. Untereinander (Vorgabe) oder
+  nebeneinander, Hinweis je Möglichkeit, gesperrte Möglichkeit sichtbar, Fehler für die ganze Gruppe.
+
+### 2.28 Schalter (#137) – `Switch`
+
+Ein/Aus für Einstellungen, die **sofort gelten** (Benachrichtigungen). In Formularen mit «Speichern» das
+Kontrollkästchen verwenden. `role="switch"` mit `aria-checked`, Beschriftung und Hinweis rechts, gesperrt möglich; der
+Zustand ist ohne Farbe erkennbar (Lage, optional «Ein»/«Aus»). Einstellungen als Zeile: `SettingRow` (2.3).
+
+### 2.29 Schieberegler (#137) – `Slider`
+
+Wert in einem Bereich (Anzahl Geräte, Prozent). Der Wert steht **immer daneben** mit Einheit und wird mit Einheit
+vorgelesen. Natives `input type="range"`: Pfeile im Schritt, Bild auf/ab, Pos1/Ende. Für genaue Werte zusätzlich ein
+Zahlenfeld.
+
+### 2.30 Auswahl mit Suche (#137) – `Combobox`
+
+Auswahl aus langen Listen (eine Person aus 500, ein Gerät). Tippen filtert **ohne Akzente und Gross/Klein**
+(`normalizeSearch`: «zurcher» findet «Zürcher»), mehrere Wörter grenzen ein. Zusatzangabe je Eintrag rechts (Klasse).
+Pfeile, Enter wählt, Esc schliesst; die Anzahl Treffer wird angesagt. Höchstens 50 Treffer sichtbar.
+
+### 2.31 Mehrfachauswahl (#137) – `MultiSelect`
+
+Mehrere Werte (Klassen, Zielgruppen): Knopf mit Anzahl, Liste mit Suche und Kontrollkästchen, **«Alle» / «Keine»**
+(bei Suche nur für die Treffer), gewählte Werte als **Kennzeichen**, einzeln entfernbar (Knopf 24 px, WCAG 2.5.8).
+
+### 2.32 Datumsauswahl (#137) – `DatePicker`
+
+Datum **eintippen** (TT.MM.JJJJ, auch «15.3.27») oder im **Kalender** wählen. Woche beginnt am Montag, heute ist
+markiert, frühestes/spätestes Datum gesperrt und beim Eintippen geprüft (Fehler sagt den erlaubten Bereich). Kalender:
+Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat (Shift: Jahr), Pos1/Ende, Enter, Esc. Werte als `JJJJ-MM-TT`.
+
+### 2.33 Datei hochladen (#137) – `FileDrop`, `Attachment`
+
+Ablagefläche zum Hineinziehen oder Anklicken (Liste, Export aus einem Fremdsystem, Dokument, PDF). Eine oder mehrere
+Dateien, erlaubte Typen und Höchstgrösse stehen auf der Fläche und werden **im Browser geprüft** (Fehler mit
+Dateiname). Die Dateien bleiben im Browser, bis das Formular gesendet wird. Liste mit Entfernen; `Attachment` zeigt
+Vorschaubild (Bilder), Grösse, Fortschritt und Fehler.
+
+### 2.34 Drag & Drop (#137) – `SortableList`, `AssignBoard`
+
+Ziehen und Ablegen: Liste umsortieren, Zuordnen (Personen → Gruppen) und Kanban (Status von Tickets, Bestellungen).
+Eigenbau ohne Bibliothek (B1, statt dnd-kit im INTRANET). **Alles geht auch ohne Ziehen:** Griff fokussieren,
+Leertaste hebt an, Pfeile verschieben, Leertaste legt ab, Esc bricht ab; dazu Knöpfe «Nach oben/unten» bzw. «Nach …»
+mit der Zielspalte. Jede Änderung wird angesagt. Dateien: 2.33; Tabellen-Spalten im Spaltenmenü (2.4).
+
+### 2.35 Fragebogen (#137) – `Questionnaire`
+
+Umfrage in Schritten (Modul «Umfragen») mit Einfach-, Mehrfachauswahl und Freitext. Eine Frage pro Schritt mit
+«Frage x von y» und Balken; Pflichtfragen melden einen Fehler, freiwillige haben «Überspringen». Am Schluss eine
+**Übersicht mit «Ändern»** je Frage vor «Absenden». Beim Wechsel geht der Fokus auf die Überschrift der Frage.
+
+**Abgeglichen (#137):** `Button` (2.1) erfüllt die Regeln bereits (Varianten, Grössen, mit Symbol, nur Symbol mit
+Tooltip, lädt, gesperrt). Formularfelder (2.3) sind ergänzt um `FieldGroup` (Feldgruppe mit Überschrift) und
+`SettingRow` (Einstellung als Zeile); Zahl und Datum nutzen `Input type="number"/"date"`.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
