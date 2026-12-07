@@ -7,7 +7,8 @@ FROM mcr.microsoft.com/playwright:v1.65.2-noble
 ARG COMMIT=
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# --ignore-scripts: «prepare» baut sonst schon vor dem Kopieren der Quellen
+RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY . .
 RUN npm run build && npm run site:build
 
