@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { berichtSchreiben, issueLink, zaehlen } from './lib/bericht.mjs';
 import { fuerOberflaeche, Hinweis } from './lib/fehler.mjs';
 import { katalog } from './lib/regeln.mjs';
+import { coreWeiterleiten, coreZiel } from './lib/core-proxy.mjs';
 import { umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
@@ -31,6 +32,9 @@ try {
     console.error(e.message);
     process.exit(1);
 }
+
+/** Testhost von EduKSX-Core für die Test-UI «Core» (#129), nur lokal */
+const CORE = umgebung === 'local' ? coreZiel() : null;
 
 const PORT = Number(process.env.GUI_TESTER_PORT ?? 4180);
 const HOST = umgebung === 'local' ? '127.0.0.1' : (process.env.GUI_TESTER_BIND ?? '0.0.0.0');
@@ -145,7 +149,7 @@ function info() {
         ? readdirSync(BERICHTE).filter((id) => /^[\w.-]+$/.test(id) && existsSync(join(BERICHTE, id, 'bericht.json'))).sort().reverse().slice(0, 10)
             .map((id) => { const b = berichtLaden(id); return { id, adresse: b.adresse, zeit: b.zeit, zaehler: b.zaehler }; })
         : [];
-    return { umgebung, version, branch: git('branch', '--show-current'), commit: git('rev-parse', '--short', 'HEAD'), berichte };
+    return { umgebung, version, branch: git('branch', '--show-current'), commit: git('rev-parse', '--short', 'HEAD'), berichte, core: CORE ? CORE.origin : null };
 }
 
 function berichtLaden(id) {
@@ -159,6 +163,7 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host ?? 'localhost'}`);
     const pfad = url.pathname;
     try {
+        if (CORE && pfad.startsWith('/core/')) return await coreWeiterleiten(req, res, CORE, pfad.slice('/core'.length), url.search);
         if (req.method === 'GET' && pfad === '/api/katalog') return senden(res, 200, { ...katalog(), umgebung });
         if (req.method === 'GET' && pfad === '/api/info') return senden(res, 200, info());
         if (req.method === 'GET' && (pfad === '/tester' || pfad === '/tester/')) return senden(res, 302, '', 'text/plain', { Location: '/#/gui-tester' });
@@ -198,4 +203,5 @@ mkdirSync(BERICHTE, { recursive: true });
 server.listen(PORT, HOST, () => {
     console.log(`GUI-Tester (${umgebung}) läuft: http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}/`);
     console.log(`Berichte: ${BERICHTE}`);
+    if (CORE) console.log(`Core-Testhost: /core/ → ${CORE.origin} (EDUKSX_CORE_URL)`);
 });

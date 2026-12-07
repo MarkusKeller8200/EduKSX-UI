@@ -75,3 +75,18 @@ export { ProgressRing, TrendLine } from './components/cockpit';
 export type { ProgressRingProps, TrendLineProps } from './components/cockpit';
 export { Workspace, useDesk, workspaceAvailable, arrangeWindows, DESK_MEDIA_QUERY, WORKSPACE_VIEWS, WORKSPACE_MIN_WIDTH, WORKSPACE_MIN_HEIGHT } from './components/workspace';
 export type { WorkspaceProps, WorkspaceWindow } from './components/workspace';
+// Test-UI für Core (#129): E-Mail-Versand (Core #85, #88–#92)
+export { MailConnections, mailInputOf } from './components/mail-connections';
+export type { MailConnectionsProps } from './components/mail-connections';
+export { createCoreMailClient, MailProblem, MAIL_PROVIDER_LABELS, MAIL_ENCRYPTION_LABELS, MAIL_SECRET_LABELS } from './lib/core-mail';
+export type {
+    MailClient,
+    MailConnection,
+    MailConnectionInput,
+    MailOverview,
+    MailPreset,
+    MailProvider,
+    MailEncryption,
+    MailSecret,
+    CoreMailClientOptions,
+} from './lib/core-mail';

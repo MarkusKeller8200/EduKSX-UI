@@ -6,6 +6,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Test-UI für EduKSX-Core, erster Baustein E-Mail-Versand** (#129, Core #85, #88–#92): gemeinsames Formular
+  `MailConnections` (Liste mit Standard und aktiv/inaktiv, SMTP, Microsoft 365 über Graph, Google Workspace über die
+  Gmail-API, Vorlagen, Signatur, Antwortadresse, Testmail; Zugangsdaten nur «gesetzt», leer = behalten) und Client
+  `createCoreMailClient()` für die JSON-Endpunkte von Core mit Feldfehlern (`MailProblem`). Testseite, neue Gruppe
+  «Core», Seite «E-Mail-Versand»: mit Beispieldaten im Browser oder gegen den Core-Testhost (Core #108). Der lokale
+  Server leitet `/core/…` an `EDUKSX_CORE_URL` weiter (Vorgabe `http://127.0.0.1:8000`, nur lokal), `npm run site` ebenso.
+
 ## [0.6.0] – 2026-12-07
 
 ### Hinzugefügt

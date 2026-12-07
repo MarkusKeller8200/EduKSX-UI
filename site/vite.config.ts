@@ -12,6 +12,10 @@ export default defineConfig({
     root,
     base: './',
     plugins: [react(), tailwindcss()],
-    server: { fs: { allow: [repo] } },
+    // Test-UI «Core» (#129): /core/… → Testhost von EduKSX-Core (wie gui-tester/server.mjs)
+    server: {
+        fs: { allow: [repo] },
+        proxy: { '/core/': { target: process.env.EDUKSX_CORE_URL ?? 'http://127.0.0.1:8000', rewrite: (p) => p.replace(/^\/core/, '') } },
+    },
     build: { outDir: `${repo}dist-site`, emptyOutDir: true, assetsInlineLimit: 0 },
 });

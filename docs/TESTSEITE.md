@@ -49,6 +49,16 @@ Handy 390 × 844, Tablet 820 × 1180 CSS-Pixel (`site/src/devices.ts`).
 **Pflicht-Ansichten** (aus Idee #19, für jede Oberfläche): Handy hoch und quer, Tablet hoch und quer,
 Darstellungsoptimiert, Breit, Voll – jeweils hell und dunkel.
 
+## 3a. Gruppe «Core»: Test-UI für EduKSX-Core (#129)
+
+Core hat keine eigene Oberfläche. Seine Bausteine mit Bedienung bekommen hier je eine Seite in der Gruppe «Core»
+(`site/src/sections/core/`), gebaut mit den Bausteinen von `@eduksx/ui`. Jede Seite läuft mit **Beispieldaten im
+Browser** (auch auf GitHub Pages) oder gegen den **Core-Testhost** der Testplattform (lokal, `/core/` → Testhost,
+EduKSX-Core `docs/TESTEN.md`). Erste Seite: «E-Mail-Versand» (`MailConnections`).
+
+Vorschlag für weitere Seiten (erst nach Freigabe): Einstellungen, Rollenanträge, Servicekonten, Mail- und
+Sicherheitsprotokoll, Archivangebote.
+
 ## 4. Neuen Baustein ergänzen (z. B. aus #27)
 
 1. Seite `site/src/sections/bausteine/<name>.tsx` mit dem Gerüst `BausteinSeite` (Beispiele, Verwendung, Zum Prüfen).
