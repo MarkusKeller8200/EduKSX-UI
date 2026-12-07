@@ -92,7 +92,15 @@ startet nur mit `GUI_TESTER_ENV=dev` und einem Host mit «dev» im Namen.
 
 ### Einmalig auf dem Server (hPanel → VPS → Browser-Terminal, als root)
 
-Der Benutzer `deploy` besteht bereits (Glossary, Registry).
+Der Benutzer `deploy` besteht bereits (Glossary, Registry). Am einfachsten alles mit `einrichten.sh` (fragt nur das
+Passwort für die Anmeldung, zeigt am Schluss die beiden Werte für GitHub):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/einrichten.sh -o /tmp/einrichten.sh
+less /tmp/einrichten.sh && bash /tmp/einrichten.sh
+```
+
+Von Hand, Schritt für Schritt:
 
 ```bash
 # 1. Ordner und Umgebung (Passwort für die Anmeldung frei wählen)
