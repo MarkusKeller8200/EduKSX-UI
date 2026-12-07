@@ -22,6 +22,7 @@ import { katalog } from './lib/regeln.mjs';
 import { coreWeiterleiten, coreZiel } from './lib/core-proxy.mjs';
 import { umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
 import { githubEinstellungen, standNachGithub } from './lib/github-abgleich.mjs';
+import { anmeldungEinstellungen, cookieLesen, cookieSetzen, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from './lib/anmeldung.mjs';
 import { ablageOeffnen, schluesselPruefen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
@@ -35,6 +36,16 @@ try {
     console.error(e.message);
     process.exit(1);
 }
+
+/** Anmeldung der App (statt Basic Auth): auf DEV Pflicht, lokal nur mit DEV_PASSWORT_HASH. */
+let ANMELDUNG;
+try {
+    ANMELDUNG = anmeldungEinstellungen(umgebung);
+} catch (e) {
+    console.error(e.message);
+    process.exit(1);
+}
+const SPERRE = sperreErstellen();
 
 /** Testhost von EduKSX-Core für die Test-UI «Core» (#129), nur lokal */
 const CORE = umgebung === 'local' ? coreZiel() : null;
@@ -220,10 +231,64 @@ async function prototypen(req, res, pfad) {
     return senden(res, 200, { key, stand });
 }
 
+/** Ohne Anmeldung erreichbar: Anmeldeseite und ihre Dateien; die eigene Prüfung des Testers (nur von innen, 127.0.0.1). */
+function oeffentlich(req, pfad) {
+    if (pfad === '/anmelden' || pfad === '/anmelden.html' || pfad === '/favicon.png' || pfad === '/api/info') return true;
+    if (pfad.startsWith('/assets/') || pfad.startsWith('/fonts/')) return true;
+    const von = req.socket.remoteAddress ?? '';
+    return pfad.startsWith('/testseite/') && (von === '127.0.0.1' || von === '::1' || von === '::ffff:127.0.0.1');
+}
+
+/** Ziel nach der Anmeldung: nur Pfade dieser Seite */
+function weiterPruefen(w) {
+    return typeof w === 'string' && w.startsWith('/') && !w.startsWith('//') && !w.startsWith('/\\') && w.length < 500 ? w : '/';
+}
+
+/** Adresse für die Sperre: hinter Traefik X-Real-Ip, sonst die Verbindung */
+const adresseVon = (req) => (umgebung === 'dev' ? String(req.headers['x-real-ip'] ?? '') : '') || req.socket.remoteAddress || '?';
+
+async function anmeldungBehandeln(req, res, pfad, url, benutzer) {
+    if (req.method === 'GET' && pfad === '/api/anmeldung') return senden(res, 200, { aktiv: Boolean(ANMELDUNG), angemeldet: Boolean(benutzer), benutzer: benutzer ?? null });
+    if (req.method === 'POST' && pfad === '/api/abmelden') {
+        if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
+        return senden(res, 200, { ok: true }, undefined, { 'Set-Cookie': cookieSetzen('', 0, umgebung === 'dev') });
+    }
+    if (req.method === 'POST' && pfad === '/api/anmelden') {
+        if (!ANMELDUNG) return senden(res, 400, { fehler: 'Anmeldung ist hier nicht eingerichtet.' });
+        if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
+        const adresse = adresseVon(req);
+        const warten = SPERRE.warten(adresse);
+        if (warten > 0) return senden(res, 429, { fehler: `Zu viele Fehlversuche. Bitte in ${Math.ceil(warten / 60)} Minuten nochmals versuchen.` }, undefined, { 'Retry-After': String(warten) });
+        const daten = await lesenJson(req);
+        if (!zugangPruefen(ANMELDUNG, daten.benutzer, daten.passwort)) {
+            SPERRE.fehlschlag(adresse);
+            return senden(res, 401, { fehler: 'Benutzername oder Passwort ist falsch.' });
+        }
+        SPERRE.erfolg(adresse);
+        return senden(res, 200, { ok: true, weiter: weiterPruefen(daten.weiter) }, undefined, { 'Set-Cookie': cookieSetzen(sitzungErstellen(ANMELDUNG), Math.floor(ANMELDUNG.dauerMs / 1000), umgebung === 'dev') });
+    }
+    if (req.method === 'GET' && (pfad === '/anmelden' || pfad === '/anmelden.html')) {
+        if (benutzer || !ANMELDUNG) return senden(res, 302, '', 'text/plain', { Location: weiterPruefen(url.searchParams.get('weiter')) });
+        return statisch(req, res, '/anmelden.html');
+    }
+    return null;
+}
+
 const server = createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host ?? 'localhost'}`);
     const pfad = url.pathname;
     try {
+        const benutzer = ANMELDUNG ? sitzungPruefen(ANMELDUNG, cookieLesen(req.headers.cookie)) : null;
+        if (pfad === '/api/anmeldung' || pfad === '/api/anmelden' || pfad === '/api/abmelden' || pfad === '/anmelden' || pfad === '/anmelden.html') {
+            const r = await anmeldungBehandeln(req, res, pfad, url, benutzer);
+            if (r !== null) return r;
+        }
+        if (ANMELDUNG && !benutzer && !oeffentlich(req, pfad)) {
+            const html = req.method === 'GET' && String(req.headers.accept ?? '').includes('text/html');
+            if (html) return senden(res, 302, '', 'text/plain', { Location: `/anmelden?weiter=${encodeURIComponent(pfad + url.search)}` });
+            return senden(res, 401, { fehler: 'Bitte anmelden.' });
+        }
+        if (ANMELDUNG && !benutzer && pfad === '/api/info') return senden(res, 200, { umgebung, version: info().version });
         if (CORE && pfad.startsWith('/core/')) return await coreWeiterleiten(req, res, CORE, pfad.slice('/core'.length), url.search);
         if (req.method === 'GET' && pfad === '/api/katalog') return senden(res, 200, { ...katalog(), umgebung });
         if (req.method === 'GET' && pfad === '/api/info') return senden(res, 200, info());

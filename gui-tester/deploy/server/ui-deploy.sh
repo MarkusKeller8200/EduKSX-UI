@@ -25,7 +25,7 @@ fi
 
 cd "$TARGET"
 if [ ! -f .env ]; then
-    echo "$TARGET/.env fehlt – einmal aus .env.beispiel anlegen (DEV_HOST, DEV_ANMELDUNG)" >&2
+    echo "$TARGET/.env fehlt – einmal aus .env.beispiel anlegen (DEV_HOST, DEV_PASSWORT_HASH mit passwort.sh)" >&2
     exit 1
 fi
 chmod 600 .env

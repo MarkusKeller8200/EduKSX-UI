@@ -164,3 +164,5 @@ export { Term, TermText, GlossaryProvider, findTerms, splitTerms, useTermHighlig
 export type { TermEntry } from './components/term';
 // Druck (#143, KONZEPT-TOKENS §5b)
 export { PrintHeader, printDate } from './components/print';
+export { AuthLayout, LoginForm } from './components/auth';
+export type { AuthLayoutProps, LoginFormProps, LoginValues } from './components/auth';

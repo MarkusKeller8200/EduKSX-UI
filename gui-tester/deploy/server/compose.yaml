@@ -16,7 +16,12 @@ services:
       GUI_PROTOTYP_PERSON: ${GUI_PROTOTYP_PERSON:-Markus Keller}
       GUI_PROTOTYP_GITHUB_TOKEN: ${GUI_PROTOTYP_GITHUB_TOKEN:-}
       GUI_PROTOTYP_GITHUB_REPO: ${GUI_PROTOTYP_GITHUB_REPO:-MarkusKeller8200/EduKSX-UI}
-    # Nur auf dem Server selbst erreichbar (Prüfung beim Ausrollen, SSH-Tunnel); von aussen nur über Traefik mit Anmeldung.
+      # Anmeldung der App (Login-Seite /anmelden statt Basic Auth): Hash mit passwort.sh erzeugen
+      DEV_BENUTZER: ${DEV_BENUTZER:-markus}
+      DEV_PASSWORT_HASH: ${DEV_PASSWORT_HASH:?DEV_PASSWORT_HASH setzen (passwort.sh)}
+      DEV_SITZUNG_TAGE: ${DEV_SITZUNG_TAGE:-7}
+    # Nur auf dem Server selbst erreichbar (Prüfung beim Ausrollen, SSH-Tunnel); von aussen nur über Traefik, die App
+    # verlangt die Anmeldung selbst (/anmelden).
     ports:
       - "127.0.0.1:${DEV_PORT:-4180}:4180"
     volumes:
@@ -31,9 +36,8 @@ services:
       traefik.http.routers.eduksx-ui-dev.rule: Host(`${DEV_HOST}`)
       traefik.http.routers.eduksx-ui-dev.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
       traefik.http.routers.eduksx-ui-dev.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
-      traefik.http.routers.eduksx-ui-dev.middlewares: eduksx-ui-dev-anmeldung,eduksx-ui-dev-kopf
-      # Anmeldung für die ganze App (htpasswd-Zeile, «$» in .env verdoppeln)
-      traefik.http.middlewares.eduksx-ui-dev-anmeldung.basicauth.users: ${DEV_ANMELDUNG:?DEV_ANMELDUNG setzen (htpasswd -nbB markus <passwort>)}
+      # Keine Basic Auth mehr: die App meldet selbst an (gui-tester/lib/anmeldung.mjs)
+      traefik.http.routers.eduksx-ui-dev.middlewares: eduksx-ui-dev-kopf
       traefik.http.middlewares.eduksx-ui-dev-kopf.headers.customresponseheaders.X-Robots-Tag: noindex, nofollow
       traefik.http.services.eduksx-ui-dev.loadbalancer.server.port: "4180"
 volumes:

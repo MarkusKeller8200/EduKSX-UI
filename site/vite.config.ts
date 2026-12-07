@@ -22,5 +22,6 @@ export default defineConfig({
         fs: { allow: [repo] },
         proxy: { '/core/': { target: process.env.EDUKSX_CORE_URL ?? 'http://127.0.0.1:8000', rewrite: (p) => p.replace(/^\/core/, '') } },
     },
-    build: { outDir: `${repo}dist-site`, emptyOutDir: true, assetsInlineLimit: 0 },
+    // Zwei Seiten: Testseite (index.html) und Anmeldung für DEV (anmelden.html, gui-tester/server.mjs)
+    build: { outDir: `${repo}dist-site`, emptyOutDir: true, assetsInlineLimit: 0, rollupOptions: { input: { index: `${root}index.html`, anmelden: `${root}anmelden.html` } } },
 });
