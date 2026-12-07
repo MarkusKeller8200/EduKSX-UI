@@ -3,10 +3,12 @@ name: bildvergleich
 # Bildvergleichstests (#144, DS27, TESTSEITE §5d): jede Baustein-Seite der Testseite gegen ihre Referenzbilder
 # (gui-tester/bildvergleich/referenz/) – hell, dunkel und Kontrast auf dem Desktop, hell auf dem Handy.
 # Weicht ein Bild ab, scheitert der Lauf; Ist-, Referenz- und Differenzbilder liegen als Artefakt «bildvergleich» am Lauf.
-# Referenzbilder bewusst aktualisieren: «Run workflow» auf dem PR-Branch mit «aktualisieren» (oder bildvergleich.ps1);
-# der Lauf schreibt die neuen Bilder als Commit auf den Branch – die Änderung ist im PR sichtbar. Nie auf main.
+# Referenzbilder bewusst aktualisieren: am PR das Label «bildvergleich-aktualisieren» setzen, oder «Run workflow» auf
+# dem PR-Branch mit «aktualisieren» (bildvergleich.ps1). Der Lauf schreibt die neuen Bilder als Commit auf den Branch –
+# die Änderung ist im PR sichtbar – und nimmt das Label wieder weg. Nie auf main.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
     inputs:
       aktualisieren:
@@ -25,10 +27,16 @@ jobs:
   bildvergleich:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    if: ${{ github.event.action != 'labeled' || github.event.label.name == 'bildvergleich-aktualisieren' }}
     permissions:
       contents: write
+      pull-requests: write
+    env:
+      AKTUALISIEREN: ${{ (inputs.aktualisieren || contains(github.event.pull_request.labels.*.name, 'bildvergleich-aktualisieren')) && github.ref != 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref || github.ref }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: lts/*
@@ -41,7 +49,7 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
       - name: Vergleichen
-        if: ${{ !inputs.aktualisieren }}
+        if: ${{ env.AKTUALISIEREN != 'true' }}
         working-directory: gui-tester
         run: node bildvergleich.mjs
       - name: Differenzbilder
@@ -53,7 +61,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Referenzbilder aktualisieren
-        if: ${{ inputs.aktualisieren && github.ref != 'refs/heads/main' }}
+        if: ${{ env.AKTUALISIEREN == 'true' }}
         working-directory: gui-tester
         run: |
           node bildvergleich.mjs --aktualisieren
@@ -66,3 +74,8 @@ jobs:
             git commit -m "Referenzbilder Bildvergleich aktualisiert (#144)"
             git push
           fi
+      - name: Label wieder entfernen
+        if: ${{ always() && github.event.pull_request && contains(github.event.pull_request.labels.*.name, 'bildvergleich-aktualisieren') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/bildvergleich-aktualisieren" || true

@@ -135,8 +135,9 @@ immer eine Abweichung.
 - **Referenzbilder:** `gui-tester/bildvergleich/referenz/<variante>/<seite>.png`, im Repo.
 - **CI:** Workflow `bildvergleich` bei jedem PR. Abweichung → Lauf rot, Artefakt «bildvergleich» mit
   `<seite>-ist.png`, `-referenz.png` und `-diff.png` (rot = anders) je Variante.
-- **Bewusst aktualisieren:** auf dem PR-Branch «Run workflow» mit «aktualisieren» (nie auf `main`); der Lauf schreibt
-  die neuen Bilder als Commit auf den Branch, die Änderung ist im PR sichtbar. Aus PowerShell:
+- **Bewusst aktualisieren:** am PR das Label `bildvergleich-aktualisieren` setzen oder auf dem PR-Branch «Run workflow»
+  mit «aktualisieren» (nie auf `main`); der Lauf schreibt die neuen Bilder als Commit auf den Branch (Änderung im PR
+  sichtbar) und entfernt das Label wieder. Aus PowerShell:
   `.\gui-tester\bildvergleich.ps1 -Aktualisieren` (mit GitHub CLI, sonst öffnet sich die Workflow-Seite).
 - **Lokal ansehen:** `.\gui-tester\bildvergleich.ps1 -Lokal [-Seite tabellen]` bzw. `npm run bildvergleich` im
   Ordner `gui-tester`. Referenz ist Linux in der CI; unter Windows weichen Schriften leicht ab, lokal also nur ansehen.
