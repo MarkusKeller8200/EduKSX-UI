@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.7.0] – 2026-12-07
+
 ### Hinzugefügt
 
 - **Zustände, Ebenen, Druck, Bildvergleich** (#141–#144, DS26/DS27): Ebenen-Tokens `layer.*` (`--layer-*`, kein
