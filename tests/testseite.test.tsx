@@ -29,7 +29,7 @@ describe('Testseite', () => {
         window.location.hash = '';
         render(<App />);
         expect(screen.getByRole('heading', { level: 1, name: 'Testseite des EduKSX-Designsystems' })).toBeInTheDocument();
-        for (const name of ['Hell', 'Dunkel', 'Wie System', 'Handy', 'Tablet', 'Darstellungsoptimiert', 'Breit', 'Voll']) {
+        for (const name of ['Hell', 'Dunkel', 'Wie System', 'Desktop', 'Handy', 'Tablet', 'Darstellungsoptimiert', 'Breit', 'Voll (ganze Breite)', 'Kontrast erhöht', 'Erscheinungsbild']) {
             expect(screen.getByRole('button', { name })).toBeInTheDocument();
         }
     });

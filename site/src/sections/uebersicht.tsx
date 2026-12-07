@@ -20,13 +20,13 @@ export function Uebersicht() {
             <Block title="So prüfen">
                 <ol className="max-w-prose list-decimal space-y-2 pl-5">
                     <li>
-                        <strong className="font-semibold">Farbschema</strong> oben: Hell, Dunkel oder wie System (Idee #17). Mit dem
-                        Knopf daneben erscheinen alle Beispiele hell und dunkel nebeneinander.
+                        <strong className="font-semibold">Kopfzeile</strong> wie in jedem Modul: Suche, Ansicht und Vollbild, Farbschema
+                        (Idee #17), Kontrast und Erscheinungsbild. Unten die Fusszeile der Module mit Version und Links.
                     </li>
                     <li>
-                        <strong className="font-semibold">Ansicht</strong>: Handy und Tablet (je hoch und quer) zeigen die Seite in
-                        Gerätegrösse, Darstellungsoptimiert, Breit und Voll die Desktop-Breiten (Idee #19). Vollbild mit dem Knopf
-                        rechts.
+                        <strong className="font-semibold">Vorschau</strong> unter der Kopfzeile: Handy und Tablet (je hoch und quer)
+                        zeigen die Seite in Gerätegrösse (Idee #19); der Vergleich zeigt alle Beispiele hell und dunkel
+                        nebeneinander.
                     </li>
                     <li>Jede Seite nennt Status, massgebliches Konzept und Issues. Abweichungen oder Wünsche als Issue erfassen.</li>
                     <li>Die Einstellungen gelten nur in diesem Browser und ändern nichts für andere.</li>
