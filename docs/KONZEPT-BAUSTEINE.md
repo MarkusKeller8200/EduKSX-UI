@@ -204,8 +204,95 @@ EduKSX-Registry U33). Läuft ohne EduKSX-Plattform.
 | #14 | axe-core in der CI | umgesetzt (DS7) |
 | #15 | Musterseite der Bausteine | eigener Thread |
 | #73 | Kleinzahl «< 5» für Statistiken | `_3 Beta-Test` |
+| #131–#135 | GUI-Prototypen live auf DEV (Konzept, SQLite, Abgleich, Verwendet in, Docker) | Meilenstein 0.6.0 |
+| #136–#139 | 41 Bausteine aus dem INTRANET je Bereich | Meilenstein 0.7.0 |
 
-## 6. Verlauf
+## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
+
+Stufe: **BESCHLOSSEN 07.12.2026** (Markus, #131). Übernommen aus den GUI-Prototypen des INTRANET (DS13) und
+erweitert um den Betrieb auf einem DEV-Server. Die Regeln stehen hier vollständig; es gibt keine Verweise ins INTRANET.
+
+### 6.1 Ziel
+
+Alle Module sehen am Ende gleich aus. Jeder Baustein von `@eduksx/ui` hat **eine verbindliche Vorlage**.
+Verbesserungen werden am Baustein entwickelt, geprüft und freigegeben; danach werden alle Modulseiten angepasst, die
+ihn verwenden.
+
+### 6.2 Seite je Baustein
+
+Jede Baustein-Seite der App (Testseite, GUI-Tester, Prüfseiten) hat die Reiter:
+
+| Reiter | Inhalt |
+| --- | --- |
+| **Beispiele** | Beispiele in der Vorschau-Leiste (hell, dunkel, Kontrast, Theme, Ansichten, Geräte), Beispielcode, «Zum Prüfen» |
+| **Versionen & Status** | verbindliche und offene Version, je Version Änderungen, Issues und Verlauf (Datum, Person, Status, Bemerkung) |
+| **Überarbeitung** | nach einer Freigabe die Modulseiten, die angepasst werden müssen, mit Abhaken |
+| **Verwendet in** | Modulseiten, die den Baustein heute verwenden, unabhängig von einer Freigabe (#134) |
+| **Wünsche** | Verbesserungswünsche mit Text, Person, Datum und Version, in die sie eingeflossen sind |
+
+Die Übersicht «Freigaben & Status» im Hauptmenü zeigt je Baustein verbindliche Version, Version in Arbeit, offene
+Überarbeitungen und offene Wünsche.
+
+### 6.3 Status und Versionen
+
+| Status | Bedeutung |
+| --- | --- |
+| Entwicklung | Baustein wird gebaut oder geändert |
+| Prüfung | Beispiele, Barrierefreiheit, Farben werden kontrolliert (GUI-Tester, Beta-Test) |
+| Freigegeben | verbindliche Vorlage |
+| Abgelöst | früher freigegeben, durch eine neuere Freigabe ersetzt |
+
+- Versionsnummer **SemVer je Baustein**: Korrektur x.x.+1, Erweiterung x.+1.0, grundlegend neu +1.0.0. Sie ist
+  unabhängig von der Paketversion von `@eduksx/ui`.
+- Es ist immer **höchstens eine Version offen** (Entwicklung oder Prüfung). Eine neue Version gibt es erst nach der
+  Freigabe der offenen.
+- Die Prüfung kann **zurück an die Entwicklung** gehen; die Bemerkung ist dann Pflicht.
+- Jeder Schritt hält Datum, Person und Bemerkung im Verlauf fest.
+- Bis zur nächsten Freigabe bleibt die zuletzt freigegebene Version verbindlich; bei einer Freigabe wird die vorherige
+  «abgelöst».
+- Ausgangslage eines Bausteins ohne Eintrag: Version 1.0.0 in Entwicklung (der bestehende Baustein).
+
+### 6.4 Nach einer Freigabe
+
+Alle Modulseiten aus «Verwendet in» werden als **«zu überarbeiten»** vorgemerkt. Jede Seite wird geprüft, an die
+Vorlage angepasst und abgehakt (Datum, Person). Eine neue Freigabe ersetzt die Liste der vorherigen. Die Anpassung im
+Modul läuft über ein Issue im Modul-Repo.
+
+### 6.5 Wünsche
+
+Wünsche werden beim Baustein erfasst (Text, Person, Datum) und sind «offen». Beim Anlegen der nächsten Version werden
+die gewählten Wünsche ihr zugeordnet («in v1.1.0»). So bleibt nachvollziehbar, woher eine Änderung kommt. Ein Wunsch
+ist kein Entwicklungsauftrag.
+
+### 6.6 Speicher und Abgleich
+
+| Ort | Rolle |
+| --- | --- |
+| **SQLite-Datei** des Servers der App (lokal `gui-tester/daten/`, auf DEV im Volume) | führender Arbeitsstand: Knöpfe für Version, Prüfung, Freigabe, Wünsche, Überarbeitung |
+| **`site/src/stand.json`** im Repo | Ausgangslage und freigegebener Stand; GitHub Pages und Module lesen nur diesen |
+
+- Ohne Server (GitHub Pages) zeigt die App den Stand aus `stand.json`, ohne Knöpfe.
+- GitHub kann die Datenbank auf dem DEV-Server nicht lesen: Der Server schickt den Stand. Bei einer Freigabe (und
+  per Knopf «Stand nach GitHub») schreibt er `stand.json` und öffnet einen PR (#133). Der Merge ist der Nachweis.
+- Ein leerer Server übernimmt beim ersten Start die Ausgangslage aus `stand.json`.
+- Das GitHub-Token liegt nur auf dem DEV-Server, fein eingeschränkt auf dieses Repo, nie im Repo oder im Chat.
+
+### 6.7 Betrieb auf DEV
+
+- Ein Docker-Abbild mit App und Server, auf einem **eigenen DEV-Server**, ausgerollt von Markus (`deploy-dev.ps1`,
+  #135). Nie auf PROD oder TEST; der Server startet nur lokal oder mit einem Host, der «dev» im Namen trägt.
+- Die ganze App liegt auf DEV hinter einer Anmeldung. Schreiben (Knöpfe) nur mit Anfragen derselben Herkunft.
+- Datenbank und Berichte liegen im Volume und werden täglich gesichert.
+
+### 6.8 Rollen und Benachrichtigungen
+
+Heute eine Person (Markus) in allen Rollen. Das INTRANET unterschied Entwicklung (Version anlegen, zur Prüfung geben,
+Überarbeitung abhaken), Prüfende (zurück an Entwicklung, freigeben) und alle Nutzenden (Wünsche); die auslösende
+Person erhielt keine Meldung. Benachrichtigungen ersetzt bei EduKSX GitHub (PR und Issues). Rollen kommen erst dazu,
+wenn mehrere Personen prüfen (**OFFEN**).
+
+## 7. Verlauf
 
 - 2026-11-22: Konzept angelegt, Bausteine umgesetzt (PR #34 gemergt); B1–B4 von Markus mit dem Merge bestätigt.
 - 2026-12-06: 2.8 Kleinzahl in Statistiken (`StatCount`, B5, DS17), Vorschlag Registry U33 (#73).
+- 2026-12-07: §6 Lebenszyklus der Bausteine (GUI-Prototypen live auf DEV, DS25, #131).

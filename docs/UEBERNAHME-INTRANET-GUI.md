@@ -63,6 +63,10 @@ Standorts) ausprobieren, ohne den Code zu ändern.
 
 ## 3. GUI-Prototypen (GUI-Tester)
 
+> **BESCHLOSSEN 07.12.2026 (DS25, #131):** Diese Regeln gelten jetzt als `KONZEPT-BAUSTEINE.md` §6, ergänzt um
+> Speicher (SQLite auf DEV, Abgleich zu GitHub), Reiter «Verwendet in» und Betrieb auf dem eigenen DEV-Server.
+> Massgeblich ist §6; dieser Abschnitt bleibt als Quelle.
+
 **Ziel:** Die Anwendung sieht am Ende einheitlich aus. Jeder Baustein der Oberfläche (Menü, Tabelle, Dropdown,
 Button …) hat **eine verbindliche Vorlage**. Verbesserungen werden am Baustein entwickelt, geprüft und freigegeben;
 danach werden alle Seiten angepasst, die ihn verwenden.

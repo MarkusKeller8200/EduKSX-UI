@@ -8,6 +8,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **GUI-Prototypen mit Speicher** (#131, #132, DS25, KONZEPT-BAUSTEINE §6): Der Server der App speichert Versionen,
+  Status, Wünsche und Überarbeitungen je Baustein in SQLite (`gui-tester/daten/prototypen.sqlite`, auf DEV
+  `/data/prototypen.sqlite`). In den Reitern «Versionen & Status», «Überarbeitung» und «Wünsche» gibt es Knöpfe: neue
+  Version (Korrektur/Erweiterung/grundlegend neu, Wünsche übernehmen), zur Prüfung, zurück an Entwicklung (Bemerkung
+  Pflicht), freigeben (vorherige wird «abgelöst»), Wunsch erfassen, Überarbeitung abhaken. Ausgangslage und
+  freigegebener Stand neu in `site/src/stand.json`; ohne Server (GitHub Pages) nur Anzeige. Braucht **Node 22.13**.
 - **Test-UI für EduKSX-Core, erster Baustein E-Mail-Versand** (#129, Core #85, #88–#92): gemeinsames Formular
   `MailConnections` (Liste mit Standard und aktiv/inaktiv, SMTP, Microsoft 365 über Graph, Google Workspace über die
   Gmail-API, Vorlagen, Signatur, Antwortadresse, Testmail; Zugangsdaten nur «gesetzt», leer = behalten) und Client

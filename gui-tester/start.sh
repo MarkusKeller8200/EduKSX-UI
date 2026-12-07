@@ -14,8 +14,8 @@ while [ $# -gt 0 ]; do
     *) echo "Unbekannt: $1"; exit 2 ;;
   esac; shift
 done
-command -v node >/dev/null || { echo "Node.js fehlt (20 oder neuer)."; exit 1; }
-[ "$(node -p "process.versions.node.split('.')[0]")" -ge 20 ] || { echo "Node.js 20 oder neuer nötig."; exit 1; }
+command -v node >/dev/null || { echo "Node.js fehlt (22.13 oder neuer)."; exit 1; }
+node -e "const [a,b]=process.versions.node.split('.').map(Number); process.exit(a>22||(a===22&&b>=13)?0:1)" || { echo "Node.js 22.13 oder neuer nötig (GUI-Prototypen, SQLite)."; exit 1; }
 cd "$REPO"
 # Stand = Commit + lokale Änderungen an Quellen; weicht er vom letzten Bau ab, wird neu gebaut (#97).
 STAND="$(git rev-parse HEAD 2>/dev/null || true)
@@ -41,4 +41,4 @@ fi
 echo "Stand: Branch $(git -C "$REPO" branch --show-current), Commit $(git -C "$REPO" rev-parse --short HEAD)"
 echo "Testseite mit Hauptmenü: $URL  (GUI-Tester: ${URL}#/gui-tester)"
 echo "GUI-Tester läuft auf $URL – beenden mit Ctrl+C"
-exec node server.mjs
+exec node --disable-warning=ExperimentalWarning server.mjs

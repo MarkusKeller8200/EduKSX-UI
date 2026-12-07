@@ -30,6 +30,14 @@ macOS/Linux: `./start.sh` (gleiche Optionen: `--neu-bauen`, `--port`, `--ohne-br
 
 Danach `http://127.0.0.1:4180/` (Hauptmenü) – nur auf dem eigenen Rechner erreichbar.
 
+## GUI-Prototypen (#132)
+
+Der Server speichert Versionen, Status, Wünsche und Überarbeitungen der Bausteine in SQLite (`node:sqlite`, daher
+**Node 22.13 oder neuer**). Datei: `GUI_PROTOTYP_DB` (Vorgabe `gui-tester/daten/prototypen.sqlite`, nicht im Repo;
+im Docker-Abbild `/data/prototypen.sqlite`). Ein leerer Speicher übernimmt `site/src/stand.json`. Person im Verlauf:
+`GUI_PROTOTYP_PERSON` (Vorgabe «Markus Keller»). Schreiben nur per JSON von derselben Herkunft. Regeln:
+`docs/KONZEPT-BAUSTEINE.md` §6.
+
 ## Test-UI für EduKSX-Core (#129)
 
 Lokal leitet der Server `/core/…` an den Testhost von EduKSX-Core weiter (Vorgabe `http://127.0.0.1:8000`, ändern mit

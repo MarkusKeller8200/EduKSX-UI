@@ -70,6 +70,7 @@ GUI-Richtlinie (Designsystem) für die Produktsuite EduKSX, Paket `@eduksx/ui`.
 
 ### 4. Stand
 
+- **07.12.2026 abends:** GUI-Prototypen live (DS25): Meilenstein 0.6.0 #131–#135 (Konzept, SQLite, Abgleich GitHub, Verwendet in, Docker auf eigenem DEV-Server), 0.7.0 #136–#139 (alle 41 Bausteine aus dem INTRANET). #131/#132 im PR.
 - **07.12.2026:** Arbeitsfläche `Workspace` (#111) im PR, danach Beta-Test durch Markus (Testseite «Workspace (Arbeitsfläche)»).
 - Releases veröffentlicht: 0.1.0, 0.2.0, 0.2.1, 0.3.0; 0.5.0 (ohne npm-Paket), 0.5.1 mit Paket am Release. Meilenstein 0.4.0 ohne
   eigenes Release geschlossen (Entscheid Markus 06.12.2026), Inhalt geht in 0.5.0 auf.

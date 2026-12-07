@@ -24,9 +24,10 @@ function Ausfuehren([string]$Befehl, [string[]]$Argumente) {
 
 Schritt 'Node.js prüfen'
 $node = Get-Command node -ErrorAction SilentlyContinue
-if (-not $node) { throw 'Node.js fehlt. Bitte Node.js 20 oder neuer installieren (https://nodejs.org).' }
-$version = [int]((node -p "process.versions.node.split('.')[0]"))
-if ($version -lt 20) { throw "Node.js $version ist zu alt, nötig ist 20 oder neuer." }
+if (-not $node) { throw 'Node.js fehlt. Bitte Node.js 22.13 oder neuer installieren (https://nodejs.org).' }
+# GUI-Prototypen (#132) speichern in SQLite (node:sqlite): ab Node 22.13 ohne Schalter
+$nodeVersion = [version](node -p "process.versions.node")
+if ($nodeVersion -lt [version]'22.13.0') { throw "Node.js $nodeVersion ist zu alt, nötig ist 22.13 oder neuer (für die GUI-Prototypen)." }
 
 Push-Location $Repo
 try {
@@ -60,7 +61,7 @@ try {
     $zweig = (& git branch --show-current 2>$null)
     Schritt "Stand: Branch $zweig, Commit $((& git rev-parse --short HEAD 2>$null))"
     Schritt "Testseite mit Hauptmenü: $Adresse  (GUI-Tester: ${Adresse}#/gui-tester) – beenden mit Ctrl+C"
-    node server.mjs
+    node --disable-warning=ExperimentalWarning server.mjs
 }
 finally {
     Pop-Location

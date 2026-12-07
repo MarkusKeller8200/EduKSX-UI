@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react';
-import { buttonClasses } from '../../../../src/components/button';
+import { useState, type ReactNode } from 'react';
+import { Alert } from '../../../../src/components/alert';
+import { Button, buttonClasses } from '../../../../src/components/button';
+import { Checkbox, Field, NativeSelect, Textarea } from '../../../../src/components/field';
 import { useEntry } from '../../entry-context';
 import { Tabs } from '../../tabs';
 import { Block, IssueLinks, REPO, Table } from '../../ui';
-import { stand, VERSION_STATUS_LABELS, type VersionStatus } from '../../versionen';
+import { stand, usePrototypen, VERSION_STATUS_LABELS, type Schrittart, type VersionStatus } from '../../versionen';
 
 /** Status einer Version mit Text (nie nur Farbe). */
 export function VersionBadge({ status }: { status: VersionStatus }) {
@@ -14,9 +16,140 @@ export function VersionBadge({ status }: { status: VersionStatus }) {
 export const wunschUrl = (title: string) => `${REPO}/issues/new?template=idee.yml&title=${encodeURIComponent(`Idee: Wunsch ${title} – `)}`;
 export const wuenscheUrl = (title: string) => `${REPO}/issues?q=${encodeURIComponent(`is:issue label:idee "Wunsch ${title}"`)}`;
 
+/** Fehler eines Schritts als Hinweisbox; Erfolg als kurze Meldung (Bildschirmleser über `announce`). */
+function useSchritt() {
+    const { daten, ausfuehren } = usePrototypen();
+    const [fehler, setFehler] = useState<string | null>(null);
+    const [meldung, setMeldung] = useState<string | null>(null);
+    const [laeuft, setLaeuft] = useState(false);
+    const los = async (id: string, art: Schrittart, body: Record<string, unknown>, erfolg: string) => {
+        setLaeuft(true);
+        setFehler(null);
+        setMeldung(null);
+        try {
+            await ausfuehren(id, art, body);
+            setMeldung(erfolg);
+            return true;
+        } catch (e) {
+            setFehler(e instanceof Error ? e.message : String(e));
+            return false;
+        } finally {
+            setLaeuft(false);
+        }
+    };
+    const rueckmeldung = (
+        <>
+            {fehler && (
+                <Alert variant="destructive" announce>
+                    {fehler}
+                </Alert>
+            )}
+            {meldung && (
+                <Alert variant="success" announce onDismiss={() => setMeldung(null)}>
+                    {meldung}
+                </Alert>
+            )}
+        </>
+    );
+    return { daten, los, laeuft, rueckmeldung };
+}
+
+const NUR_ANSEHEN = 'Nur zum Ansehen (freigegebener Stand aus dem Repo). Ändern lokal mit «.\\start.ps1» oder auf dem DEV-Server.';
+
+/** Schritte der offenen Version bzw. neue Version anlegen (KONZEPT-BAUSTEINE 6.3). */
+function VersionSchritte({ id }: { id: string }) {
+    const { daten, los, laeuft, rueckmeldung } = useSchritt();
+    const s = stand(id, daten);
+    const [bemerkung, setBemerkung] = useState('');
+    const [art, setArt] = useState('korrektur');
+    const [aenderungen, setAenderungen] = useState('');
+    const [gewaehlt, setGewaehlt] = useState<string[]>([]);
+    const [fehlt, setFehlt] = useState<string | null>(null);
+    if (!daten.schreiben) return <p className="text-sm text-muted-foreground">{NUR_ANSEHEN}</p>;
+    const offeneWuensche = s.wuensche.filter((w) => !w.version);
+    const schritt = async (aktion: 'pruefen' | 'zurueck' | 'freigeben', text: string) => {
+        if (aktion === 'zurueck' && !bemerkung.trim()) return setFehlt('Bemerkung angeben: Was muss die Entwicklung ändern?');
+        setFehlt(null);
+        if (await los(id, 'status', { aktion, bemerkung }, text)) setBemerkung('');
+    };
+    return (
+        <div className="max-w-prose space-y-4 rounded-lg border border-border p-4">
+            {s.offen ? (
+                <>
+                    <h3 className="typo-h3">
+                        v{s.offen.version} · {VERSION_STATUS_LABELS[s.offen.status]}
+                    </h3>
+                    <Field label="Bemerkung" hint={s.offen.status === 'pruefung' ? 'Pflicht bei «Zurück an Entwicklung».' : 'Optional.'} error={fehlt ?? undefined}>
+                        <Textarea value={bemerkung} onChange={(e) => setBemerkung(e.target.value)} maxLength={1000} />
+                    </Field>
+                    <div className="flex flex-wrap gap-2">
+                        {s.offen.status === 'entwicklung' && (
+                            <Button loading={laeuft} onClick={() => schritt('pruefen', `v${s.offen!.version} ist in Prüfung.`)}>
+                                Zur Prüfung geben
+                            </Button>
+                        )}
+                        {s.offen.status === 'pruefung' && (
+                            <>
+                                <Button loading={laeuft} onClick={() => schritt('freigeben', `v${s.offen!.version} ist freigegeben und verbindlich.`)}>
+                                    Freigeben
+                                </Button>
+                                <Button variant="outline" loading={laeuft} onClick={() => schritt('zurueck', `v${s.offen!.version} ist zurück in der Entwicklung.`)}>
+                                    Zurück an Entwicklung
+                                </Button>
+                            </>
+                        )}
+                    </div>
+                </>
+            ) : (
+                <form
+                    className="space-y-4"
+                    onSubmit={async (e) => {
+                        e.preventDefault();
+                        if (!aenderungen.trim()) return setFehlt('Beschreiben, was sich ändert.');
+                        setFehlt(null);
+                        if (await los(id, 'version', { art, aenderungen, wuensche: gewaehlt }, 'Neue Version angelegt (Entwicklung).')) {
+                            setAenderungen('');
+                            setGewaehlt([]);
+                        }
+                    }}
+                >
+                    <h3 className="typo-h3">Neue Version</h3>
+                    <Field label="Art der Änderung" required>
+                        <NativeSelect value={art} onChange={(e) => setArt(e.target.value)}>
+                            <option value="korrektur">Korrektur (x.x.+1)</option>
+                            <option value="erweiterung">Erweiterung (x.+1.0)</option>
+                            <option value="neu">Grundlegend neu (+1.0.0)</option>
+                        </NativeSelect>
+                    </Field>
+                    <Field label="Was ändert sich?" required error={fehlt ?? undefined}>
+                        <Textarea value={aenderungen} onChange={(e) => setAenderungen(e.target.value)} maxLength={1000} />
+                    </Field>
+                    {offeneWuensche.length > 0 && (
+                        <fieldset className="space-y-2">
+                            <legend className="text-sm font-medium">Offene Wünsche übernehmen</legend>
+                            {offeneWuensche.map((w) => (
+                                <Checkbox
+                                    key={w.id}
+                                    label={w.text}
+                                    checked={gewaehlt.includes(w.id)}
+                                    onChange={(e) => setGewaehlt((g) => (e.target.checked ? [...g, w.id] : g.filter((x) => x !== w.id)))}
+                                />
+                            ))}
+                        </fieldset>
+                    )}
+                    <Button type="submit" loading={laeuft}>
+                        Version anlegen
+                    </Button>
+                </form>
+            )}
+            {rueckmeldung}
+        </div>
+    );
+}
+
 function Versionen({ id }: { id: string }) {
-    const s = stand(id);
-    if (s.versionen.length === 0) return <p>Noch keine Versionen erfasst.</p>;
+    const { daten } = usePrototypen();
+    const s = stand(id, daten);
     return (
         <div className="space-y-6">
             <dl className="grid max-w-prose grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
@@ -25,21 +158,30 @@ function Versionen({ id }: { id: string }) {
                 <dt className="text-muted-foreground">Offen</dt>
                 <dd>{s.offen ? `v${s.offen.version} (${VERSION_STATUS_LABELS[s.offen.status]})` : '–'}</dd>
             </dl>
-            {s.versionen.map((v) => (
+            <VersionSchritte id={id} />
+            {[...s.versionen].reverse().map((v) => (
                 <div key={v.version} className="space-y-2">
                     <p className="flex flex-wrap items-center gap-2 font-semibold">
                         v{v.version} <VersionBadge status={v.status} /> <IssueLinks issues={v.issues} />
                     </p>
-                    <Table head={['Datum', 'Person', 'Status', 'Bemerkung']} caption={`Verlauf v${v.version}`}>
-                        {v.verlauf.map((st, i) => (
-                            <tr key={i}>
-                                <td className="whitespace-nowrap tabular-nums">{st.datum}</td>
-                                <td className="whitespace-nowrap">{st.person}</td>
-                                <td><VersionBadge status={st.status} /></td>
-                                <td className="min-w-48">{st.bemerkung}</td>
-                            </tr>
-                        ))}
-                    </Table>
+                    {v.aenderungen && <p className="max-w-prose text-sm">{v.aenderungen}</p>}
+                    {s.wuensche.some((w) => w.version === v.version) && (
+                        <p className="max-w-prose text-sm text-muted-foreground">
+                            Aus Wünschen: {s.wuensche.filter((w) => w.version === v.version).map((w) => w.text).join(' · ')}
+                        </p>
+                    )}
+                    {v.verlauf.length > 0 && (
+                        <Table head={['Datum', 'Person', 'Status', 'Bemerkung']} caption={`Verlauf v${v.version}`}>
+                            {v.verlauf.map((st, i) => (
+                                <tr key={i}>
+                                    <td className="whitespace-nowrap tabular-nums">{st.datum}</td>
+                                    <td className="whitespace-nowrap">{st.person}</td>
+                                    <td><VersionBadge status={st.status} /></td>
+                                    <td className="min-w-48">{st.bemerkung}</td>
+                                </tr>
+                            ))}
+                        </Table>
+                    )}
                 </div>
             ))}
             <p className="max-w-prose text-sm text-muted-foreground">
@@ -51,7 +193,8 @@ function Versionen({ id }: { id: string }) {
 }
 
 function Ueberarbeitung({ id }: { id: string }) {
-    const { ueberarbeiten, verbindlich } = stand(id);
+    const { daten, los, laeuft, rueckmeldung } = useSchritt();
+    const { ueberarbeiten, verbindlich } = stand(id, daten);
     return (
         <div className="space-y-4">
             <p className="max-w-prose">
@@ -63,35 +206,87 @@ function Ueberarbeitung({ id }: { id: string }) {
                     {verbindlich ? 'Keine offenen Überarbeitungen.' : 'Noch keine Freigabe – nichts vorgemerkt.'}
                 </p>
             ) : (
-                <Table head={['Modul', 'Seite', 'Stand']} caption="Zu überarbeiten">
+                <Table head={['Modul', 'Seite', 'Version', 'Stand']} caption="Zu überarbeiten">
                     {ueberarbeiten.map((u) => (
                         <tr key={`${u.modul}-${u.seite}`}>
                             <td>{u.modul}</td>
-                            <td>{u.seite}</td>
-                            <td>{u.erledigt ? 'erledigt' : 'offen'}</td>
+                            <td className="break-all">{u.seite}</td>
+                            <td className="whitespace-nowrap">{u.version ? `v${u.version}` : '–'}</td>
+                            <td>
+                                {daten.schreiben ? (
+                                    <Checkbox
+                                        label={u.erledigt ? `erledigt${u.erledigtAm ? ` ${u.erledigtAm}` : ''}` : 'offen'}
+                                        aria-label={`${u.modul} ${u.seite} überarbeitet`}
+                                        checked={u.erledigt}
+                                        disabled={laeuft}
+                                        onChange={(e) => los(id, 'ueberarbeitung', { modul: u.modul, seite: u.seite, erledigt: e.target.checked }, e.target.checked ? 'Als erledigt abgehakt.' : 'Wieder offen.')}
+                                    />
+                                ) : u.erledigt ? (
+                                    `erledigt${u.erledigtAm ? ` ${u.erledigtAm}` : ''}`
+                                ) : (
+                                    'offen'
+                                )}
+                            </td>
                         </tr>
                     ))}
                 </Table>
             )}
+            {rueckmeldung}
         </div>
     );
 }
 
-function Wuensche({ title }: { title: string }) {
+function Wuensche({ id, title }: { id: string; title: string }) {
+    const { daten, los, laeuft, rueckmeldung } = useSchritt();
+    const { wuensche } = stand(id, daten);
+    const [text, setText] = useState('');
+    const [fehlt, setFehlt] = useState<string | null>(null);
     return (
         <div className="space-y-4">
             <p className="max-w-prose">
-                Wünsche zum Baustein werden als Idee in GitHub erfasst (Text, Person und Datum hält GitHub fest) und beim Anlegen der
-                nächsten Version übernommen («in v1.1.0»). Eine Idee ist kein Entwicklungsauftrag.
+                Wünsche zum Baustein werden hier erfasst (Text, Person, Datum) und beim Anlegen der nächsten Version übernommen
+                («in v1.1.0»). Ein Wunsch ist kein Entwicklungsauftrag.
             </p>
-            <div className="flex flex-wrap gap-2">
-                <a className={buttonClasses()} href={wunschUrl(title)}>
-                    Wunsch erfassen
-                </a>
-                <a className="inline-flex items-center px-2 text-sm text-link underline" href={wuenscheUrl(title)}>
-                    Wünsche zu {title} anzeigen
-                </a>
-            </div>
+            {wuensche.length === 0 ? (
+                <p className="text-sm text-muted-foreground">Noch keine Wünsche.</p>
+            ) : (
+                <Table head={['Datum', 'Person', 'Wunsch', 'Stand']} caption={`Wünsche zu ${title}`}>
+                    {wuensche.map((w) => (
+                        <tr key={w.id}>
+                            <td className="whitespace-nowrap tabular-nums">{w.datum}</td>
+                            <td className="whitespace-nowrap">{w.person}</td>
+                            <td className="min-w-48">{w.text}</td>
+                            <td className="whitespace-nowrap">{w.version ? `in v${w.version}` : 'offen'}</td>
+                        </tr>
+                    ))}
+                </Table>
+            )}
+            {daten.schreiben ? (
+                <form
+                    className="max-w-prose space-y-3"
+                    onSubmit={async (e) => {
+                        e.preventDefault();
+                        if (!text.trim()) return setFehlt('Wunsch beschreiben.');
+                        setFehlt(null);
+                        if (await los(id, 'wunsch', { text }, 'Wunsch erfasst.')) setText('');
+                    }}
+                >
+                    <Field label="Neuer Wunsch" error={fehlt ?? undefined}>
+                        <Textarea value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} />
+                    </Field>
+                    <Button type="submit" loading={laeuft}>
+                        Wunsch erfassen
+                    </Button>
+                </form>
+            ) : (
+                <div className="flex flex-wrap items-center gap-2">
+                    <a className={buttonClasses({ variant: 'outline' })} href={wunschUrl(title)}>
+                        Wunsch als Idee in GitHub erfassen
+                    </a>
+                    <span className="text-sm text-muted-foreground">{NUR_ANSEHEN}</span>
+                </div>
+            )}
+            {rueckmeldung}
         </div>
     );
 }
@@ -128,7 +323,7 @@ export function BausteinSeite({ beispiele, code, pruefen }: { beispiele: ReactNo
                 { id: 'beispiele', title: 'Beispiele', content: beispielTeil },
                 { id: 'versionen', title: 'Versionen & Status', content: <Versionen id={id} /> },
                 { id: 'ueberarbeitung', title: 'Überarbeitung', content: <Ueberarbeitung id={id} /> },
-                { id: 'wuensche', title: 'Wünsche', content: <Wuensche title={title} /> },
+                { id: 'wuensche', title: 'Wünsche', content: <Wuensche id={id} title={title} /> },
             ]}
         />
     );

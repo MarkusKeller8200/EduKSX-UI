@@ -16,8 +16,9 @@ RUN npm ci --omit=dev --no-audit --no-fund
 ENV GUI_TESTER_ENV=dev \
     GUI_TESTER_PORT=4180 \
     GUI_TESTER_BIND=0.0.0.0 \
-    GUI_TESTER_BERICHTE=/data/berichte
+    GUI_TESTER_BERICHTE=/data/berichte \
+    GUI_PROTOTYP_DB=/data/prototypen.sqlite
 RUN mkdir -p /data/berichte && chown -R pwuser /data
 USER pwuser
 EXPOSE 4180
-CMD ["node", "server.mjs"]
+CMD ["node", "--disable-warning=ExperimentalWarning", "server.mjs"]

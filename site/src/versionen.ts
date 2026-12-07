@@ -1,12 +1,15 @@
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
+import { api } from './lokal';
+import START from './stand.json';
+
 /**
- * GUI-Tester (DS13, #44): Versionen, Status, Überarbeitungen und Wünsche je Baustein. Regeln aus dem INTRANET
- * (docs/UEBERNAHME-INTRANET-GUI.md §3): Status Entwicklung → Prüfung → Freigegeben, SemVer je Baustein (Korrektur
- * x.x.+1, Erweiterung x.+1.0, grundlegend neu +1.0.0), höchstens eine offene Version; bis zur nächsten Freigabe bleibt die
- * zuletzt freigegebene verbindlich, ältere gelten als «abgelöst». Jeder Schritt mit Datum, Person und Bemerkung.
+ * GUI-Prototypen (DS13, DS25, KONZEPT-BAUSTEINE §6): Versionen, Status, Überarbeitungen und Wünsche je Baustein.
+ * Status Entwicklung → Prüfung → Freigegeben, SemVer je Baustein (Korrektur x.x.+1, Erweiterung x.+1.0, grundlegend neu
+ * +1.0.0), höchstens eine offene Version; bis zur nächsten Freigabe bleibt die zuletzt freigegebene verbindlich, ältere
+ * gelten als «abgelöst». Jeder Schritt mit Datum, Person und Bemerkung.
  *
- * Gepflegt wird hier im Code (Pull Request = Nachweis). Wünsche sind GitHub-Issues mit Label «idee» und dem
- * Baustein im Titel; nach einer Freigabe stehen die Seiten der Module, die nachgezogen werden müssen, unter
- * `ueberarbeiten`.
+ * Arbeitsstand: SQLite im Server der App (lokal und DEV, `/api/prototypen`, #132). Ohne Server (GitHub Pages) gilt der
+ * freigegebene Stand aus `stand.json` im Repo, nur zum Ansehen.
  */
 export type VersionStatus = 'entwicklung' | 'pruefung' | 'freigegeben' | 'abgeloest';
 
@@ -18,47 +21,80 @@ export const VERSION_STATUS_LABELS: Record<VersionStatus, string> = {
 };
 
 export type Schritt = { datum: string; person: string; status: VersionStatus; bemerkung: string };
-export type Version = { version: string; status: VersionStatus; issues: number[]; verlauf: Schritt[]; wuensche?: number[] };
-export type Ueberarbeitung = { modul: string; seite: string; erledigt: boolean };
-export type BausteinStand = { versionen: Version[]; ueberarbeiten?: Ueberarbeitung[] };
+export type Version = { version: string; status: VersionStatus; aenderungen?: string; issues: number[]; verlauf: Schritt[] };
+export type Wunsch = { id: string; text: string; person: string; datum: string; /** Version, in die der Wunsch eingeflossen ist */ version?: string };
+export type Ueberarbeitung = { modul: string; seite: string; version?: string; erledigt: boolean; erledigtAm?: string; erledigtVon?: string };
+export type BausteinStand = { versionen: Version[]; wuensche?: Wunsch[]; ueberarbeiten?: Ueberarbeitung[] };
+export type Verwendung = { modul: string; seite: string };
 
-const start = (issues: number[], bemerkung: string): BausteinStand => ({
-    versionen: [
-        {
-            version: '1.0.0',
-            status: 'pruefung',
-            issues,
-            verlauf: [
-                { datum: '22.11.2026', person: 'Markus Keller', status: 'entwicklung', bemerkung },
-                { datum: '22.11.2026', person: 'Markus Keller', status: 'pruefung', bemerkung: 'Zur Prüfung auf der Testseite (Beta-Test).' },
-            ],
-        },
-    ],
-});
-
-/** Stand je Baustein-Seite (Schlüssel = id im Inhaltsverzeichnis). */
-export const BAUSTEIN_STAND: Record<string, BausteinStand> = {
-    'brand-wordmark': start([5], 'Wortmarke als Text mit Farbsegmenten nach CI.'),
-    'eduksx-icon': start([31, 30], 'Icon-Set im Code, Farben über Markentokens.'),
-    'app-header': start([6], 'Gemeinsame Kopfzeile mit Modulwechsel.'),
-    'module-switcher': start([6, 12], 'Modulwechsel als Disclosure; schliesst bei Fokusverlust.'),
-    'history-list': start([7, 13], 'Ansicht «Verlauf» nach DB A7, mit vorher/nachher für Bildschirmleser.'),
-    button: start([27], 'Varianten und Grössen wie shadcn/ui, Zustände über Tokens.'),
-    tooltip: start([27], 'Tooltip nach WCAG 1.4.13.'),
-    formularfelder: start([27], 'Field mit Beschriftung, Hinweis und Fehler.'),
-    tabelle: start([27], 'Einfache Tabelle mit Sortierknopf.'),
-    dialog: start([27], 'Dialog und Rückfrage auf dem nativen <dialog>.'),
-    hinweisbox: start([27, 11], 'Hinweisbox Info, Erfolg, Warnung, Fehler.'),
+export type ProtoDaten = {
+    /** true: Server mit Speicher erreichbar (lokal, DEV) – Knöpfe sichtbar */
+    schreiben: boolean;
+    person?: string;
+    stand: Record<string, BausteinStand>;
+    verwendung: Record<string, Verwendung[]>;
 };
 
-/** Verbindliche Version (zuletzt freigegeben) und offene Version (in Entwicklung oder Prüfung). */
-export function stand(id: string): { verbindlich?: Version; offen?: Version; versionen: Version[]; ueberarbeiten: Ueberarbeitung[] } {
-    const s = BAUSTEIN_STAND[id];
-    if (!s) return { versionen: [], ueberarbeiten: [] };
+const STATISCH: ProtoDaten = { schreiben: false, stand: START as unknown as Record<string, BausteinStand>, verwendung: {} };
+
+/** Ausgangslage eines Bausteins ohne Eintrag: 1.0.0 in Entwicklung (der bestehende Baustein). */
+export const AUSGANGSLAGE: BausteinStand = {
+    versionen: [{ version: '1.0.0', status: 'entwicklung', aenderungen: 'Ausgangslage: bestehender Baustein.', issues: [], verlauf: [] }],
+};
+
+/** Verbindliche Version (zuletzt freigegeben), offene Version (Entwicklung oder Prüfung), Listen. */
+export function stand(id: string, daten: ProtoDaten = STATISCH) {
+    const s = daten.stand[id] ?? AUSGANGSLAGE;
     return {
-        verbindlich: s.versionen.find((v) => v.status === 'freigegeben'),
+        verbindlich: [...s.versionen].reverse().find((v) => v.status === 'freigegeben'),
         offen: s.versionen.find((v) => v.status === 'entwicklung' || v.status === 'pruefung'),
         versionen: s.versionen,
         ueberarbeiten: s.ueberarbeiten ?? [],
+        wuensche: s.wuensche ?? [],
+        verwendung: daten.verwendung[id] ?? [],
     };
+}
+
+/* Gemeinsamer Stand für alle Seiten: einmal laden, nach jedem Schritt ersetzen. */
+let aktuell: ProtoDaten = STATISCH;
+let geladen = false;
+const hoerer = new Set<() => void>();
+function setzen(d: ProtoDaten) {
+    aktuell = d;
+    hoerer.forEach((h) => h());
+}
+function abonnieren(h: () => void) {
+    hoerer.add(h);
+    return () => hoerer.delete(h);
+}
+async function laden() {
+    if (geladen) return;
+    geladen = true;
+    try {
+        const d = await api<ProtoDaten>('/api/prototypen');
+        if (d && d.stand) setzen({ ...d, schreiben: Boolean(d.schreiben), verwendung: d.verwendung ?? {} });
+    } catch {
+        /* kein Server (GitHub Pages): statischer Stand bleibt */
+    }
+}
+
+export type Schrittart = 'version' | 'status' | 'wunsch' | 'ueberarbeitung';
+
+/** Stand der GUI-Prototypen und Schritte (nur mit Server). Fehler wirft `ausfuehren` mit deutscher Meldung. */
+export function usePrototypen() {
+    const daten = useSyncExternalStore(abonnieren, () => aktuell, () => STATISCH);
+    useEffect(() => {
+        void laden();
+    }, []);
+    const ausfuehren = useCallback(async (id: string, art: Schrittart, body: Record<string, unknown>) => {
+        const r = await api<{ key: string; stand: BausteinStand }>(`/api/prototypen/${encodeURIComponent(id)}/${art}`, { method: 'POST', body: JSON.stringify(body) });
+        setzen({ ...aktuell, stand: { ...aktuell.stand, [r.key]: r.stand } });
+    }, []);
+    return { daten, ausfuehren };
+}
+
+/** Nur für Tests: Stand zurücksetzen. */
+export function _zuruecksetzen() {
+    aktuell = STATISCH;
+    geladen = false;
 }

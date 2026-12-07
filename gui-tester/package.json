@@ -6,7 +6,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node --disable-warning=ExperimentalWarning server.mjs",
     "browser": "playwright install chromium"
   },
   "dependencies": {
@@ -14,6 +14,6 @@
     "playwright": "1.65.2"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   }
 }

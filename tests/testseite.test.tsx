@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ENTRIES, GROUPS } from '../site/src/registry';
 import { App } from '../site/src/app';
+import { _zuruecksetzen } from '../site/src/versionen';
 
 // Testseite (#15): jede Seite des Inhaltsverzeichnisses lässt sich zeichnen, Ids sind eindeutig.
 describe('Testseite', () => {
@@ -44,7 +45,37 @@ describe('Testseite', () => {
         expect(screen.getByRole('tab', { name: 'Versionen & Status' })).toHaveAttribute('aria-selected', 'true');
         expect(screen.getByRole('tabpanel')).toHaveTextContent('v1.0.0');
         await user.keyboard('{End}');
-        expect(screen.getByRole('link', { name: 'Wunsch erfassen' })).toHaveAttribute('href', expect.stringContaining('template=idee.yml'));
+        expect(screen.getByRole('link', { name: 'Wunsch als Idee in GitHub erfassen' })).toHaveAttribute('href', expect.stringContaining('template=idee.yml'));
+        expect(screen.queryByRole('button', { name: 'Wunsch erfassen' })).not.toBeInTheDocument();
+    });
+
+    it('zeigt mit Server die Knöpfe der GUI-Prototypen und gibt eine Version frei (#132)', async () => {
+        _zuruecksetzen();
+        const stand = { versionen: [{ version: '1.0.0', status: 'pruefung', issues: [], verlauf: [] }], wuensche: [], ueberarbeiten: [] };
+        const freigegeben = { ...stand, versionen: [{ ...stand.versionen[0], status: 'freigegeben', verlauf: [{ datum: '07.12.2026', person: 'Markus Keller', status: 'freigegeben', bemerkung: 'passt' }] }] };
+        const aufrufe: { url: string; body?: string }[] = [];
+        const original = globalThis.fetch;
+        globalThis.fetch = vi.fn(async (url: RequestInfo | URL, opt?: RequestInit) => {
+            aufrufe.push({ url: String(url), body: opt?.body as string | undefined });
+            const daten = String(url) === '/api/prototypen' ? { schreiben: true, person: 'Markus Keller', stand: { button: stand }, verwendung: {} } : String(url).endsWith('/status') ? { key: 'button', stand: freigegeben } : {};
+            return new Response(JSON.stringify(daten), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }) as typeof fetch;
+        try {
+            const user = userEvent.setup();
+            window.location.hash = '/button';
+            render(<App />);
+            await user.click(screen.getByRole('tab', { name: 'Versionen & Status' }));
+            await user.type(await screen.findByRole('textbox', { name: 'Bemerkung' }), 'passt');
+            await user.click(screen.getByRole('button', { name: 'Freigeben' }));
+            expect(await screen.findByText('v1.0.0 ist freigegeben und verbindlich.')).toBeInTheDocument();
+            expect(aufrufe.find((a) => a.url === '/api/prototypen/button/status')?.body).toBe(JSON.stringify({ aktion: 'freigeben', bemerkung: 'passt' }));
+            expect(screen.getByRole('heading', { name: 'Neue Version' })).toBeInTheDocument();
+            await user.click(screen.getByRole('tab', { name: 'Wünsche' }));
+            expect(screen.getByRole('button', { name: 'Wunsch erfassen' })).toBeInTheDocument();
+        } finally {
+            globalThis.fetch = original;
+            _zuruecksetzen();
+        }
     });
 
     it('zeigt in der Übersicht Freigaben und Status aller Bausteine (#44)', () => {
