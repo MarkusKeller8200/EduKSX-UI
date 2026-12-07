@@ -4,6 +4,7 @@ import { Button } from '../../../../src/components/button';
 import { Checkbox } from '../../../../src/components/field';
 import { HoverCard } from '../../../../src/components/hover-card';
 import { Skeleton, SkeletonText, Spinner } from '../../../../src/components/loading';
+import { NewVersionBanner, fetchAppVersion, type AppVersion } from '../../../../src/components/new-version';
 import { Popover } from '../../../../src/components/popover';
 import { ToastProvider, useToast } from '../../../../src/components/toast';
 import { Example } from '../../ui';
@@ -39,6 +40,57 @@ import { Banner } from '@eduksx/ui';
 <Banner variant="success" title="Neue Version:" action={<Button size="sm" variant="outline">Ansehen</Button>} onDismiss={schliessen}>…</Banner>
 `}
             pruefen={['Über der Kopfzeile bzw. direkt darunter, ganze Breite', 'Höchstens ein Banner je Seite', 'Symbol und Text, Bildschirmleser hören die Art («Warnung:»)', 'Schliessen merkt sich das Modul (nicht bei jeder Seite neu)']}
+        />
+    );
+}
+
+/** Neue Version (#162): Banner mit erfundener Version; «Jetzt prüfen» zeigt die ausgerollte version.json. */
+export function NeueVersionSeite() {
+    const [offen, setOffen] = useState(true);
+    const [geprueft, setGeprueft] = useState<AppVersion | null | 'fehlt'>(null);
+    const pruefen = async () => setGeprueft((await fetchAppVersion()) ?? 'fehlt');
+    return (
+        <BausteinSeite
+            beispiele={
+                <Example label="Neue Version" className="space-y-3 p-0">
+                    {offen ? (
+                        <NewVersionBanner latest={{ version: '0.8.0', stage: 'beta', build: '1a2b3c4' }} onReload={() => window.location.reload()} onLater={() => setOffen(false)} />
+                    ) : (
+                        <div className="px-4 pt-3">
+                            <Button variant="link" onClick={() => setOffen(true)}>
+                                Banner wieder zeigen
+                            </Button>
+                        </div>
+                    )}
+                    <div className="flex flex-wrap items-center gap-3 px-4 pb-3 text-sm">
+                        <Button size="sm" variant="outline" onClick={pruefen}>
+                            Ausgerollte Version jetzt prüfen
+                        </Button>
+                        <span role="status">
+                            {geprueft === 'fehlt'
+                                ? 'Keine version.json gefunden (Entwicklungsserver).'
+                                : geprueft
+                                  ? `Ausgerollt: ${geprueft.version}${geprueft.stage ? `-${geprueft.stage}` : ''}${geprueft.build ? ` (${geprueft.build})` : ''}`
+                                  : ''}
+                        </span>
+                    </div>
+                </Example>
+            }
+            code={`
+import { NewVersionNotice } from '@eduksx/ui';
+
+// einmal ganz oben in die App, vor die Kopfzeile; version.json liegt neben index.html
+<NewVersionNotice current={{ version: '0.8.0', stage: 'beta', build: 'abc1234' }} />
+
+// version.json (beim Bauen erzeugt):  { "version": "0.8.0", "stage": "beta", "build": "abc1234" }
+`}
+            pruefen={[
+                'Erscheint oben über der Kopfzeile, ganze Breite, höchstens ein Banner',
+                '«Neu laden» ist die Hauptaktion, «Später» blendet bis zur nächsten neueren Version aus',
+                'Nie automatisch neu laden (Eingaben gingen verloren)',
+                'Bildschirmleser hören «Neue Version verfügbar» einmal (Live-Region)',
+                'Abfrage alle 5 Minuten und beim Zurückkehren in den Tab, ohne Cache',
+            ]}
         />
     );
 }

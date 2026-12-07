@@ -4,7 +4,7 @@ import { Button } from './button';
 import { ErrorSymbol } from './symbols';
 
 /*
- * Bausteine für das Seitenmuster «Formular» (KONZEPT-OBERFLAECHE 3.11, KONZEPT-BAUSTEINE 2.49, 2.50):
+ * Bausteine für das Seitenmuster «Formular» (KONZEPT-OBERFLAECHE 3.11, KONZEPT-BAUSTEINE 2.50, 2.51):
  * - `ErrorSummary`: Fehlerübersicht über dem Formular nach «Speichern». Bekommt den Fokus, nennt die Anzahl und
  *   verlinkt jedes Feld; ein Klick setzt den Fokus ins Feld (WCAG 3.3.1, 3.3.3).
  * - `FormActions`: Leiste mit «Speichern» (rechts) und «Abbrechen», dazu der Hinweis «Ungespeicherte Änderungen»

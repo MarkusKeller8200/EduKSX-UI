@@ -5,7 +5,7 @@ import { Button } from './button';
 import { Stepper } from './stepper';
 
 /*
- * Baustein «Assistent» (Seitenmuster, KONZEPT-OBERFLAECHE 3.12, KONZEPT-BAUSTEINE 2.48): führt in Schritten durch
+ * Baustein «Assistent» (Seitenmuster, KONZEPT-OBERFLAECHE 3.12, KONZEPT-BAUSTEINE 2.49): führt in Schritten durch
  * einen Ablauf (Import, Geräteausgabe, Einrichten). Oben die Schrittanzeige, darunter der aktuelle Schritt mit
  * Überschrift, unten «Zurück» links und «Weiter» bzw. die Abschluss-Aktion rechts. Jeder Schritt kann sich vor
  * «Weiter» prüfen (`validate` liefert eine Fehlermeldung oder nichts). Mit `summary` folgt als letzter Schritt eine

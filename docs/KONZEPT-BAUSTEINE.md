@@ -478,26 +478,46 @@ Kopfzeile, keine Navigation.
 - Abmelden steht in der Kopfzeile ganz rechts (Person, GUIDELINE §4). Die spätere Anmeldung über EduKSX-Ident nutzt
   dieselbe Seite (mit Knopf «Mit Schulkonto anmelden»).
 - Auf DEV ersetzt diese Anmeldung Basic Auth (gui-tester/README.md › Anmeldung).
-### 2.48 Assistent (#148) – `Wizard`
+### 2.48 Neue Version (#162, DS30) – `NewVersionNotice`, `NewVersionBanner`, `useNewVersion`
+
+**Gilt für alle Module.** Wird eine neue Version ausgerollt, merkt das die geöffnete App und zeigt oben über der
+Kopfzeile das Banner «Neue Version verfügbar: Version X ist bereit. Vor dem Neuladen nicht gespeicherte Eingaben
+sichern.» mit **«Neu laden»** (Hauptaktion) und **«Später»**. **Nie automatisch neu laden** (Entscheid Markus
+07.12.2026), damit keine Eingaben verloren gehen. «Später» gilt für diese Version und diese Sitzung
+(`sessionStorage` `eduksx:neue-version-spaeter`); bei der nächsten neueren Version erscheint das Banner wieder.
+Bildschirmleser hören den Hinweis einmal (höfliche Live-Region). Das Banner hat Vorrang vor anderen Bannern
+(höchstens eines je Seite, §2.12).
+
+- **`version.json`:** Jedes Modul legt beim Bauen neben die Startseite eine Datei
+  `{ "version": "0.8.0", "stage": "beta", "build": "abc1234" }` (Version ohne «v», Stufe wie der Beta-Stempel, Build =
+  kurzer Commit) und gibt dieselben Werte der App mit (`current`). Server liefern sie ohne Cache aus; die App hängt
+  zusätzlich einen Zeitstempel an (CDN wie GitHub Pages).
+- **Vergleich:** Mit Build auf beiden Seiten zählt der Build (DEV rollt dieselbe Version mehrfach aus), sonst die
+  Version. Auch ein Zurückrollen gilt als neu.
+- **Abfrage:** beim Start, alle 5 Minuten (nur bei sichtbarem Tab), beim Zurückkehren in den Tab und wieder online.
+  Fehlt die Datei oder ist die App offline, passiert nichts. Im Entwicklungsserver ausgeschaltet (`enabled`).
+- Module ohne React (z. B. PHP) folgen derselben Regel mit derselben Datei und denselben Texten.
+
+### 2.49 Assistent (#148) – `Wizard`
 
 Ablauf in Schritten für das Seitenmuster Assistent (KONZEPT-OBERFLAECHE 3.12): `Stepper` oben, Überschrift des Schritts
 (bekommt beim Wechsel den Fokus), Inhalt, unten «Zurück» links und «Weiter» bzw. die Abschluss-Aktion rechts. Jeder
 Schritt prüft sich mit `validate` (Fehlermeldung oder nichts). Mit `summary` folgt eine Übersicht mit «Ändern» je Schritt
 (`goTo`). `onFinish` darf ein Promise liefern: Knopf zeigt «lädt», ein Fehler bleibt als Hinweisbox im Assistenten.
 
-### 2.49 Fehlerübersicht (#148) – `ErrorSummary`
+### 2.50 Fehlerübersicht (#148) – `ErrorSummary`
 
 Über dem Formular nach «Speichern» mit Fehlern (KONZEPT-OBERFLAECHE 3.11): rote Hinweisbox mit Symbol, «Bitte n Angaben
 korrigieren» und je Fehler ein Link aufs Feld (`field` = id des Felds); Klick setzt den Fokus ins Feld. Bekommt beim
 Erscheinen und bei jedem neuen Versuch (`attempt`) den Fokus, `role="alert"`.
 
-### 2.50 Speichern-Leiste (#148) – `FormActions`, `useUnsavedChanges`
+### 2.51 Speichern-Leiste (#148) – `FormActions`, `useUnsavedChanges`
 
 «Speichern» rechts als Hauptknopf, «Abbrechen» daneben, links Platz für weitere Knöpfe; Hinweis «Ungespeicherte
 Änderungen» mit Punkt und Text (`dirty`). `sticky` heftet die Leiste für lange Formulare unten an. `useUnsavedChanges(dirty)`
 lässt den Browser beim Schliessen oder Neuladen warnen; innerhalb des Moduls fragt das Modul mit `AlertDialog`.
 
-### 2.51 Spaltenzuordnung (#149) – `ColumnMapping`, `parseCsv`, `guessMapping`
+### 2.52 Spaltenzuordnung (#149) – `ColumnMapping`, `parseCsv`, `guessMapping`
 
 Für den Import (KONZEPT-OBERFLAECHE 3.15): Tabelle «Feld – Spalte der Datei – Beispiel», je Zielfeld eine Auswahl;
 Pflichtfelder mit `*`, fehlende Zuordnung als Text «Pflichtfeld: Spalte wählen». `guessMapping` schlägt nach Name,
@@ -638,3 +658,4 @@ wenn mehrere Personen prüfen (**OFFEN**).
 - 2026-12-06: 2.8 Kleinzahl in Statistiken (`StatCount`, B5, DS17), Vorschlag Registry U33 (#73).
 - 2026-12-07: §6 Lebenszyklus der Bausteine (GUI-Prototypen live auf DEV, DS25, #131).
 - 2026-12-07: 2.12–2.16 Banner, Ladezustände, Popover, Vorschaukarte, kurze Meldungen (#139, aus dem INTRANET).
+- 2026-12-07: 2.48 Neue Version mit «Neu laden» für alle Module (#162, DS30).

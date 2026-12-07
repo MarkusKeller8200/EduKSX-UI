@@ -4,7 +4,7 @@ import pkg from '../../package.json';
 import { AppFooter } from '../../src/components/app-footer';
 import { AppHeader } from '../../src/components/app-header';
 import { AppearanceButton, useAppearance } from '../../src/components/appearance';
-import { IconButton, TOGGLE_GROUP_CLASSES } from '../../src/components/button';
+import { Button, IconButton, TOGGLE_GROUP_CLASSES } from '../../src/components/button';
 import { ColorSchemeToggle, type ColorScheme } from '../../src/components/color-scheme-toggle';
 import { APPEARANCE_COMMAND, CommandPaletteButton, type CommandItem } from '../../src/components/command-palette';
 import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
@@ -14,8 +14,10 @@ import { cn } from '../../src/lib/cn';
 /* Beta-Stempel (Wunsch Markus 07.12.2026): jeder Build zeigt seine Stufe hinter der Version. */
 const STUFE = typeof __EDUKSX_STUFE__ === 'string' ? __EDUKSX_STUFE__ : 'beta';
 const BUILD = typeof __EDUKSX_BUILD__ === 'string' ? __EDUKSX_BUILD__ : '';
+import { NewVersionNotice } from '../../src/components/new-version';
 import { deviceFrame } from './devices';
 import { ENTRIES, GROUPS, type Entry } from './registry';
+import { useAnmeldung } from './anmeldung';
 import { EMBEDDED, setSetting, useApplyScheme, useRoute, useSettings, type Ansicht, type Ausrichtung, type Schema, type Theme } from './settings';
 import { BUILTIN_THEMES } from '../../src/generated/tokens';
 import { docUrl, IssueLinks, REPO, StatusBadge } from './ui';
@@ -90,6 +92,7 @@ function Kopf() {
     const s = useSettings();
     const befehle = useTestseiteBefehle();
     const ref = useKopfHoehe();
+    const anmeldung = useAnmeldung();
     const breite = ZU_BREITE[s.ansicht];
     return (
         <div ref={ref} data-print="hide" data-slot="testseite-kopf" className="sticky top-0 z-(--layer-header)">
@@ -107,6 +110,14 @@ function Kopf() {
                 <ColorSchemeToggle value={ZU_SCHEMA[s.schema]} onChange={(v) => setSetting('schema', VON_SCHEMA[v])} />
                 <KontrastSchalter />
                 <AppearanceButton defaultsLabel="Vorgabe der Testseite: EduKSX - Orange, Normal, Animationen und Transparenz wie System." />
+                {anmeldung.angemeldet && (
+                    <>
+                        <span className="hidden text-sm text-muted-foreground sm:inline">{anmeldung.benutzer}</span>
+                        <Button variant="outline" onClick={() => void anmeldung.abmelden()}>
+                            Abmelden
+                        </Button>
+                    </>
+                )}
             </AppHeader>
             {!EMBEDDED && <VorschauLeiste />}
         </div>
@@ -416,6 +427,8 @@ export function App() {
             >
                 Zum Inhalt
             </button>
+            {/* Neue Version (#162): nur im gebauten Stand (Pages, DEV, start.ps1), nicht im Entwicklungsserver und nicht in der eingebetteten Vorschau */}
+            {!EMBEDDED && <NewVersionNotice current={{ version: pkg.version, stage: STUFE, build: BUILD }} enabled={!import.meta.env.DEV} />}
             <Kopf />
             <div className="flex-1">{size ? <DeviceFrame w={size.w} h={size.h} /> : <Content />}</div>
             {/* In der Geräte-Vorschau zeigt die eingebettete Seite ihre eigene Fusszeile. */}

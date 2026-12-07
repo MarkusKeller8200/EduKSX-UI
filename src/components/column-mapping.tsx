@@ -4,7 +4,7 @@ import { normalizeSearch } from './combobox';
 import { NativeSelect } from './field';
 
 /*
- * Baustein «Spaltenzuordnung» (Seitenmuster Import/Export, KONZEPT-OBERFLAECHE 3.15, KONZEPT-BAUSTEINE 2.51):
+ * Baustein «Spaltenzuordnung» (Seitenmuster Import/Export, KONZEPT-OBERFLAECHE 3.15, KONZEPT-BAUSTEINE 2.52):
  * ordnet die Spalten einer hochgeladenen Datei den Feldern des Moduls zu. Je Zielfeld eine Zeile mit Auswahl der
  * Spalte und einem Beispielwert aus der ersten Datenzeile. Pflichtfelder sind markiert; fehlt eine Zuordnung, steht
  * es als Text da. `guessMapping` schlägt die Zuordnung nach Namen und Alternativnamen vor (ohne Akzente, Gross/Klein).
