@@ -143,6 +143,13 @@ immer eine Abweichung.
   Ordner `gui-tester`. Referenz ist Linux in der CI; unter Windows weichen Schriften leicht ab, lokal also nur ansehen.
 - **Neue Baustein-Seite:** Ohne Referenzbild scheitert der Lauf («Referenzbild fehlte») – einmal «aktualisieren».
 
+## 5e. Neue Version (#162, DS30)
+
+Der Build legt `version.json` (`version`, `stage`, `build`) neben `index.html` (Plugin in `site/vite.config.ts`). Die
+App fragt sie mit `NewVersionNotice` ab und zeigt nach einem neuen Ausrollen (GitHub Pages, DEV) das Banner «Neue
+Version verfügbar» mit «Neu laden». Im Entwicklungsserver (`npm run site`) ist die Abfrage aus. Prüfen: Seite «Neue
+Version» › «Ausgerollte Version jetzt prüfen» zeigt, was gerade ausgerollt ist.
+
 ## 6. Später
 
 - Ausbau zum GUI-Tester (#21): je Baustein Reiter Beispiele, Versionen & Status, Überarbeitung, Wünsche (#44).
