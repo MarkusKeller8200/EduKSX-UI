@@ -84,11 +84,36 @@ startet nur mit `GUI_TESTER_ENV=dev` und einem Host mit «dev» im Namen.
 | dev | Hostinger-VPS (Traefik) | `ui-dev.markussx.ch` | jeder Merge auf `main` (Workflow «DEV-Abbild») | GUI-Prototypen (SQLite), nur erfundene Beispiele |
 
 - **Abbild:** `ghcr.io/markuskeller8200/eduksx-ui-dev:latest` und `:<commit>`; bei PRs nur Probelauf.
-- **Dateien:** `deploy/server/` – `compose.yaml` (Traefik-Labels, Anmeldung, Volume `/data`), `.env.beispiel`,
+- **Dateien:** `deploy/server/` – `compose.yaml` (Traefik-Labels, Volume `/data`), `.env.beispiel`, `passwort.sh`,
   `ui-deploy.sh` (erzwungener Befehl), `sichern.sh` (tägliche Sicherung), `deploy-dev.ps1` (Ausweg von Hand).
 - **Daten:** Volume `daten` → `/data/prototypen.sqlite` (GUI-Prototypen), `/data/berichte`, `/data/sicherungen`.
 - **Traefik** läuft dort mit `network_mode: host` (aus dem Intranet-Setup); er findet den Container über die Labels,
   ein gemeinsames Netz braucht es nicht. Einstiegspunkt `websecure`, Zertifikat `letsencrypt`.
+
+### Anmeldung (Login-Seite statt Basic Auth)
+
+Die App meldet selbst an: Ohne Sitzung leitet jede Seite auf `/anmelden` (Baustein `LoginForm`, KONZEPT-BAUSTEINE
+§2.47), nach der Anmeldung geht es zur gewünschten Seite zurück. Der Server (`lib/anmeldung.mjs`) prüft Benutzer
+(`DEV_BENUTZER`, Vorgabe `markus`) und Passwort gegen den scrypt-Hash `DEV_PASSWORT_HASH` und setzt ein signiertes
+Cookie (HttpOnly, Secure, SameSite=Lax, `DEV_SITZUNG_TAGE`, Vorgabe 7). Nach 5 Fehlversuchen je Adresse (30 insgesamt)
+in 15 Minuten ist 15 Minuten Pause. Ohne Anmeldung erreichbar sind nur `/anmelden`, `/assets/`, `/fonts/`,
+`/favicon.png` und `/api/info` (nur Umgebung und Version, für die Prüfung beim Ausrollen); die eigene Prüfung des
+GUI-Testers läuft von innen über `127.0.0.1`. Ohne `DEV_PASSWORT_HASH` startet die App auf DEV nicht.
+
+**Passwort setzen oder ändern** (ein neues Passwort meldet alle Sitzungen ab), als root auf dem Server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/passwort.sh -o /tmp/passwort.sh
+less /tmp/passwort.sh && bash /tmp/passwort.sh
+```
+
+**Umstieg von Basic Auth:** einmal `passwort.sh` ausführen, **bevor** der PR mit der Anmeldung gemergt wird (vom
+PR-Branch: `…/EduKSX-UI/<branch>/gui-tester/deploy/server/passwort.sh`). Danach rollt der Merge `compose.yaml` ohne
+Basic Auth und das neue Abbild zusammen aus. Fehlt der Hash, bricht das Ausrollen ab und der bisherige Stand (mit Basic
+Auth) läuft weiter.
+
+Lokal ist die Anmeldung aus; zum Ausprobieren `DEV_PASSWORT_HASH` setzen (Hash: `node lib/anmeldung.mjs hash`, Passwort
+über die Eingabe).
 
 ### Einmalig auf dem Server (hPanel → VPS → Browser-Terminal, als root)
 
@@ -107,9 +132,10 @@ Von Hand, Schritt für Schritt:
 install -d -m 750 -o deploy -g deploy /docker/eduksx-ui
 cd /docker/eduksx-ui
 curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/.env.beispiel -o .env
-docker run --rm httpd:2-alpine htpasswd -nbB markus 'PASSWORT' | sed 's/\$/$$/g'   # → DEV_ANMELDUNG
-nano .env                                          # DEV_HOST und DEV_ANMELDUNG eintragen
+nano .env                                          # DEV_HOST eintragen
 chown deploy:deploy .env && chmod 600 .env
+curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/passwort.sh -o /tmp/passwort.sh
+bash /tmp/passwort.sh                              # Passwort für die Anmeldung → DEV_PASSWORT_HASH in .env
 
 # 2. Erzwungener Befehl
 curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/ui-deploy.sh -o /tmp/ui-deploy.sh
@@ -147,7 +173,7 @@ requests lesen/schreiben) **auf dem Server** in `.env` als `GUI_PROTOTYP_GITHUB_
 2. Nach dem ersten Lauf ist das Paket privat: GitHub → Profil → Packages → `eduksx-ui-dev` → Package settings →
    Change visibility → **Public** (der Server holt ohne Anmeldung; im Abbild stehen keine Geheimnisse). Danach den
    Workflow nochmals starten.
-3. Prüfen: `https://ui-dev.markussx.ch/` fragt nach der Anmeldung und zeigt das Hauptmenü.
+3. Prüfen: `https://ui-dev.markussx.ch/` zeigt die Anmeldeseite, nach der Anmeldung das Hauptmenü.
 4. Aufräumen: `shred -u /root/ui-deploy-neu` (privater Schlüssel nur noch in GitHub).
 
 Danach rollt jeder Merge auf `main` selbst aus; bei einem Fehler startet wieder das vorherige Abbild. Die Daten bleiben

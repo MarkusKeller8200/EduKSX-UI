@@ -457,7 +457,29 @@ Eingabefeldern, Code oder Links; der gespeicherte Text bleibt unverändert. **Ab
 «Begriffe hervorheben», `eduksx:begriffe`); dann, ohne Recht auf das Glossar oder bei unbekanntem Begriff normaler
 Text. Die Begriffe liefert das Modul an `GlossaryProvider`.
 
-### 2.47 Neue Version (#162, DS30) – `NewVersionNotice`, `NewVersionBanner`, `useNewVersion`
+### 2.47 Anmeldung (Wunsch Markus 07.12.2026) – `AuthLayout`, `LoginForm`
+
+Aufbau aus der Anmeldeseite des INTRANET übernommen: **schmale Spalte (max. 384 px) in der Mitte**, Markenlinie oben
+(4 px `brand-orange`), darüber die **Marke** (Wortmarke des Moduls oder Logo der Instanz, M3), Titel «Anmelden» als
+`h1` mit einem Satz, wofür die Anmeldung gilt, darunter das Formular, ganz unten Hinweis bzw. Signatur. Keine
+Kopfzeile, keine Navigation.
+
+- **Felder:** Benutzername und Passwort mit sichtbarer Beschriftung, `autocomplete="username"` bzw.
+  `"current-password"` (Passwort-Manager), Benutzername ohne automatische Grossschreibung und Rechtschreibprüfung.
+- **Passwort anzeigen** per Symbol-Knopf im Feld (Auge, `aria-pressed`); Hinweis «Feststelltaste ist aktiv».
+- **Anmelden** ist Hauptknopf über die ganze Breite, gesperrt, solange ein Feld leer ist, und zeigt «Lädt» während der
+  Prüfung (kein zweites Absenden).
+- **Fehler:** eine Meldung oben (`Alert` Fehler, angesagt), immer allgemein («Benutzername oder Passwort ist falsch.»),
+  nie verraten, welches Feld falsch war; Passwort wird geleert, Fokus zurück ins Passwortfeld. Zu viele Fehlversuche:
+  Meldung mit Wartezeit.
+- **Nach der Anmeldung** zurück zur Seite, die aufgerufen wurde (nur Pfade derselben Seite, nie eine fremde Adresse).
+- **Prüfen auf dem Server:** Passwort nur als Hash (scrypt o. ä.), Sitzung als Cookie `HttpOnly`, `Secure`,
+  `SameSite=Lax`; Anmelden und Abmelden nur als JSON derselben Herkunft; Sperre nach Fehlversuchen.
+- Abmelden steht in der Kopfzeile ganz rechts (Person, GUIDELINE §4). Die spätere Anmeldung über EduKSX-Ident nutzt
+  dieselbe Seite (mit Knopf «Mit Schulkonto anmelden»).
+- Auf DEV ersetzt diese Anmeldung Basic Auth (gui-tester/README.md › Anmeldung).
+
+### 2.48 Neue Version (#162, DS30) – `NewVersionNotice`, `NewVersionBanner`, `useNewVersion`
 
 **Gilt für alle Module.** Wird eine neue Version ausgerollt, merkt das die geöffnete App und zeigt oben über der
 Kopfzeile das Banner «Neue Version verfügbar: Version X ist bereit. Vor dem Neuladen nicht gespeicherte Eingaben
@@ -593,7 +615,8 @@ ist kein Entwicklungsauftrag.
 - Ein Docker-Abbild mit App und Server, auf dem **Hostinger-VPS der DEV-Umgebungen** hinter dem vorhandenen Traefik
   (`ui-dev.markussx.ch`, neben Intranet, Glossary und Registry; kein eigener Server). Ausrollen nach jedem Merge auf
   `main` per SSH mit erzwungenem Befehl, wie Glossary und Registry (#135, gui-tester/README.md). Nie auf PROD oder TEST; der Server startet nur lokal oder mit einem Host, der «dev» im Namen trägt.
-- Die ganze App liegt auf DEV hinter einer Anmeldung. Schreiben (Knöpfe) nur mit Anfragen derselben Herkunft.
+- Die ganze App liegt auf DEV hinter der Anmeldung der App (Login-Seite `/anmelden`, §2.47, statt Basic Auth). Schreiben
+  (Knöpfe) nur mit Anfragen derselben Herkunft.
 - Datenbank und Berichte liegen im Volume und werden täglich gesichert.
 
 ### 6.8 Rollen und Benachrichtigungen
@@ -609,4 +632,4 @@ wenn mehrere Personen prüfen (**OFFEN**).
 - 2026-12-06: 2.8 Kleinzahl in Statistiken (`StatCount`, B5, DS17), Vorschlag Registry U33 (#73).
 - 2026-12-07: §6 Lebenszyklus der Bausteine (GUI-Prototypen live auf DEV, DS25, #131).
 - 2026-12-07: 2.12–2.16 Banner, Ladezustände, Popover, Vorschaukarte, kurze Meldungen (#139, aus dem INTRANET).
-- 2026-12-07: 2.47 Neue Version mit «Neu laden» für alle Module (#162, DS30).
+- 2026-12-07: 2.48 Neue Version mit «Neu laden» für alle Module (#162, DS30).

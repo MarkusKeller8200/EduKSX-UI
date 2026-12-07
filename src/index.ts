@@ -101,7 +101,7 @@ export { HoverCard } from './components/hover-card';
 export type { HoverCardProps } from './components/hover-card';
 export { ToastProvider, useToast, TOAST_DURATION_DEFAULT } from './components/toast';
 export type { ToastInput, ToastVariant } from './components/toast';
-// Neue Version (#162, KONZEPT-BAUSTEINE 2.47)
+// Neue Version (#162, KONZEPT-BAUSTEINE 2.48)
 export { NewVersionBanner, NewVersionNotice, useNewVersion, fetchAppVersion, isNewVersion, versionKey, NEW_VERSION_LABELS, NEW_VERSION_INTERVAL_DEFAULT, NEW_VERSION_STORAGE_KEY } from './components/new-version';
 export type { AppVersion, NewVersionBannerProps, NewVersionNoticeProps, UseNewVersionOptions } from './components/new-version';
 // Navigation & Aufbau aus dem INTRANET (#136, KONZEPT-BAUSTEINE 2.17–2.24)
@@ -167,3 +167,5 @@ export { Term, TermText, GlossaryProvider, findTerms, splitTerms, useTermHighlig
 export type { TermEntry } from './components/term';
 // Druck (#143, KONZEPT-TOKENS §5b)
 export { PrintHeader, printDate } from './components/print';
+export { AuthLayout, LoginForm } from './components/auth';
+export type { AuthLayoutProps, LoginFormProps, LoginValues } from './components/auth';

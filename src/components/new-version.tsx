@@ -3,7 +3,7 @@ import { Banner } from './banner';
 import { Button } from './button';
 
 /*
- * Baustein «Neue Version» (KONZEPT-BAUSTEINE 2.47, #162): Die geöffnete App merkt, dass eine neue Version ausgerollt
+ * Baustein «Neue Version» (KONZEPT-BAUSTEINE 2.48, #162): Die geöffnete App merkt, dass eine neue Version ausgerollt
  * ist, und zeigt oben ein Banner «Neue Version verfügbar» mit «Neu laden» und «Später». Nie automatisch neu laden
  * (Entscheid Markus 07.12.2026): nicht gespeicherte Eingaben gingen sonst verloren.
  *

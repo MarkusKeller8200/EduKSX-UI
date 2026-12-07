@@ -6,11 +6,18 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Anmeldung statt Basic Auth auf DEV** (#166, KONZEPT-BAUSTEINE §2.47): Bausteine `AuthLayout` und `LoginForm`
+  (Passwort anzeigen, Feststelltaste, allgemeine Fehlermeldung), Seite «Anmeldung» auf der Testseite, Anmeldeseite
+  `/anmelden` der App. Der Server prüft gegen einen scrypt-Hash (`DEV_PASSWORT_HASH`), setzt ein signiertes Cookie und
+  sperrt nach Fehlversuchen; `compose.yaml` ohne Basic Auth, neu `passwort.sh`.
+
 ## [0.7.0] – 2026-12-07
 
 ### Hinzugefügt
 
-- **Neue Version mit «Neu laden»** (#162, DS30, KONZEPT-BAUSTEINE 2.47): `NewVersionNotice`, `NewVersionBanner`,
+- **Neue Version mit «Neu laden»** (#162, DS30, KONZEPT-BAUSTEINE 2.48): `NewVersionNotice`, `NewVersionBanner`,
   `useNewVersion`, `fetchAppVersion`, `isNewVersion`. Die geöffnete App fragt `version.json` ab (alle 5 min und beim
   Zurückkehren in den Tab, ohne Cache) und zeigt «Neue Version verfügbar» mit «Neu laden» und «Später»; nie
   automatisch. Die Testseite legt `version.json` beim Bauen an und nutzt den Baustein (GitHub Pages und DEV); neue

@@ -3,6 +3,7 @@ import {
     useContext,
     useId,
     useLayoutEffect,
+    type Ref,
     useRef,
     type InputHTMLAttributes,
     type LabelHTMLAttributes,
@@ -120,7 +121,7 @@ export function useFieldControl<P extends { id?: string; required?: boolean; dis
     };
 }
 
-export type InputProps = InputHTMLAttributes<HTMLInputElement>;
+export type InputProps = InputHTMLAttributes<HTMLInputElement> & { ref?: Ref<HTMLInputElement> };
 
 /** Textfeld, Zahl, E-Mail, Datum … (natives `input`). */
 export function Input({ className, type = 'text', ...props }: InputProps) {

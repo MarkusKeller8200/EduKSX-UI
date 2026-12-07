@@ -38,7 +38,7 @@ Ssh "chmod +x '$Ordner/sichern.sh'"
 Schritt '.env prüfen'
 & ssh $Server "test -f '$Ordner/.env'"
 if ($LASTEXITCODE -ne 0) {
-    throw "Auf dem Server fehlt $Ordner/.env. Einmal anlegen: cp $Ordner/.env.beispiel $Ordner/.env und ausfüllen (DEV_HOST, DEV_ANMELDUNG)."
+    throw "Auf dem Server fehlt $Ordner/.env. Einmal anlegen: cp $Ordner/.env.beispiel $Ordner/.env und ausfüllen (DEV_HOST, DEV_PASSWORT_HASH mit passwort.sh)."
 }
 
 Schritt 'Neuestes Abbild holen und starten'
