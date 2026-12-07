@@ -1,0 +1,69 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { AppFooter, footerLinks } from '../src';
+import { expectAccessible } from './a11y';
+
+const PFLICHT = {
+    version: '0.17.1',
+    versionHref: '/versionen',
+    helpHref: '/hilfe',
+    privacyHref: '/datenschutz',
+    legalHref: '/rechtliches',
+    sourceUrl: 'https://code.example/tree/v0.17.1',
+    issuesUrl: 'https://code.example/issues/new',
+};
+
+describe('AppFooter (#123)', () => {
+    it('zeigt Version und Links in der verbindlichen Reihenfolge, Modullinks vor Quellcode', () => {
+        render(<AppFooter {...PFLICHT} links={[{ label: 'API', href: '/api' }]} />);
+        const footer = screen.getByRole('contentinfo');
+        const names = within(footer)
+            .getAllByRole('link')
+            .map((a) => a.textContent);
+        expect(names).toEqual([
+            'Version 0.17.1',
+            'Hilfe',
+            'Datenschutz',
+            'Rechtliches',
+            'API',
+            'Quellcode (AGPL-3.0)',
+            'Fehler melden',
+            'Developed by MarKusSXCH',
+        ]);
+        expect(within(footer).getByRole('link', { name: 'Quellcode (AGPL-3.0)' })).toHaveAttribute('rel', 'noopener noreferrer');
+        expect(within(footer).getByRole('link', { name: 'Developed by MarKusSXCH' })).toHaveAttribute('href', 'https://markussx.ch/eduksx');
+    });
+
+    it('lässt fehlende Links weg und zeigt die Version ohne Link als Text', () => {
+        expect(footerLinks({ privacyHref: '/d' }).map((l) => l.label)).toEqual(['Datenschutz']);
+        render(<AppFooter version="1.0.0" />);
+        expect(screen.getByText('Version 1.0.0')).toBeInTheDocument();
+    });
+
+    it('Signatur abschaltbar (M4)', () => {
+        render(<AppFooter {...PFLICHT} signature={false} />);
+        expect(screen.queryByRole('link', { name: 'Developed by MarKusSXCH' })).toBeNull();
+    });
+
+    it('Handy: Ausklapp-Knopf per Tastatur mit aria-expanded und aria-controls', async () => {
+        const user = userEvent.setup();
+        render(<AppFooter {...PFLICHT} />);
+        const button = screen.getByRole('button', { name: 'Version und Links anzeigen' });
+        const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+        expect(button).toHaveAttribute('aria-expanded', 'false');
+        expect(panel).toHaveAttribute('data-offen', 'nein');
+        expect(screen.getByText('v0.17.1')).toBeInTheDocument();
+        button.focus();
+        await user.keyboard('{Enter}');
+        expect(screen.getByRole('button', { name: 'Version und Links ausblenden' })).toHaveAttribute('aria-expanded', 'true');
+        expect(panel).toHaveAttribute('data-offen', 'ja');
+        await user.keyboard(' ');
+        expect(button).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('ist sticky und ohne blockierende Barrierefreiheitsfehler', async () => {
+        const { container } = render(<AppFooter {...PFLICHT} />);
+        expect(screen.getByRole('contentinfo')).toHaveClass('sticky', 'bottom-0');
+        await expectAccessible(container, 'AppFooter');
+    });
+});

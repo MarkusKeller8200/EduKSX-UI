@@ -13,6 +13,7 @@ import { Icons } from './sections/icons';
 import { BrandWordmarkSeite } from './sections/bausteine/brand-wordmark';
 import { EduksxIconSeite } from './sections/bausteine/eduksx-icon';
 import { AppHeaderSeite } from './sections/bausteine/app-header';
+import { AppFooterSeite } from './sections/bausteine/app-footer';
 import { ModuleSwitcherSeite } from './sections/bausteine/module-switcher';
 import { HistoryListSeite } from './sections/bausteine/history-list';
 import { ColorSchemeToggleSeite } from './sections/bausteine/color-scheme-toggle';
@@ -65,6 +66,7 @@ export const ENTRIES: Entry[] = [
     { id: 'brand-wordmark', title: 'BrandWordmark', group: 'Bausteine', status: 'beta', summary: 'Wortmarke als Text mit Farbsegmenten, ein Name für Bildschirmleser.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §3.3' }, issues: [5], Page: BrandWordmarkSeite },
     { id: 'eduksx-icon', title: 'EduksxIcon', group: 'Bausteine', status: 'beta', summary: 'Icons im Code, Farben über die Markentokens.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §6.1' }, issues: [31], Page: EduksxIconSeite },
     { id: 'app-header', title: 'AppHeader', group: 'Bausteine', status: 'beta', summary: 'Gemeinsame Kopfzeile aller Module mit Wortmarke und Modulwechsel.', concept: { path: 'https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-DESIGN.md', label: 'KONZEPT-DESIGN 6, Plattform S7' }, issues: [6], Page: AppHeaderSeite },
+    { id: 'app-footer', title: 'AppFooter', group: 'Bausteine', status: 'entwicklung', summary: 'Gemeinsame Fusszeile aller Module: Version, Pflichtlinks und Signatur, auf dem Handy eingeklappt.', concept: { path: 'docs/GUIDELINE.md', label: 'GUIDELINE §4.1' }, issues: [123], Page: AppFooterSeite },
     { id: 'module-switcher', title: 'ModuleSwitcher', group: 'Bausteine', status: 'beta', summary: 'Modulwechsel als Knopf mit Liste, per Tastatur bedienbar.', concept: { path: 'https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-DESIGN.md', label: 'KONZEPT-DESIGN 6, Plattform S7' }, issues: [6, 12], Page: ModuleSwitcherSeite },
     { id: 'history-list', title: 'HistoryList', group: 'Bausteine', status: 'beta', summary: 'Ansicht «Verlauf», gleich in allen Modulen (DB A7).', concept: { path: 'https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-DESIGN.md', label: 'KONZEPT-DESIGN 4, DB A7' }, issues: [7, 13], Page: HistoryListSeite },
     { id: 'farbschema', title: 'ColorSchemeToggle', group: 'Bausteine', status: 'beta', summary: 'Umschalter Hell / Dunkel / Wie System mit Symbolen, Pflicht in allen Modulen.', concept: { path: 'https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-DESIGN.md', label: 'KONZEPT-DESIGN 5, 6' }, issues: [17], Page: ColorSchemeToggleSeite },
