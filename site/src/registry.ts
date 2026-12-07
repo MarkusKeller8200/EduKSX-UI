@@ -31,9 +31,10 @@ import { StartseiteSeite } from './sections/bausteine/startseite';
 import { ArbeitsflaecheSeite } from './sections/bausteine/arbeitsflaeche';
 import { Schriftgewichte } from './sections/schriftgewichte';
 import { GuiTester } from './sections/gui-tester';
+import { CoreMailSeite } from './sections/core/mail';
 
-export type Group = 'Grundlagen' | 'Marke' | 'Bausteine' | 'Werkzeuge' | 'Prüfseiten';
-export const GROUPS: Group[] = ['Grundlagen', 'Marke', 'Bausteine', 'Werkzeuge', 'Prüfseiten'];
+export type Group = 'Grundlagen' | 'Marke' | 'Bausteine' | 'Core' | 'Werkzeuge' | 'Prüfseiten';
+export const GROUPS: Group[] = ['Grundlagen', 'Marke', 'Bausteine', 'Core', 'Werkzeuge', 'Prüfseiten'];
 
 /**
  * Inhaltsverzeichnis der Testseite. Eine Zeile je Seite; neue Bausteine (#27) bekommen eine Datei unter
@@ -83,6 +84,7 @@ export const ENTRIES: Entry[] = [
     { id: 'dialog', title: 'Dialog und Rückfrage', group: 'Bausteine', status: 'beta', summary: 'Dialog und Rückfrage (AlertDialog) auf dem nativen <dialog>.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.5' }, issues: [27], Page: DialogSeite },
     { id: 'hinweisbox', title: 'Hinweisbox', group: 'Bausteine', status: 'beta', summary: 'Info, Erfolg, Warnung und Fehler, immer mit Symbol und Text.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.7' }, issues: [27, 11], Page: AlertSeite },
     { id: 'kleinzahl', title: 'StatCount (Kleinzahl)', group: 'Bausteine', status: 'beta', summary: 'Fallzahlen in Statistiken mit Personen: «< 5» für 1–4, «–» für sekundär unterdrückte Zellen, 0 sichtbar.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.8' }, issues: [73], Page: StatCountSeite },
+    { id: 'core-mail', title: 'E-Mail-Versand (MailConnections)', group: 'Core', status: 'entwicklung', summary: 'Test-UI für EduKSX-Core: Verbindungen für den E-Mail-Versand mit SMTP, Microsoft 365 und Google Workspace, Standard, Signatur und Testmail; mit Beispieldaten oder gegen den Core-Testhost.', concept: { path: 'https://github.com/MarkusKeller8200/EduKSX-Core/issues/85', label: 'EduKSX-Core #85' }, issues: [129], Page: CoreMailSeite },
     { id: 'gui-tester', title: 'GUI-Tester', group: 'Werkzeuge', status: 'beta', summary: 'Eine Oberfläche gegen alle Regeln von EduKSX-UI prüfen und einen Bericht erstellen (nur lokal über start.ps1).', concept: { path: 'gui-tester/README.md', label: 'GUI-Tester' }, issues: [82], Page: GuiTester },
     { id: 'schriftgewichte', title: 'Schriftgewichte (M7)', group: 'Prüfseiten', status: 'freigegeben', summary: 'Vergleich der Inter-Gewichte, Grundlage von Entscheid M7.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §3.4' }, issues: [], Page: Schriftgewichte },
 ];

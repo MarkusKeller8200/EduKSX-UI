@@ -66,3 +66,15 @@ describe('GUI-Tester (#82)', () => {
         still.mockRestore();
     });
 });
+
+describe('Weiterleitung zum Core-Testhost (#129)', () => {
+    it('erlaubt nur Adressen auf diesem Rechner über http', async () => {
+        // @ts-expect-error – .mjs ohne Typen
+        const { coreZiel } = await import('../gui-tester/lib/core-proxy.mjs');
+        expect(coreZiel('http://127.0.0.1:8000')?.origin).toBe('http://127.0.0.1:8000');
+        expect(coreZiel('http://localhost:9000/basis')?.pathname).toBe('/basis');
+        expect(coreZiel('http://core.example:8000')).toBeNull();
+        expect(coreZiel('https://127.0.0.1:8000')).toBeNull();
+        expect(coreZiel('kein url')).toBeNull();
+    });
+});

@@ -30,6 +30,14 @@ macOS/Linux: `./start.sh` (gleiche Optionen: `--neu-bauen`, `--port`, `--ohne-br
 
 Danach `http://127.0.0.1:4180/` (Hauptmenü) – nur auf dem eigenen Rechner erreichbar.
 
+## Test-UI für EduKSX-Core (#129)
+
+Lokal leitet der Server `/core/…` an den Testhost von EduKSX-Core weiter (Vorgabe `http://127.0.0.1:8000`, ändern mit
+`EDUKSX_CORE_URL`; nur Adressen auf diesem Rechner, ohne Cookies). Damit zeigt die Seite «Core › E-Mail-Versand»
+(`#/core-mail`, Daten «Core-Testhost») die echten Endpunkte. Testhost starten: in EduKSX-Core
+`bash tests/dienste/testplattform.sh ui` (Windows `tests\dienste\testplattform.ps1 ui`), Anleitung dort in
+`docs/TESTEN.md`. Auf DEV gibt es keine Weiterleitung.
+
 ## Was geprüft wird
 
 - **Adresse:** lokal `localhost`, `127.0.0.1`, `*.localhost`, `*.test` und Hosts aus `GUI_TESTER_ZIELE`

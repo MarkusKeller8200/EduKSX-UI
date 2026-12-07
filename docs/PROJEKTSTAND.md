@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 07.12.2026 (18:30): Test-UI für EduKSX-Core (#129) im PR: `MailConnections` und `createCoreMailClient`, Gruppe
+> «Core» auf der Testseite mit Beispieldaten oder gegen den Core-Testhost (Core #108). Weitere Core-Bausteine als Vorschlag.
+>
 > Stand 07.12.2026: Arbeitsfläche `Workspace` (#111, DS24 §3.7) im PR: Fenster, Taskleiste, «Anordnen», nur Desktop in
 > Breit/Voll, ganz per Tastatur; Testseite «Workspace (Arbeitsfläche)». Unveröffentlicht (nach 0.5.1).
 >
