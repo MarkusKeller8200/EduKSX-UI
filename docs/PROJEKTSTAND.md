@@ -1,5 +1,10 @@
 # EduKSX-UI – Projektstand
 
+> Stand 07.12.2026 (19:00): Externer Komponentenkatalog geprüft, Entscheide DS26–DS29 (Architektur PR #154): Zustände in
+> KONZEPT-MARKE 5.4 (#141), Ebenen und Druck in KONZEPT-TOKENS §5a/§5b (#142, #143), Bildvergleichstests (#144),
+> Lückenliste `docs/KATALOG-LUECKEN.md` (#145). Neue Meilensteine 0.8.0 Seitenmuster (#146–#149) und 0.9.0 Planner- und
+> KI-Bausteine (#150–#156).
+>
 > Stand 07.12.2026 (18:30): Test-UI für EduKSX-Core (#129) im PR: `MailConnections` und `createCoreMailClient`, Gruppe
 > «Core» auf der Testseite mit Beispieldaten oder gegen den Core-Testhost (Core #108). Weitere Core-Bausteine als Vorschlag.
 >

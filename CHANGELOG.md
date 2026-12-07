@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Regeln aus dem externen Komponentenkatalog** (DS26–DS29, #141–#145): weitere Zustände der Bausteine
+  (KONZEPT-MARKE 5.4), Ebenen-Skala und Druckregeln (KONZEPT-TOKENS §5a/§5b), Bildvergleichstests (TESTSEITE §5d),
+  Lückenliste `docs/KATALOG-LUECKEN.md`. Umsetzung im Code folgt mit den Issues.
 - **Beta-Stempel hinter der Version** (Wunsch Markus 07.12.2026, GUIDELINE §4.1): `StageBadge`, `versionWithStage`
   und `AppFooter` mit `stage`/`build`. Die Testseite (GitHub Pages und DEV) zeigt «Beta» neben der Version, die
   Fusszeile `0.x.y-beta (Commit)`; Stufe beim Build über `EDUKSX_STUFE` (Vorgabe `beta`, `stabil` = ohne Stempel).
