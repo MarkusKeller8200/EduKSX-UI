@@ -6,6 +6,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Arbeitsfläche `Workspace`** (#111, DS24, KONZEPT-OBERFLAECHE §3.7): optionale Fläche mit verschiebbaren und
+  vergrösserbaren Fenstern, Taskleiste (minimieren, zurückholen) und «Anordnen». Nur auf dem Desktop (`desk`) in den
+  Ansichten Breit und Voll, sonst Ersatz (`fallback`: Tabs, Detailspalte). Ganz per Tastatur: Griffe mit Pfeiltasten,
+  `Alt+Bild↓/↑` wechselt das Fenster; Fenster mit Titel und Rolle `dialog`, nicht modal. Dazu `useDesk()`,
+  `workspaceAvailable()`, `arrangeWindows()` und vier Bediensymbole. Testseite «Workspace (Arbeitsfläche)».
+
 ## [0.5.1] – 2026-12-06
 
 ### Behoben

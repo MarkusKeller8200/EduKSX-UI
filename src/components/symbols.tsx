@@ -206,3 +206,33 @@ export const SearchSymbol = make(
         <circle cx="11" cy="11" r="8" />
     </>,
 );
+/** Lucide `Move` – Fenster verschieben (Arbeitsfläche, #111) */
+export const MoveSymbol = make(
+    <>
+        <path d="M12 2v20" />
+        <path d="m15 19-3 3-3-3" />
+        <path d="m19 9 3 3-3 3" />
+        <path d="M2 12h20" />
+        <path d="m5 9-3 3 3 3" />
+        <path d="m9 5 3-3 3 3" />
+    </>,
+);
+/** Lucide `MoveDiagonal2` – Fenstergrösse ändern (Arbeitsfläche, #111) */
+export const MoveDiagonal2Symbol = make(
+    <>
+        <path d="M19 13v6h-6" />
+        <path d="M5 11V5h6" />
+        <path d="m5 5 14 14" />
+    </>,
+);
+/** Lucide `Minus` – Fenster minimieren (Arbeitsfläche, #111) */
+export const MinusSymbol = make(<path d="M5 12h14" />);
+/** Lucide `LayoutGrid` – Fenster anordnen (Arbeitsfläche, #111) */
+export const LayoutGridSymbol = make(
+    <>
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+    </>,
+);

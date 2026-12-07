@@ -71,3 +71,5 @@ export { Tile, TileGrid, Dock } from './components/tile';
 export type { TileProps, DockAction } from './components/tile';
 export { ProgressRing, TrendLine } from './components/cockpit';
 export type { ProgressRingProps, TrendLineProps } from './components/cockpit';
+export { Workspace, useDesk, workspaceAvailable, arrangeWindows, DESK_MEDIA_QUERY, WORKSPACE_VIEWS, WORKSPACE_MIN_WIDTH, WORKSPACE_MIN_HEIGHT } from './components/workspace';
+export type { WorkspaceProps, WorkspaceWindow } from './components/workspace';

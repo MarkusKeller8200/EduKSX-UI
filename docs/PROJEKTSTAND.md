@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 07.12.2026: Arbeitsfläche `Workspace` (#111, DS24 §3.7) im PR: Fenster, Taskleiste, «Anordnen», nur Desktop in
+> Breit/Voll, ganz per Tastatur; Testseite «Workspace (Arbeitsfläche)». Unveröffentlicht (nach 0.5.1).
+>
 > Stand 06.12.2026 (17:05): Version 0.5.0 (PR «Version 0.5.0», #103). Meilenstein 0.4.0 ohne eigenes Release geschlossen
 > (#100–#102, #105). Neu seit 0.3.0: UI-Orange #D97400 und Kontrastmodus (DS19), Themes je Wortmarkenfarbe (#105, DS11),
 > Testseite als eine App, Fenster «Erscheinungsbild» mit Dichte/Bewegung/Transparenz (#107), CommandPalette (#108),
