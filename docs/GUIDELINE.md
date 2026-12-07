@@ -100,7 +100,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 - **Leere Zustände** sagen, warum nichts da ist, und bieten den nächsten Schritt an («Noch keine Begriffe.
   Begriff anlegen»).
 
-### 4.1 Fusszeile (#123; Pflichtlinks ZU PRÜFEN, Entscheid Markus)
+### 4.1 Fusszeile (BESCHLOSSEN 07.12.2026, #123)
 
 Alle Module verwenden `AppFooter` aus `@eduksx/ui`, auf **jeder** Seite (nicht nur auf der Startseite). Vorbild ist die
 Fusszeile von EduKSX-Glossary.
@@ -128,7 +128,7 @@ Fusszeile von EduKSX-Glossary.
   Version und Links unter der Zeile auf. **Tablet und Desktop** (`desk:`): immer ausgeklappt, kein Knopf.
 - **Links:** Text `foreground` auf `background`, unterstrichen (nicht nur über Farbe erkennbar, WCAG 1.4.1),
   Fokus sichtbar; externe Links (Quellcode, Fehler melden) öffnen in neuem Tab.
-- **ZU PRÜFEN:** ob «Hilfe» und «Fehler melden» Pflicht bleiben oder das Modul sie wählt (Vorschlag oben).
+- Alle sechs Links sind Pflicht, auch «Hilfe» und «Fehler melden» (Entscheid Markus 07.12.2026).
 
 ## 5. GUI-Profile nach Modul- und Ansichtsart (DS12, Idee #23)
 
@@ -241,5 +241,5 @@ Testfälle (TS und PHP): 2027 → «SJ 27/28» / «Schuljahr 2027/28»; 2099 →
 
 ## 8. Verlauf
 
-- 07.12.2026: §4.1 Fusszeile mit `AppFooter` und Pflichtlinks (#123).
+- 07.12.2026: §4.1 Fusszeile mit `AppFooter` und Pflichtlinks (#123); Hilfe und Fehler melden Pflicht (Entscheid Markus).
 - 22.11.2026: Angelegt (#28) mit GUI-Profilen (#43, DS12).
