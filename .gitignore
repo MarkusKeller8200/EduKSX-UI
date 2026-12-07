@@ -9,5 +9,6 @@ __pycache__/
 
 # GUI-Tester: Berichte und Abhängigkeiten
 gui-tester/berichte/
+gui-tester/daten/
 gui-tester/node_modules/
 gui-tester/deploy/cloudflare/node_modules/

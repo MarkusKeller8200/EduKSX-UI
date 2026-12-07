@@ -188,22 +188,6 @@
       "url": "https://playwright.dev"
     },
     {
-      "id": "cloudflare-containers",
-      "group": "entwicklung",
-      "name": "@cloudflare/containers",
-      "use": "GUI-Tester auf DEV (Cloudflare Containers), vorbereitet; nicht im Paket",
-      "license": "MIT OR Apache-2.0",
-      "url": "https://github.com/cloudflare/containers"
-    },
-    {
-      "id": "wrangler",
-      "group": "entwicklung",
-      "name": "Wrangler",
-      "use": "Ausrollen des GUI-Testers auf DEV (Cloudflare), vorbereitet",
-      "license": "MIT OR Apache-2.0",
-      "url": "https://github.com/cloudflare/workers-sdk"
-    },
-    {
       "id": "playwright-docker",
       "group": "entwicklung",
       "name": "Playwright Docker-Abbild",

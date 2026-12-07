@@ -30,6 +30,14 @@ macOS/Linux: `./start.sh` (gleiche Optionen: `--neu-bauen`, `--port`, `--ohne-br
 
 Danach `http://127.0.0.1:4180/` (Hauptmenü) – nur auf dem eigenen Rechner erreichbar.
 
+## GUI-Prototypen (#132)
+
+Der Server speichert Versionen, Status, Wünsche und Überarbeitungen der Bausteine in SQLite (`node:sqlite`, daher
+**Node 22.13 oder neuer**). Datei: `GUI_PROTOTYP_DB` (Vorgabe `gui-tester/daten/prototypen.sqlite`, nicht im Repo;
+im Docker-Abbild `/data/prototypen.sqlite`). Ein leerer Speicher übernimmt `site/src/stand.json`. Person im Verlauf:
+`GUI_PROTOTYP_PERSON` (Vorgabe «Markus Keller»). Schreiben nur per JSON von derselben Herkunft. Regeln:
+`docs/KONZEPT-BAUSTEINE.md` §6.
+
 ## Test-UI für EduKSX-Core (#129)
 
 Lokal leitet der Server `/core/…` an den Testhost von EduKSX-Core weiter (Vorgabe `http://127.0.0.1:8000`, ändern mit
@@ -63,33 +71,87 @@ Bildschirmfotos (nicht im Repo). Handprüfungen in der Oberfläche abhaken und *
 **«Issue-Entwurf öffnen»** öffnet ein neues GitHub-Issue im gewählten Repo mit den offenen Punkten als Testliste – nichts
 wird automatisch angelegt.
 
-## DEV-System (vorbereitet, Entscheid offen)
+## DEV-Server (#135, Entscheid Markus 07.12.2026)
 
-Beide Wege nutzen dasselbe Abbild (`gui-tester/Dockerfile`, Playwright-Basis mit Chromium):
+Die App läuft als Docker-Abbild auf dem **Hostinger-VPS der DEV-Umgebungen** (`76.13.156.138`, neben Intranet,
+Glossary-dev und Registry-dev) hinter dem vorhandenen Traefik, mit Anmeldung. Gleiches Muster wie Glossary und Registry:
+GitHub baut das Abbild, ein Workflow meldet sich per SSH als `deploy` an und darf dort nur `/usr/local/bin/ui-deploy`
+ausführen. Kein neuer Server und kein neuer Traefik nötig, nur ein eigener Ordner. Nie auf PROD oder TEST: Der Server
+startet nur mit `GUI_TESTER_ENV=dev` und einem Host mit «dev» im Namen.
 
-| Weg | Dateien | Schutz |
-| --- | --- | --- |
-| **Cloudflare** (Containers) | `deploy/cloudflare/` (`wrangler.jsonc`, `worker.js`) | Cloudflare Access; der Worker prüft das Access-Token zusätzlich (`ACCESS_AUD`) |
-| **Eigener Server** (Docker) | `deploy/server/docker-compose.yml` | nur `127.0.0.1:4180`; davor Cloudflare Tunnel mit Access oder Caddy mit Anmeldung |
+| Umgebung | Server | Adresse | Wann | Daten |
+|---|---|---|---|---|
+| dev | Hostinger-VPS (Traefik) | `ui-dev.markussx.ch` | jeder Merge auf `main` (Workflow «DEV-Abbild») | GUI-Prototypen (SQLite), nur erfundene Beispiele |
 
-Gemeinsam: `GUI_TESTER_ENV=dev`, `GUI_TESTER_PUBLIC_HOST=<host mit dev>`, Ziele nur aus `GUI_TESTER_ZIELE`, keine
-Umgebung für PROD oder TEST, kein automatisches Ausrollen (kein Workflow). Berichte im Volume `/data/berichte`.
+- **Abbild:** `ghcr.io/markuskeller8200/eduksx-ui-dev:latest` und `:<commit>`; bei PRs nur Probelauf.
+- **Dateien:** `deploy/server/` – `compose.yaml` (Traefik-Labels, Anmeldung, Volume `/data`), `.env.beispiel`,
+  `ui-deploy.sh` (erzwungener Befehl), `sichern.sh` (tägliche Sicherung), `deploy-dev.ps1` (Ausweg von Hand).
+- **Daten:** Volume `daten` → `/data/prototypen.sqlite` (GUI-Prototypen), `/data/berichte`, `/data/sicherungen`.
+- **Traefik** läuft dort mit `network_mode: host` (aus dem Intranet-Setup); er findet den Container über die Labels,
+  ein gemeinsames Netz braucht es nicht. Einstiegspunkt `websecure`, Zertifikat `letsencrypt`.
 
-Cloudflare (sobald entschieden):
+### Einmalig auf dem Server (hPanel → VPS → Browser-Terminal, als root)
+
+Der Benutzer `deploy` besteht bereits (Glossary, Registry). Am einfachsten alles mit `einrichten.sh` (fragt nur das
+Passwort für die Anmeldung, zeigt am Schluss die beiden Werte für GitHub):
 
 ```bash
-cd gui-tester/deploy/cloudflare
-npm install
-npx wrangler secret put ACCESS_AUD   # AUD-Tag der Access-Anwendung für ui-dev.markussx.ch
-npx wrangler deploy
+curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/einrichten.sh -o /tmp/einrichten.sh
+less /tmp/einrichten.sh && bash /tmp/einrichten.sh
 ```
 
-Eigener Server:
+Von Hand, Schritt für Schritt:
 
 ```bash
-GUI_TESTER_PUBLIC_HOST=ui-dev.example.ch GUI_TESTER_ZIELE=glossary-dev.example.ch \
-  docker compose -f gui-tester/deploy/server/docker-compose.yml up -d --build
+# 1. Ordner und Umgebung (Passwort für die Anmeldung frei wählen)
+install -d -m 750 -o deploy -g deploy /docker/eduksx-ui
+cd /docker/eduksx-ui
+curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/.env.beispiel -o .env
+docker run --rm httpd:2-alpine htpasswd -nbB markus 'PASSWORT' | sed 's/\$/$$/g'   # → DEV_ANMELDUNG
+nano .env                                          # DEV_HOST und DEV_ANMELDUNG eintragen
+chown deploy:deploy .env && chmod 600 .env
+
+# 2. Erzwungener Befehl
+curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/ui-deploy.sh -o /tmp/ui-deploy.sh
+less /tmp/ui-deploy.sh                             # kurz ansehen
+install -m 755 -o root -g root /tmp/ui-deploy.sh /usr/local/bin/ui-deploy
+
+# 3. Schlüssel nur für EduKSX-UI, darf nur ui-deploy ausführen
+ssh-keygen -t ed25519 -N "" -C "github-deploy-eduksx-ui" -f /root/ui-deploy-neu
+printf 'command="/usr/local/bin/ui-deploy",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty %s\n' \
+  "$(cat /root/ui-deploy-neu.pub)" >> /home/deploy/.ssh/authorized_keys
+cat /root/ui-deploy-neu                            # → Secret VPS_SSH_KEY (ganzer Inhalt)
+
+# 4. Sicherung (nach dem ersten Ausrollen)
+( crontab -l 2>/dev/null; echo '30 2 * * * /docker/eduksx-ui/sichern.sh >> /docker/eduksx-ui/sichern.log 2>&1' ) | crontab -
 ```
+
+### DNS (markussx.ch)
+
+`A ui-dev → 76.13.156.138` (gleiche IP wie glossary-dev), **nur DNS** (graue Wolke), damit Traefik das Zertifikat bezieht.
+
+### GitHub (EduKSX-UI)
+
+| Wo | Eintrag |
+|---|---|
+| Settings → Environments → **New environment** `dev` → Secrets | `VPS_SSH_KEY` = Inhalt von `/root/ui-deploy-neu`; `VPS_KNOWN_HOSTS` = gleicher Wert wie im Glossary |
+| Environment **dev** → Variables | `VPS_HOST=76.13.156.138`, `VPS_USER=deploy`, `DEV_HOST=ui-dev.markussx.ch` |
+| Settings → Secrets and variables → Actions → **Variables** (Repository) | `DEPLOY_ENABLED=true` |
+
+Optional für den Abgleich der Freigaben (#133): fein eingeschränktes Token nur für EduKSX-UI (Contents und Pull
+requests lesen/schreiben) **auf dem Server** in `.env` als `GUI_PROTOTYP_GITHUB_TOKEN` – nie in GitHub oder im Chat.
+
+### Erstes Ausrollen
+
+1. Actions → **DEV-Abbild** → Run workflow (`main`). Baut, prüft, veröffentlicht und rollt aus.
+2. Nach dem ersten Lauf ist das Paket privat: GitHub → Profil → Packages → `eduksx-ui-dev` → Package settings →
+   Change visibility → **Public** (der Server holt ohne Anmeldung; im Abbild stehen keine Geheimnisse). Danach den
+   Workflow nochmals starten.
+3. Prüfen: `https://ui-dev.markussx.ch/` fragt nach der Anmeldung und zeigt das Hauptmenü.
+4. Aufräumen: `shred -u /root/ui-deploy-neu` (privater Schlüssel nur noch in GitHub).
+
+Danach rollt jeder Merge auf `main` selbst aus; bei einem Fehler startet wieder das vorherige Abbild. Die Daten bleiben
+im Volume erhalten. Von Hand (Ausweg): `.\gui-tester\deploy\server\deploy-dev.ps1 -Server root@76.13.156.138`.
 
 ## Sicherheit
 
@@ -101,5 +163,5 @@ GUI_TESTER_PUBLIC_HOST=ui-dev.example.ch GUI_TESTER_ZIELE=glossary-dev.example.c
 
 ## Abhängigkeiten
 
-Eigenes `package.json` (nicht Teil von `@eduksx/ui`): Playwright (Apache-2.0) und axe-core (MPL-2.0); für Cloudflare
-zusätzlich `@cloudflare/containers` und Wrangler. Eingetragen in `docs/third-party.json`.
+Eigenes `package.json` (nicht Teil von `@eduksx/ui`): Playwright (Apache-2.0) und axe-core (MPL-2.0). SQLite kommt
+mit Node (`node:sqlite`). Eingetragen in `docs/third-party.json`.

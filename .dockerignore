@@ -7,3 +7,4 @@ dist-site
 *.png
 !icons/**/*.png
 !site/public/*.png
+gui-tester/daten

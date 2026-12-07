@@ -1,8 +1,11 @@
-import { Checkbox, Field, Input, NativeSelect, Textarea } from '../../../../src/components/field';
+import { Checkbox, Field, FieldGroup, Input, NativeSelect, SettingRow, Textarea } from '../../../../src/components/field';
+import { Switch } from '../../../../src/components/switch';
+import { useState } from 'react';
 import { Example } from '../../ui';
 import { BausteinSeite } from './vorlage';
 
 export function FieldSeite() {
+    const [mails, setMails] = useState(true);
     return (
         <BausteinSeite
             beispiele={
@@ -29,6 +32,27 @@ export function FieldSeite() {
                         <Checkbox label="Alle Bereiche" indeterminate hint="Einige Bereiche sind gewählt." />
                         <Checkbox label="Bedingungen gelesen" error="Bitte bestätigen." />
                         <Checkbox label="Gesperrt" disabled />
+                    </Example>
+                    <Example label="Feldgruppe und Einstellung als Zeile" className="grid max-w-xl gap-4">
+                        <FieldGroup title="Ausleihe" description="Angaben zum Gerät, erfundene Werte.">
+                            <Field label="Anzahl Geräte">
+                                <Input type="number" min={1} max={30} defaultValue={2} className="max-w-28" />
+                            </Field>
+                            <Field label="Rückgabe am" hint="TT.MM.JJJJ">
+                                <Input type="date" defaultValue="2027-03-15" className="max-w-44" />
+                            </Field>
+                        </FieldGroup>
+                        <div>
+                            <SettingRow label="E-Mail bei neuen Einträgen" hint="Gilt sofort, ohne Speichern.">
+                                <Switch checked={mails} onCheckedChange={setMails} label={<span className="sr-only">E-Mail bei neuen Einträgen</span>} />
+                            </SettingRow>
+                            <SettingRow label="Sprache">
+                                <NativeSelect aria-label="Sprache" defaultValue="de" className="w-40">
+                                    <option value="de">Deutsch</option>
+                                    <option value="en">Englisch</option>
+                                </NativeSelect>
+                            </SettingRow>
+                        </div>
                     </Example>
                 </div>
             }

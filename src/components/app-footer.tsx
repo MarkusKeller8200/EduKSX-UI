@@ -1,3 +1,4 @@
+import { StageBadge, type ReleaseStage } from './badge';
 import { useId, useState } from 'react';
 import { cn } from '../lib/cn';
 import { BrandWordmark } from './brand-wordmark';
@@ -15,6 +16,10 @@ export type FooterLink = {
 export type AppFooterProps = {
     /** Laufende Version ohne «v», z. B. «0.17.1». */
     version: string;
+    /** Stufe des Builds (Beta-Stempel hinter der Version), Vorgabe ohne Stempel. */
+    stage?: ReleaseStage | string;
+    /** Build, z. B. kurzer Commit; erscheint im Tooltip des Stempels. */
+    build?: string;
     /** Versionsseite des Moduls (Änderungen, Releases). */
     versionHref?: string;
     /** Pflichtlinks (GUIDELINE §4.1), in fester Reihenfolge. Fehlt eine Adresse, entfällt der Link. */
@@ -88,6 +93,8 @@ function FooterAnchor({ link }: { link: FooterLink }) {
  */
 export function AppFooter({
     version,
+    stage,
+    build,
     versionHref,
     helpHref,
     privacyHref,
@@ -128,6 +135,7 @@ export function AppFooter({
                     ) : (
                         <span className="text-foreground">{versionText}</span>
                     )}
+                    <StageBadge stage={stage} build={build} />
                     {items.map((link) => (
                         <span key={`${link.label}|${link.href}`} className="contents">
                             <span aria-hidden="true">·</span>
@@ -139,6 +147,7 @@ export function AppFooter({
                     <span className="font-mono text-xs">
                         v{version}
                     </span>
+                    <StageBadge stage={stage} build={build} />
                     <IconButton
                         label={open ? FOOTER_LABELS.toggleOpen : FOOTER_LABELS.toggleClosed}
                         aria-expanded={open}

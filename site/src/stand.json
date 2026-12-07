@@ -1,0 +1,314 @@
+{
+  "app-header": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Gemeinsame Kopfzeile mit Modulwechsel.",
+        "issues": [
+          6
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Gemeinsame Kopfzeile mit Modulwechsel."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "brand-wordmark": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Wortmarke als Text mit Farbsegmenten nach CI.",
+        "issues": [
+          5
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Wortmarke als Text mit Farbsegmenten nach CI."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "button": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Varianten und Grössen wie shadcn/ui, Zustände über Tokens.",
+        "issues": [
+          27
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Varianten und Grössen wie shadcn/ui, Zustände über Tokens."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "dialog": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Dialog und Rückfrage auf dem nativen <dialog>.",
+        "issues": [
+          27
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Dialog und Rückfrage auf dem nativen <dialog>."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "eduksx-icon": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Icon-Set im Code, Farben über Markentokens.",
+        "issues": [
+          31,
+          30
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Icon-Set im Code, Farben über Markentokens."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "formularfelder": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Field mit Beschriftung, Hinweis und Fehler.",
+        "issues": [
+          27
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Field mit Beschriftung, Hinweis und Fehler."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "hinweisbox": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Hinweisbox Info, Erfolg, Warnung, Fehler.",
+        "issues": [
+          27,
+          11
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Hinweisbox Info, Erfolg, Warnung, Fehler."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "history-list": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Ansicht «Verlauf» nach DB A7, mit vorher/nachher für Bildschirmleser.",
+        "issues": [
+          7,
+          13
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Ansicht «Verlauf» nach DB A7, mit vorher/nachher für Bildschirmleser."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "module-switcher": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Modulwechsel als Disclosure; schliesst bei Fokusverlust.",
+        "issues": [
+          6,
+          12
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Modulwechsel als Disclosure; schliesst bei Fokusverlust."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "tabelle": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Einfache Tabelle mit Sortierknopf.",
+        "issues": [
+          27
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Einfache Tabelle mit Sortierknopf."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "tooltip": {
+    "versionen": [
+      {
+        "version": "1.0.0",
+        "status": "pruefung",
+        "aenderungen": "Tooltip nach WCAG 1.4.13.",
+        "issues": [
+          27
+        ],
+        "verlauf": [
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "entwicklung",
+            "bemerkung": "Tooltip nach WCAG 1.4.13."
+          },
+          {
+            "datum": "22.11.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  }
+}

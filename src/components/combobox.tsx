@@ -1,0 +1,268 @@
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { cn } from '../lib/cn';
+import { Button, IconButton } from './button';
+import { FIELD_CONTROL_CLASSES, useFieldControl } from './field';
+import { CheckSymbol, ChevronDownSymbol, SearchSymbol, XSymbol } from './symbols';
+
+/*
+ * Bausteine «Auswahl mit Suche» und «Mehrfachauswahl» (Eingabe, KONZEPT-BAUSTEINE 2.30 und 2.31).
+ * - Combobox (ARIA 1.2 «Combobox» mit Liste): Tippen filtert ohne Akzente und Gross/Klein, Zusatzangabe je Eintrag,
+ *   Pfeil hoch/runter, Enter wählt, Esc schliesst (zweites Esc stellt die Wahl wieder her). Für lange Listen
+ *   (eine Person aus 500, ein Gerät); bis etwa 15 Einträge genügt das Dropdown (NativeSelect).
+ * - MultiSelect: mehrere Werte (Klassen, Zielgruppen) mit Suche, «Alle»/«Keine» und den gewählten Werten als
+ *   Kennzeichen, die sich einzeln entfernen lassen. Die Liste besteht aus Kontrollkästchen (Tastatur wie gewohnt).
+ */
+
+export type ComboboxOption = { value: string; label: string; hint?: string; disabled?: boolean };
+
+/** Für die Suche: klein, ohne Akzente/Umlaut-Punkte, ohne doppelte Leerzeichen («Zürich» findet «zurich»). */
+export function normalizeSearch(text: string): string {
+    return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+export function filterOptions(options: ComboboxOption[], query: string): ComboboxOption[] {
+    const q = normalizeSearch(query);
+    if (!q) return options;
+    const teile = q.split(' ');
+    return options.filter((o) => {
+        const t = normalizeSearch(`${o.label} ${o.hint ?? ''}`);
+        return teile.every((w) => t.includes(w));
+    });
+}
+
+export type ComboboxProps = {
+    options: ComboboxOption[];
+    value: string | null;
+    onChange: (value: string | null) => void;
+    placeholder?: string;
+    emptyText?: string;
+    /** höchstens so viele Treffer zeigen (Vorgabe 50) */
+    limit?: number;
+    id?: string;
+    disabled?: boolean;
+    required?: boolean;
+    'aria-describedby'?: string;
+    'aria-invalid'?: boolean;
+    className?: string;
+};
+
+export function Combobox({ options, value, onChange, placeholder = 'Suchen …', emptyText = 'Nichts gefunden.', limit = 50, className, ...rest }: ComboboxProps) {
+    const p = useFieldControl(rest);
+    const listId = useId();
+    const gewaehlt = options.find((o) => o.value === value) ?? null;
+    const [text, setText] = useState(gewaehlt?.label ?? '');
+    const [offen, setOffen] = useState(false);
+    const [aktiv, setAktiv] = useState(0);
+    const rahmen = useRef<HTMLDivElement>(null);
+    const feld = useRef<HTMLInputElement>(null);
+    const treffer = useMemo(() => filterOptions(options, offen && text !== gewaehlt?.label ? text : '').slice(0, limit), [options, text, offen, gewaehlt, limit]);
+
+    useEffect(() => {
+        if (!offen) setText(gewaehlt?.label ?? '');
+    }, [gewaehlt, offen]);
+    useEffect(() => {
+        if (!offen) return;
+        const klick = (e: MouseEvent) => {
+            if (rahmen.current && !rahmen.current.contains(e.target as Node)) setOffen(false);
+        };
+        document.addEventListener('mousedown', klick);
+        return () => document.removeEventListener('mousedown', klick);
+    }, [offen]);
+
+    const waehlen = (o: ComboboxOption) => {
+        if (o.disabled) return;
+        onChange(o.value);
+        setText(o.label);
+        setOffen(false);
+    };
+    const optId = (i: number) => `${listId}-o${i}`;
+
+    return (
+        <div ref={rahmen} className={cn('relative', className)} data-slot="combobox">
+            <SearchSymbol className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+                ref={feld}
+                {...p}
+                type="text"
+                role="combobox"
+                autoComplete="off"
+                aria-autocomplete="list"
+                aria-expanded={offen}
+                aria-controls={listId}
+                aria-activedescendant={offen && treffer[aktiv] ? optId(aktiv) : undefined}
+                placeholder={placeholder}
+                value={text}
+                onChange={(e) => {
+                    setText(e.target.value);
+                    setOffen(true);
+                    setAktiv(0);
+                    if (!e.target.value) onChange(null);
+                }}
+                onFocus={() => setAktiv(0)}
+                onClick={() => setOffen(true)}
+                onKeyDown={(e) => {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        if (!offen) setOffen(true);
+                        else setAktiv((a) => Math.min(a + 1, treffer.length - 1));
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        setAktiv((a) => Math.max(a - 1, 0));
+                    } else if (e.key === 'Enter' && offen) {
+                        e.preventDefault();
+                        if (treffer[aktiv]) waehlen(treffer[aktiv]);
+                    } else if (e.key === 'Escape') {
+                        if (offen) {
+                            e.preventDefault();
+                            setOffen(false);
+                        } else if (text) {
+                            e.preventDefault();
+                            setText(gewaehlt?.label ?? '');
+                        }
+                    }
+                }}
+                className={cn(FIELD_CONTROL_CLASSES, 'h-9 py-1 pr-9 pl-9')}
+            />
+            <ChevronDownSymbol className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            {offen && (
+                <ul id={listId} role="listbox" className="absolute top-full right-0 left-0 z-50 mt-1 max-h-64 overflow-auto rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
+                    {treffer.length === 0 && (
+                        <li role="presentation" className="px-2 py-3 text-center text-muted-foreground">
+                            {emptyText}
+                        </li>
+                    )}
+                    {treffer.map((o, i) => (
+                        <li
+                            key={o.value}
+                            id={optId(i)}
+                            role="option"
+                            aria-selected={o.value === value}
+                            aria-disabled={o.disabled || undefined}
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={() => waehlen(o)}
+                            onMouseMove={() => setAktiv(i)}
+                            className={cn(
+                                'flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5',
+                                i === aktiv && 'bg-accent text-accent-foreground',
+                                o.disabled && 'cursor-not-allowed opacity-50',
+                            )}
+                        >
+                            <span className="flex size-4 shrink-0 items-center">{o.value === value && <CheckSymbol />}</span>
+                            <span className="min-w-0 flex-1 truncate">{o.label}</span>
+                            {o.hint && <span className="shrink-0 text-xs text-muted-foreground">{o.hint}</span>}
+                        </li>
+                    ))}
+                </ul>
+            )}
+            <span className="sr-only" aria-live="polite">
+                {offen ? `${treffer.length} ${treffer.length === 1 ? 'Treffer' : 'Treffer'}` : ''}
+            </span>
+        </div>
+    );
+}
+
+export type MultiSelectProps = {
+    options: ComboboxOption[];
+    value: string[];
+    onChange: (value: string[]) => void;
+    /** Name der Auswahl, z. B. «Klassen» (für Knopf, Liste und Kennzeichen) */
+    label: string;
+    placeholder?: string;
+    className?: string;
+};
+
+export function MultiSelect({ options, value, onChange, label, placeholder = 'Auswählen …', className }: MultiSelectProps) {
+    const [offen, setOffen] = useState(false);
+    const [suche, setSuche] = useState('');
+    const panelId = useId();
+    const rahmen = useRef<HTMLDivElement>(null);
+    const treffer = filterOptions(options, suche);
+    const gewaehlt = options.filter((o) => value.includes(o.value));
+    const umschalten = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : options.filter((o) => o.value === v || value.includes(o.value)).map((o) => o.value));
+    useEffect(() => {
+        if (!offen) return;
+        const klick = (e: MouseEvent) => {
+            if (rahmen.current && !rahmen.current.contains(e.target as Node)) setOffen(false);
+        };
+        document.addEventListener('mousedown', klick);
+        return () => document.removeEventListener('mousedown', klick);
+    }, [offen]);
+    return (
+        <div ref={rahmen} className={cn('relative grid gap-2', className)} data-slot="multi-select">
+            <button
+                type="button"
+                aria-expanded={offen}
+                aria-controls={panelId}
+                onClick={() => setOffen(!offen)}
+                className={cn(FIELD_CONTROL_CLASSES, 'flex h-9 cursor-pointer items-center justify-between gap-2 px-3 text-left')}
+            >
+                <span className={cn('truncate', gewaehlt.length === 0 && 'text-muted-foreground')}>
+                    {gewaehlt.length === 0 ? placeholder : `${label}: ${gewaehlt.length} gewählt`}
+                </span>
+                <ChevronDownSymbol className="size-4 shrink-0 text-muted-foreground" />
+            </button>
+            {offen && (
+                <div
+                    id={panelId}
+                    role="group"
+                    aria-label={label}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                            e.preventDefault();
+                            setOffen(false);
+                            rahmen.current?.querySelector<HTMLElement>('button[aria-expanded]')?.focus();
+                        }
+                    }}
+                    className="absolute top-11 right-0 left-0 z-50 grid gap-2 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow-lg"
+                >
+                    <div className="relative">
+                        <SearchSymbol className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+                        <input
+                            type="search"
+                            autoFocus
+                            aria-label={`${label} durchsuchen`}
+                            placeholder="Suchen …"
+                            value={suche}
+                            onChange={(e) => setSuche(e.target.value)}
+                            className={cn(FIELD_CONTROL_CLASSES, 'h-8 pr-2 pl-8')}
+                        />
+                    </div>
+                    <div className="flex gap-2">
+                        <Button size="sm" variant="ghost" onClick={() => onChange([...new Set([...value, ...treffer.filter((o) => !o.disabled).map((o) => o.value)])])}>
+                            Alle
+                        </Button>
+                        <Button size="sm" variant="ghost" onClick={() => onChange(suche ? value.filter((v) => !treffer.some((o) => o.value === v)) : [])}>
+                            Keine
+                        </Button>
+                    </div>
+                    <ul className="max-h-56 overflow-auto">
+                        {treffer.length === 0 && <li className="px-2 py-3 text-center text-muted-foreground">Nichts gefunden.</li>}
+                        {treffer.map((o) => (
+                            <li key={o.value}>
+                                <label className={cn('flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent', o.disabled && 'cursor-not-allowed opacity-50')}>
+                                    <input type="checkbox" className="size-4 accent-primary" checked={value.includes(o.value)} disabled={o.disabled} onChange={() => umschalten(o.value)} />
+                                    <span className="flex-1">{o.label}</span>
+                                    {o.hint && <span className="text-xs text-muted-foreground">{o.hint}</span>}
+                                </label>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+            {gewaehlt.length > 0 && (
+                <ul aria-label={`Gewählte ${label}`} className="flex flex-wrap gap-1.5">
+                    {gewaehlt.map((o) => (
+                        <li key={o.value} className="inline-flex items-center gap-0.5 rounded-full border border-border bg-muted py-0.5 pr-0.5 pl-2.5 text-xs font-medium">
+                            {o.label}
+                            <RemoveChip label={`${o.label} entfernen`} onRemove={() => onChange(value.filter((v) => v !== o.value))} />
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+}
+
+function RemoveChip({ label, onRemove }: { label: string; onRemove: () => void }): ReactNode {
+    return <IconButton label={label} icon={<XSymbol className="size-3" />} size="icon-xs" className="size-6 rounded-full" onClick={onRemove} />;
+}

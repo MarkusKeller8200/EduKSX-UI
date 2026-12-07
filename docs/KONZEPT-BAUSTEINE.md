@@ -93,6 +93,30 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
   plus Balken links (nicht nur Farbe). **Leer:** `TableEmpty` mit «Keine Einträge.».
 - Schrift 14 px (T1), Zeilen ohne feste Höhe (Text darf umbrechen).
 
+### 2.4a Bearbeitbare Tabelle (3.1, #138) – `DataTable`
+
+Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Listen ohne Bearbeiten.
+- **Werkzeugleiste:** Suche über alle sichtbaren Spalten (ohne Akzente, Gross/Klein egal), «Ansicht» (gespeicherte
+  Spalten, Sortierung, Filter), «Spalten» (ein-/ausblenden, mindestens eine bleibt), «Export» (sichtbare Zeilen und
+  Spalten als CSV mit Semikolon, UTF-8 mit BOM für Excel), «Rückgängig». Anzahl «x von y Zeilen» und Auswahl werden
+  angesagt (aria-live).
+- **Filter je Spalte** unter dem Kopf: Text enthält; Zahl auch mit Vergleich (`>5`, `<=3`, `=80`, Apostroph erlaubt);
+  Auswahl genau («Alle» = kein Filter).
+- **Sortieren:** Klick im Kopf auf → ab → aus; Umschalt+Klick fügt eine Stufe hinzu (höchstens drei, Nummer neben
+  dem Pfeil); `aria-sort` am Kopf. Zahlen numerisch, Text nach de-CH.
+- **Bearbeiten wie in Excel** (mit `onRowsChange`): Tabelle als `grid`, eine Zelle im Tab-Ablauf (roving tabindex).
+  Pfeile, Pos1/Ende (mit Ctrl ganz oben/unten) wählen; Enter, F2, Doppelklick oder direkt lostippen bearbeitet;
+  Enter speichert und geht nach unten (Umschalt nach oben), Tab nach rechts, Esc bricht ab; Entf leert; Ctrl/⌘ Z
+  macht die letzten 50 Änderungen rückgängig. Spalten mit `editable: false` sind gesperrt.
+- **Auswahl** (`selectable`): Kästchen je Zeile mit Namen, Kopf-Kästchen «alle sichtbaren» (teilweise = gemischt).
+- **Farbige Werte** (`colors` je Spalte) als `ValueBadge` (2.39). Kopfzeile bleibt beim Scrollen stehen, der Bereich
+  scrollt in sich (höchstens 32 rem hoch).
+- **Aus dem INTRANET noch offen** (nach Bedarf, je eigene Version): Kopieren/Einfügen von Bereichen (auch aus Excel),
+  Bereiche mit Umschalt wählen, Ctrl+Y, Gruppieren (auch nach Mehrfachwerten), Spalten verschieben (Einrastpunkt),
+  fixieren, Breite ziehen/automatisch, Kachelansicht, Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
+  Zeile, Tabelle und Kopf mit eigenen Zeilen-Einträgen, «Neue Zeile», eigene Exporte, Editoren für Mehrfachauswahl
+  (Häkchen-Liste) und Datum (Kalender, Leeren, Heute), Sortieren-Dialog mit drei Stufen.
+
 ### 2.5 Dialog (4.1) – `Dialog`
 
 - Natives `<dialog>` mit `showModal()`: Seite dahinter gesperrt, Fokus bleibt im Dialog, Esc schliesst; der Baustein
@@ -167,6 +191,272 @@ EduKSX-Registry U33). Läuft ohne EduKSX-Plattform.
   optionalem Sollwert, «Werte als Text» zum Aufklappen). Kein fester Dunkel-Stil, Farben aus Theme und Farbschema.
 - Regeln: `KONZEPT-OBERFLAECHE.md` §3.2.
 
+### 2.12 Banner (aus dem INTRANET, #139) – `Banner`
+
+Hinweis über die ganze Breite oben auf der Seite: Wartung, Prototyp, neue Version. Arten Info, Warnung, Erfolg, immer
+mit Symbol und Text; benannter Bereich (`role="region"`, Name = Art). Optional mit Aktion und «Banner schliessen» (das
+Modul merkt sich das Schliessen). Höchstens ein Banner je Seite. Für Rückmeldungen auf eine Aktion: Hinweisbox oder
+Toast.
+
+### 2.13 Ladezustände (#139) – `Spinner`, `Skeleton`, `SkeletonText`
+
+Spinner für kurze Wartezeiten (sagt «Wird geladen» einmal an, `role="status"`), auch im Knopf (`Button loading`).
+Platzhalter in der Form des Inhalts für Listen, Karten und Tabellen; stumm (`aria-hidden`), der ladende Bereich trägt
+`aria-busy`. Bei «weniger Bewegung» dreht und pulsiert nichts. Der Inhalt ersetzt die Platzhalter ohne Springen.
+
+### 2.14 Popover (#139) – `Popover`
+
+Kleines Fenster an einem Knopf für Hilfe, Filter oder eine kurze Auswahl, nicht modal. Öffnen per Klick, Enter oder
+Leertaste; der Fokus springt ins Fenster (`role="dialog"` mit Namen), der Knopf meldet `aria-expanded`. Schliessen mit
+Esc, Klick daneben oder einem Knopf darin («Übernehmen»); danach Fokus zurück zum Knopf. Längere Inhalte: Dialog oder
+Seitenpanel.
+
+### 2.15 Vorschaukarte (#139) – `HoverCard`
+
+Kleine Vorschau beim Darüberfahren (500 ms Verzögerung) oder Fokussieren eines Links, z. B. einer Person. Nur
+Zusatzinformation ohne Bedienelemente; der Link führt immer zur ganzen Seite. Bleibt, solange die Maus darauf liegt,
+schliesst mit Esc (WCAG 1.4.13). Für Bildschirmleser Beschreibung des Links.
+
+### 2.16 Kurze Meldungen (#139, ergänzt B3) – `ToastProvider`, `useToast`
+
+Bestätigung nach einer Aktion, ohne die Arbeit zu unterbrechen («Gespeichert», «Gelöscht – Rückgängig»). Bereich
+«Meldungen» unten rechts (Handy: unten über die Breite), höchstens drei, neueste unten. Verschwindet nach 6 s und hält
+bei Maus oder Fokus an (WCAG 2.2.1); Fehler bleiben, bis sie geschlossen werden. Erfolg und Hinweis höflich
+(`status`), Warnung und Fehler sofort (`alert`). Nie der einzige Ort einer wichtigen Angabe.
+
+Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nicht mit Klick daneben, Fokus zuerst auf
+«Abbrechen», Esc gilt als Abbrechen.
+
+### 2.17 Menü (aus dem INTRANET, #136) – `SideNav`, `DropdownMenu`, `MoreMenu`, `Breadcrumbs`, `NavMenu`
+
+- **Seitenleiste** (`SideNav`): Hauptmenüs mit eigener Farbe (Farbbalken aus einem Token, z. B. `var(--chart-2)`),
+  Untermenüs aufklappbar (`aria-expanded`), der aktive Eintrag mit `aria-current="page"` und Markierung links. Die
+  Gruppe mit dem aktiven Eintrag ist beim Laden offen. Auf dem Handy liegt die Seitenleiste im Seitenpanel von links.
+- **Aktionsmenü** (`DropdownMenu`, ARIA «Menu Button»): Aktionen zu einer Zeile oder Seite. Enter, Leertaste oder Pfeil
+  runter öffnen (Pfeil hoch: letzter Eintrag), im Menü Pfeil hoch/runter, Pos1/Ende und Anfangsbuchstabe, Enter wählt,
+  Esc schliesst; der Fokus geht zurück an den Knopf. **Gefährliches zuletzt:** rot und mit Trennlinie, der Baustein
+  sortiert selbst (`orderMenuItems`); Löschen fragt danach mit der Rückfrage (2.6) nach. Gesperrte Einträge bleiben
+  sichtbar. `MoreMenu` ist derselbe Baustein mit dem Symbol-Knopf «…» («Weitere Aktionen»).
+- **Breadcrumbs:** zeigen, wo man ist (`nav` «Pfad», letzter Eintrag `aria-current="page"`). Der **erste Eintrag öffnet
+  das Menü wieder** (z. B. Seitenleiste auf dem Handy). Auf dem Handy nur erster und letzter Eintrag, dazwischen «…».
+- **Navigationsmenü oben** (`NavMenu`): wenige Bereiche als Links, Gruppen klappen eine Liste von Links auf
+  (Disclosure, keine `role="menu"`, weil es Links sind); Esc und Klick daneben schliessen.
+- Die Kopfzeile (`AppHeader`, `ModuleSwitcher`) bleibt unverändert; das Hauptmenü eines Moduls ist die Seitenleiste.
+
+### 2.18 Seitenpanel (#136) – `Sheet`
+
+Fährt von der Seite oder von unten ein: Details, Filter oder Bearbeiten, ohne die Seite zu verlassen. **Rechts** Details
+und Bearbeiten (Vorgabe, 400 px, `sm` 320, `lg` 560), **links** das Menü auf dem Handy, **unten** (Drawer) Aktionen auf
+dem Handy (höchstens 85 % hoch, Griff oben). Technik wie der Dialog (2.5, natives `<dialog>`): Seite dahinter gesperrt,
+Fokus bleibt im Panel, **Esc, Klick daneben und «Schliessen»** schliessen, Fokus zurück an den Auslöser. Knöpfe unten
+fest (Hauptaktion zuletzt). Ungespeicherte Änderungen fragen vor dem Schliessen nach.
+
+### 2.19 Reiter (#136) – `Tabs`
+
+Teilt eine Seite in Bereiche, von denen immer einer sichtbar ist (ARIA «Tabs»). Pfeiltasten links/rechts wechseln
+sofort, **Pos1/Ende** an Anfang und Ende, gesperrte Reiter werden übersprungen; nur der gewählte Reiter ist mit Tab
+erreichbar. Reiter mit oder ohne Symbol (16 px, immer mit Text). Ein **gesperrter Reiter** bleibt sichtbar
+(`aria-disabled`), der Grund steht in der Nähe. Reiter nicht für Schritte eines Ablaufs (dafür 2.21).
+
+### 2.20 Seitenweise Anzeige (#136) – `Pagination`
+
+Blättern in langen Listen ausserhalb der Tabelle (Mitteilungen, Verlauf; für Tabellen gilt 2.4).
+«Zurück»/«Weiter» mit Text, Seitenzahlen mit **«…»** für Lücken (erste und letzte Seite immer, die aktuelle mit je einem
+Nachbarn; `pageRange`). Die aktuelle Seite trägt `aria-current="page"`; am Anfang/Ende ist der Knopf gesperrt. Auf dem
+Handy nur «Seite x von y» zwischen den Knöpfen. Über der Liste steht, was gezeigt wird («Mitteilungen 31–40 von 120»).
+
+### 2.21 Schrittanzeige (#136) – `Stepper`
+
+Zeigt Abläufe in Schritten (Geräteausgabe, Import, Versand): **erledigt** (Haken, Primärfarbe), **aktuell** (fett,
+`aria-current="step"`), **offen** (grau). Der Zustand steht für Bildschirmleser auch als Text («Schritt 2 von 4,
+aktueller Schritt»). Schritte mit Titel und kurzer Beschreibung; ab Tablet nebeneinander, **auf dem Handy
+untereinander**. «Zurück»/«Weiter» stehen darunter (Hauptaktion rechts, im letzten Schritt «Abschliessen»).
+
+### 2.22 Umschalter und Aufklappen (#136) – `ToggleGroup`, `Toggle`, `Collapsible`
+
+- **Umschaltgruppe:** genau eine von wenigen Optionen (Ansicht Liste/Karten, Zeitraum). Leiste wie Farbschema und
+  Ansicht (36 px, `bg-muted`, gewählte Option als Fläche), Knöpfe mit `aria-pressed`; nur Symbole nur mit Tooltip und
+  `aria-label`. `ColorSchemeToggle` und `ViewWidthToggle` sind feste Fälle davon.
+- **Ein/Aus-Knopf** (`Toggle`): eine Einstellung, die sofort gilt («Nur meine»), `aria-pressed`; der Zustand ist auch
+  ohne Farbe erkennbar (Rahmen, Haken). In Formularen mit «Speichern» stattdessen Checkbox oder Schalter.
+- **Aufklappbarer Bereich** (`Collapsible`): Knopf mit `aria-expanded` und Pfeil, Inhalt bleibt im Fluss der Seite
+  (kein Überlagern), z. B. «Erweiterte Suche». Für mehrere gleichartige Bereiche untereinander.
+
+### 2.23 Kontextmenü (#136) – `ContextMenu` mit `MoreMenu`
+
+Aktionen mit **Rechtsklick**, **langem Drücken** (Touch, 500 ms, z. B. iPad), **Shift+F10** oder der **Menütaste**.
+Bedienung im Menü wie beim Aktionsmenü (2.17), das Menü bleibt im Fenster. Das Kontextmenü ist nie der einzige Weg:
+**immer zusätzlich ein sichtbarer Knopf «…»** (`MoreMenu`) mit denselben Aktionen in derselben Reihenfolge.
+
+### 2.24 Geteilte Ansicht (#136) – `SplitView`
+
+Zwei Bereiche nebeneinander mit verschiebbarer Trennlinie, z. B. Liste links und Details rechts (ARIA «Window
+Splitter», `role="separator"` mit Wert in Prozent). **Ziehen mit Maus und Touch**, **Pfeiltasten** (2 %, mit Shift
+10 %), **Pos1/Ende** an die Grenzen, **Doppelklick** oder Enter zurück auf die Vorgabe. Grenzen für kleinste und
+grösste Breite (Vorgabe 20–80 %). Unter Tablet-Breite stehen die Bereiche untereinander, ohne Trennlinie.
+
+**Befehlspalette** (#136 abgeglichen): `CommandPalette` (2.10, KONZEPT-OBERFLAECHE K1) erfüllt die Regeln des
+INTRANET bereits – Ctrl+K (Mac: Cmd+K) oder Knopf, Tippen filtert, Gruppen nach Art, Pfeiltasten und Enter.
+
+### 2.25 Knopfgruppe (aus dem INTRANET, #137) – `ButtonGroup`
+
+Zusammengehörende Knöpfe ohne Abstand in einem gemeinsamen Rahmen: Aktionen (Export CSV / Excel mit Menü «Weitere»),
+Auswahl der Ansicht (Liste / Kacheln, `aria-pressed`) und Ein/Aus-Knöpfe (Fett, Kursiv). Die Gruppe ist benannt
+(`role="group"`), der Fokus liegt sichtbar über den Nachbarn. Höchstens drei bis vier Knöpfe, sonst Menü «Weitere».
+Für eine Auswahl aus Optionen in der Kopfzeile gilt die Umschaltgruppe (2.22).
+
+### 2.26 Eingabegruppe (#137) – `InputGroup`, `SearchField`, `CopyField`
+
+Feld mit Symbol, Text davor/danach oder Knopf in einem Rahmen: Suche mit Symbol und «Leeren» (auch Esc), Text davor
+und danach («CHF», «@schule.example»; Bildschirmleser hören ihn mit), Knopf im Feld (Kopieren, meldet «Kopiert»). Der
+Rahmen zeigt Fokus und Fehler des Felds. Funktioniert in `Field` wie jedes Feld (2.3).
+
+### 2.27 Dropdown und Optionsfelder (#137) – `NativeSelect`, `RadioGroup`
+
+- **Dropdown:** das Auswahlfeld des Browsers (2.3) ohne Vorauswahl («Bitte wählen»), mit Vorauswahl, gesperrt, mit
+  Fehler. Bis etwa 15 Einträge; länger: Auswahl mit Suche (2.30). Kurze Mehrfachauswahl: 2.31.
+- **Optionsfelder:** genau eine Wahl aus 2–5 sichtbaren Möglichkeiten (Zielgruppe, Art der Abgabe). Native Radios in
+  `fieldset`/`legend`: Pfeiltasten wechseln, Tab springt in die Gruppe und hinaus. Untereinander (Vorgabe) oder
+  nebeneinander, Hinweis je Möglichkeit, gesperrte Möglichkeit sichtbar, Fehler für die ganze Gruppe.
+
+### 2.28 Schalter (#137) – `Switch`
+
+Ein/Aus für Einstellungen, die **sofort gelten** (Benachrichtigungen). In Formularen mit «Speichern» das
+Kontrollkästchen verwenden. `role="switch"` mit `aria-checked`, Beschriftung und Hinweis rechts, gesperrt möglich; der
+Zustand ist ohne Farbe erkennbar (Lage, optional «Ein»/«Aus»). Einstellungen als Zeile: `SettingRow` (2.3).
+
+### 2.29 Schieberegler (#137) – `Slider`
+
+Wert in einem Bereich (Anzahl Geräte, Prozent). Der Wert steht **immer daneben** mit Einheit und wird mit Einheit
+vorgelesen. Natives `input type="range"`: Pfeile im Schritt, Bild auf/ab, Pos1/Ende. Für genaue Werte zusätzlich ein
+Zahlenfeld.
+
+### 2.30 Auswahl mit Suche (#137) – `Combobox`
+
+Auswahl aus langen Listen (eine Person aus 500, ein Gerät). Tippen filtert **ohne Akzente und Gross/Klein**
+(`normalizeSearch`: «zurcher» findet «Zürcher»), mehrere Wörter grenzen ein. Zusatzangabe je Eintrag rechts (Klasse).
+Pfeile, Enter wählt, Esc schliesst; die Anzahl Treffer wird angesagt. Höchstens 50 Treffer sichtbar.
+
+### 2.31 Mehrfachauswahl (#137) – `MultiSelect`
+
+Mehrere Werte (Klassen, Zielgruppen): Knopf mit Anzahl, Liste mit Suche und Kontrollkästchen, **«Alle» / «Keine»**
+(bei Suche nur für die Treffer), gewählte Werte als **Kennzeichen**, einzeln entfernbar (Knopf 24 px, WCAG 2.5.8).
+
+### 2.32 Datumsauswahl (#137) – `DatePicker`
+
+Datum **eintippen** (TT.MM.JJJJ, auch «15.3.27») oder im **Kalender** wählen. Woche beginnt am Montag, heute ist
+markiert, frühestes/spätestes Datum gesperrt und beim Eintippen geprüft (Fehler sagt den erlaubten Bereich). Kalender:
+Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat (Shift: Jahr), Pos1/Ende, Enter, Esc. Werte als `JJJJ-MM-TT`.
+
+### 2.33 Datei hochladen (#137) – `FileDrop`, `Attachment`
+
+Ablagefläche zum Hineinziehen oder Anklicken (Liste, Export aus einem Fremdsystem, Dokument, PDF). Eine oder mehrere
+Dateien, erlaubte Typen und Höchstgrösse stehen auf der Fläche und werden **im Browser geprüft** (Fehler mit
+Dateiname). Die Dateien bleiben im Browser, bis das Formular gesendet wird. Liste mit Entfernen; `Attachment` zeigt
+Vorschaubild (Bilder), Grösse, Fortschritt und Fehler.
+
+### 2.34 Drag & Drop (#137) – `SortableList`, `AssignBoard`
+
+Ziehen und Ablegen: Liste umsortieren, Zuordnen (Personen → Gruppen) und Kanban (Status von Tickets, Bestellungen).
+Eigenbau ohne Bibliothek (B1, statt dnd-kit im INTRANET). **Alles geht auch ohne Ziehen:** Griff fokussieren,
+Leertaste hebt an, Pfeile verschieben, Leertaste legt ab, Esc bricht ab; dazu Knöpfe «Nach oben/unten» bzw. «Nach …»
+mit der Zielspalte. Jede Änderung wird angesagt. Dateien: 2.33; Tabellen-Spalten im Spaltenmenü (2.4).
+
+### 2.35 Fragebogen (#137) – `Questionnaire`
+
+Umfrage in Schritten (Modul «Umfragen») mit Einfach-, Mehrfachauswahl und Freitext. Eine Frage pro Schritt mit
+«Frage x von y» und Balken; Pflichtfragen melden einen Fehler, freiwillige haben «Überspringen». Am Schluss eine
+**Übersicht mit «Ändern»** je Frage vor «Absenden». Beim Wechsel geht der Fokus auf die Überschrift der Frage.
+
+**Abgeglichen (#137):** `Button` (2.1) erfüllt die Regeln bereits (Varianten, Grössen, mit Symbol, nur Symbol mit
+Tooltip, lädt, gesperrt). Formularfelder (2.3) sind ergänzt um `FieldGroup` (Feldgruppe mit Überschrift) und
+`SettingRow` (Einstellung als Zeile); Zahl und Datum nutzen `Input type="number"/"date"`.
+
+### 2.36 Typografie (#138) – `Heading`, `Lead`, `Text`, `Blockquote`, `InlineCode`, `Kbd`, `KbdGroup`, `Separator`, `Prose`
+
+Grundlage für Mitteilungen und Handbuch; Schriften, Grössen und Gewichte in KONZEPT-TOKENS §2 (Seite «Typografie»).
+Überschriften H1–H4 nach der Gliederung (ein H1 je Seite, keine Ebene überspringen); `Lead` als Einleitung unter
+dem Titel; Fliesstext höchstens etwa 70 Zeichen breit; Listen mit Punkten, Nummern nur bei Reihenfolge; Zitat mit
+Linie und Quelle; leiser und kleiner Text für Hinweise. Code im Text und Tasten (`Kbd`, «Ctrl + K») werden nicht
+übersetzt. Trennlinie dekorativ (für Bildschirmleser unsichtbar), ausser sie trennt Inhalte. Text aus Markdown in
+`Prose`, dann gelten dieselben Regeln ohne eigene Klassen.
+
+### 2.37 Eintrag (#138) – `Item`, `ItemList`, `ItemGroup`
+
+Zeile mit Symbol oder Bild, Titel, Beschreibung, Zusatzangabe und Aktionen – für Personen, Dokumente, Plugins.
+Beschreibung einzeilig gekürzt, Zusatzangabe erst ab Tablet. Mit `href` ist der ganze Eintrag das Klickziel, die
+Aktionen bleiben eigene Ziele mit Namen («Aktionen für Anna»); mehr als zwei Aktionen ins Menü «…». Varianten: mit
+Rahmen, ohne (in `ItemList` mit Trennlinien), gedämpft.
+
+### 2.38 Karten & Seitenkopf (#138) – `PageHeader`, `Card`, `CardHeader`, `CardContent`, `CardFooter`, `Metric`, `EmptyState`
+
+**Seitenkopf:** H1, Beschreibung in einem Satz, Hauptaktion rechts (Handy: darunter). **Karte:** Kopf mit Titel,
+Beschreibung und Aktion, Inhalt, Fuss mit Aktionen; Überschriftenebene passt zur Seite (`level`). **Kennzahl:**
+Bezeichnung, Wert gross, Veränderung mit Vorzeichen und Text («+12 % seit Vormonat»); Farbe (Erfolg/Fehler) nur
+zusätzlich, `higherIsBetter` legt fest, was gut ist. **Leerer Zustand:** sagt, warum nichts da ist, und bietet den
+nächsten Schritt. Kacheln der Startseite bleiben `Tile` (K2, 2.11).
+
+### 2.39 Badges, Status & Avatar (#138) – `Badge`, `ValueBadge`, `CountBadge`, `Avatar`, `AvatarGroup`
+
+Badge: ein bis zwei Wörter, Varianten Haupt, Neben, Umriss, Erfolg, Warnung, Hinweis, Fehler – Status immer mit
+Text (WCAG 1.4.1). **Auswahlwerte im Farbkonzept:** `ValueBadge` mit den Farben brand, slate, sky, cyan, teal,
+emerald, amber, orange, rose, violet, indigo (hell/dunkel mit Kontrast AA); welcher Wert welche Farbe hat, steht in
+den Einstellungen des Moduls, nie fest im Code; `dot` für ruhige Listen. **Zähler:** ab 100 «99+», Name mit Zahl und
+Bezeichnung («3 ungelesen»). **Avatar:** Bild oder Initialen (erster und letzter Namensteil); nie Fotos von
+Schülerinnen und Schülern. Gruppe überlappend mit «+n».
+
+### 2.40 Akkordeon (#138) – `Accordion`
+
+Mehrere aufklappbare Abschnitte (Fragen & Antworten im Handbuch, selten gebrauchte Angaben). Vorgabe: nur einer
+offen; `multiple` für mehrere. Die Überschrift ist ein Knopf **in einer echten Überschrift** (`level`, Vorgabe h3),
+mit `aria-expanded`/`aria-controls`; der Inhalt ist eine benannte Region. Pfeil auf/ab, Pos1, Ende springen zwischen
+den Überschriften. Ein einzelner Bereich: `Collapsible` (2.22).
+
+### 2.41 Fortschritt (#138) – `Progress`, `MeterBar`
+
+Balken für Import, Versand oder Abgabe: **bestimmt** mit Prozent als Text (und optional «120 von 240 Zeilen»),
+**unbestimmt** ohne Wert (Dauer unbekannt; ohne `aria-valuenow`, bei «Bewegung reduzieren» ruhig). **Kennzahl mit
+Balken** (`MeterBar`, z. B. Lizenzen): «38 von 50» als Text, ab 90 % Warnfarbe, voll mit Fehlerfarbe und «(voll)».
+Ringe im Cockpit bleiben `ProgressRing`.
+
+### 2.42 Diagramme (#138) – `BarChart`, `LineChart`, `DonutChart`
+
+Eigenbau ohne Bibliothek (B1), Farben `chart-1…5`, höchstens fünf Reihen bzw. Teile. Jedes Diagramm hat einen
+Titel und ist **immer auch als Tabelle** lesbar (Umschalter «Als Tabelle»; beim Ring ist die Legende die Tabelle mit
+Wert, Anteil und Total). Werte stehen als Zahl daneben, nie nur Farbe; Zahlen im Schweizer Format, Einheit nach der
+Zahl, Achse ab 0. Formen: einfache Balken, zwei Werte je Zeile (gekauft/zugewiesen), Verlauf als Linien, Anteile als
+Ring (Prozent ergeben genau 100). Kleine Verläufe im Cockpit: `TrendLine`.
+
+### 2.43 Zeitleiste (#138) – `Timeline`
+
+Verlauf mit Datum (Versionen, Änderungen, Status einer Bestellung), **neueste oben**. Eintrag mit Datum (`<time>`,
+TT.MM.JJJJ HH:MM), Titel, Beschreibung; Punkt in der Farbe nach Art (Erfolg, Warnung, Hinweis, Fehler), die Art steht
+zusätzlich für Bildschirmleser im Text. Änderungen an Datensätzen mit Feldern: `HistoryList`.
+
+### 2.44 Scrollbereich (#138) – `ScrollArea`
+
+Bereich mit fester Höhe oder Breite (lange Liste, Kacheln waagrecht) und schmaler Bildlaufleiste in der Farbe
+`border`. Pflicht: Name (`label`), mit Tab erreichbar, Pfeiltasten scrollen, Fokusrahmen sichtbar (WCAG 2.1.1). Nie
+ganze Seiten in einen Scrollbereich; auf dem Handy lieber die Seite scrollen lassen.
+
+### 2.45 Codeblock (#138) – `CodeBlock`
+
+Code, Konsolenausgabe und Vergleich (API-Tester, Plugins, Skripte) mit Kopfzeile (Titel oder Sprache) und
+«Kopieren». JetBrains Mono, `translate="no"`, lange Zeilen scrollen im Block (mit Tab erreichbar). Zeilennummern
+optional und nicht kopiert. **Konsole** dunkel in beiden Modi, Eingaben mit «$». **Vergleich:** «+» neu (Erfolgsfläche),
+«−/-» entfernt (Fehlerfläche, durchgestrichen) – auch ohne Farbe lesbar; «Kopieren» übernimmt den neuen Stand.
+
+### 2.46 Begriff (#138) – `Term`, `TermText`, `GlossaryProvider`
+
+Begriff aus dem Glossar (EduKSX-Glossary): fein gepunktet unterstrichen in `term-underline` (Theme, beim Darüberfahren
+`term-underline-hover`). Tooltip beim Darüberfahren, beim Fokus und beim ersten Antippen mit Abkürzung, Bezeichnung
+und Kurzbeschreibung; Klick bzw. zweites Antippen öffnet den Eintrag; Esc schliesst. **Mehrdeutige Abkürzungen**
+(«SL») zeigen alle Bedeutungen: Knopf mit Liste, Pfeil ab/Enter führt hinein. Im Code `<Term id>` oder
+`<Term match>`, **im Freitext automatisch** mit `<TermText>` (ganze Wörter, längste zuerst) – nur in Anzeigen, nie in
+Eingabefeldern, Code oder Links; der gespeicherte Text bleibt unverändert. **Abschaltbar je Person** (Einstellung
+«Begriffe hervorheben», `eduksx:begriffe`); dann, ohne Recht auf das Glossar oder bei unbekanntem Begriff normaler
+Text. Die Begriffe liefert das Modul an `GlossaryProvider`.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -204,8 +494,98 @@ EduKSX-Registry U33). Läuft ohne EduKSX-Plattform.
 | #14 | axe-core in der CI | umgesetzt (DS7) |
 | #15 | Musterseite der Bausteine | eigener Thread |
 | #73 | Kleinzahl «< 5» für Statistiken | `_3 Beta-Test` |
+| #131–#135 | GUI-Prototypen live auf DEV (Konzept, SQLite, Abgleich, Verwendet in, Docker) | Meilenstein 0.6.0 |
+| #136–#139 | 41 Bausteine aus dem INTRANET je Bereich | Meilenstein 0.7.0 |
 
-## 6. Verlauf
+## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
+
+Stufe: **BESCHLOSSEN 07.12.2026** (Markus, #131). Übernommen aus den GUI-Prototypen des INTRANET (DS13) und
+erweitert um den Betrieb auf einem DEV-Server. Die Regeln stehen hier vollständig; es gibt keine Verweise ins INTRANET.
+
+### 6.1 Ziel
+
+Alle Module sehen am Ende gleich aus. Jeder Baustein von `@eduksx/ui` hat **eine verbindliche Vorlage**.
+Verbesserungen werden am Baustein entwickelt, geprüft und freigegeben; danach werden alle Modulseiten angepasst, die
+ihn verwenden.
+
+### 6.2 Seite je Baustein
+
+Jede Baustein-Seite der App (Testseite, GUI-Tester, Prüfseiten) hat die Reiter:
+
+| Reiter | Inhalt |
+| --- | --- |
+| **Beispiele** | Beispiele in der Vorschau-Leiste (hell, dunkel, Kontrast, Theme, Ansichten, Geräte), Beispielcode, «Zum Prüfen» |
+| **Versionen & Status** | verbindliche und offene Version, je Version Änderungen, Issues und Verlauf (Datum, Person, Status, Bemerkung) |
+| **Überarbeitung** | nach einer Freigabe die Modulseiten, die angepasst werden müssen, mit Abhaken |
+| **Verwendet in** | Modulseiten, die den Baustein heute importieren, unabhängig von einer Freigabe; `site/src/verwendung.json`, wöchentlich per Workflow aus den Modul-Repos (#134) |
+| **Wünsche** | Verbesserungswünsche mit Text, Person, Datum und Version, in die sie eingeflossen sind |
+
+Die Übersicht «Freigaben & Status» im Hauptmenü zeigt je Baustein verbindliche Version, Version in Arbeit, offene
+Überarbeitungen und offene Wünsche.
+
+### 6.3 Status und Versionen
+
+| Status | Bedeutung |
+| --- | --- |
+| Entwicklung | Baustein wird gebaut oder geändert |
+| Prüfung | Beispiele, Barrierefreiheit, Farben werden kontrolliert (GUI-Tester, Beta-Test) |
+| Freigegeben | verbindliche Vorlage |
+| Abgelöst | früher freigegeben, durch eine neuere Freigabe ersetzt |
+
+- Versionsnummer **SemVer je Baustein**: Korrektur x.x.+1, Erweiterung x.+1.0, grundlegend neu +1.0.0. Sie ist
+  unabhängig von der Paketversion von `@eduksx/ui`.
+- Es ist immer **höchstens eine Version offen** (Entwicklung oder Prüfung). Eine neue Version gibt es erst nach der
+  Freigabe der offenen.
+- Die Prüfung kann **zurück an die Entwicklung** gehen; die Bemerkung ist dann Pflicht.
+- Jeder Schritt hält Datum, Person und Bemerkung im Verlauf fest.
+- Bis zur nächsten Freigabe bleibt die zuletzt freigegebene Version verbindlich; bei einer Freigabe wird die vorherige
+  «abgelöst».
+- Ausgangslage eines Bausteins ohne Eintrag: Version 1.0.0 in Entwicklung (der bestehende Baustein).
+
+### 6.4 Nach einer Freigabe
+
+Alle Modulseiten aus «Verwendet in» werden als **«zu überarbeiten»** vorgemerkt. Jede Seite wird geprüft, an die
+Vorlage angepasst und abgehakt (Datum, Person). Eine neue Freigabe ersetzt die Liste der vorherigen. Die Anpassung im
+Modul läuft über ein Issue im Modul-Repo.
+
+### 6.5 Wünsche
+
+Wünsche werden beim Baustein erfasst (Text, Person, Datum) und sind «offen». Beim Anlegen der nächsten Version werden
+die gewählten Wünsche ihr zugeordnet («in v1.1.0»). So bleibt nachvollziehbar, woher eine Änderung kommt. Ein Wunsch
+ist kein Entwicklungsauftrag.
+
+### 6.6 Speicher und Abgleich
+
+| Ort | Rolle |
+| --- | --- |
+| **SQLite-Datei** des Servers der App (lokal `gui-tester/daten/`, auf DEV im Volume) | führender Arbeitsstand: Knöpfe für Version, Prüfung, Freigabe, Wünsche, Überarbeitung |
+| **`site/src/stand.json`** im Repo | Ausgangslage und freigegebener Stand; GitHub Pages und Module lesen nur diesen |
+
+- Ohne Server (GitHub Pages) zeigt die App den Stand aus `stand.json`, ohne Knöpfe.
+- GitHub kann die Datenbank auf dem DEV-Server nicht lesen: Der Server schickt den Stand. Bei einer Freigabe (und
+  per Knopf «Stand nach GitHub») schreibt er `stand.json` auf den Branch `gui-prototypen/stand` und öffnet einen PR
+  (oder ergänzt den offenen, #133). Der Merge ist der Nachweis.
+- Ein leerer Server übernimmt beim ersten Start die Ausgangslage aus `stand.json`.
+- Das GitHub-Token liegt nur auf dem DEV-Server, fein eingeschränkt auf dieses Repo, nie im Repo oder im Chat.
+
+### 6.7 Betrieb auf DEV
+
+- Ein Docker-Abbild mit App und Server, auf dem **Hostinger-VPS der DEV-Umgebungen** hinter dem vorhandenen Traefik
+  (`ui-dev.markussx.ch`, neben Intranet, Glossary und Registry; kein eigener Server). Ausrollen nach jedem Merge auf
+  `main` per SSH mit erzwungenem Befehl, wie Glossary und Registry (#135, gui-tester/README.md). Nie auf PROD oder TEST; der Server startet nur lokal oder mit einem Host, der «dev» im Namen trägt.
+- Die ganze App liegt auf DEV hinter einer Anmeldung. Schreiben (Knöpfe) nur mit Anfragen derselben Herkunft.
+- Datenbank und Berichte liegen im Volume und werden täglich gesichert.
+
+### 6.8 Rollen und Benachrichtigungen
+
+Heute eine Person (Markus) in allen Rollen. Das INTRANET unterschied Entwicklung (Version anlegen, zur Prüfung geben,
+Überarbeitung abhaken), Prüfende (zurück an Entwicklung, freigeben) und alle Nutzenden (Wünsche); die auslösende
+Person erhielt keine Meldung. Benachrichtigungen ersetzt bei EduKSX GitHub (PR und Issues). Rollen kommen erst dazu,
+wenn mehrere Personen prüfen (**OFFEN**).
+
+## 7. Verlauf
 
 - 2026-11-22: Konzept angelegt, Bausteine umgesetzt (PR #34 gemergt); B1–B4 von Markus mit dem Merge bestätigt.
 - 2026-12-06: 2.8 Kleinzahl in Statistiken (`StatCount`, B5, DS17), Vorschlag Registry U33 (#73).
+- 2026-12-07: §6 Lebenszyklus der Bausteine (GUI-Prototypen live auf DEV, DS25, #131).
+- 2026-12-07: 2.12–2.16 Banner, Ladezustände, Popover, Vorschaukarte, kurze Meldungen (#139, aus dem INTRANET).
