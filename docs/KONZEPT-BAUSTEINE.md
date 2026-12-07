@@ -203,6 +203,77 @@ bei Maus oder Fokus an (WCAG 2.2.1); Fehler bleiben, bis sie geschlossen werden.
 Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nicht mit Klick daneben, Fokus zuerst auf
 «Abbrechen», Esc gilt als Abbrechen.
 
+### 2.17 Menü (aus dem INTRANET, #136) – `SideNav`, `DropdownMenu`, `MoreMenu`, `Breadcrumbs`, `NavMenu`
+
+- **Seitenleiste** (`SideNav`): Hauptmenüs mit eigener Farbe (Farbbalken aus einem Token, z. B. `var(--chart-2)`),
+  Untermenüs aufklappbar (`aria-expanded`), der aktive Eintrag mit `aria-current="page"` und Markierung links. Die
+  Gruppe mit dem aktiven Eintrag ist beim Laden offen. Auf dem Handy liegt die Seitenleiste im Seitenpanel von links.
+- **Aktionsmenü** (`DropdownMenu`, ARIA «Menu Button»): Aktionen zu einer Zeile oder Seite. Enter, Leertaste oder Pfeil
+  runter öffnen (Pfeil hoch: letzter Eintrag), im Menü Pfeil hoch/runter, Pos1/Ende und Anfangsbuchstabe, Enter wählt,
+  Esc schliesst; der Fokus geht zurück an den Knopf. **Gefährliches zuletzt:** rot und mit Trennlinie, der Baustein
+  sortiert selbst (`orderMenuItems`); Löschen fragt danach mit der Rückfrage (2.6) nach. Gesperrte Einträge bleiben
+  sichtbar. `MoreMenu` ist derselbe Baustein mit dem Symbol-Knopf «…» («Weitere Aktionen»).
+- **Breadcrumbs:** zeigen, wo man ist (`nav` «Pfad», letzter Eintrag `aria-current="page"`). Der **erste Eintrag öffnet
+  das Menü wieder** (z. B. Seitenleiste auf dem Handy). Auf dem Handy nur erster und letzter Eintrag, dazwischen «…».
+- **Navigationsmenü oben** (`NavMenu`): wenige Bereiche als Links, Gruppen klappen eine Liste von Links auf
+  (Disclosure, keine `role="menu"`, weil es Links sind); Esc und Klick daneben schliessen.
+- Die Kopfzeile (`AppHeader`, `ModuleSwitcher`) bleibt unverändert; das Hauptmenü eines Moduls ist die Seitenleiste.
+
+### 2.18 Seitenpanel (#136) – `Sheet`
+
+Fährt von der Seite oder von unten ein: Details, Filter oder Bearbeiten, ohne die Seite zu verlassen. **Rechts** Details
+und Bearbeiten (Vorgabe, 400 px, `sm` 320, `lg` 560), **links** das Menü auf dem Handy, **unten** (Drawer) Aktionen auf
+dem Handy (höchstens 85 % hoch, Griff oben). Technik wie der Dialog (2.5, natives `<dialog>`): Seite dahinter gesperrt,
+Fokus bleibt im Panel, **Esc, Klick daneben und «Schliessen»** schliessen, Fokus zurück an den Auslöser. Knöpfe unten
+fest (Hauptaktion zuletzt). Ungespeicherte Änderungen fragen vor dem Schliessen nach.
+
+### 2.19 Reiter (#136) – `Tabs`
+
+Teilt eine Seite in Bereiche, von denen immer einer sichtbar ist (ARIA «Tabs»). Pfeiltasten links/rechts wechseln
+sofort, **Pos1/Ende** an Anfang und Ende, gesperrte Reiter werden übersprungen; nur der gewählte Reiter ist mit Tab
+erreichbar. Reiter mit oder ohne Symbol (16 px, immer mit Text). Ein **gesperrter Reiter** bleibt sichtbar
+(`aria-disabled`), der Grund steht in der Nähe. Reiter nicht für Schritte eines Ablaufs (dafür 2.21).
+
+### 2.20 Seitenweise Anzeige (#136) – `Pagination`
+
+Blättern in langen Listen ausserhalb der Tabelle (Mitteilungen, Verlauf; für Tabellen gilt 2.4).
+«Zurück»/«Weiter» mit Text, Seitenzahlen mit **«…»** für Lücken (erste und letzte Seite immer, die aktuelle mit je einem
+Nachbarn; `pageRange`). Die aktuelle Seite trägt `aria-current="page"`; am Anfang/Ende ist der Knopf gesperrt. Auf dem
+Handy nur «Seite x von y» zwischen den Knöpfen. Über der Liste steht, was gezeigt wird («Mitteilungen 31–40 von 120»).
+
+### 2.21 Schrittanzeige (#136) – `Stepper`
+
+Zeigt Abläufe in Schritten (Geräteausgabe, Import, Versand): **erledigt** (Haken, Primärfarbe), **aktuell** (fett,
+`aria-current="step"`), **offen** (grau). Der Zustand steht für Bildschirmleser auch als Text («Schritt 2 von 4,
+aktueller Schritt»). Schritte mit Titel und kurzer Beschreibung; ab Tablet nebeneinander, **auf dem Handy
+untereinander**. «Zurück»/«Weiter» stehen darunter (Hauptaktion rechts, im letzten Schritt «Abschliessen»).
+
+### 2.22 Umschalter und Aufklappen (#136) – `ToggleGroup`, `Toggle`, `Collapsible`
+
+- **Umschaltgruppe:** genau eine von wenigen Optionen (Ansicht Liste/Karten, Zeitraum). Leiste wie Farbschema und
+  Ansicht (36 px, `bg-muted`, gewählte Option als Fläche), Knöpfe mit `aria-pressed`; nur Symbole nur mit Tooltip und
+  `aria-label`. `ColorSchemeToggle` und `ViewWidthToggle` sind feste Fälle davon.
+- **Ein/Aus-Knopf** (`Toggle`): eine Einstellung, die sofort gilt («Nur meine»), `aria-pressed`; der Zustand ist auch
+  ohne Farbe erkennbar (Rahmen, Haken). In Formularen mit «Speichern» stattdessen Checkbox oder Schalter.
+- **Aufklappbarer Bereich** (`Collapsible`): Knopf mit `aria-expanded` und Pfeil, Inhalt bleibt im Fluss der Seite
+  (kein Überlagern), z. B. «Erweiterte Suche». Für mehrere gleichartige Bereiche untereinander.
+
+### 2.23 Kontextmenü (#136) – `ContextMenu` mit `MoreMenu`
+
+Aktionen mit **Rechtsklick**, **langem Drücken** (Touch, 500 ms, z. B. iPad), **Shift+F10** oder der **Menütaste**.
+Bedienung im Menü wie beim Aktionsmenü (2.17), das Menü bleibt im Fenster. Das Kontextmenü ist nie der einzige Weg:
+**immer zusätzlich ein sichtbarer Knopf «…»** (`MoreMenu`) mit denselben Aktionen in derselben Reihenfolge.
+
+### 2.24 Geteilte Ansicht (#136) – `SplitView`
+
+Zwei Bereiche nebeneinander mit verschiebbarer Trennlinie, z. B. Liste links und Details rechts (ARIA «Window
+Splitter», `role="separator"` mit Wert in Prozent). **Ziehen mit Maus und Touch**, **Pfeiltasten** (2 %, mit Shift
+10 %), **Pos1/Ende** an die Grenzen, **Doppelklick** oder Enter zurück auf die Vorgabe. Grenzen für kleinste und
+grösste Breite (Vorgabe 20–80 %). Unter Tablet-Breite stehen die Bereiche untereinander, ohne Trennlinie.
+
+**Befehlspalette** (#136 abgeglichen): `CommandPalette` (2.10, KONZEPT-OBERFLAECHE K1) erfüllt die Regeln des
+INTRANET bereits – Ctrl+K (Mac: Cmd+K) oder Knopf, Tippen filtert, Gruppen nach Art, Pfeiltasten und Enter.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und

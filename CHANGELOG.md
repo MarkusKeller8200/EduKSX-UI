@@ -25,6 +25,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Muster wie Glossary/Registry); `gui-tester/deploy/server/` mit `compose.yaml`, `.env.beispiel`, `ui-deploy.sh`
   (erzwungener Befehl), `sichern.sh` und `deploy-dev.ps1` (Ausweg).
 
+- **Navigation & Aufbau aus dem INTRANET** (#136, KONZEPT-BAUSTEINE 2.17–2.24): `SideNav`, `DropdownMenu`, `MoreMenu`,
+  `Breadcrumbs`, `NavMenu`, `Sheet` (Seitenpanel), `Tabs` (Reiter jetzt im Paket), `Pagination`, `Stepper`,
+  `ToggleGroup`/`Toggle`/`Collapsible`, `ContextMenu`, `SplitView`, je mit Seite in der App; `CommandPalette` abgeglichen.
 - **Rückmeldung aus dem INTRANET** (#139, KONZEPT-BAUSTEINE 2.12–2.16): `Banner`, `Spinner`/`Skeleton`/`SkeletonText`,
   `Popover`, `HoverCard` (Vorschaukarte), `ToastProvider`/`useToast` (kurze Meldungen), je mit Seite in der App.
 

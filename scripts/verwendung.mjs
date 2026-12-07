@@ -44,6 +44,19 @@ export const DATEI_ZU_BAUSTEIN = {
     popover: 'popover',
     'hover-card': 'vorschaukarte',
     toast: 'meldungen',
+    menu: 'menue',
+    sheet: 'seitenpanel',
+    tabs: 'reiter',
+    pagination: 'seitenweise',
+    stepper: 'schrittanzeige',
+    toggle: 'umschalter',
+    'split-view': 'geteilte-ansicht',
+};
+
+/** Ausnahmen, wenn eine Datei Teile mehrerer Bausteine enthält. */
+export const NAME_ZU_BAUSTEIN = {
+    ContextMenu: 'kontextmenue',
+    LONG_PRESS_MS: 'kontextmenue',
 };
 
 /** Exportierte Namen aus src/index.ts → Baustein (nur Komponenten-Dateien, keine Typen). */
@@ -52,7 +65,7 @@ export function exporteLesen(indexTs) {
     for (const m of indexTs.matchAll(/export\s*\{([^}]*)\}\s*from\s*'\.\/components\/([\w.-]+)'/g)) {
         const id = DATEI_ZU_BAUSTEIN[m[2]];
         if (!id) continue;
-        for (const n of m[1].split(',').map((s) => s.trim().split(/\s+as\s+/).pop()).filter(Boolean)) namen[n] = id;
+        for (const n of m[1].split(',').map((s) => s.trim().split(/\s+as\s+/).pop()).filter(Boolean)) namen[n] = NAME_ZU_BAUSTEIN[n] ?? id;
     }
     return namen;
 }
