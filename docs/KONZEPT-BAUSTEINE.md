@@ -167,6 +167,42 @@ EduKSX-Registry U33). Läuft ohne EduKSX-Plattform.
   optionalem Sollwert, «Werte als Text» zum Aufklappen). Kein fester Dunkel-Stil, Farben aus Theme und Farbschema.
 - Regeln: `KONZEPT-OBERFLAECHE.md` §3.2.
 
+### 2.12 Banner (aus dem INTRANET, #139) – `Banner`
+
+Hinweis über die ganze Breite oben auf der Seite: Wartung, Prototyp, neue Version. Arten Info, Warnung, Erfolg, immer
+mit Symbol und Text; benannter Bereich (`role="region"`, Name = Art). Optional mit Aktion und «Banner schliessen» (das
+Modul merkt sich das Schliessen). Höchstens ein Banner je Seite. Für Rückmeldungen auf eine Aktion: Hinweisbox oder
+Toast.
+
+### 2.13 Ladezustände (#139) – `Spinner`, `Skeleton`, `SkeletonText`
+
+Spinner für kurze Wartezeiten (sagt «Wird geladen» einmal an, `role="status"`), auch im Knopf (`Button loading`).
+Platzhalter in der Form des Inhalts für Listen, Karten und Tabellen; stumm (`aria-hidden`), der ladende Bereich trägt
+`aria-busy`. Bei «weniger Bewegung» dreht und pulsiert nichts. Der Inhalt ersetzt die Platzhalter ohne Springen.
+
+### 2.14 Popover (#139) – `Popover`
+
+Kleines Fenster an einem Knopf für Hilfe, Filter oder eine kurze Auswahl, nicht modal. Öffnen per Klick, Enter oder
+Leertaste; der Fokus springt ins Fenster (`role="dialog"` mit Namen), der Knopf meldet `aria-expanded`. Schliessen mit
+Esc, Klick daneben oder einem Knopf darin («Übernehmen»); danach Fokus zurück zum Knopf. Längere Inhalte: Dialog oder
+Seitenpanel.
+
+### 2.15 Vorschaukarte (#139) – `HoverCard`
+
+Kleine Vorschau beim Darüberfahren (500 ms Verzögerung) oder Fokussieren eines Links, z. B. einer Person. Nur
+Zusatzinformation ohne Bedienelemente; der Link führt immer zur ganzen Seite. Bleibt, solange die Maus darauf liegt,
+schliesst mit Esc (WCAG 1.4.13). Für Bildschirmleser Beschreibung des Links.
+
+### 2.16 Kurze Meldungen (#139, ergänzt B3) – `ToastProvider`, `useToast`
+
+Bestätigung nach einer Aktion, ohne die Arbeit zu unterbrechen («Gespeichert», «Gelöscht – Rückgängig»). Bereich
+«Meldungen» unten rechts (Handy: unten über die Breite), höchstens drei, neueste unten. Verschwindet nach 6 s und hält
+bei Maus oder Fokus an (WCAG 2.2.1); Fehler bleiben, bis sie geschlossen werden. Erfolg und Hinweis höflich
+(`status`), Warnung und Fehler sofort (`alert`). Nie der einzige Ort einer wichtigen Angabe.
+
+Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nicht mit Klick daneben, Fokus zuerst auf
+«Abbrechen», Esc gilt als Abbrechen.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -297,3 +333,4 @@ wenn mehrere Personen prüfen (**OFFEN**).
 - 2026-11-22: Konzept angelegt, Bausteine umgesetzt (PR #34 gemergt); B1–B4 von Markus mit dem Merge bestätigt.
 - 2026-12-06: 2.8 Kleinzahl in Statistiken (`StatCount`, B5, DS17), Vorschlag Registry U33 (#73).
 - 2026-12-07: §6 Lebenszyklus der Bausteine (GUI-Prototypen live auf DEV, DS25, #131).
+- 2026-12-07: 2.12–2.16 Banner, Ladezustände, Popover, Vorschaukarte, kurze Meldungen (#139, aus dem INTRANET).

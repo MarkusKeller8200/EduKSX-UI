@@ -90,3 +90,14 @@ export type {
     MailSecret,
     CoreMailClientOptions,
 } from './lib/core-mail';
+// Rückmeldung (#139, Bausteine aus dem INTRANET, KONZEPT-BAUSTEINE 2.12–2.16)
+export { Banner, BANNER_LABELS } from './components/banner';
+export type { BannerProps, BannerVariant } from './components/banner';
+export { Spinner, Skeleton, SkeletonText } from './components/loading';
+export type { SpinnerProps } from './components/loading';
+export { Popover } from './components/popover';
+export type { PopoverProps } from './components/popover';
+export { HoverCard } from './components/hover-card';
+export type { HoverCardProps } from './components/hover-card';
+export { ToastProvider, useToast, TOAST_DURATION_DEFAULT } from './components/toast';
+export type { ToastInput, ToastVariant } from './components/toast';

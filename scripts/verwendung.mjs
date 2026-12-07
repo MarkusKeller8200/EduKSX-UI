@@ -39,6 +39,11 @@ export const DATEI_ZU_BAUSTEIN = {
     cockpit: 'startseite',
     workspace: 'arbeitsflaeche',
     'mail-connections': 'core-mail',
+    banner: 'banner',
+    loading: 'ladezustaende',
+    popover: 'popover',
+    'hover-card': 'vorschaukarte',
+    toast: 'meldungen',
 };
 
 /** Exportierte Namen aus src/index.ts → Baustein (nur Komponenten-Dateien, keine Typen). */

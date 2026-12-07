@@ -24,6 +24,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   bereit; `gui-tester/deploy/server/` mit Compose-Datei für Traefik mit Anmeldung, `.env.beispiel`, `deploy-dev.ps1`
   und `sichern.sh`.
 
+- **Rückmeldung aus dem INTRANET** (#139, KONZEPT-BAUSTEINE 2.12–2.16): `Banner`, `Spinner`/`Skeleton`/`SkeletonText`,
+  `Popover`, `HoverCard` (Vorschaukarte), `ToastProvider`/`useToast` (kurze Meldungen), je mit Seite in der App.
+
 ### Entfernt
 
 - Cloudflare-Weg des GUI-Testers (`gui-tester/deploy/cloudflare`, Einträge @cloudflare/containers und Wrangler):
