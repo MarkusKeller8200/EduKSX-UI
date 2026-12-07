@@ -1,8 +1,10 @@
+import { useState } from 'react';
+import { Alert } from '../../../src/components/alert';
+import { Button } from '../../../src/components/button';
 import { ENTRIES, GROUPS } from '../registry';
 import { berichtUrl, useLokal } from '../lokal';
 import { Block, Code, docUrl, IssueLinks, StatusBadge, Table } from '../ui';
-import { stand, VERSION_STATUS_LABELS } from '../versionen';
-import { wuenscheUrl } from './bausteine/vorlage';
+import { GITHUB_TEXTE, stand, standNachGithub, usePrototypen, VERSION_STATUS_LABELS } from '../versionen';
 
 export function Uebersicht() {
     return (
@@ -48,31 +50,7 @@ export function Uebersicht() {
                     </Table>
                 </Block>
             ))}
-            <Block title="Freigaben & Status" note="GUI-Tester (DS13): verbindliche und offene Version, offene Überarbeitungen und Wünsche je Baustein.">
-                <Table head={['Baustein', 'Verbindlich', 'In Arbeit', 'Überarbeitung', 'Wünsche']} caption="Freigaben und Status der Bausteine">
-                    {ENTRIES.filter((e) => e.group === 'Bausteine').map((e) => {
-                        const s = stand(e.id);
-                        const offen = s.ueberarbeiten.filter((u) => !u.erledigt).length;
-                        return (
-                            <tr key={e.id}>
-                                <td className="whitespace-nowrap">
-                                    <a href={`#/${e.id}`} className="font-medium text-link underline-offset-2 hover:underline">
-                                        {e.title}
-                                    </a>
-                                </td>
-                                <td className="whitespace-nowrap">{s.verbindlich ? `v${s.verbindlich.version}` : '–'}</td>
-                                <td className="whitespace-nowrap">{s.offen ? `v${s.offen.version} · ${VERSION_STATUS_LABELS[s.offen.status]}` : '–'}</td>
-                                <td>{offen > 0 ? `${offen} offen` : 'keine'}</td>
-                                <td>
-                                    <a href={wuenscheUrl(e.title)} className="text-link underline-offset-2 hover:underline">
-                                        anzeigen<span className="sr-only"> (Wünsche zu {e.title})</span>
-                                    </a>
-                                </td>
-                            </tr>
-                        );
-                    })}
-                </Table>
-            </Block>
+            <FreigabenStatus />
             <Block title="Später">
                 <p className="max-w-prose">
                     Weitere Teile des GUI-Testers (Erscheinungsbild der Instanz, Sprachwahl und Prüfseite der Übersetzungen): #44,
@@ -80,6 +58,75 @@ export function Uebersicht() {
                 </p>
             </Block>
         </div>
+    );
+}
+
+/** Übersicht «Freigaben & Status» (KONZEPT-BAUSTEINE 6.2): lokal/DEV aus dem Speicher, sonst aus stand.json. */
+function FreigabenStatus() {
+    const { daten } = usePrototypen();
+    const [laeuft, setLaeuft] = useState(false);
+    const [antwort, setAntwort] = useState<{ ok: boolean; text: string; url?: string } | null>(null);
+    const senden = async () => {
+        setLaeuft(true);
+        setAntwort(null);
+        try {
+            const r = await standNachGithub();
+            setAntwort({ ok: true, text: GITHUB_TEXTE[r.status], url: r.url });
+        } catch (e) {
+            setAntwort({ ok: false, text: e instanceof Error ? e.message : String(e) });
+        } finally {
+            setLaeuft(false);
+        }
+    };
+    return (
+        <Block
+            title="Freigaben & Status"
+            note={`GUI-Prototypen (DS13, DS25): verbindliche und offene Version, offene Überarbeitungen und Wünsche je Baustein. ${daten.schreiben ? 'Stand aus dem Speicher des Servers.' : 'Freigegebener Stand aus dem Repo.'}`}
+        >
+            {daten.schreiben && (
+                <div className="flex flex-wrap items-center gap-3">
+                    <Button variant="outline" loading={laeuft} disabled={!daten.github} onClick={senden}>
+                        Stand nach GitHub
+                    </Button>
+                    <span className="text-sm text-muted-foreground">
+                        {daten.github ? 'Öffnet einen Pull Request mit site/src/stand.json; Freigaben machen das selbst.' : 'Auf diesem Server ist kein GitHub-Token eingetragen.'}
+                    </span>
+                </div>
+            )}
+            {antwort && (
+                <Alert variant={antwort.ok ? 'success' : 'destructive'} announce>
+                    {antwort.text}
+                    {antwort.url && (
+                        <>
+                            {' '}
+                            <a href={antwort.url} className="text-link underline">
+                                Pull Request öffnen
+                            </a>
+                        </>
+                    )}
+                </Alert>
+            )}
+            <Table head={['Baustein', 'Verbindlich', 'In Arbeit', 'Überarbeitung', 'Wünsche']} caption="Freigaben und Status der Bausteine">
+                {ENTRIES.filter((e) => e.group === 'Bausteine').map((e) => {
+                    const s = stand(e.id, daten);
+                    const offen = s.ueberarbeiten.filter((u) => !u.erledigt).length;
+                    const wuensche = s.wuensche.filter((w) => !w.version).length;
+                    return (
+                        <tr key={e.id}>
+                            <td className="whitespace-nowrap">
+                                <a href={`#/${e.id}`} className="font-medium text-link underline-offset-2 hover:underline">
+                                    {e.title}
+                                </a>
+                            </td>
+                            <td className="whitespace-nowrap">{s.verbindlich ? `v${s.verbindlich.version}` : '–'}</td>
+                            <td className="whitespace-nowrap">{s.offen ? `v${s.offen.version} · ${VERSION_STATUS_LABELS[s.offen.status]}` : '–'}</td>
+                            <td>{offen > 0 ? `${offen} offen` : 'keine'}</td>
+                            <td>{wuensche > 0 ? `${wuensche} offen` : 'keine'}</td>
+                        </tr>
+                    );
+                })}
+            </Table>
+        </Block>
     );
 }
 

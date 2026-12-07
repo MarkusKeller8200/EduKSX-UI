@@ -167,6 +167,113 @@ EduKSX-Registry U33). Läuft ohne EduKSX-Plattform.
   optionalem Sollwert, «Werte als Text» zum Aufklappen). Kein fester Dunkel-Stil, Farben aus Theme und Farbschema.
 - Regeln: `KONZEPT-OBERFLAECHE.md` §3.2.
 
+### 2.12 Banner (aus dem INTRANET, #139) – `Banner`
+
+Hinweis über die ganze Breite oben auf der Seite: Wartung, Prototyp, neue Version. Arten Info, Warnung, Erfolg, immer
+mit Symbol und Text; benannter Bereich (`role="region"`, Name = Art). Optional mit Aktion und «Banner schliessen» (das
+Modul merkt sich das Schliessen). Höchstens ein Banner je Seite. Für Rückmeldungen auf eine Aktion: Hinweisbox oder
+Toast.
+
+### 2.13 Ladezustände (#139) – `Spinner`, `Skeleton`, `SkeletonText`
+
+Spinner für kurze Wartezeiten (sagt «Wird geladen» einmal an, `role="status"`), auch im Knopf (`Button loading`).
+Platzhalter in der Form des Inhalts für Listen, Karten und Tabellen; stumm (`aria-hidden`), der ladende Bereich trägt
+`aria-busy`. Bei «weniger Bewegung» dreht und pulsiert nichts. Der Inhalt ersetzt die Platzhalter ohne Springen.
+
+### 2.14 Popover (#139) – `Popover`
+
+Kleines Fenster an einem Knopf für Hilfe, Filter oder eine kurze Auswahl, nicht modal. Öffnen per Klick, Enter oder
+Leertaste; der Fokus springt ins Fenster (`role="dialog"` mit Namen), der Knopf meldet `aria-expanded`. Schliessen mit
+Esc, Klick daneben oder einem Knopf darin («Übernehmen»); danach Fokus zurück zum Knopf. Längere Inhalte: Dialog oder
+Seitenpanel.
+
+### 2.15 Vorschaukarte (#139) – `HoverCard`
+
+Kleine Vorschau beim Darüberfahren (500 ms Verzögerung) oder Fokussieren eines Links, z. B. einer Person. Nur
+Zusatzinformation ohne Bedienelemente; der Link führt immer zur ganzen Seite. Bleibt, solange die Maus darauf liegt,
+schliesst mit Esc (WCAG 1.4.13). Für Bildschirmleser Beschreibung des Links.
+
+### 2.16 Kurze Meldungen (#139, ergänzt B3) – `ToastProvider`, `useToast`
+
+Bestätigung nach einer Aktion, ohne die Arbeit zu unterbrechen («Gespeichert», «Gelöscht – Rückgängig»). Bereich
+«Meldungen» unten rechts (Handy: unten über die Breite), höchstens drei, neueste unten. Verschwindet nach 6 s und hält
+bei Maus oder Fokus an (WCAG 2.2.1); Fehler bleiben, bis sie geschlossen werden. Erfolg und Hinweis höflich
+(`status`), Warnung und Fehler sofort (`alert`). Nie der einzige Ort einer wichtigen Angabe.
+
+Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nicht mit Klick daneben, Fokus zuerst auf
+«Abbrechen», Esc gilt als Abbrechen.
+
+### 2.17 Menü (aus dem INTRANET, #136) – `SideNav`, `DropdownMenu`, `MoreMenu`, `Breadcrumbs`, `NavMenu`
+
+- **Seitenleiste** (`SideNav`): Hauptmenüs mit eigener Farbe (Farbbalken aus einem Token, z. B. `var(--chart-2)`),
+  Untermenüs aufklappbar (`aria-expanded`), der aktive Eintrag mit `aria-current="page"` und Markierung links. Die
+  Gruppe mit dem aktiven Eintrag ist beim Laden offen. Auf dem Handy liegt die Seitenleiste im Seitenpanel von links.
+- **Aktionsmenü** (`DropdownMenu`, ARIA «Menu Button»): Aktionen zu einer Zeile oder Seite. Enter, Leertaste oder Pfeil
+  runter öffnen (Pfeil hoch: letzter Eintrag), im Menü Pfeil hoch/runter, Pos1/Ende und Anfangsbuchstabe, Enter wählt,
+  Esc schliesst; der Fokus geht zurück an den Knopf. **Gefährliches zuletzt:** rot und mit Trennlinie, der Baustein
+  sortiert selbst (`orderMenuItems`); Löschen fragt danach mit der Rückfrage (2.6) nach. Gesperrte Einträge bleiben
+  sichtbar. `MoreMenu` ist derselbe Baustein mit dem Symbol-Knopf «…» («Weitere Aktionen»).
+- **Breadcrumbs:** zeigen, wo man ist (`nav` «Pfad», letzter Eintrag `aria-current="page"`). Der **erste Eintrag öffnet
+  das Menü wieder** (z. B. Seitenleiste auf dem Handy). Auf dem Handy nur erster und letzter Eintrag, dazwischen «…».
+- **Navigationsmenü oben** (`NavMenu`): wenige Bereiche als Links, Gruppen klappen eine Liste von Links auf
+  (Disclosure, keine `role="menu"`, weil es Links sind); Esc und Klick daneben schliessen.
+- Die Kopfzeile (`AppHeader`, `ModuleSwitcher`) bleibt unverändert; das Hauptmenü eines Moduls ist die Seitenleiste.
+
+### 2.18 Seitenpanel (#136) – `Sheet`
+
+Fährt von der Seite oder von unten ein: Details, Filter oder Bearbeiten, ohne die Seite zu verlassen. **Rechts** Details
+und Bearbeiten (Vorgabe, 400 px, `sm` 320, `lg` 560), **links** das Menü auf dem Handy, **unten** (Drawer) Aktionen auf
+dem Handy (höchstens 85 % hoch, Griff oben). Technik wie der Dialog (2.5, natives `<dialog>`): Seite dahinter gesperrt,
+Fokus bleibt im Panel, **Esc, Klick daneben und «Schliessen»** schliessen, Fokus zurück an den Auslöser. Knöpfe unten
+fest (Hauptaktion zuletzt). Ungespeicherte Änderungen fragen vor dem Schliessen nach.
+
+### 2.19 Reiter (#136) – `Tabs`
+
+Teilt eine Seite in Bereiche, von denen immer einer sichtbar ist (ARIA «Tabs»). Pfeiltasten links/rechts wechseln
+sofort, **Pos1/Ende** an Anfang und Ende, gesperrte Reiter werden übersprungen; nur der gewählte Reiter ist mit Tab
+erreichbar. Reiter mit oder ohne Symbol (16 px, immer mit Text). Ein **gesperrter Reiter** bleibt sichtbar
+(`aria-disabled`), der Grund steht in der Nähe. Reiter nicht für Schritte eines Ablaufs (dafür 2.21).
+
+### 2.20 Seitenweise Anzeige (#136) – `Pagination`
+
+Blättern in langen Listen ausserhalb der Tabelle (Mitteilungen, Verlauf; für Tabellen gilt 2.4).
+«Zurück»/«Weiter» mit Text, Seitenzahlen mit **«…»** für Lücken (erste und letzte Seite immer, die aktuelle mit je einem
+Nachbarn; `pageRange`). Die aktuelle Seite trägt `aria-current="page"`; am Anfang/Ende ist der Knopf gesperrt. Auf dem
+Handy nur «Seite x von y» zwischen den Knöpfen. Über der Liste steht, was gezeigt wird («Mitteilungen 31–40 von 120»).
+
+### 2.21 Schrittanzeige (#136) – `Stepper`
+
+Zeigt Abläufe in Schritten (Geräteausgabe, Import, Versand): **erledigt** (Haken, Primärfarbe), **aktuell** (fett,
+`aria-current="step"`), **offen** (grau). Der Zustand steht für Bildschirmleser auch als Text («Schritt 2 von 4,
+aktueller Schritt»). Schritte mit Titel und kurzer Beschreibung; ab Tablet nebeneinander, **auf dem Handy
+untereinander**. «Zurück»/«Weiter» stehen darunter (Hauptaktion rechts, im letzten Schritt «Abschliessen»).
+
+### 2.22 Umschalter und Aufklappen (#136) – `ToggleGroup`, `Toggle`, `Collapsible`
+
+- **Umschaltgruppe:** genau eine von wenigen Optionen (Ansicht Liste/Karten, Zeitraum). Leiste wie Farbschema und
+  Ansicht (36 px, `bg-muted`, gewählte Option als Fläche), Knöpfe mit `aria-pressed`; nur Symbole nur mit Tooltip und
+  `aria-label`. `ColorSchemeToggle` und `ViewWidthToggle` sind feste Fälle davon.
+- **Ein/Aus-Knopf** (`Toggle`): eine Einstellung, die sofort gilt («Nur meine»), `aria-pressed`; der Zustand ist auch
+  ohne Farbe erkennbar (Rahmen, Haken). In Formularen mit «Speichern» stattdessen Checkbox oder Schalter.
+- **Aufklappbarer Bereich** (`Collapsible`): Knopf mit `aria-expanded` und Pfeil, Inhalt bleibt im Fluss der Seite
+  (kein Überlagern), z. B. «Erweiterte Suche». Für mehrere gleichartige Bereiche untereinander.
+
+### 2.23 Kontextmenü (#136) – `ContextMenu` mit `MoreMenu`
+
+Aktionen mit **Rechtsklick**, **langem Drücken** (Touch, 500 ms, z. B. iPad), **Shift+F10** oder der **Menütaste**.
+Bedienung im Menü wie beim Aktionsmenü (2.17), das Menü bleibt im Fenster. Das Kontextmenü ist nie der einzige Weg:
+**immer zusätzlich ein sichtbarer Knopf «…»** (`MoreMenu`) mit denselben Aktionen in derselben Reihenfolge.
+
+### 2.24 Geteilte Ansicht (#136) – `SplitView`
+
+Zwei Bereiche nebeneinander mit verschiebbarer Trennlinie, z. B. Liste links und Details rechts (ARIA «Window
+Splitter», `role="separator"` mit Wert in Prozent). **Ziehen mit Maus und Touch**, **Pfeiltasten** (2 %, mit Shift
+10 %), **Pos1/Ende** an die Grenzen, **Doppelklick** oder Enter zurück auf die Vorgabe. Grenzen für kleinste und
+grösste Breite (Vorgabe 20–80 %). Unter Tablet-Breite stehen die Bereiche untereinander, ohne Trennlinie.
+
+**Befehlspalette** (#136 abgeglichen): `CommandPalette` (2.10, KONZEPT-OBERFLAECHE K1) erfüllt die Regeln des
+INTRANET bereits – Ctrl+K (Mac: Cmd+K) oder Knopf, Tippen filtert, Gruppen nach Art, Pfeiltasten und Enter.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -204,8 +311,98 @@ EduKSX-Registry U33). Läuft ohne EduKSX-Plattform.
 | #14 | axe-core in der CI | umgesetzt (DS7) |
 | #15 | Musterseite der Bausteine | eigener Thread |
 | #73 | Kleinzahl «< 5» für Statistiken | `_3 Beta-Test` |
+| #131–#135 | GUI-Prototypen live auf DEV (Konzept, SQLite, Abgleich, Verwendet in, Docker) | Meilenstein 0.6.0 |
+| #136–#139 | 41 Bausteine aus dem INTRANET je Bereich | Meilenstein 0.7.0 |
 
-## 6. Verlauf
+## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
+
+Stufe: **BESCHLOSSEN 07.12.2026** (Markus, #131). Übernommen aus den GUI-Prototypen des INTRANET (DS13) und
+erweitert um den Betrieb auf einem DEV-Server. Die Regeln stehen hier vollständig; es gibt keine Verweise ins INTRANET.
+
+### 6.1 Ziel
+
+Alle Module sehen am Ende gleich aus. Jeder Baustein von `@eduksx/ui` hat **eine verbindliche Vorlage**.
+Verbesserungen werden am Baustein entwickelt, geprüft und freigegeben; danach werden alle Modulseiten angepasst, die
+ihn verwenden.
+
+### 6.2 Seite je Baustein
+
+Jede Baustein-Seite der App (Testseite, GUI-Tester, Prüfseiten) hat die Reiter:
+
+| Reiter | Inhalt |
+| --- | --- |
+| **Beispiele** | Beispiele in der Vorschau-Leiste (hell, dunkel, Kontrast, Theme, Ansichten, Geräte), Beispielcode, «Zum Prüfen» |
+| **Versionen & Status** | verbindliche und offene Version, je Version Änderungen, Issues und Verlauf (Datum, Person, Status, Bemerkung) |
+| **Überarbeitung** | nach einer Freigabe die Modulseiten, die angepasst werden müssen, mit Abhaken |
+| **Verwendet in** | Modulseiten, die den Baustein heute importieren, unabhängig von einer Freigabe; `site/src/verwendung.json`, wöchentlich per Workflow aus den Modul-Repos (#134) |
+| **Wünsche** | Verbesserungswünsche mit Text, Person, Datum und Version, in die sie eingeflossen sind |
+
+Die Übersicht «Freigaben & Status» im Hauptmenü zeigt je Baustein verbindliche Version, Version in Arbeit, offene
+Überarbeitungen und offene Wünsche.
+
+### 6.3 Status und Versionen
+
+| Status | Bedeutung |
+| --- | --- |
+| Entwicklung | Baustein wird gebaut oder geändert |
+| Prüfung | Beispiele, Barrierefreiheit, Farben werden kontrolliert (GUI-Tester, Beta-Test) |
+| Freigegeben | verbindliche Vorlage |
+| Abgelöst | früher freigegeben, durch eine neuere Freigabe ersetzt |
+
+- Versionsnummer **SemVer je Baustein**: Korrektur x.x.+1, Erweiterung x.+1.0, grundlegend neu +1.0.0. Sie ist
+  unabhängig von der Paketversion von `@eduksx/ui`.
+- Es ist immer **höchstens eine Version offen** (Entwicklung oder Prüfung). Eine neue Version gibt es erst nach der
+  Freigabe der offenen.
+- Die Prüfung kann **zurück an die Entwicklung** gehen; die Bemerkung ist dann Pflicht.
+- Jeder Schritt hält Datum, Person und Bemerkung im Verlauf fest.
+- Bis zur nächsten Freigabe bleibt die zuletzt freigegebene Version verbindlich; bei einer Freigabe wird die vorherige
+  «abgelöst».
+- Ausgangslage eines Bausteins ohne Eintrag: Version 1.0.0 in Entwicklung (der bestehende Baustein).
+
+### 6.4 Nach einer Freigabe
+
+Alle Modulseiten aus «Verwendet in» werden als **«zu überarbeiten»** vorgemerkt. Jede Seite wird geprüft, an die
+Vorlage angepasst und abgehakt (Datum, Person). Eine neue Freigabe ersetzt die Liste der vorherigen. Die Anpassung im
+Modul läuft über ein Issue im Modul-Repo.
+
+### 6.5 Wünsche
+
+Wünsche werden beim Baustein erfasst (Text, Person, Datum) und sind «offen». Beim Anlegen der nächsten Version werden
+die gewählten Wünsche ihr zugeordnet («in v1.1.0»). So bleibt nachvollziehbar, woher eine Änderung kommt. Ein Wunsch
+ist kein Entwicklungsauftrag.
+
+### 6.6 Speicher und Abgleich
+
+| Ort | Rolle |
+| --- | --- |
+| **SQLite-Datei** des Servers der App (lokal `gui-tester/daten/`, auf DEV im Volume) | führender Arbeitsstand: Knöpfe für Version, Prüfung, Freigabe, Wünsche, Überarbeitung |
+| **`site/src/stand.json`** im Repo | Ausgangslage und freigegebener Stand; GitHub Pages und Module lesen nur diesen |
+
+- Ohne Server (GitHub Pages) zeigt die App den Stand aus `stand.json`, ohne Knöpfe.
+- GitHub kann die Datenbank auf dem DEV-Server nicht lesen: Der Server schickt den Stand. Bei einer Freigabe (und
+  per Knopf «Stand nach GitHub») schreibt er `stand.json` auf den Branch `gui-prototypen/stand` und öffnet einen PR
+  (oder ergänzt den offenen, #133). Der Merge ist der Nachweis.
+- Ein leerer Server übernimmt beim ersten Start die Ausgangslage aus `stand.json`.
+- Das GitHub-Token liegt nur auf dem DEV-Server, fein eingeschränkt auf dieses Repo, nie im Repo oder im Chat.
+
+### 6.7 Betrieb auf DEV
+
+- Ein Docker-Abbild mit App und Server, auf dem **Hostinger-VPS der DEV-Umgebungen** hinter dem vorhandenen Traefik
+  (`ui-dev.markussx.ch`, neben Intranet, Glossary und Registry; kein eigener Server). Ausrollen nach jedem Merge auf
+  `main` per SSH mit erzwungenem Befehl, wie Glossary und Registry (#135, gui-tester/README.md). Nie auf PROD oder TEST; der Server startet nur lokal oder mit einem Host, der «dev» im Namen trägt.
+- Die ganze App liegt auf DEV hinter einer Anmeldung. Schreiben (Knöpfe) nur mit Anfragen derselben Herkunft.
+- Datenbank und Berichte liegen im Volume und werden täglich gesichert.
+
+### 6.8 Rollen und Benachrichtigungen
+
+Heute eine Person (Markus) in allen Rollen. Das INTRANET unterschied Entwicklung (Version anlegen, zur Prüfung geben,
+Überarbeitung abhaken), Prüfende (zurück an Entwicklung, freigeben) und alle Nutzenden (Wünsche); die auslösende
+Person erhielt keine Meldung. Benachrichtigungen ersetzt bei EduKSX GitHub (PR und Issues). Rollen kommen erst dazu,
+wenn mehrere Personen prüfen (**OFFEN**).
+
+## 7. Verlauf
 
 - 2026-11-22: Konzept angelegt, Bausteine umgesetzt (PR #34 gemergt); B1–B4 von Markus mit dem Merge bestätigt.
 - 2026-12-06: 2.8 Kleinzahl in Statistiken (`StatCount`, B5, DS17), Vorschlag Registry U33 (#73).
+- 2026-12-07: §6 Lebenszyklus der Bausteine (GUI-Prototypen live auf DEV, DS25, #131).
+- 2026-12-07: 2.12–2.16 Banner, Ladezustände, Popover, Vorschaukarte, kurze Meldungen (#139, aus dem INTRANET).

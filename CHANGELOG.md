@@ -8,6 +8,33 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **GUI-Prototypen mit Speicher** (#131, #132, DS25, KONZEPT-BAUSTEINE §6): Der Server der App speichert Versionen,
+  Status, Wünsche und Überarbeitungen je Baustein in SQLite (`gui-tester/daten/prototypen.sqlite`, auf DEV
+  `/data/prototypen.sqlite`). In den Reitern «Versionen & Status», «Überarbeitung» und «Wünsche» gibt es Knöpfe: neue
+  Version (Korrektur/Erweiterung/grundlegend neu, Wünsche übernehmen), zur Prüfung, zurück an Entwicklung (Bemerkung
+  Pflicht), freigeben (vorherige wird «abgelöst»), Wunsch erfassen, Überarbeitung abhaken. Ausgangslage und
+  freigegebener Stand neu in `site/src/stand.json`; ohne Server (GitHub Pages) nur Anzeige. Braucht **Node 22.13**.
+- **Abgleich zu GitHub** (#133): Bei einer Freigabe und per Knopf «Stand nach GitHub» schreibt der Server
+  `site/src/stand.json` auf den Branch `gui-prototypen/stand` und öffnet einen PR (Token `GUI_PROTOTYP_GITHUB_TOKEN`
+  nur auf dem Server).
+- **Reiter «Verwendet in»** (#134): `scripts/verwendung.mjs` sucht die Importe aus `@eduksx/ui` in den Modulen
+  (`scripts/verwendung-module.json`: Glossary, Registry) und schreibt `site/src/verwendung.json`; Workflow
+  «Verwendet in» schlägt montags einen PR vor. Nach einer Freigabe werden diese Seiten zur Überarbeitung vorgemerkt.
+- **DEV-Server** (#135): Workflow «DEV-Abbild» stellt die App mit Server als `ghcr.io/markuskeller8200/eduksx-ui-dev`
+  bereit und rollt nach jedem Merge auf den Hostinger-VPS der DEV-Umgebungen aus (`ui-dev.markussx.ch`, Traefik,
+  Muster wie Glossary/Registry); `gui-tester/deploy/server/` mit `compose.yaml`, `.env.beispiel`, `ui-deploy.sh`
+  (erzwungener Befehl), `sichern.sh` und `deploy-dev.ps1` (Ausweg).
+
+- **Navigation & Aufbau aus dem INTRANET** (#136, KONZEPT-BAUSTEINE 2.17–2.24): `SideNav`, `DropdownMenu`, `MoreMenu`,
+  `Breadcrumbs`, `NavMenu`, `Sheet` (Seitenpanel), `Tabs` (Reiter jetzt im Paket), `Pagination`, `Stepper`,
+  `ToggleGroup`/`Toggle`/`Collapsible`, `ContextMenu`, `SplitView`, je mit Seite in der App; `CommandPalette` abgeglichen.
+- **Rückmeldung aus dem INTRANET** (#139, KONZEPT-BAUSTEINE 2.12–2.16): `Banner`, `Spinner`/`Skeleton`/`SkeletonText`,
+  `Popover`, `HoverCard` (Vorschaukarte), `ToastProvider`/`useToast` (kurze Meldungen), je mit Seite in der App.
+
+### Entfernt
+
+- Cloudflare-Weg des GUI-Testers (`gui-tester/deploy/cloudflare`, Einträge @cloudflare/containers und Wrangler):
+  Entscheid Markus 07.12.2026 für den eigenen DEV-Server.
 - **Test-UI für EduKSX-Core, erster Baustein E-Mail-Versand** (#129, Core #85, #88–#92): gemeinsames Formular
   `MailConnections` (Liste mit Standard und aktiv/inaktiv, SMTP, Microsoft 365 über Graph, Google Workspace über die
   Gmail-API, Vorlagen, Signatur, Antwortadresse, Testmail; Zugangsdaten nur «gesetzt», leer = behalten) und Client

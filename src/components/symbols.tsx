@@ -236,3 +236,25 @@ export const LayoutGridSymbol = make(
         <rect width="7" height="7" x="3" y="14" rx="1" />
     </>,
 );
+/** Lucide `ChevronLeft` – zurück */
+export const ChevronLeftSymbol = make(<path d="m15 18-6-6 6-6" />);
+/** Lucide `ChevronRight` – weiter, Untermenü, Breadcrumb-Trenner */
+export const ChevronRightSymbol = make(<path d="m9 18 6-6-6-6" />);
+/** Lucide `Ellipsis` – Knopf «…» für weitere Aktionen */
+export const EllipsisSymbol = make(
+    <>
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+    </>,
+);
+/** Lucide `Check` – erledigter Schritt, gewählter Eintrag */
+export const CheckSymbol = make(<path d="M20 6 9 17l-5-5" />);
+/** Lucide `Menu` – Menü öffnen (Handy) */
+export const MenuSymbol = make(
+    <>
+        <path d="M4 12h16" />
+        <path d="M4 18h16" />
+        <path d="M4 6h16" />
+    </>,
+);

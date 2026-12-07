@@ -90,3 +90,29 @@ export type {
     MailSecret,
     CoreMailClientOptions,
 } from './lib/core-mail';
+// Rückmeldung (#139, Bausteine aus dem INTRANET, KONZEPT-BAUSTEINE 2.12–2.16)
+export { Banner, BANNER_LABELS } from './components/banner';
+export type { BannerProps, BannerVariant } from './components/banner';
+export { Spinner, Skeleton, SkeletonText } from './components/loading';
+export type { SpinnerProps } from './components/loading';
+export { Popover } from './components/popover';
+export type { PopoverProps } from './components/popover';
+export { HoverCard } from './components/hover-card';
+export type { HoverCardProps } from './components/hover-card';
+export { ToastProvider, useToast, TOAST_DURATION_DEFAULT } from './components/toast';
+export type { ToastInput, ToastVariant } from './components/toast';
+// Navigation & Aufbau aus dem INTRANET (#136, KONZEPT-BAUSTEINE 2.17–2.24)
+export { DropdownMenu, MoreMenu, ContextMenu, Breadcrumbs, SideNav, NavMenu, orderMenuItems, LONG_PRESS_MS } from './components/menu';
+export type { MenuItem, DropdownMenuProps, ContextMenuProps, BreadcrumbItem, BreadcrumbsProps, NavLink, NavGroup, SideNavProps, NavMenuProps } from './components/menu';
+export { Sheet } from './components/sheet';
+export type { SheetProps, SheetSide } from './components/sheet';
+export { Tabs } from './components/tabs';
+export type { TabItem, TabsProps } from './components/tabs';
+export { Pagination, pageRange } from './components/pagination';
+export type { PaginationProps } from './components/pagination';
+export { Stepper, stepState } from './components/stepper';
+export type { StepItem, StepState, StepperProps } from './components/stepper';
+export { ToggleGroup, Toggle, Collapsible } from './components/toggle';
+export type { ToggleOption, ToggleGroupProps, ToggleProps, CollapsibleProps } from './components/toggle';
+export { SplitView, clampSize } from './components/split-view';
+export type { SplitViewProps } from './components/split-view';

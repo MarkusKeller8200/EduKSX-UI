@@ -70,12 +70,13 @@ GUI-Richtlinie (Designsystem) für die Produktsuite EduKSX, Paket `@eduksx/ui`.
 
 ### 4. Stand
 
+- **07.12.2026 abends:** GUI-Prototypen live (DS25): Meilenstein 0.6.0 #131–#135 (Konzept, SQLite, Abgleich GitHub, Verwendet in, Docker auf eigenem DEV-Server), 0.7.0 #136–#139 (alle 41 Bausteine aus dem INTRANET). #131–#135 in UI PR #140 (Architektur PR #153).
 - **07.12.2026:** Arbeitsfläche `Workspace` (#111) im PR, danach Beta-Test durch Markus (Testseite «Workspace (Arbeitsfläche)»).
 - Releases veröffentlicht: 0.1.0, 0.2.0, 0.2.1, 0.3.0; 0.5.0 (ohne npm-Paket), 0.5.1 mit Paket am Release. Meilenstein 0.4.0 ohne
   eigenes Release geschlossen (Entscheid Markus 06.12.2026), Inhalt geht in 0.5.0 auf.
 - **GUI-Tester** (`gui-tester/`, #82): prüft Modul-Adressen bzw. die Testseite gegen 35 Regeln in allen
-  Pflicht-Ansichten hell/dunkel; Bericht + Issue-Entwurf; Start `.\gui-tester\start.ps1`. DEV vorbereitet
-  (Cloudflare Containers + Access unter `ui-dev.markussx.ch` oder eigener Server per Docker), **Entscheid offen**,
+  Pflicht-Ansichten hell/dunkel; Bericht + Issue-Entwurf; Start `.\gui-tester\start.ps1`. DEV: eigener Server
+  per Docker hinter Traefik (**entschieden 07.12.2026**, #135, `deploy-dev.ps1`),
   nie PROD/TEST. Testseite besteht ihn mit 0 Fehlern.
 - Konformität Blueprint: 29 bestanden, 0 nicht bestanden. Rulesets aktiv, Einstellungen angewendet, Einstellungen von
   Hand erledigt.
@@ -85,7 +86,7 @@ GUI-Richtlinie (Designsystem) für die Produktsuite EduKSX, Paket `@eduksx/ui`.
 
 | Wo | Was |
 |---|---|
-| EduKSX-UI | DEV-System des GUI-Testers: Cloudflare oder eigener Server (Entscheid Markus) |
+| EduKSX-UI | DEV-Server einrichten (`.env`, ghcr-Login, cron) und mit `deploy-dev.ps1` ausrollen (#135) |
 | EduKSX-UI #104 | Glossary PR #625 und Registry PR #57 auf `@eduksx/ui` 0.5.0 nachziehen |
 | EduKSX-Glossary #622 | Farbschema ohne Cookie, `eduksx:ansicht`/`eduksx:farbschema` (DS16, #72) |
 | EduKSX-Registry #54 | Stufe «Breit», KLP-Zugang mit allen Umschaltern, Schlüssel `eduksx:ansicht` (DS15/16, #72) |

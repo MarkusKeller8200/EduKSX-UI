@@ -108,7 +108,7 @@ Eigenes Werkzeug im Ordner `gui-tester/` (README dort): prüft eine Modul-Adress
 Regeln** – automatisch in allen Pflicht-Ansichten hell und dunkel (axe-core, Schrift, Touch-Ziele, Reflow, Umschalter,
 Seitenbreite, Speicher, Aufblitzen, Texte), dazu eine Liste zum Abhaken von Hand; Bericht HTML/JSON mit
 Bildschirmfotos und Issue-Entwurf. Start lokal mit `gui-tester\start.ps1` (Windows) bzw. `gui-tester/start.sh`.
-DEV vorbereitet für Cloudflare (Containers + Access) und eigenen Server (Docker); startet nie mit PROD oder TEST.
+DEV: Hostinger-VPS der DEV-Umgebungen per Docker hinter Traefik mit Anmeldung, `ui-dev.markussx.ch` (#135, `gui-tester/deploy/server/`); startet nie mit PROD oder TEST.
 
 ## 6. Später
 
