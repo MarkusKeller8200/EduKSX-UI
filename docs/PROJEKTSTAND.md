@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 07.12.2026 (24:00): Neue Version mit «Neu laden» (#162, DS30): Baustein `NewVersionNotice` fragt `version.json`
+> ab und zeigt ein Banner mit «Neu laden»/«Später», nie automatisch; Testseite (Pages, DEV) nutzt ihn.
+>
 > Stand 07.12.2026 (23:45): Meilenstein 0.7.0 im PR #160 umgesetzt: Ebenen-Tokens `layer.*` ohne festen z-index (#142),
 > Druckregeln in `tokens.css` mit `PrintHeader` (#143), feste Zustandsmerkmale im Code mit `PendingBadge` und
 > Offline-Banner (#141), Prüfseiten «Ebenen», «Zustände», «Druck». Bildvergleichstests (#144): 56 Baustein-Seiten × 4
