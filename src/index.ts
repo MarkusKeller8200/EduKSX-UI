@@ -145,6 +145,8 @@ export { Item, ItemList, ItemGroup } from './components/item';
 export type { ItemProps } from './components/item';
 export { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptyState, formatChange } from './components/card';
 export type { MetricProps } from './components/card';
+export { StageBadge, versionWithStage } from './components/badge';
+export type { ReleaseStage } from './components/badge';
 export { Badge, ValueBadge, CountBadge, Avatar, AvatarGroup, initials, countText, VALUE_COLORS, VALUE_COLOR_CLASSES } from './components/badge';
 export type { BadgeVariant, ValueColor } from './components/badge';
 export { Accordion, toggleOpen } from './components/accordion';

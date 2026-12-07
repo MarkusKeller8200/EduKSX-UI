@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Beta-Stempel hinter der Version** (Wunsch Markus 07.12.2026, GUIDELINE §4.1): `StageBadge`, `versionWithStage`
+  und `AppFooter` mit `stage`/`build`. Die Testseite (GitHub Pages und DEV) zeigt «Beta» neben der Version, die
+  Fusszeile `0.x.y-beta (Commit)`; Stufe beim Build über `EDUKSX_STUFE` (Vorgabe `beta`, `stabil` = ohne Stempel).
 - **Daten anzeigen aus dem INTRANET** (#138, KONZEPT-BAUSTEINE §2.4a, §2.36–2.46): bearbeitbare Tabelle `DataTable`
   (Suche, Filter je Spalte, Sortierung in Stufen, Spalten, Ansichten, Auswahl, CSV-Export, Bearbeiten wie in Excel
   mit Rückgängig), Typografie (`Heading`, `Lead`, `Text`, `Blockquote`, `InlineCode`, `Kbd`, `Separator`, `Prose`),

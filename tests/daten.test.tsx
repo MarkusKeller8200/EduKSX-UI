@@ -210,3 +210,17 @@ describe('Daten anzeigen aus dem INTRANET (#138)', () => {
         await expectAccessible(container);
     });
 });
+
+describe('Beta-Stempel hinter der Version', () => {
+    it('zeigt die Stufe, stabil ohne Stempel', async () => {
+        const { versionWithStage, StageBadge, AppFooter } = await import('../src');
+        expect(versionWithStage('0.7.0', 'beta')).toBe('0.7.0-beta');
+        expect(versionWithStage('0.7.0', 'stabil')).toBe('0.7.0');
+        const { container, rerender } = render(<StageBadge stage="beta" build="289aebf" />);
+        expect(container).toHaveTextContent('Beta, Build 289aebf');
+        rerender(<StageBadge stage="stabil" />);
+        expect(container).toBeEmptyDOMElement();
+        render(<AppFooter version="0.7.0" stage="beta" />);
+        expect(screen.getAllByText('Beta').length).toBeGreaterThan(0);
+    });
+});
