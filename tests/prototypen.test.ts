@@ -1,6 +1,9 @@
 // @vitest-environment node
+// @ts-expect-error – ohne @types/node (wie die .mjs-Importe)
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+// @ts-expect-error – ohne @types/node
 import { tmpdir } from 'node:os';
+// @ts-expect-error – ohne @types/node
 import { join } from 'node:path';
 // @ts-expect-error – .mjs ohne Typen
 import { ablageOeffnen, ausgangslage, erhoehen, statusWechseln, ueberarbeitungAbhaken, versionAnlegen, wunschErfassen } from '../gui-tester/lib/prototypen.mjs';
