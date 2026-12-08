@@ -24,6 +24,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   unter der Kopfzeile und scrollt nicht mit (im Druck normal). Testseite: klebende Pfad-Leiste auch im Menü «Liste»,
   `scroll-padding-top` für Sprungziele, kein doppelter Pfad mehr über dem Seitentitel.
 
+### Behoben
+
+- `Term`: Zeitgeber der Vorschaukarte wird beim Entfernen gestoppt (kein Zustandswechsel nach dem Abbau).
+
 ## [0.9.0] – 2026-12-08
 
 ### Hinzugefügt
