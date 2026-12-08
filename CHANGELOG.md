@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.10.0] – 2026-12-08
+
 ### Hinzugefügt
 
 - **Seitenleiste** (#174, DS31, KONZEPT-BAUSTEINE 2.17a): `SideNav` mit Varianten `balken`/`flaeche`, Steuerung «Alle
