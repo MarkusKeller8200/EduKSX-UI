@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- **Breadcrumbs bleiben immer stehen** (#181, KONZEPT-BAUSTEINE 2.17): Die Leiste `topbar` von `SidebarLayout` klebt
+  unter der Kopfzeile und scrollt nicht mit (im Druck normal). Testseite: klebende Pfad-Leiste auch im Menü «Liste»,
+  `scroll-padding-top` für Sprungziele, kein doppelter Pfad mehr über dem Seitentitel.
+
 ## [0.9.0] – 2026-12-08
 
 ### Hinzugefügt

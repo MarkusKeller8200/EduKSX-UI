@@ -239,6 +239,12 @@ Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nic
   sichtbar. `MoreMenu` ist derselbe Baustein mit dem Symbol-Knopf «…» («Weitere Aktionen»).
 - **Breadcrumbs:** zeigen, wo man ist (`nav` «Pfad», letzter Eintrag `aria-current="page"`). Der **erste Eintrag öffnet
   das Menü wieder** (z. B. Seitenleiste auf dem Handy). Auf dem Handy nur erster und letzter Eintrag, dazwischen «…».
+  **Breadcrumbs bleiben immer stehen** (BESCHLOSSEN 08.12.2026, Markus): Die Pfad-Leiste klebt direkt unter der
+  Kopfzeile (`position: sticky`, Ebene `layer.raised`) und scrollt nie mit, auf jedem Gerät und mit jedem Menü
+  (Seitenleiste, Liste, Menü oben). `SidebarLayout` macht das selbst (`topbar`, gleicher `top` wie die Seitenleiste);
+  ohne `SidebarLayout` setzt das Modul die Leiste selbst klebend. Sprungziele und Fokus verschwinden nicht darunter:
+  `scroll-padding-top` = Kopfzeile + Pfad-Leiste. Im Druck steht die Leiste normal im Fluss. Die Seite wiederholt den
+  Pfad nicht noch einmal über dem Titel.
 - **Navigationsmenü oben** (`NavMenu`): wenige Bereiche als Links, Gruppen klappen eine Liste von Links auf
   (Disclosure, keine `role="menu"`, weil es Links sind); Esc und Klick daneben schliessen.
 - Die Kopfzeile (`AppHeader`, `ModuleSwitcher`) bleibt unverändert; das Hauptmenü eines Moduls ist die Seitenleiste.
@@ -838,3 +844,4 @@ wenn mehrere Personen prüfen (**OFFEN**).
 - 2026-12-08: 2.17a Seitenleiste im Detail aus dem Menü des INTRANET: Varianten Fläche/Balken, Steuerung, drei
   Ebenen, Symbolleiste, Breite, überlagernd, Wischen, Kopf und Fuss (#174, DS31).
 - 2026-12-08: 2.17a umgesetzt: `SideNav` mit Varianten, `SidebarLayout`, Kopf- und Fussbausteine (#174).
+- 2026-12-08: 2.17 Breadcrumbs bleiben immer stehen (klebende Pfad-Leiste, Vorgabe Markus, #181).
