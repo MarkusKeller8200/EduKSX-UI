@@ -143,17 +143,34 @@ export type AttachmentProps = {
 
 /** Anhang als Zeile: Vorschaubild (Bilder) oder Symbol, Name, Grösse, Fortschritt oder Fehler, Entfernen. */
 export function Attachment({ file, progress, error, onRemove, className }: AttachmentProps) {
-    const [bild, setBild] = useState<string | null>(null);
+    // Vorschau über ein Canvas statt <img src>: Die Datei wird nie als URL ins DOM geschrieben (CodeQL js/xss-through-dom, #170).
+    const leinwand = useRef<HTMLCanvasElement>(null);
+    const [bild, setBild] = useState(false);
     useEffect(() => {
-        if (!(typeof File !== 'undefined' && file instanceof File) || !file.type.startsWith('image/') || typeof URL.createObjectURL !== 'function') return;
-        const url = URL.createObjectURL(file);
-        setBild(url);
-        return () => URL.revokeObjectURL(url);
+        setBild(false);
+        if (!(typeof File !== 'undefined' && file instanceof File) || !file.type.startsWith('image/') || typeof createImageBitmap !== 'function') return;
+        let aktiv = true;
+        createImageBitmap(file)
+            .then((bmp) => {
+                const c = leinwand.current;
+                const ctx = c?.getContext('2d');
+                if (!aktiv || !c || !ctx) return bmp.close();
+                // Ausschnitt wie object-cover: kürzere Seite füllt die quadratische Fläche
+                const seite = Math.min(bmp.width, bmp.height);
+                ctx.drawImage(bmp, (bmp.width - seite) / 2, (bmp.height - seite) / 2, seite, seite, 0, 0, c.width, c.height);
+                bmp.close();
+                setBild(true);
+            })
+            .catch(() => undefined);
+        return () => {
+            aktiv = false;
+        };
     }, [file]);
     return (
         <div data-slot="attachment" className={cn('flex items-center gap-3 rounded-md border border-border bg-card p-2 text-sm', Boolean(error) && 'border-destructive', className)}>
             <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-sm bg-muted text-muted-foreground">
-                {bild ? <img src={bild} alt="" className="size-full object-cover" /> : <FileSymbol className="size-5" />}
+                <canvas ref={leinwand} width={80} height={80} aria-hidden="true" className={cn('size-full', !bild && 'hidden')} />
+                {!bild && <FileSymbol className="size-5" />}
             </span>
             <div className="min-w-0 flex-1">
                 <p className="truncate font-medium text-foreground">{file.name}</p>
