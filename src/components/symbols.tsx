@@ -479,3 +479,42 @@ export const PrinterSymbol = make(
         <rect x="6" y="14" width="12" height="8" rx="1" />
     </>,
 );
+/** Lucide `ChevronsDownUp` – alle Menüs zuklappen (#174) */
+export const ChevronsDownUpSymbol = make(
+    <>
+        <path d="m7 20 5-5 5 5" />
+        <path d="m7 4 5 5 5-5" />
+    </>,
+);
+/** Lucide `ListCollapse` – nur ein Menü offen (#174) */
+export const ListCollapseSymbol = make(
+    <>
+        <path d="m3 10 2.5-2.5L3 5" />
+        <path d="m3 19 2.5-2.5L3 14" />
+        <path d="M10 6h11" />
+        <path d="M10 12h11" />
+        <path d="M10 18h11" />
+    </>,
+);
+/** Lucide `ExternalLink` – öffnet ausserhalb (#174) */
+export const ExternalLinkSymbol = make(
+    <>
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </>,
+);
+/** Lucide `Tag` – Version (#174) */
+export const TagSymbol = make(
+    <>
+        <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+    </>,
+);
+/** Lucide `PanelLeft` – Seitenleiste ein-/ausblenden (#174) */
+export const PanelLeftSymbol = make(
+    <>
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+    </>,
+);
