@@ -12,6 +12,8 @@
 @layer base {
     html {
         font-family: var(--font-sans);
+        /* Sprungziele und Fokus nicht unter Kopfzeile und Pfad-Leiste verstecken (Breadcrumbs bleiben stehen, §2.17) */
+        scroll-padding-top: calc(var(--kopf-hoehe, 4rem) + 3.5rem);
         color-scheme: light;
     }
     html.dark {
