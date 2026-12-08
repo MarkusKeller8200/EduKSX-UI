@@ -135,6 +135,8 @@ const KACHELN: { id: string; titel: string; text: string }[] = [
     { id: 'farben', titel: 'Grundlagen', text: 'Farben, Kontrast, Themes, Typografie, Abstände, Ansichten.' },
     { id: 'wortmarken', titel: 'Marke', text: 'Wortmarken, Schreibweisen und Icons.' },
     { id: 'button', titel: 'Bausteine', text: 'Alle Bausteine von @eduksx/ui zum Ausprobieren.' },
+    { id: 'kalender', titel: 'Planner', text: 'Kalender, Termine, Zeitstrahl, Ressourcen und Stundenplan.' },
+    { id: 'ki-unterhaltung', titel: 'KI', text: 'Unterhaltung, Quellen und Ablauf, Datenschutz und Freigabe.' },
     { id: 'gui-tester', titel: 'GUI-Tester', text: 'Oberflächen gegen alle Regeln prüfen (nur lokal).' },
     { id: 'schriftgewichte', titel: 'Prüfseiten', text: 'Schriftgewichte (M7) und weitere Vergleiche.' },
 ];

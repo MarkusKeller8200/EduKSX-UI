@@ -71,6 +71,14 @@ Ganze Seiten aus den Bausteinen als **Vorlage** für die Module (KONZEPT-OBERFLA
 mit Detail, Formular, Assistent, Einstellungen, Suchtreffer, Import/Export. Dateien unter `site/src/sections/muster/`,
 Gerüst `MusterSeite` (Beispiel in `<Example>`, Aufbau, Verwendung, Zum Prüfen). Nur erfundene Daten (Geräte, Klassen).
 
+## 3c. Gruppen «Planner» und «KI» (#150–#156, DS29)
+
+Bausteine für EduKSX-Planner und alle Module mit KI (KONZEPT-BAUSTEINE 2.53–2.59), je eine Seite mit dem Gerüst
+`BausteinSeite`: Kalenderansichten, Termine bearbeiten, Zeitstrahl und Ressourcen, Stundenplan; KI-Unterhaltung,
+KI-Nachvollziehbarkeit, KI: Datenschutz und Freigabe. Dateien unter `site/src/sections/planner/` und
+`site/src/sections/ki/`. Beispieldaten erfunden, «heute» fest auf Dienstag, 16.03.2027, 10:20 (gleiche Bilder im
+Bildvergleich); keine echte KI, Antworten sind fest hinterlegt.
+
 ## 4. Neuen Baustein ergänzen (z. B. aus #27)
 
 1. Seite `site/src/sections/bausteine/<name>.tsx` mit dem Gerüst `BausteinSeite` (Beispiele, Verwendung, Zum Prüfen).
