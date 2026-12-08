@@ -233,3 +233,28 @@ export { SourceList, Citation, AiTrace, AiDiff, diffWords } from './components/a
 export type { AiSource, SourceListProps, AiTraceStep, DiffPart, AiDiffProps } from './components/ai-trace';
 export { ProcessingBadge, AnonymizationPreview, AiApproval, AiLabel, pseudonymize, restorePseudonyms } from './components/ai-privacy';
 export type { ProcessingLocation, ProcessingBadgeProps, PseudonymKind, PseudonymTerm, Replacement, AnonymizationPreviewProps, AiApprovalState, AiApprovalProps, AiLabelProps } from './components/ai-privacy';
+// Fachbausteine aus den Prototypen und Rest INTRANET (#183–#187, DS32)
+export { LegalRef, LawViewer, legalAnchor } from './components/legal';
+export type { LegalRefProps, LawParagraph, LawSection, LawViewerProps } from './components/legal';
+export { CheckResults, canRelease } from './components/check-results';
+export type { CheckLevel, CheckResult, CheckResultsProps } from './components/check-results';
+export { ApprovalFlow, stageState } from './components/approval-flow';
+export type { ApprovalState, ApprovalPerson, ApprovalStage, ApprovalFlowProps } from './components/approval-flow';
+export { TaskInbox, NotificationBell } from './components/task-inbox';
+export type { TaskKind, InboxTask, TaskInboxProps, AppNotification, NotificationBellProps } from './components/task-inbox';
+export { TargetActual, formatHours } from './components/target-actual';
+export type { TargetActualProps } from './components/target-actual';
+export { ResponsibilityMatrix, DEFAULT_RESPONSIBILITY_CODES } from './components/responsibility-matrix';
+export type { ResponsibilityCode, ResponsibilityMatrixProps } from './components/responsibility-matrix';
+export { FolderTree, FileList, formatFileSize } from './components/file-browser';
+export type { FolderNode, FolderTreeProps, FileEntry, FileListProps } from './components/file-browser';
+export { SyncStatus, InstallAppButton, syncText } from './components/sync-status';
+export type { SyncState, SyncStatusProps, InstallAppButtonProps } from './components/sync-status';
+export { Markdown } from './components/markdown';
+export type { MarkdownProps } from './components/markdown';
+export { DeleteButton } from './components/delete-button';
+export type { DeleteButtonProps } from './components/delete-button';
+export { FitLabel } from './components/fit-label';
+export type { FitLabelProps } from './components/fit-label';
+export { ApiEndpoint } from './components/api-endpoint';
+export type { HttpMethod, ApiParameter, ApiEndpointProps } from './components/api-endpoint';

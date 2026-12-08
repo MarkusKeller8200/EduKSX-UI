@@ -19,8 +19,13 @@ Die Liste wird vor jedem neuen Meilenstein gesichtet, zusammen mit den Ideen.
 
 Stand 08.12.2026: Die Einträge «0.9.0» sind gebaut (KONZEPT-BAUSTEINE 2.53–2.59, Testseite Gruppen «Planner» und «KI»).
 
+Stand 08.12.2026 (später): Abgleich mit EduKSX-Prototyp und nochmals mit dem INTRANET (Auftrag Markus, DS32). Was mehrere
+Module brauchen oder im INTRANET schon allgemein vorhanden war, ist jetzt gebaut (**0.10.0**, #183–#187,
+KONZEPT-BAUSTEINE 2.60–2.71, KONZEPT-OBERFLAECHE §3.16). Die Stempeluhr von EduKSX-Time bleibt im Modul (nur dort
+gebraucht).
+
 Abkürzungen: **da** = in `@eduksx/ui` vorhanden · **0.7.0** = Bausteine aus dem INTRANET (#136–#139) · **0.8.0** =
-Seitenmuster (#146–#149) · **0.9.0** = Planner und KI (#150–#156).
+Seitenmuster (#146–#149) · **0.9.0** = Planner und KI (#150–#156) · **0.10.0** = Fachbausteine aus den Prototypen und Rest INTRANET (#183–#187).
 
 ## Abgleich je Bereich
 
@@ -28,23 +33,23 @@ Seitenmuster (#146–#149) · **0.9.0** = Planner und KI (#150–#156).
 | --- | --- | --- | --- |
 | 1 Layout & Container | Kopf- und Fusszeile (da), Seitenpanel, Geteilte Ansicht, Scrollbereich, Karten (0.7.0), Kacheln/Bento (`TileGrid`, da), Arbeitsfläche mit Fenstern (`Workspace`, da) | Grössenverstellbare Bereiche, Masonry, Seitenverhältnis (INTRANET «Später») | |
 | 2 Navigation | Modulwechsel (da), Befehlspalette (da, DS23), Dock (da), Menü, Tabs, Seiten, Schrittanzeige, Kontextmenü, Aufklappen (0.7.0) | Baumnavigation, Mega-Menü, Brotkrümel, Inhaltsverzeichnis/Scrollspy, Navigation unten auf dem Handy, Navigationsleiste mit Symbolen | |
-| 3 Buttons & Aktionen | Button, IconButton (da), Knopfgruppe (0.7.0) | Split-Button, Kopieren-Knopf als eigener Baustein, Werkzeugleiste, Leiste für Massenaktionen (mit Tabelle) | |
+| 3 Buttons & Aktionen | Button, IconButton (da), Knopfgruppe (0.7.0) | Split-Button, Kopieren-Knopf als eigener Baustein, Werkzeugleiste, Leiste für Massenaktionen (mit Tabelle); Löschen mit Rückfrage `DeleteButton` (0.10.0) | |
 | 4 Formulare | Field, Input, Textarea, Select, Checkbox (da); Eingabegruppe, Dropdown, Optionsfelder, Schalter, Auswahl mit Suche, Mehrfachauswahl, Datumsauswahl, Datei hochladen, Schieberegler, Fragebogen (0.7.0) | Zeit- und Datumsbereich (0.9.0 geprüft: Termin hat Von/Bis und mehrtägig; eigener Bereichs-Baustein weiter bei Bedarf), Personen-/Gruppenauswahl, Kennzeichen-Eingabe, Einmal-Code (INTRANET «Später»), Passwortstärke, Adresse, Farbwahl, Unterschrift, Regel-/Formel-Editor | |
-| 5 Daten & Tabellen | Table, StatCount, Verlauf, bearbeitbare Tabelle `DataTable`, `EmptyState` (da); Tabellen, Typografie, Eintrag, Badges/Avatar, Akkordeon, Fortschritt, Diagramme, Zeitleiste, Codeblock, Begriff (0.7.0); Liste mit Detail (0.8.0); Diff (0.9.0, KI) | Baum-Tabelle, Pivot, virtuelle Liste, Kanban (mit Drag & Drop 0.7.0 prüfen), JSON-Ansicht, Vergleichstabelle | |
-| 6 Rückmeldung & Status | Alert (da), Meldungen, Rückfrage, Banner, Ladezustände (0.7.0); Leer, Lädt, Wartet, Offline als Zustände (DS26) | Benachrichtigungszentrale mit Glocke, Anzeige Autospeichern/Abgleich, Hintergrundaufträge, Wartungsseite, Konfliktlösung | |
+| 5 Daten & Tabellen | Table, StatCount, Verlauf, bearbeitbare Tabelle `DataTable`, `EmptyState` (da); Tabellen, Typografie, Eintrag, Badges/Avatar, Akkordeon, Fortschritt, Diagramme, Zeitleiste, Codeblock, Begriff (0.7.0); Liste mit Detail (0.8.0); Diff (0.9.0, KI) | Baum-Tabelle, Pivot, virtuelle Liste, Kanban (mit Drag & Drop 0.7.0 prüfen), JSON-Ansicht, Vergleichstabelle; gebaut 0.10.0: Soll/Ist/Saldo `TargetActual`, Markdown, Kurzbezeichnung `FitLabel`, Rechtsverweis und Gesetzesansicht | Staffing, Time, Codex |
+| 6 Rückmeldung & Status | Alert (da), Meldungen, Rückfrage, Banner, Ladezustände (0.7.0); Leer, Lädt, Wartet, Offline als Zustände (DS26) | Hintergrundaufträge, Wartungsseite, Konfliktlösung (Dialog); gebaut 0.10.0: Glocke `NotificationBell`, Abgleich `SyncStatus` | Sign, Time |
 | 7 Dialoge & Overlays | Dialog, AlertDialog, Tooltip (da); Popover, Vorschaukarte, Seitenpanel (0.7.0) | Vollbild-Dialog, Bildbetrachter (Lightbox), geführte Tour | |
 | 8 Suche & Filter | Befehlspalette mit Treffern (da, DS23); Suchtreffer (0.8.0) | Filterleiste mit Kennzeichen, gespeicherte Filter und Ansichten, Spaltenauswahl, Gruppieren, Abfrage-Editor | |
 | 9 Dashboards & Diagramme | Cockpit, ProgressRing, TrendLine (da); Diagramme (0.7.0) | weitere Diagrammarten (Heatmap, Sankey, Karte …) nur mit Bedarf und geprüfter Bibliothek | |
 | 10 Kalender & Planung | Zeitstrahl-Regeln (DS24); Kalenderansichten, Termine, Zeitstrahl/Ressourcen, Stundenplan (0.9.0) | Buchungskalender, Schichtplan, Gantt | EduKSX-Planner |
 | 11 Editoren | – | Rich-Text/Markdown-Editor, Code-Editor, Versionsverlauf, Kommentare, Whiteboard | |
-| 12 Dateien & Medien | Datei hochladen (0.7.0) | Dateibrowser, Dateivorschau/PDF-Ansicht, Galerie, Karussell (INTRANET «Später»), Bildzuschnitt, QR-Code | |
-| 13 Prozesse & Workflows | Schrittanzeige, Fragebogen (0.7.0); Assistent (0.8.0) | Checkliste, Freigabe-Panel und -Verlauf, Aktivitäts-/Audit-Log, Workflow- und Regel-Editor | EduKSX-Flow |
+| 12 Dateien & Medien | Datei hochladen (0.7.0) | Dateivorschau/PDF-Ansicht (im Modul), Galerie, Karussell (INTRANET «Später»), Bildzuschnitt, QR-Code; gebaut 0.10.0: Ordnerbaum und Dateiliste `FolderTree`/`FileList` | Sign |
+| 13 Prozesse & Workflows | Schrittanzeige, Fragebogen (0.7.0); Assistent (0.8.0) | Checkliste, Aktivitäts-/Audit-Log, Workflow- und Regel-Editor; gebaut 0.10.0: Freigabeweg `ApprovalFlow`, Prüfergebnis `CheckResults`, Eingang `TaskInbox`, Funktionendiagramm `ResponsibilityMatrix` | EduKSX-Flow, Staffing, Sign, Time |
 | 14 Benutzer & Berechtigungen | – (Anmeldung über EduKSX-Ident) | Benutzermenü, Profil, Zugriff verweigert, Sitzung abgelaufen, Rollen- und Rechtematrix, Teilen-Dialog, Einladen | EduKSX-Ident |
 | 15 Kommunikation | KI-Unterhaltung (0.9.0, gemeinsame Teile mit Chat) | Kommentar-Verlauf, Posteingang, Anwesenheit, Reaktionen, Kontaktkarte | |
 | 16 KI | Unterhaltung, Nachvollziehbarkeit, Datenschutz und Freigabe (0.9.0) | Modell-/Agentenauswahl, Tokenverbrauch, KI-Nutzungsübersicht, KI-Richtlinien | EduKSX-AI |
 | 17 Einstellungen | Farbschema, Ansicht, Kontrast, Fenster «Erscheinungsbild» mit Theme, Dichte, Bewegung, Transparenz (da, DS20–DS22); Einstellungen (0.8.0) | Sprache, Benachrichtigungen, Tastenkürzel-Übersicht | |
 | 18 Drag & Drop | Drag & Drop mit Liste, Tafel, Dateiablage, Spalten (0.7.0) | Zoom/Verschieben einer Fläche, Rückgängig/Wiederholen, Ebenen- und Objektpanel | |
-| 19 Administration & Integrationen | Test-UI Core: `MailConnections` (da, #129); Import/Export (0.8.0) | Systemzustand, Verbindungs-Assistent, Feldzuordnung (mit Import/Export prüfen), Log-Ansicht, Webhooks, Sicherung | EduKSX-Core |
+| 19 Administration & Integrationen | Test-UI Core: `MailConnections` (da, #129); Import/Export (0.8.0) | Systemzustand, Verbindungs-Assistent, Feldzuordnung (mit Import/Export prüfen), Log-Ansicht, Webhooks, Sicherung; gebaut 0.10.0: Seitenmuster Entwickler mit `ApiEndpoint` | EduKSX-Core, alle Module |
 | 20 Hilfe & Recht | Fusszeile mit Pflichtlinks Hilfe, Fehler melden, Datenschutz (da, `AppFooter`) | Fehlerseiten 403/404/500, Willkommen/Onboarding, Neuigkeiten-Dialog, Kontexthilfe, Info-Dialog | |
 
 ## Grundlagen und Seitenmuster aus dem Katalog

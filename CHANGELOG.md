@@ -6,6 +6,18 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Fachbausteine aus EduKSX-Prototyp** (#183–#186, DS32, KONZEPT-BAUSTEINE 2.60–2.67): `LegalRef`, `LawViewer`
+  (Rechtsverweis und Gesetzesansicht), `CheckResults`/`canRelease` (Prüfergebnis vor Freigabe), `ApprovalFlow`
+  (Freigabeweg mit Vier-Augen und Stellvertretung), `TaskInbox` (Eingang «Für Sie»), `NotificationBell`,
+  `TargetActual`/`formatHours` (Soll, Ist, Saldo), `ResponsibilityMatrix` (Funktionendiagramm A/E/V/M), `FolderTree`
+  und `FileList` (Ablage), `SyncStatus` (Abgleich, offline), `InstallAppButton` (PWA).
+- **Rest aus dem INTRANET** (#187, KONZEPT-BAUSTEINE 2.68–2.71): `Markdown` (sicher, ohne HTML), `DeleteButton`
+  (Löschen mit Rückfrage), `FitLabel` (Kurzbezeichnung), `ApiEndpoint` und Seitenmuster «Entwickler»
+  (KONZEPT-OBERFLAECHE §3.16). Sieben neue Bediensymbole aus Lucide.
+- Testseite: Fachbausteine › Verwaltung und Ablage, dazu Markdown, Kurzbezeichnung, Löschen und Seitenmuster Entwickler.
+
 ## [0.9.0] – 2026-12-08
 
 ### Hinzugefügt

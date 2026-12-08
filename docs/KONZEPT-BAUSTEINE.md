@@ -694,6 +694,112 @@ Gilt auch für Unterhaltungen zwischen Personen (Chat-Blase, Nachrichtenverlauf,
 - **Kennzeichnung** (`AiLabel`, Entscheid B9): KI-erzeugte Inhalte tragen **dauerhaft** «Mit KI erstellt»
   (Funken-Symbol); vor der Prüfung «· nicht geprüft» (gestrichelt), danach «· geprüft von … am …». Modell im Tooltip.
 
+### 2.60 Rechtsverweis und Gesetzesansicht (#183, DS32) – `LegalRef`, `LawViewer`, `legalAnchor`
+
+**Gilt für alle Module, die Regeln aus Gesetzen ableiten** (Herkunft: Prototypen EduKSX-Staffing «Hilfe und Gesetze»,
+EduKSX-Flow «Quelle je Schritt», EduKSX-Codex).
+
+- **Verweis** im Text kurz und einheitlich: «§ 12 LPVO», «§ 12 Abs. 2 LPVO», Bundesrecht «Art. 19 BV» (`kind="art"`).
+  Waage-Symbol davor, Titel der Bestimmung im Tooltip und für Bildschirmleser.
+- Ziel: eigene Gesetzesansicht über die feste Sprungmarke `legalAnchor(gesetz, nr)` («#lpvo-12»), sonst die amtliche
+  Quelle (ZH-Lex, Fedlex) in neuem Tab mit Hinweis. Mit `onOpen` kann das Modul die Bestimmung im Seitenpanel öffnen.
+- **Gesetzesansicht:** Titel mit Abkürzung, Systematische Nummer und Stand; Abschnitte, Paragrafen, nummerierte
+  Absätze; Suche über Nummer, Titel und Text mit Trefferzahl (angesagt). **Aufgehobene** Bestimmungen bleiben sichtbar,
+  gedämpft, mit Text «aufgehoben». Zusatzzeile je Paragraf erlaubt («In EduKSX-Staffing: Pensen»).
+- Texte der Erlasse liefert das Modul (EduKSX-Codex als Quelle), nie das Paket. Stand immer angeben.
+
+### 2.61 Prüfergebnis (#183, DS32) – `CheckResults`, `canRelease`
+
+Fachliche Prüfung über ganze Datenbestände **vor einer Freigabe oder einem Versand** (Staffing: Pensen, Klassen;
+Flow: Vorlage; Sign: Prüfliste). Unterschied zu `ErrorSummary` (2.50): dort Eingabefehler eines Formulars.
+
+- Drei Stufen: **Fehler** sperrt Freigabe/Senden (`canRelease`), **Warnung** muss bewusst bestätigt werden,
+  **Hinweis** informiert. Immer Symbol und Text, Farbe nur zusätzlich.
+- Kopf mit Zähler je Stufe, Zeitpunkt «Geprüft am …» und «Erneut prüfen». Befunde: Fehler zuerst, je mit Ort
+  («Klasse 2b»), Text, optional Rechtsgrundlage (`LegalRef`) und «Zur Stelle».
+- Ohne Befund: «Keine Befunde» mit Häkchen. Die Regeln selbst prüft das Modul (oder das Backend).
+
+### 2.62 Freigabeweg (#184, DS32) – `ApprovalFlow`, `stageState`
+
+**Gilt für jede Freigabe mit mehr als einer Person** (Staffing Freigaben und Sammelfreigabe, Flow Vier-Augen und
+Mehrfachgenehmigung, Sign Unterzeichnende, Time Visum). Einzelne Prüfung eines KI-Vorschlags: `AiApproval` (2.59).
+
+- Stufen **nacheinander** (Vorgabe, nummeriert) oder **gleichzeitig**. Eine Stufe hat eine oder mehrere Personen und
+  braucht `required` Zustimmungen; zwei von zwei heisst sichtbar «Vier-Augen-Prinzip».
+- Zustand je Person und Stufe: offen, ist dran, freigegeben, abgelehnt, übersprungen – Symbol und Text, Zeit, Bemerkung.
+- **Stellvertretung** sichtbar: «Cora Test (in Vertretung für Dan Probe)».
+- Entscheiden: «Freigeben» und «Ablehnen»; **Ablehnen nur mit Begründung**. Wer selbst eingereicht hat, darf nicht
+  freigeben (`canDecide` setzt das Modul). Kopf zeigt Gesamtzustand und «Eingereicht von … am …».
+
+### 2.63 Aufgaben und Mitteilungen (#184, DS32) – `TaskInbox`, `NotificationBell`
+
+- **Eingang «Für Sie»** (`TaskInbox`): alle offenen Aufgaben der angemeldeten Person aus allen Modulen, je mit
+  Modul-Icon (EduKSX-UI/icons), Art (**Zu unterschreiben, Zu genehmigen, Zu erledigen, Zu prüfen**), Titel, Herkunft
+  und Frist. Sortiert nach Frist, ohne Frist zuletzt; **überfällig** mit Symbol und Text. Filter nach Art. Leer:
+  «Nichts zu tun.» «Öffnen» springt ins Modul. Gehört auf die Startseite (Cockpit/Kacheln, 2.11).
+- **Glocke** (`NotificationBell`) rechts in der Kopfzeile: Zähler ungelesener Mitteilungen (ab 100 «99+», Zahl auch im
+  Namen des Knopfs), Liste im Popover mit ungelesen fett und Punkt, «Alle als gelesen markieren», «Alle Mitteilungen».
+  Mitteilungen informieren; was jemand **tun** muss, ist eine Aufgabe und gehört in den Eingang.
+
+### 2.64 Soll, Ist, Saldo (#185, DS32) – `TargetActual`, `formatHours`
+
+Für Zeit (Time), Pensen und Budget (Staffing), Last (Flow).
+
+- Reihenfolge immer **Soll · Ist · Saldo**, Einheit immer dabei (h, %, VZE, CHF, Lektionen). Beschriftung übersteuerbar
+  (Budget · Verbrauch · Saldo).
+- **Saldo = Ist − Soll** mit Vorzeichen (+, typografisches −, ±0) und Wort «Überschuss», «fehlt» oder «im Rahmen»
+  (innerhalb `tolerance`). `higherIs`: `bad` (Budget überzogen rot), `good`, `neutral` (Abweichung als Warnung).
+- Stunden in **h:mm** (`formatHours(8.4)` → «8:24»), sonst Dezimal de-CH. Balken mit Marke bei 100 %; kompakte Form
+  für Tabellenzellen.
+
+### 2.65 Funktionendiagramm (#185, DS32) – `ResponsibilityMatrix`
+
+Zuständigkeiten Aufgaben × Rollen/Gremien (Flow, Codex, Staffing). Kürzel nach Verwaltungspraxis, Vorgabe **A** Antrag,
+**E** Entscheid, **V** Vollzug, **M** Mitsprache (übersteuerbar). Legende über der Tabelle ist Pflicht. Kürzel als Text,
+leere Zelle «–». Bearbeiten: Zelle schaltet A → E → V → M → leer. Kopfzeile und erste Spalte bleiben stehen, Gruppen
+als Zwischenzeilen. Regel «genau ein E je Aufgabe» prüft das Modul (z. B. mit `CheckResults`).
+
+### 2.66 Ablage (#186, DS32) – `FolderTree`, `FileList`, `formatFileSize`
+
+Persönliche Ablage (Sign) und Dokumente je Thema (Codex). **Ordnerbaum** nach ARIA-Muster «Tree View» (↑/↓, → öffnet,
+← schliesst bzw. springt zum Elternordner, Pos1/Ende, Enter wählt), Zahl der Dateien, Dateien auf Ordner ziehen.
+**Dateiliste** als Tabelle mit Name, Typ, Grösse (B/kB/MB de-CH), Geändert (DD.MM.YYYY), Kennzeichen («signiert») und
+Aktionen (`MoreMenu`, Löschen am Ende). Leerer Ordner mit Hinweis aufs Hochladen (`FileDrop`, 2.33). Dateivorschau
+(PDF, Word) bleibt im Modul.
+
+### 2.67 Abgleich und App installieren (#186, DS32) – `SyncStatus`, `InstallAppButton`
+
+- **Abgleich**: genau ein Zustand sichtbar, Symbol und Text: **Gespeichert (um 10:20)**, **Wird gespeichert …**,
+  **Offline – n Änderungen warten**, **Konflikt beim Abgleich** («Lösen»), **Speichern fehlgeschlagen** («Erneut
+  versuchen»). Wechsel höflich angesagt, Fehler und Konflikt sofort. Offline Erfasstes bleibt sichtbar bis zum
+  Abgleich, nie still verworfen. Kompakt nur Symbol (Handy-Kopfzeile).
+- **App installieren** (PWA, z. B. Time): Knopf nur, wenn der Browser es anbietet oder auf iPhone/iPad (dort Anleitung
+  «Teilen › Zum Home-Bildschirm»); installiert → kein Knopf.
+
+### 2.68 Markdown (aus dem INTRANET, #187, DS32) – `Markdown`
+
+Markdown **sicher** anzeigen (Changelog, Neuigkeiten, KI-Antworten, Hilfetexte): Überschriften (# → h2,
+`headingOffset`), Absätze, Listen, Zitate, fett/kursiv, `Code`, Links. **Kein HTML**: es erscheint als Text. Links nur
+`https:` und `mailto:`, extern in neuem Tab mit Hinweis. Glossar-Begriffe über `renderText` (`TermText`).
+
+### 2.69 Löschen (aus dem INTRANET, #187, DS32) – `DeleteButton`
+
+Löschen **immer mit Rückfrage** (`AlertDialog`, 2.6): Titel nennt Art und Namen («Dokument «Elternbrief März» löschen?»),
+Text die Folgen und ob es rückgängig geht. Fokus zuerst auf «Abbrechen». Als Symbolknopf (Papierkorb) in
+Tabellenzeilen mit Namen im Tooltip. Promise: Knopf lädt, Dialog bleibt bei Fehler offen.
+
+### 2.70 Kurzbezeichnung (aus dem INTRANET, #187, DS32) – `FitLabel`
+
+Bezeichnung schaltet bei zu wenig Platz (Breite des Elternelements) auf die **Kurzform**: «Schulleitung» → «SL»,
+«Schuljahr 2027/28» → «SJ 27/28» (DS18). Langform im Tooltip und für Bildschirmleser. Kurzformen aus Daten bzw.
+EduKSX-Glossary, nie geraten.
+
+### 2.71 Schnittstelle (#187, DS32) – `ApiEndpoint`
+
+Für das Seitenmuster «Entwickler» (KONZEPT-OBERFLAECHE §3.16): Aufruf mit **Methode als Text** (GET, POST, PUT, PATCH,
+DELETE; Farbe zusätzlich), Pfad in Mono, Zusammenfassung; aufklappbar Berechtigung, Parameter (Pflicht mit *),
+Beispiel-Anfrage und -Antwort (CodeBlock mit Kopieren). Nur erfundene Beispieldaten.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -725,6 +831,7 @@ Gilt auch für Unterhaltungen zwischen Personen (Chat-Blase, Nachrichtenverlauf,
 | B7 | Speicherformat Wiederholung (#151) | iCalendar-Regel (RRULE) / eigenes JSON | iCalendar-Regel, Teilmenge RFC 5545 | BESCHLOSSEN 08.12.2026 |
 | B8 | Freigabe von KI-Aktionen (#156) | alle mit Wirkung / nur mit Personendaten / je Modul einstellbar | alle mit Wirkung; Lesen und Antworten ohne Freigabe | BESCHLOSSEN 08.12.2026 |
 | B9 | Kennzeichnung KI-Inhalte (#156) | bleibt mit «geprüft» / bis zur Prüfung / nur im Verlauf | bleibt dauerhaft, nach Prüfung «geprüft von …» | BESCHLOSSEN 08.12.2026 |
+| B10 | Fachbausteine aus den Prototypen und Rest INTRANET (#183–#187) | jetzt bauen / nur Lückenliste | alle 14 jetzt bauen, Meilenstein 0.10.0 (DS32) | BESCHLOSSEN 08.12.2026 |
 
 ## 5. Issues
 
@@ -739,6 +846,7 @@ Gilt auch für Unterhaltungen zwischen Personen (Chat-Blase, Nachrichtenverlauf,
 | #136–#139 | 41 Bausteine aus dem INTRANET je Bereich | Meilenstein 0.7.0 |
 | #150–#153 | Planner: Kalender, Termine, Zeitstrahl/Ressourcen, Stundenplan (2.53–2.56) | Meilenstein 0.9.0 |
 | #154–#156 | KI: Unterhaltung, Nachvollziehbarkeit, Datenschutz und Freigabe (2.57–2.59) | Meilenstein 0.9.0 |
+| #183–#187 | Fachbausteine aus den Prototypen und Rest INTRANET (2.60–2.71) | Meilenstein 0.10.0 |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 
@@ -838,3 +946,6 @@ wenn mehrere Personen prüfen (**OFFEN**).
 - 2026-12-08: 2.17a Seitenleiste im Detail aus dem Menü des INTRANET: Varianten Fläche/Balken, Steuerung, drei
   Ebenen, Symbolleiste, Breite, überlagernd, Wischen, Kopf und Fuss (#174, DS31).
 - 2026-12-08: 2.17a umgesetzt: `SideNav` mit Varianten, `SidebarLayout`, Kopf- und Fussbausteine (#174).
+- 2026-12-08: 2.60–2.71 Fachbausteine aus EduKSX-Prototyp (Rechtsverweis, Prüfergebnis, Freigabeweg, Aufgaben und
+  Mitteilungen, Soll/Ist, Funktionendiagramm, Ablage, Abgleich) und Rest aus dem INTRANET (Markdown, Löschen,
+  Kurzbezeichnung, Schnittstelle) (#183–#187, DS32, B10).
