@@ -663,7 +663,7 @@ Gilt auch für Unterhaltungen zwischen Personen (Chat-Blase, Nachrichtenverlauf,
 | B5 | Kleinzahl in Statistiken (#73) | eigener Baustein, Pflicht / nur Baustein / verwerfen; Anzeige sekundär; Schwelle; Null | Baustein `StatCount`, **Pflicht** für Personen-Statistiken (DS17); «< 5» und «–»; Schwelle je Modul, Vorgabe 5; 0 sichtbar | BESCHLOSSEN 06.12.2026 |
 | B6 | Stufen «Wo rechnet die KI» (#156) | Lokal / Schweiz / Ausland · Lokal / Extern · Lokal / CH / EU / übriges Ausland | Lokal / Schweiz / Ausland (mit Land) | BESCHLOSSEN 08.12.2026 |
 | B7 | Speicherformat Wiederholung (#151) | iCalendar-Regel (RRULE) / eigenes JSON | iCalendar-Regel, Teilmenge RFC 5545 | EMPFOHLEN (Karte an Markus 08.12.2026) |
-| B8 | Freigabe von KI-Aktionen (#156) | alle mit Wirkung / nur mit Personendaten / je Modul einstellbar | alle mit Wirkung; Lesen und Antworten ohne Freigabe | EMPFOHLEN (Karte an Markus 08.12.2026) |
+| B8 | Freigabe von KI-Aktionen (#156) | alle mit Wirkung / nur mit Personendaten / je Modul einstellbar | alle mit Wirkung; Lesen und Antworten ohne Freigabe | BESCHLOSSEN 08.12.2026 |
 | B9 | Kennzeichnung KI-Inhalte (#156) | bleibt mit «geprüft» / bis zur Prüfung / nur im Verlauf | bleibt dauerhaft, nach Prüfung «geprüft von …» | EMPFOHLEN (Karte an Markus 08.12.2026) |
 
 ## 5. Issues
