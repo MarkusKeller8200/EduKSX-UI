@@ -26,6 +26,8 @@ import { BUILTIN_THEMES } from '../../src/generated/tokens';
 import { docUrl, IssueLinks, REPO, StatusBadge } from './ui';
 import { Uebersicht } from './sections/uebersicht';
 import { EntryContext } from './entry-context';
+import { KiCodeContext } from './ki';
+import { KiSeite } from './ki-kopieren';
 
 const START = 'uebersicht';
 
@@ -327,6 +329,7 @@ function PageHead({ entry }: { entry: Entry }) {
                     </div>
                 )}
             </dl>
+            <KiSeite entry={entry} />
         </header>
     );
 }
@@ -364,6 +367,7 @@ function Content() {
     const [menuOpen, setMenuOpen] = useState(false);
     const entry = ENTRIES.find((e) => e.id === route);
     const main = useRef<HTMLElement>(null);
+    const kiCode = useRef<string | undefined>(undefined);
 
     // Neue Seite: nach oben, Fokus auf den Inhalt (Tastatur und Bildschirmleser).
     useEffect(() => {
@@ -393,10 +397,12 @@ function Content() {
     const width = seitenBreite(ansicht);
     const seite = entry ? (
         <>
-            <PageHead entry={entry} />
-            <EntryContext.Provider value={entry}>
-                <entry.Page />
-            </EntryContext.Provider>
+            <KiCodeContext.Provider value={kiCode}>
+                <PageHead entry={entry} />
+                <EntryContext.Provider value={entry}>
+                    <entry.Page />
+                </EntryContext.Provider>
+            </KiCodeContext.Provider>
         </>
     ) : (
         <Uebersicht />

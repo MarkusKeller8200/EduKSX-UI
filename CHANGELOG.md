@@ -6,6 +6,18 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Baustein-Kennung für KI** (#191, DS33, KONZEPT-BAUSTEINE §6.9): Jede Seite der Testseite zeigt ihre Kennung
+  `EDX-UI:<seite>`, jedes beschriftete Beispiel `EDX-UI:<seite>/<beispiel>`. «Für KI kopieren» (Seitenkopf und je
+  Beispiel) kopiert eine fertige Anweisung für die KI eines Modul-Projekts: Paket, Import, Muster, Konzept-Abschnitt,
+  Testseite und Regeln (nichts nachbauen, Abweichung begründen, prüfen); «Anweisung ansehen» zeigt sie vorher.
+
+### Geändert
+
+- Testseite: Beispiele mit Beschriftung zeigen diese jetzt sichtbar über der Fläche; die Beispiele «So» / «Nicht so»
+  der Guideline tragen ihr Thema in der Beschriftung (eindeutige Kennungen).
+
 ## [0.10.0] – 2026-12-08
 
 ### Hinzugefügt

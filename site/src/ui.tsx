@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { CircleCheck, FlaskConical, Hammer, CircleHelp } from 'lucide-react';
 import { cn } from '../../src/lib/cn';
 import { useSettings } from './settings';
+import { KiBeispiel } from './ki-kopieren';
 
 export const REPO = 'https://github.com/MarkusKeller8200/EduKSX-UI';
 export const issueUrl = (n: number) => `${REPO}/issues/${n}`;
@@ -69,11 +70,15 @@ function Pane({ dark, children, className }: { dark: boolean; children: ReactNod
 /**
  * Beispielfläche. Im Vergleich «Hell und Dunkel» (Vorschau-Leiste) erscheint der Inhalt zweimal nebeneinander,
  * links im hellen, rechts im dunklen Farbsatz. Neue Bausteine zeigen ihre Beispiele immer in <Example>.
+ * Mit `label` erscheint darüber die Beschriftung mit Kennung `EDX-UI:<seite>/<beispiel>` und «Für KI kopieren» (#191).
  */
 export function Example({ children, className, label }: { children: ReactNode; className?: string; label?: string }) {
     const { vergleich } = useSettings();
-    if (!vergleich) return <Pane dark={false} className={cn('bg-card', className)}>{children}</Pane>;
-    return (
+    const flaeche = !vergleich ? (
+        <Pane dark={false} className={cn('bg-card', className)}>
+            {children}
+        </Pane>
+    ) : (
         <div className="grid gap-3 lg:grid-cols-2" role="group" aria-label={label ? `${label}, hell und dunkel` : undefined}>
             {[false, true].map((dark) => (
                 <div key={String(dark)} className="min-w-0 space-y-1">
@@ -83,6 +88,14 @@ export function Example({ children, className, label }: { children: ReactNode; c
                     </Pane>
                 </div>
             ))}
+        </div>
+    );
+    // Beschriftete Beispiele tragen eine Kennung und «Für KI kopieren» (#191)
+    if (!label) return flaeche;
+    return (
+        <div className="min-w-0 space-y-1.5">
+            <KiBeispiel label={label} />
+            {flaeche}
         </div>
     );
 }
