@@ -81,6 +81,14 @@ KI-Nachvollziehbarkeit, KI: Datenschutz und Freigabe. Dateien unter `site/src/se
 `site/src/sections/ki/`. Beispieldaten erfunden, «heute» fest auf Dienstag, 16.03.2027, 10:20 (gleiche Bilder im
 Bildvergleich); keine echte KI, Antworten sind fest hinterlegt.
 
+## 3d. Gruppe «Verwaltung» und weitere Fachbausteine (#183–#187, DS32)
+
+Fachbausteine aus EduKSX-Prototyp (KONZEPT-BAUSTEINE 2.60–2.67) im Menü Fachbausteine › Verwaltung (Rechtsverweis und
+Gesetz, Prüfergebnis, Freigabeweg, Aufgaben und Mitteilungen, Soll/Ist/Saldo, Funktionendiagramm) und › Ablage (Ablage,
+Abgleich und App installieren); dazu Markdown und Kurzbezeichnung (Daten anzeigen), Löschen (Eingabe › Knöpfe) und das
+Seitenmuster Entwickler. Datei `site/src/sections/fach/fach.tsx`. Gesetzestexte gekürzt und sinngemäss, nur zur
+Anschauung; alle Personen erfunden.
+
 ## 4. Neuen Baustein ergänzen (z. B. aus #27)
 
 1. Seite `site/src/sections/bausteine/<name>.tsx` mit dem Gerüst `BausteinSeite` (Beispiele, Verwendung, Zum Prüfen).

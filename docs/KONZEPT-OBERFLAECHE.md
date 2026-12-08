@@ -273,6 +273,18 @@ Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, w
   Spalten; Dateiname mit Modul und Datum (`eduksx-<modul>-JJJJ-MM-TT.csv`). Personendaten nur, wenn die Rolle sie sehen darf.
 - Import ist rückgängig zu machen oder wird im Verlauf protokolliert (Modul entscheidet; ZU PRÜFEN je Modul).
 
+### 3.16 Entwickler (DS32, #187)
+
+Jedes Modul hat eine Seite **Entwickler** (in allen Modul-Prototypen vorhanden) für Schnittstellen-Nutzende und
+Betrieb, hinter der Anmeldung mit passender Rolle.
+
+- Kopf: Modulname, **Version der Schnittstelle**, Link auf die OpenAPI-Datei (3.1).
+- Reiter (`Tabs`): **Schnittstelle**, **Datenmodell** (nach DB-Standard: englische Namen, deutsche Beschreibungen),
+  **Anforderungen** (Pflichtenheft mit Prüfpunkten und Status).
+- Schnittstelle gruppiert nach Ressource; je Aufruf `ApiEndpoint` (KONZEPT-BAUSTEINE 2.71) mit Methode als Text, Pfad,
+  Berechtigung, Parametern und Beispielen (nur erfundene Daten, kopierbar).
+- Eine interaktive Referenz (Scalar, Swagger UI) darf das Modul zusätzlich einbinden; sie gehört nicht in `@eduksx/ui`.
+
 ## 4. Entscheide
 
 | Nr. | Frage | Entscheid | Status |

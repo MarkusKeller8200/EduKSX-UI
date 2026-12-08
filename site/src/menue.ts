@@ -40,7 +40,7 @@ export const MENUE: MenueGruppe[] = [
         id: 'eingabe',
         titel: 'Eingabe',
         unter: [
-            { titel: 'Knöpfe', seiten: ['button', 'knopfgruppe'] },
+            { titel: 'Knöpfe', seiten: ['button', 'knopfgruppe', 'loeschen'] },
             { titel: 'Felder', seiten: ['formularfelder', 'eingabegruppe', 'dropdown', 'optionsfelder', 'schalter', 'schieberegler'] },
             { titel: 'Auswahl', seiten: ['auswahl-suche', 'mehrfachauswahl', 'datumsauswahl'] },
             { titel: 'Weitere', seiten: ['datei-hochladen', 'drag-drop', 'fragebogen'] },
@@ -51,7 +51,7 @@ export const MENUE: MenueGruppe[] = [
         titel: 'Daten anzeigen',
         unter: [
             { titel: 'Tabellen', seiten: ['tabelle', 'tabellen'] },
-            { titel: 'Text und Einträge', seiten: ['text', 'eintrag', 'karten', 'begriff', 'codeblock'] },
+            { titel: 'Text und Einträge', seiten: ['text', 'eintrag', 'karten', 'begriff', 'codeblock', 'markdown', 'kurzbezeichnung'] },
             { titel: 'Kennzahlen', seiten: ['badges', 'kleinzahl', 'fortschritt', 'diagramme'] },
             { titel: 'Verlauf und Gliederung', seiten: ['zeitleiste', 'history-list', 'akkordeon', 'scrollbereich'] },
         ],
@@ -63,13 +63,15 @@ export const MENUE: MenueGruppe[] = [
         unter: [
             { titel: 'Planner', seiten: ['kalender', 'termine', 'zeitstrahl', 'stundenplan'] },
             { titel: 'KI', seiten: ['ki-unterhaltung', 'ki-nachvollziehbarkeit', 'ki-datenschutz'] },
+            { titel: 'Verwaltung', seiten: ['recht', 'pruefergebnis', 'freigabeweg', 'aufgabeneingang', 'soll-ist', 'funktionendiagramm'] },
+            { titel: 'Ablage', seiten: ['ablage', 'abgleich'] },
             { titel: 'Core', seiten: ['core-mail'] },
         ],
     },
     {
         id: 'seitenmuster',
         titel: 'Seitenmuster',
-        seiten: ['muster-liste', 'muster-detail', 'muster-liste-detail', 'muster-formular', 'muster-assistent', 'muster-einstellungen', 'muster-suchtreffer', 'muster-import-export'],
+        seiten: ['muster-liste', 'muster-detail', 'muster-liste-detail', 'muster-formular', 'muster-assistent', 'muster-einstellungen', 'muster-suchtreffer', 'muster-import-export', 'muster-entwickler'],
     },
     { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', seiten: ['gui-tester', 'schriftgewichte'] },
 ];

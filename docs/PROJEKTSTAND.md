@@ -1,5 +1,11 @@
 # EduKSX-UI – Projektstand
 
+> Stand 08.12.2026 (03:30): Fachbausteine (#183–#187, DS32, Meilenstein 0.10.0 «Seitenleiste und Fachbausteine»):
+> Abgleich mit EduKSX-Prototyp und nochmals mit dem INTRANET. Neu: Rechtsverweis/Gesetzesansicht, Prüfergebnis,
+> Freigabeweg, Eingang «Für Sie», Glocke, Soll/Ist/Saldo, Funktionendiagramm, Ablage, Abgleich, App installieren,
+> Markdown, Löschen, Kurzbezeichnung, Schnittstelle + Seitenmuster Entwickler (KONZEPT-BAUSTEINE 2.60–2.71,
+> KONZEPT-OBERFLAECHE §3.16), Testseite mit 13 neuen Seiten.
+>
 > Stand 08.12.2026 (02:30): Seitenleiste aus dem Menü des INTRANET (#174, DS31, Meilenstein 0.10.0): `SideNav` mit
 > Varianten Fläche/Balken, Steuerung, drei Ebenen, Zustand je Browser; `SidebarLayout` mit Kopf und Fuss (Version-Box,
 > Sprache, Person), Symbolleiste (Ctrl/⌘ B), Breite ziehen, «überlagernd», Handy-Seitenpanel mit Wischen. Regeln
