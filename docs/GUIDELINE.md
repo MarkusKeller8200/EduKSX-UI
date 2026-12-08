@@ -86,6 +86,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 - **Kopfzeile** auf allen Seiten gleich, von links: Wortmarke des Moduls (oder Logo der Instanz, M3), danach rechts
   Suche, Ansicht, Farbschema, Kontrast, Modulwechsel, Person. Auf dem Handy bricht sie um; die Ansicht entfällt dort.
   Zugänge für Externe haben dieselben Umschalter für Ansicht und Farbschema (#71). PDFs bleiben immer hell.
+  Module mit Seitenleiste: schlankere Kopfzeile nach §4.2.
 - **Seitenbreite (verbindlich, DS15, #70):** vier Stufen wie in EduKSX-Glossary – Mobil 384 px, Darstellungsoptimiert
   1152 px (Vorgabe), Breit 1536 px, Voll. Inhalt zentriert (`viewWidthClass`). Detailseiten, Konto, Anmeldung und
   Formulare bleiben bei Breit und Voll auf 1152 px. Gilt für alle Module, auch ohne EduKSX-Plattform
@@ -133,6 +134,25 @@ Fusszeile von EduKSX-Glossary.
   hinter der Version (`StageBadge`, Text «Beta», «Alpha» oder «RC», auch auf dem Handy neben «vX.Y.Z»); im Text der
   Version `0.7.0-beta` (`versionWithStage`). Die Stufe setzt der Build (`AppFooter stage="beta" build="<commit>"`),
   der kurze Commit steht im Tooltip. Erst die stabile Version (`stage="stabil"` oder leer) kommt ohne Stempel.
+- **Version-Box in der Seitenleiste** (BESCHLOSSEN 08.12.2026, DS31, #174): Module mit Seitenleiste dürfen
+  **zusätzlich** unten in der Seitenleiste eine Version-Box zeigen (`SideNavVersion`); die Fusszeile bleibt trotzdem
+  Pflicht. Inhalt: Symbol `Tag`, «Version X.Y.Z», daneben der kurze Commit in `font-mono` (`translate="no"`), darunter
+  die Stufe als Text («Developer Release», «Beta», «RC»; Tooltip mit Anzahl Änderungen seit der letzten Version und
+  Zielversion) und bei Bedarf ein Hinweis zum Betrieb (z. B. «Prototyp»). Gestrichelter Rahmen, Text klein und
+  gedämpft; die ganze Box ist ein Link auf die Versionsseite. In der eingeklappten Leiste entfällt sie.
+  Die Signatur «Developed by MarKusSXCH» darf im Kopf der Seitenleiste stehen, in der Fusszeile bleibt sie trotzdem.
+
+### 4.2 Module mit Seitenleiste (BESCHLOSSEN 08.12.2026, DS31, #174)
+
+Module mit Hauptmenü in der Seitenleiste (`SideNav`, KONZEPT-BAUSTEINE 2.17a) dürfen die Kopfzeile verschlanken:
+
+- **Seitenleiste oben:** Wortmarke des Moduls bzw. Logo der Instanz (M3) und darunter der Name der Organisation.
+- **Seitenleiste unten:** Sprachwahl und Person (Benutzermenü mit Profil, Einstellungen, Abmelden).
+- **Kopfzeile** bleibt auf allen Seiten, aber ohne Wortmarke, Sprache und Person. Von links: Knopf «Menü ein-/
+  ausblenden», Breadcrumbs (2.17); rechts Suche (DS23, Pflicht), Ansicht, Farbschema, Kontrast, Modulwechsel.
+- **Handy:** Die Seitenleiste ist im Seitenpanel; damit Wortmarke und Person ohne Öffnen erkennbar bleiben, zeigt die
+  Kopfzeile dort zusätzlich das Signet links (Link zur Startseite).
+- Module **ohne** Seitenleiste (z. B. öffentliche Leseseiten) behalten die volle Kopfzeile nach §4.
 
 ## 5. GUI-Profile nach Modul- und Ansichtsart (DS12, Idee #23)
 
@@ -245,6 +265,7 @@ Testfälle (TS und PHP): 2027 → «SJ 27/28» / «Schuljahr 2027/28»; 2099 →
 
 ## 8. Verlauf
 
+- 08.12.2026: §4.1 Version-Box in der Seitenleiste zusätzlich erlaubt; §4.2 Module mit Seitenleiste (#174, DS31).
 - 07.12.2026: §4.1 Beta-Stempel hinter der Version (`StageBadge`).
 - 07.12.2026: §4.1 Fusszeile mit `AppFooter` und Pflichtlinks (#123); Hilfe und Fehler melden Pflicht (Entscheid Markus).
 - 22.11.2026: Angelegt (#28) mit GUI-Profilen (#43, DS12).
