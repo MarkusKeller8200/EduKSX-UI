@@ -243,7 +243,7 @@ describe('Markdown, Löschen, Kurzbezeichnung, Schnittstelle (#187)', () => {
         expect(container.querySelector('strong')).toHaveTextContent('fett');
         expect(container.querySelectorAll('li')).toHaveLength(2);
         expect(container.querySelector('script')).toBeNull();
-        expect(screen.getByText(/<script>/)).toBeInTheDocument();
+        expect(screen.getByText('<script>alert(1)</script>', { exact: false })).toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'böse' })).toBeNull();
         expect(screen.getByRole('link', { name: /gut/ })).toHaveAttribute('href', 'https://example.org');
         await expectAccessible(container, 'Markdown');
