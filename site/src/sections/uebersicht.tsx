@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Alert } from '../../../src/components/alert';
 import { Button } from '../../../src/components/button';
-import { ENTRIES, GROUPS } from '../registry';
+import { ENTRIES } from '../registry';
+import { alleSeiten, MENUE, ortVon } from '../menue';
 import { berichtUrl, useLokal } from '../lokal';
 import { Block, Code, docUrl, IssueLinks, StatusBadge, Table } from '../ui';
 import { GITHUB_TEXTE, stand, standNachGithub, usePrototypen, VERSION_STATUS_LABELS } from '../versionen';
@@ -32,12 +33,13 @@ export function Uebersicht() {
                     <li>Die Einstellungen gelten nur in diesem Browser und ändern nichts für andere.</li>
                 </ol>
             </Block>
-            {GROUPS.map((g) => (
-                <Block key={g} title={g}>
-                    <Table head={['Seite', 'Status', 'Inhalt', 'Issues']} caption={`Inhalt: ${g}`}>
-                        {ENTRIES.filter((e) => e.group === g).map((e) => (
+            {MENUE.map((g) => (
+                <Block key={g.id} title={g.titel}>
+                    <Table head={['Seite', 'Status', 'Inhalt', 'Issues']} caption={`Inhalt: ${g.titel}`}>
+                        {alleSeiten(g).map((e) => (
                             <tr key={e.id}>
                                 <td className="whitespace-nowrap">
+                                    {ortVon(e.id).unter && <span className="block text-xs text-muted-foreground">{ortVon(e.id).unter}</span>}
                                     <a href={`#/${e.id}`} className="font-medium text-link underline-offset-2 hover:underline">
                                         {e.title}
                                     </a>
