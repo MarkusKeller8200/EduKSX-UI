@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.8.0] – 2026-12-08
+
 ### Hinzugefügt
 
 - **Seitenmuster** (#146–#149, DS28): Regeln für Liste, Detail, Liste mit Detail, Formular, Assistent, Einstellungen,
