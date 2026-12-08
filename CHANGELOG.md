@@ -6,8 +6,19 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.10.0] – 2026-12-08
+
 ### Hinzugefügt
 
+- **Seitenleiste** (#174, DS31, KONZEPT-BAUSTEINE 2.17a): `SideNav` mit Varianten `balken`/`flaeche`, Steuerung «Alle
+  Menüs auf-/zuklappen» und «Nur ein Menü offen», Zustand je Browser (`eduksx:nav:<modul>`), drei Ebenen, Punkt an
+  zugeklappter Gruppe mit der aktuellen Seite, Einträge «geplant», extern (Tab/Fenster) und Fachanwendung.
+  `SidebarLayout` mit festem Kopf und Fuss, Symbolleiste (Ctrl/⌘ B), Breite 200–480 px, «überlagernd» und
+  Seitenpanel mit Wischen auf dem Handy; `SidebarTrigger`, `SideNavHeader`, `SideNavVersion`, `SideNavLanguage`,
+  `SideNavUser`. Fünf neue Bediensymbole aus Lucide. Testseite «Menü» mit beiden Varianten und dem Rahmen.
+- Testseite: Umschalter «Menü» in der Vorschau-Leiste – heutige Liste oder Seitenleiste (`SidebarLayout` + `SideNav`)
+  in der Variante Fläche oder Balken (#179). `SidebarLayout` mit `top` (klebt unter einer festen Kopfzeile) und
+  sichtbarer aktueller Seite in der Leiste.
 - **Fachbausteine aus EduKSX-Prototyp** (#183–#186, DS32, KONZEPT-BAUSTEINE 2.60–2.67): `LegalRef`, `LawViewer`
   (Rechtsverweis und Gesetzesansicht), `CheckResults`/`canRelease` (Prüfergebnis vor Freigabe), `ApprovalFlow`
   (Freigabeweg mit Vier-Augen und Stellvertretung), `TaskInbox` (Eingang «Für Sie»), `NotificationBell`,
@@ -20,6 +31,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- Testseite: Menü neu gegliedert in 11 Hauptmenüs mit Untergruppen (`site/src/menue.ts`, Entscheid Markus 08.12.2026,
+  #179); gilt für Liste, Seitenleiste, Übersicht, Suche und den Pfad im Seitenkopf.
 - **Breadcrumbs bleiben immer stehen** (#181, KONZEPT-BAUSTEINE 2.17): Die Leiste `topbar` von `SidebarLayout` klebt
   unter der Kopfzeile und scrollt nicht mit (im Druck normal). Testseite: klebende Pfad-Leiste auch im Menü «Liste»,
   `scroll-padding-top` für Sprungziele, kein doppelter Pfad mehr über dem Seitentitel.
@@ -43,24 +56,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `AiApproval` (Freigabe durch eine Person), `AiLabel` («Mit KI erstellt»). 16 neue Bediensymbole aus Lucide.
 - Testseite: Gruppen «Planner» und «KI» mit sieben Seiten, Kacheln im Hauptmenü.
 
-- **Seitenleiste** (#174, DS31, KONZEPT-BAUSTEINE 2.17a): `SideNav` mit Varianten `balken`/`flaeche`, Steuerung «Alle
-  Menüs auf-/zuklappen» und «Nur ein Menü offen», Zustand je Browser (`eduksx:nav:<modul>`), drei Ebenen, Punkt an
-  zugeklappter Gruppe mit der aktuellen Seite, Einträge «geplant», extern (Tab/Fenster) und Fachanwendung.
-  `SidebarLayout` mit festem Kopf und Fuss, Symbolleiste (Ctrl/⌘ B), Breite 200–480 px, «überlagernd» und
-  Seitenpanel mit Wischen auf dem Handy; `SidebarTrigger`, `SideNavHeader`, `SideNavVersion`, `SideNavLanguage`,
-  `SideNavUser`. Fünf neue Bediensymbole aus Lucide. Testseite «Menü» mit beiden Varianten und dem Rahmen.
-
-- Testseite: Umschalter «Menü» in der Vorschau-Leiste – heutige Liste oder Seitenleiste (`SidebarLayout` + `SideNav`)
-  in der Variante Fläche oder Balken (#179). `SidebarLayout` mit `top` (klebt unter einer festen Kopfzeile) und
-  sichtbarer aktueller Seite in der Leiste.
-
 ### Geändert
 
-- Testseite: Menü neu gegliedert in 11 Hauptmenüs mit Untergruppen (`site/src/menue.ts`, Entscheid Markus 08.12.2026,
-  #179); gilt für Liste, Seitenleiste, Übersicht, Suche und den Pfad im Seitenkopf.
 - **Seitenleiste aus dem Menü des INTRANET** (#174, DS31): Regeln in KONZEPT-BAUSTEINE 2.17a (Varianten Fläche und
   Balken, Steuerung, drei Ebenen, Symbolleiste, Breite, überlagernd, Wischen, Kopf und Fuss), GUIDELINE §4.1
-  Version-Box zusätzlich erlaubt, §4.2 Module mit Seitenleiste; Abweichung A14 im Register.
+  Version-Box zusätzlich erlaubt, §4.2 Module mit Seitenleiste; Abweichung A14 im Register. Umsetzung folgt.
 
 ## [0.8.0] – 2026-12-08
 
