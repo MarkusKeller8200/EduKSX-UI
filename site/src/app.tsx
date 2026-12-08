@@ -301,7 +301,6 @@ function conceptHref(path: string) {
 function PageHead({ entry }: { entry: Entry }) {
     return (
         <header className="space-y-3 border-b border-border pb-6">
-            <p className="text-sm text-muted-foreground">{[ortVon(entry.id).haupt, ortVon(entry.id).unter].filter(Boolean).join(' › ') || entry.group}</p>
             <h1 className="typo-h1">{entry.title}</h1>
             <p className="typo-lead max-w-prose text-muted-foreground">{entry.summary}</p>
             <dl className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
@@ -424,19 +423,21 @@ function Content() {
 
     return (
         <div className={cn('mx-auto w-full', width)}>
-            <nav data-print="hide" aria-label="Seiten (Handy)" className="flex items-center gap-2 border-b border-border px-4 py-2 lg:hidden">
+            {/* Breadcrumbs bleiben immer stehen (§2.17): Leiste klebt unter der Kopfzeile, auch auf dem Handy. */}
+            <div data-slot="testseite-pfad" className="sticky top-[var(--kopf-hoehe,4rem)] z-(--layer-raised) flex min-h-11 items-center gap-2 border-b border-border bg-background px-4 py-1.5 print:static">
                 <button
                     type="button"
+                    data-print="hide"
                     aria-expanded={menuOpen}
                     aria-controls="testseite-nav"
                     onClick={() => setMenuOpen((o) => !o)}
-                    className="inline-flex min-h-9 items-center gap-2 rounded-md border border-border px-3 text-sm hover:bg-accent"
+                    className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-md border border-border px-3 text-sm hover:bg-accent lg:hidden"
                 >
                     {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
                     Inhalt
                 </button>
-                <span className="truncate text-sm text-muted-foreground">{entry?.title ?? 'Hauptmenü'}</span>
-            </nav>
+                <Breadcrumbs label="Pfad" items={pfadVon(entry)} className="min-w-0 flex-1" />
+            </div>
             {menuOpen && (
                 <div id="testseite-nav" className="border-b border-border bg-sidebar p-4 lg:hidden">
                     <Nav route={route} onPick={() => setMenuOpen(false)} />
@@ -444,7 +445,7 @@ function Content() {
             )}
             <div data-slot="testseite-raster" className="lg:grid lg:grid-cols-[15rem_1fr] print:block">
                 <aside data-print="hide" className="hidden border-r border-border bg-sidebar p-4 lg:block">
-                    <div className="sticky top-[calc(var(--kopf-hoehe,4rem)+1rem)]">
+                    <div className="sticky top-[calc(var(--kopf-hoehe,4rem)+2.75rem+1rem)] max-h-[calc(100dvh_-_var(--kopf-hoehe,4rem)_-_2.75rem_-_2rem_-_var(--fuss-hoehe,0px))] overflow-y-auto">
                         <Nav route={route} />
                     </div>
                 </aside>

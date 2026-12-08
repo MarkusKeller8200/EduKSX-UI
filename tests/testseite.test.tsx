@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ENTRIES, GROUPS } from '../site/src/registry';
 import { alleSeiten, MENUE } from '../site/src/menue';
@@ -43,6 +43,15 @@ describe('Testseite', () => {
         expect(window.localStorage.getItem('eduksx-testseite:menue')).toBe('flaeche');
         unmount();
         setSetting('menue', 'liste');
+    });
+
+    it('Breadcrumbs bleiben stehen (#181): klebende Pfad-Leiste auch im Menü «Liste»', () => {
+        window.location.hash = '/tabelle';
+        const { container } = render(<App />);
+        const leiste = container.querySelector<HTMLElement>('[data-slot="testseite-pfad"]')!;
+        expect(leiste).toHaveClass('sticky');
+        const pfad = within(leiste).getByRole('navigation', { name: 'Pfad' });
+        expect(within(pfad).getByText('Tabelle')).toHaveAttribute('aria-current', 'page');
     });
 
     it.each(ENTRIES.map((e) => [e.id, e] as const))('zeichnet die Seite %s', (_id, entry) => {

@@ -157,6 +157,18 @@ describe('Seitenleiste (#174)', () => {
         expect(screen.queryByRole('dialog', { name: 'Menü' })).not.toBeInTheDocument();
     });
 
+    it('Breadcrumbs bleiben stehen (#181): Leiste klebt mit dem Abstand der Seitenleiste', () => {
+        const { container } = render(
+            <SidebarLayout forceMode="desk" top="4rem" nav={<SideNav groups={GRUPPEN} current="b1" />} topbar={<span>Pfad</span>}>
+                Inhalt
+            </SidebarLayout>,
+        );
+        const leiste = container.querySelector<HTMLElement>('[data-slot="sidebar-topbar"]')!;
+        expect(leiste).toHaveClass('sticky');
+        expect(leiste.style.top).toBe('4rem');
+        expect(leiste.className).toContain('z-(--layer-raised)');
+    });
+
     it('Hilfen: Breite begrenzen, Wischrichtung, Einstellung überlagernd', () => {
         expect(clampNavWidth(100)).toBe(200);
         expect(clampNavWidth(999)).toBe(480);

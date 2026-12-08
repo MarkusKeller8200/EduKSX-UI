@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { ChevronDownSymbol, ChevronRightSymbol, EllipsisSymbol } from './symbols';
@@ -303,17 +303,19 @@ export function Breadcrumbs({ items, onMenu, label = 'Pfad', className }: Breadc
                             </button>
                         );
                     return (
-                        <li key={i} className={cn('inline-flex items-center gap-1.5', mitte && 'hidden sm:inline-flex')}>
-                            {inhalt}
-                            {i < letzte && <ChevronRightSymbol className="size-3.5" />}
-                        </li>
+                        <Fragment key={i}>
+                            <li className={cn('inline-flex items-center gap-1.5', mitte && 'hidden sm:inline-flex')}>
+                                {inhalt}
+                                {i < letzte && <ChevronRightSymbol className="size-3.5" />}
+                            </li>
+                            {i === 0 && letzte > 1 && (
+                                <li aria-hidden="true" className="inline-flex items-center gap-1.5 sm:hidden">
+                                    …<ChevronRightSymbol className="size-3.5" />
+                                </li>
+                            )}
+                        </Fragment>
                     );
                 })}
-                {letzte > 1 && (
-                    <li aria-hidden="true" className="order-1 inline-flex items-center gap-1.5 sm:hidden">
-                        …<ChevronRightSymbol className="size-3.5" />
-                    </li>
-                )}
             </ol>
         </nav>
     );
