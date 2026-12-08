@@ -16,6 +16,8 @@ abnahmebereit, wenn er dort hell und dunkel und in allen Pflicht-Ansichten (§3)
 | Teil | Datei | Inhalt |
 | --- | --- | --- |
 | Inhaltsverzeichnis | `site/src/registry.ts` | eine Zeile je Seite: Gruppe, Status, Konzept, Issues, Komponente |
+| Menüstruktur | `site/src/menue.ts` | 11 Hauptmenüs mit Untergruppen (#179); jede Seite genau einmal (Test) |
+| Menü umschalten | Vorschau-Leiste «Menü» | heutige Liste oder Seitenleiste (`SidebarLayout` + `SideNav`) in der Variante Fläche oder Balken, gemerkt je Browser |
 | Kopfzeile, Vorschau-Leiste, Fusszeile, Rahmen | `site/src/app.tsx` | `AppHeader`/`AppFooter` wie in den Modulen; Gerät, Ausrichtung, Vergleich; Navigation |
 | Einstellungen | `site/src/settings.ts` | je Browser in `localStorage`, nur Anzeige, ändert nichts für andere |
 | Hilfsbausteine | `site/src/ui.tsx` | `Example`, `Block`, `Table`, `StatusBadge`, `Swatch` |
@@ -84,7 +86,8 @@ Bildvergleich); keine echte KI, Antworten sind fest hinterlegt.
 1. Seite `site/src/sections/bausteine/<name>.tsx` mit dem Gerüst `BausteinSeite` (Beispiele, Verwendung, Zum Prüfen).
    Beispiele immer in `<Example>`, damit Farbschema und Vergleich greifen; nur erfundene Beispieldaten.
 2. Eintrag in `ENTRIES` (`site/src/registry.ts`), Gruppe `Bausteine`, Status (`entwicklung` → `beta` →
-   `freigegeben`), Konzept und Issues.
+   `freigegeben`), Konzept und Issues; dazu die id an der passenden Stelle in `site/src/menue.ts` (Hauptmenü bzw.
+   Untergruppe), sonst schlägt der Test der Menüstruktur fehl.
 3. `npm run check` – der Test zeichnet jede Seite und prüft die Überschrift.
 
 Neue Grundlagen (Tokens), Prüfseiten und Werkzeuge genauso, immer als Seite der App mit den Bausteinen von

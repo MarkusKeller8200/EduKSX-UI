@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Columns2, Menu, Monitor, RectangleHorizontal, RectangleVertical, Smartphone, Sun, Tablet, X } from 'lucide-react';
+import { AppWindow, Blocks, Columns2, Compass, House, Layers, LayoutTemplate, List, Menu, MessageSquareWarning, Monitor, Palette, PanelLeft, PanelLeftDashed, RectangleHorizontal, RectangleVertical, Smartphone, Sun, Table2, Tablet, TextCursorInput, Wrench, X } from 'lucide-react';
+import { Breadcrumbs } from '../../src/components/menu';
+import { SideNav, SideNavVersion, SidebarLayout, type NavGroup } from '../../src/components/side-nav';
 import pkg from '../../package.json';
 import { AppFooter } from '../../src/components/app-footer';
 import { AppHeader } from '../../src/components/app-header';
@@ -16,9 +18,10 @@ const STUFE = typeof __EDUKSX_STUFE__ === 'string' ? __EDUKSX_STUFE__ : 'beta';
 const BUILD = typeof __EDUKSX_BUILD__ === 'string' ? __EDUKSX_BUILD__ : '';
 import { NewVersionNotice } from '../../src/components/new-version';
 import { deviceFrame } from './devices';
-import { ENTRIES, GROUPS, type Entry } from './registry';
+import { ENTRIES, type Entry } from './registry';
+import { alleSeiten, MENUE, ortVon, seitenVon } from './menue';
 import { useAnmeldung } from './anmeldung';
-import { EMBEDDED, setSetting, useApplyScheme, useRoute, useSettings, type Ansicht, type Ausrichtung, type Schema, type Theme } from './settings';
+import { EMBEDDED, setSetting, useApplyScheme, useRoute, useSettings, type Ansicht, type Ausrichtung, type Menue, type Schema, type Theme } from './settings';
 import { BUILTIN_THEMES } from '../../src/generated/tokens';
 import { docUrl, IssueLinks, REPO, StatusBadge } from './ui';
 import { Uebersicht } from './sections/uebersicht';
@@ -26,11 +29,46 @@ import { EntryContext } from './entry-context';
 
 const START = 'uebersicht';
 
+/** Seitenleiste der Testseite (#179): Hauptmenüs nach MENUE mit Farbe aus Token und Symbol, Untergruppen als dritte Ebene. */
+const MENUE_SYMBOL: Record<string, typeof Layers> = {
+    grundlagen: Layers,
+    marke: Palette,
+    'app-rahmen': AppWindow,
+    navigation: Compass,
+    eingabe: TextCursorInput,
+    daten: Table2,
+    rueckmeldung: MessageSquareWarning,
+    fach: Blocks,
+    seitenmuster: LayoutTemplate,
+    werkzeuge: Wrench,
+};
+const SEITENLEISTE: NavGroup[] = [
+    { id: START, label: 'Hauptmenü', href: `#/${START}`, icon: <House /> },
+    ...MENUE.map((g, i) => {
+        const Symbol = MENUE_SYMBOL[g.id] ?? Layers;
+        const link = (e: Entry) => ({ id: e.id, label: e.title, href: `#/${e.id}` });
+        return {
+            id: `menue-${g.id}`,
+            label: g.titel,
+            icon: <Symbol />,
+            color: g.id === 'werkzeuge' ? undefined : `var(--chart-${(i % 5) + 1})`,
+            items: [...seitenVon(g.seiten ?? []).map(link), ...(g.unter ?? []).map((u) => ({ id: `menue-${g.id}-${u.titel}`, label: u.titel, items: seitenVon(u.seiten).map(link) }))],
+        };
+    }),
+];
+
+/** Pfad einer Seite: Hauptmenü, Untergruppe, Seite. */
+function pfadVon(entry?: Entry) {
+    if (!entry) return [{ label: 'Hauptmenü' }];
+    const ort = ortVon(entry.id);
+    return [...(ort.haupt ? [{ label: ort.haupt }] : []), ...(ort.unter ? [{ label: ort.unter }] : []), { label: entry.title }];
+}
+
 /** Suche der Testseite (DS23): Seiten, Farbschema, Themes, Erscheinungsbild. */
 function useTestseiteBefehle(): CommandItem[] {
     return useMemo(
         () => [
-            ...ENTRIES.map((e) => ({ id: `seite-${e.id}`, group: 'Seiten', label: e.title, hint: e.group, keywords: e.summary, onSelect: () => (window.location.hash = `/${e.id}`) })),
+            ...ENTRIES.map((e) => ({ id: `seite-${e.id}`, group: 'Seiten', label: e.title, hint: [ortVon(e.id).haupt, ortVon(e.id).unter].filter(Boolean).join(' › '), keywords: e.summary, onSelect: () => (window.location.hash = `/${e.id}`) })),
             ...(['hell', 'dunkel', 'system'] as Schema[]).map((v) => ({
                 id: `schema-${v}`,
                 group: 'Einstellungen',
@@ -155,6 +193,16 @@ function VorschauLeiste() {
                     ]}
                 />
             )}
+            <ToggleGroupBar
+                label="Menü"
+                value={s.menue}
+                onChange={(v) => setSetting('menue', v as Menue)}
+                options={[
+                    { value: 'liste', label: 'Menü: heutige Liste', icon: List },
+                    { value: 'flaeche', label: 'Menü: Seitenleiste, Variante Fläche', icon: PanelLeft },
+                    { value: 'balken', label: 'Menü: Seitenleiste, Variante Balken', icon: PanelLeftDashed },
+                ]}
+            />
             <IconButton
                 label="Beispiele hell und dunkel nebeneinander"
                 icon={<Columns2 />}
@@ -194,6 +242,19 @@ function ToggleGroupBar({ label, value, options, onChange }: { label: string; va
     );
 }
 
+function NavEintrag({ e, route, onPick }: { e: Entry; route: string; onPick?: () => void }) {
+    return (
+        <a
+            href={`#/${e.id}`}
+            onClick={onPick}
+            aria-current={route === e.id ? 'page' : undefined}
+            className={cn('block rounded-md px-2 py-1.5 hover:bg-sidebar-accent', route === e.id && 'bg-sidebar-accent font-semibold')}
+        >
+            {e.title}
+        </a>
+    );
+}
+
 function Nav({ route, onPick }: { route: string; onPick?: () => void }) {
     return (
         <nav aria-label="Inhalt" className="space-y-5 text-sm">
@@ -205,20 +266,25 @@ function Nav({ route, onPick }: { route: string; onPick?: () => void }) {
             >
                 Hauptmenü
             </a>
-            {GROUPS.map((g) => (
-                <div key={g} className="space-y-1">
-                    <p className="px-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{g}</p>
+            {MENUE.map((g) => (
+                <div key={g.id} className="space-y-1">
+                    <p className="px-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{g.titel}</p>
                     <ul className="space-y-0.5">
-                        {ENTRIES.filter((e) => e.group === g).map((e) => (
+                        {seitenVon(g.seiten ?? []).map((e) => (
                             <li key={e.id}>
-                                <a
-                                    href={`#/${e.id}`}
-                                    onClick={onPick}
-                                    aria-current={route === e.id ? 'page' : undefined}
-                                    className={cn('block rounded-md px-2 py-1.5 hover:bg-sidebar-accent', route === e.id && 'bg-sidebar-accent font-semibold')}
-                                >
-                                    {e.title}
-                                </a>
+                                <NavEintrag e={e} route={route} onPick={onPick} />
+                            </li>
+                        ))}
+                        {(g.unter ?? []).map((u) => (
+                            <li key={u.titel} className="pt-1">
+                                <p className="px-2 pb-0.5 text-xs text-muted-foreground">{u.titel}</p>
+                                <ul className="space-y-0.5 border-l border-sidebar-border ml-2 pl-1">
+                                    {seitenVon(u.seiten).map((e) => (
+                                        <li key={e.id}>
+                                            <NavEintrag e={e} route={route} onPick={onPick} />
+                                        </li>
+                                    ))}
+                                </ul>
                             </li>
                         ))}
                     </ul>
@@ -235,7 +301,7 @@ function conceptHref(path: string) {
 function PageHead({ entry }: { entry: Entry }) {
     return (
         <header className="space-y-3 border-b border-border pb-6">
-            <p className="text-sm text-muted-foreground">{entry.group}</p>
+            <p className="text-sm text-muted-foreground">{[ortVon(entry.id).haupt, ortVon(entry.id).unter].filter(Boolean).join(' › ') || entry.group}</p>
             <h1 className="typo-h1">{entry.title}</h1>
             <p className="typo-lead max-w-prose text-muted-foreground">{entry.summary}</p>
             <dl className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
@@ -295,7 +361,7 @@ function Fuss() {
 
 function Content() {
     const [route] = useRoute(START);
-    const { ansicht } = useSettings();
+    const { ansicht, menue } = useSettings();
     const [menuOpen, setMenuOpen] = useState(false);
     const entry = ENTRIES.find((e) => e.id === route);
     const main = useRef<HTMLElement>(null);
@@ -313,7 +379,48 @@ function Content() {
         }
     }, [route, entry]);
 
+    // Höhe der klebenden Fusszeile als --fuss-hoehe, damit die Seitenleiste nicht darunter verschwindet (#179)
+    useLayoutEffect(() => {
+        const el = document.querySelector<HTMLElement>('.testseite-fuss');
+        if (!el) return;
+        const setzen = () => document.documentElement.style.setProperty('--fuss-hoehe', `${el.offsetHeight}px`);
+        setzen();
+        if (typeof ResizeObserver === 'undefined') return;
+        const ro = new ResizeObserver(setzen);
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, [menue]);
+
     const width = seitenBreite(ansicht);
+    const seite = entry ? (
+        <>
+            <PageHead entry={entry} />
+            <EntryContext.Provider value={entry}>
+                <entry.Page />
+            </EntryContext.Provider>
+        </>
+    ) : (
+        <Uebersicht />
+    );
+
+    if (menue !== 'liste')
+        return (
+            <div className={cn('mx-auto w-full', width)}>
+                <SidebarLayout
+                    height="calc(100dvh - var(--kopf-hoehe, 4rem) - var(--fuss-hoehe, 0px))"
+                    top="var(--kopf-hoehe, 4rem)"
+                    nav={<SideNav groups={SEITENLEISTE} current={entry?.id ?? START} variant={menue} storageKey="testseite" label="Inhalt" />}
+                    footer={<SideNavVersion version={pkg.version} build={BUILD || undefined} stage={STUFE && STUFE !== 'stabil' ? STUFE.charAt(0).toUpperCase() + STUFE.slice(1) : undefined} note="Testseite" href={`${REPO}/releases`} />}
+                    topbar={<Breadcrumbs label="Pfad" items={pfadVon(entry)} />}
+                    sheetTitle="Inhalt"
+                    className="print:block"
+                >
+                    <main ref={main} id="inhalt" tabIndex={-1} className="min-w-0 space-y-8 p-4 outline-none sm:p-6 lg:p-8">
+                        {seite}
+                    </main>
+                </SidebarLayout>
+            </div>
+        );
 
     return (
         <div className={cn('mx-auto w-full', width)}>
@@ -342,16 +449,7 @@ function Content() {
                     </div>
                 </aside>
                 <main ref={main} id="inhalt" tabIndex={-1} className="min-w-0 outline-none space-y-8 p-4 sm:p-6 lg:p-8">
-                    {entry ? (
-                        <>
-                            <PageHead entry={entry} />
-                            <EntryContext.Provider value={entry}>
-                                <entry.Page />
-                            </EntryContext.Provider>
-                        </>
-                    ) : (
-                        <Uebersicht />
-                    )}
+                    {seite}
                 </main>
             </div>
         </div>

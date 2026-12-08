@@ -642,8 +642,10 @@ export type SidebarLayoutProps = {
     forceMode?: 'desk' | 'mobile';
     /** Titel des Seitenpanels auf dem Handy */
     sheetTitle?: string;
-    /** Höhe der festen Seitenleiste (Vorgabe `100dvh`; Testseite: Höhe des Beispiels) */
+    /** Höhe der festen Seitenleiste (Vorgabe `100dvh`; unter einer festen Kopfzeile z. B. `calc(100dvh - 4rem)`) */
     height?: string;
+    /** Abstand oben, an dem die Seitenleiste klebt (Vorgabe `0`; unter einer festen Kopfzeile deren Höhe) */
+    top?: string;
     className?: string;
 };
 
@@ -674,7 +676,7 @@ function blocktWischen(target: EventTarget | null): boolean {
     return false;
 }
 
-export function SidebarLayout({ header, nav, footer, topbar, children, collapsed: collapsedProp, onCollapsedChange, forceMode, sheetTitle = 'Menü', height = '100dvh', className }: SidebarLayoutProps) {
+export function SidebarLayout({ header, nav, footer, topbar, children, collapsed: collapsedProp, onCollapsedChange, forceMode, sheetTitle = 'Menü', height = '100dvh', top = '0', className }: SidebarLayoutProps) {
     const deskMedia = useDesk();
     const desk = forceMode ? forceMode === 'desk' : deskMedia;
     const overlay = useSidebarOverlay();
@@ -754,10 +756,21 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
 
     const ctx = useMemo<SidebarContextValue>(() => ({ collapsed, setCollapsed, sheet, mobile: !desk, openSheet, setOpenSheet, toggle, afterSelect }), [collapsed, setCollapsed, sheet, desk, openSheet, toggle, afterSelect]);
 
+    // Aktuelle Seite in der Seitenleiste sichtbar machen (nur die Leiste scrollt, nicht die Seite)
+    const navRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const box = navRef.current;
+        const el = box?.querySelector<HTMLElement>('[aria-current="page"]');
+        if (!box || !el) return;
+        const a = el.getBoundingClientRect();
+        const b = box.getBoundingClientRect();
+        if (a.top < b.top || a.bottom > b.bottom) box.scrollTop += a.top - b.top - (b.height - a.height) / 2;
+    });
+
     const inhalt = (
         <div className="flex h-full min-h-0 flex-col">
             {header && <div className="shrink-0">{header}</div>}
-            <div data-slot="sidebar-nav" className="min-h-0 flex-1 overflow-y-auto px-2 py-1">
+            <div ref={navRef} data-slot="sidebar-nav" className="min-h-0 flex-1 overflow-y-auto px-2 py-1">
                 {nav}
             </div>
             {footer && <div className="grid shrink-0 gap-1 border-t border-sidebar-border p-2">{footer}</div>}
@@ -770,7 +783,7 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
         <SidebarContext.Provider value={ctx}>
             <div data-slot="sidebar-layout" data-mode={sheet ? 'sheet' : collapsed ? 'icons' : 'docked'} className={cn('flex min-h-0 w-full', className)}>
                 {!sheet && (
-                    <aside data-slot="sidebar" aria-label="Seitenleiste" style={{ width: breitePx, height }} className="sticky top-0 flex shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
+                    <aside data-slot="sidebar" aria-label="Seitenleiste" style={{ width: breitePx, height, top }} className="sticky top-0 flex shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
                         {inhalt}
                         {!collapsed && <Splitter breite={breite} onChange={breiteSetzen} />}
                     </aside>

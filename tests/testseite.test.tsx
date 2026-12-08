@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ENTRIES, GROUPS } from '../site/src/registry';
+import { alleSeiten, MENUE } from '../site/src/menue';
+import { setSetting } from '../site/src/settings';
 import { App } from '../site/src/app';
 import { _zuruecksetzen } from '../site/src/versionen';
 
@@ -17,6 +19,30 @@ describe('Testseite', () => {
             expect(GROUPS).toContain(e.group);
             expect(e.id).toMatch(/^[a-z0-9-]+$/);
         }
+    });
+
+    it('Menüstruktur (#179): jede Seite genau einmal, höchstens 15 Einträge je Liste', () => {
+        const ids = MENUE.flatMap((g) => alleSeiten(g).map((e) => e.id));
+        expect([...ids].sort()).toEqual(ENTRIES.map((e) => e.id).sort());
+        for (const g of MENUE) {
+            expect((g.seiten?.length ?? 0) + (g.unter?.length ?? 0)).toBeLessThanOrEqual(15);
+            for (const u of g.unter ?? []) expect(u.seiten.length).toBeLessThanOrEqual(15);
+        }
+    });
+
+    it('Umschalter (#179): Seitenleiste statt Liste, Wahl gemerkt', async () => {
+        window.location.hash = '/tabelle';
+        const { unmount } = render(<App />);
+        expect(screen.queryByRole('navigation', { name: 'Hauptmenü' })).not.toBeInTheDocument();
+        await userEvent.click(screen.getByRole('button', { name: 'Menü: Seitenleiste, Variante Fläche' }));
+        // jsdom ohne matchMedia = Handy: Seitenleiste im Seitenpanel
+        await userEvent.click(screen.getByRole('button', { name: 'Menü öffnen' }));
+        const nav = screen.getByRole('navigation', { name: 'Inhalt' });
+        expect(nav).toHaveAttribute('data-variant', 'flaeche');
+        expect(screen.getAllByRole('link', { name: 'Tabelle' }).some((a) => a.getAttribute('aria-current') === 'page')).toBe(true);
+        expect(window.localStorage.getItem('eduksx-testseite:menue')).toBe('flaeche');
+        unmount();
+        setSetting('menue', 'liste');
     });
 
     it.each(ENTRIES.map((e) => [e.id, e] as const))('zeichnet die Seite %s', (_id, entry) => {

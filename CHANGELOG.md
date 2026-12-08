@@ -28,8 +28,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Seitenpanel mit Wischen auf dem Handy; `SidebarTrigger`, `SideNavHeader`, `SideNavVersion`, `SideNavLanguage`,
   `SideNavUser`. Fünf neue Bediensymbole aus Lucide. Testseite «Menü» mit beiden Varianten und dem Rahmen.
 
+- Testseite: Umschalter «Menü» in der Vorschau-Leiste – heutige Liste oder Seitenleiste (`SidebarLayout` + `SideNav`)
+  in der Variante Fläche oder Balken (#179). `SidebarLayout` mit `top` (klebt unter einer festen Kopfzeile) und
+  sichtbarer aktueller Seite in der Leiste.
+
 ### Geändert
 
+- Testseite: Menü neu gegliedert in 11 Hauptmenüs mit Untergruppen (`site/src/menue.ts`, Entscheid Markus 08.12.2026,
+  #179); gilt für Liste, Seitenleiste, Übersicht, Suche und den Pfad im Seitenkopf.
 - **Seitenleiste aus dem Menü des INTRANET** (#174, DS31): Regeln in KONZEPT-BAUSTEINE 2.17a (Varianten Fläche und
   Balken, Steuerung, drei Ebenen, Symbolleiste, Breite, überlagernd, Wischen, Kopf und Fuss), GUIDELINE §4.1
   Version-Box zusätzlich erlaubt, §4.2 Module mit Seitenleiste; Abweichung A14 im Register.
