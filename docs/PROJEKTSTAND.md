@@ -3,7 +3,8 @@
 > Stand 08.12.2026 (02:30): Seitenleiste aus dem Menü des INTRANET (#174, DS31, Meilenstein 0.10.0): `SideNav` mit
 > Varianten Fläche/Balken, Steuerung, drei Ebenen, Zustand je Browser; `SidebarLayout` mit Kopf und Fuss (Version-Box,
 > Sprache, Person), Symbolleiste (Ctrl/⌘ B), Breite ziehen, «überlagernd», Handy-Seitenpanel mit Wischen. Regeln
-> KONZEPT-BAUSTEINE 2.17a, GUIDELINE §4.1/§4.2 (PR #175 gemergt). Testseite «Menü».
+> KONZEPT-BAUSTEINE 2.17a, GUIDELINE §4.1/§4.2 (PR #175 gemergt). Testseite «Menü», Referenzbilder
+> des Bildvergleichs neu (PR #178).
 >
 > Stand 08.12.2026: Meilenstein 0.9.0 Planner- und KI-Bausteine (#150–#156, DS29) im PR: Kalender (Schuljahr, Monat,
 > Woche, Tag, Mini-Kalender, Agenda), Termine mit Wiederholung (iCalendar-Regel) und Frei/Besetzt, Zeitstrahl mit
