@@ -19,6 +19,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `/anmelden` der App. Der Server prüft gegen einen scrypt-Hash (`DEV_PASSWORT_HASH`), setzt ein signiertes Cookie und
   sperrt nach Fehlversuchen; `compose.yaml` ohne Basic Auth, neu `passwort.sh`.
 
+### Behoben
+
+- **Vorschaubild im Anhang** (#170, CodeQL `js/xss-through-dom`): `Attachment` zeichnet die Vorschau eines Bildes
+  auf ein Canvas, statt die Datei als `blob:`-URL in ein `<img src>` zu schreiben. Aussehen unverändert.
+
 ## [0.7.0] – 2026-12-07
 
 ### Hinzugefügt
