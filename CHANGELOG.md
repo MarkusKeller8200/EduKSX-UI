@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.9.0] – 2026-12-08
+
 ### Hinzugefügt
 
 - **Planner-Bausteine** (#150–#153, DS29, KONZEPT-BAUSTEINE 2.53–2.56): `CalendarView` (Jahr als Schuljahr, Monat,
