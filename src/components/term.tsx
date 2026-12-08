@@ -134,6 +134,13 @@ function TermTrigger({ entries, href, children, className }: { entries: TermEntr
         if (timer.current) window.clearTimeout(timer.current);
         setOpen(false);
     };
+    // Zeitgeber beim Entfernen stoppen, sonst setzt er den Zustand nach dem Abbau (z. B. Testumgebung schon weg).
+    useEffect(
+        () => () => {
+            if (timer.current) window.clearTimeout(timer.current);
+        },
+        [],
+    );
 
     useLayoutEffect(() => {
         if (!open || !anchor.current) return;
