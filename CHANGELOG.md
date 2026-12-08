@@ -14,10 +14,22 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `FormActions` und `useUnsavedChanges` (Speichern-Leiste, ungespeicherte Änderungen), `ColumnMapping` mit `parseCsv`,
   `guessMapping`, `missingTargets` (Spaltenzuordnung beim Import). Testseite: neue Gruppe «Seitenmuster» mit acht
   Beispielseiten.
+- **Neue Version mit «Neu laden»** (#162, DS30, KONZEPT-BAUSTEINE 2.48): `NewVersionNotice`, `NewVersionBanner`,
+  `useNewVersion`, `fetchAppVersion`, `isNewVersion`. Die geöffnete App fragt `version.json` ab (alle 5 min und beim
+  Zurückkehren in den Tab, ohne Cache) und zeigt «Neue Version verfügbar» mit «Neu laden» und «Später»; nie
+  automatisch. Die Testseite legt `version.json` beim Bauen an und nutzt den Baustein (GitHub Pages und DEV); neue
+  Seite «Neue Version».
 - **Anmeldung statt Basic Auth auf DEV** (#166, KONZEPT-BAUSTEINE §2.47): Bausteine `AuthLayout` und `LoginForm`
   (Passwort anzeigen, Feststelltaste, allgemeine Fehlermeldung), Seite «Anmeldung» auf der Testseite, Anmeldeseite
   `/anmelden` der App. Der Server prüft gegen einen scrypt-Hash (`DEV_PASSWORT_HASH`), setzt ein signiertes Cookie und
   sperrt nach Fehlversuchen; `compose.yaml` ohne Basic Auth, neu `passwort.sh`.
+
+### Geändert
+
+- **Testseite mit Kopf- und Fusszeile der Module** (#163): `AppHeader` (Suche, Ansicht, Vollbild, Farbschema, Kontrast,
+  Erscheinungsbild) und `AppFooter` (Version, Beta-Stempel, Hilfe, Quellcode, Fehler melden, Signatur) statt eigener
+  Leiste und Fusszeile. Gerät, Ausrichtung und Vergleich stehen in einer Vorschau-Leiste darunter; die Theme-Auswahl
+  ist im Fenster «Erscheinungsbild» und in der Suche.
 
 ### Behoben
 
@@ -28,11 +40,6 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- **Neue Version mit «Neu laden»** (#162, DS30, KONZEPT-BAUSTEINE 2.48): `NewVersionNotice`, `NewVersionBanner`,
-  `useNewVersion`, `fetchAppVersion`, `isNewVersion`. Die geöffnete App fragt `version.json` ab (alle 5 min und beim
-  Zurückkehren in den Tab, ohne Cache) und zeigt «Neue Version verfügbar» mit «Neu laden» und «Später»; nie
-  automatisch. Die Testseite legt `version.json` beim Bauen an und nutzt den Baustein (GitHub Pages und DEV); neue
-  Seite «Neue Version».
 - **Zustände, Ebenen, Druck, Bildvergleich** (#141–#144, DS26/DS27): Ebenen-Tokens `layer.*` (`--layer-*`, kein
   fester `z-index` mehr in den Bausteinen, Test wacht darüber; Meldungen liegen auch über einem offenen Dialog).
   Druckregeln in `tokens.css` (`@media print`: hell, ohne Bedienung, Tabellenkopf je Seite, Links mit Adresse,
@@ -81,13 +88,6 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `ToggleGroup`/`Toggle`/`Collapsible`, `ContextMenu`, `SplitView`, je mit Seite in der App; `CommandPalette` abgeglichen.
 - **Rückmeldung aus dem INTRANET** (#139, KONZEPT-BAUSTEINE 2.12–2.16): `Banner`, `Spinner`/`Skeleton`/`SkeletonText`,
   `Popover`, `HoverCard` (Vorschaukarte), `ToastProvider`/`useToast` (kurze Meldungen), je mit Seite in der App.
-
-### Geändert
-
-- **Testseite mit Kopf- und Fusszeile der Module** (#163): `AppHeader` (Suche, Ansicht, Vollbild, Farbschema, Kontrast,
-  Erscheinungsbild) und `AppFooter` (Version, Beta-Stempel, Hilfe, Quellcode, Fehler melden, Signatur) statt eigener
-  Leiste und Fusszeile. Gerät, Ausrichtung und Vergleich stehen in einer Vorschau-Leiste darunter; die Theme-Auswahl
-  ist im Fenster «Erscheinungsbild» und in der Suche.
 
 ### Entfernt
 
