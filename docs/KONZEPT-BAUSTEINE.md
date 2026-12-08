@@ -245,6 +245,10 @@ Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nic
 
 ### 2.17a Seitenleiste im Detail (aus dem INTRANET, BESCHLOSSEN 08.12.2026, DS31, #174)
 
+Bausteine: `SideNav` (Menüs, `variant`, `storageKey`), `SidebarLayout` (Rahmen mit `header`, `nav`, `footer`,
+`topbar`), `SidebarTrigger`, `SideNavHeader`, `SideNavVersion`, `SideNavLanguage`, `SideNavUser`; Einstellung
+«überlagernd» mit `useSidebarOverlaySetting` / `setSidebarOverlay` (`SIDEBAR_OVERLAY_LABELS`).
+
 **Aufbau von oben nach unten.** Kopf (fest) – Steuerung – Hauptmenüs (scrollen) – Fuss (fest). Nur der Bereich der
 Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
 
@@ -833,3 +837,4 @@ wenn mehrere Personen prüfen (**OFFEN**).
 - 2026-12-08: 2.53–2.59 Planner- und KI-Bausteine (#150–#156, DS29, Meilenstein 0.9.0); Entscheide B6–B9 als Karten.
 - 2026-12-08: 2.17a Seitenleiste im Detail aus dem Menü des INTRANET: Varianten Fläche/Balken, Steuerung, drei
   Ebenen, Symbolleiste, Breite, überlagernd, Wischen, Kopf und Fuss (#174, DS31).
+- 2026-12-08: 2.17a umgesetzt: `SideNav` mit Varianten, `SidebarLayout`, Kopf- und Fussbausteine (#174).

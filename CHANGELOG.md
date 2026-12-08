@@ -21,11 +21,18 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `AiApproval` (Freigabe durch eine Person), `AiLabel` («Mit KI erstellt»). 16 neue Bediensymbole aus Lucide.
 - Testseite: Gruppen «Planner» und «KI» mit sieben Seiten, Kacheln im Hauptmenü.
 
+- **Seitenleiste** (#174, DS31, KONZEPT-BAUSTEINE 2.17a): `SideNav` mit Varianten `balken`/`flaeche`, Steuerung «Alle
+  Menüs auf-/zuklappen» und «Nur ein Menü offen», Zustand je Browser (`eduksx:nav:<modul>`), drei Ebenen, Punkt an
+  zugeklappter Gruppe mit der aktuellen Seite, Einträge «geplant», extern (Tab/Fenster) und Fachanwendung.
+  `SidebarLayout` mit festem Kopf und Fuss, Symbolleiste (Ctrl/⌘ B), Breite 200–480 px, «überlagernd» und
+  Seitenpanel mit Wischen auf dem Handy; `SidebarTrigger`, `SideNavHeader`, `SideNavVersion`, `SideNavLanguage`,
+  `SideNavUser`. Fünf neue Bediensymbole aus Lucide. Testseite «Menü» mit beiden Varianten und dem Rahmen.
+
 ### Geändert
 
 - **Seitenleiste aus dem Menü des INTRANET** (#174, DS31): Regeln in KONZEPT-BAUSTEINE 2.17a (Varianten Fläche und
   Balken, Steuerung, drei Ebenen, Symbolleiste, Breite, überlagernd, Wischen, Kopf und Fuss), GUIDELINE §4.1
-  Version-Box zusätzlich erlaubt, §4.2 Module mit Seitenleiste; Abweichung A14 im Register. Umsetzung folgt.
+  Version-Box zusätzlich erlaubt, §4.2 Module mit Seitenleiste; Abweichung A14 im Register.
 
 ## [0.8.0] – 2026-12-08
 

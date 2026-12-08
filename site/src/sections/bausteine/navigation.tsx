@@ -1,6 +1,22 @@
 import { useState } from 'react';
 import { Button } from '../../../../src/components/button';
-import { Breadcrumbs, ContextMenu, DropdownMenu, MoreMenu, NavMenu, SideNav, type MenuItem, type NavGroup } from '../../../../src/components/menu';
+import { BookOpen, Building2, CalendarDays, FlaskConical, Landmark, ListChecks, MonitorSmartphone, Settings, ShoppingCart, Users } from 'lucide-react';
+import { BrandWordmark } from '../../../../src/components/brand-wordmark';
+import { Breadcrumbs, ContextMenu, DropdownMenu, MoreMenu, NavMenu, type MenuItem } from '../../../../src/components/menu';
+import {
+    SIDEBAR_OVERLAY_LABELS,
+    setSidebarOverlay,
+    SideNav,
+    SideNavHeader,
+    SideNavLanguage,
+    SideNavUser,
+    SideNavVersion,
+    SidebarLayout,
+    useSidebarOverlaySetting,
+    type NavGroup,
+    type SideNavVariant,
+    type SidebarOverlay,
+} from '../../../../src/components/side-nav';
 import { Pagination } from '../../../../src/components/pagination';
 import { Sheet, type SheetSide } from '../../../../src/components/sheet';
 import { SplitView } from '../../../../src/components/split-view';
@@ -54,44 +70,202 @@ const MENUE: NavGroup[] = [
     },
 ];
 
+/* Seitenleiste mit allen Möglichkeiten aus 2.17a (#174): drei Ebenen, geplant, extern, Fachanwendung. Erfundene Bereiche. */
+const LEISTE: NavGroup[] = [
+    {
+        id: 'personen',
+        label: 'Personen & Organisation',
+        icon: <Users />,
+        color: 'var(--chart-2)',
+        items: [
+            { id: 'p-liste', label: 'Personen', href: '#/menue', icon: <Users /> },
+            { id: 'p-klassen', label: 'Klassen', href: '#/menue', icon: <ListChecks /> },
+        ],
+    },
+    {
+        id: 'unterricht',
+        label: 'Unterricht',
+        icon: <BookOpen />,
+        color: 'var(--chart-3)',
+        items: [
+            { id: 'u-plan', label: 'Stundenplan', href: '#/menue', icon: <CalendarDays /> },
+            {
+                id: 'u-fach',
+                label: 'Fachanwendungen',
+                icon: <MonitorSmartphone />,
+                items: [
+                    { id: 'u-fach-a', label: 'Lernplattform', href: '#/menue', collapse: true },
+                    { id: 'u-fach-b', label: 'Bibliothek (extern)', href: 'https://example.org', external: 'tab' },
+                    { id: 'u-fach-c', label: 'Rechner (Fenster)', href: 'https://example.org', external: 'window', windowSize: { width: 50, height: 70 } },
+                ],
+            },
+        ],
+    },
+    {
+        id: 'bestellen',
+        label: 'Bestellen',
+        icon: <ShoppingCart />,
+        color: 'var(--chart-4)',
+        items: [
+            { id: 'b-material', label: 'Material', href: '#/menue', icon: <ShoppingCart /> },
+            { id: 'b-geraete', label: 'Geräte', href: '#/menue', icon: <MonitorSmartphone />, planned: true },
+        ],
+    },
+    {
+        id: 'verwaltung',
+        label: 'Verwaltung',
+        icon: <Landmark />,
+        color: 'var(--chart-5)',
+        items: [
+            { id: 'v-raeume', label: 'Räume', href: '#/menue', icon: <Building2 /> },
+            { id: 'v-anlaesse', label: 'Anlässe', href: '#/menue', icon: <CalendarDays /> },
+        ],
+    },
+    { id: 'einstellungen', label: 'Einstellungen', icon: <Settings />, href: '#/menue' },
+    {
+        id: 'prototyp',
+        label: 'Prototyp',
+        icon: <FlaskConical />,
+        items: [{ id: 'pr-status', label: 'Freigaben & Status', href: '#/menue', icon: <ListChecks /> }],
+    },
+];
+
+const SPRACHEN = [
+    { code: 'de-CH', label: 'Deutsch' },
+    { code: 'fr-CH', label: 'Français' },
+    { code: 'it-CH', label: 'Italiano' },
+    { code: 'en-GB', label: 'English' },
+];
+
+function Leiste({ variant }: { variant: SideNavVariant }) {
+    return <SideNav groups={LEISTE} current="u-plan" variant={variant} label={`Hauptmenü, Variante ${variant === 'flaeche' ? 'Fläche' : 'Balken'}`} />;
+}
+
+function Rahmen({ variant, modus, melden }: { variant: SideNavVariant; modus: 'desk' | 'mobile'; melden: (t: string) => void }) {
+    const [sprache, setSprache] = useState('de-CH');
+    return (
+        <div className="overflow-hidden rounded-lg border border-border" style={{ height: '36rem' }}>
+            <SidebarLayout
+                forceMode={modus}
+                height="36rem"
+                header={<SideNavHeader brand={<BrandWordmark suffix="Intranet" className="text-lg" />} mark={<BrandWordmark className="text-xs" />} organization="Schule Musterdorf" homeHref="#/menue" />}
+                nav={<SideNav groups={LEISTE} current="u-plan" variant={variant} storageKey="testseite" />}
+                footer={
+                    <>
+                        <SideNavVersion version="0.9.0" build="4a20da5" stage="Developer Release" stageTitle="7 Änderungen seit 0.8.0 – Ziel 0.10.0" note="Prototyp" href="#/menue" />
+                        <SideNavLanguage languages={SPRACHEN} value={sprache} onChange={setSprache} />
+                        <SideNavUser
+                            name="Alex Muster"
+                            detail="alex@schule.example"
+                            items={[
+                                { id: 'profil', label: 'Profil', onSelect: () => melden('«Profil» gewählt') },
+                                { id: 'einstellungen', label: 'Einstellungen', onSelect: () => melden('«Einstellungen» gewählt') },
+                                { id: 'abmelden', label: 'Abmelden', separatorBefore: true, onSelect: () => melden('«Abmelden» gewählt') },
+                            ]}
+                        />
+                    </>
+                }
+                topbar={<Breadcrumbs label="Pfad im Beispiel" items={[{ label: 'Unterricht' }, { label: 'Stundenplan' }]} />}
+            >
+                <div className="space-y-2 p-4 text-sm">
+                    <p className="font-medium">Inhalt der Seite</p>
+                    <p className="text-muted-foreground">Ctrl/⌘ B oder der Knopf links oben klappt die Seitenleiste auf Symbole ein. Die Trennlinie am rechten Rand ändert die Breite (Ziehen, Pfeiltasten, Doppelklick).</p>
+                </div>
+            </SidebarLayout>
+        </div>
+    );
+}
+
 export function MenueSeite() {
     const [meldung, melden] = useMeldung();
     const [menueOffen, setMenueOffen] = useState(false);
+    const [variant, setVariant] = useState<SideNavVariant>('flaeche');
+    const [modus, setModus] = useState<'desk' | 'mobile'>('desk');
+    const ueberlagernd = useSidebarOverlaySetting();
     return (
         <BausteinSeite
             beispiele={
                 <div className="space-y-4">
-                    <Example label="Seitenleiste" className="grid gap-6 md:grid-cols-[16rem_1fr]">
-                        <SideNav groups={MENUE} current="begriffe-neu" />
-                        <div className="space-y-4">
-                            <Breadcrumbs items={[{ label: 'Begriffe' }, { label: 'Bereich Planung', href: '#/menue' }, { label: 'Neu erfassen' }]} onMenu={() => setMenueOffen(true)} />
-                            <div className="flex flex-wrap items-center gap-3">
-                                <DropdownMenu trigger="Aktionen" label="Aktionen zum Begriff" items={aktionen(melden)} />
-                                <MoreMenu items={aktionen(melden)} label="Weitere Aktionen zu «Lernziel»" />
-                            </div>
-                            {meldung}
+                    <Example label="Seitenleiste in zwei Varianten" className="grid gap-6 md:grid-cols-2">
+                        <div className="space-y-1">
+                            <p className="text-xs font-medium text-muted-foreground">Variante «Fläche»</p>
+                            <Leiste variant="flaeche" />
+                        </div>
+                        <div className="space-y-1">
+                            <p className="text-xs font-medium text-muted-foreground">Variante «Balken» (Vorgabe)</p>
+                            <Leiste variant="balken" />
+                        </div>
+                    </Example>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <ToggleGroup
+                            label="Variante"
+                            value={variant}
+                            onChange={setVariant}
+                            options={[
+                                { value: 'flaeche', label: 'Fläche' },
+                                { value: 'balken', label: 'Balken' },
+                            ]}
+                        />
+                        <ToggleGroup
+                            label="Gerät"
+                            value={modus}
+                            onChange={setModus}
+                            options={[
+                                { value: 'desk', label: 'Desktop' },
+                                { value: 'mobile', label: 'Handy' },
+                            ]}
+                        />
+                        <ToggleGroup
+                            label="Menü überlagernd"
+                            value={ueberlagernd}
+                            onChange={(v: SidebarOverlay) => setSidebarOverlay(v)}
+                            options={(Object.keys(SIDEBAR_OVERLAY_LABELS) as SidebarOverlay[]).map((k) => ({ value: k, label: `Überlagernd: ${SIDEBAR_OVERLAY_LABELS[k]}` }))}
+                        />
+                    </div>
+                    <Example label="Seitenleiste mit Kopf und Fuss">
+                        <Rahmen variant={variant} modus={modus} melden={melden} />
+                    </Example>
+                    {meldung}
+                    <Example label="Aktionsmenü und Breadcrumbs" className="space-y-4">
+                        <Breadcrumbs items={[{ label: 'Begriffe' }, { label: 'Bereich Planung', href: '#/menue' }, { label: 'Neu erfassen' }]} onMenu={() => setMenueOffen(true)} />
+                        <div className="flex flex-wrap items-center gap-3">
+                            <DropdownMenu trigger="Aktionen" label="Aktionen zum Begriff" items={aktionen(melden)} />
+                            <MoreMenu items={aktionen(melden)} label="Weitere Aktionen zu «Lernziel»" />
                         </div>
                     </Example>
                     <Example label="Navigationsmenü oben">
                         <NavMenu groups={MENUE} current="konten" />
                     </Example>
                     <Sheet open={menueOffen} onOpenChange={setMenueOffen} side="left" size="sm" title="Menü">
-                        <SideNav groups={MENUE} current="begriffe-neu" className="bg-transparent p-0" />
+                        <SideNav groups={MENUE} current="begriffe-neu" label="Hauptmenü im Seitenpanel" className="bg-transparent p-0" />
                     </Sheet>
                 </div>
             }
             code={`
-import { SideNav, Breadcrumbs, DropdownMenu, MoreMenu, NavMenu } from '@eduksx/ui';
+import { SidebarLayout, SideNav, SideNavHeader, SideNavVersion, SideNavLanguage, SideNavUser, Breadcrumbs } from '@eduksx/ui';
 
-<SideNav groups={menue} current="begriffe-neu" />
-<Breadcrumbs items={[{ label: 'Begriffe' }, { label: 'Planung', href: '…' }, { label: 'Neu' }]} onMenu={menueOeffnen} />
-<DropdownMenu trigger="Aktionen" label="Aktionen zum Begriff" items={[{ id: 'loeschen', label: 'Löschen', destructive: true, onSelect }]} />
+<SidebarLayout
+  header={<SideNavHeader brand={<BrandWordmark suffix="Intranet" />} organization="Schule Musterdorf" />}
+  nav={<SideNav groups={menue} current="u-plan" variant="flaeche" storageKey="intranet" />}
+  footer={<>
+    <SideNavVersion version="0.9.0" build="4a20da5" stage="Developer Release" href="/versionen" />
+    <SideNavLanguage languages={sprachen} value={sprache} onChange={setSprache} />
+    <SideNavUser name="Alex Muster" items={personMenue} />
+  </>}
+  topbar={<Breadcrumbs items={pfad} />}
+>
+  {seite}
+</SidebarLayout>
 `}
             pruefen={[
-                'Hauptmenüs mit eigener Farbe, Untermenüs aufklappbar, aktiver Eintrag mit aria-current="page"',
-                'Aktionsmenü: Pfeiltasten, Pos1/Ende, Anfangsbuchstabe, Enter, Esc; Fokus zurück an den Knopf',
-                'Gefährliche Aktionen stehen zuletzt, rot, mit Trennlinie',
-                'Breadcrumbs: der erste Eintrag öffnet das Menü wieder; auf dem Handy nur erster und letzter Eintrag',
+                'Varianten «Fläche» und «Balken»: Farben nur aus Tokens, Schrift in Textfarbe; im Kontrastmodus Fläche ohne Tönung mit Rahmen',
+                'Steuerung: «Alle Menüs auf-/zuklappen» und «Nur ein Menü offen»; Zustand bleibt nach Neuladen (am Bildschirm)',
+                'Zugeklappte Gruppe mit der aktuellen Seite zeigt einen Punkt (Bildschirmleser: «enthält die aktuelle Seite»)',
+                'Höchstens drei Ebenen; «geplant» gedämpft; externe Links mit Symbol, neuer Tab bzw. neues Fenster',
+                'Ctrl/⌘ B klappt auf Symbole ein (Tooltips), Trennlinie: Ziehen, Pfeiltasten 16 px, Doppelklick = 256 px',
+                'Überlagernd und Handy: Seitenleiste im Seitenpanel von links; auf dem Handy Wischen öffnet und schliesst',
+                'Kopf und Fuss stehen fest, nur die Menüs scrollen; Person öffnet ihr Menü nach oben',
+                'Aktionsmenü: Pfeiltasten, Pos1/Ende, Anfangsbuchstabe, Enter, Esc; Gefährliches zuletzt',
             ]}
         />
     );

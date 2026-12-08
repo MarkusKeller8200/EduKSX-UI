@@ -105,8 +105,45 @@ export type { ToastInput, ToastVariant } from './components/toast';
 export { NewVersionBanner, NewVersionNotice, useNewVersion, fetchAppVersion, isNewVersion, versionKey, NEW_VERSION_LABELS, NEW_VERSION_INTERVAL_DEFAULT, NEW_VERSION_STORAGE_KEY } from './components/new-version';
 export type { AppVersion, NewVersionBannerProps, NewVersionNoticeProps, UseNewVersionOptions } from './components/new-version';
 // Navigation & Aufbau aus dem INTRANET (#136, KONZEPT-BAUSTEINE 2.17–2.24)
-export { DropdownMenu, MoreMenu, ContextMenu, Breadcrumbs, SideNav, NavMenu, orderMenuItems, LONG_PRESS_MS } from './components/menu';
-export type { MenuItem, DropdownMenuProps, ContextMenuProps, BreadcrumbItem, BreadcrumbsProps, NavLink, NavGroup, SideNavProps, NavMenuProps } from './components/menu';
+export { DropdownMenu, MoreMenu, ContextMenu, Breadcrumbs, NavMenu, orderMenuItems, LONG_PRESS_MS } from './components/menu';
+export type { MenuItem, DropdownMenuProps, ContextMenuProps, BreadcrumbItem, BreadcrumbsProps, NavMenuProps } from './components/menu';
+export {
+    SideNav,
+    SideNavHeader,
+    SideNavVersion,
+    SideNavLanguage,
+    SideNavUser,
+    SidebarLayout,
+    SidebarTrigger,
+    useSidebar,
+    useSidebarOverlay,
+    useSidebarOverlaySetting,
+    sidebarOverlaySetting,
+    setSidebarOverlay,
+    clampNavWidth,
+    swipeDirection,
+    SIDEBAR_OVERLAY_LABELS,
+    NAV_STORAGE_PREFIX,
+    NAV_WIDTH,
+    NAV_WIDTH_KEY,
+    NAV_COLLAPSED_KEY,
+    NAV_OVERLAY_KEY,
+    NAV_OVERLAY_BREAKPOINT,
+} from './components/side-nav';
+export type {
+    NavLink,
+    NavGroup,
+    SideNavProps,
+    SideNavVariant,
+    SideNavHeaderProps,
+    SideNavVersionProps,
+    SideNavLanguageOption,
+    SideNavLanguageProps,
+    SideNavUserProps,
+    SidebarLayoutProps,
+    SidebarContextValue,
+    SidebarOverlay,
+} from './components/side-nav';
 export { Sheet } from './components/sheet';
 export type { SheetProps, SheetSide } from './components/sheet';
 export { Tabs } from './components/tabs';

@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { ChevronDownSymbol, ChevronRightSymbol, EllipsisSymbol } from './symbols';
+import type { NavGroup } from './side-nav';
 
 /*
  * Bausteine «Menü» und «Kontextmenü» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.17 und 2.23).
@@ -9,7 +10,7 @@ import { ChevronDownSymbol, ChevronRightSymbol, EllipsisSymbol } from './symbols
  * - MoreMenu: derselbe Baustein mit dem Knopf «…» (Weitere Aktionen) – Pflicht neben jedem Kontextmenü.
  * - ContextMenu: dieselben Aktionen mit Rechtsklick, langem Drücken (Touch, 500 ms), Shift+F10 oder der Menütaste.
  * - Breadcrumbs: «wo bin ich»; der erste Eintrag kann das Menü wieder öffnen.
- * - SideNav: Seitenleiste mit Hauptmenüs (eigene Farbe), Untermenüs und aktivem Eintrag.
+ * - SideNav (Seitenleiste): eigene Datei side-nav.tsx (2.17a).
  * - NavMenu: Navigationsmenü oben mit aufklappbaren Gruppen (Disclosure-Muster, keine role="menu").
  * Tastatur im Menü: Pfeil hoch/runter, Pos1/Ende, Anfangsbuchstabe, Enter/Leertaste wählt, Esc schliesst; der Fokus
  * geht zurück an den Auslöser. Gefährliche Aktionen stehen zuletzt, rot und mit Trennlinie.
@@ -314,90 +315,6 @@ export function Breadcrumbs({ items, onMenu, label = 'Pfad', className }: Breadc
                     </li>
                 )}
             </ol>
-        </nav>
-    );
-}
-
-export type NavLink = { id: string; label: string; href: string; icon?: ReactNode };
-export type NavGroup = {
-    id: string;
-    label: string;
-    icon?: ReactNode;
-    /** Farbe des Hauptmenüs als CSS-Wert eines Tokens, z. B. `var(--chart-2)` */
-    color?: string;
-    href?: string;
-    items?: NavLink[];
-};
-
-export type SideNavProps = {
-    groups: NavGroup[];
-    /** id des aktiven Eintrags (Haupt- oder Untermenü) */
-    current?: string;
-    label?: string;
-    className?: string;
-};
-
-export function SideNav({ groups, current, label = 'Hauptmenü', className }: SideNavProps) {
-    const enthaelt = (g: NavGroup) => g.id === current || g.items?.some((i) => i.id === current);
-    const [offen, setOffen] = useState<Set<string>>(() => new Set(groups.filter(enthaelt).map((g) => g.id)));
-    const umschalten = (id: string) =>
-        setOffen((s) => {
-            const n = new Set(s);
-            if (n.has(id)) n.delete(id);
-            else n.add(id);
-            return n;
-        });
-    const basis = 'flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0';
-    return (
-        <nav aria-label={label} data-slot="side-nav" className={cn('w-full rounded-lg bg-sidebar p-2 text-sidebar-foreground', className)}>
-            <ul className="space-y-1">
-                {groups.map((g) => {
-                    const auf = offen.has(g.id);
-                    const aktiv = g.id === current;
-                    const farbe = <span aria-hidden="true" className="h-5 w-1 shrink-0 rounded-full" style={{ background: g.color ?? 'var(--sidebar-border)' }} />;
-                    return (
-                        <li key={g.id}>
-                            {g.items?.length ? (
-                                <button type="button" aria-expanded={auf} onClick={() => umschalten(g.id)} className={cn(basis, 'cursor-pointer font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground', enthaelt(g) && 'text-foreground')}>
-                                    {farbe}
-                                    {g.icon && <span aria-hidden="true" className="contents">{g.icon}</span>}
-                                    <span className="flex-1 text-left">{g.label}</span>
-                                    <ChevronDownSymbol className={cn('size-4 transition-transform', auf && 'rotate-180')} />
-                                </button>
-                            ) : (
-                                <a href={g.href} aria-current={aktiv ? 'page' : undefined} className={cn(basis, 'font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground', aktiv && 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground')}>
-                                    {farbe}
-                                    {g.icon && <span aria-hidden="true" className="contents">{g.icon}</span>}
-                                    <span className="flex-1">{g.label}</span>
-                                </a>
-                            )}
-                            {g.items?.length && auf ? (
-                                <ul className="mt-1 ml-4 space-y-0.5 border-l border-sidebar-border pl-2">
-                                    {g.items.map((it) => {
-                                        const on = it.id === current;
-                                        return (
-                                            <li key={it.id}>
-                                                <a
-                                                    href={it.href}
-                                                    aria-current={on ? 'page' : undefined}
-                                                    className={cn(
-                                                        basis,
-                                                        'py-1.5 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
-                                                        on && 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground shadow-[inset_3px_0_0_var(--sidebar-primary)]',
-                                                    )}
-                                                >
-                                                    {it.icon && <span aria-hidden="true" className="contents">{it.icon}</span>}
-                                                    {it.label}
-                                                </a>
-                                            </li>
-                                        );
-                                    })}
-                                </ul>
-                            ) : null}
-                        </li>
-                    );
-                })}
-            </ul>
         </nav>
     );
 }
