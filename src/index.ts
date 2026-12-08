@@ -175,3 +175,24 @@ export { ColumnMapping, guessMapping, missingTargets, parseCsv } from './compone
 export type { ImportTarget, ColumnMap, ColumnMappingProps } from './components/column-mapping';
 export { AuthLayout, LoginForm } from './components/auth';
 export type { AuthLayoutProps, LoginFormProps, LoginValues } from './components/auth';
+// Planner (#150–#153, KONZEPT-BAUSTEINE 2.53–2.56)
+export {
+    MONTHS_DE, WEEKDAYS_DE, WEEKDAYS_SHORT_DE, todayIso, isoDate, dateParts, addDays, addMonths, weekday, startOfWeek, daysBetween, isoWeek, isWeekend, eachDay, monthWeeks,
+    formatDayShort, formatDayLong, minutesOf, timeOf, formatTimeRange, marksOn, toRRule, parseRRule, describeRecurrence, expandRecurrence,
+} from './lib/calendar';
+export type { IsoDate, DayMark, Recurrence, RecurrenceFreq } from './lib/calendar';
+export { CalendarView, MiniCalendar, Agenda, CalendarLegend, occurrencesBetween, CALENDAR_VIEW_LABELS } from './components/calendar';
+export type { CalendarEvent, CalendarOccurrence, CalendarViewMode, CalendarViewProps, MiniCalendarProps, AgendaProps } from './components/calendar';
+export { EventCard, EventEditor, RecurrenceEditor, SlotPicker, Availability, commonFreeSlots, validateEvent } from './components/event-editor';
+export type { EventCardProps, EventEditorProps, RecurrenceEditorProps, TimeSlot, SlotPickerProps, BusyBlock, AvailabilityRow, AvailabilityProps } from './components/event-editor';
+export { PlannerTimeline, ResourcePlan, brokenDependencies, resourceLoad, TIMELINE_ZOOM_DAYS, RESOURCE_KIND_LABELS } from './components/planner-timeline';
+export type { TimelineLane, TimelineItem, TimelineZoom, PlannerTimelineProps, Resource, ResourceBooking, ResourcePlanProps } from './components/planner-timeline';
+export { Timetable, timetableFor, timetableKeys, timetableConflicts, TIMETABLE_VIEW_LABELS } from './components/timetable';
+export type { TimetablePeriod, TimetableEntry, TimetableView, TimetableProps } from './components/timetable';
+// KI (#154–#156, KONZEPT-BAUSTEINE 2.57–2.59)
+export { ChatThread, ChatMessage, ChatComposer, ChatResponseActions, useStreamedText, aiMenuItems, RATING_REASONS } from './components/ai-chat';
+export type { ChatRole, ChatThreadProps, ChatMessageProps, ChatComposerProps, ChatResponseActionsProps, ResponseRating } from './components/ai-chat';
+export { SourceList, Citation, AiTrace, AiDiff, diffWords } from './components/ai-trace';
+export type { AiSource, SourceListProps, AiTraceStep, DiffPart, AiDiffProps } from './components/ai-trace';
+export { ProcessingBadge, AnonymizationPreview, AiApproval, AiLabel, pseudonymize, restorePseudonyms } from './components/ai-privacy';
+export type { ProcessingLocation, ProcessingBadgeProps, PseudonymKind, PseudonymTerm, Replacement, AnonymizationPreviewProps, AiApprovalState, AiApprovalProps, AiLabelProps } from './components/ai-privacy';

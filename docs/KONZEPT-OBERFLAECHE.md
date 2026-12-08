@@ -142,7 +142,8 @@ Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, w
 - Aufgaben als Karten mit Fortschrittsbalken; Klick öffnet die Detailspalte (§3.6) mit Fortschritt und abhakbaren
   Teilschritten.
 - Schmal (Mobil, Darstellungsoptimiert unter `desk`): senkrechte Liste nach Datum.
-- Baustein entsteht mit dem ersten Modul, das ihn braucht (EduKSX-Planner oder EduKSX-Flow).
+- Baustein `PlannerTimeline` seit Meilenstein 0.9.0 (#152, DS29, KONZEPT-BAUSTEINE 2.55), mit Meilensteinen,
+  Abhängigkeiten und Ressourcenplan (`ResourcePlan`).
 
 ### 3.4 Tabelle und Raster (DS24)
 
@@ -285,7 +286,7 @@ Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, w
 | O7 | Startseite | Kacheln und Cockpit | BESCHLOSSEN 06.12.2026 (DS24) |
 | O8 | Arbeitsfläche | optional ab grossem Bildschirm | BESCHLOSSEN 06.12.2026 (DS24) |
 | O9 | Tabelle, Dossier, Detailspalte | Regeln jetzt, Bausteine bei Bedarf | BESCHLOSSEN 06.12.2026 (DS24) |
-| O10 | Zeitstrahl | Regeln jetzt, Baustein mit Planner/Flow | BESCHLOSSEN 06.12.2026 (DS24) |
+| O10 | Zeitstrahl | Regeln jetzt, Baustein mit Planner/Flow (seit 0.9.0 `PlannerTimeline`, DS29) | BESCHLOSSEN 06.12.2026 (DS24) |
 | O11 | Seitenmuster: Form im Paket | Vorlagen auf der Testseite plus wenige neue Bausteine (`Wizard`, `ErrorSummary`, `FormActions`, `ColumnMapping`) | BESCHLOSSEN 07.12.2026 (DS28) |
 | O12 | Ungespeicherte Änderungen | Hinweis in der Speichern-Leiste, Rückfrage beim Verlassen, kein stilles automatisches Speichern | EMPFOHLEN |
 | O13 | Einstellungen: wann gilt eine Änderung | Schalter und einfache Auswahl sofort, Gruppen mit Eingaben oder Folgen mit eigenem Speichern | BESCHLOSSEN 07.12.2026 (DS28) |
@@ -305,6 +306,7 @@ Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, w
 | #147 | Seitenmuster Liste, Detail, Liste mit Detail | 0.8.0 |
 | #148 | Seitenmuster Formular und Assistent | 0.8.0 |
 | #149 | Seitenmuster Einstellungen, Suchtreffer, Import/Export | 0.8.0 |
+| #152 | Zeitstrahl als Baustein (§3.3) | 0.9.0 |
 
 ## 6. Verlauf
 

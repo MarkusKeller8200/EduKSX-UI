@@ -42,10 +42,12 @@ import { GuiTester } from './sections/gui-tester';
 import { CoreMailSeite } from './sections/core/mail';
 import { MusterDetailSeite, MusterListeDetailSeite, MusterListeSeite } from './sections/muster/liste';
 import { MusterAssistentSeite, MusterFormularSeite } from './sections/muster/formular';
+import { KalenderSeite, StundenplanSeite, TermineSeite, ZeitstrahlSeite } from './sections/planner/planner';
+import { KiDatenschutzSeite, NachvollziehbarkeitSeite, UnterhaltungSeite } from './sections/ki/ki';
 import { MusterEinstellungenSeite, MusterImportExportSeite, MusterSuchtrefferSeite } from './sections/muster/weitere';
 
-export type Group = 'Grundlagen' | 'Marke' | 'Bausteine' | 'Seitenmuster' | 'Core' | 'Werkzeuge' | 'Prüfseiten';
-export const GROUPS: Group[] = ['Grundlagen', 'Marke', 'Bausteine', 'Seitenmuster', 'Core', 'Werkzeuge', 'Prüfseiten'];
+export type Group = 'Grundlagen' | 'Marke' | 'Bausteine' | 'Planner' | 'KI' | 'Seitenmuster' | 'Core' | 'Werkzeuge' | 'Prüfseiten';
+export const GROUPS: Group[] = ['Grundlagen', 'Marke', 'Bausteine', 'Planner', 'KI', 'Seitenmuster', 'Core', 'Werkzeuge', 'Prüfseiten'];
 
 /**
  * Inhaltsverzeichnis der Testseite. Eine Zeile je Seite; neue Bausteine (#27) bekommen eine Datei unter
@@ -137,6 +139,13 @@ export const ENTRIES: Entry[] = [
     { id: 'neue-version', title: 'Neue Version', group: 'Bausteine', status: 'entwicklung', summary: 'Hinweis «Neue Version verfügbar» mit «Neu laden», sobald eine neue Version ausgerollt ist.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.48' }, issues: [162], Page: NeueVersionSeite },
     { id: 'ladezustaende', title: 'Ladezustände', group: 'Bausteine', status: 'entwicklung', summary: 'Spinner und Platzhalter (Skeleton) in der Form des Inhalts.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.13' }, issues: [139], Page: LadezustaendeSeite },
     { id: 'anmeldung', title: 'Anmeldung (LoginForm)', group: 'Bausteine', status: 'entwicklung', summary: 'Anmeldeseite mit Marke, Benutzername und Passwort, Passwort anzeigen, allgemeiner Fehlermeldung und Rückkehr zur aufgerufenen Seite.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.47' }, issues: [166], Page: AnmeldungSeite },
+    { id: 'kalender', title: 'Kalenderansichten', group: 'Planner', status: 'entwicklung', summary: 'Jahr (Schuljahr), Monat, Woche und Tag, Mini-Kalender und Agenda; Woche ab Montag, Ferien und Feiertage mit Text.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.53' }, issues: [150], Page: KalenderSeite },
+    { id: 'termine', title: 'Termine bearbeiten', group: 'Planner', status: 'entwicklung', summary: 'Terminkarte, Termin bearbeiten mit Wiederholung (iCalendar-Regel), Zeitfenster wählen und Verfügbarkeit Frei/Besetzt.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.54' }, issues: [151], Page: TermineSeite },
+    { id: 'zeitstrahl', title: 'Zeitstrahl und Ressourcen', group: 'Planner', status: 'entwicklung', summary: 'Bahnen mit Aufgaben, Meilensteinen und Abhängigkeiten, Zoom und Jetzt-Linie; Auslastung von Räumen, Geräten und Personen.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.55' }, issues: [152], Page: ZeitstrahlSeite },
+    { id: 'stundenplan', title: 'Stundenplan', group: 'Planner', status: 'entwicklung', summary: 'Lektionen × Tage mit Pausen und Doppellektionen, Sicht Klasse, Lehrperson und Raum, Konflikte, Druck quer.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.56' }, issues: [153], Page: StundenplanSeite },
+    { id: 'ki-unterhaltung', title: 'KI-Unterhaltung', group: 'KI', status: 'entwicklung', summary: 'Nachrichtenverlauf, Eingabe mit Vorschlägen, schrittweise Antwort mit Abbrechen und Neu erzeugen, Bewerten, KI-Seitenleiste und KI-Aktionen im Kontextmenü.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.57' }, issues: [154], Page: UnterhaltungSeite },
+    { id: 'ki-nachvollziehbarkeit', title: 'KI-Nachvollziehbarkeit', group: 'KI', status: 'entwicklung', summary: 'Quellen mit Verweisen im Text, Ablauf mit Schritten und Werkzeugaufrufen, Änderungen der KI vergleichen.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.58' }, issues: [155], Page: NachvollziehbarkeitSeite },
+    { id: 'ki-datenschutz', title: 'KI: Datenschutz und Freigabe', group: 'KI', status: 'entwicklung', summary: 'Wo die KI rechnet (lokal, Schweiz, Ausland), Vorschau der anonymisierten Daten, Freigabe von KI-Aktionen durch eine Person, Kennzeichnung KI-erzeugter Inhalte.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.59' }, issues: [156], Page: KiDatenschutzSeite },
     { id: 'muster-liste', title: 'Liste', group: 'Seitenmuster', status: 'entwicklung', summary: 'Suche, Filter, Sortierung, gesetzte Filter, Anzahl, zwei Leerzustände und Seiten.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.8' }, issues: [146, 147], Page: MusterListeSeite },
     { id: 'muster-detail', title: 'Detail', group: 'Seitenmuster', status: 'entwicklung', summary: 'Pfad, Seitenkopf mit Status und Aktionen, Abschnitte als Karten, Verlauf.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.9' }, issues: [146, 147], Page: MusterDetailSeite },
     { id: 'muster-liste-detail', title: 'Liste mit Detail', group: 'Seitenmuster', status: 'entwicklung', summary: 'Breit nebeneinander mit verschiebbarer Trennlinie, schmal Detail als eigene Seite.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.10' }, issues: [146, 147], Page: MusterListeDetailSeite },

@@ -39,7 +39,7 @@
       "id": "lucide-pfade",
       "group": "laufzeit",
       "name": "Lucide (kopierte Symbolpfade)",
-      "use": "10 Bediensymbole der Bausteine (Schliessen, Pfeile, Hinweis, Erfolg, Warnung, Fehler, Laden) in src/components/symbols.tsx, ohne Paket",
+      "use": "Bediensymbole der Bausteine (Schliessen, Pfeile, Hinweis, Erfolg, Warnung, Fehler, Laden, Kalender, KI-Funken u. a.) in src/components/symbols.tsx, ohne Paket",
       "license": "ISC",
       "url": "https://lucide.dev"
     },

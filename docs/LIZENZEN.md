@@ -20,7 +20,7 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---------- |
 | [React](https://react.dev)                          | Grundlage der Bausteine (peerDependency, vom Modul installiert)                                                                        | MIT    | ❔ offen   |
 | [React DOM](https://react.dev)                      | Darstellung im Browser (peerDependency)                                                                                                | MIT    | ❔ offen   |
-| [Lucide (kopierte Symbolpfade)](https://lucide.dev) | 10 Bediensymbole der Bausteine (Schliessen, Pfeile, Hinweis, Erfolg, Warnung, Fehler, Laden) in src/components/symbols.tsx, ohne Paket | ISC    | ❔ offen   |
+| [Lucide (kopierte Symbolpfade)](https://lucide.dev) | Bediensymbole der Bausteine (Schliessen, Pfeile, Hinweis, Erfolg, Warnung, Fehler, Laden, Kalender, KI-Funken u. a.) in src/components/symbols.tsx, ohne Paket | ISC    | ❔ offen   |
 
 ### Bau, Tests und Entwicklung (nicht ausgeliefert)
 

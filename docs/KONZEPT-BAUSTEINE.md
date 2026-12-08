@@ -581,6 +581,115 @@ Bezeichnung und `aliases` vor (ohne Akzente, Gross/Klein, Satzzeichen), jede Spa
 CSV mit Semikolon, Tabulator oder Komma (erkennt das Trennzeichen an der ersten Zeile), Anführungszeichen und BOM.
 `missingTargets` liefert die Pflichtfelder ohne Zuordnung.
 
+### 2.53 Kalenderansichten (#150, DS29) – `CalendarView`, `MiniCalendar`, `Agenda`
+
+Für EduKSX-Planner «Jahresplanung» und jedes Modul mit Terminen. **Jahr** zeigt das **Schuljahr** (Stichtag nach DS18,
+Vorgabe 1. August, umschaltbar aufs Kalenderjahr), **Monat** ein Raster mit Kalenderwoche, **Woche** und **Tag** ein
+Zeitraster (Vorgabe 7–18 Uhr) mit Jetzt-Linie; sich überschneidende Termine stehen nebeneinander. Leiste: «Heute»,
+zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Platz für «Neuer Termin».
+
+- **Woche ab Montag**, Kalenderwoche nach ISO 8601. Wochenende ruhiger (Fläche `muted`).
+- **Ferien, Feiertage, schulfreie Tage** (`DayMark`) immer mit Fläche **und** Text (Name im Feld, «Feiertag: …» für
+  Bildschirmleser, Legende unter dem Kalender). Die Daten liefert das Modul (Einstellung des Admins, Import .ics); das
+  Paket kennt keine kantonalen Feiertage.
+- Termine in der Farbe aus dem Farbkonzept (`ValueColor`, je Kategorie), provisorische gestrichelt mit Text,
+  Wiederholung mit Symbol. Mehrtägige Termine erscheinen an jedem Tag.
+- **Tastatur** im Monat und im Mini-Kalender wie in der Datumsauswahl (2.32): Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat
+  (Shift ±1 Jahr), Pos1/Ende, Enter öffnet den Tag. Termine im Monat öffnen sich per Maus oder über die Tagesansicht.
+- **Schmal** (unter `md`): «Woche» zeigt die `Agenda` (Liste nach Tagen); Monat scrollt waagrecht.
+- `Agenda`: Liste nach Tagen, leere Tage fallen weg, Feiertage und schulfreie Tage bleiben («Keine Termine.»).
+- Datumshilfen ohne Abhängigkeit in `src/lib/calendar.ts` (`addDays`, `isoWeek`, `monthWeeks`, `formatDayLong` …).
+
+### 2.54 Termine bearbeiten (#151) – `EventCard`, `EventEditor`, `RecurrenceEditor`, `SlotPicker`, `Availability`
+
+- **Terminkarte:** Farbstreifen links, Titel, Tag und Zeit, Ort, Wiederholung in Worten, «provisorisch»; Aktionen unten.
+- **Termin bearbeiten:** Titel (Pflicht), Tag (`DatePicker`), ganztägig, Von/Bis (5-Minuten-Schritte, «Bis» folgt «Von»
+  mit gleicher Dauer), Ort, Wiederholung, provisorisch, Notiz; «Löschen» links (Rückfrage im Modul), «Abbrechen» und
+  «Speichern» rechts. Fehler erst nach «Speichern», am Feld (`validateEvent`).
+- **Wiederholung** als **iCalendar-Regel** (RFC 5545, Teilmenge, Entscheid B7): täglich, wöchentlich an Tagen, alle n
+  Wochen, monatlich, jährlich; Ende nie, am Datum oder nach Anzahl; Ausnahmen (`exdates`, z. B. Ferien). Vorlagen im
+  Auswahlfeld, «Eigene …» für Intervall und Tage; darunter immer die Regel in Worten («Alle 2 Wochen am Montag, bis
+  30.06.2028»). `toRRule`/`parseRRule` für Speicher und .ics, `expandRecurrence` für die Anzeige. Monatlich am 31.
+  fällt in kürzeren Monaten aus (wie RFC 5545).
+- **Zeitfenster** (`SlotPicker`): Optionsfelder als Kacheln mit Zeit und Status **frei / teilweise frei (n von m) /
+  besetzt** als Text; besetzte sichtbar, aber nicht wählbar. `commonFreeSlots` rechnet die gemeinsamen Fenster aus der
+  Belegung.
+- **Verfügbarkeit** (`Availability`): je Person, Raum oder Gerät ein Balken, besetzt schraffiert mit Bezeichnung,
+  frei grün; jede Zeile nennt die belegten Zeiten als Text für Bildschirmleser.
+
+### 2.55 Zeitstrahl, Meilensteine, Ressourcen (#152, KONZEPT-OBERFLAECHE 3.3) – `PlannerTimeline`, `ResourcePlan`
+
+- **Zeitstrahl** nach den Regeln von KONZEPT-OBERFLAECHE 3.3 (DS24): Bahnen je Fach, Modul oder Thema, Tage als Spalten,
+  Jetzt-Linie, Wochenende schraffiert, Zoom Woche / 2 Wochen / Monat, Bahnen ein-/ausblenden. Aufgaben als Balken mit
+  Fortschritt in %, **Meilensteine** als Raute mit Titel. Klick öffnet die Detailspalte des Moduls (3.6).
+- **Abhängigkeiten** (`dependsOn`): Linie vom Ende des Vorgängers zum Anfang des Nachfolgers und Text «nach …». Beginnt
+  ein Nachfolger vor dem Ende des Vorgängers, wird die Linie gestrichelt, der Balken bekommt ein Warnsymbol und oben
+  steht die Warnung als Text (`brokenDependencies`). Kein automatisches Verschieben.
+- **Schmal** (unter `md`): senkrechte Liste nach Datum mit Bahn, Zeitraum, Vorgänger und Fortschritt.
+- **Ressourcen und Kapazität** (`ResourcePlan`): Tabelle Ressource × Tag (Raum, Gerät, Person mit Kapazität und
+  Einheit); Zelle «belegt/Kapazität» mit Balken, ab 90 % «fast voll», darüber «überbucht» (rot, Text).
+
+### 2.56 Stundenplan (#153) – `Timetable`
+
+- Raster **Lektionen × Tage** (Montag bis Freitag, optional Samstag), Lektion mit Nummer und Zeit, **Pausen** als eigene
+  Zeile, **Doppellektionen** über mehrere Zeilen (auch über eine Pause).
+- **Drei Sichten** aus denselben Daten: Klasse, Lehrperson, Raum (`timetableFor`, Auswahl mit `timetableKeys`). Jede
+  Zelle nennt die beiden anderen Angaben (Klassensicht: Lehrperson · Raum).
+- **Konflikt** (zwei Lektionen im selben Feld, `timetableConflicts`): Symbol, Text «Konflikt» und Hinweis oben.
+  **Ausfall** durchgestrichen mit «fällt aus»; Bemerkung («nur gerade Wochen») kursiv.
+- **Druck** nach KONZEPT-TOKENS §5b, **A4 quer**, mit `PrintHeader` (Wortmarke, Titel mit Sicht und Schuljahr); Auswahl
+  und Knöpfe mit `data-print="hide"`.
+- **Schmal** (unter `md`): je Tag eine Liste mit Zeit und Lektion.
+
+### 2.57 KI-Unterhaltung (#154) – `ChatThread`, `ChatMessage`, `ChatComposer`, `ChatResponseActions`, `aiMenuItems`
+
+Gilt auch für Unterhaltungen zwischen Personen (Chat-Blase, Nachrichtenverlauf, UEBERNAHME-INTRANET-GUI «Später»).
+
+- **Verlauf** (`role="log"`): KI links mit Funken-Symbol und Name «KI» (bzw. Name des Assistenten), eigene Nachrichten
+  rechts in der Hauptfarbe; Zeit sichtbar; Systemhinweise klein in der Mitte. Scrollt zur neuesten Nachricht.
+- **Schrittweise Antwort:** Text erscheint fortlaufend mit Schreibmarke; der Verlauf ist währenddessen `aria-busy`,
+  damit Bildschirmleser die fertige Antwort **einmal** vorlesen. «Abbrechen» als Knopf unter der Antwort, in der Eingabe
+  und mit Esc; eine abgebrochene Antwort bleibt mit «Abgebrochen.» stehen.
+- **Nach der Antwort:** Kopieren, Neu erzeugen, Daumen hoch/runter (`aria-pressed`). Bei «runter» kurzes Formular mit
+  Grund (Falsch oder erfunden, Unvollständig, Nicht hilfreich, Unpassend für Schule, Anderes) und Bemerkung **ohne
+  Personendaten**.
+- **Eingabe:** wächst mit dem Text, Enter sendet, Shift+Enter neue Zeile; **Vorschläge** als Knöpfe darüber füllen das
+  Feld (senden nicht); darunter die Anzeige, wo die KI rechnet (2.59).
+- **KI-Seitenleiste:** `Sheet` rechts (Grösse `lg`) mit Verlauf und Eingabe, Beschreibung «Antworten prüfen, bevor sie
+  verwendet werden».
+- **KI-Aktionen im Kontextmenü** (`aiMenuItems`): eigene Gruppe nach den normalen Aktionen und vor gefährlichen, mit
+  Trennlinie und Funken-Symbol; der Name endet für Bildschirmleser auf «(KI)».
+
+### 2.58 KI-Nachvollziehbarkeit (#155) – `SourceList`, `Citation`, `AiTrace`, `AiDiff`
+
+- **Quellen:** nummerierte Liste unter der Antwort (Titel, Art, Datum, Auszug); im Text hochgestellt «[n]», Klick setzt
+  den Fokus auf die Quelle. Ohne Quelle steht «Ohne Quelle: … Bitte selbst prüfen.»
+- **Ablauf (Trace):** zugeklappt «Ablauf anzeigen · n Schritte · Dauer · Fehler»; aufgeklappt je Schritt Art
+  (Überlegen, Suchen, Werkzeug, Antwort), Status als Symbol **und** Text (erledigt, läuft, Fehler, wartet), Dauer, bei
+  Werkzeugaufrufen Eingabe und Ergebnis. Keine Personendaten im Ablauf anzeigen, die die Person nicht ohnehin sehen darf.
+- **Änderungen vergleichen** (`AiDiff`, `diffWords`): nach Wörtern oder Zeilen, «Markiert» (eingefügt grün
+  unterstrichen, entfernt rot durchgestrichen, für Bildschirmleser «[eingefügt: …]») oder «Nebeneinander» (vorher /
+  nachher); Zähler «n eingefügt, m entfernt»; «Verwerfen» und «Übernehmen» (Übernehmen = Freigabe, 2.59).
+
+### 2.59 KI: Datenschutz und Freigabe (#156) – `ProcessingBadge`, `AnonymizationPreview`, `AiApproval`, `AiLabel`
+
+**Gilt für alle Module mit KI.**
+
+- **Wo die KI rechnet** (`ProcessingBadge`, Entscheid B6): **Lokal verarbeitet** (Schulserver oder Gerät, grün),
+  **In der Schweiz verarbeitet** (blau), **Im Ausland verarbeitet (Land)** (Warnung, Land Pflicht). Immer Symbol und
+  Text, Anbieter im Tooltip. Steht an jeder Eingabe einer KI-Funktion.
+- **Was an die KI geht** (`pseudonymize`, `AnonymizationPreview`): bekannte Namen aus den Daten des Moduls (Personen,
+  Klassen, Orte) und erkannte E-Mail-Adressen, Telefonnummern und AHV-Nummern werden durch Platzhalter ersetzt
+  («[Person 1]», nummeriert in der Reihenfolge im Text, gleicher Wert → gleicher Platzhalter). Die Zuordnung bleibt im
+  Modul; `restorePseudonyms` setzt die Originale in der Antwort wieder ein. Vorschau: links Original (bleibt hier),
+  rechts gesendeter Text mit markierten Platzhaltern, darunter die Liste der Ersetzungen.
+- **Freigabe durch eine Person** (`AiApproval`, Entscheid B8): Jede KI-Aktion **mit Wirkung** (speichern, senden,
+  löschen, ändern, eintragen) erscheint zuerst als **Vorschlag** mit Titel, «Betrifft: …» und Liste der Änderungen.
+  «Freigeben und ausführen» erst nach dem Häkchen «Ich habe den Vorschlag geprüft.», daneben «Bearbeiten» und
+  «Ablehnen». Danach «Freigegeben/Abgelehnt von … am …». Nur Lesen und Antworten brauchen keine Freigabe.
+- **Kennzeichnung** (`AiLabel`, Entscheid B9): KI-erzeugte Inhalte tragen **dauerhaft** «Mit KI erstellt»
+  (Funken-Symbol); vor der Prüfung «· nicht geprüft» (gestrichelt), danach «· geprüft von … am …». Modell im Tooltip.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -608,6 +717,10 @@ CSV mit Semikolon, Tabulator oder Komma (erkennt das Trennzeichen an der ersten 
 | B3 | Umfang Meldungen | Hinweisbox, Rückfrage, Tooltip / zusätzlich Toast | Hinweisbox, Rückfrage, Tooltip; Toast als eigenes Issue | BESCHLOSSEN 22.11.2026 |
 | B4 | Token für Schrift auf `destructive` (#11) | `destructive-contrast` / `on-destructive` / vorerst `text-white` | `destructive-contrast` | BESCHLOSSEN 22.11.2026 |
 | B5 | Kleinzahl in Statistiken (#73) | eigener Baustein, Pflicht / nur Baustein / verwerfen; Anzeige sekundär; Schwelle; Null | Baustein `StatCount`, **Pflicht** für Personen-Statistiken (DS17); «< 5» und «–»; Schwelle je Modul, Vorgabe 5; 0 sichtbar | BESCHLOSSEN 06.12.2026 |
+| B6 | Stufen «Wo rechnet die KI» (#156) | Lokal / Schweiz / Ausland · Lokal / Extern · Lokal / CH / EU / übriges Ausland | Lokal / Schweiz / Ausland (mit Land) | BESCHLOSSEN 08.12.2026 |
+| B7 | Speicherformat Wiederholung (#151) | iCalendar-Regel (RRULE) / eigenes JSON | iCalendar-Regel, Teilmenge RFC 5545 | BESCHLOSSEN 08.12.2026 |
+| B8 | Freigabe von KI-Aktionen (#156) | alle mit Wirkung / nur mit Personendaten / je Modul einstellbar | alle mit Wirkung; Lesen und Antworten ohne Freigabe | BESCHLOSSEN 08.12.2026 |
+| B9 | Kennzeichnung KI-Inhalte (#156) | bleibt mit «geprüft» / bis zur Prüfung / nur im Verlauf | bleibt dauerhaft, nach Prüfung «geprüft von …» | BESCHLOSSEN 08.12.2026 |
 
 ## 5. Issues
 
@@ -620,6 +733,8 @@ CSV mit Semikolon, Tabulator oder Komma (erkennt das Trennzeichen an der ersten 
 | #73 | Kleinzahl «< 5» für Statistiken | `_3 Beta-Test` |
 | #131–#135 | GUI-Prototypen live auf DEV (Konzept, SQLite, Abgleich, Verwendet in, Docker) | Meilenstein 0.6.0 |
 | #136–#139 | 41 Bausteine aus dem INTRANET je Bereich | Meilenstein 0.7.0 |
+| #150–#153 | Planner: Kalender, Termine, Zeitstrahl/Ressourcen, Stundenplan (2.53–2.56) | Meilenstein 0.9.0 |
+| #154–#156 | KI: Unterhaltung, Nachvollziehbarkeit, Datenschutz und Freigabe (2.57–2.59) | Meilenstein 0.9.0 |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 
@@ -715,5 +830,6 @@ wenn mehrere Personen prüfen (**OFFEN**).
 - 2026-12-07: §6 Lebenszyklus der Bausteine (GUI-Prototypen live auf DEV, DS25, #131).
 - 2026-12-07: 2.12–2.16 Banner, Ladezustände, Popover, Vorschaukarte, kurze Meldungen (#139, aus dem INTRANET).
 - 2026-12-07: 2.48 Neue Version mit «Neu laden» für alle Module (#162, DS30).
+- 2026-12-08: 2.53–2.59 Planner- und KI-Bausteine (#150–#156, DS29, Meilenstein 0.9.0); Entscheide B6–B9 als Karten.
 - 2026-12-08: 2.17a Seitenleiste im Detail aus dem Menü des INTRANET: Varianten Fläche/Balken, Steuerung, drei
   Ebenen, Symbolleiste, Breite, überlagernd, Wischen, Kopf und Fuss (#174, DS31).
