@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- **Seitenleiste aus dem Menü des INTRANET** (#174, DS31): Regeln in KONZEPT-BAUSTEINE 2.17a (Varianten Fläche und
+  Balken, Steuerung, drei Ebenen, Symbolleiste, Breite, überlagernd, Wischen, Kopf und Fuss), GUIDELINE §4.1
+  Version-Box zusätzlich erlaubt, §4.2 Module mit Seitenleiste; Abweichung A14 im Register. Umsetzung folgt.
+
 ## [0.8.0] – 2026-12-08
 
 ### Hinzugefügt

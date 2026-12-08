@@ -415,6 +415,7 @@ Abweichungen, die heute in Modulen bestehen. «Prüfen global» = Abschnitt 1 Pu
 | A11 | EduKSX-Prototyp | Prototypen mit deutschen Namen | folgt aus M1 | Untertitel-Regel (Abschnitt 4) | OFFEN im Modul (M1 entschieden) |
 | A12 | EduKSX-Architektur | Register: Marketingnamen «Intranet», «Stundenplan», «Teil von EduKSX-Core»; Übersicht «Einsatzplanung»; Schreibweise «MarKusSX» | folgt aus M1; M2 entschieden | Register und Übersicht auf `EduKSX-<Begriff>` (M1, M2) | in Arbeit (Architektur-PR) |
 | A13 | alle Repos (Blueprint) | GitHub-Vorschaubild `#0B3D63` / `#F2B705` | **Ja** – M5 | EduKSX-UI umgestellt (22.11.2026); Core, Ident, Codex, Connectors, Suite, Glossary, Architektur nachziehen und Bild neu hochladen; Vorgabe im Blueprint | OFFEN im Modul |
+| A14 | sek-intranet | Farben der Hauptmenüs als feste Farbnamen (Grün, Gelb, Rot, Cyan …) statt Tokens | **Ja** – Regel KONZEPT-BAUSTEINE 2.17a (DS31): Farben nur aus Tokens | auf `SideNav` mit Tokens umstellen; Gestaltung der Menüs selbst (Fläche, Kopf, Fuss, Version-Box) ist übernommen | OFFEN im Modul |
 
 **Issues in den Modulen (22.11.2026):** sek-intranet #222 (A1–A8), EduKSX-Glossary #498 (A9, A13),
 EduKSX-Architektur #89 (A10, A12, A13, DS4 nach M3), EduKSX-Prototyp #72 (A11 nach M1, A13). Vorschaubild für alle Repos

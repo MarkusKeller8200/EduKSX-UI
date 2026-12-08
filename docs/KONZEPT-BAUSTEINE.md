@@ -229,9 +229,9 @@ Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nic
 
 ### 2.17 Menü (aus dem INTRANET, #136) – `SideNav`, `DropdownMenu`, `MoreMenu`, `Breadcrumbs`, `NavMenu`
 
-- **Seitenleiste** (`SideNav`): Hauptmenüs mit eigener Farbe (Farbbalken aus einem Token, z. B. `var(--chart-2)`),
-  Untermenüs aufklappbar (`aria-expanded`), der aktive Eintrag mit `aria-current="page"` und Markierung links. Die
-  Gruppe mit dem aktiven Eintrag ist beim Laden offen. Auf dem Handy liegt die Seitenleiste im Seitenpanel von links.
+- **Seitenleiste** (`SideNav`): Hauptmenüs mit eigener Farbe und Symbol, Untermenüs aufklappbar (`aria-expanded`), der
+  aktive Eintrag mit `aria-current="page"` und Markierung links. Die Gruppe mit dem aktiven Eintrag ist beim Laden
+  offen. Auf dem Handy liegt die Seitenleiste im Seitenpanel von links. Ausführlich in 2.17a.
 - **Aktionsmenü** (`DropdownMenu`, ARIA «Menu Button»): Aktionen zu einer Zeile oder Seite. Enter, Leertaste oder Pfeil
   runter öffnen (Pfeil hoch: letzter Eintrag), im Menü Pfeil hoch/runter, Pos1/Ende und Anfangsbuchstabe, Enter wählt,
   Esc schliesst; der Fokus geht zurück an den Knopf. **Gefährliches zuletzt:** rot und mit Trennlinie, der Baustein
@@ -242,6 +242,62 @@ Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nic
 - **Navigationsmenü oben** (`NavMenu`): wenige Bereiche als Links, Gruppen klappen eine Liste von Links auf
   (Disclosure, keine `role="menu"`, weil es Links sind); Esc und Klick daneben schliessen.
 - Die Kopfzeile (`AppHeader`, `ModuleSwitcher`) bleibt unverändert; das Hauptmenü eines Moduls ist die Seitenleiste.
+
+### 2.17a Seitenleiste im Detail (aus dem INTRANET, BESCHLOSSEN 08.12.2026, DS31, #174)
+
+**Aufbau von oben nach unten.** Kopf (fest) – Steuerung – Hauptmenüs (scrollen) – Fuss (fest). Nur der Bereich der
+Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
+
+- **Kopf** (optional, GUIDELINE §4.2): Wortmarke des Moduls bzw. Logo der Instanz über die ganze Breite, darunter der
+  Name der Organisation (z. B. Schule) in `text-muted-foreground`. Ein Klick führt zur Startseite des Moduls
+  («Zur Startseite»). In der eingeklappten Leiste nur das Signet.
+- **Steuerung** unter dem Kopf, zwei Symbol-Knöpfe (16 px, Tooltip):
+  - «Alle Menüs aufklappen» / «Alle Menüs zuklappen» (Symbol wechselt; gesperrt, wenn nichts mehr zu tun ist).
+  - Schalter «Nur ein Menü offen» (`aria-pressed`): Wer ein Hauptmenü aufklappt, klappt alle anderen zu. Ist der
+    Schalter an, gibt es nur noch «Alle zuklappen».
+- **Hauptmenüs** in einer von zwei **Varianten** (Entscheid Markus 08.12.2026, das Modul wählt eine für alle Gruppen):
+  - `variant="flaeche"`: jede Gruppe als getönte Fläche (Höhe 40 px, `radius.lg`) mit farbigem Symbol (20 px) und
+    fetter Beschriftung. Fläche aus dem Token der Gruppe gemischt mit dem Hintergrund (z. B.
+    `color-mix(in oklab, var(--chart-2) 14%, var(--sidebar))`), **Schrift in `sidebar-foreground`**, damit der Kontrast
+    in jedem Theme und im Kontrastmodus hält (dort Fläche ohne Tönung, mit Rahmen).
+  - `variant="balken"` (Vorgabe): schmaler Farbbalken aus dem Token links, Fläche neutral.
+  - Farben **nur aus Tokens** (`var(--chart-1)` … `var(--chart-n)`, `--sidebar-border` für neutrale Gruppen wie
+    Einstellungen), nie feste Farbnamen. Die Farbe trägt keine Bedeutung allein (Name und Symbol bleiben).
+- **Ebenen:** höchstens drei – Hauptmenü › Eintrag › Untereinträge. Ein Eintrag mit Untereinträgen klappt selbst auf
+  (Pfeil rechts, eingerückt). Mehr Tiefe gehört auf die Seite (Reiter, Abschnittsmenü).
+- **Aktuelle Seite:** Eintrag mit `aria-current="page"`, Fläche `sidebar-accent` und Balken links in der Farbe der
+  Gruppe. Ist eine Gruppe mit der aktuellen Seite zugeklappt, zeigt sie rechts einen **Punkt** in ihrer Farbe mit
+  Text für Bildschirmleser («enthält die aktuelle Seite»).
+- **Zustand merken:** Am Bildschirm merkt sich der Browser je Gruppe und Untermenü offen/zu (`localStorage`
+  `eduksx:nav:<modul>`), ebenso «Nur ein Menü offen». Ohne gemerkten Zustand ist eine Gruppe offen, wenn sie die
+  aktuelle Seite enthält. **Auf dem Handy** ist beim Öffnen des Menüs alles zu (ausser der Gruppe der aktuellen Seite).
+- **Besondere Einträge:**
+  - **Geplant:** Eintrag sichtbar, Text gedämpft, Symbol neutral, rechts klein «geplant»; Tooltip «… (geplant)».
+  - **Extern:** öffnet in neuem Tab oder in neuem Fenster (Grösse in % des Bildschirms), rechts das Symbol
+    `ExternalLink` (12 px); Bildschirmleser hören «öffnet in neuem Tab».
+  - **Fachanwendung** (eingebettete Anwendung, die Platz braucht): klappt die Seitenleiste nach der Auswahl am
+    Bildschirm auf die Symbolleiste ein.
+- **Nach der Auswahl** schliesst sich das Menü auf dem Handy.
+- **Fuss** (fest, von oben): optional «App installieren» (PWA), **Version-Box** (`SideNavVersion`, GUIDELINE §4.1),
+  Sprachwahl (kompakt, Flagge und Sprachname in der eigenen Sprache), **Person** (Avatar mit Initialen, Name,
+  Menü mit Profil, Einstellungen, Abmelden; öffnet nach oben bzw. in der Symbolleiste nach rechts).
+
+**Einklappen und Breite (nur Tablet und Desktop, `desk:`).**
+
+- **Symbolleiste:** Die Seitenleiste lässt sich auf Symbole einklappen (Knopf und `Ctrl/⌘ B`). Dort gibt es keine
+  Gruppentitel: alle Einträge flach mit Symbol und Tooltip mit dem Namen. Kopf zeigt nur das Signet; Version-Box und
+  Sprache entfallen, die Person bleibt als Avatar.
+- **Breite ziehen:** Trennlinie am rechten Rand (`role="separator"`, `aria-valuemin`/`-max`), 200–480 px, Pfeiltasten
+  in Schritten von 16 px, Doppelklick stellt die Standardbreite (256 px) wieder her. Die Breite merkt sich der
+  Browser (`eduksx:nav:breite`). Wie Geteilte Ansicht (2.24).
+- **Überlagernd** (Einstellung je Browser, `eduksx:nav:ueberlagernd`): «Aus» (Vorgabe, die Leiste nimmt Platz ein),
+  «Bei schmalem Fenster» (unter 1280 px) oder «Immer». Überlagernd öffnet die Leiste über dem Inhalt, z. B. wenn das
+  Modul im Browser geteilt neben einer anderen Anwendung läuft. Die Wahl steht in den Einstellungen › Darstellung.
+
+**Handy (ohne `desk:`).** Seitenleiste im Seitenpanel von links (2.18). **Wischen** von links nach rechts öffnet,
+von rechts nach links schliesst (mindestens 60 px waagrecht, schneller als 0,7 s, deutlich waagrecht). Nicht in
+Bereichen, die selbst waagrecht scrollen (Tabellen), und nicht in Eingabefeldern; ein Bereich kann sich mit
+`data-no-swipe` ausnehmen. Wischen ist nie der einzige Weg (Menü-Knopf, erster Eintrag der Breadcrumbs).
 
 ### 2.18 Seitenpanel (#136) – `Sheet`
 
@@ -659,3 +715,5 @@ wenn mehrere Personen prüfen (**OFFEN**).
 - 2026-12-07: §6 Lebenszyklus der Bausteine (GUI-Prototypen live auf DEV, DS25, #131).
 - 2026-12-07: 2.12–2.16 Banner, Ladezustände, Popover, Vorschaukarte, kurze Meldungen (#139, aus dem INTRANET).
 - 2026-12-07: 2.48 Neue Version mit «Neu laden» für alle Module (#162, DS30).
+- 2026-12-08: 2.17a Seitenleiste im Detail aus dem Menü des INTRANET: Varianten Fläche/Balken, Steuerung, drei
+  Ebenen, Symbolleiste, Breite, überlagernd, Wischen, Kopf und Fuss (#174, DS31).
