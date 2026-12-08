@@ -6,6 +6,19 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Planner-Bausteine** (#150–#153, DS29, KONZEPT-BAUSTEINE 2.53–2.56): `CalendarView` (Jahr als Schuljahr, Monat,
+  Woche, Tag), `MiniCalendar`, `Agenda`; `EventCard`, `EventEditor`, `RecurrenceEditor` (Wiederholung als
+  iCalendar-Regel mit `toRRule`/`parseRRule`/`expandRecurrence`), `SlotPicker`, `Availability`, `commonFreeSlots`;
+  `PlannerTimeline` mit Meilensteinen und Abhängigkeiten, `ResourcePlan`; `Timetable` mit Sicht Klasse/Lehrperson/Raum,
+  Konflikten und Druck quer. Datumshilfen ohne Abhängigkeit in `src/lib/calendar.ts`.
+- **KI-Bausteine** (#154–#156, DS29, KONZEPT-BAUSTEINE 2.57–2.59): `ChatThread`, `ChatMessage`, `ChatComposer`,
+  `ChatResponseActions`, `aiMenuItems`, `useStreamedText`; `SourceList`, `Citation`, `AiTrace`, `AiDiff`, `diffWords`;
+  `ProcessingBadge` (lokal / Schweiz / Ausland), `pseudonymize`/`restorePseudonyms`, `AnonymizationPreview`,
+  `AiApproval` (Freigabe durch eine Person), `AiLabel` («Mit KI erstellt»). 16 neue Bediensymbole aus Lucide.
+- Testseite: Gruppen «Planner» und «KI» mit sieben Seiten, Kacheln im Hauptmenü.
+
 ## [0.8.0] – 2026-12-08
 
 ### Hinzugefügt

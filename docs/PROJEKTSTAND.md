@@ -1,5 +1,11 @@
 # EduKSX-UI – Projektstand
 
+> Stand 08.12.2026: Meilenstein 0.9.0 Planner- und KI-Bausteine (#150–#156, DS29) im PR: Kalender (Schuljahr, Monat,
+> Woche, Tag, Mini-Kalender, Agenda), Termine mit Wiederholung (iCalendar-Regel) und Frei/Besetzt, Zeitstrahl mit
+> Meilensteinen/Abhängigkeiten und Ressourcenplan, Stundenplan (Klasse/Lehrperson/Raum, Druck quer); KI-Unterhaltung,
+> Quellen/Ablauf/Vergleich, Ort der Verarbeitung, Pseudonymisieren, Freigabe durch eine Person, Kennzeichnung.
+> Entscheide B6–B9 (KONZEPT-BAUSTEINE §4) von Markus am 08.12.2026 beschlossen, wie empfohlen.
+>
 > Stand 07.12.2026 (spät): Meilenstein 0.8.0 Seitenmuster (#146–#149, PR #168): Konzept KONZEPT-OBERFLAECHE §3.8–§3.15
 > (O11 Vorlagen + wenige Bausteine, O13 Einstellungen: Schalter sofort, Rest je Gruppe speichern, O15 Import: gültige
 > Zeilen nach Rückfrage), Bausteine `Wizard`, `ErrorSummary`, `FormActions`/`useUnsavedChanges`, `ColumnMapping`/`parseCsv`,

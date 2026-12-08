@@ -17,6 +17,8 @@ Bereichen, dazu Seitenmuster und Grundlagen). Er wurde mit dem Stand von `@eduks
 
 Die Liste wird vor jedem neuen Meilenstein gesichtet, zusammen mit den Ideen.
 
+Stand 08.12.2026: Die Einträge «0.9.0» sind gebaut (KONZEPT-BAUSTEINE 2.53–2.59, Testseite Gruppen «Planner» und «KI»).
+
 Abkürzungen: **da** = in `@eduksx/ui` vorhanden · **0.7.0** = Bausteine aus dem INTRANET (#136–#139) · **0.8.0** =
 Seitenmuster (#146–#149) · **0.9.0** = Planner und KI (#150–#156).
 
@@ -27,7 +29,7 @@ Seitenmuster (#146–#149) · **0.9.0** = Planner und KI (#150–#156).
 | 1 Layout & Container | Kopf- und Fusszeile (da), Seitenpanel, Geteilte Ansicht, Scrollbereich, Karten (0.7.0), Kacheln/Bento (`TileGrid`, da), Arbeitsfläche mit Fenstern (`Workspace`, da) | Grössenverstellbare Bereiche, Masonry, Seitenverhältnis (INTRANET «Später») | |
 | 2 Navigation | Modulwechsel (da), Befehlspalette (da, DS23), Dock (da), Menü, Tabs, Seiten, Schrittanzeige, Kontextmenü, Aufklappen (0.7.0) | Baumnavigation, Mega-Menü, Brotkrümel, Inhaltsverzeichnis/Scrollspy, Navigation unten auf dem Handy, Navigationsleiste mit Symbolen | |
 | 3 Buttons & Aktionen | Button, IconButton (da), Knopfgruppe (0.7.0) | Split-Button, Kopieren-Knopf als eigener Baustein, Werkzeugleiste, Leiste für Massenaktionen (mit Tabelle) | |
-| 4 Formulare | Field, Input, Textarea, Select, Checkbox (da); Eingabegruppe, Dropdown, Optionsfelder, Schalter, Auswahl mit Suche, Mehrfachauswahl, Datumsauswahl, Datei hochladen, Schieberegler, Fragebogen (0.7.0) | Zeit- und Datumsbereich (mit 0.9.0 prüfen), Personen-/Gruppenauswahl, Kennzeichen-Eingabe, Einmal-Code (INTRANET «Später»), Passwortstärke, Adresse, Farbwahl, Unterschrift, Regel-/Formel-Editor | |
+| 4 Formulare | Field, Input, Textarea, Select, Checkbox (da); Eingabegruppe, Dropdown, Optionsfelder, Schalter, Auswahl mit Suche, Mehrfachauswahl, Datumsauswahl, Datei hochladen, Schieberegler, Fragebogen (0.7.0) | Zeit- und Datumsbereich (0.9.0 geprüft: Termin hat Von/Bis und mehrtägig; eigener Bereichs-Baustein weiter bei Bedarf), Personen-/Gruppenauswahl, Kennzeichen-Eingabe, Einmal-Code (INTRANET «Später»), Passwortstärke, Adresse, Farbwahl, Unterschrift, Regel-/Formel-Editor | |
 | 5 Daten & Tabellen | Table, StatCount, Verlauf, bearbeitbare Tabelle `DataTable`, `EmptyState` (da); Tabellen, Typografie, Eintrag, Badges/Avatar, Akkordeon, Fortschritt, Diagramme, Zeitleiste, Codeblock, Begriff (0.7.0); Liste mit Detail (0.8.0); Diff (0.9.0, KI) | Baum-Tabelle, Pivot, virtuelle Liste, Kanban (mit Drag & Drop 0.7.0 prüfen), JSON-Ansicht, Vergleichstabelle | |
 | 6 Rückmeldung & Status | Alert (da), Meldungen, Rückfrage, Banner, Ladezustände (0.7.0); Leer, Lädt, Wartet, Offline als Zustände (DS26) | Benachrichtigungszentrale mit Glocke, Anzeige Autospeichern/Abgleich, Hintergrundaufträge, Wartungsseite, Konfliktlösung | |
 | 7 Dialoge & Overlays | Dialog, AlertDialog, Tooltip (da); Popover, Vorschaukarte, Seitenpanel (0.7.0) | Vollbild-Dialog, Bildbetrachter (Lightbox), geführte Tour | |
