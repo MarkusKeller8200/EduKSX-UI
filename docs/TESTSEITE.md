@@ -102,6 +102,13 @@ Neue Grundlagen (Tokens), Prüfseiten und Werkzeuge genauso, immer als Seite der
 `@eduksx/ui` (keine eigenen HTML-Seiten, #97). Neue Hauptbereiche bekommen zusätzlich eine Kachel im Hauptmenü
 (`KACHELN` in `site/src/sections/uebersicht.tsx`).
 
+## 4a. Kennung und «Für KI kopieren» (#191, DS33)
+
+Seitenkopf und jedes `<Example label="…">` zeigen die Kennung (`EDX-UI:<seite>` bzw. `EDX-UI:<seite>/<beispiel>`)
+und «Für KI kopieren». Beschriftungen von Beispielen müssen je Seite eindeutig sein; der Test
+`tests/ki-kennung.test.tsx` prüft das für alle Seiten. Der Text der Anweisung entsteht in `site/src/ki.ts` aus dem
+Eintrag in `registry.ts` und dem Code unter «Verwendung» (`BausteinSeite`, `MusterSeite`). Regel: KONZEPT-BAUSTEINE §6.9.
+
 ## 5. Entscheide
 
 | Nr. | Frage | Entscheid | Status |

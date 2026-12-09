@@ -82,6 +82,10 @@ Aus dem GitHub-Blueprint, Details in `docs/GITHUB-ABLAUF.md`.
   Abweichungsregister (§8) nachgetragen.
 - Vor jedem neuen Meilenstein werden die Abweichungen gesichtet; übernommene Regeln machen die Abweichung im Modul
   obsolet.
+- **Baustein-Kennung** (#191, KONZEPT-BAUSTEINE §6.9): Bausteine heissen `EDX-UI:<seite>` bzw.
+  `EDX-UI:<seite>/<beispiel>`. Eine KI-Anweisung mit dieser Kennung heisst: den Baustein aus `@eduksx/ui` einbauen,
+  nicht nachbauen; Kennung als Kommentar an die Stelle im Modul-Code. Neue Beispiele brauchen eine je Seite eindeutige
+  Beschriftung.
 - **Visuell prüfbar:** Jeder grafische oder UI-Entscheid (Token, Markenregel, Baustein) wird im selben PR auf der
   Testseite (`site/`, GitHub Pages) sichtbar gemacht, hell und dunkel, in allen Pflicht-Ansichten (`docs/TESTSEITE.md`).
 

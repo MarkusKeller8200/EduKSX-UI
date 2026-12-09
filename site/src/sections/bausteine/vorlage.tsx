@@ -3,6 +3,7 @@ import { Alert } from '../../../../src/components/alert';
 import { Button, buttonClasses } from '../../../../src/components/button';
 import { Checkbox, Field, NativeSelect, Textarea } from '../../../../src/components/field';
 import { useEntry } from '../../entry-context';
+import { useKiCode } from '../../ki';
 import { Tabs } from '../../tabs';
 import { Block, IssueLinks, REPO, Table } from '../../ui';
 import { GITHUB_TEXTE, stand, usePrototypen, VERSION_STATUS_LABELS, type Schrittart, type VersionStatus } from '../../versionen';
@@ -341,6 +342,7 @@ function Wuensche({ id, title }: { id: string; title: string }) {
  */
 export function BausteinSeite({ beispiele, code, pruefen }: { beispiele: ReactNode; code: string; pruefen: string[] }) {
     const entry = useEntry();
+    useKiCode(code);
     const id = entry?.id ?? '';
     const title = entry?.title ?? 'Baustein';
     const beispielTeil = (

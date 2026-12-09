@@ -1,5 +1,10 @@
 # EduKSX-UI – Projektstand
 
+> Stand 08.12.2026 (23:10): Baustein-Kennung für KI (#191, DS33, Meilenstein 0.11.0, PR #192): Jede Seite und jedes
+> beschriftete Beispiel der Testseite trägt die Kennung `EDX-UI:<seite>` bzw. `EDX-UI:<seite>/<beispiel>`; «Für KI
+> kopieren» liefert eine fertige Anweisung für Modul-Projekte (KONZEPT-BAUSTEINE §6.9). Format der Kennung wartet auf
+> Bestätigung durch Markus; Referenzbilder des Bildvergleichs neu.
+>
 > Stand 08.12.2026 (03:30): Fachbausteine (#183–#187, DS32, Meilenstein 0.10.0 «Seitenleiste und Fachbausteine»):
 > Abgleich mit EduKSX-Prototyp und nochmals mit dem INTRANET. Neu: Rechtsverweis/Gesetzesansicht, Prüfergebnis,
 > Freigabeweg, Eingang «Für Sie», Glocke, Soll/Ist/Saldo, Funktionendiagramm, Ablage, Abgleich, App installieren,

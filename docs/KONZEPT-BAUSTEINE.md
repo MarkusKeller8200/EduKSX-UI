@@ -941,6 +941,33 @@ Heute eine Person (Markus) in allen Rollen. Das INTRANET unterschied Entwicklung
 Person erhielt keine Meldung. Benachrichtigungen ersetzt bei EduKSX GitHub (PR und Issues). Rollen kommen erst dazu,
 wenn mehrere Personen prüfen (**OFFEN**).
 
+### 6.9 Kennung und KI-Anweisung (#191, DS33)
+
+Jeder Baustein soll sich aus der Testseite in ein Modul-Projekt übertragen lassen, ohne dass die KI dort nachfragen
+oder raten muss.
+
+- **Kennung** je Seite `EDX-UI:<seite>`, je beschriftetem Beispiel `EDX-UI:<seite>/<beispiel>`. `<seite>` ist die
+  Adresse der Testseite (`#/<seite>`, Feld `id` in `site/src/registry.ts`), `<beispiel>` die Beschriftung des
+  Beispiels (`<Example label>`) in Kleinbuchstaben, Umlaute ausgeschrieben, sonst nur `a–z`, `0–9` und Bindestrich.
+  Beispiele: `EDX-UI:button`, `EDX-UI:button/varianten`, `EDX-UI:menue`, `EDX-UI:guideline/so-hauptaktion`.
+- Die Kennung ist **stabil**: Sie hängt nicht an der Nummerierung dieses Konzepts. Eine Seite oder ein Beispiel wird
+  nicht umbenannt, solange Module die Kennung verwenden; sonst bleibt die alte Kennung als Hinweis im Verlauf stehen.
+- Kennungen sind je Seite eindeutig (Test `tests/ki-kennung.test.tsx`). Zwei Beispiele einer Seite brauchen daher
+  verschiedene Beschriftungen.
+- **«Für KI kopieren»** im Seitenkopf und an jedem beschrifteten Beispiel kopiert eine fertige Anweisung;
+  «Anweisung ansehen» zeigt sie vorher. Inhalt: Kennung, Baustein und Zweck, Paket `@eduksx/ui` mit Mindestversion,
+  die verwendeten Namen aus `@eduksx/ui`, das Muster aus «Verwendung», der Konzept-Abschnitt mit voller Adresse, die
+  Adresse auf der Testseite und das Vorgehen:
+  1. nur aus `@eduksx/ui` importieren – nicht nachbauen, keinen Quellcode kopieren, kein eigenes CSS, keine festen
+     Farben; fehlt der Baustein, `@eduksx/ui` aktualisieren;
+  2. Varianten und Props wie im Muster, Texte und Daten des Moduls;
+  3. Abweichung erst gegen das UI-Konzept prüfen, sonst im Modul begründen (KONZEPT-MARKE §1);
+  4. prüfen hell/dunkel, Handy/Tablet/Desktop, nur Tastatur;
+  5. **im Modul-Code die Kennung als Kommentar** setzen (`// EDX-UI:button/varianten`), damit sich die Stelle
+     wiederfinden lässt (Ergänzung zu «Verwendet in», §6.4).
+- Die Anweisung ist auch ohne Testseite verständlich; Grundlagen-Seiten ohne Baustein (z. B. Farben) verweisen auf
+  Tokens und Klassen aus `eduksx.css`.
+
 ## 7. Verlauf
 
 - 2026-11-22: Konzept angelegt, Bausteine umgesetzt (PR #34 gemergt); B1–B4 von Markus mit dem Merge bestätigt.
@@ -956,3 +983,4 @@ wenn mehrere Personen prüfen (**OFFEN**).
   Mitteilungen, Soll/Ist, Funktionendiagramm, Ablage, Abgleich) und Rest aus dem INTRANET (Markdown, Löschen,
   Kurzbezeichnung, Schnittstelle) (#183–#187, DS32, B10).
 - 2026-12-08: 2.17 Breadcrumbs bleiben immer stehen (klebende Pfad-Leiste, Vorgabe Markus, #181).
+- 2026-12-08: §6.9 Kennung `EDX-UI:<seite>/<beispiel>` und «Für KI kopieren» auf der Testseite (#191, DS33).

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useEntry } from '../../entry-context';
+import { useKiCode } from '../../ki';
 import { Block, Example, docUrl } from '../../ui';
 
 /*
@@ -9,6 +10,7 @@ import { Block, Example, docUrl } from '../../ui';
  */
 export function MusterSeite({ beispiel, aufbau, code, pruefen, abschnitt }: { beispiel: ReactNode; aufbau: string[]; code: string; pruefen: string[]; abschnitt: string }) {
     const entry = useEntry();
+    useKiCode(code);
     return (
         <div className="space-y-8">
             <div data-slot="baustein-beispiele">

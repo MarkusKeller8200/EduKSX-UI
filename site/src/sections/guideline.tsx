@@ -7,10 +7,10 @@ import { cn } from '../../../src/lib/cn';
 import { Block, Code, docUrl, Example, Table } from '../ui';
 
 /** Gegenüberstellung «So» / «Nicht so» – Urteil mit Symbol und Text, nie nur Farbe. */
-function Vergleich({ gut, schlecht, gutText, schlechtText }: { gut: ReactNode; schlecht: ReactNode; gutText: string; schlechtText: string }) {
+function Vergleich({ thema, gut, schlecht, gutText, schlechtText }: { thema: string; gut: ReactNode; schlecht: ReactNode; gutText: string; schlechtText: string }) {
     return (
         <div className="grid gap-4 md:grid-cols-2">
-            <Example label="So">
+            <Example label={`So: ${thema}`}>
                 <div className="space-y-3">
                     {gut}
                     <p className="inline-flex items-start gap-2 text-sm">
@@ -22,7 +22,7 @@ function Vergleich({ gut, schlecht, gutText, schlechtText }: { gut: ReactNode; s
                     </p>
                 </div>
             </Example>
-            <Example label="Nicht so">
+            <Example label={`Nicht so: ${thema}`}>
                 <div className="space-y-3">
                     {schlecht}
                     <p className="inline-flex items-start gap-2 text-sm">
@@ -63,6 +63,7 @@ export function Guideline() {
 
             <Block title="Farben: eine Hauptaktion je Bereich" note="Guideline §2. Orange ist Fläche, nie Schrift, und nie der einzige Hinweis.">
                 <Vergleich
+                    thema="Hauptaktion"
                     gut={
                         <div className="flex flex-wrap justify-end gap-2">
                             <Button variant="outline">Abbrechen</Button>
@@ -80,6 +81,7 @@ export function Guideline() {
                     schlechtText="Drei gleich starke Knöpfe: Die Hauptaktion ist nicht erkennbar."
                 />
                 <Vergleich
+                    thema="Warnung mit Text"
                     gut={
                         <Alert variant="warning" title="Frist läuft ab">
                             Die Eingabe schliesst am 30.11.2026.
@@ -93,6 +95,7 @@ export function Guideline() {
 
             <Block title="Bausteine: Beschriftung und Rückmeldung" note="Guideline §3 und §6.">
                 <Vergleich
+                    thema="Beschriftung"
                     gut={
                         <Field label="E-Mail" hint="Für die Anmeldung." error="Die E-Mail-Adresse braucht ein @. Bitte prüfen.">
                             <Input type="email" defaultValue="name.beispiel.ch" />
@@ -111,6 +114,7 @@ export function Guideline() {
 
             <Block title="Texte: Rückfrage" note="Titel als Frage, Text mit der Folge, Knopf mit dem Verb.">
                 <Vergleich
+                    thema="Rückfrage"
                     gut={
                         <div className="space-y-2 rounded-lg border border-border bg-popover p-4 shadow-lg">
                             <p className="typo-h4">Begriff löschen?</p>
