@@ -24,6 +24,7 @@ Administration (gehört zu den GUI-Profilen, Idee #23); der Umschalter der Ansic
 
 | Token | Wert | Zeilenhöhe | Verwendung |
 | --- | --- | --- | --- |
+| `font.size.2xs` | 0,6875 rem (11 px), bei Dichte «komfortabel» 12 px | 1,45 | **nur dichte Raster** (Kalender, Stundenplan, Planner, Stempel, Tastenkürzel) – Ausnahme DS34 |
 | `font.size.xs` | 0,75 rem (12 px) | 1,33 | Zusatzinfo, Zeitstempel, Badges – **kleinste erlaubte Grösse** |
 | `font.size.sm` | 0,875 rem (14 px) | 1,43 | **Bedienelemente, Tabellen, Formulare, Menüs** |
 | `font.size.base` | 1 rem (16 px) | 1,5 | **Fliesstext** |
@@ -32,7 +33,7 @@ Administration (gehört zu den GUI-Profilen, Idee #23); der Umschalter der Ansic
 | `font.size.2xl` | 1,5 rem (24 px) | 1,33 | H1 auf dem Handy |
 | `font.size.3xl` | 1,875 rem (30 px) | 1,2 | H1 |
 
-Tailwind: `text-xs` … `text-3xl` (gleiche Namen wie bisher).
+Tailwind: `text-2xs`, `text-xs` … `text-3xl` (gleiche Namen wie bisher).
 
 ### 2.2 Textrollen (BESCHLOSSEN 22.11.2026, T2)
 
@@ -57,7 +58,14 @@ Tailwind `font-regular`, `font-medium`, `font-semibold`, `font-bold`).
 
 - Alle Grössen in **rem**, nie in px: so greifen Browser-Schriftgrösse und **200 % Zoom** (WCAG 1.4.4). Der Build
   bricht ab, wenn eine Schriftgrösse oder ein Breakpoint nicht in rem steht.
-- Kleiner als 12 px nur für Wortmarke und Grafiken, nie für lesbaren Text.
+- Kleiner als 12 px nur für Wortmarke und Grafiken, nie für lesbaren Text. **Ausnahme (BESCHLOSSEN 09.12.2026, DS34,
+  #193):** `text-2xs` (11 px) für Beschriftungen in dichten Rastern, wo 12 px das Raster sprengen (Kalender,
+  Stundenplan, Planner, Beta-Stempel, Zähler, Tastenkürzel). Bei Dichte «komfortabel» wächst sie auf 12 px. Nie für
+  Fliesstext, keine Textrolle nutzt sie. Andere px-Grössen (`text-[10px]`, `text-[11px]`) sind nicht erlaubt.
+- **Nur über Tokens (DS34, #193):** Bausteine nehmen Farben, Grössen und Bewegungen nur aus den Tokens – keine festen
+  Farben (`#…`), keine Tailwind-Palette (`bg-sky-50`, `text-white`), keine Schriftgrösse in px, keine eigenen
+  Style-Blöcke (Ausnahme `@page` im Druck). Inline-`style` nur für berechnete Lage und Grösse, Farben darin als
+  `var(--…)`. Der Test `tests/nur-tokens.test.ts` prüft alle Bausteine.
 - Fliesstext auf Lesebreite begrenzen (`max-w-prose`, 65 Zeichen, Richtwert 60–75); Listen, Tabellen und kurze
   Hinweise nutzen die volle Breite (Glossary DEC-023).
 - Zeilenhöhe im Fliesstext mind. 1,5 (WCAG 1.4.12); Seiten dürfen nicht brechen, wenn Nutzer:innen Zeilen-, Wort-
@@ -249,6 +257,7 @@ Geprüft mit Tailwind 4.3 (22.11.2026): `text-sm`, `p-4`, `rounded-md`, `shadow-
 | T2 | Titelstufen H1–H4 | wie Intranet 30/20/18/16 / gleichmässig 36/30/24/20 | wie Intranet: H1 30 (mobil 24), H2 20, H3 18, H4 16 | BESCHLOSSEN 22.11.2026 |
 | T3 | Variante `desk` für alle Module | ins Paket übernehmen / nur Standard-Breakpoints | übernehmen | BESCHLOSSEN 22.11.2026 |
 | T4 | Dichtere Darstellung für die Administration | – | GUI-Profile (DS12) plus Schalter Dichte (DS21, §4.6) | BESCHLOSSEN 06.12.2026 |
+| T5 | Kleine Schrift in dichten Rastern (#193, DS34) | alles 12 px / eigener Eintrag 11 px / 10 px | eigener Eintrag `font.size.2xs` 11 px, bei «komfortabel» 12 px | BESCHLOSSEN 09.12.2026 |
 
 ## 8. Abstimmung mit dem Glossary
 

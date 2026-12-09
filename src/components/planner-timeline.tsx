@@ -138,7 +138,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                     </div>
                     <div className="grid border-b border-border" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} aria-hidden="true">
                         {tage.map((d) => (
-                            <div key={d} className={cn('border-l border-border py-1 text-center text-[11px] leading-tight', isWeekend(d) && 'text-muted-foreground', d === today && 'font-semibold text-primary')}>
+                            <div key={d} className={cn('border-l border-border py-1 text-center text-2xs leading-tight', isWeekend(d) && 'text-muted-foreground', d === today && 'font-semibold text-primary')}>
                                 {n <= 14 && <span className="block">{WEEKDAYS_SHORT_DE[weekday(d)]}</span>}
                                 <span className="tabular-nums">{dateParts(d).d}</span>
                             </div>
@@ -330,8 +330,8 @@ export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect
                                         <span aria-hidden="true" className="mt-1 block h-1.5 overflow-hidden rounded-full bg-muted">
                                             <span className={cn('block h-full', ueber ? 'bg-destructive' : voll ? 'bg-warning' : 'bg-primary')} style={{ width: `${Math.min(100, anteil * 100)}%` }} />
                                         </span>
-                                        {ueber && <span className="mt-0.5 block text-[11px] font-medium text-destructive-foreground">überbucht</span>}
-                                        {voll && <span className="mt-0.5 block text-[11px] text-muted-foreground">fast voll</span>}
+                                        {ueber && <span className="mt-0.5 block text-2xs font-medium text-destructive-foreground">überbucht</span>}
+                                        {voll && <span className="mt-0.5 block text-2xs text-muted-foreground">fast voll</span>}
                                     </>
                                 );
                                 return (

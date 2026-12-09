@@ -33,7 +33,7 @@ export function SourceList({ sources, idPrefix, className }: SourceListProps) {
             <ol className="grid gap-2 text-sm">
                 {sources.map((s, i) => (
                     <li key={s.id} id={`${idPrefix}-${i + 1}`} tabIndex={-1} className="flex gap-2 rounded focus:outline-2 focus:outline-ring">
-                        <span className="grid size-5 shrink-0 place-items-center rounded bg-secondary text-[11px] font-semibold tabular-nums text-secondary-foreground">{i + 1}</span>
+                        <span className="grid size-5 shrink-0 place-items-center rounded bg-secondary text-2xs font-semibold tabular-nums text-secondary-foreground">{i + 1}</span>
                         <span className="min-w-0">
                             {s.href ? (
                                 <a href={s.href} className="font-medium text-primary underline-offset-4 hover:underline">
@@ -73,7 +73,7 @@ export function Citation({ n, idPrefix, title }: { n: number; idPrefix: string; 
                         ziel.scrollIntoView?.({ block: 'nearest' });
                     }
                 }}
-                className="ml-0.5 rounded px-0.5 text-[10px] font-semibold text-primary no-underline hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                className="ml-0.5 rounded px-0.5 text-2xs font-semibold text-primary no-underline hover:underline focus-visible:outline-2 focus-visible:outline-ring"
             >
                 [{n}]
             </a>
@@ -135,7 +135,7 @@ export function AiTrace({ steps, defaultOpen = false, className }: { steps: AiTr
                             </span>
                             <div className="min-w-0 text-sm">
                                 <p className="flex flex-wrap items-center gap-x-2">
-                                    <span className="inline-flex items-center gap-1 rounded bg-muted px-1.5 text-[11px] text-muted-foreground">
+                                    <span className="inline-flex items-center gap-1 rounded bg-muted px-1.5 text-2xs text-muted-foreground">
                                         {ART[s.kind].icon}
                                         {ART[s.kind].label}
                                     </span>
@@ -152,7 +152,7 @@ export function AiTrace({ steps, defaultOpen = false, className }: { steps: AiTr
                                             <div>
                                                 <dt className="text-muted-foreground">Eingabe</dt>
                                                 <dd>
-                                                    <pre className="max-h-32 overflow-auto rounded bg-muted p-2 font-mono text-[11px] whitespace-pre-wrap">{s.input}</pre>
+                                                    <pre className="max-h-32 overflow-auto rounded bg-muted p-2 font-mono text-2xs whitespace-pre-wrap">{s.input}</pre>
                                                 </dd>
                                             </div>
                                         )}
@@ -160,7 +160,7 @@ export function AiTrace({ steps, defaultOpen = false, className }: { steps: AiTr
                                             <div>
                                                 <dt className="text-muted-foreground">Ergebnis</dt>
                                                 <dd>
-                                                    <pre className="max-h-32 overflow-auto rounded bg-muted p-2 font-mono text-[11px] whitespace-pre-wrap">{s.output}</pre>
+                                                    <pre className="max-h-32 overflow-auto rounded bg-muted p-2 font-mono text-2xs whitespace-pre-wrap">{s.output}</pre>
                                                 </dd>
                                             </div>
                                         )}

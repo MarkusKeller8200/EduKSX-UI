@@ -168,7 +168,7 @@ export function MiniCalendar({ value, onChange, eventDays = [], marks = [], show
                 <thead>
                     <tr>
                         {showWeeks && (
-                            <th scope="col" abbr="Kalenderwoche" className="pb-1 pr-1 text-[11px] font-medium text-muted-foreground">
+                            <th scope="col" abbr="Kalenderwoche" className="pb-1 pr-1 text-2xs font-medium text-muted-foreground">
                                 KW
                             </th>
                         )}
@@ -183,7 +183,7 @@ export function MiniCalendar({ value, onChange, eventDays = [], marks = [], show
                     {monthWeeks(y, m).map((reihe) => (
                         <tr key={reihe[0]}>
                             {showWeeks && (
-                                <th scope="row" className="pr-1 text-[11px] font-normal tabular-nums text-muted-foreground">
+                                <th scope="row" className="pr-1 text-2xs font-normal tabular-nums text-muted-foreground">
                                     {isoWeek(reihe[0])}
                                 </th>
                             )}
@@ -535,13 +535,13 @@ function Monatsansicht({
                                             >
                                                 {t.d}
                                             </button>
-                                            {mk[0] && <span className="truncate pt-1 text-[11px] leading-tight text-foreground">{mk[0].label}</span>}
+                                            {mk[0] && <span className="truncate pt-1 text-2xs leading-tight text-foreground">{mk[0].label}</span>}
                                         </div>
                                         <div className="mt-1 space-y-0.5">
                                             {heute.slice(0, MAX).map((o) => (
                                                 <TerminChip key={o.event.id} occ={o} onSelect={onEventSelect} kompakt />
                                             ))}
-                                            {heute.length > MAX && <p className="px-1 text-[11px] text-muted-foreground">+{heute.length - MAX} weitere</p>}
+                                            {heute.length > MAX && <p className="px-1 text-2xs text-muted-foreground">+{heute.length - MAX} weitere</p>}
                                         </div>
                                     </td>
                                 );
@@ -600,12 +600,12 @@ function Zeitraster({
                         ) : (
                             <span>{inhalt}</span>
                         )}
-                        {mk && <span className="block truncate text-[11px] text-foreground">{mk.label}</span>}
+                        {mk && <span className="block truncate text-2xs text-foreground">{mk.label}</span>}
                     </div>
                 );
             })}
             {/* ganztägig */}
-            <div className="border-b border-border px-1 py-1 text-right text-[11px] text-muted-foreground">ganzt.</div>
+            <div className="border-b border-border px-1 py-1 text-right text-2xs text-muted-foreground">ganzt.</div>
             {tage.map((d) => (
                 <div key={d} className="min-h-7 space-y-0.5 border-b border-l border-border p-0.5">
                     {occ
@@ -618,7 +618,7 @@ function Zeitraster({
             {/* Stunden */}
             <div className="relative" style={{ height: stunden.length * PX }}>
                 {stunden.map((h, i) => (
-                    <span key={h} className="absolute right-1 -translate-y-1/2 font-mono text-[11px] tabular-nums text-muted-foreground" style={{ top: i * PX }}>
+                    <span key={h} className="absolute right-1 -translate-y-1/2 font-mono text-2xs tabular-nums text-muted-foreground" style={{ top: i * PX }}>
                         {i > 0 ? `${String(h).padStart(2, '0')}:00` : ''}
                     </span>
                 ))}
@@ -690,7 +690,7 @@ function Jahresansicht({ start, events, marks, today, onMonth }: { start: IsoDat
                                 {MONTHS_DE[m - 1]} {y}
                             </button>
                         </h3>
-                        <table className="w-full table-fixed border-collapse text-center text-[11px]">
+                        <table className="w-full table-fixed border-collapse text-center text-2xs">
                             <thead>
                                 <tr>
                                     {WEEKDAYS_SHORT_DE.map((w, i) => (
@@ -721,7 +721,7 @@ function Jahresansicht({ start, events, marks, today, onMonth }: { start: IsoDat
                                 ))}
                             </tbody>
                         </table>
-                        <ul className="mt-1 space-y-0.5 text-[11px] text-muted-foreground">
+                        <ul className="mt-1 space-y-0.5 text-2xs text-muted-foreground">
                             {marks
                                 .filter((mk) => {
                                     const e = mk.end ?? mk.start;

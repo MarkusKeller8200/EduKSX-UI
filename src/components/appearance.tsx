@@ -35,7 +35,7 @@ export const APPEARANCE_DEFAULTS: Appearance = { theme: 'eduksx', density: 'norm
 
 export type ThemeOption = { key: string; name: string; /** Hauptfarbe hell für das Farbmuster */ swatch?: string };
 
-const PRIMARY = TOKENS.find((t) => t.name === 'primary')?.light ?? '#d97400';
+const PRIMARY = TOKENS.find((t) => t.name === 'primary')?.light ?? 'var(--primary)';
 /** Mitgelieferte Themes (DS11): Standard plus je Wortmarkenfarbe. */
 export const APPEARANCE_THEMES: ThemeOption[] = [
     { key: 'eduksx', name: 'EduKSX - Orange', swatch: PRIMARY },

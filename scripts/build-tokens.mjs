@@ -165,8 +165,12 @@ const tokensCss =
     '\n/* Dichte (DS21): data-dichte am Wurzelelement verschiebt das Abstandsraster. Kompakt nur mit Maus/Trackpad ab sm\n' +
     '   (nie auf Touch); data-dichte-fest an einem Bereich (z. B. öffentliche Leseseite) hält ihn auf Normal. */\n' +
     `@media (min-width: ${tokens.breakpoint.sm.$value}) and (pointer: fine) {\n    :root[data-dichte="kompakt"] {\n        --spacing: ${tokens.size.density.kompakt.$value};\n    }\n}\n\n` +
-    `:root[data-dichte="komfortabel"] {\n    --spacing: ${tokens.size.density.komfortabel.$value};\n}\n\n` +
+    `:root[data-dichte="komfortabel"] {\n    --spacing: ${tokens.size.density.komfortabel.$value};\n` +
+    '    /* Kleinste Schrift der dichten Raster (2xs, DS34) wächst auf 12 px. */\n' +
+    `    --text-2xs: ${tokens.font.size.xs.$value};\n    --text-2xs--line-height: ${tokens.font.size.xs.$extensions['ch.eduksx'].lineHeight};\n}\n\n` +
     `[data-dichte-fest] {\n    --spacing: ${spacing};\n}\n\n` +
+    '/* Bewegung von Bausteinen (#193): zentral statt im Baustein, z. B. Fortschritt «läuft». */\n' +
+    '@keyframes eduksx-indeterminate {\n    0% {\n        left: -33%;\n    }\n    100% {\n        left: 100%;\n    }\n}\n\n' +
     '/* Animationen reduzieren (DS22): wie prefers-reduced-motion, als Schalter der Person (data-bewegung="aus"). */\n' +
     `:root[data-bewegung="aus"] {\n${lines(durations.map((d) => `    --duration-${d.name}: 0ms;`))}\n}\n\n` +
     ':root[data-bewegung="aus"] *,\n:root[data-bewegung="aus"] *::before,\n:root[data-bewegung="aus"] *::after {\n    animation-duration: 0ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0ms !important;\n    scroll-behavior: auto !important;\n}\n\n' +

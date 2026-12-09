@@ -11,10 +11,15 @@ const rem = (v: string) => {
 };
 
 describe('Typografie-Tokens (#25)', () => {
-    it('Schriftgrössen in rem, aufsteigend, mind. 12 px', () => {
+    it('Schriftgrössen in rem, aufsteigend, mind. 12 px – einzige Ausnahme 2xs (11 px, DS34)', () => {
         const sizes = Object.values(tokens.font.size).map((t: any) => rem(t.$value));
-        expect(Math.min(...sizes)).toBeGreaterThanOrEqual(0.75);
         expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+        const { '2xs': klein, ...rest } = tokens.font.size;
+        expect(Math.min(...Object.values(rest).map((t: any) => rem(t.$value)))).toBeGreaterThanOrEqual(0.75);
+        expect(rem(klein.$value)).toBe(0.6875);
+        // Bei Dichte «komfortabel» wächst 2xs auf 12 px; keine Textrolle (Fliesstext, Titel) nutzt 2xs.
+        expect(css('tokens.css')).toMatch(/:root\[data-dichte="komfortabel"\] \{[^}]*--text-2xs: 0\.75rem;/);
+        expect(JSON.stringify(tokens.typography)).not.toContain('{font.size.2xs}');
     });
 
     it('Grundgrössen: Bedienung 14 px, Fliesstext 16 px mit Zeilenhöhe mind. 1,5', () => {

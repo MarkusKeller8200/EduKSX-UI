@@ -466,7 +466,8 @@ nächsten Schritt. Kacheln der Startseite bleiben `Tile` (K2, 2.11).
 
 Badge: ein bis zwei Wörter, Varianten Haupt, Neben, Umriss, Erfolg, Warnung, Hinweis, Fehler – Status immer mit
 Text (WCAG 1.4.1). **Auswahlwerte im Farbkonzept:** `ValueBadge` mit den Farben brand, slate, sky, cyan, teal,
-emerald, amber, orange, rose, violet, indigo (hell/dunkel mit Kontrast AA); welcher Wert welche Farbe hat, steht in
+emerald, amber, orange, rose, violet, indigo (hell/dunkel mit Kontrast AA, Tokens `value-<farbe>`, `-soft`, `-border`,
+`-foreground`, #193); welcher Wert welche Farbe hat, steht in
 den Einstellungen des Moduls, nie fest im Code; `dot` für ruhige Listen. **Zähler:** ab 100 «99+», Name mit Zahl und
 Bezeichnung («3 ungelesen»). **Avatar:** Bild oder Initialen (erster und letzter Namensteil); nie Fotos von
 Schülerinnen und Schülern. Gruppe überlappend mit «+n».
@@ -509,7 +510,8 @@ ganze Seiten in einen Scrollbereich; auf dem Handy lieber die Seite scrollen las
 
 Code, Konsolenausgabe und Vergleich (API-Tester, Plugins, Skripte) mit Kopfzeile (Titel oder Sprache) und
 «Kopieren». JetBrains Mono, `translate="no"`, lange Zeilen scrollen im Block (mit Tab erreichbar). Zeilennummern
-optional und nicht kopiert. **Konsole** dunkel in beiden Modi, Eingaben mit «$». **Vergleich:** «+» neu (Erfolgsfläche),
+optional und nicht kopiert. **Konsole** dunkel in beiden Modi (Tokens `console`, `console-foreground`, `console-muted`, `console-accent`,
+`console-prompt`, #193), Eingaben mit «$». **Vergleich:** «+» neu (Erfolgsfläche),
 «−/-» entfernt (Fehlerfläche, durchgestrichen) – auch ohne Farbe lesbar; «Kopieren» übernimmt den neuen Stand.
 
 ### 2.46 Begriff (#138) – `Term`, `TermText`, `GlossaryProvider`

@@ -1,5 +1,5 @@
 {
-  "$description": "Farbpaare der Kontrastprüfung (Text 4,5:1, Linien und Fokus 3:1), übernommen aus EduKSX-Glossary tests/Unit/ContrastTest.php, ergänzt um input/background 3:1 (WCAG 1.4.11); Gefahr-Knopf und Hinweisboxen (#27); primary als Markierung 3:1 zu Hintergrund, Leiste und Karte (DS19)",
+  "$description": "Farbpaare der Kontrastprüfung (Text 4,5:1, Linien und Fokus 3:1), übernommen aus EduKSX-Glossary tests/Unit/ContrastTest.php, ergänzt um input/background 3:1 (WCAG 1.4.11); Gefahr-Knopf und Hinweisboxen (#27); primary als Markierung 3:1 zu Hintergrund, Leiste und Karte (DS19); Auswahlwerte (value-*) und Konsole (#193)",
   "pairs": [
     {
       "foreground": "foreground",
@@ -140,6 +140,71 @@
       "foreground": "primary",
       "background": "card",
       "min": 3
+    },
+    {
+      "foreground": "value-slate-foreground",
+      "background": "value-slate-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-sky-foreground",
+      "background": "value-sky-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-cyan-foreground",
+      "background": "value-cyan-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-teal-foreground",
+      "background": "value-teal-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-emerald-foreground",
+      "background": "value-emerald-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-amber-foreground",
+      "background": "value-amber-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-orange-foreground",
+      "background": "value-orange-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-rose-foreground",
+      "background": "value-rose-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-violet-foreground",
+      "background": "value-violet-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-indigo-foreground",
+      "background": "value-indigo-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "console-foreground",
+      "background": "console",
+      "min": 4.5
+    },
+    {
+      "foreground": "console-muted",
+      "background": "console",
+      "min": 4.5
+    },
+    {
+      "foreground": "console-prompt",
+      "background": "console",
+      "min": 4.5
     }
   ]
 }
