@@ -28,6 +28,7 @@ import { Uebersicht } from './sections/uebersicht';
 import { EntryContext } from './entry-context';
 import { KiCodeContext } from './ki';
 import { KiSeite } from './ki-kopieren';
+import { AenderungenListe, GeaendertIn } from './sections/aenderungen';
 
 const START = 'uebersicht';
 
@@ -328,7 +329,9 @@ function PageHead({ entry }: { entry: Entry }) {
                         </dd>
                     </div>
                 )}
+                <GeaendertIn id={entry.id} />
             </dl>
+            <AenderungenListe id={entry.id} />
             <KiSeite entry={entry} />
         </header>
     );

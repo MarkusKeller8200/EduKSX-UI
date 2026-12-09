@@ -89,9 +89,11 @@
 | Typografie- und Basis-Tokens (#25, #26) | im Beta-Test | 0.1.0 | KONZEPT-TOKENS |
 | Testseite `site/` mit Vorschau-Leiste, GitHub-Pages-Workflow (#15) | gemergt | 0.1.0 | TESTSEITE |
 | Grundbausteine Button, Felder, Tabelle, Dialog, Rückfrage, Hinweisbox, Tooltip (#27) | im Beta-Test | – | KONZEPT-BAUSTEINE |
+| Änderungen für Module: «Geändert in» aus dem CHANGELOG, Seite «Änderungen für Module» (#197) | im PR | – | KONZEPT-BAUSTEINE §6.10 |
 
 ## Offen bzw. geplant
 
+- Änderungen an die Module melden, Schritt 2: Update-PR je Modul nach einem Release; Knöpfe der GUI-Prototypen auf Paketversion umstellen (#197, DS36)
 - Übernahme der Bausteine aus dem Intranet (`ui/*`, Data-Grid, Begriff, Layouts), sobald ein zweites Modul sie braucht
 - axe-core in der CI auf der Testseite (#14, DS7 entschieden: serious/critical scheitern, Rest Warnung)
 - ModuleSwitcher bei Fokusverlust (#12); Verlauf für Bildschirmleser (#13)

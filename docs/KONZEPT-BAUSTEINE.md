@@ -891,8 +891,11 @@ Die Übersicht «Freigaben & Status» im Hauptmenü zeigt je Baustein verbindlic
 | Freigegeben | verbindliche Vorlage |
 | Abgelöst | früher freigegeben, durch eine neuere Freigabe ersetzt |
 
-- Versionsnummer **SemVer je Baustein**: Korrektur x.x.+1, Erweiterung x.+1.0, grundlegend neu +1.0.0. Sie ist
-  unabhängig von der Paketversion von `@eduksx/ui`.
+- **Keine eigene Versionsnummer je Baustein** (DS36, ersetzt «SemVer je Baustein» aus DS25): Module beziehen immer
+  das ganze Paket, darum zählt nur die **Paketversion** von `@eduksx/ui`. Eine Version im Lebenszyklus heisst nach
+  der Paketversion, in der sie erscheint («geändert in X.Y.Z», §6.10); die Art der Änderung (Korrektur, Erweiterung,
+  Übernahme nötig) bestimmt, welche Stelle der Paketversion steigt. Die Knöpfe auf DEV werden darauf umgestellt
+  (#197, Schritt 2); bis dahin zeigen sie noch die alte Zählung.
 - Es ist immer **höchstens eine Version offen** (Entwicklung oder Prüfung). Eine neue Version gibt es erst nach der
   Freigabe der offenen.
 - Die Prüfung kann **zurück an die Entwicklung** gehen; die Bemerkung ist dann Pflicht.
@@ -970,6 +973,31 @@ oder raten muss.
 - Die Anweisung ist auch ohne Testseite verständlich; Grundlagen-Seiten ohne Baustein (z. B. Farben) verweisen auf
   Tokens und Klassen aus `eduksx.css`.
 
+### 6.10 Änderungen an die Module melden (#197, DS36)
+
+Module binden das ganze Paket `@eduksx/ui` ein (Version in `package.json` und Lockfile des Moduls). Sie müssen
+erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
+
+- **Eine Version: die Paketversion.** Status je Baustein (Beschlossen, Beta-Test, In Entwicklung, Offen) zeigt, was
+  abgenommen ist; eine Nummer je Baustein gibt es nicht (§6.3).
+- **SemVer streng:** Korrektur = Patch (x.x.+1), neue Bausteine, Varianten oder Props = Minor (x.+1.0), Änderung, die
+  ein Modul anpassen muss = Major (+1.0.0). Vor 1.0.0 gilt ein Minor als Bruch. Ein Test (`tests/aenderungen.test.tsx`)
+  lässt die CI scheitern, wenn eine Version mit «Übernahme nötig» die Regel verletzt.
+- **CHANGELOG je Baustein:** Jeder Eintrag unter «Unveröffentlicht» nennt die Kennung der betroffenen Bausteine
+  (`EDX-UI:<seite>`, auch mehrere; sonst `EDX-UI:allgemein`). Muss ein Modul etwas anpassen, beginnt der Eintrag mit
+  `**Übernahme nötig:**` und sagt, was zu tun ist (alter → neuer Name, neue Pflicht-Prop …). Der Test prüft, dass jede
+  Kennung zu einer Seite gehört.
+- **«Geändert in X.Y.Z» automatisch:** Die Testseite liest `CHANGELOG.md` beim Bau. Steht ein Eintrag unter
+  «Unveröffentlicht», zeigt der Seitenkopf «noch nicht veröffentlicht»; `release.py set X.Y.Z` macht daraus den
+  Abschnitt `[X.Y.Z]`, danach zeigt er «Geändert in X.Y.Z» mit Link zum Release. Niemand trägt eine Nummer von Hand
+  ein. Darunter klappt die Liste aller Änderungen des Bausteins auf.
+- **Werkzeuge › «Änderungen für Module»** zeigt alle Einträge je Version, filterbar nach «Übernahme nötig».
+- **Hinweis an die Module** (Schritt 2, **OFFEN**): Bei einem neuen Release erhält jedes Modul aus
+  `scripts/verwendung-module.json` einen PR, der die Adresse des Pakets (tgz aus dem GitHub-Release) erhöht und die
+  Einträge auflistet, die Bausteine betreffen, die das Modul laut «Verwendet in» nutzt; «Übernahme nötig» steht oben.
+  Die CI des Moduls zeigt, ob etwas bricht. Dependabot erkennt Pakete aus einer tgz-Adresse nicht, darum ein eigener
+  Ablauf. Änderungen in Modul-Repos erst nach Rückfrage bei Markus.
+
 ## 7. Verlauf
 
 - 2026-11-22: Konzept angelegt, Bausteine umgesetzt (PR #34 gemergt); B1–B4 von Markus mit dem Merge bestätigt.
@@ -986,3 +1014,5 @@ oder raten muss.
   Kurzbezeichnung, Schnittstelle) (#183–#187, DS32, B10).
 - 2026-12-08: 2.17 Breadcrumbs bleiben immer stehen (klebende Pfad-Leiste, Vorgabe Markus, #181).
 - 2026-12-08: §6.9 Kennung `EDX-UI:<seite>/<beispiel>` und «Für KI kopieren» auf der Testseite (#191, DS33).
+- 2026-12-09: §6.10 Änderungen an die Module melden, «geändert in» aus dem CHANGELOG; §6.3 keine Version je Baustein
+  mehr (#197, DS36).
