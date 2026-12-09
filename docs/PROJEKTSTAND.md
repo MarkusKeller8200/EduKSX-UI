@@ -3,7 +3,7 @@
 > Stand 09.12.2026 (18:30): Bausteine nur über Tokens (#193, DS34): Prüfung aller 85 Bausteine, Abweichungen
 > behoben – Tokens `value-*` (ValueBadge, Planner) und `console*` (CodeBlock), `font.size.2xs` (11 px, «komfortabel»
 > 12 px) für dichte Raster statt `text-[10/11px]`, Keyframes in tokens.css; Test `tests/nur-tokens.test.ts` wacht;
-> Referenzbilder des Bildvergleichs neu (8 Seiten mit kleiner Schrift bzw. Auswahlwerten).
+> Referenzbilder des Bildvergleichs neu (Badges und Fusszeile mit Beta-Stempel, je 4 Varianten).
 >
 > Stand 08.12.2026 (23:10): Baustein-Kennung für KI (#191, DS33, Meilenstein 0.11.0, PR #192): Jede Seite und jedes
 > beschriftete Beispiel der Testseite trägt die Kennung `EDX-UI:<seite>` bzw. `EDX-UI:<seite>/<beispiel>`; «Für KI
