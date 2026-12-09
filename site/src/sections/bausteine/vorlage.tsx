@@ -6,7 +6,8 @@ import { useEntry } from '../../entry-context';
 import { useKiCode } from '../../ki';
 import { Tabs } from '../../tabs';
 import { Block, IssueLinks, REPO, Table } from '../../ui';
-import { GITHUB_TEXTE, stand, usePrototypen, VERSION_STATUS_LABELS, type Schrittart, type VersionStatus } from '../../versionen';
+import { ART_LABELS, GITHUB_TEXTE, stand, standName, standNameVon, usePrototypen, VERSION_STATUS_LABELS, type Schrittart, type VersionStatus } from '../../versionen';
+import { GeaendertIn } from '../aenderungen';
 
 /** Status einer Version mit Text (nie nur Farbe). */
 export function VersionBadge({ status }: { status: VersionStatus }) {
@@ -90,23 +91,23 @@ function VersionSchritte({ id }: { id: string }) {
             {s.offen ? (
                 <>
                     <h3 className="typo-h3">
-                        v{s.offen.version} · {VERSION_STATUS_LABELS[s.offen.status]}
+                        {standName(s.offen)} · {VERSION_STATUS_LABELS[s.offen.status]}
                     </h3>
                     <Field label="Bemerkung" hint={s.offen.status === 'pruefung' ? 'Pflicht bei «Zurück an Entwicklung».' : 'Optional.'} error={fehlt ?? undefined}>
                         <Textarea value={bemerkung} onChange={(e) => setBemerkung(e.target.value)} maxLength={1000} />
                     </Field>
                     <div className="flex flex-wrap gap-2">
                         {s.offen.status === 'entwicklung' && (
-                            <Button loading={laeuft} onClick={() => schritt('pruefen', `v${s.offen!.version} ist in Prüfung.`)}>
+                            <Button loading={laeuft} onClick={() => schritt('pruefen', `${standName(s.offen!)} ist in Prüfung.`)}>
                                 Zur Prüfung geben
                             </Button>
                         )}
                         {s.offen.status === 'pruefung' && (
                             <>
-                                <Button loading={laeuft} onClick={() => schritt('freigeben', `v${s.offen!.version} ist freigegeben und verbindlich.`)}>
+                                <Button loading={laeuft} onClick={() => schritt('freigeben', `${standName(s.offen!)} ist freigegeben und verbindlich.`)}>
                                     Freigeben
                                 </Button>
-                                <Button variant="outline" loading={laeuft} onClick={() => schritt('zurueck', `v${s.offen!.version} ist zurück in der Entwicklung.`)}>
+                                <Button variant="outline" loading={laeuft} onClick={() => schritt('zurueck', `${standName(s.offen!)} ist zurück in der Entwicklung.`)}>
                                     Zurück an Entwicklung
                                 </Button>
                             </>
@@ -120,18 +121,18 @@ function VersionSchritte({ id }: { id: string }) {
                         e.preventDefault();
                         if (!aenderungen.trim()) return setFehlt('Beschreiben, was sich ändert.');
                         setFehlt(null);
-                        if (await los(id, 'version', { art, aenderungen, wuensche: gewaehlt }, 'Neue Version angelegt (Entwicklung).')) {
+                        if (await los(id, 'version', { art, aenderungen, wuensche: gewaehlt }, 'Neuer Stand angelegt (Entwicklung).')) {
                             setAenderungen('');
                             setGewaehlt([]);
                         }
                     }}
                 >
-                    <h3 className="typo-h3">Neue Version</h3>
-                    <Field label="Art der Änderung" required>
+                    <h3 className="typo-h3">Neuer Stand</h3>
+                    <Field label="Art der Änderung" required hint="Bestimmt, welche Stelle der Paketversion steigt; im CHANGELOG mit Kennung eintragen.">
                         <NativeSelect value={art} onChange={(e) => setArt(e.target.value)}>
-                            <option value="korrektur">Korrektur (x.x.+1)</option>
-                            <option value="erweiterung">Erweiterung (x.+1.0)</option>
-                            <option value="neu">Grundlegend neu (+1.0.0)</option>
+                            <option value="korrektur">Korrektur (Patch)</option>
+                            <option value="erweiterung">Erweiterung (Minor)</option>
+                            <option value="uebernahme">Übernahme nötig (Major)</option>
                         </NativeSelect>
                     </Field>
                     <Field label="Was ändert sich?" required error={fehlt ?? undefined}>
@@ -151,7 +152,7 @@ function VersionSchritte({ id }: { id: string }) {
                         </fieldset>
                     )}
                     <Button type="submit" loading={laeuft}>
-                        Version anlegen
+                        Stand anlegen
                     </Button>
                 </form>
             )}
@@ -167,15 +168,16 @@ function Versionen({ id }: { id: string }) {
         <div className="space-y-6">
             <dl className="grid max-w-prose grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
                 <dt className="text-muted-foreground">Verbindlich</dt>
-                <dd>{s.verbindlich ? `v${s.verbindlich.version}` : 'noch keine freigegebene Version'}</dd>
+                <dd>{s.verbindlich ? standName(s.verbindlich) : 'noch kein freigegebener Stand'}</dd>
                 <dt className="text-muted-foreground">Offen</dt>
-                <dd>{s.offen ? `v${s.offen.version} (${VERSION_STATUS_LABELS[s.offen.status]})` : '–'}</dd>
+                <dd>{s.offen ? `${standName(s.offen)} (${VERSION_STATUS_LABELS[s.offen.status]})` : '–'}</dd>
+                <GeaendertIn id={id} />
             </dl>
             <VersionSchritte id={id} />
             {[...s.versionen].reverse().map((v) => (
                 <div key={v.version} className="space-y-2">
                     <p className="flex flex-wrap items-center gap-2 font-semibold">
-                        v{v.version} <VersionBadge status={v.status} /> <IssueLinks issues={v.issues} />
+                        {standName(v)} {v.art && <span className="text-sm font-normal text-muted-foreground">{ART_LABELS[v.art] ?? v.art}</span>} <VersionBadge status={v.status} /> <IssueLinks issues={v.issues} />
                     </p>
                     {v.aenderungen && <p className="max-w-prose text-sm">{v.aenderungen}</p>}
                     {s.wuensche.some((w) => w.version === v.version) && (
@@ -184,7 +186,7 @@ function Versionen({ id }: { id: string }) {
                         </p>
                     )}
                     {v.verlauf.length > 0 && (
-                        <Table head={['Datum', 'Person', 'Status', 'Bemerkung']} caption={`Verlauf v${v.version}`}>
+                        <Table head={['Datum', 'Person', 'Status', 'Bemerkung']} caption={`Verlauf ${standName(v)}`}>
                             {v.verlauf.map((st, i) => (
                                 <tr key={i}>
                                     <td className="whitespace-nowrap tabular-nums">{st.datum}</td>
@@ -198,8 +200,9 @@ function Versionen({ id }: { id: string }) {
                 </div>
             ))}
             <p className="max-w-prose text-sm text-muted-foreground">
-                Status Entwicklung → Prüfung → Freigegeben; SemVer je Baustein (Korrektur x.x.+1, Erweiterung x.+1.0, grundlegend neu
-                +1.0.0). Höchstens eine Version ist offen; bis zu ihrer Freigabe bleibt die zuletzt freigegebene verbindlich.
+                Status Entwicklung → Prüfung → Freigegeben. Keine Versionsnummer je Baustein (DS36): Es zählt die Paketversion von
+                @eduksx/ui, «Geändert in» kommt aus dem CHANGELOG. Höchstens ein Stand ist offen; bis zu seiner Freigabe bleibt der
+                zuletzt freigegebene verbindlich.
             </p>
         </div>
     );
@@ -224,7 +227,7 @@ function Ueberarbeitung({ id }: { id: string }) {
                         <tr key={`${u.modul}-${u.seite}`}>
                             <td>{u.modul}</td>
                             <td className="break-all">{u.seite}</td>
-                            <td className="whitespace-nowrap">{u.version ? `v${u.version}` : '–'}</td>
+                            <td className="whitespace-nowrap">{u.version ? standNameVon(id, u.version, daten) : '–'}</td>
                             <td>
                                 {daten.schreiben ? (
                                     <Checkbox
@@ -290,7 +293,7 @@ function Wuensche({ id, title }: { id: string; title: string }) {
         <div className="space-y-4">
             <p className="max-w-prose">
                 Wünsche zum Baustein werden hier erfasst (Text, Person, Datum) und beim Anlegen der nächsten Version übernommen
-                («in v1.1.0»). Ein Wunsch ist kein Entwicklungsauftrag.
+                («in Stand vom …»). Ein Wunsch ist kein Entwicklungsauftrag.
             </p>
             {wuensche.length === 0 ? (
                 <p className="text-sm text-muted-foreground">Noch keine Wünsche.</p>
@@ -301,7 +304,7 @@ function Wuensche({ id, title }: { id: string; title: string }) {
                             <td className="whitespace-nowrap tabular-nums">{w.datum}</td>
                             <td className="whitespace-nowrap">{w.person}</td>
                             <td className="min-w-48">{w.text}</td>
-                            <td className="whitespace-nowrap">{w.version ? `in v${w.version}` : 'offen'}</td>
+                            <td className="whitespace-nowrap">{w.version ? `in ${standNameVon(id, w.version, daten)}` : 'offen'}</td>
                         </tr>
                     ))}
                 </Table>
@@ -337,7 +340,7 @@ function Wuensche({ id, title }: { id: string; title: string }) {
 }
 
 /**
- * Gerüst einer Baustein-Seite nach dem GUI-Tester des INTRANET (DS13, #44): Reiter Beispiele, Versionen & Status,
+ * Gerüst einer Baustein-Seite nach dem GUI-Tester des INTRANET (DS13, #44): Reiter Beispiele, Status & Verlauf,
  * Überarbeitung, Verwendet in, Wünsche. Beispiele immer in <Example>, damit hell/dunkel, Theme und Vergleich greifen.
  */
 export function BausteinSeite({ beispiele, code, pruefen }: { beispiele: ReactNode; code: string; pruefen: string[] }) {
@@ -370,7 +373,7 @@ export function BausteinSeite({ beispiele, code, pruefen }: { beispiele: ReactNo
             label={`${title}: Bereiche`}
             tabs={[
                 { id: 'beispiele', title: 'Beispiele', content: beispielTeil },
-                { id: 'versionen', title: 'Versionen & Status', content: <Versionen id={id} /> },
+                { id: 'versionen', title: 'Status & Verlauf', content: <Versionen id={id} /> },
                 { id: 'ueberarbeitung', title: 'Überarbeitung', content: <Ueberarbeitung id={id} /> },
                 { id: 'verwendet', title: 'Verwendet in', content: <VerwendetIn id={id} /> },
                 { id: 'wuensche', title: 'Wünsche', content: <Wuensche id={id} title={title} /> },

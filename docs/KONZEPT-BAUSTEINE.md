@@ -874,7 +874,7 @@ Jede Baustein-Seite der App (Testseite, GUI-Tester, Prüfseiten) hat die Reiter:
 | Reiter | Inhalt |
 | --- | --- |
 | **Beispiele** | Beispiele in der Vorschau-Leiste (hell, dunkel, Kontrast, Theme, Ansichten, Geräte), Beispielcode, «Zum Prüfen» |
-| **Versionen & Status** | verbindliche und offene Version, je Version Änderungen, Issues und Verlauf (Datum, Person, Status, Bemerkung) |
+| **Status & Verlauf** | verbindlicher und offener Stand («Stand vom …», Art der Änderung), «Geändert in» aus dem CHANGELOG, je Stand Änderungen, Issues und Verlauf (Datum, Person, Status, Bemerkung) |
 | **Überarbeitung** | nach einer Freigabe die Modulseiten, die angepasst werden müssen, mit Abhaken |
 | **Verwendet in** | Modulseiten, die den Baustein heute importieren, unabhängig von einer Freigabe; `site/src/verwendung.json`, wöchentlich per Workflow aus den Modul-Repos (#134) |
 | **Wünsche** | Verbesserungswünsche mit Text, Person, Datum und Version, in die sie eingeflossen sind |
@@ -892,17 +892,17 @@ Die Übersicht «Freigaben & Status» im Hauptmenü zeigt je Baustein verbindlic
 | Abgelöst | früher freigegeben, durch eine neuere Freigabe ersetzt |
 
 - **Keine eigene Versionsnummer je Baustein** (DS36, ersetzt «SemVer je Baustein» aus DS25): Module beziehen immer
-  das ganze Paket, darum zählt nur die **Paketversion** von `@eduksx/ui`. Eine Version im Lebenszyklus heisst nach
-  der Paketversion, in der sie erscheint («geändert in X.Y.Z», §6.10); die Art der Änderung (Korrektur, Erweiterung,
-  Übernahme nötig) bestimmt, welche Stelle der Paketversion steigt. Die Knöpfe auf DEV werden darauf umgestellt
-  (#197, Schritt 2); bis dahin zeigen sie noch die alte Zählung.
-- Es ist immer **höchstens eine Version offen** (Entwicklung oder Prüfung). Eine neue Version gibt es erst nach der
-  Freigabe der offenen.
+  das ganze Paket, darum zählt nur die **Paketversion** von `@eduksx/ui`; in welcher sie erscheint, zeigt «Geändert in
+  X.Y.Z» aus dem CHANGELOG (§6.10). Die Art der Änderung (Korrektur, Erweiterung,
+  Übernahme nötig) bestimmt, welche Stelle der Paketversion steigt. Ein Stand heisst «Stand vom <Datum>» (erster
+  Schritt im Verlauf); intern hat er nur einen Schlüssel (`stand-<n>`, ältere Einträge `1.0.0`).
+- Es ist immer **höchstens ein Stand offen** (Entwicklung oder Prüfung). Einen neuen Stand gibt es erst nach der
+  Freigabe des offenen.
 - Die Prüfung kann **zurück an die Entwicklung** gehen; die Bemerkung ist dann Pflicht.
 - Jeder Schritt hält Datum, Person und Bemerkung im Verlauf fest.
-- Bis zur nächsten Freigabe bleibt die zuletzt freigegebene Version verbindlich; bei einer Freigabe wird die vorherige
+- Bis zur nächsten Freigabe bleibt der zuletzt freigegebene Stand verbindlich; bei einer Freigabe wird der vorherige
   «abgelöst».
-- Ausgangslage eines Bausteins ohne Eintrag: Version 1.0.0 in Entwicklung (der bestehende Baustein).
+- Ausgangslage eines Bausteins ohne Eintrag: ein Stand in Entwicklung (der bestehende Baustein).
 
 ### 6.4 Nach einer Freigabe
 

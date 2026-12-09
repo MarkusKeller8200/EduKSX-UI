@@ -73,7 +73,7 @@ describe('Änderungen für Module', () => {
     it('Seitenkopf zeigt «Geändert in» und die Änderungen, Werkzeuge-Seite filtert', async () => {
         window.location.hash = '#/badges';
         render(<App />);
-        expect(await screen.findByText('Geändert in')).toBeInTheDocument();
+        expect((await screen.findAllByText('Geändert in')).length).toBeGreaterThan(0);
         expect(screen.getAllByText('noch nicht veröffentlicht').length).toBeGreaterThan(0);
         expect(screen.getByText(/^Änderungen \(\d+\)/)).toBeInTheDocument();
     });

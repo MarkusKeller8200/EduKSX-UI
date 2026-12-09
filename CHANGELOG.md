@@ -21,6 +21,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   «Änderungen für Module» mit Filter «Übernahme nötig». Jeder Eintrag hier nennt ab jetzt die Kennung des Bausteins
   (`EDX-UI:<seite>`, sonst `EDX-UI:allgemein`); ein Test prüft Kennungen und SemVer bei «Übernahme nötig».
   `EDX-UI:aenderungen`
+- **GUI-Prototypen ohne Versionsnummer je Baustein** (#197, DS36, KONZEPT-BAUSTEINE §6.3): Reiter «Status & Verlauf»
+  statt «Versionen & Status»; ein Stand heisst «Stand vom <Datum>», die Art der Änderung (Korrektur, Erweiterung,
+  Übernahme nötig) sagt, welche Stelle der Paketversion steigt; «Geändert in» aus dem CHANGELOG. `EDX-UI:allgemein`
 
 ### Geändert
 

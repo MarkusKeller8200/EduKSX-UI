@@ -74,11 +74,11 @@ describe('Testseite', () => {
         window.location.hash = '/button';
         render(<App />);
         const tabs = screen.getAllByRole('tab').map((t) => t.textContent);
-        expect(tabs).toEqual(['Beispiele', 'Versionen & Status', 'Überarbeitung', 'Verwendet in', 'Wünsche']);
+        expect(tabs).toEqual(['Beispiele', 'Status & Verlauf', 'Überarbeitung', 'Verwendet in', 'Wünsche']);
         screen.getByRole('tab', { name: 'Beispiele' }).focus();
         await user.keyboard('{ArrowRight}');
-        expect(screen.getByRole('tab', { name: 'Versionen & Status' })).toHaveAttribute('aria-selected', 'true');
-        expect(screen.getByRole('tabpanel')).toHaveTextContent('v1.0.0');
+        expect(screen.getByRole('tab', { name: 'Status & Verlauf' })).toHaveAttribute('aria-selected', 'true');
+        expect(screen.getByRole('tabpanel')).toHaveTextContent(/Stand vom \d\d\.\d\d\.\d{4}|Ausgangslage/);
         await user.keyboard('{End}');
         expect(screen.getByRole('link', { name: 'Wunsch als Idee in GitHub erfassen' })).toHaveAttribute('href', expect.stringContaining('template=idee.yml'));
         expect(screen.queryByRole('button', { name: 'Wunsch erfassen' })).not.toBeInTheDocument();
@@ -99,12 +99,12 @@ describe('Testseite', () => {
             const user = userEvent.setup();
             window.location.hash = '/button';
             render(<App />);
-            await user.click(screen.getByRole('tab', { name: 'Versionen & Status' }));
+            await user.click(screen.getByRole('tab', { name: 'Status & Verlauf' }));
             await user.type(await screen.findByRole('textbox', { name: 'Bemerkung' }), 'passt');
             await user.click(screen.getByRole('button', { name: 'Freigeben' }));
-            expect(await screen.findByText('v1.0.0 ist freigegeben und verbindlich.')).toBeInTheDocument();
+            expect(await screen.findByText('Ausgangslage ist freigegeben und verbindlich.')).toBeInTheDocument();
             expect(aufrufe.find((a) => a.url === '/api/prototypen/button/status')?.body).toBe(JSON.stringify({ aktion: 'freigeben', bemerkung: 'passt' }));
-            expect(screen.getByRole('heading', { name: 'Neue Version' })).toBeInTheDocument();
+            expect(screen.getByRole('heading', { name: 'Neuer Stand' })).toBeInTheDocument();
             await user.click(screen.getByRole('tab', { name: 'Wünsche' }));
             expect(screen.getByRole('button', { name: 'Wunsch erfassen' })).toBeInTheDocument();
         } finally {
