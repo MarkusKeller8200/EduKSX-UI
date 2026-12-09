@@ -15,6 +15,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Bausteine nur über Tokens** (#193, DS34, KONZEPT-TOKENS §2.3): neue Farb-Tokens für Auswahlwerte
+  (`value-<farbe>`, `-soft`, `-border`, `-foreground`) und Konsole (`console*`) mit Kontrastpaaren; `ValueBadge`,
+  Planner-Bahnen und `CodeBlock` nutzen sie statt Tailwind-Palette und fester Farben (optisch gleich, Themes und
+  Kontrastmodus greifen). Neues Token `font.size.2xs` (`text-2xs`, 11 px, bei Dichte «komfortabel» 12 px) ersetzt
+  `text-[10px]`/`text-[11px]` in Kalender, Stundenplan, Planner, KI-Protokoll, Badges, Tabelle und `Kbd`. Keyframes
+  des Fortschrittsbalkens in `tokens.css`. Test `tests/nur-tokens.test.ts` prüft alle Bausteine.
 - Testseite: Beispiele mit Beschriftung zeigen diese jetzt sichtbar über der Fläche; die Beispiele «So» / «Nicht so»
   der Guideline tragen ihr Thema in der Beschriftung (eindeutige Kennungen).
 

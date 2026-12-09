@@ -358,7 +358,7 @@ export function DataTable<T extends DataRow>({ caption, columns, rows, onRowsCha
                                         >
                                             {c.label}
                                             <Icon className={cn('size-4', rule ? 'text-foreground' : 'text-muted-foreground')} />
-                                            {level && <span className="text-[10px] text-muted-foreground tabular-nums">{level}</span>}
+                                            {level && <span className="text-2xs text-muted-foreground tabular-nums">{level}</span>}
                                         </button>
                                     </th>
                                 );

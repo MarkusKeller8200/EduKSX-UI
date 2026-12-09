@@ -52,7 +52,6 @@ export function Progress({ label, value, max = 100, showValue = true, hint, tone
                 )}
             </div>
             {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
-            <style>{'@keyframes eduksx-indeterminate{0%{left:-33%}100%{left:100%}}'}</style>
         </div>
     );
 }

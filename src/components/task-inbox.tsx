@@ -135,7 +135,7 @@ export function NotificationBell({ notifications, onMarkAllRead, onShowAll, clas
                 >
                     <BellSymbol className="size-5" />
                     {ungelesen > 0 && (
-                        <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-destructive px-1 text-center text-[10px] font-semibold leading-4 text-destructive-contrast">
+                        <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-destructive px-1 text-center text-2xs font-semibold leading-4 text-destructive-contrast">
                             {ungelesen > 99 ? '99+' : ungelesen}
                         </span>
                     )}

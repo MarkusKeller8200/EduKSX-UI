@@ -52,7 +52,7 @@ export function Typografie() {
                     ))}
                 </Example>
             </Block>
-            <Block title="Grössen (T1)" note="12 px ist die kleinste Grösse für lesbaren Text, 14 px für Bedienung, 16 px für Fliesstext.">
+            <Block title="Grössen (T1)" note="12 px ist die kleinste Grösse für lesbaren Text, 14 px für Bedienung, 16 px für Fliesstext. Ausnahme text-2xs (11 px, DS34): nur dichte Raster wie Kalender, Stundenplan, Planner, Stempel und Tastenkürzel; bei Dichte «komfortabel» 12 px.">
                 <Table head={['Token', 'Wert', 'Beispiel', 'Verwendung']} caption="Schriftgrössen">
                     {SIZES.map(([name, s]) => (
                         <tr key={name}>

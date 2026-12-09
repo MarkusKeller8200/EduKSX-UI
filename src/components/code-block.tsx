@@ -59,15 +59,15 @@ export function CodeBlock({
         }
     };
     return (
-        <figure data-slot="code-block" data-variant={variant} className={cn('overflow-hidden rounded-lg border border-border text-sm', consoleLike ? 'bg-[#0f1419] text-[#e6e1cf]' : 'bg-muted/40', className)}>
-            <figcaption className={cn('flex items-center justify-between gap-2 border-b px-3 py-1.5 text-xs', consoleLike ? 'border-white/10 text-white/70' : 'border-border bg-muted/60 text-muted-foreground')}>
+        <figure data-slot="code-block" data-variant={variant} className={cn('overflow-hidden rounded-lg border border-border text-sm', consoleLike ? 'bg-console text-console-foreground' : 'bg-muted/40', className)}>
+            <figcaption className={cn('flex items-center justify-between gap-2 border-b px-3 py-1.5 text-xs', consoleLike ? 'border-console-accent text-console-muted' : 'border-border bg-muted/60 text-muted-foreground')}>
                 <span className="truncate" translate="no">
                     {title ?? language ?? (consoleLike ? 'Konsole' : 'Code')}
                 </span>
                 <button
                     type="button"
                     onClick={() => void copy()}
-                    className={cn('inline-flex min-h-7 items-center gap-1 rounded px-1.5 focus-visible:outline-2 focus-visible:outline-ring', consoleLike ? 'hover:bg-white/10' : 'hover:bg-accent')}
+                    className={cn('inline-flex min-h-7 items-center gap-1 rounded px-1.5 focus-visible:outline-2 focus-visible:outline-ring', consoleLike ? 'hover:bg-console-accent' : 'hover:bg-accent')}
                 >
                     {copied ? <CheckSymbol className="size-3.5" /> : <CopySymbol className="size-3.5" />}
                     <span aria-live="polite">{copied ? 'Kopiert' : 'Kopieren'}</span>
@@ -85,14 +85,14 @@ export function CodeBlock({
                                 className={cn('block', kind === 'add' && 'bg-success-soft text-foreground', kind === 'del' && 'bg-destructive-soft text-destructive-foreground line-through decoration-1')}
                             >
                                 {lineNumbers && (
-                                    <span className={cn('mr-3 inline-block w-6 select-none text-right', consoleLike ? 'text-white/40' : 'text-muted-foreground')} aria-hidden="true">
+                                    <span className={cn('mr-3 inline-block w-6 select-none text-right', consoleLike ? 'text-console-muted' : 'text-muted-foreground')} aria-hidden="true">
                                         {i + 1}
                                     </span>
                                 )}
                                 {kind && <span className="sr-only">{kind === 'add' ? 'neu: ' : 'entfernt: '}</span>}
                                 {prompt ? (
                                     <>
-                                        <span className="select-none text-[#7fd962]">$ </span>
+                                        <span className="select-none text-console-prompt">$ </span>
                                         {line.slice(2)}
                                     </>
                                 ) : (

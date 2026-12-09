@@ -388,7 +388,7 @@ export function Availability({ rows, from, to, highlight, caption, className }: 
             <figcaption className="mb-2 text-sm font-medium">{caption}</figcaption>
             <div className="grid grid-cols-[minmax(6rem,10rem)_1fr] items-center gap-x-3 gap-y-2 text-sm">
                 <span />
-                <div className="relative h-4 text-[11px] text-muted-foreground" aria-hidden="true">
+                <div className="relative h-4 text-2xs text-muted-foreground" aria-hidden="true">
                     {stunden.map((h) => (
                         <span key={h} className="absolute -translate-x-1/2 font-mono tabular-nums" style={{ left: pos(`${h}:00`) }}>
                             {h}
@@ -407,7 +407,7 @@ export function Availability({ rows, from, to, highlight, caption, className }: 
                                 <span
                                     key={x.start}
                                     title={`${x.start}–${x.end}${x.label ? ` ${x.label}` : ''}`}
-                                    className="absolute inset-y-0.5 overflow-hidden rounded-sm border border-border bg-muted px-1 text-[11px] leading-6 text-muted-foreground"
+                                    className="absolute inset-y-0.5 overflow-hidden rounded-sm border border-border bg-muted px-1 text-2xs leading-6 text-muted-foreground"
                                     style={{ left: pos(x.start), width: breite(x.start, x.end), backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--foreground) 12%, transparent) 4px 6px)' }}
                                 >
                                     {x.label ?? 'besetzt'}

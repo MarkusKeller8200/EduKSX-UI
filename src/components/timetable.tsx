@@ -114,11 +114,11 @@ export function Timetable({ periods, entries, view, caption, days = 5, onEntrySe
         const inhalt = (
             <>
                 <span className={cn('block font-semibold', e.cancelled && 'line-through')}>{kurz && e.short ? e.short : e.subject}</span>
-                <span className="block truncate text-[11px] opacity-90">{zusatz(e, view)}</span>
-                {e.note && <span className="block truncate text-[11px] italic">{e.note}</span>}
-                {e.cancelled && <span className="block text-[11px] font-medium">fällt aus</span>}
+                <span className="block truncate text-2xs opacity-90">{zusatz(e, view)}</span>
+                {e.note && <span className="block truncate text-2xs italic">{e.note}</span>}
+                {e.cancelled && <span className="block text-2xs font-medium">fällt aus</span>}
                 {imKonflikt.has(e.id) && (
-                    <span className="mt-0.5 flex items-center gap-1 text-[11px] font-medium">
+                    <span className="mt-0.5 flex items-center gap-1 text-2xs font-medium">
                         <WarningSymbol className="size-3" /> Konflikt
                     </span>
                 )}
@@ -182,7 +182,7 @@ export function Timetable({ periods, entries, view, caption, days = 5, onEntrySe
                                 <tr key={p.nr} className="border-t border-border">
                                     <th scope="row" className="px-2 py-1.5 text-left align-top font-medium">
                                         {p.nr}.
-                                        <span className="block font-mono text-[11px] font-normal tabular-nums text-muted-foreground">
+                                        <span className="block font-mono text-2xs font-normal tabular-nums text-muted-foreground">
                                             {p.start}–{p.end}
                                         </span>
                                     </th>

@@ -57,7 +57,7 @@ export function StageBadge({ stage = 'beta', build, className }: { stage?: Relea
             data-slot="stage-badge"
             data-stage={stage}
             title={build ? `${label}, Build ${build}` : label}
-            className={cn('inline-flex h-5 shrink-0 items-center rounded-md border border-warning bg-warning-soft px-1.5 text-[11px] font-semibold uppercase tracking-wide text-foreground', className)}
+            className={cn('inline-flex h-5 shrink-0 items-center rounded-md border border-warning bg-warning-soft px-1.5 text-2xs font-semibold uppercase tracking-wide text-foreground', className)}
         >
             {label}
             {build && <span className="sr-only">, Build {build}</span>}
@@ -69,19 +69,20 @@ export function StageBadge({ stage = 'beta', build, className }: { stage?: Relea
 export const VALUE_COLORS = ['brand', 'slate', 'sky', 'cyan', 'teal', 'emerald', 'amber', 'orange', 'rose', 'violet', 'indigo'] as const;
 export type ValueColor = (typeof VALUE_COLORS)[number];
 
-/* Klassen ausgeschrieben, damit Tailwind sie findet. */
+/* Klassen ausgeschrieben, damit Tailwind sie findet. Farben nur über Tokens value-* (#193): hell, dunkel, Themes und
+   Kontrastmodus greifen zentral aus tokens.css. */
 export const VALUE_COLOR_CLASSES: Record<ValueColor, { badge: string; dot: string }> = {
     brand: { badge: 'border-primary/30 bg-info-soft text-foreground', dot: 'bg-primary' },
-    slate: { badge: 'border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200', dot: 'bg-slate-400' },
-    sky: { badge: 'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-200', dot: 'bg-sky-500' },
-    cyan: { badge: 'border-cyan-200 bg-cyan-50 text-cyan-800 dark:border-cyan-900 dark:bg-cyan-950 dark:text-cyan-200', dot: 'bg-cyan-500' },
-    teal: { badge: 'border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-900 dark:bg-teal-950 dark:text-teal-200', dot: 'bg-teal-500' },
-    emerald: { badge: 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200', dot: 'bg-emerald-500' },
-    amber: { badge: 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200', dot: 'bg-amber-500' },
-    orange: { badge: 'border-orange-200 bg-orange-50 text-orange-800 dark:border-orange-900 dark:bg-orange-950 dark:text-orange-200', dot: 'bg-orange-500' },
-    rose: { badge: 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950 dark:text-rose-200', dot: 'bg-rose-500' },
-    violet: { badge: 'border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-900 dark:bg-violet-950 dark:text-violet-200', dot: 'bg-violet-500' },
-    indigo: { badge: 'border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-200', dot: 'bg-indigo-500' },
+    slate: { badge: 'border-value-slate-border bg-value-slate-soft text-value-slate-foreground', dot: 'bg-value-slate' },
+    sky: { badge: 'border-value-sky-border bg-value-sky-soft text-value-sky-foreground', dot: 'bg-value-sky' },
+    cyan: { badge: 'border-value-cyan-border bg-value-cyan-soft text-value-cyan-foreground', dot: 'bg-value-cyan' },
+    teal: { badge: 'border-value-teal-border bg-value-teal-soft text-value-teal-foreground', dot: 'bg-value-teal' },
+    emerald: { badge: 'border-value-emerald-border bg-value-emerald-soft text-value-emerald-foreground', dot: 'bg-value-emerald' },
+    amber: { badge: 'border-value-amber-border bg-value-amber-soft text-value-amber-foreground', dot: 'bg-value-amber' },
+    orange: { badge: 'border-value-orange-border bg-value-orange-soft text-value-orange-foreground', dot: 'bg-value-orange' },
+    rose: { badge: 'border-value-rose-border bg-value-rose-soft text-value-rose-foreground', dot: 'bg-value-rose' },
+    violet: { badge: 'border-value-violet-border bg-value-violet-soft text-value-violet-foreground', dot: 'bg-value-violet' },
+    indigo: { badge: 'border-value-indigo-border bg-value-indigo-soft text-value-indigo-foreground', dot: 'bg-value-indigo' },
 };
 
 export function ValueBadge({ color = 'slate', dot = false, children, className }: { color?: ValueColor; dot?: boolean; children: ReactNode; className?: string }) {
@@ -122,7 +123,7 @@ export function CountBadge({ count, max = 99, label, className }: { count: numbe
         <span
             data-slot="count-badge"
             aria-label={`${count} ${label}`}
-            className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold tabular-nums text-primary-foreground', count <= 0 && 'bg-muted text-muted-foreground', className)}
+            className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-2xs font-semibold tabular-nums text-primary-foreground', count <= 0 && 'bg-muted text-muted-foreground', className)}
         >
             {countText(count, max)}
         </span>
@@ -138,7 +139,7 @@ export function initials(name: string): string {
     return (first + last).toLocaleUpperCase('de-CH');
 }
 
-const AVATAR_SIZE = { sm: 'size-6 text-[10px]', default: 'size-8 text-xs', lg: 'size-10 text-sm' } as const;
+const AVATAR_SIZE = { sm: 'size-6 text-2xs', default: 'size-8 text-xs', lg: 'size-10 text-sm' } as const;
 
 export function Avatar({ name, src, size = 'default', className }: { name: string; src?: string; size?: keyof typeof AVATAR_SIZE; className?: string }) {
     const [failed, setFailed] = useState(false);

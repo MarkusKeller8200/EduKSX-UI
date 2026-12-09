@@ -9,6 +9,8 @@ const GROUPS: { title: string; match: (n: string) => boolean }[] = [
     { title: 'Seitenleiste', match: (n) => n.startsWith('sidebar') },
     { title: 'Diagramme', match: (n) => n.startsWith('chart-') },
     { title: 'Glossar-Begriffe', match: (n) => n.startsWith('term-') },
+    { title: 'Auswahlwerte (ValueBadge, Planner-Bahnen)', match: (n) => n.startsWith('value-') },
+    { title: 'Konsole (Codeblock)', match: (n) => n.startsWith('console') },
 ];
 
 export function Farben() {
