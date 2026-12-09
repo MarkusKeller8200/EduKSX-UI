@@ -2,6 +2,7 @@ import { EduksxIcon, EDUKSX_ICON_NAMES } from '../../../src/components/eduksx-ic
 import { eduksxIcons, type EduksxIconName } from '../../../src/components/eduksx-icons.data';
 import { EDUKSX_ICON_BUNDLES, EDUKSX_ICON_VORRAT, bundlesOfIcon } from '../../../src/components/eduksx-icon-bundles';
 import { Block, Code, Example } from '../ui';
+import { LucideVerwendung } from './lucide-verwendung';
 
 // Die ausgelieferten Dateien aus icons/ (nicht nachgezeichnet), damit Datei und Baustein verglichen werden können.
 const FILES = import.meta.glob('../../../icons/svg/*.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -106,6 +107,7 @@ export function Icons() {
                     </li>
                 </ul>
             </Block>
+            <LucideVerwendung />
             <Block title="Dateien im Paket" note={<>Wie ausgeliefert unter <Code>@eduksx/ui/icons/</Code>: farbig, Kachel hell, Kachel dunkel (SVG) und PNG 192.</>}>
                 <div className="overflow-x-auto rounded-lg border border-border bg-card p-4" tabIndex={0} role="region" aria-label="Icon-Dateien">
                     <ul className="grid min-w-max grid-cols-[repeat(4,auto)] items-center gap-x-6 gap-y-3 text-xs sm:grid-cols-[repeat(8,auto)]">

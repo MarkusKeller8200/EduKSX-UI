@@ -8,6 +8,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Lucide über `@eduksx/ui`** (#195, DS35, KONZEPT-MARKE §6.2): `lucide-react` ist jetzt Abhängigkeit des Pakets,
+  neuer Einstieg `@eduksx/ui/lucide` reicht alle Symbole weiter. Module importieren Bediensymbole nur noch von dort.
+  `scripts/verwendung.mjs` erfasst je Modul die genutzten Symbole und direkte Importe aus `lucide-react`
+  (`site/src/lucide-verwendung.json`, Workflow «Verwendet in»); Testseite › Icons zeigt sie je Modul.
 - **Baustein-Kennung für KI** (#191, DS33, KONZEPT-BAUSTEINE §6.9): Jede Seite der Testseite zeigt ihre Kennung
   `EDX-UI:<seite>`, jedes beschriftete Beispiel `EDX-UI:<seite>/<beispiel>`. «Für KI kopieren» (Seitenkopf und je
   Beispiel) kopiert eine fertige Anweisung für die KI eines Modul-Projekts: Paket, Import, Muster, Konzept-Abschnitt,

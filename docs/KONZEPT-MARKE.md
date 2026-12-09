@@ -323,8 +323,16 @@ Instanz (M3); das Logo ist für fixe Logo-Felder (z. B. Anmeldeseite, Fremdsyste
 Für Bedienung, Menü und Zustände – nicht für Modul-Icons – gilt:
 
 - **Bibliothek: Lucide** (`lucide-react`, Lizenz ISC; Copyright- und Erlaubnishinweis mitliefern). Keine zweite
-  Symbolbibliothek daneben. Strich und Raster passen zum EduKSX-Set (24er-Raster, runde Enden). Lucide ist eine
-  Abhängigkeit des Moduls, nicht von `@eduksx/ui`.
+  Symbolbibliothek daneben. Strich und Raster passen zum EduKSX-Set (24er-Raster, runde Enden).
+- **Bezug nur über `@eduksx/ui`** (BESCHLOSSEN 09.12.2026, DS35, #195): `lucide-react` ist Abhängigkeit von
+  `@eduksx/ui`, damit alle Module dieselbe Version nutzen. Module importieren Bediensymbole aus
+  `@eduksx/ui/lucide` (`import { Sun } from '@eduksx/ui/lucide'`), **nicht direkt aus `lucide-react`**, und führen
+  `lucide-react` nicht mehr als eigene Abhängigkeit. Ersetzt die frühere Regel «Lucide ist Abhängigkeit des Moduls».
+- **Nutzung wird automatisch erfasst, nicht gemeldet:** Das Skript «Verwendet in» (`scripts/verwendung.mjs`,
+  wöchentlich, Module aus `scripts/verwendung-module.json`) liest die Importe der Module und schreibt je Modul die
+  Symbole mit Fundstellen nach `site/src/lucide-verwendung.json`. Die Testseite › Icons zeigt sie je Modul wie die
+  Icon-Bundles (§6.3); direkte Importe aus `lucide-react` stehen dort als «noch umstellen», ältere Lucide-Namen als
+  «alter Name». Ein neues Modul wird in `scripts/verwendung-module.json` eingetragen.
 - **Grösse:** in Knöpfen und Menüs 16 px (`h-4 w-4`), in Kopfzeile und Modulwechsel die EduKSX-Icons mit 20–24 px.
 - **Symbol-Knöpfe** (nur Symbol, ohne sichtbaren Text) haben immer: `aria-label` mit der Aktion, einen **Tooltip** mit
   demselben Text, bei Umschaltern `aria-pressed` bzw. in Gruppen `role="group"` mit Gruppenname. Das Symbol selbst

@@ -16,11 +16,12 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 
 ### Im Programm bzw. auf dem Server enthalten
 
-| Komponente                                          | Verwendung                                                                                                                             | Lizenz | Vermarkten |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---------- |
-| [React](https://react.dev)                          | Grundlage der Bausteine (peerDependency, vom Modul installiert)                                                                        | MIT    | ❔ offen   |
-| [React DOM](https://react.dev)                      | Darstellung im Browser (peerDependency)                                                                                                | MIT    | ❔ offen   |
+| Komponente                                          | Verwendung                                                                                                                                                     | Lizenz | Vermarkten |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---------- |
+| [React](https://react.dev)                          | Grundlage der Bausteine (peerDependency, vom Modul installiert)                                                                                                | MIT    | ❔ offen   |
+| [React DOM](https://react.dev)                      | Darstellung im Browser (peerDependency)                                                                                                                        | MIT    | ❔ offen   |
 | [Lucide (kopierte Symbolpfade)](https://lucide.dev) | Bediensymbole der Bausteine (Schliessen, Pfeile, Hinweis, Erfolg, Warnung, Fehler, Laden, Kalender, KI-Funken u. a.) in src/components/symbols.tsx, ohne Paket | ISC    | ❔ offen   |
+| [Lucide (lucide-react)](https://lucide.dev)         | Bediensymbole für alle Module, weitergereicht über @eduksx/ui/lucide (DS35, KONZEPT-MARKE 6.2); Abhängigkeit des Pakets, auch auf der Testseite                | ISC    | ❔ offen   |
 
 ### Bau, Tests und Entwicklung (nicht ausgeliefert)
 
@@ -37,7 +38,6 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 | [@testing-library/jest-dom](https://testing-library.com)                                                       | Prüfungen im DOM                                                                                      | MIT        | ❔ offen   |
 | [@types/react, @types/react-dom](https://github.com/DefinitelyTyped/DefinitelyTyped)                           | Typen für React                                                                                       | MIT        | ❔ offen   |
 | [Tailwind CSS 4 (tailwindcss, @tailwindcss/vite)](https://tailwindcss.com)                                     | CSS der Testseite (site/), damit die Bausteine wie in den Modulen aussehen; nicht im Paket            | MIT        | ❔ offen   |
-| [Lucide (lucide-react)](https://lucide.dev)                                                                    | Bediensymbole der Testseite (KONZEPT-MARKE 6.2); nicht im Paket                                       | ISC        | ❔ offen   |
 | [Inter Variable (über @fontsource-variable/inter 5.3.0)](https://rsms.me/inter/)                               | Schrift der Testseite, selbst gehostet unter site/public/fonts/ (M6); nicht im Paket                  | OFL-1.1    | ❔ offen   |
 | [JetBrains Mono Variable (über @fontsource-variable/jetbrains-mono 5.3.0)](https://www.jetbrains.com/lp/mono/) | Schrift für Code und IDs der Testseite, selbst gehostet unter site/public/fonts/ (M6); nicht im Paket | OFL-1.1    | ❔ offen   |
 | [Playwright](https://playwright.dev)                                                                           | GUI-Tester (#82): Prüf-Browser Chromium, nur lokal bzw. DEV; nicht im Paket                           | Apache-2.0 | ❔ offen   |
@@ -56,6 +56,6 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 | [CI-Manual MarKusSXCH v1.0](https://github.com/MarkusKeller8200/markussxch) | Wortmarke, Markenfarben, Komponentenkontrakt | Eigentum Markus Keller | ❔ offen   |
 | [Design Tokens Format (W3C DTCG)](https://www.designtokens.org)             | Format von tokens/tokens.json                | W3C Community Group    | ❔ offen   |
 
-**Noch zu klären (Vermarkten):** React, React DOM, Lucide (kopierte Symbolpfade), TypeScript, Vite, @vitejs/plugin-react, axe-core, Vitest, jsdom, @testing-library/react, @testing-library/user-event, @testing-library/jest-dom, @types/react, @types/react-dom, Tailwind CSS 4 (tailwindcss, @tailwindcss/vite), Lucide (lucide-react), Inter Variable (über @fontsource-variable/inter 5.3.0), JetBrains Mono Variable (über @fontsource-variable/jetbrains-mono 5.3.0), GitHub Pages mit actions/configure-pages, upload-pages-artifact, deploy-pages, CI-Manual MarKusSXCH v1.0, Design Tokens Format (W3C DTCG), Playwright, Playwright Docker-Abbild
+**Noch zu klären (Vermarkten):** React, React DOM, Lucide (kopierte Symbolpfade), Lucide (lucide-react), TypeScript, Vite, @vitejs/plugin-react, axe-core, Vitest, jsdom, @testing-library/react, @testing-library/user-event, @testing-library/jest-dom, @types/react, @types/react-dom, Tailwind CSS 4 (tailwindcss, @tailwindcss/vite), Inter Variable (über @fontsource-variable/inter 5.3.0), JetBrains Mono Variable (über @fontsource-variable/jetbrains-mono 5.3.0), GitHub Pages mit actions/configure-pages, upload-pages-artifact, deploy-pages, CI-Manual MarKusSXCH v1.0, Design Tokens Format (W3C DTCG), Playwright, Playwright Docker-Abbild
 
 <!-- /third-party:liste -->

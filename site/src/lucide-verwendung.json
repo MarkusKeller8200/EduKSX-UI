@@ -1,0 +1,504 @@
+{
+  "Glossary": {
+    "ArchiveRestore": [
+      {
+        "seite": "resources/js/components/restore-panel.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ArrowDown": [
+      {
+        "seite": "resources/js/components/data-grid.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ArrowUp": [
+      {
+        "seite": "resources/js/components/data-grid.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ArrowUpDown": [
+      {
+        "seite": "resources/js/components/data-grid.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "BarChart3": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "BookOpen": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "BookOpenText": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Check": [
+      {
+        "seite": "resources/js/components/ui/checkbox.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/ui/dropdown-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ChevronDown": [
+      {
+        "seite": "resources/js/components/export-menu.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/ui/native-select.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/view-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ChevronRight": [
+      {
+        "seite": "resources/js/components/data-grid.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/ui/dropdown-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ChevronUp": [
+      {
+        "seite": "resources/js/components/site-footer.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Circle": [
+      {
+        "seite": "resources/js/components/ui/dropdown-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ClipboardCheck": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/pages/admin/curation.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Code2": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "Copy": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "Database": [
+      {
+        "seite": "resources/js/components/dump-panel.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Download": [
+      {
+        "seite": "resources/js/components/dump-panel.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/er-diagram.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/export-menu.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/install-app.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ExternalLink": [
+      {
+        "seite": "resources/js/components/tags.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/term-card.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Eye": [
+      {
+        "seite": "resources/js/pages/admin/proposals.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "FileCode2": [
+      {
+        "seite": "resources/js/components/export-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "FileDown": [
+      {
+        "seite": "resources/js/components/glossary-pdf-dialog.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "FileSearch": [
+      {
+        "seite": "resources/js/pages/admin/curation.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "FileSpreadsheet": [
+      {
+        "seite": "resources/js/components/export-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "FileText": [
+      {
+        "seite": "resources/js/components/er-diagram.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/export-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "FileUp": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "Filter": [
+      {
+        "seite": "resources/js/pages/home.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Flag": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "Globe": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "HardDriveDownload": [
+      {
+        "seite": "resources/js/components/restore-panel.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "History": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "KeyRound": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/pages/admin/service-accounts.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "LayoutDashboard": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "LayoutGrid": [
+      {
+        "seite": "resources/js/pages/home.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "LifeBuoy": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Link2": [
+      {
+        "seite": "resources/js/components/term-card.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "List": [
+      {
+        "seite": "resources/js/pages/home.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "LockKeyhole": [
+      {
+        "seite": "resources/js/components/dump-panel.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "LogIn": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/site-header.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "LogOut": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/site-header.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Maximize": [
+      {
+        "seite": "resources/js/components/er-diagram.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Maximize2": [
+      {
+        "seite": "resources/js/components/term-card.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Menu": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "MessageSquarePlus": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "Minimize": [
+      {
+        "seite": "resources/js/components/er-diagram.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Minus": [
+      {
+        "seite": "resources/js/components/er-diagram.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Pencil": [
+      {
+        "seite": "resources/js/pages/admin/lists.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/pages/admin/source-check.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/pages/admin/terms.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/pages/admin/users.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Plus": [
+      {
+        "seite": "resources/js/components/er-diagram.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "RotateCcw": [
+      {
+        "seite": "resources/js/components/label-filter.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/view-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Scan": [
+      {
+        "seite": "resources/js/components/er-diagram.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ScanText": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "SearchX": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/pages/admin/curation.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Server": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "Settings": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "Share": [
+      {
+        "seite": "resources/js/components/install-app.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Sheet": [
+      {
+        "seite": "resources/js/components/export-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "ShieldCheck": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "SlidersHorizontal": [
+      {
+        "seite": "resources/js/components/view-menu.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Sparkles": [
+      {
+        "seite": "resources/js/components/update-notice.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/pages/admin/curation.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Table2": [
+      {
+        "seite": "resources/js/pages/home.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Tags": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "Trash2": [
+      {
+        "seite": "resources/js/components/restore-panel.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/pages/admin/lists.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "UserRound": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/site-header.tsx",
+        "weg": "direkt"
+      }
+    ],
+    "Users": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "direkt"
+      }
+    ],
+    "X": [
+      {
+        "seite": "resources/js/components/install-app.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/components/ui/dialog.tsx",
+        "weg": "direkt"
+      },
+      {
+        "seite": "resources/js/pages/term.tsx",
+        "weg": "direkt"
+      }
+    ]
+  }
+}
