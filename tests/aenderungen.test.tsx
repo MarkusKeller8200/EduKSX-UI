@@ -84,7 +84,8 @@ describe('Änderungen für Module', () => {
         window.location.hash = '#/aenderungen';
         render(<App />);
         const neueste = ABSCHNITTE.find((a) => a.eintraege.length > 0)!;
-        expect(await screen.findByRole('heading', { name: new RegExp(`^${neueste.version === UNVEROEFFENTLICHT ? 'Unveröffentlicht' : neueste.version.replace(/\./g, '\\.')}`) })).toBeInTheDocument();
+        const titel = neueste.version === UNVEROEFFENTLICHT ? 'Unveröffentlicht' : neueste.version;
+        expect(await screen.findByRole('heading', { name: (n) => n.startsWith(titel) })).toBeInTheDocument();
         await userEvent.click(screen.getByRole('switch', { name: 'Nur «Übernahme nötig»' }));
         const keine = ABSCHNITTE.every((a) => a.eintraege.every((e) => !e.uebernahme));
         if (keine) expect(screen.getByText('Keine Einträge.')).toBeInTheDocument();
