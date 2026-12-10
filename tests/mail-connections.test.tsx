@@ -23,6 +23,17 @@ describe('createCoreMailClient', () => {
         expect((init?.headers as Record<string, string>).Accept).toBe('application/json');
     });
 
+    it('ruft Übersicht und Anlegen ohne Schrägstrich am Ende auf (#189: 301 machte aus POST ein GET)', async () => {
+        const fetchMock = vi.fn(async (_url: RequestInfo | URL, _init?: RequestInit) => antwort(200, { id: 'a' }));
+        const client = createCoreMailClient('/admin/mail-connections/', { fetch: fetchMock as typeof fetch });
+        await client.overview();
+        await client.create({ name: 'X', provider: 'smtp', from_address: 'a@schule.example' });
+        expect(fetchMock.mock.calls.map(([u, i]) => `${i?.method} ${String(u)}`)).toEqual([
+            'GET /admin/mail-connections',
+            'POST /admin/mail-connections',
+        ]);
+    });
+
     it('macht aus problem+json einen MailProblem mit Feldfehlern', async () => {
         const fetchMock = vi.fn(async () =>
             antwort(422, { title: 'Ungültig', detail: 'Die Angaben sind ungültig.', code: 'validation_failed', errors: { from_address: ['Absender ist erforderlich.'] } }, 'application/problem+json'),
@@ -120,6 +131,31 @@ describe('MailConnections', () => {
         const frage = await screen.findByRole('alertdialog');
         await user.click(within(frage).getByRole('button', { name: 'Löschen' }));
         await waitFor(() => expect(screen.queryByText('Microsoft 365 Verwaltung')).not.toBeInTheDocument());
+    });
+
+    it('Text ohne Standard-Verbindung je nach fallback bzw. eigenem Text (#189)', async () => {
+        const leer = () => ({ ...createDemoMailClient([]), overview: async () => ({ locked: false, configured: false, default: null, connections: [], presets: {} }) });
+        const { unmount } = render(<MailConnections client={leer()} />);
+        expect(await screen.findByText(/Bis dahin werden keine E-Mails verschickt/)).toBeInTheDocument();
+        unmount();
+        const zwei = render(<MailConnections client={leer()} fallback="server" />);
+        expect(await screen.findByText(/über die Einstellung des Servers \(MAIL_\*\) versendet/)).toBeInTheDocument();
+        zwei.unmount();
+        render(<MailConnections client={leer()} fallback="server" notConfiguredText="Eigener Hinweis des Moduls." />);
+        expect(await screen.findByText('Eigener Hinweis des Moduls.')).toBeInTheDocument();
+    });
+
+    it('meldet erfolgreiche Änderungen mit onChange und die Ladeanzeige als Live-Region (#189)', async () => {
+        const user = userEvent.setup();
+        const onChange = vi.fn();
+        render(<MailConnections client={createDemoMailClient()} onChange={onChange} />);
+        expect(screen.getByRole('status')).toHaveTextContent('Verbindungen werden geladen');
+        await user.click(await screen.findByRole('button', { name: 'Microsoft 365 Verwaltung zum Standard machen' }));
+        await waitFor(() => expect(onChange).toHaveBeenCalledTimes(1));
+        expect(onChange.mock.calls[0]![0]).toMatchObject({ default: expect.any(String), connections: expect.any(Array) });
+        await user.click(screen.getByRole('button', { name: 'Schulhaus Beispiel löschen' }));
+        await user.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Löschen' }));
+        await waitFor(() => expect(onChange).toHaveBeenCalledTimes(2));
     });
 
     it('sperrt die Verwaltung, wenn der Versand über die Umgebung eingestellt ist', async () => {
