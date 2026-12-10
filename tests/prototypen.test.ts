@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 // @ts-expect-error – ohne @types/node
 import { join } from 'node:path';
 // @ts-expect-error – .mjs ohne Typen
-import { ablageOeffnen, ausgangslage, erhoehen, statusWechseln, ueberarbeitungAbhaken, versionAnlegen, wunschErfassen } from '../gui-tester/lib/prototypen.mjs';
+import { ablageOeffnen, artPruefen, ausgangslage, standName, statusWechseln, ueberarbeitungAbhaken, versionAnlegen, wunschErfassen } from '../gui-tester/lib/prototypen.mjs';
 import START from '../site/src/stand.json';
 
 type Rec = {
@@ -19,11 +19,13 @@ type Rec = {
 const P = { person: 'Test Person', datum: '07.12.2026' };
 
 describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
-    it('SemVer je Baustein', () => {
-        expect(erhoehen('1.2.3', 'korrektur')).toBe('1.2.4');
-        expect(erhoehen('1.2.3', 'erweiterung')).toBe('1.3.0');
-        expect(erhoehen('1.2.3', 'neu')).toBe('2.0.0');
-        expect(() => erhoehen('1.2.3', 'x')).toThrow();
+    it('keine Versionsnummer je Baustein, Art der Änderung', () => {
+        // DS36: keine Versionsnummer je Baustein, nur die Art der Änderung
+        expect(artPruefen('korrektur')).toBe('korrektur');
+        expect(artPruefen('neu')).toBe('uebernahme');
+        expect(() => artPruefen('x')).toThrow();
+        expect(standName({ verlauf: [{ datum: '09.12.2026' }] })).toBe('Stand vom 09.12.2026');
+        expect(standName({ verlauf: [] })).toBe('Ausgangslage');
     });
 
     it('Ablauf Entwicklung → Prüfung → zurück → Prüfung → Freigegeben, mit Verlauf', () => {
@@ -37,7 +39,7 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
         expect(r.versionen[0].status).toBe('freigegeben');
         expect(r.versionen[0].verlauf.map((s) => s.status)).toEqual(['pruefung', 'entwicklung', 'pruefung', 'freigegeben']);
         expect(r.versionen[0].verlauf[1]).toMatchObject({ bemerkung: 'Fokus fehlt', person: 'Test Person' });
-        expect(r.ueberarbeiten).toEqual([{ modul: 'Glossary', seite: 'pages/home.tsx', version: '1.0.0', erledigt: false }]);
+        expect(r.ueberarbeiten).toEqual([{ modul: 'Glossary', seite: 'pages/home.tsx', version: 'stand-1', erledigt: false }]);
     });
 
     it('höchstens eine offene Version; Wünsche fliessen in die neue Version', () => {
@@ -48,8 +50,8 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
         r = wunschErfassen(r, { ...P, text: 'Anderes', id: 'w2' });
         expect(() => versionAnlegen(r, { ...P, art: 'erweiterung', aenderungen: ' ' })).toThrow(/Beschreibung/);
         r = versionAnlegen(r, { ...P, art: 'erweiterung', aenderungen: 'Grösse xs', wuensche: ['w1'] });
-        expect(r.versionen.at(-1)).toMatchObject({ version: '1.1.0', status: 'entwicklung' });
-        expect(r.wuensche.map((w) => w.version)).toEqual(['1.1.0', undefined]);
+        expect(r.versionen.at(-1)).toMatchObject({ version: 'stand-2', art: 'erweiterung', status: 'entwicklung' });
+        expect(r.wuensche.map((w) => w.version)).toEqual(['stand-2', undefined]);
         r = statusWechseln(statusWechseln(r, { ...P, aktion: 'pruefen' }), { ...P, aktion: 'freigeben' });
         expect(r.versionen.map((v) => v.status)).toEqual(['abgeloest', 'freigegeben']);
     });
@@ -71,7 +73,7 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
             const db = join(ordner, 'p.sqlite');
             const a = await ablageOeffnen(db, start);
             expect(Object.keys(a.alle()).sort()).toEqual(Object.keys(START).sort());
-            expect(a.holen('neu-baustein').versionen[0]).toMatchObject({ version: '1.0.0', status: 'entwicklung' });
+            expect(a.holen('neu-baustein').versionen[0]).toMatchObject({ version: 'stand-1', status: 'entwicklung' });
             a.speichern('button', wunschErfassen(a.holen('button'), { ...P, text: 'bleibt', id: 'w9' }));
             expect(() => a.holen('../x')).toThrow();
             a.schliessen();

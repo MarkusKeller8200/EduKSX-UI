@@ -39,6 +39,7 @@ import { BannerSeite, LadezustaendeSeite, NeueVersionSeite, PopoverSeite, ToastS
 import { AnmeldungSeite } from './sections/bausteine/anmeldung';
 import { Schriftgewichte } from './sections/schriftgewichte';
 import { GuiTester } from './sections/gui-tester';
+import { AenderungenSeite } from './sections/aenderungen';
 import { CoreMailSeite } from './sections/core/mail';
 import { MusterDetailSeite, MusterListeDetailSeite, MusterListeSeite } from './sections/muster/liste';
 import { MusterAssistentSeite, MusterFormularSeite } from './sections/muster/formular';
@@ -169,5 +170,6 @@ export const ENTRIES: Entry[] = [
     { id: 'muster-entwickler', title: 'Entwickler', group: 'Seitenmuster', status: 'entwicklung', summary: 'Schnittstelle je Modul mit Methode, Pfad, Berechtigung und Beispielen, dazu Datenmodell und Anforderungen.', concept: { path: 'docs/KONZEPT-OBERFLAECHE.md', label: 'KONZEPT-OBERFLAECHE §3.16' }, issues: [187], Page: MusterEntwicklerSeite },
     { id: 'core-mail', title: 'E-Mail-Versand (MailConnections)', group: 'Core', status: 'entwicklung', summary: 'Test-UI für EduKSX-Core: Verbindungen für den E-Mail-Versand mit SMTP, Microsoft 365 und Google Workspace, Standard, Signatur und Testmail; mit Beispieldaten oder gegen den Core-Testhost.', concept: { path: 'https://github.com/MarkusKeller8200/EduKSX-Core/issues/85', label: 'EduKSX-Core #85' }, issues: [129], Page: CoreMailSeite },
     { id: 'gui-tester', title: 'GUI-Tester', group: 'Werkzeuge', status: 'beta', summary: 'Eine Oberfläche gegen alle Regeln von EduKSX-UI prüfen und einen Bericht erstellen (nur lokal über start.ps1).', concept: { path: 'gui-tester/README.md', label: 'GUI-Tester' }, issues: [82], Page: GuiTester },
+    { id: 'aenderungen', title: 'Änderungen für Module', group: 'Werkzeuge', status: 'entwicklung', summary: 'Was sich je Version an den Bausteinen geändert hat und wo ein Modul etwas übernehmen muss, aus dem CHANGELOG.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §6.10' }, issues: [197], Page: AenderungenSeite },
     { id: 'schriftgewichte', title: 'Schriftgewichte (M7)', group: 'Prüfseiten', status: 'freigegeben', summary: 'Vergleich der Inter-Gewichte, Grundlage von Entscheid M7.', concept: { path: 'docs/KONZEPT-MARKE.md', label: 'KONZEPT-MARKE §3.4' }, issues: [], Page: Schriftgewichte },
 ];
