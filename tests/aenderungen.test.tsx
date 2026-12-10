@@ -74,14 +74,17 @@ describe('Änderungen für Module', () => {
         window.location.hash = '#/badges';
         render(<App />);
         expect((await screen.findAllByText('Geändert in')).length).toBeGreaterThan(0);
-        expect(screen.getAllByText('noch nicht veröffentlicht').length).toBeGreaterThan(0);
+        // nach «release.py set» ist «Unveröffentlicht» leer: dann steht die Version als Link da
+        const stand = geaendertIn('badges');
+        expect(screen.getAllByText(stand === UNVEROEFFENTLICHT ? 'noch nicht veröffentlicht' : stand!).length).toBeGreaterThan(0);
         expect(screen.getByText(/^Änderungen \(\d+\)/)).toBeInTheDocument();
     });
 
     it('Seite «Änderungen für Module» listet Einträge und filtert nach «Übernahme nötig»', async () => {
         window.location.hash = '#/aenderungen';
         render(<App />);
-        expect(await screen.findByRole('heading', { name: 'Unveröffentlicht' })).toBeInTheDocument();
+        const neueste = ABSCHNITTE.find((a) => a.eintraege.length > 0)!;
+        expect(await screen.findByRole('heading', { name: new RegExp(`^${neueste.version === UNVEROEFFENTLICHT ? 'Unveröffentlicht' : neueste.version.replace(/\./g, '\\.')}`) })).toBeInTheDocument();
         await userEvent.click(screen.getByRole('switch', { name: 'Nur «Übernahme nötig»' }));
         const keine = ABSCHNITTE.every((a) => a.eintraege.every((e) => !e.uebernahme));
         if (keine) expect(screen.getByText('Keine Einträge.')).toBeInTheDocument();
