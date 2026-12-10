@@ -28,6 +28,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./lucide": {
+      "types": "./dist/lucide.d.ts",
+      "import": "./dist/lucide.js"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
     "./eduksx.css": "./dist/eduksx.css",
@@ -45,6 +49,9 @@
     "check": "npm run typecheck && npm run test && npm run build && npm run site:build",
     "prepare": "npm run build"
   },
+  "dependencies": {
+    "lucide-react": "^1.85.0"
+  },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
@@ -59,7 +66,6 @@
     "@vitejs/plugin-react": "^6.3.0",
     "axe-core": "^4.14.1",
     "jsdom": "^31.0.1",
-    "lucide-react": "^1.85.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",

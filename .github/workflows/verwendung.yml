@@ -1,5 +1,6 @@
 # «Verwendet in» (#134, KONZEPT-BAUSTEINE §6.2): sucht in den Modul-Repos (scripts/verwendung-module.json) die
-# Importe aus @eduksx/ui und schlägt eine aktualisierte site/src/verwendung.json als Pull Request vor.
+# Importe aus @eduksx/ui (Bausteine) und @eduksx/ui/lucide (Lucide-Symbole, #195) und schlägt aktualisierte
+# site/src/verwendung.json und site/src/lucide-verwendung.json als Pull Request vor.
 # Kein Ändern von main ohne PR; der Merge ist der Nachweis.
 name: Verwendet in
 
@@ -40,15 +41,15 @@ jobs:
           GH_TOKEN: ${{ secrets.BLUEPRINT_ADMIN_TOKEN || github.token }}
         run: |
           set -euo pipefail
-          if git diff --quiet -- site/src/verwendung.json; then echo "Keine Änderung."; exit 0; fi
+          if git diff --quiet -- site/src/verwendung.json site/src/lucide-verwendung.json; then echo "Keine Änderung."; exit 0; fi
           branch="verwendung/$(date -u +%Y-%m-%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add site/src/verwendung.json
+          git add site/src/verwendung.json site/src/lucide-verwendung.json
           git commit -m "Verwendet in: Stand der Module aktualisieren" -m "Refs #134"
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
           if [ "$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${branch}&state=open" --jq length)" = "0" ]; then
             gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Verwendet in: Stand der Module" -f head="$branch" -f base=main \
-              -f body="Automatisch: Importe aus @eduksx/ui in den Modulen (scripts/verwendung-module.json). Refs #134"
+              -f body="Automatisch: Importe aus @eduksx/ui und @eduksx/ui/lucide in den Modulen (scripts/verwendung-module.json). Refs #134"
           fi

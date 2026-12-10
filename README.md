@@ -19,6 +19,7 @@ vor (WCAG 2.1 AA, eCH-0059).
 | Kontrastprüfung | `contrastRatio()`, `checkTheme()`, `KNOWN_TOKENS` – auch für die Aktivierung von Themes |
 | Wortmarke | `<BrandWordmark suffix="Glossary" />` nach CI-Komponentenkontrakt |
 | Icons | `<EduksxIcon name="glossary" variant="color\|mono\|tile" />`; Dateien (SVG, PNG) unter `@eduksx/ui/icons/…`, siehe `icons/README.md` |
+| Bediensymbole (Lucide) | `import { Sun } from '@eduksx/ui/lucide'` – `lucide-react` kommt mit dem Paket, Module importieren nicht direkt (DS35, KONZEPT-MARKE §6.2); Nutzung je Modul erfasst `scripts/verwendung.mjs` |
 | Kopfzeile mit Modulwechsel | `<AppHeader product="Glossary" modules={…} currentModule="glossary" />` (Plattform S7) |
 | Fusszeile | `<AppFooter version="0.17.1" versionHref="/versionen" privacyHref="/datenschutz" sourceUrl="…" />` mit Pflichtlinks in fester Reihenfolge, Signatur und Handy-Ansicht (`docs/GUIDELINE.md` §4.1, #123) |
 | Verlauf | `<HistoryList entries={…} fieldLabels={…} />` für `data_changes` (DB-Standard A7) |

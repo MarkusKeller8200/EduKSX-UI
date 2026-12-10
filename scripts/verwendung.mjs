@@ -4,6 +4,10 @@
  * `@eduksx/ui` importieren, und schreibt je Baustein die Liste der Seiten nach `site/src/verwendung.json`.
  * Nach einer Freigabe wird daraus die Liste «zu überarbeiten» (gui-tester/lib/prototypen.mjs).
  *
+ * Lucide-Bediensymbole (#195, DS35, KONZEPT-MARKE §6.2): erfasst zusätzlich je Modul, welche Symbole aus
+ * `@eduksx/ui/lucide` (Weg «ui») oder noch direkt aus `lucide-react` (Weg «direkt», umzustellen) importiert werden,
+ * und schreibt sie nach `site/src/lucide-verwendung.json`. Module melden nichts von Hand.
+ *
  *   node scripts/verwendung.mjs Glossary=../EduKSX-Glossary Registry=../EduKSX-Registry
  *
  * Ohne Angaben gelten die Module aus `scripts/verwendung-module.json`, erwartet als Geschwister-Ordner des Repos.
@@ -107,6 +111,55 @@ export function importeFinden(code) {
     return [...namen];
 }
 
+/** Namen, die Lucide neben dem Symbol selbst exportiert (Hilfsmittel, keine Symbole). */
+const LUCIDE_KEIN_SYMBOL = new Set(['Icon', 'LucideIcon', 'LucideProps', 'IconNode', 'createLucideIcon', 'icons', 'LucideProvider', 'DynamicIcon']);
+
+/** Lucide-Symbolnamen vereinheitlichen: `SunIcon` und `LucideSun` sind dasselbe Symbol wie `Sun`. */
+export function lucideName(n) {
+    if (LUCIDE_KEIN_SYMBOL.has(n)) return null;
+    return n.replace(/^Lucide(?=[A-Z0-9])/, '').replace(/(?<=.)Icon$/, '');
+}
+
+/**
+ * Lucide-Symbole, die eine Datei importiert (ohne `import type`).
+ * @returns {{ ui: string[], direkt: string[] }} ui = über `@eduksx/ui/lucide`, direkt = aus `lucide-react`
+ */
+export function lucideFinden(code) {
+    const ui = new Set();
+    const direkt = new Set();
+    for (const m of code.matchAll(/import\s+(type\s+)?\{([^}]*)\}\s*from\s*['"](@eduksx\/ui\/lucide|lucide-react)['"]/g)) {
+        if (m[1]) continue;
+        const ziel = m[3] === 'lucide-react' ? direkt : ui;
+        for (const teil of m[2].split(',')) {
+            const t = teil.trim();
+            if (!t || t.startsWith('type ')) continue;
+            const n = lucideName(t.split(/\s+as\s+/)[0].trim());
+            if (n) ziel.add(n);
+        }
+    }
+    return { ui: [...ui].sort(), direkt: [...direkt].sort() };
+}
+
+/**
+ * @param module  [{ modul: 'Glossary', ordner: '/pfad/zum/repo' }]
+ * @returns { [modul]: { [symbol]: [{ seite, weg: 'ui' | 'direkt' }] } } – Module, Symbole und Seiten sortiert
+ */
+export function lucideErmitteln(module) {
+    const ergebnis = {};
+    for (const { modul, ordner } of module) {
+        const symbole = {};
+        for (const datei of dateien(ordner)) {
+            const { ui, direkt } = lucideFinden(readFileSync(datei, 'utf8'));
+            const seite = relative(ordner, datei).split(sep).join('/');
+            for (const n of ui) (symbole[n] ??= []).push({ seite, weg: 'ui' });
+            for (const n of direkt) (symbole[n] ??= []).push({ seite, weg: 'direkt' });
+        }
+        for (const n of Object.keys(symbole)) symbole[n].sort((a, b) => a.seite.localeCompare(b.seite) || a.weg.localeCompare(b.weg));
+        ergebnis[modul] = Object.fromEntries(Object.keys(symbole).sort().map((n) => [n, symbole[n]]));
+    }
+    return Object.fromEntries(Object.keys(ergebnis).sort().map((m) => [m, ergebnis[m]]));
+}
+
 const UEBERSPRINGEN = new Set(['node_modules', 'vendor', '.git', 'dist', 'build', 'public', 'storage', 'coverage']);
 
 function dateien(ordner) {
@@ -156,4 +209,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFileSync(join(REPO, 'site', 'src', 'verwendung.json'), `${JSON.stringify(ergebnis, null, 2)}\n`);
     const anzahl = Object.values(ergebnis).reduce((n, l) => n + l.length, 0);
     console.log(`Verwendet in: ${anzahl} Seiten in ${module.length} Modulen, ${Object.keys(ergebnis).length} Bausteine → site/src/verwendung.json`);
+    const lucide = lucideErmitteln(module);
+    writeFileSync(join(REPO, 'site', 'src', 'lucide-verwendung.json'), `${JSON.stringify(lucide, null, 2)}\n`);
+    for (const [modul, symbole] of Object.entries(lucide)) {
+        const direkt = Object.values(symbole).flat().filter((f) => f.weg === 'direkt').length;
+        console.log(`Lucide ${modul}: ${Object.keys(symbole).length} Symbole${direkt ? `, ${direkt} Importe noch direkt aus lucide-react` : ''} → site/src/lucide-verwendung.json`);
+    }
 }

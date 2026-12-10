@@ -95,7 +95,7 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
 });
 
 // @ts-expect-error – .mjs ohne Typen
-import { exporteLesen, importeFinden } from '../scripts/verwendung.mjs';
+import { exporteLesen, importeFinden, lucideFinden, lucideName } from '../scripts/verwendung.mjs';
 import INDEX from '../src/index.ts?raw';
 
 describe('Verwendet in (#134)', () => {
@@ -163,5 +163,12 @@ describe('Abgleich zu GitHub (#133)', () => {
         });
         expect(await standNachGithub(alle, { token: 't', repo: 'o/r' }, { holen })).toEqual({ status: 'unveraendert', url: 'u' });
         expect(aufrufe.some((a) => a.method !== 'GET')).toBe(false);
+    });
+
+    it('Lucide (#195): erfasst Symbole aus @eduksx/ui/lucide und direkte Importe aus lucide-react', () => {
+        const code = `import { Sun, MoonIcon as Mond, LucideX } from '@eduksx/ui/lucide';\nimport {\n    Trash2,\n    type LucideIcon,\n} from 'lucide-react';\nimport type { LucideProps } from 'lucide-react';\nimport { Button } from '@eduksx/ui';`;
+        expect(lucideFinden(code)).toEqual({ ui: ['Moon', 'Sun', 'X'], direkt: ['Trash2'] });
+        expect(lucideName('Icon')).toBeNull();
+        expect(lucideName('ArrowUpIcon')).toBe('ArrowUp');
     });
 });

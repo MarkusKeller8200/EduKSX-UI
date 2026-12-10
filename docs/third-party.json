@@ -44,6 +44,14 @@
       "url": "https://lucide.dev"
     },
     {
+      "id": "lucide-react",
+      "group": "laufzeit",
+      "name": "Lucide (lucide-react)",
+      "use": "Bediensymbole für alle Module, weitergereicht über @eduksx/ui/lucide (DS35, KONZEPT-MARKE 6.2); Abhängigkeit des Pakets, auch auf der Testseite",
+      "license": "ISC",
+      "url": "https://lucide.dev"
+    },
+    {
       "id": "typescript",
       "group": "entwicklung",
       "name": "TypeScript",
@@ -130,14 +138,6 @@
       "use": "CSS der Testseite (site/), damit die Bausteine wie in den Modulen aussehen; nicht im Paket",
       "license": "MIT",
       "url": "https://tailwindcss.com"
-    },
-    {
-      "id": "lucide-react",
-      "group": "entwicklung",
-      "name": "Lucide (lucide-react)",
-      "use": "Bediensymbole der Testseite (KONZEPT-MARKE 6.2); nicht im Paket",
-      "license": "ISC",
-      "url": "https://lucide.dev"
     },
     {
       "id": "font-inter",

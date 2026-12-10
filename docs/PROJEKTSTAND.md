@@ -89,6 +89,7 @@
 | Typografie- und Basis-Tokens (#25, #26) | im Beta-Test | 0.1.0 | KONZEPT-TOKENS |
 | Testseite `site/` mit Vorschau-Leiste, GitHub-Pages-Workflow (#15) | gemergt | 0.1.0 | TESTSEITE |
 | Grundbausteine Button, Felder, Tabelle, Dialog, Rückfrage, Hinweisbox, Tooltip (#27) | im Beta-Test | – | KONZEPT-BAUSTEINE |
+| Lucide über `@eduksx/ui/lucide`, Nutzung je Modul automatisch erfasst (#195, DS35) | im Beta-Test | – | KONZEPT-MARKE 6.2 |
 | Änderungen für Module: «Geändert in» aus dem CHANGELOG, Seite «Änderungen für Module» (#197) | im PR | – | KONZEPT-BAUSTEINE §6.10 |
 
 ## Offen bzw. geplant
@@ -99,6 +100,7 @@
 - ModuleSwitcher bei Fokusverlust (#12); Verlauf für Bildschirmleser (#13)
 - Glossary an geänderte Tokens anpassen (#16)
 - Veröffentlichung auf npmjs.com (Organisation «eduksx» anlegen)
+- Module auf `@eduksx/ui/lucide` umstellen und eigenes `lucide-react` entfernen (Glossary, Registry; #195)
 
 ## Technik
 
