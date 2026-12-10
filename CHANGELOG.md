@@ -9,6 +9,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Icon EduKSX-Healthcare** (#202): Motiv «Schild mit Herz» für das geplante Modul `healthcare` (Gesundheitsangaben,
+  Schularzt, Schulzahnarzt) in allen Varianten, Bundle `healthcare`; Set mit 30 Icons. `EDX-UI:icons`
+
 ## [0.12.0] – 2026-12-10
 
 ### Hinzugefügt
