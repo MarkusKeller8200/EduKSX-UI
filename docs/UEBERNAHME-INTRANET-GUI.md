@@ -94,6 +94,7 @@ Eigenes Hauptmenü «GUI-Prototypen» (letzter Menüpunkt, eigenes Recht zum Ben
 | Freigegeben | verbindliches Template                                       |
 
 - Versionsnummer **SemVer je Baustein:** Korrektur (x.x.+1), Erweiterung (x.+1.0), grundlegend neu (+1.0.0).
+  Bei EduKSX abgelöst durch DS36: nur die Paketversion, «geändert in» aus dem CHANGELOG (KONZEPT-BAUSTEINE §6.10).
 - Es ist immer höchstens **eine Version offen**. Die Prüfung kann mit Bemerkung an die Entwicklung zurückgehen.
 - Jeder Schritt wird mit Datum, Person und Bemerkung im Verlauf festgehalten.
 - Bis zur Freigabe einer neuen Version bleibt die zuletzt freigegebene verbindlich; ältere gelten als «abgelöst».

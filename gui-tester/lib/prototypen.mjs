@@ -13,7 +13,8 @@ import { dirname } from 'node:path';
 import { Hinweis } from './fehler.mjs';
 
 export const STATUS = ['entwicklung', 'pruefung', 'freigegeben', 'abgeloest'];
-export const ARTEN = { korrektur: 'Korrektur', erweiterung: 'Erweiterung', neu: 'grundlegend neu' };
+/** Art der Änderung → welche Stelle der Paketversion steigt (DS36, KONZEPT-BAUSTEINE §6.10). */
+export const ARTEN = { korrektur: 'Korrektur (Patch)', erweiterung: 'Erweiterung (Minor)', uebernahme: 'Übernahme nötig (Major)' };
 export const AKTIONEN = { pruefen: ['entwicklung', 'pruefung'], zurueck: ['pruefung', 'entwicklung'], freigeben: ['pruefung', 'freigegeben'] };
 
 const SCHLUESSEL = /^[a-z0-9][a-z0-9-]{0,59}$/;
@@ -36,21 +37,25 @@ function text(wert, name, { pflicht = false, max = 1000 } = {}) {
     return t;
 }
 
-/** SemVer je Baustein: Korrektur x.x.+1, Erweiterung x.+1.0, grundlegend neu +1.0.0. */
-export function erhoehen(version, art) {
-    const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(String(version));
-    if (!m) throw new Hinweis(`Ungültige Version «${version}».`);
-    const [a, b, c] = m.slice(1).map(Number);
-    if (art === 'korrektur') return `${a}.${b}.${c + 1}`;
-    if (art === 'erweiterung') return `${a}.${b + 1}.0`;
-    if (art === 'neu') return `${a + 1}.0.0`;
-    throw new Hinweis('Art der Version: Korrektur, Erweiterung oder grundlegend neu.');
+/**
+ * Keine Versionsnummer je Baustein (DS36): Ein Stand hat nur einen Schlüssel (`stand-<n>`, ältere Einträge «1.0.0»).
+ * Angezeigt wird «Stand vom <Datum>»; welche Paketversion die Änderung bringt, steht im CHANGELOG («geändert in»).
+ */
+export function artPruefen(art) {
+    const a = art === 'neu' ? 'uebernahme' : art;
+    if (!(a in ARTEN)) throw new Hinweis('Art der Änderung: Korrektur, Erweiterung oder Übernahme nötig.');
+    return a;
 }
 
-/** Ausgangslage eines Bausteins ohne Eintrag: 1.0.0 in Entwicklung (der bestehende Baustein). */
+export const naechsterStand = (r) => `stand-${r.versionen.length + 1}`;
+
+/** Anzeige eines Stands: «Stand vom TT.MM.JJJJ» (erster Schritt im Verlauf), sonst «Ausgangslage». */
+export const standName = (v) => (v.verlauf?.[0]?.datum ? `Stand vom ${v.verlauf[0].datum}` : 'Ausgangslage');
+
+/** Ausgangslage eines Bausteins ohne Eintrag: in Entwicklung (der bestehende Baustein). */
 export function ausgangslage() {
     return {
-        versionen: [{ version: '1.0.0', status: 'entwicklung', aenderungen: 'Ausgangslage: bestehender Baustein.', issues: [], verlauf: [] }],
+        versionen: [{ version: 'stand-1', status: 'entwicklung', aenderungen: 'Ausgangslage: bestehender Baustein.', issues: [], verlauf: [] }],
         wuensche: [],
         ueberarbeiten: [],
     };
@@ -66,12 +71,14 @@ export const offeneVersion = (r) => r.versionen.find((v) => v.status === 'entwic
 export function versionAnlegen(record, { art, aenderungen, wuensche = [], issues = [], person, datum = heute() }) {
     const r = vollstaendig(record);
     const offen = offeneVersion(r);
-    if (offen) throw new Hinweis(`Version ${offen.version} ist noch offen. Erst freigeben, dann eine neue Version anlegen.`);
-    const version = erhoehen(r.versionen.at(-1)?.version ?? '0.0.0', art);
+    if (offen) throw new Hinweis(`${standName(offen)} ist noch offen. Erst freigeben, dann einen neuen Stand anlegen.`);
+    const a = artPruefen(art);
+    const version = naechsterStand(r);
     const bemerkung = text(aenderungen, 'Beschreibung der Änderung', { pflicht: true });
     const ids = new Set(Array.isArray(wuensche) ? wuensche.map(String) : []);
     r.versionen.push({
         version,
+        art: a,
         status: 'entwicklung',
         aenderungen: bemerkung,
         issues: (Array.isArray(issues) ? issues : []).map(Number).filter((n) => Number.isInteger(n) && n > 0),
@@ -88,7 +95,7 @@ export function statusWechseln(record, { aktion, bemerkung, person, datum = heut
     if (!schritt) throw new Hinweis('Unbekannter Schritt.');
     const v = offeneVersion(r);
     if (!v || v.status !== schritt[0]) {
-        throw new Hinweis(v ? `Version ${v.version} ist in «${v.status === 'pruefung' ? 'Prüfung' : 'Entwicklung'}» – dieser Schritt passt nicht.` : 'Keine offene Version.');
+        throw new Hinweis(v ? `${standName(v)} ist in «${v.status === 'pruefung' ? 'Prüfung' : 'Entwicklung'}» – dieser Schritt passt nicht.` : 'Keine offene Version.');
     }
     const b = text(bemerkung, 'Bemerkung', { pflicht: aktion === 'zurueck' });
     if (aktion === 'freigeben') {

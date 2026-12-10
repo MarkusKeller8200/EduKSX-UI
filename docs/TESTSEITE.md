@@ -127,11 +127,11 @@ Bausteine sind automatisch dabei, sobald ihre Seite in `site/src/registry.ts` st
 
 ## 5b. GUI-Tester (DS13, #44)
 
-Jede Baustein-Seite hat die Reiter **Beispiele** (mit Verwendung und Prüfliste), **Versionen & Status**,
+Jede Baustein-Seite hat die Reiter **Beispiele** (mit Verwendung und Prüfliste), **Status & Verlauf**,
 **Überarbeitung** und **Wünsche** (Gerüst `BausteinSeite`, `site/src/sections/bausteine/vorlage.tsx`). Die Übersicht
 zeigt «Freigaben & Status» aller Bausteine.
 
-- **Pflege im Code:** `site/src/versionen.ts` je Baustein: Versionen (SemVer je Baustein), Status Entwicklung →
+- **Pflege im Code:** `site/src/versionen.ts` je Baustein: Stände (keine Versionsnummer je Baustein, DS36; «Geändert in» aus dem CHANGELOG), Status Entwicklung →
   Prüfung → Freigegeben (ältere «abgelöst»), Verlauf mit Datum, Person, Bemerkung, Issues; nach einer Freigabe die
   Liste «zu überarbeiten» (Modul, Seite, erledigt). Höchstens eine offene Version; bis zu ihrer Freigabe bleibt die
   zuletzt freigegebene verbindlich. Änderungen kommen per Pull Request – das ist der Nachweis, wer wann was freigab.

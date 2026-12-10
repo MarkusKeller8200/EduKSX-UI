@@ -5,7 +5,7 @@ import { ENTRIES } from '../registry';
 import { alleSeiten, MENUE, ortVon } from '../menue';
 import { berichtUrl, useLokal } from '../lokal';
 import { Block, Code, docUrl, IssueLinks, StatusBadge, Table } from '../ui';
-import { GITHUB_TEXTE, stand, standNachGithub, usePrototypen, VERSION_STATUS_LABELS } from '../versionen';
+import { GITHUB_TEXTE, stand, standName, standNachGithub, usePrototypen, VERSION_STATUS_LABELS } from '../versionen';
 
 export function Uebersicht() {
     return (
@@ -83,7 +83,7 @@ function FreigabenStatus() {
     return (
         <Block
             title="Freigaben & Status"
-            note={`GUI-Prototypen (DS13, DS25): verbindliche und offene Version, offene Überarbeitungen und Wünsche je Baustein. ${daten.schreiben ? 'Stand aus dem Speicher des Servers.' : 'Freigegebener Stand aus dem Repo.'}`}
+            note={`GUI-Prototypen (DS13, DS25, DS36): verbindlicher und offener Stand, offene Überarbeitungen und Wünsche je Baustein. ${daten.schreiben ? 'Stand aus dem Speicher des Servers.' : 'Freigegebener Stand aus dem Repo.'}`}
         >
             {daten.schreiben && (
                 <div className="flex flex-wrap items-center gap-3">
@@ -120,8 +120,8 @@ function FreigabenStatus() {
                                     {e.title}
                                 </a>
                             </td>
-                            <td className="whitespace-nowrap">{s.verbindlich ? `v${s.verbindlich.version}` : '–'}</td>
-                            <td className="whitespace-nowrap">{s.offen ? `v${s.offen.version} · ${VERSION_STATUS_LABELS[s.offen.status]}` : '–'}</td>
+                            <td className="whitespace-nowrap">{s.verbindlich ? standName(s.verbindlich) : '–'}</td>
+                            <td className="whitespace-nowrap">{s.offen ? `${standName(s.offen)} · ${VERSION_STATUS_LABELS[s.offen.status]}` : '–'}</td>
                             <td>{offen > 0 ? `${offen} offen` : 'keine'}</td>
                             <td>{wuensche > 0 ? `${wuensche} offen` : 'keine'}</td>
                         </tr>

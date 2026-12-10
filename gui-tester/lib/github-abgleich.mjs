@@ -7,6 +7,7 @@
  * Pull requests lesen/schreiben). Repo: `GUI_PROTOTYP_GITHUB_REPO` (Vorgabe MarkusKeller8200/EduKSX-UI).
  */
 import { Hinweis } from './fehler.mjs';
+import { standName } from './prototypen.mjs';
 
 export const PFAD = 'site/src/stand.json';
 export const BRANCH = 'gui-prototypen/stand';
@@ -32,7 +33,7 @@ export function zusammenfassung(alle) {
             const v = alle[k].versionen ?? [];
             const verbindlich = [...v].reverse().find((x) => x.status === 'freigegeben');
             const offen = v.find((x) => x.status === 'entwicklung' || x.status === 'pruefung');
-            return `| ${k} | ${verbindlich ? `v${verbindlich.version}` : '–'} | ${offen ? `v${offen.version} (${offen.status})` : '–'} |`;
+            return `| ${k} | ${verbindlich ? standName(verbindlich) : '–'} | ${offen ? `${standName(offen)} (${offen.status})` : '–'} |`;
         })
         .join('\n');
 }

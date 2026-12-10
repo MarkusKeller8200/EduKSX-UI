@@ -4,6 +4,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 [Semantic Versioning](https://semver.org/lang/de/) (MAJOR.MINOR.PATCH). Neue Einträge kommen laufend unter
 **Unveröffentlicht**; `python3 .github/blueprint/release.py set X.Y.Z --commit` macht daraus eine Version.
 
+Jeder Eintrag nennt die Kennung der betroffenen Bausteine (`EDX-UI:<seite>`, sonst `EDX-UI:allgemein`); muss ein Modul
+etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun ist. Daraus zeigt die Testseite «Geändert in X.Y.Z» (KONZEPT-BAUSTEINE §6.10).
+
 ## [Unveröffentlicht]
 
 ### Hinzugefügt
@@ -12,6 +15,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `EDX-UI:<seite>`, jedes beschriftete Beispiel `EDX-UI:<seite>/<beispiel>`. «Für KI kopieren» (Seitenkopf und je
   Beispiel) kopiert eine fertige Anweisung für die KI eines Modul-Projekts: Paket, Import, Muster, Konzept-Abschnitt,
   Testseite und Regeln (nichts nachbauen, Abweichung begründen, prüfen); «Anweisung ansehen» zeigt sie vorher.
+  `EDX-UI:allgemein`
+- **Änderungen für Module** (#197, DS36, KONZEPT-BAUSTEINE §6.10): Die Testseite liest diesen CHANGELOG. Der Seitenkopf
+  jedes Bausteins zeigt «Geändert in X.Y.Z» (Link zum Release) und die Liste seiner Änderungen; neue Seite Werkzeuge ›
+  «Änderungen für Module» mit Filter «Übernahme nötig». Jeder Eintrag hier nennt ab jetzt die Kennung des Bausteins
+  (`EDX-UI:<seite>`, sonst `EDX-UI:allgemein`); ein Test prüft Kennungen und SemVer bei «Übernahme nötig».
+  `EDX-UI:aenderungen`
+- **GUI-Prototypen ohne Versionsnummer je Baustein** (#197, DS36, KONZEPT-BAUSTEINE §6.3): Reiter «Status & Verlauf»
+  statt «Versionen & Status»; ein Stand heisst «Stand vom <Datum>», die Art der Änderung (Korrektur, Erweiterung,
+  Übernahme nötig) sagt, welche Stelle der Paketversion steigt; «Geändert in» aus dem CHANGELOG. `EDX-UI:allgemein`
 
 ### Geändert
 
@@ -21,8 +33,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Kontrastmodus greifen). Neues Token `font.size.2xs` (`text-2xs`, 11 px, bei Dichte «komfortabel» 12 px) ersetzt
   `text-[10px]`/`text-[11px]` in Kalender, Stundenplan, Planner, KI-Protokoll, Badges, Tabelle und `Kbd`. Keyframes
   des Fortschrittsbalkens in `tokens.css`. Test `tests/nur-tokens.test.ts` prüft alle Bausteine.
+  `EDX-UI:badges` `EDX-UI:codeblock` `EDX-UI:kalender` `EDX-UI:stundenplan` `EDX-UI:termine` `EDX-UI:zeitstrahl`
+  `EDX-UI:ki-nachvollziehbarkeit` `EDX-UI:tabelle` `EDX-UI:text` `EDX-UI:fortschritt` `EDX-UI:typografie`
 - Testseite: Beispiele mit Beschriftung zeigen diese jetzt sichtbar über der Fläche; die Beispiele «So» / «Nicht so»
-  der Guideline tragen ihr Thema in der Beschriftung (eindeutige Kennungen).
+  der Guideline tragen ihr Thema in der Beschriftung (eindeutige Kennungen). `EDX-UI:allgemein`
 
 ## [0.10.0] – 2026-12-08
 

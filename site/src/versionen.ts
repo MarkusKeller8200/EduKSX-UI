@@ -5,8 +5,8 @@ import VERWENDUNG from './verwendung.json';
 
 /**
  * GUI-Prototypen (DS13, DS25, KONZEPT-BAUSTEINE §6): Versionen, Status, Überarbeitungen und Wünsche je Baustein.
- * Status Entwicklung → Prüfung → Freigegeben, SemVer je Baustein (Korrektur x.x.+1, Erweiterung x.+1.0, grundlegend neu
- * +1.0.0), höchstens eine offene Version; bis zur nächsten Freigabe bleibt die zuletzt freigegebene verbindlich, ältere
+ * Status Entwicklung → Prüfung → Freigegeben, keine Versionsnummer je Baustein (DS36: es zählt die Paketversion, «geändert
+ * in» aus dem CHANGELOG), höchstens ein offener Stand; bis zur nächsten Freigabe bleibt die zuletzt freigegebene verbindlich, ältere
  * gelten als «abgelöst». Jeder Schritt mit Datum, Person und Bemerkung.
  *
  * Arbeitsstand: SQLite im Server der App (lokal und DEV, `/api/prototypen`, #132). Ohne Server (GitHub Pages) gilt der
@@ -22,7 +22,7 @@ export const VERSION_STATUS_LABELS: Record<VersionStatus, string> = {
 };
 
 export type Schritt = { datum: string; person: string; status: VersionStatus; bemerkung: string };
-export type Version = { version: string; status: VersionStatus; aenderungen?: string; issues: number[]; verlauf: Schritt[] };
+export type Version = { /** Schlüssel des Stands (`stand-<n>`, ältere «1.0.0»), keine Versionsnummer */ version: string; art?: string; status: VersionStatus; aenderungen?: string; issues: number[]; verlauf: Schritt[] };
 export type Wunsch = { id: string; text: string; person: string; datum: string; /** Version, in die der Wunsch eingeflossen ist */ version?: string };
 export type Ueberarbeitung = { modul: string; seite: string; version?: string; erledigt: boolean; erledigtAm?: string; erledigtVon?: string };
 export type BausteinStand = { versionen: Version[]; wuensche?: Wunsch[]; ueberarbeiten?: Ueberarbeitung[] };
@@ -40,9 +40,14 @@ export type ProtoDaten = {
 
 const STATISCH: ProtoDaten = { schreiben: false, stand: START as unknown as Record<string, BausteinStand>, verwendung: VERWENDUNG as Record<string, Verwendung[]> };
 
-/** Ausgangslage eines Bausteins ohne Eintrag: 1.0.0 in Entwicklung (der bestehende Baustein). */
+/** Anzeige eines Stands: «Stand vom TT.MM.JJJJ» (erster Schritt im Verlauf), sonst «Ausgangslage» (DS36). */
+export const standName = (v: Version) => (v.verlauf[0]?.datum ? `Stand vom ${v.verlauf[0].datum}` : 'Ausgangslage');
+
+export const ART_LABELS: Record<string, string> = { korrektur: 'Korrektur (Patch)', erweiterung: 'Erweiterung (Minor)', uebernahme: 'Übernahme nötig (Major)', neu: 'Übernahme nötig (Major)' };
+
+/** Ausgangslage eines Bausteins ohne Eintrag: in Entwicklung (der bestehende Baustein). */
 export const AUSGANGSLAGE: BausteinStand = {
-    versionen: [{ version: '1.0.0', status: 'entwicklung', aenderungen: 'Ausgangslage: bestehender Baustein.', issues: [], verlauf: [] }],
+    versionen: [{ version: 'stand-1', status: 'entwicklung', aenderungen: 'Ausgangslage: bestehender Baustein.', issues: [], verlauf: [] }],
 };
 
 /** Verbindliche Version (zuletzt freigegeben), offene Version (Entwicklung oder Prüfung), Listen. */
@@ -115,4 +120,10 @@ export function usePrototypen() {
 export function _zuruecksetzen() {
     aktuell = STATISCH;
     geladen = false;
+}
+
+/** Anzeige eines Stands über seinen Schlüssel (für Wünsche und Überarbeitungen); unbekannt: der Schlüssel selbst. */
+export function standNameVon(id: string, schluessel: string, daten: ProtoDaten = STATISCH): string {
+    const v = stand(id, daten).versionen.find((x) => x.version === schluessel);
+    return v ? standName(v) : schluessel;
 }
