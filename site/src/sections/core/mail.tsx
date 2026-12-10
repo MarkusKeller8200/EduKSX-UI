@@ -70,6 +70,9 @@ import { MailConnections, createCoreMailClient } from '@eduksx/ui';
 const client = createCoreMailClient('/admin/mail-connections');
 
 <MailConnections client={client} testRecipient={user.email} />
+
+// Modul versendet ohne eigene Verbindung über die Server-Einstellung (MAIL_*); abhängige Felder nachladen
+<MailConnections client={client} fallback="server" onChange={(overview) => reloadSettings(overview)} />
 `}
             pruefen={[
                 'Verbindung anlegen, ändern, zum Standard machen, aus- und einschalten, löschen (Rückfrage)',
@@ -78,6 +81,7 @@ const client = createCoreMailClient('/admin/mail-connections');
                 'Zugangsdaten nie im Klartext: nur «Gesetzt. Leer lassen = behalten.»',
                 'Testmail: Erfolg setzt «geprüft»; mit Core-Testhost kommt sie in Mailpit an',
                 'Beispieldaten: Server mit «unerreichbar» im Namen zeigt den Fehler der Testmail',
+                'Ohne Standard-Verbindung: Text je nach `fallback` («keine E-Mails» bzw. «über die Einstellung des Servers»)',
             ]}
         />
     );

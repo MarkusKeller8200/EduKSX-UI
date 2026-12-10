@@ -1,5 +1,11 @@
 # EduKSX-UI – Projektstand
 
+> Stand 10.12.2026 (17:00): Version 0.12.0 (Auftrag Markus: offene Issues umsetzen, abhaken, schliessen). Enthält
+> 0.11.0 (#191 Kennung für KI, #195 Lucide über `@eduksx/ui/lucide`, kein eigenes Release; Meilenstein als «Aufgegangen
+> in 0.12.0» geschlossen), #197 «Änderungen für Module», #193 «nur Tokens» und #189 `MailConnections` (`fallback="server"`,
+> `notConfiguredText`, `onChange`, Pfad ohne Schrägstrich, Live-Region; aus EduKSX-Registry). #176 Fremdkomponenten
+> ohne Änderungen geschlossen. Offen nur Issues mit Label `idee`.
+>
 > Stand 09.12.2026 (18:30): Bausteine nur über Tokens (#193, DS34): Prüfung aller 85 Bausteine, Abweichungen
 > behoben – Tokens `value-*` (ValueBadge, Planner) und `console*` (CodeBlock), `font.size.2xs` (11 px, «komfortabel»
 > 12 px) für dichte Raster statt `text-[10/11px]`, Keyframes in tokens.css; Test `tests/nur-tokens.test.ts` wacht;

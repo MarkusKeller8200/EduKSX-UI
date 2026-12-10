@@ -9,6 +9,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.12.0] – 2026-12-10
+
 ### Hinzugefügt
 
 - **Übernahme nötig:** Importe `from 'lucide-react'` durch `from '@eduksx/ui/lucide'` ersetzen und `lucide-react` aus
@@ -30,6 +32,10 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **GUI-Prototypen ohne Versionsnummer je Baustein** (#197, DS36, KONZEPT-BAUSTEINE §6.3): Reiter «Status & Verlauf»
   statt «Versionen & Status»; ein Stand heisst «Stand vom <Datum>», die Art der Änderung (Korrektur, Erweiterung,
   Übernahme nötig) sagt, welche Stelle der Paketversion steigt; «Geändert in» aus dem CHANGELOG. `EDX-UI:allgemein`
+- **`MailConnections` für Module ohne eigene Verbindung** (#189, aus EduKSX-Registry): `fallback="server"` sagt
+  in «Versand noch nicht eingerichtet», dass über die Server-Einstellung (MAIL_*) versendet wird (Vorgabe `none`
+  unverändert), `notConfiguredText` ersetzt den Text ganz; `onChange(overview)` nach jeder erfolgreichen Änderung
+  (Anlegen, Ändern, Löschen, Standard, aktiv/inaktiv, Testmail). `EDX-UI:core-mail`
 
 ### Geändert
 
@@ -43,6 +49,12 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `EDX-UI:ki-nachvollziehbarkeit` `EDX-UI:tabelle` `EDX-UI:text` `EDX-UI:fortschritt` `EDX-UI:typografie`
 - Testseite: Beispiele mit Beschriftung zeigen diese jetzt sichtbar über der Fläche; die Beispiele «So» / «Nicht so»
   der Guideline tragen ihr Thema in der Beschriftung (eindeutige Kennungen). `EDX-UI:allgemein`
+
+### Behoben
+
+- `createCoreMailClient`: Übersicht und Anlegen ohne Schrägstrich am Ende (Apache/Laravel leitete mit 301 um, aus
+  POST wurde GET); Ladeanzeige von `MailConnections` als Live-Region; CHANGELOG 0.7.0: Eintrag `MailConnections`
+  steht jetzt unter «Hinzugefügt» (#189). `EDX-UI:core-mail`
 
 ## [0.10.0] – 2026-12-08
 
@@ -185,16 +197,17 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Rückmeldung aus dem INTRANET** (#139, KONZEPT-BAUSTEINE 2.12–2.16): `Banner`, `Spinner`/`Skeleton`/`SkeletonText`,
   `Popover`, `HoverCard` (Vorschaukarte), `ToastProvider`/`useToast` (kurze Meldungen), je mit Seite in der App.
 
-### Entfernt
-
-- Cloudflare-Weg des GUI-Testers (`gui-tester/deploy/cloudflare`, Einträge @cloudflare/containers und Wrangler):
-  Entscheid Markus 07.12.2026 für den eigenen DEV-Server.
 - **Test-UI für EduKSX-Core, erster Baustein E-Mail-Versand** (#129, Core #85, #88–#92): gemeinsames Formular
   `MailConnections` (Liste mit Standard und aktiv/inaktiv, SMTP, Microsoft 365 über Graph, Google Workspace über die
   Gmail-API, Vorlagen, Signatur, Antwortadresse, Testmail; Zugangsdaten nur «gesetzt», leer = behalten) und Client
   `createCoreMailClient()` für die JSON-Endpunkte von Core mit Feldfehlern (`MailProblem`). Testseite, neue Gruppe
   «Core», Seite «E-Mail-Versand»: mit Beispieldaten im Browser oder gegen den Core-Testhost (Core #108). Der lokale
   Server leitet `/core/…` an `EDUKSX_CORE_URL` weiter (Vorgabe `http://127.0.0.1:8000`, nur lokal), `npm run site` ebenso.
+
+### Entfernt
+
+- Cloudflare-Weg des GUI-Testers (`gui-tester/deploy/cloudflare`, Einträge @cloudflare/containers und Wrangler):
+  Entscheid Markus 07.12.2026 für den eigenen DEV-Server.
 
 ## [0.6.0] – 2026-12-07
 

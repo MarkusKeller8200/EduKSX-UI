@@ -176,8 +176,9 @@ export function createCoreMailClient(baseUrl: string, options: CoreMailClientOpt
 
     const id = (v: string) => `/${encodeURIComponent(v)}`;
     return {
-        overview: () => call<MailOverview>('GET', '/'),
-        create: (input) => call<MailConnection>('POST', '/', input),
+        // ohne Schrägstrich am Ende: Apache/Laravel leitet sonst mit 301 um und aus POST wird GET (#189)
+        overview: () => call<MailOverview>('GET', ''),
+        create: (input) => call<MailConnection>('POST', '', input),
         update: (c, input) => call<MailConnection>('PUT', id(c), input),
         remove: (c) => call<void>('DELETE', id(c)),
         makeDefault: (c) => call<MailConnection>('POST', `${id(c)}/default`),

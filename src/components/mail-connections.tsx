@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import {
     MAIL_ENCRYPTION_LABELS,
     MAIL_PROVIDER_LABELS,
@@ -32,6 +32,15 @@ export type MailConnectionsProps = {
     title?: string;
     /** Vorschlag für den Empfänger der Testmail, z. B. Adresse der angemeldeten Person */
     testRecipient?: string;
+    /**
+     * Was gilt ohne geprüfte Standard-Verbindung (#189): `none` (Vorgabe) = es werden keine E-Mails verschickt;
+     * `server` = das Modul versendet dann über die Einstellung des Servers (MAIL_*).
+     */
+    fallback?: 'none' | 'server';
+    /** Eigener Text der Meldung «Versand noch nicht eingerichtet»; ersetzt den Text aus `fallback` */
+    notConfiguredText?: ReactNode;
+    /** Nach jeder erfolgreichen Änderung (Anlegen, Ändern, Löschen, Standard, aktiv/inaktiv, Testmail), mit der neuen Übersicht */
+    onChange?: (overview: MailOverview) => void;
     className?: string;
 };
 
@@ -130,7 +139,12 @@ function StatusText({ c }: { c: MailConnection }) {
 }
 
 /** Verwaltung der Verbindungen für den E-Mail-Versand (MailConnections). */
-export function MailConnections({ client, title = 'Verbindungen für den E-Mail-Versand', testRecipient = '', className }: MailConnectionsProps) {
+const NOT_CONFIGURED: Record<'none' | 'server', string> = {
+    none: 'Eine Standard-Verbindung anlegen und mit einer Testmail prüfen. Bis dahin werden keine E-Mails verschickt.',
+    server: 'Eine Standard-Verbindung anlegen und mit einer Testmail prüfen. Bis dahin wird über die Einstellung des Servers (MAIL_*) versendet.',
+};
+
+export function MailConnections({ client, title = 'Verbindungen für den E-Mail-Versand', testRecipient = '', fallback = 'none', notConfiguredText, onChange, className }: MailConnectionsProps) {
     const [data, setData] = useState<MailOverview | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [notice, setNotice] = useState<{ variant: 'success' | 'destructive'; text: string } | null>(null);
@@ -139,14 +153,23 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
     const [deleting, setDeleting] = useState<MailConnection | null>(null);
     const [busy, setBusy] = useState<string | null>(null);
 
-    const load = useCallback(async () => {
+    const load = useCallback(async (): Promise<MailOverview | null> => {
         try {
-            setData(await client.overview());
+            const o = await client.overview();
+            setData(o);
             setLoadError(null);
+            return o;
         } catch (e) {
             setLoadError(message(e));
+            return null;
         }
     }, [client]);
+
+    /** Nach einer erfolgreichen Änderung neu laden und das Modul benachrichtigen (#189) */
+    const changed = useCallback(async () => {
+        const o = await load();
+        if (o) onChange?.(o);
+    }, [load, onChange]);
 
     useEffect(() => {
         void load();
@@ -157,7 +180,7 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
         try {
             await run();
             setNotice({ variant: 'success', text: success });
-            await load();
+            await changed();
         } catch (e) {
             setNotice({ variant: 'destructive', text: message(e) });
         } finally {
@@ -172,7 +195,7 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
             </Alert>
         );
     }
-    if (!data) return <p className={className} aria-busy="true">Verbindungen werden geladen …</p>;
+    if (!data) return <p className={className} role="status" aria-live="polite" aria-busy="true">Verbindungen werden geladen …</p>;
 
     return (
         <div data-slot="mail-connections" className={['grid gap-4', className].filter(Boolean).join(' ')}>
@@ -184,7 +207,7 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
                 <Alert variant="success" title="Versand eingerichtet">Die Standard-Verbindung ist aktiv und geprüft.</Alert>
             ) : (
                 <Alert variant="warning" title="Versand noch nicht eingerichtet">
-                    Eine Standard-Verbindung anlegen und mit einer Testmail prüfen. Bis dahin werden keine E-Mails verschickt.
+                    {notConfiguredText ?? NOT_CONFIGURED[fallback]}
                 </Alert>
             )}
             {notice && (
@@ -250,7 +273,7 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
                     onSaved={(c, created) => {
                         setEditing(null);
                         setNotice({ variant: 'success', text: created ? `«${c.name}» angelegt. Jetzt mit einer Testmail prüfen.` : `«${c.name}» gespeichert. Bitte erneut mit einer Testmail prüfen.` });
-                        void load();
+                        void changed();
                     }}
                 />
             )}
@@ -258,7 +281,7 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
                 <TestDialog connection={testing} client={client} initial={testRecipient} onClose={() => setTesting(null)} onSent={(c, to) => {
                     setTesting(null);
                     setNotice({ variant: 'success', text: `Testmail über «${c.name}» an ${to} gesendet.` });
-                    void load();
+                    void changed();
                 }} />
             )}
             <AlertDialog
@@ -270,14 +293,17 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
                 onConfirm={async () => {
                     const c = deleting;
                     if (!c) return;
+                    let ok = false;
                     try {
                         await client.remove(c.id);
                         setNotice({ variant: 'success', text: `«${c.name}» gelöscht.` });
+                        ok = true;
                     } catch (e) {
                         setNotice({ variant: 'destructive', text: message(e) });
                     }
                     setDeleting(null);
-                    await load();
+                    if (ok) await changed();
+                    else await load();
                 }}
             />
         </div>
