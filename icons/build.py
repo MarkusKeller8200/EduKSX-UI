@@ -372,12 +372,26 @@ EXTRA_REGISTRY = {
 }
 
 
+# EduKSX-Healthcare (#202, Motiv C «Schild mit Herz», gewählt von Markus 10.12.2026)
+EXTRA_HEALTHCARE = {
+    "eduksx-healthcare": {
+        "name": "EduKSX-Healthcare",
+        "meaning": "Schild mit Herz: Gesundheitsangaben, Schularzt und Schulzahnarzt, besonders geschützt",
+        "els": [
+            ("path", "base", dict(d="M12 3 4.5 5.8v5.4c0 4.6 3.1 8.2 7.5 9.8 4.4-1.6 7.5-5.2 7.5-9.8V5.8Z"), "s"),
+            ("path", "k", dict(d="M12 16.2c-2.6-1.7-4-3.2-4-5 0-1.3 1-2.3 2.2-2.3.8 0 1.4.4 1.8 1 .4-.6 1-1 1.8-1 1.2 0 2.2 1 2.2 2.3 0 1.8-1.4 3.3-4 5Z"), "f"),
+        ],
+    },
+}
+
+
 ICONS.update(EXTRA)
 ICONS.update(EXTRA_FLOW)
 ICONS.update(EXTRA_PLANNER)
 ICONS.update(EXTRA_NEU)
 ICONS.update(EXTRA_AI)
 ICONS.update(EXTRA_REGISTRY)
+ICONS.update(EXTRA_HEALTHCARE)
 DRAFTS = {}  # neue Entwürfe hier eintragen; erscheinen nicht in EduksxIcon
 
 

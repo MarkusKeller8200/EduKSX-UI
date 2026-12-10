@@ -302,6 +302,14 @@ export const eduksxIcons = {
       { tag: "rect", role: "e", fill: true, attrs: {"x": 17, "y": 15, "width": 3.5, "height": 3.5, "rx": 1} },
     ],
   },
+  "healthcare": {
+    name: "EduKSX-Healthcare",
+    meaning: "Schild mit Herz: Gesundheitsangaben, Schularzt und Schulzahnarzt, besonders geschützt",
+    elements: [
+      { tag: "path", role: "base", fill: false, attrs: {"d": "M12 3 4.5 5.8v5.4c0 4.6 3.1 8.2 7.5 9.8 4.4-1.6 7.5-5.2 7.5-9.8V5.8Z"} },
+      { tag: "path", role: "k", fill: true, attrs: {"d": "M12 16.2c-2.6-1.7-4-3.2-4-5 0-1.3 1-2.3 2.2-2.3.8 0 1.4.4 1.8 1 .4-.6 1-1 1.8-1 1.2 0 2.2 1 2.2 2.3 0 1.8-1.4 3.3-4 5Z"} },
+    ],
+  },
 } satisfies Record<string, EduksxIconDef>;
 
 export type EduksxIconName = keyof typeof eduksxIcons;
