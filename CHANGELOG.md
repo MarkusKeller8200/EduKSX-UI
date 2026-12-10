@@ -9,6 +9,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.12.0] – 2026-12-10
+
 ### Hinzugefügt
 
 - **Übernahme nötig:** Importe `from 'lucide-react'` durch `from '@eduksx/ui/lucide'` ersetzen und `lucide-react` aus
