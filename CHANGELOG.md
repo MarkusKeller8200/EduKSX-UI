@@ -11,6 +11,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Icons MarKusSX-Operation** (#208): fünf Kachel-Icons (Operation, Komodo, Status, Monitor, Logs) für die Admin-Seiten
+  von MarKusSX-Operation in `icons/markussx/`, im Stil des Icon-Sets; eigene Familie, nicht im Paket und nicht im
+  Baustein. `EDX-UI:allgemein`
 - **Icon EduKSX-Healthcare** (#202): Motiv «Schild mit Herz» für das geplante Modul `healthcare` (Gesundheitsangaben,
   Schularzt, Schulzahnarzt) in allen Varianten, Bundle `healthcare`; Set mit 30 Icons. `EDX-UI:icons`
 
