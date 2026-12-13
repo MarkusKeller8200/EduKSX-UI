@@ -71,7 +71,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 | Kopfzeile | `AppHeader` mit `ModuleSwitcher` | eigene Kopfzeile je Modul |
 | Fusszeile | `AppFooter` (§4.1) | eigene Fusszeile je Modul; Links nur auf der Startseite |
 | Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |
-| Seitenbreite, Vollbild | `ViewWidthToggle`, `FullscreenButton` (Pflicht auf dem Desktop, DS9) | feste Seitenbreite |
+| Seitenbreite, Vollbild | `ViewWidthToggle`, `ViewAlignToggle` (erscheint erst nach Einschalten im Erscheinungsbild, DS37), `FullscreenButton` (Pflicht auf dem Desktop, DS9); Seitenbereich mit `viewAlignClass` | feste Seitenbreite |
 | Erhöhter Kontrast | `ContrastToggle` mit `useContrast()`, nur `localStorage` `eduksx:kontrast` (DS19) | eigene Kontrastfarben im Modul |
 
 - **Knopf-Reihenfolge:** Hauptaktion zuletzt (rechts), «Abbrechen» davor als `outline`. Auf dem Handy untereinander,
