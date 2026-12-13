@@ -33,11 +33,12 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 | Dichte (DS21) | Kompakt / Normal (Vorgabe) / Komfortabel | `eduksx:dichte` | `data-dichte` | Fenster «Erscheinungsbild» | Person |
 | Animationen reduzieren (DS22) | aus / an | `eduksx:bewegung` = `aus` | `data-bewegung="aus"` | Fenster «Erscheinungsbild» | Person |
 | Transparenz deaktivieren (DS22) | aus / an | `eduksx:transparenz` = `aus` | `data-transparenz="aus"` | Fenster «Erscheinungsbild» | Person |
+| Ausrichtung der Seite (DS37, #212) | Automatisch (Vorgabe) / Zentriert / Links | `eduksx:ausrichtung` (`auto`/`center`/`start`) | – (Klasse am Seitenbereich) | Fenster «Erscheinungsbild», auf Wunsch zusätzlich Kopfzeile | Person; Regel KONZEPT-TOKENS 4.3a |
 
 - **Speicher:** nur im Browser, feste Werte, kein Cookie, nicht im Konto, ohne Personenbezug (wie DS15/DS16); läuft
   ohne EduKSX-Plattform. Die Vorgabe der Organisation ist der Startwert. Fehlt ein Schlüssel, gilt die Vorgabe.
 - **Kein Aufblitzen:** `colorSchemeInitScript()` setzt alle Attribute vor dem ersten Zeichnen.
-- **Fenster «Erscheinungsbild»** (Baustein `AppearanceDialog`): Theme, Dichte, Animationen, Transparenz und der Knopf
+- **Fenster «Erscheinungsbild»** (Baustein `AppearanceDialog`): Theme, Dichte, Ausrichtung der Seite, Animationen, Transparenz und der Knopf
   «Auf Vorgabe zurücksetzen». Alles wirkt sofort. Öffnet über einen Knopf in der Kopfzeile und über die Suche (§3.1).
 - **Keine Stile** (Formensprache wie «Glas», «Papier», «Neo-Dunkel»): eine Formensprache für alle. Bausteine verwenden
   trotzdem nur Tokens (Flächen, Schatten, Rundung, Abstände), damit Stile später möglich bleiben. Ein späterer Stil darf

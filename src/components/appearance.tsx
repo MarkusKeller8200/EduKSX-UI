@@ -5,6 +5,7 @@ import { Button, IconButton } from './button';
 import { Dialog } from './dialog';
 import { Checkbox } from './field';
 import { PaletteSymbol } from './symbols';
+import { VIEW_ALIGNS, VIEW_ALIGN_LABELS, useViewAlign, useViewAlignInHeader, type ViewAlign } from './view-width-toggle';
 
 /**
  * Erscheinungsbild (DS20–DS22, KONZEPT-OBERFLAECHE §2): Theme, Dichte, Animationen und Transparenz. Seltene
@@ -152,15 +153,21 @@ export type AppearanceDialogProps = {
     themes?: ThemeOption[];
     /** Kurzer Text zur Vorgabe, z. B. «Vorgabe der Schule: EduKSX - Orange, Normal». */
     defaultsLabel?: string;
+    /** Ausrichtung der Seite (#212, `useViewAlign`); ohne Wert entfällt der Abschnitt. */
+    align?: ViewAlign;
+    onAlignChange?: (align: ViewAlign) => void;
+    /** Ausrichtung zusätzlich in der Kopfzeile zeigen (#212); ohne `onAlignInHeaderChange` entfällt der Schalter. */
+    alignInHeader?: boolean;
+    onAlignInHeaderChange?: (on: boolean) => void;
 };
 
 const OPTION = 'flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground has-checked:border-ring has-checked:bg-accent has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring';
 
 /**
- * Fenster «Erscheinungsbild» (DS20): Theme (= Akzent), Dichte, Animationen reduzieren, Transparenz deaktivieren und
- * «Auf Vorgabe zurücksetzen». Wirkt sofort. Native Optionsfelder und Kontrollkästchen, per Tastatur bedienbar.
+ * Fenster «Erscheinungsbild» (DS20): Theme (= Akzent), Dichte, Ausrichtung der Seite (#212), Animationen reduzieren,
+ * Transparenz deaktivieren und «Auf Vorgabe zurücksetzen». Wirkt sofort. Native Optionsfelder und Kontrollkästchen, per Tastatur bedienbar.
  */
-export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset, themes = APPEARANCE_THEMES, defaultsLabel }: AppearanceDialogProps) {
+export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset, themes = APPEARANCE_THEMES, defaultsLabel, align, onAlignChange, alignInHeader = false, onAlignInHeaderChange }: AppearanceDialogProps) {
     const name = useId();
     return (
         <Dialog
@@ -220,6 +227,37 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                     </div>
                     <p className="text-xs text-muted-foreground">Kompakt wirkt nur mit Maus oder Trackpad, nicht auf Touch-Geräten.</p>
                 </fieldset>
+                {align && onAlignChange && (
+                    <fieldset className="grid gap-2">
+                        <legend className="mb-2 text-sm font-semibold text-foreground">Ausrichtung der Seite</legend>
+                        <div className="grid gap-2 sm:grid-cols-3">
+                            {VIEW_ALIGNS.map((a) => (
+                                <label key={a} className={OPTION}>
+                                    <input
+                                        type="radio"
+                                        name={`${name}-ausrichtung`}
+                                        value={a}
+                                        checked={align === a}
+                                        onChange={() => onAlignChange(a)}
+                                        className="size-4 accent-primary focus-visible:outline-none"
+                                    />
+                                    <span>{VIEW_ALIGN_LABELS[a]}</span>
+                                </label>
+                            ))}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                            Wirkt, wenn die Seite schmaler als das Fenster ist (nicht bei «Voll»). Automatisch: links mit Seitenleiste, sonst zentriert.
+                        </p>
+                        {onAlignInHeaderChange && (
+                            <Checkbox
+                                label="Ausrichtung in der Kopfzeile zeigen"
+                                hint="Drei Knöpfe neben der Breite, zum schnellen Umschalten."
+                                checked={alignInHeader}
+                                onChange={(e) => onAlignInHeaderChange(e.currentTarget.checked)}
+                            />
+                        )}
+                    </fieldset>
+                )}
                 <fieldset className={cn('grid gap-3')}>
                     <legend className="mb-2 text-sm font-semibold text-foreground">Barrierefreiheit</legend>
                     <Checkbox
@@ -253,6 +291,8 @@ export type AppearanceButtonProps = {
 export function AppearanceButton({ defaults = APPEARANCE_DEFAULTS, themes = APPEARANCE_THEMES, defaultsLabel, tooltipSide = 'bottom', className }: AppearanceButtonProps) {
     const [open, setOpen] = useState(false);
     const [value, set, reset] = useAppearance(defaults, themes);
+    const [align, setAlign] = useViewAlign();
+    const [alignInHeader, setAlignInHeader] = useViewAlignInHeader();
     // gemeinsamer Befehl «Erscheinungsbild …» aus der Suche (DS23)
     useEffect(() => {
         const show = () => setOpen(true);
@@ -271,7 +311,23 @@ export function AppearanceButton({ defaults = APPEARANCE_DEFAULTS, themes = APPE
                 className={className}
                 onClick={() => setOpen(true)}
             />
-            <AppearanceDialog open={open} onOpenChange={setOpen} value={value} onChange={set} onReset={reset} themes={themes} defaultsLabel={defaultsLabel} />
+            <AppearanceDialog
+                open={open}
+                onOpenChange={setOpen}
+                value={value}
+                onChange={set}
+                onReset={() => {
+                    reset();
+                    setAlign(null);
+                    setAlignInHeader(null);
+                }}
+                themes={themes}
+                defaultsLabel={defaultsLabel}
+                align={align}
+                onAlignChange={setAlign}
+                alignInHeader={alignInHeader}
+                onAlignInHeaderChange={setAlignInHeader}
+            />
         </>
     );
 }

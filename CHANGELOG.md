@@ -11,6 +11,14 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Ausrichtung der Seite** (#212, DS37, KONZEPT-TOKENS 4.3a): Zur Seitenbreite kommt die Ausrichtung Automatisch
+  (Vorgabe) / Zentriert / Links, gespeichert als `eduksx:ausrichtung`. Automatisch = links mit Seitenleiste, sonst
+  zentriert; wirkt nur, wenn die Seite schmaler als das Fenster ist. Neu `useViewAlign`, `viewAlignClass`,
+  `resolveViewAlign`; `AppFooter` mit `alignClassName`; Fenster «Erscheinungsbild» mit Abschnitt «Ausrichtung der Seite»
+  und Schalter «Ausrichtung in der Kopfzeile zeigen» (`eduksx:ausrichtung-kopfzeile`); dafür `ViewAlignToggle` neben
+  `ViewWidthToggle` setzen, er erscheint erst nach dem Einschalten.
+  Module ersetzen `mx-auto` am Seitenbereich durch `viewAlignClass(align, sideNav)` (ohne Umstellung bleibt alles
+  zentriert). `EDX-UI:ansicht`
 - **Icons MarKusSX-Operation** (#208): fünf Kachel-Icons (Operation, Komodo, Status, Monitor, Logs) für die Admin-Seiten
   von MarKusSX-Operation in `icons/markussx/`, im Stil des Icon-Sets; eigene Familie, nicht im Paket und nicht im
   Baustein. `EDX-UI:allgemein`

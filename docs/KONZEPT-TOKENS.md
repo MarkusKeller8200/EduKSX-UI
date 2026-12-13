@@ -128,7 +128,7 @@ eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe
 1. Alle vier Stufen werden angeboten, Vorgabe «Darstellungsoptimiert». «Mobil» darf auf dem Handy entfallen (dort ist
    die Seite ohnehin schmal); auf dem Desktop sind alle vier und der Vollbild-Knopf Pflicht (DS9).
 2. **Darstellungsoptimierte Seiten** (Detailseite, Konto, Anmeldung, Formulare, Formulare der Administration) bleiben bei
-   «Breit» und «Voll» auf 1152 px und zentriert; Listen und Tabellen nutzen die gewählte Breite. Welche Seiten das
+   «Breit» und «Voll» auf 1152 px, ausgerichtet nach 4.3a (Vorgabe zentriert, mit Seitenleiste links); Listen und Tabellen nutzen die gewählte Breite. Welche Seiten das
    sind, legt das Modul in seinem Konzept fest.
 3. Die Wahl gilt für Website und Administration gemeinsam und wird **nur im Browser** gespeichert (`localStorage`, feste
    Werte, ohne Personenbezug, kein Cookie, nicht im Konto). **Gleicher Speicher in allen Modulen (#72):** Schlüssel
@@ -145,6 +145,40 @@ Darstellungsoptimiert; ein gespeichertes `narrow` gilt als `optimized`), `viewWi
 Seitenbereich (entspricht `pageWidthClass` im Glossary) bzw. `VIEW_WIDTH_CLASSES`; dazu `FullscreenButton`. In der
 Kopfzeile rechts, auf dem Handy ausgeblendet (`desk:`). Testseite: «ViewWidthToggle». Module, die eigene Hooks haben
 (Glossary, Registry), behalten sie, solange Stufen, Breiten und Regeln gleich sind.
+
+### 4.3a Ausrichtung der Seite (BESCHLOSSEN 13.12.2026, #212, DS37)
+
+Zur Breite kommt eine zweite Einstellung: **wo** der Seitenbereich steht, wenn er schmaler als das Fenster ist.
+
+| Ausrichtung | Schlüssel | Wirkung | Klasse am Seitenbereich |
+| --- | --- | --- | --- |
+| Automatisch (**Vorgabe**) | `auto` | links, wenn das Modul eine Navigation links hat (Seitenleiste `SideNav`, Inhaltsliste), sonst zentriert | je nach Modul |
+| Zentriert | `center` | Seitenbereich in der Mitte (bisheriges Verhalten) | `mx-auto` |
+| Links | `start` | Seitenbereich am linken Rand: keine Lücke zwischen Navigation und Inhalt, das Auge springt nicht | `ms-0 me-auto` |
+
+**Regeln:**
+
+1. Wirkt nur, wenn der Inhalt schmaler als das Fenster ist; bei «Voll» gibt es keinen Unterschied.
+2. Darstellungsoptimierte Seiten (4.3 Regel 2) folgen derselben Ausrichtung; die Fusszeile (`AppFooter`) richtet sich wie
+   der Inhalt aus.
+3. Das Modul sagt nur, ob es eine Navigation links hat (`sideNav`); die Person wählt im **Fenster «Erscheinungsbild»**
+   (seltene Einstellung, Kopfzeile bleibt schlank, DS20). Dort kann sie zusätzlich **«Ausrichtung in der Kopfzeile
+   zeigen»** einschalten: dann stehen drei Knöpfe Automatisch / Zentriert / Links neben der Breite (`ViewAlignToggle`,
+   gespeichert als `eduksx:ausrichtung-kopfzeile` = `an`, Vorgabe aus). Jedes Modul setzt `ViewAlignToggle` neben
+   `ViewWidthToggle`; er bleibt unsichtbar, bis die Person ihn einschaltet. «Auf Vorgabe zurücksetzen» stellt wieder
+   «Automatisch» ein und blendet die Knöpfe aus.
+4. Gespeichert wie die Breite nur im Browser: `localStorage` `eduksx:ausrichtung` mit `auto` / `center` / `start`,
+   gleicher Speicher in allen Modulen, ohne Personenbezug, ohne Plattform.
+
+**Baustein:** `useViewAlign()` (Vorgabe `auto`, folgt Änderungen aus dem Erscheinungsbild), `viewAlignClass(align,
+sideNav)` statt `mx-auto` am Seitenbereich, `resolveViewAlign(align, sideNav)`; `AppFooter` mit `alignClassName`;
+`AppearanceButton` zeigt den Abschnitt «Ausrichtung der Seite» samt Schalter selbst; `ViewAlignToggle` (`sideNav`) für die Kopfzeile. Testseite: `EDX-UI:ansicht/ausrichtung-zentriert-oder-links`.
+
+```tsx
+const [view] = useViewWidth();
+const [align] = useViewAlign();
+<div className={cn('w-full', viewWidthClass(view), viewAlignClass(align, /* Seitenleiste */ true))}>…</div>
+```
 
 ### 4.4 Farbschema hell / dunkel (BESCHLOSSEN 06.12.2026, #71, DS16: verbindlich für alle Module)
 

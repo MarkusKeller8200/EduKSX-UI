@@ -558,3 +558,21 @@ export const InboxSymbol = make(
         <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
     </>,
 );
+
+/** Ausrichtung «Zentriert» (#212, Lucide «align-horizontal-justify-center») */
+export const AlignCenterSymbol = make(
+    <>
+        <rect width="6" height="14" x="2" y="5" rx="2" />
+        <rect width="6" height="10" x="16" y="7" rx="2" />
+        <path d="M12 2v20" />
+    </>,
+);
+
+/** Ausrichtung «Links» (#212, Lucide «align-start-vertical») */
+export const AlignStartSymbol = make(
+    <>
+        <rect width="9" height="6" x="6" y="14" rx="2" />
+        <rect width="16" height="6" x="6" y="4" rx="2" />
+        <path d="M2 2v20" />
+    </>,
+);
