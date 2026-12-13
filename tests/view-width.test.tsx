@@ -1,7 +1,7 @@
 import { act, render, renderHook, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { AppearanceButton, VIEW_ALIGN_STORAGE_KEY, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, ViewWidthToggle, resolveViewAlign, useViewAlign, useViewWidth, viewAlignClass, viewWidthClass, type ViewWidth } from '../src';
+import { AppearanceButton, VIEW_ALIGN_HEADER_STORAGE_KEY, VIEW_ALIGN_STORAGE_KEY, ViewAlignToggle, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, ViewWidthToggle, resolveViewAlign, useViewAlign, useViewWidth, viewAlignClass, viewWidthClass, type ViewWidth } from '../src';
 
 function Demo() {
     const [v, setV] = useState<ViewWidth>('optimized');
@@ -86,5 +86,36 @@ describe('Ausrichtung des Seitenbereichs (#212)', () => {
         await user.click(screen.getByRole('button', { name: 'Auf Vorgabe zurücksetzen' }));
         expect(window.localStorage.getItem(VIEW_ALIGN_STORAGE_KEY)).toBeNull();
         expect(within(gruppe).getByRole('radio', { name: 'Automatisch' })).toBeChecked();
+    });
+});
+
+describe('Ausrichtung in der Kopfzeile (#212)', () => {
+    afterEach(() => window.localStorage.clear());
+
+    it('ViewAlignToggle erscheint erst nach Einschalten im Erscheinungsbild und schaltet um', async () => {
+        const user = userEvent.setup();
+        render(
+            <>
+                <ViewAlignToggle sideNav />
+                <AppearanceButton />
+            </>,
+        );
+        expect(screen.queryByRole('group', { name: 'Ausrichtung' })).toBeNull();
+        await user.click(screen.getByRole('button', { name: 'Erscheinungsbild' }));
+        await user.click(screen.getByRole('checkbox', { name: /Ausrichtung in der Kopfzeile zeigen/ }));
+        expect(window.localStorage.getItem(VIEW_ALIGN_HEADER_STORAGE_KEY)).toBe('an');
+        const gruppe = screen.getByRole('group', { name: 'Ausrichtung' });
+        expect(within(gruppe).getByRole('button', { name: 'Automatisch (links)' })).toHaveAttribute('aria-pressed', 'true');
+        await user.click(within(gruppe).getByRole('button', { name: 'Zentriert' }));
+        expect(window.localStorage.getItem(VIEW_ALIGN_STORAGE_KEY)).toBe('center');
+        expect(screen.getByRole('radio', { name: 'Zentriert' })).toBeChecked();
+        await user.click(screen.getByRole('button', { name: 'Auf Vorgabe zurücksetzen' }));
+        expect(window.localStorage.getItem(VIEW_ALIGN_HEADER_STORAGE_KEY)).toBeNull();
+        expect(screen.queryByRole('group', { name: 'Ausrichtung' })).toBeNull();
+    });
+
+    it('always zeigt den Umschalter auch ohne Einschalten', () => {
+        render(<ViewAlignToggle always />);
+        expect(screen.getByRole('button', { name: 'Automatisch (zentriert)' })).toBeInTheDocument();
     });
 });

@@ -33,7 +33,7 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 | Dichte (DS21) | Kompakt / Normal (Vorgabe) / Komfortabel | `eduksx:dichte` | `data-dichte` | Fenster «Erscheinungsbild» | Person |
 | Animationen reduzieren (DS22) | aus / an | `eduksx:bewegung` = `aus` | `data-bewegung="aus"` | Fenster «Erscheinungsbild» | Person |
 | Transparenz deaktivieren (DS22) | aus / an | `eduksx:transparenz` = `aus` | `data-transparenz="aus"` | Fenster «Erscheinungsbild» | Person |
-| Ausrichtung der Seite (DS37, #212) | Automatisch (Vorgabe) / Zentriert / Links | `eduksx:ausrichtung` (`auto`/`center`/`start`) | – (Klasse am Seitenbereich) | Fenster «Erscheinungsbild» | Person; Regel KONZEPT-TOKENS 4.3a |
+| Ausrichtung der Seite (DS37, #212) | Automatisch (Vorgabe) / Zentriert / Links | `eduksx:ausrichtung` (`auto`/`center`/`start`) | – (Klasse am Seitenbereich) | Fenster «Erscheinungsbild», auf Wunsch zusätzlich Kopfzeile | Person; Regel KONZEPT-TOKENS 4.3a |
 
 - **Speicher:** nur im Browser, feste Werte, kein Cookie, nicht im Konto, ohne Personenbezug (wie DS15/DS16); läuft
   ohne EduKSX-Plattform. Die Vorgabe der Organisation ist der Startwert. Fehlt ein Schlüssel, gilt die Vorgabe.

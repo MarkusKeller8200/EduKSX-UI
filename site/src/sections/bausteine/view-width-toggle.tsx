@@ -11,6 +11,7 @@ import {
     VIEW_ALIGN_LABELS,
     VIEW_WIDTH_CLASSES,
     VIEW_WIDTH_LABELS,
+    ViewAlignToggle,
     ViewWidthToggle,
     resolveViewAlign,
     viewAlignClass,
@@ -68,6 +69,7 @@ export function ViewWidthToggleSeite() {
                         <AppHeader product="Glossary" homeUrl="#/ansicht" modules={MODULES} currentModule="glossary">
                             <div className="hidden items-center gap-2 desk:flex">
                                 <ViewWidthToggle value={view} onChange={setView} />
+                                <ViewAlignToggle sideNav always />
                                 <FullscreenButton />
                             </div>
                             <ColorSchemeToggle value={scheme} onChange={setScheme} />
@@ -85,6 +87,7 @@ const [align] = useViewAlign();           // «eduksx:ausrichtung», Vorgabe «A
 const sideNav = true;                     // Modul mit Seitenleiste (SidebarLayout) → automatisch links
 
 <ViewWidthToggle value={view} onChange={setView} />
+<ViewAlignToggle sideNav={sideNav} />     // erscheint nur, wenn die Person es im Erscheinungsbild einschaltet
 <FullscreenButton />
 <div className={cn('w-full', viewWidthClass(view), viewAlignClass(align, sideNav))}>…</div>
 <AppFooter … widthClassName={viewWidthClass(view)} alignClassName={viewAlignClass(align, sideNav)} />
@@ -92,6 +95,7 @@ const sideNav = true;                     // Modul mit Seitenleiste (SidebarLayo
             pruefen={[
                 'Vier Symbol-Knöpfe Handy, Laptop, Pfeil, Maximieren; Tooltip und Bildschirmleser sagen die Ansicht',
                 'Seitenbereich wird 384 px, 1152 px, 1536 px bzw. ganz breit',
+                'Erscheinungsbild › «Ausrichtung in der Kopfzeile zeigen» blendet die drei Knöpfe neben der Breite ein',
                 'Ausrichtung: Automatisch = links mit Seitenleiste, zentriert ohne; Zentriert und Links übersteuern',
                 'Vollbild startet, Knopf heisst danach «Vollbild beenden», Escape beendet',
                 'In der Kopfzeile: auf dem Handy ist die Ansicht ausgeblendet (desk:), Farbschema bleibt',

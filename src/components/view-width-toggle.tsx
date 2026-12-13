@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton, TOGGLE_GROUP_CLASSES } from './button';
-import { ExpandSymbol, LaptopSymbol, Maximize2Symbol, MoveHorizontalSymbol, ShrinkSymbol, SmartphoneSymbol } from './symbols';
+import { AlignCenterSymbol, AlignStartSymbol, ExpandSymbol, LaptopSymbol, SparklesSymbol, Maximize2Symbol, MoveHorizontalSymbol, ShrinkSymbol, SmartphoneSymbol } from './symbols';
 
 /**
  * Seitenbreite der Ansicht (KONZEPT-TOKENS 4.3, #19, verbindlich für alle Module seit #70 / DS15): Mobil,
@@ -141,6 +141,97 @@ export function useViewAlign(storageKey: string = VIEW_ALIGN_STORAGE_KEY): [View
         [storageKey],
     );
     return [align, set];
+}
+
+/**
+ * Ausrichtung zusätzlich in der Kopfzeile zeigen (#212): Schalter der Person im Fenster «Erscheinungsbild»,
+ * gespeichert als `eduksx:ausrichtung-kopfzeile` = `an`. Vorgabe aus: die Ausrichtung steht nur im Erscheinungsbild.
+ */
+export const VIEW_ALIGN_HEADER_STORAGE_KEY = 'eduksx:ausrichtung-kopfzeile';
+
+function readAlignHeader(key: string): boolean {
+    try {
+        return window.localStorage.getItem(key) === 'an';
+    } catch {
+        return false;
+    }
+}
+
+/** Ob die Person die Ausrichtung in der Kopfzeile sehen will; `null` löscht die Wahl (= aus). */
+export function useViewAlignInHeader(storageKey: string = VIEW_ALIGN_HEADER_STORAGE_KEY): [boolean, (v: boolean | null) => void] {
+    const [on, setState] = useState<boolean>(() => (typeof window === 'undefined' ? false : readAlignHeader(storageKey)));
+    useEffect(() => {
+        const reread = () => setState(readAlignHeader(storageKey));
+        const onStorage = (e: StorageEvent) => (e.key === null || e.key === storageKey) && reread();
+        window.addEventListener('storage', onStorage);
+        window.addEventListener(VIEW_ALIGN_EVENT, reread);
+        return () => {
+            window.removeEventListener('storage', onStorage);
+            window.removeEventListener(VIEW_ALIGN_EVENT, reread);
+        };
+    }, [storageKey]);
+    const set = useCallback(
+        (v: boolean | null) => {
+            try {
+                if (v) window.localStorage.setItem(storageKey, 'an');
+                else window.localStorage.removeItem(storageKey);
+            } catch {
+                /* privater Modus */
+            }
+            setState(Boolean(v));
+            window.dispatchEvent(new Event(VIEW_ALIGN_EVENT));
+        },
+        [storageKey],
+    );
+    return [on, set];
+}
+
+const ALIGN_ICONS: Record<ViewAlign, typeof LaptopSymbol> = {
+    auto: SparklesSymbol,
+    center: AlignCenterSymbol,
+    start: AlignStartSymbol,
+};
+
+export type ViewAlignToggleProps = {
+    /** Hat das Modul eine Navigation links? Nur für den Tooltip von «Automatisch». */
+    sideNav?: boolean;
+    /** Immer zeigen, auch wenn die Person die Kopfzeilen-Anzeige nicht eingeschaltet hat (z. B. Testseite) */
+    always?: boolean;
+    label?: string;
+    tooltipSide?: 'top' | 'bottom';
+    className?: string;
+};
+
+/**
+ * Umschalter der Ausrichtung für die Kopfzeile neben `ViewWidthToggle` (#212, DS37). Erscheint nur, wenn die Person im
+ * Fenster «Erscheinungsbild» «Ausrichtung in der Kopfzeile zeigen» eingeschaltet hat; liest und speichert selbst
+ * (`useViewAlign`), bleibt also mit dem Erscheinungsbild gleich.
+ */
+export function ViewAlignToggle({ sideNav = false, always = false, label = 'Ausrichtung', tooltipSide = 'bottom', className }: ViewAlignToggleProps) {
+    const [align, setAlign] = useViewAlign();
+    const [inHeader] = useViewAlignInHeader();
+    if (!inHeader && !always) return null;
+    return (
+        <div role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
+            {VIEW_ALIGNS.map((a) => {
+                const Icon = ALIGN_ICONS[a];
+                const active = a === align;
+                const text = a === 'auto' ? `${VIEW_ALIGN_LABELS.auto} (${resolveViewAlign('auto', sideNav) === 'start' ? 'links' : 'zentriert'})` : VIEW_ALIGN_LABELS[a];
+                return (
+                    <IconButton
+                        key={a}
+                        label={text}
+                        icon={<Icon />}
+                        pressed={active}
+                        size="icon-xs"
+                        variant={active ? 'default' : 'ghost'}
+                        tooltipSide={tooltipSide}
+                        onClick={() => setAlign(a)}
+                    />
+                );
+            })}
+        </div>
+    );
 }
 
 export type ViewWidthToggleProps = {

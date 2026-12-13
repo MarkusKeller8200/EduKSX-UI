@@ -10,7 +10,7 @@ import { Button, IconButton, TOGGLE_GROUP_CLASSES } from '../../src/components/b
 import { ColorSchemeToggle, type ColorScheme } from '../../src/components/color-scheme-toggle';
 import { APPEARANCE_COMMAND, CommandPaletteButton, type CommandItem } from '../../src/components/command-palette';
 import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
-import { FullscreenButton, ViewWidthToggle, useViewAlign, viewAlignClass, type ViewWidth } from '../../src/components/view-width-toggle';
+import { FullscreenButton, ViewAlignToggle, ViewWidthToggle, useViewAlign, viewAlignClass, type ViewWidth } from '../../src/components/view-width-toggle';
 import { cn } from '../../src/lib/cn';
 
 /* Beta-Stempel (Wunsch Markus 07.12.2026): jeder Build zeigt seine Stufe hinter der Version. */
@@ -146,6 +146,7 @@ function Kopf() {
                         options={['optimized', 'wide', 'full']}
                         onChange={(v) => setSetting('ansicht', VON_BREITE[v])}
                     />
+                    <ViewAlignToggle sideNav={SEITENNAVIGATION} />
                     <FullscreenButton />
                 </div>
                 <ColorSchemeToggle value={ZU_SCHEMA[s.schema]} onChange={(v) => setSetting('schema', VON_SCHEMA[v])} />

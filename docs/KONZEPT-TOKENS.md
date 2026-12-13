@@ -146,7 +146,7 @@ Seitenbereich (entspricht `pageWidthClass` im Glossary) bzw. `VIEW_WIDTH_CLASSES
 Kopfzeile rechts, auf dem Handy ausgeblendet (`desk:`). Testseite: «ViewWidthToggle». Module, die eigene Hooks haben
 (Glossary, Registry), behalten sie, solange Stufen, Breiten und Regeln gleich sind.
 
-### 4.3a Ausrichtung der Seite (VORSCHLAG 13.12.2026, #212, DS37)
+### 4.3a Ausrichtung der Seite (BESCHLOSSEN 13.12.2026, #212, DS37)
 
 Zur Breite kommt eine zweite Einstellung: **wo** der Seitenbereich steht, wenn er schmaler als das Fenster ist.
 
@@ -162,13 +162,17 @@ Zur Breite kommt eine zweite Einstellung: **wo** der Seitenbereich steht, wenn e
 2. Darstellungsoptimierte Seiten (4.3 Regel 2) folgen derselben Ausrichtung; die Fusszeile (`AppFooter`) richtet sich wie
    der Inhalt aus.
 3. Das Modul sagt nur, ob es eine Navigation links hat (`sideNav`); die Person wählt im **Fenster «Erscheinungsbild»**
-   (seltene Einstellung, Kopfzeile bleibt schlank, DS20). «Auf Vorgabe zurücksetzen» stellt wieder «Automatisch» ein.
+   (seltene Einstellung, Kopfzeile bleibt schlank, DS20). Dort kann sie zusätzlich **«Ausrichtung in der Kopfzeile
+   zeigen»** einschalten: dann stehen drei Knöpfe Automatisch / Zentriert / Links neben der Breite (`ViewAlignToggle`,
+   gespeichert als `eduksx:ausrichtung-kopfzeile` = `an`, Vorgabe aus). Jedes Modul setzt `ViewAlignToggle` neben
+   `ViewWidthToggle`; er bleibt unsichtbar, bis die Person ihn einschaltet. «Auf Vorgabe zurücksetzen» stellt wieder
+   «Automatisch» ein und blendet die Knöpfe aus.
 4. Gespeichert wie die Breite nur im Browser: `localStorage` `eduksx:ausrichtung` mit `auto` / `center` / `start`,
    gleicher Speicher in allen Modulen, ohne Personenbezug, ohne Plattform.
 
 **Baustein:** `useViewAlign()` (Vorgabe `auto`, folgt Änderungen aus dem Erscheinungsbild), `viewAlignClass(align,
 sideNav)` statt `mx-auto` am Seitenbereich, `resolveViewAlign(align, sideNav)`; `AppFooter` mit `alignClassName`;
-`AppearanceButton` zeigt den Abschnitt «Ausrichtung der Seite» selbst. Testseite: `EDX-UI:ansicht/ausrichtung-zentriert-oder-links`.
+`AppearanceButton` zeigt den Abschnitt «Ausrichtung der Seite» samt Schalter selbst; `ViewAlignToggle` (`sideNav`) für die Kopfzeile. Testseite: `EDX-UI:ansicht/ausrichtung-zentriert-oder-links`.
 
 ```tsx
 const [view] = useViewWidth();
