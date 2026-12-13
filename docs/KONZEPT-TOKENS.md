@@ -128,7 +128,7 @@ eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe
 1. Alle vier Stufen werden angeboten, Vorgabe «Darstellungsoptimiert». «Mobil» darf auf dem Handy entfallen (dort ist
    die Seite ohnehin schmal); auf dem Desktop sind alle vier und der Vollbild-Knopf Pflicht (DS9).
 2. **Darstellungsoptimierte Seiten** (Detailseite, Konto, Anmeldung, Formulare, Formulare der Administration) bleiben bei
-   «Breit» und «Voll» auf 1152 px und zentriert; Listen und Tabellen nutzen die gewählte Breite. Welche Seiten das
+   «Breit» und «Voll» auf 1152 px, ausgerichtet nach 4.3a (Vorgabe zentriert, mit Seitenleiste links); Listen und Tabellen nutzen die gewählte Breite. Welche Seiten das
    sind, legt das Modul in seinem Konzept fest.
 3. Die Wahl gilt für Website und Administration gemeinsam und wird **nur im Browser** gespeichert (`localStorage`, feste
    Werte, ohne Personenbezug, kein Cookie, nicht im Konto). **Gleicher Speicher in allen Modulen (#72):** Schlüssel
