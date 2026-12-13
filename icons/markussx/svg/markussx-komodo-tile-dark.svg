@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img">
+  <title>Komodo – Stacks</title>
+  <rect x="0.5" y="0.5" width="47" height="47" rx="11" fill="#222222"/>
+  <g transform="translate(9.0 9.0) scale(1.25)">
+  <path d="M12 3.5 20 7.5 12 11.5 4 7.5Z" fill="none" stroke="#FF8A00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 12l8 4 8-4" fill="none" stroke="#F2F5F8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 16.5l8 4 8-4" fill="none" stroke="#F2F5F8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="7.5" r="0.9" fill="#32B8F2"/>
+  </g>
+</svg>

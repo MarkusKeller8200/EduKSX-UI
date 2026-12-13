@@ -267,6 +267,10 @@ Signatur.
 - Eine eigene Symbolwahl «Standard-Symbole (Lucide)» statt EduKSX-Icons ist nur für Menüsymbole erlaubt, nie für
   Modul-Icons in Kopfzeile und Modulwechsel (EMPFOHLEN, aus dem Intranet).
 
+- 13.12.2026 (#208): Für die Admin-Seiten von **MarKusSX-Operation** gibt es fünf Icons im gleichen Stil als eigene
+  Familie `markussx-*` in `icons/markussx/` (Rack, Stapel, Haken, Tacho, Blatt mit Lupe; freigegeben 13.12.2026). Sie
+  gehören nicht zum EduKSX-Set, nicht ins Paket und nicht in `EduksxIcon`.
+
 ### 6.1 Dateien und Baustein (BESCHLOSSEN 22.11.2026)
 
 EduKSX-UI ist seit 22.11.2026 die **einzige Quelle** des Icon-Sets (übernommen aus markussxch; dort und in allen
