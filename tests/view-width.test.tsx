@@ -1,7 +1,7 @@
-import { act, render, renderHook, screen } from '@testing-library/react';
+import { act, render, renderHook, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, ViewWidthToggle, useViewWidth, viewWidthClass, type ViewWidth } from '../src';
+import { AppearanceButton, VIEW_ALIGN_STORAGE_KEY, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, ViewWidthToggle, resolveViewAlign, useViewAlign, useViewWidth, viewAlignClass, viewWidthClass, type ViewWidth } from '../src';
 
 function Demo() {
     const [v, setV] = useState<ViewWidth>('optimized');
@@ -44,5 +44,47 @@ describe('ViewWidthToggle (#19)', () => {
         expect(viewWidthClass('wide', true)).toBe(VIEW_WIDTH_CLASSES.optimized);
         expect(viewWidthClass('full', true)).toBe(VIEW_WIDTH_CLASSES.optimized);
         expect(viewWidthClass('mobile', true)).toBe(VIEW_WIDTH_CLASSES.mobile);
+    });
+});
+
+describe('Ausrichtung des Seitenbereichs (#212)', () => {
+    afterEach(() => window.localStorage.clear());
+
+    it('automatisch: links mit Seitenleiste, sonst zentriert; Wahl übersteuert', () => {
+        expect(resolveViewAlign('auto', true)).toBe('start');
+        expect(resolveViewAlign('auto', false)).toBe('center');
+        expect(resolveViewAlign('center', true)).toBe('center');
+        expect(resolveViewAlign('start', false)).toBe('start');
+        expect(viewAlignClass('auto')).toBe('mx-auto');
+        expect(viewAlignClass('auto', true)).toBe('ms-0 me-auto');
+        expect(viewAlignClass('center', true)).toBe('mx-auto');
+    });
+
+    it('useViewAlign speichert unter eduksx:ausrichtung, null setzt auf Vorgabe zurück, ungültig = automatisch', () => {
+        const a = renderHook(() => useViewAlign());
+        const b = renderHook(() => useViewAlign());
+        expect(a.result.current[0]).toBe('auto');
+        act(() => a.result.current[1]('start'));
+        expect(window.localStorage.getItem(VIEW_ALIGN_STORAGE_KEY)).toBe('start');
+        // andere Stelle derselben Seite folgt
+        expect(b.result.current[0]).toBe('start');
+        act(() => a.result.current[1](null));
+        expect(window.localStorage.getItem(VIEW_ALIGN_STORAGE_KEY)).toBeNull();
+        expect(b.result.current[0]).toBe('auto');
+        window.localStorage.setItem(VIEW_ALIGN_STORAGE_KEY, 'rechts');
+        expect(renderHook(() => useViewAlign()).result.current[0]).toBe('auto');
+    });
+
+    it('Erscheinungsbild bietet die Ausrichtung an und setzt sie mit zurück', async () => {
+        const user = userEvent.setup();
+        render(<AppearanceButton />);
+        await user.click(screen.getByRole('button', { name: 'Erscheinungsbild' }));
+        const gruppe = screen.getByRole('group', { name: 'Ausrichtung der Seite' });
+        expect(within(gruppe).getByRole('radio', { name: 'Automatisch' })).toBeChecked();
+        await user.click(within(gruppe).getByRole('radio', { name: 'Links' }));
+        expect(window.localStorage.getItem(VIEW_ALIGN_STORAGE_KEY)).toBe('start');
+        await user.click(screen.getByRole('button', { name: 'Auf Vorgabe zurücksetzen' }));
+        expect(window.localStorage.getItem(VIEW_ALIGN_STORAGE_KEY)).toBeNull();
+        expect(within(gruppe).getByRole('radio', { name: 'Automatisch' })).toBeChecked();
     });
 });

@@ -40,8 +40,8 @@ export { ColorSchemeToggle, useColorScheme, resolveDark, COLOR_SCHEMES, COLOR_SC
 export type { ColorScheme, ColorSchemeToggleProps } from './components/color-scheme-toggle';
 export { ContrastToggle, useContrast, CONTRAST_STORAGE_KEY } from './components/contrast-toggle';
 export type { ContrastToggleProps } from './components/contrast-toggle';
-export { ViewWidthToggle, FullscreenButton, useViewWidth, VIEW_WIDTHS, VIEW_WIDTH_LABELS, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, viewWidthClass } from './components/view-width-toggle';
-export type { ViewWidth, ViewWidthToggleProps, FullscreenButtonProps } from './components/view-width-toggle';
+export { ViewWidthToggle, FullscreenButton, useViewWidth, VIEW_WIDTHS, VIEW_WIDTH_LABELS, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, viewWidthClass, useViewAlign, resolveViewAlign, viewAlignClass, VIEW_ALIGNS, VIEW_ALIGN_LABELS, VIEW_ALIGN_STORAGE_KEY, VIEW_ALIGN_EVENT } from './components/view-width-toggle';
+export type { ViewWidth, ViewAlign, ViewWidthToggleProps, FullscreenButtonProps } from './components/view-width-toggle';
 export {
     AppearanceButton,
     AppearanceDialog,

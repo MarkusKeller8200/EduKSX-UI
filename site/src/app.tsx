@@ -10,7 +10,7 @@ import { Button, IconButton, TOGGLE_GROUP_CLASSES } from '../../src/components/b
 import { ColorSchemeToggle, type ColorScheme } from '../../src/components/color-scheme-toggle';
 import { APPEARANCE_COMMAND, CommandPaletteButton, type CommandItem } from '../../src/components/command-palette';
 import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
-import { FullscreenButton, ViewWidthToggle, type ViewWidth } from '../../src/components/view-width-toggle';
+import { FullscreenButton, ViewWidthToggle, useViewAlign, viewAlignClass, type ViewWidth } from '../../src/components/view-width-toggle';
 import { cn } from '../../src/lib/cn';
 
 /* Beta-Stempel (Wunsch Markus 07.12.2026): jeder Build zeigt seine Stufe hinter der Version. */
@@ -337,6 +337,9 @@ function PageHead({ entry }: { entry: Entry }) {
     );
 }
 
+/** Die Testseite hat immer eine Navigation links (Seitenleiste bzw. Liste) → «Automatisch» richtet links aus (#212). */
+const SEITENNAVIGATION = true;
+
 /** Breite von Inhalt und Fusszeile je Ansicht (wie `viewWidthClass` in den Modulen). */
 function seitenBreite(ansicht: Ansicht): string {
     return EMBEDDED ? 'max-w-none' : ansicht === 'breit' ? 'max-w-page-wide' : ansicht === 'voll' ? 'max-w-none' : 'max-w-page-optimized';
@@ -348,6 +351,7 @@ function seitenBreite(ansicht: Ansicht): string {
  */
 function Fuss() {
     const { ansicht } = useSettings();
+    const [align] = useViewAlign();
     return (
         <AppFooter
             version={pkg.version}
@@ -359,6 +363,7 @@ function Fuss() {
             sourceLicense="MIT"
             issuesUrl={`${REPO}/issues/new/choose`}
             widthClassName={seitenBreite(ansicht)}
+            alignClassName={viewAlignClass(align, SEITENNAVIGATION)}
             className="testseite-fuss"
         />
     );
@@ -371,6 +376,8 @@ function Content() {
     const entry = ENTRIES.find((e) => e.id === route);
     const main = useRef<HTMLElement>(null);
     const kiCode = useRef<string | undefined>(undefined);
+    const [align] = useViewAlign();
+    const rand = viewAlignClass(align, SEITENNAVIGATION);
 
     // Neue Seite: nach oben, Fokus auf den Inhalt (Tastatur und Bildschirmleser).
     useEffect(() => {
@@ -413,7 +420,7 @@ function Content() {
 
     if (menue !== 'liste')
         return (
-            <div className={cn('mx-auto w-full', width)}>
+            <div className={cn('w-full', rand, width)}>
                 <SidebarLayout
                     height="calc(100dvh - var(--kopf-hoehe, 4rem) - var(--fuss-hoehe, 0px))"
                     top="var(--kopf-hoehe, 4rem)"
@@ -431,7 +438,7 @@ function Content() {
         );
 
     return (
-        <div className={cn('mx-auto w-full', width)}>
+        <div className={cn('w-full', rand, width)}>
             {/* Breadcrumbs bleiben immer stehen (§2.17): Leiste klebt unter der Kopfzeile, auch auf dem Handy. */}
             <div data-slot="testseite-pfad" className="sticky top-[var(--kopf-hoehe,4rem)] z-(--layer-raised) flex min-h-11 items-center gap-2 border-b border-border bg-background px-4 py-1.5 print:static">
                 <button

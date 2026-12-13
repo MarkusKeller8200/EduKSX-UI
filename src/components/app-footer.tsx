@@ -41,6 +41,8 @@ export type AppFooterProps = {
     sticky?: boolean;
     /** Breite des Inhalts wie der Seiteninhalt, z. B. `viewWidthClass(view)`. Vorgabe `max-w-page-optimized`. */
     widthClassName?: string;
+    /** Rand wie der Seiteninhalt, z. B. `viewAlignClass(align, sideNav)` (#212). Vorgabe `mx-auto` (zentriert). */
+    alignClassName?: string;
     className?: string;
 };
 
@@ -107,6 +109,7 @@ export function AppFooter({
     signatureHref = 'https://markussx.ch/eduksx',
     sticky = true,
     widthClassName = 'max-w-page-optimized',
+    alignClassName = 'mx-auto',
     className,
 }: AppFooterProps) {
     const [open, setOpen] = useState(false);
@@ -123,7 +126,7 @@ export function AppFooter({
                 className,
             )}
         >
-            <div className={cn('mx-auto flex w-full flex-wrap items-center gap-x-2 gap-y-2 px-4 py-2 desk:gap-x-4', widthClassName)}>
+            <div className={cn('flex w-full flex-wrap items-center gap-x-2 gap-y-2 px-4 py-2 desk:gap-x-4', alignClassName, widthClassName)}>
                 <div
                     id={panelId}
                     data-offen={open ? 'ja' : 'nein'}

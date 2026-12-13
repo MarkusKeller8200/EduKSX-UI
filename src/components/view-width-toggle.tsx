@@ -69,6 +69,80 @@ export function useViewWidth(storageKey: string = VIEW_WIDTH_STORAGE_KEY): [View
     return [view, set];
 }
 
+/**
+ * Ausrichtung des Seitenbereichs (#212, DS37): wo die Seite steht, wenn sie schmaler als das Fenster ist (bei «Voll»
+ * ohne Wirkung). «Automatisch» (Vorgabe) = links, wenn das Modul eine Navigation links hat (Seitenleiste), sonst
+ * zentriert. Gespeichert nur im Browser (`eduksx:ausrichtung`), gleicher Speicher in allen Modulen.
+ */
+export type ViewAlign = 'auto' | 'center' | 'start';
+
+export const VIEW_ALIGNS: ViewAlign[] = ['auto', 'center', 'start'];
+
+export const VIEW_ALIGN_LABELS: Record<ViewAlign, string> = {
+    auto: 'Automatisch',
+    center: 'Zentriert',
+    start: 'Links',
+};
+
+export const VIEW_ALIGN_STORAGE_KEY = 'eduksx:ausrichtung';
+/** Ereignis am `window` nach jeder Änderung, damit Erscheinungsbild und Seite gleich bleiben. */
+export const VIEW_ALIGN_EVENT = 'eduksx:ausrichtung';
+
+/** Tatsächliche Ausrichtung: «Automatisch» wird links mit Navigation links (`sideNav`), sonst zentriert. */
+export function resolveViewAlign(align: ViewAlign, sideNav = false): 'center' | 'start' {
+    if (align === 'auto') return sideNav ? 'start' : 'center';
+    return align;
+}
+
+/**
+ * Tailwind-Klassen für den Rand des Seitenbereichs, zusammen mit `viewWidthClass` zu setzen (statt `mx-auto`):
+ * `cn('w-full', viewWidthClass(view), viewAlignClass(align, sideNav))`.
+ */
+export function viewAlignClass(align: ViewAlign, sideNav = false): string {
+    return resolveViewAlign(align, sideNav) === 'start' ? 'ms-0 me-auto' : 'mx-auto';
+}
+
+function readAlign(key: string): ViewAlign {
+    try {
+        const raw = window.localStorage.getItem(key);
+        return raw && (VIEW_ALIGNS as string[]).includes(raw) ? (raw as ViewAlign) : 'auto';
+    } catch {
+        return 'auto';
+    }
+}
+
+/**
+ * Gewählte Ausrichtung lesen und je Browser speichern (Vorgabe «Automatisch»). Folgt Änderungen an anderen Stellen
+ * derselben Seite (z. B. Fenster «Erscheinungsbild») und in anderen Tabs. `null` löscht die Wahl (= Vorgabe).
+ */
+export function useViewAlign(storageKey: string = VIEW_ALIGN_STORAGE_KEY): [ViewAlign, (v: ViewAlign | null) => void] {
+    const [align, setState] = useState<ViewAlign>(() => (typeof window === 'undefined' ? 'auto' : readAlign(storageKey)));
+    useEffect(() => {
+        const reread = () => setState(readAlign(storageKey));
+        const onStorage = (e: StorageEvent) => (e.key === null || e.key === storageKey) && reread();
+        window.addEventListener('storage', onStorage);
+        window.addEventListener(VIEW_ALIGN_EVENT, reread);
+        return () => {
+            window.removeEventListener('storage', onStorage);
+            window.removeEventListener(VIEW_ALIGN_EVENT, reread);
+        };
+    }, [storageKey]);
+    const set = useCallback(
+        (v: ViewAlign | null) => {
+            try {
+                if (v === null) window.localStorage.removeItem(storageKey);
+                else window.localStorage.setItem(storageKey, v);
+            } catch {
+                /* privater Modus: gilt bis zum Neuladen */
+            }
+            setState(v ?? 'auto');
+            window.dispatchEvent(new Event(VIEW_ALIGN_EVENT));
+        },
+        [storageKey],
+    );
+    return [align, set];
+}
+
 export type ViewWidthToggleProps = {
     value: ViewWidth;
     onChange: (view: ViewWidth) => void;
