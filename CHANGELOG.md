@@ -9,6 +9,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.13.0] – 2026-12-14
+
 ### Hinzugefügt
 
 - **Ausrichtung der Seite** (#212, DS37, KONZEPT-TOKENS 4.3a): Zur Seitenbreite kommt die Ausrichtung Automatisch
