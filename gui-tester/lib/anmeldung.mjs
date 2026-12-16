@@ -4,9 +4,12 @@
 //   DEV_BENUTZER        Benutzername (Vorgabe markus)
 //   DEV_PASSWORT_HASH   scrypt-Hash, erzeugt mit «node lib/anmeldung.mjs hash» (liest das Passwort von stdin)
 //   DEV_SITZUNG_TAGE    Gültigkeit der Sitzung in Tagen (Vorgabe 7)
+//   DEV_PASSWORT_DATEI  Hash aus «Passwort ändern» in der App (#219); gilt vor DEV_PASSWORT_HASH
 //
 // Das Geheimnis für die Signatur leitet sich aus dem Hash ab: Wer das Passwort ändert, meldet alle Sitzungen ab.
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const COOKIE = 'eduksx_dev_sitzung';
@@ -35,20 +38,63 @@ const gleich = (a, b) => {
     return x.length === y.length && timingSafeEqual(x, y);
 };
 
-/** Einstellungen aus der Umgebung; null = Anmeldung aus. Auf DEV ist sie Pflicht. */
+const hashGueltig = (h) => h.startsWith('scrypt:') && h.split(':').length === 6;
+
+/** Hash aus «Passwort ändern» (Datei im Daten-Ordner) oder null, wenn keine gültige Datei da ist. */
+export function hashDateiLesen(datei) {
+    if (!datei || !existsSync(datei)) return null;
+    const h = readFileSync(datei, 'utf8').trim();
+    return hashGueltig(h) ? h : null;
+}
+
+/**
+ * Einstellungen aus der Umgebung; null = Anmeldung aus. Auf DEV ist sie Pflicht. Ein in der App geänderter Hash
+ * (DEV_PASSWORT_DATEI) gilt vor DEV_PASSWORT_HASH, damit er ein neues Ausrollen übersteht.
+ */
 export function anmeldungEinstellungen(umgebung, env = process.env) {
-    const hash = (env.DEV_PASSWORT_HASH ?? '').trim();
+    const datei = (env.DEV_PASSWORT_DATEI ?? '').trim() || null;
+    const ausEnv = (env.DEV_PASSWORT_HASH ?? '').trim();
+    const ausDatei = ausEnv ? hashDateiLesen(datei) : null;
+    const hash = ausDatei ?? ausEnv;
     if (!hash) {
         if (umgebung === 'dev') throw new Error('DEV_PASSWORT_HASH fehlt: Auf DEV läuft die App nur mit Anmeldung (gui-tester/deploy/server/passwort.sh).');
         return null;
     }
-    if (!hash.startsWith('scrypt:') || hash.split(':').length !== 6) throw new Error('DEV_PASSWORT_HASH hat ein unbekanntes Format (erwartet «scrypt:…», siehe passwort.sh).');
+    if (!hashGueltig(hash)) throw new Error('DEV_PASSWORT_HASH hat ein unbekanntes Format (erwartet «scrypt:…», siehe passwort.sh).');
     const tage = Number(env.DEV_SITZUNG_TAGE ?? 7);
     return {
         benutzer: (env.DEV_BENUTZER ?? 'markus').trim() || 'markus',
         hash,
         geheimnis: createHmac('sha256', 'eduksx-ui-sitzung').update(hash).digest(),
         dauerMs: (Number.isFinite(tage) && tage > 0 ? Math.min(tage, 30) : 7) * 86_400_000,
+        datei,
+        quelle: ausDatei ? 'app' : 'umgebung',
+    };
+}
+
+/** Mindestlänge eines Passworts (wie passwort.sh) */
+export const PASSWORT_MIN = 12;
+
+/**
+ * «Passwort ändern» (#219): prüft das aktuelle Passwort und das neue, speichert den neuen Hash in der Datei
+ * (atomar, nur für den Besitzer lesbar) und gibt die neuen Einstellungen zurück. Das neue Geheimnis meldet alle
+ * bisherigen Sitzungen ab. Fehler als { fehler, status }.
+ */
+export function passwortAendern(e, { aktuell, neu, wiederholung }) {
+    if (!e.datei) return { fehler: 'Passwort ändern ist hier nicht eingerichtet.', status: 400 };
+    if (!passwortPruefen(aktuell, e.hash)) return { fehler: 'Das aktuelle Passwort ist falsch.', status: 401, fehlversuch: true };
+    const n = String(neu ?? '');
+    if (n.length < PASSWORT_MIN) return { fehler: `Das neue Passwort braucht mindestens ${PASSWORT_MIN} Zeichen.`, status: 400 };
+    if (n !== String(wiederholung ?? '')) return { fehler: 'Die Wiederholung stimmt nicht mit dem neuen Passwort überein.', status: 400 };
+    if (passwortPruefen(n, e.hash)) return { fehler: 'Das neue Passwort muss sich vom aktuellen unterscheiden.', status: 400 };
+    const hash = hashErzeugen(n);
+    mkdirSync(dirname(e.datei), { recursive: true });
+    const tmp = `${e.datei}.neu`;
+    writeFileSync(tmp, `${hash}\n`, { mode: 0o600 });
+    chmodSync(tmp, 0o600);
+    renameSync(tmp, e.datei);
+    return {
+        einstellungen: { ...e, hash, geheimnis: createHmac('sha256', 'eduksx-ui-sitzung').update(hash).digest(), quelle: 'app' },
     };
 }
 

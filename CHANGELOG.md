@@ -9,6 +9,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Passwort ändern auf DEV** (#219, `EDX-UI:allgemein`): Angemeldet zeigt die Kopfzeile der App auf dem DEV-Server
+  «Passwort ändern» (Dialog mit aktuellem, neuem und wiederholtem Passwort). Der neue Hash liegt im Daten-Ordner und
+  gilt vor `DEV_PASSWORT_HASH`; andere Sitzungen werden abgemeldet. `passwort.sh` bleibt für ein vergessenes Passwort.
+  Nur App und Server, keine Übernahme in Modulen nötig.
+
 ## [0.13.0] – 2026-12-14
 
 ### Hinzugefügt

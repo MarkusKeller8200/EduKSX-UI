@@ -100,7 +100,14 @@ in 15 Minuten ist 15 Minuten Pause. Ohne Anmeldung erreichbar sind nur `/anmelde
 `/favicon.png` und `/api/info` (nur Umgebung und Version, für die Prüfung beim Ausrollen); die eigene Prüfung des
 GUI-Testers läuft von innen über `127.0.0.1`. Ohne `DEV_PASSWORT_HASH` startet die App auf DEV nicht.
 
-**Passwort setzen oder ändern** (ein neues Passwort meldet alle Sitzungen ab), als root auf dem Server:
+**Passwort ändern in der App** (#219): Angemeldet in der Kopfzeile «Passwort ändern» wählen, aktuelles Passwort und
+zweimal das neue (mindestens 12 Zeichen). Der Server prüft das aktuelle Passwort (gleiche Sperre wie bei der
+Anmeldung), speichert den neuen scrypt-Hash in `DEV_PASSWORT_DATEI` (auf DEV `/data/passwort-hash`, nur für den
+Besitzer lesbar) und meldet alle anderen Sitzungen ab; die eigene bleibt angemeldet. Dieser Hash gilt vor
+`DEV_PASSWORT_HASH` aus `.env` und übersteht jedes Ausrollen.
+
+**Passwort setzen oder vergessen** (ein neues Passwort meldet alle Sitzungen ab), als root auf dem Server. Das Skript
+löscht auch einen in der App gesetzten Hash, danach gilt wieder `.env`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/passwort.sh -o /tmp/passwort.sh

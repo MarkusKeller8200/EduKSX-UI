@@ -1,7 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // @ts-expect-error Server-Modul ohne Typen (gui-tester)
-import { anmeldungEinstellungen, cookieLesen, hashErzeugen, passwortPruefen, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from '../gui-tester/lib/anmeldung.mjs';
+import { anmeldungEinstellungen, cookieLesen, hashErzeugen, passwortAendern, passwortPruefen, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from '../gui-tester/lib/anmeldung.mjs';
+// @ts-expect-error – ohne @types/node
+import { mkdtempSync, readFileSync, statSync } from 'node:fs';
+// @ts-expect-error – ohne @types/node
+import { tmpdir } from 'node:os';
+// @ts-expect-error – ohne @types/node
+import { join } from 'node:path';
+import { PasswortAendernDialog } from '../site/src/passwort-aendern';
 import { AuthLayout, LoginForm } from '../src';
 import { expectAccessible } from './a11y';
 
@@ -73,5 +80,61 @@ describe('Anmeldung auf dem Server (gui-tester/lib/anmeldung.mjs)', () => {
         expect(s.warten('1.2.3.4', t)).toBeGreaterThan(0);
         expect(s.warten('5.6.7.8', t)).toBe(0);
         expect(s.warten('1.2.3.4', t + 16 * 60_000)).toBe(0);
+    });
+});
+
+describe('Passwort ändern (#219)', () => {
+    const alt = 'altes-passwort-123';
+    const datei = () => join(mkdtempSync(join(tmpdir(), 'pw-')), 'passwort-hash');
+
+    it('prüft aktuelles und neues Passwort, speichert den Hash und meldet andere Sitzungen ab', () => {
+        const d = datei();
+        const e = anmeldungEinstellungen('dev', { DEV_PASSWORT_HASH: hashErzeugen(alt), DEV_PASSWORT_DATEI: d });
+        expect(e.quelle).toBe('umgebung');
+        const vorher = sitzungErstellen(e);
+        expect(passwortAendern(e, { aktuell: 'falsch-falsch-1', neu: 'neues-passwort-456', wiederholung: 'neues-passwort-456' })).toMatchObject({ status: 401, fehlversuch: true });
+        expect(passwortAendern(e, { aktuell: alt, neu: 'kurz', wiederholung: 'kurz' }).status).toBe(400);
+        expect(passwortAendern(e, { aktuell: alt, neu: 'neues-passwort-456', wiederholung: 'neues-passwort-457' }).fehler).toMatch(/Wiederholung/);
+        expect(passwortAendern(e, { aktuell: alt, neu: alt, wiederholung: alt }).fehler).toMatch(/unterscheiden/);
+        const r = passwortAendern(e, { aktuell: alt, neu: 'neues-passwort-456', wiederholung: 'neues-passwort-456' });
+        expect(r.fehler).toBeUndefined();
+        expect(zugangPruefen(r.einstellungen, 'markus', 'neues-passwort-456')).toBe(true);
+        expect(zugangPruefen(r.einstellungen, 'markus', alt)).toBe(false);
+        expect(sitzungPruefen(r.einstellungen, vorher)).toBeNull();
+        if (!navigator.userAgent.includes('win32')) expect(statSync(d).mode & 0o777).toBe(0o600);
+        // Neustart (neues Ausrollen): die Datei gilt vor DEV_PASSWORT_HASH
+        const neu = anmeldungEinstellungen('dev', { DEV_PASSWORT_HASH: hashErzeugen(alt), DEV_PASSWORT_DATEI: d });
+        expect(neu.quelle).toBe('app');
+        expect(neu.hash).toBe(readFileSync(d, 'utf8').trim());
+        expect(zugangPruefen(neu, 'markus', 'neues-passwort-456')).toBe(true);
+    });
+
+    it('ohne Datei-Pfad nicht möglich', () => {
+        const e = anmeldungEinstellungen('dev', { DEV_PASSWORT_HASH: hashErzeugen(alt) });
+        expect(passwortAendern(e, { aktuell: alt, neu: 'neues-passwort-456', wiederholung: 'neues-passwort-456' }).status).toBe(400);
+    });
+
+    it('Dialog: prüft Länge und Wiederholung, zeigt Fehler und Erfolg', async () => {
+        const senden = vi.fn(async ({ aktuell }: { aktuell: string }) => (aktuell === alt ? undefined : 'Das aktuelle Passwort ist falsch.'));
+        render(<PasswortAendernDialog open onOpenChange={() => undefined} benutzer="markus" senden={senden} />);
+        const user = userEvent.setup();
+        const knopf = screen.getByRole('button', { name: 'Passwort ändern' });
+        expect(knopf).toBeDisabled();
+        await user.type(screen.getByLabelText(/^Aktuelles Passwort/), 'falsch-falsch-1');
+        await user.type(screen.getByLabelText(/^Neues Passwort\s*\*?$/), 'kurz');
+        expect(screen.getByText('Noch 8 Zeichen.')).toBeInTheDocument();
+        await user.type(screen.getByLabelText(/^Neues Passwort\s*\*?$/), '-lang-genug');
+        await user.type(screen.getByLabelText(/wiederholen/), 'anders');
+        expect(screen.getByText('Stimmt nicht mit dem neuen Passwort überein.')).toBeInTheDocument();
+        expect(knopf).toBeDisabled();
+        await user.clear(screen.getByLabelText(/wiederholen/));
+        await user.type(screen.getByLabelText(/wiederholen/), 'kurz-lang-genug');
+        await user.click(knopf);
+        expect(await screen.findByText('Das aktuelle Passwort ist falsch.')).toBeInTheDocument();
+        await user.clear(screen.getByLabelText(/^Aktuelles Passwort/));
+        await user.type(screen.getByLabelText(/^Aktuelles Passwort/), alt);
+        await user.click(screen.getByRole('button', { name: 'Passwort ändern' }));
+        expect(await screen.findByText(/Passwort geändert/)).toBeInTheDocument();
+        expect(senden).toHaveBeenLastCalledWith({ aktuell: alt, neu: 'kurz-lang-genug', wiederholung: 'kurz-lang-genug' });
     });
 });
