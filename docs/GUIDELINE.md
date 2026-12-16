@@ -88,9 +88,13 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
   Zugänge für Externe haben dieselben Umschalter für Ansicht und Farbschema (#71). PDFs bleiben immer hell.
   Module mit Seitenleiste: schlankere Kopfzeile nach §4.2.
 - **Seitenbreite (verbindlich, DS15, #70):** vier Stufen wie in EduKSX-Glossary – Mobil 384 px, Darstellungsoptimiert
-  1152 px (Vorgabe), Breit 1536 px, Voll. Inhalt zentriert (`viewWidthClass`). Detailseiten, Konto, Anmeldung und
-  Formulare bleiben bei Breit und Voll auf 1152 px. Gilt für alle Module, auch ohne EduKSX-Plattform
-  (KONZEPT-TOKENS 4.3).
+  1152 px (Vorgabe), Breit 1536 px, Voll. Ausrichtung nach KONZEPT-TOKENS 4.3a (`viewWidthClass`, `viewAlignClass`).
+  Höchststufe je **Seitenart** (#215): Info-Seiten bis Breit, Arbeitsseiten (Eingaben, Formulare, Detailseiten,
+  Tabellen, Listen) bis Voll, schmale Seiten (Anmeldung, Konto) immer 1152 px. Gilt für alle Module, auch ohne
+  EduKSX-Plattform (KONZEPT-TOKENS 4.3).
+- **Sitemap (Pflicht, #206):** Jedes Modul mit Oberfläche hat `/sitemap` (EduKSX-Architektur KONZEPT-MODULVORLAGE §4.5,
+  Regeln S1–S7), gebaut mit `Sitemap` und `buildSitemap` aus den Menüdaten (KONZEPT-BAUSTEINE §2.72); im Menü der Person
+  steht «Sitemap» zwischen «Hilfe» und «Abmelden».
 - **Lesebreite:** Fliesstext höchstens `max-w-prose` (65 Zeichen); Tabellen, Listen und Kacheln dürfen breiter sein.
 - **Raster 4 px.** Abstände: innerhalb eines Bausteins `gap-1`/`gap-2`, zwischen Bausteinen `gap-4`, in Karten
   `p-4`/`p-6`, **zwischen Abschnitten** `gap-6`/`gap-8` (bzw. `space-y-8`). Seitenrand auf dem Handy `p-4`, ab

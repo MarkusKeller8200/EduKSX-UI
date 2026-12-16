@@ -113,4 +113,10 @@ jobs:
       - name: Ausrollen
         run: |
           ssh vps "ui-deploy ausrollen $IMAGE"
+          # #207: Portfreigabe ins Protokoll, erwartet 127.0.0.1:4180->4180/tcp (nie 0.0.0.0)
+          ssh vps "ui-deploy status" | tee status.txt
+          if grep -Eq '(0\.0\.0\.0|\[::\]|:::):[0-9]+->4180' status.txt; then
+            echo "::error title=Port offen (#207)::GUI-Tester ist an alle Adressen gebunden statt an 127.0.0.1 – compose.yaml auf dem Server prüfen"
+            exit 1
+          fi
           echo "### dev: \`$IMAGE\` → https://$DEV_HOST" >> "$GITHUB_STEP_SUMMARY"

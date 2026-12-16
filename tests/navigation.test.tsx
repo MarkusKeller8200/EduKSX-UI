@@ -71,6 +71,23 @@ describe('Navigation & Aufbau aus dem INTRANET (#136)', () => {
         expect(menue).toHaveBeenCalled();
     });
 
+    it('Breadcrumbs (#216): mittlere Einträge ohne widersprüchliche Grundklasse, «…» nur auf dem Handy', () => {
+        const { container } = render(<Breadcrumbs items={[{ label: 'A', href: '#a' }, { label: 'B', href: '#b' }, { label: 'C', href: '#c' }, { label: 'D' }]} />);
+        const eintraege = Array.from(container.querySelectorAll('[data-slot="breadcrumb-item"]'));
+        expect(eintraege).toHaveLength(4);
+        for (const li of eintraege.slice(1, 3)) {
+            const klassen = li.className.split(' ');
+            expect(klassen).toContain('hidden');
+            expect(klassen).toContain('sm:inline-flex');
+            expect(klassen).not.toContain('inline-flex');
+        }
+        for (const li of [eintraege[0], eintraege[3]]) {
+            expect(li.className.split(' ')).not.toContain('hidden');
+        }
+        const auslassung = container.querySelector('[data-slot="breadcrumb-ellipsis"]');
+        expect(auslassung?.className.split(' ')).toContain('sm:hidden');
+    });
+
     it('Seitenleiste: aktiver Eintrag, Untermenü aufklappbar', async () => {
         render(<SideNav current="b1" groups={[{ id: 's', label: 'Start', href: '#s' }, { id: 'b', label: 'Begriffe', items: [{ id: 'b1', label: 'Alle', href: '#b1' }] }]} />);
         expect(screen.getByRole('link', { name: 'Alle' })).toHaveAttribute('aria-current', 'page');

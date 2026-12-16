@@ -20,8 +20,8 @@ export const VIEW_WIDTH_LABELS: Record<ViewWidth, string> = {
 };
 
 /**
- * Tailwind-Klasse der Seitenbreite je Ansicht. Darstellungsoptimierte Seiten (Detailseite, Konto, Anmeldung,
- * Formulare) nutzen immer `optimized`, auch wenn die Person «Breit» oder «Voll» gewählt hat.
+ * Tailwind-Klasse der Seitenbreite je Ansicht. Wie breit eine Seite höchstens wird, regelt die Seitenart
+ * (`viewWidthClass(view, kind)`, #215).
  */
 export const VIEW_WIDTH_CLASSES: Record<ViewWidth, string> = {
     mobile: 'max-w-page-mobile',
@@ -31,13 +31,49 @@ export const VIEW_WIDTH_CLASSES: Record<ViewWidth, string> = {
 };
 
 /**
- * Breite des Seitenbereichs für eine Seite (#70, DS15): Darstellungsoptimierte Seiten (Detailseite, Konto, Anmeldung,
- * Formulare) bleiben bei «Breit» und «Voll» auf der optimierten Breite und zentriert; nur «Mobil» macht sie schmaler.
- * Listen und Tabellen nutzen die gewählte Breite. Entspricht `pageWidthClass` in EduKSX-Glossary.
+ * Seitenart (#215, DS15 ergänzt): legt die Höchststufe der Seitenbreite fest.
+ * - `info`: Info- und Textseiten – Darstellungsoptimiert und Breit; bei «Voll» gilt Breit (lange Zeilen).
+ * - `work`: Seiten mit Eingaben, Tabellen, Listen, auch Formulare und Detailseiten – alle Stufen inkl. Voll.
+ * - `narrow`: schmale Seiten (Anmeldung, Konto) – immer Darstellungsoptimiert.
+ * «Mobil» macht jede Seite schmal.
  */
-export function viewWidthClass(view: ViewWidth, optimizedPage = false): string {
-    if (optimizedPage && view !== 'mobile') return VIEW_WIDTH_CLASSES.optimized;
-    return VIEW_WIDTH_CLASSES[view];
+export type PageKind = 'info' | 'work' | 'narrow';
+
+export const PAGE_KINDS: PageKind[] = ['info', 'work', 'narrow'];
+
+export const PAGE_KIND_LABELS: Record<PageKind, string> = {
+    info: 'Info-Seite',
+    work: 'Arbeitsseite',
+    narrow: 'Schmale Seite',
+};
+
+/** Höchststufe der Seitenbreite je Seitenart. */
+export const PAGE_KIND_MAX_WIDTH: Record<PageKind, ViewWidth> = {
+    info: 'wide',
+    work: 'full',
+    narrow: 'optimized',
+};
+
+/** Gewählte Ansicht, begrenzt auf die Höchststufe (`min(gewählt, max)` in der Reihenfolge von `VIEW_WIDTHS`). */
+export function limitViewWidth(view: ViewWidth, max: ViewWidth = 'full'): ViewWidth {
+    return VIEW_WIDTHS.indexOf(view) <= VIEW_WIDTHS.indexOf(max) ? view : max;
+}
+
+function maxOf(limit: boolean | ViewWidth | PageKind | undefined): ViewWidth {
+    if (limit === true) return 'optimized';
+    if (!limit) return 'full';
+    if (limit === 'info' || limit === 'work' || limit === 'narrow') return PAGE_KIND_MAX_WIDTH[limit];
+    return limit;
+}
+
+/**
+ * Breite des Seitenbereichs für eine Seite (#70, DS15; Seitenart #215). Zweites Argument:
+ * - Seitenart `'info' | 'work' | 'narrow'` oder eine Höchststufe (`'optimized' | 'wide' | 'full'`);
+ * - `true` = Kurzform für `'narrow'` (darstellungsoptimierte Seite, bisherige Schreibweise), `false`/leer = ohne Grenze.
+ * «Mobil» bleibt immer `max-w-page-mobile`. Entspricht `pageWidthClass` in EduKSX-Glossary.
+ */
+export function viewWidthClass(view: ViewWidth, limit: boolean | ViewWidth | PageKind = false): string {
+    return VIEW_WIDTH_CLASSES[limitViewWidth(view, maxOf(limit))];
 }
 
 export const VIEW_WIDTH_STORAGE_KEY = 'eduksx:ansicht';

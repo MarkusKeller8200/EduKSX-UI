@@ -160,6 +160,8 @@ function Rahmen({ variant, modus, melden }: { variant: SideNavVariant; modus: 'd
                             items={[
                                 { id: 'profil', label: 'Profil', onSelect: () => melden('«Profil» gewählt') },
                                 { id: 'einstellungen', label: 'Einstellungen', onSelect: () => melden('«Einstellungen» gewählt') },
+                                { id: 'hilfe', label: 'Hilfe', onSelect: () => melden('«Hilfe» gewählt') },
+                                { id: 'sitemap', label: 'Sitemap', onSelect: () => melden('«Sitemap» gewählt') },
                                 { id: 'abmelden', label: 'Abmelden', separatorBefore: true, onSelect: () => melden('«Abmelden» gewählt') },
                             ]}
                         />
