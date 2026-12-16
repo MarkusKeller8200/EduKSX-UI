@@ -2,6 +2,8 @@
 # Passwort für die Anmeldung der App auf DEV setzen oder ändern (Login statt Basic Auth). Als root im Browser-Terminal
 # des VPS (hPanel → VPS → Browser-Terminal). Das Passwort wird nicht angezeigt, nicht gespeichert und nicht als
 # Argument übergeben; in .env steht nur der scrypt-Hash (DEV_PASSWORT_HASH). Ein neues Passwort meldet alle ab.
+# Normal ändert man das Passwort in der App («Passwort ändern» in der Kopfzeile, #219); dieses Skript ist für das
+# Einrichten und für ein vergessenes Passwort. Es löscht den in der App gesetzten Hash (/data/passwort-hash).
 #
 #   curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/passwort.sh -o /tmp/passwort.sh
 #   less /tmp/passwort.sh && bash /tmp/passwort.sh
@@ -34,6 +36,10 @@ grep -q '^DEV_BENUTZER=' "$ORDNER/.env" || echo "DEV_BENUTZER=markus" >> "$ORDNE
 echo "DEV_PASSWORT_HASH=$hash" >> "$ORDNER/.env"
 chmod 600 "$ORDNER/.env"
 echo "Gespeichert in $ORDNER/.env (DEV_PASSWORT_HASH; die alte Zeile DEV_ANMELDUNG für Basic Auth ist entfernt)."
+# Ein in der App geänderter Hash (#219) gilt vor .env: entfernen, damit das Passwort von hier gilt.
+if (cd "$ORDNER" && docker compose run --rm --no-deps --entrypoint rm eduksx-ui -f /data/passwort-hash) >/dev/null 2>&1; then
+    echo "In der App gesetztes Passwort entfernt (falls vorhanden)."
+fi
 if docker compose --project-directory "$ORDNER" ps --status running -q 2>/dev/null | grep -q .; then
     if grep -q 'DEV_PASSWORT_HASH' "$ORDNER/compose.yaml"; then
         (cd "$ORDNER" && docker compose up -d) && echo "App neu gestartet – das neue Passwort gilt."

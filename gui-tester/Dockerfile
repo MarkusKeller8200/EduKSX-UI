@@ -21,7 +21,8 @@ ENV GUI_TESTER_ENV=dev \
     GUI_TESTER_PORT=4180 \
     GUI_TESTER_BIND=0.0.0.0 \
     GUI_TESTER_BERICHTE=/data/berichte \
-    GUI_PROTOTYP_DB=/data/prototypen.sqlite
+    GUI_PROTOTYP_DB=/data/prototypen.sqlite \
+    DEV_PASSWORT_DATEI=/data/passwort-hash
 RUN mkdir -p /data/berichte && chown -R pwuser /data
 USER pwuser
 EXPOSE 4180

@@ -22,7 +22,7 @@ import { katalog } from './lib/regeln.mjs';
 import { coreWeiterleiten, coreZiel } from './lib/core-proxy.mjs';
 import { umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
 import { githubEinstellungen, standNachGithub } from './lib/github-abgleich.mjs';
-import { anmeldungEinstellungen, cookieLesen, cookieSetzen, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from './lib/anmeldung.mjs';
+import { anmeldungEinstellungen, cookieLesen, cookieSetzen, passwortAendern, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from './lib/anmeldung.mjs';
 import { ablageOeffnen, schluesselPruefen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
@@ -37,10 +37,13 @@ try {
     process.exit(1);
 }
 
-/** Anmeldung der App (statt Basic Auth): auf DEV Pflicht, lokal nur mit DEV_PASSWORT_HASH. */
+/**
+ * Anmeldung der App (statt Basic Auth): auf DEV Pflicht, lokal nur mit DEV_PASSWORT_HASH. «Passwort ändern» (#219)
+ * speichert den neuen Hash in DEV_PASSWORT_DATEI (auf DEV /data/passwort-hash), der dann vor .env gilt.
+ */
 let ANMELDUNG;
 try {
-    ANMELDUNG = anmeldungEinstellungen(umgebung);
+    ANMELDUNG = anmeldungEinstellungen(umgebung, { ...process.env, DEV_PASSWORT_DATEI: process.env.DEV_PASSWORT_DATEI ?? join(HIER, 'daten', 'passwort-hash') });
 } catch (e) {
     console.error(e.message);
     process.exit(1);
@@ -267,6 +270,24 @@ async function anmeldungBehandeln(req, res, pfad, url, benutzer) {
         SPERRE.erfolg(adresse);
         return senden(res, 200, { ok: true, weiter: weiterPruefen(daten.weiter) }, undefined, { 'Set-Cookie': cookieSetzen(sitzungErstellen(ANMELDUNG), Math.floor(ANMELDUNG.dauerMs / 1000), umgebung === 'dev') });
     }
+    if (req.method === 'POST' && pfad === '/api/passwort') {
+        if (!ANMELDUNG) return senden(res, 400, { fehler: 'Anmeldung ist hier nicht eingerichtet.' });
+        if (!benutzer) return senden(res, 401, { fehler: 'Bitte anmelden.' });
+        if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
+        const adresse = adresseVon(req);
+        const warten = SPERRE.warten(adresse);
+        if (warten > 0) return senden(res, 429, { fehler: `Zu viele Fehlversuche. Bitte in ${Math.ceil(warten / 60)} Minuten nochmals versuchen.` }, undefined, { 'Retry-After': String(warten) });
+        const daten = await lesenJson(req);
+        const r = passwortAendern(ANMELDUNG, { aktuell: daten.aktuell, neu: daten.neu, wiederholung: daten.wiederholung });
+        if (r.fehler) {
+            if (r.fehlversuch) SPERRE.fehlschlag(adresse);
+            return senden(res, r.status, { fehler: r.fehler });
+        }
+        SPERRE.erfolg(adresse);
+        // Neues Geheimnis: alle anderen Sitzungen sind abgemeldet, diese bekommt gleich eine neue.
+        ANMELDUNG = r.einstellungen;
+        return senden(res, 200, { ok: true }, undefined, { 'Set-Cookie': cookieSetzen(sitzungErstellen(ANMELDUNG), Math.floor(ANMELDUNG.dauerMs / 1000), umgebung === 'dev') });
+    }
     if (req.method === 'GET' && (pfad === '/anmelden' || pfad === '/anmelden.html')) {
         if (benutzer || !ANMELDUNG) return senden(res, 302, '', 'text/plain', { Location: weiterPruefen(url.searchParams.get('weiter')) });
         return statisch(req, res, '/anmelden.html');
@@ -279,7 +300,7 @@ const server = createServer(async (req, res) => {
     const pfad = url.pathname;
     try {
         const benutzer = ANMELDUNG ? sitzungPruefen(ANMELDUNG, cookieLesen(req.headers.cookie)) : null;
-        if (pfad === '/api/anmeldung' || pfad === '/api/anmelden' || pfad === '/api/abmelden' || pfad === '/anmelden' || pfad === '/anmelden.html') {
+        if (pfad === '/api/anmeldung' || pfad === '/api/anmelden' || pfad === '/api/abmelden' || pfad === '/api/passwort' || pfad === '/anmelden' || pfad === '/anmelden.html') {
             const r = await anmeldungBehandeln(req, res, pfad, url, benutzer);
             if (r !== null) return r;
         }

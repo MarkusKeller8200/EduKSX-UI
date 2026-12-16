@@ -20,6 +20,10 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `'info'` (bis Breit), `'work'` (bis Voll) oder `'narrow'` (immer Darstellungsoptimiert) bzw. direkt einer Höchststufe;
   dazu `limitViewWidth`, `PAGE_KINDS`, `PAGE_KIND_LABELS`, `PAGE_KIND_MAX_WIDTH`. Bisherige Aufrufe mit `true`/`false`
   bleiben gleich. Formulare und Detailseiten dürfen neu «Voll» (`'work'`). `EDX-UI:ansicht`
+- **Passwort ändern auf DEV** (#219, `EDX-UI:allgemein`): Angemeldet zeigt die Kopfzeile der App auf dem DEV-Server
+  «Passwort ändern» (Dialog mit aktuellem, neuem und wiederholtem Passwort). Der neue Hash liegt im Daten-Ordner und
+  gilt vor `DEV_PASSWORT_HASH`; andere Sitzungen werden abgemeldet. `passwort.sh` bleibt für ein vergessenes Passwort.
+  Nur App und Server, keine Übernahme in Modulen nötig.
 
 ### Behoben
 
