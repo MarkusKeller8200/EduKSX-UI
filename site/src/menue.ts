@@ -34,7 +34,7 @@ export const MENUE: MenueGruppe[] = [
     {
         id: 'navigation',
         titel: 'Navigation & Aufbau',
-        seiten: ['menue', 'seitenpanel', 'reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht'],
+        seiten: ['menue', 'sitemap', 'seitenpanel', 'reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht'],
     },
     {
         id: 'eingabe',

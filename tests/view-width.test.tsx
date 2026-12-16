@@ -1,7 +1,7 @@
 import { act, render, renderHook, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { AppearanceButton, VIEW_ALIGN_HEADER_STORAGE_KEY, VIEW_ALIGN_STORAGE_KEY, ViewAlignToggle, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, ViewWidthToggle, resolveViewAlign, useViewAlign, useViewWidth, viewAlignClass, viewWidthClass, type ViewWidth } from '../src';
+import { AppearanceButton, VIEW_ALIGN_HEADER_STORAGE_KEY, VIEW_ALIGN_STORAGE_KEY, ViewAlignToggle, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, ViewWidthToggle, resolveViewAlign, useViewAlign, useViewWidth, viewAlignClass, viewWidthClass, limitViewWidth, PAGE_KIND_MAX_WIDTH, type ViewWidth } from '../src';
 
 function Demo() {
     const [v, setV] = useState<ViewWidth>('optimized');
@@ -36,6 +36,30 @@ describe('ViewWidthToggle (#19)', () => {
         window.localStorage.setItem(VIEW_WIDTH_STORAGE_KEY, 'narrow');
         const { result } = renderHook(() => useViewWidth());
         expect(result.current[0]).toBe('optimized');
+    });
+
+    it('viewWidthClass: Seitenart begrenzt die Breite (#215)', () => {
+        // Info-Seite: bei «Voll» gilt Breit
+        expect(viewWidthClass('full', 'info')).toBe('max-w-page-wide');
+        expect(viewWidthClass('wide', 'info')).toBe('max-w-page-wide');
+        expect(viewWidthClass('optimized', 'info')).toBe('max-w-page-optimized');
+        expect(viewWidthClass('mobile', 'info')).toBe('max-w-page-mobile');
+        // Arbeitsseite: alle Stufen
+        expect(viewWidthClass('full', 'work')).toBe('max-w-none');
+        // Schmale Seite = bisher `true`
+        expect(viewWidthClass('full', 'narrow')).toBe('max-w-page-optimized');
+        expect(viewWidthClass('mobile', 'narrow')).toBe('max-w-page-mobile');
+        // Höchststufe direkt
+        expect(viewWidthClass('full', 'wide')).toBe('max-w-page-wide');
+        expect(viewWidthClass('mobile', 'wide')).toBe('max-w-page-mobile');
+        expect(limitViewWidth('wide', 'optimized')).toBe('optimized');
+        expect(limitViewWidth('optimized', 'wide')).toBe('optimized');
+        expect(PAGE_KIND_MAX_WIDTH).toEqual({ info: 'wide', work: 'full', narrow: 'optimized' });
+        // bisherige Aufrufe unverändert
+        for (const v of ['mobile', 'optimized', 'wide', 'full'] as ViewWidth[]) {
+            expect(viewWidthClass(v, false)).toBe(VIEW_WIDTH_CLASSES[v]);
+            expect(viewWidthClass(v, true)).toBe(viewWidthClass(v, 'narrow'));
+        }
     });
 
     it('viewWidthClass: darstellungsoptimierte Seiten bleiben bei Breit und Voll schmal (#70)', () => {

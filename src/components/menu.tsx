@@ -282,7 +282,9 @@ export function Breadcrumbs({ items, onMenu, label = 'Pfad', className }: Breadc
         <nav aria-label={label} data-slot="breadcrumbs" className={className}>
             <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
                 {items.map((it, i) => {
-                    // Auf dem Handy nur erster und letzter Eintrag, dazwischen «…»
+                    // Auf dem Handy nur erster und letzter Eintrag, dazwischen «…». Mittlere Einträge tragen kein
+                    // `inline-flex` als Grundklasse: sonst entscheidet die CSS-Reihenfolge der Anwendung zwischen
+                    // `inline-flex` und `hidden` (#216).
                     const mitte = i > 0 && i < letzte;
                     const inhalt =
                         i === letzte ? (
@@ -304,12 +306,12 @@ export function Breadcrumbs({ items, onMenu, label = 'Pfad', className }: Breadc
                         );
                     return (
                         <Fragment key={i}>
-                            <li className={cn('inline-flex items-center gap-1.5', mitte && 'hidden sm:inline-flex')}>
+                            <li data-slot="breadcrumb-item" className={mitte ? 'hidden items-center gap-1.5 sm:inline-flex' : 'inline-flex items-center gap-1.5'}>
                                 {inhalt}
                                 {i < letzte && <ChevronRightSymbol className="size-3.5" />}
                             </li>
                             {i === 0 && letzte > 1 && (
-                                <li aria-hidden="true" className="inline-flex items-center gap-1.5 sm:hidden">
+                                <li aria-hidden="true" data-slot="breadcrumb-ellipsis" className="inline-flex items-center gap-1.5 sm:hidden">
                                     …<ChevronRightSymbol className="size-3.5" />
                                 </li>
                             )}

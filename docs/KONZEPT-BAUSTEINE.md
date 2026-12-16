@@ -290,7 +290,8 @@ Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
 - **Nach der Auswahl** schliesst sich das Menü auf dem Handy.
 - **Fuss** (fest, von oben): optional «App installieren» (PWA), **Version-Box** (`SideNavVersion`, GUIDELINE §4.1),
   Sprachwahl (kompakt, Flagge und Sprachname in der eigenen Sprache), **Person** (Avatar mit Initialen, Name,
-  Menü mit Profil, Einstellungen, Abmelden; öffnet nach oben bzw. in der Symbolleiste nach rechts).
+  Menü mit Profil, Einstellungen, Hilfe, **Sitemap** (#206, §2.72), Abmelden; öffnet nach oben bzw. in der Symbolleiste
+  nach rechts). «Sitemap» steht zwischen «Hilfe» und «Abmelden»; die Module geben den Eintrag in `items` mit.
 
 **Einklappen und Breite (nur Tablet und Desktop, `desk:`).**
 
@@ -808,6 +809,39 @@ Für das Seitenmuster «Entwickler» (KONZEPT-OBERFLAECHE §3.16): Aufruf mit **
 DELETE; Farbe zusätzlich), Pfad in Mono, Zusammenfassung; aufklappbar Berechtigung, Parameter (Pflicht mit *),
 Beispiel-Anfrage und -Antwort (CodeBlock mit Kopieren). Nur erfundene Beispieldaten.
 
+### 2.72 Sitemap (#206) – `Sitemap`, `buildSitemap`, `countSitemap`, `filterSitemap`
+
+Kennung `EDX-UI:sitemap`. Jedes Modul mit Oberfläche hat die Seite `/sitemap` (Pflicht, EduKSX-Architektur
+KONZEPT-MODULVORLAGE §4.5, Regeln S1–S7) und baut sie mit diesem Baustein, ohne die Seitenliste von Hand zu pflegen.
+
+- **Daten** (`src/lib/sitemap.ts`): `buildSitemap(groups, pages)` nimmt die Menüdaten (`NavGroup[]`, schon nach Rechten
+  gefiltert) und je Menü-ID die Seiten ohne eigenen Menüpunkt (`SitemapPage`: `path` mit Platzhaltern wie in der Route,
+  `label`, `reach` = `link` über eine Seite / `flow` Ablauf / `mail` Mail oder Brief / `menu` echte Adresse des
+  Menüpunkts hinter einer festen Weiterleitung, `via` Weg als Text, `hidden` bei strengerem Recht). Reihenfolge wie das
+  Menü; Untereinträge rekursiv; `planned` bleibt sichtbar mit «geplant», ohne Link. Seiten unter einem nicht sichtbaren
+  Menüpunkt fallen weg (S3). Adressen mit `{…}` werden nie zu Links. `countSitemap` zählt Seiten und Seiten ohne
+  Menüpunkt (ohne geplante und reine Untermenüs), `filterSitemap` sucht in Name, Adresse und Weg (ohne Akzente und
+  Gross/Klein) und filtert «nur ohne Menüpunkt»; Menüpunkte über einem Treffer bleiben gedämpft als Weg stehen.
+- **Baustein** `Sitemap` (`sections`, `showPaths` Vorgabe an, `labels`, `linkComponent` für Inertia-Links,
+  `defaultFilter`): Kopf mit zwei Kennzahlen («Seiten», «ohne Menüpunkt», `StatCount`), Suchfeld (`SearchField`),
+  Umschalter «Alle Seiten» / «Nur ohne Menüpunkt» (`ToggleGroup`) und Sprungleiste zu den Abschnitten. Je Menügruppe ein
+  Abschnitt mit `h2` und Farbbalken links aus `NavGroup.color` (Token), darunter eine verschachtelte Liste (`ul`/`li`,
+  keine Tabelle): Name als Link bzw. Text, rechts die Adresse in Mono (`translate="no"`, bricht um), darunter gedämpft
+  der Weg. Eigene Abschnitte (z. B. «Öffentliche Seiten») gibt das Modul zusätzlich mit.
+- **Seiten ohne Menüpunkt** tragen ein `Badge` mit Text («über Seite», «Ablauf», «Mail/Brief») und eine Randmarkierung
+  links in `destructive` – nie nur Farbe (WCAG 1.4.1). Menüpunkte tragen kein Kennzeichen.
+- Leere Suche: «Keine Treffer.»; die Trefferzahl wird angesagt (`aria-live="polite"`). Hell, dunkel, hoher Kontrast;
+  ganz mit Tastatur; Handy ohne waagrechtes Scrollen. `data-slot="sitemap"`, `sitemap-section`, `sitemap-node`. Texte
+  Deutsch (`SITEMAP_LABELS`), alle übersteuerbar.
+- **Nicht im Paket:** `sitemap.xml` und `robots.txt` entstehen auf dem Server des Moduls (Architektur S5/S6); UI liefert
+  nur die Seite für Menschen.
+
+```tsx
+// EDX-UI:sitemap
+const sections = buildSitemap(sekNav(auth.can), SITEMAP_PAGES);
+<Sitemap sections={[...sections, publicSection]} linkComponent={InertiaLink} />
+```
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -855,6 +889,7 @@ Beispiel-Anfrage und -Antwort (CodeBlock mit Kopieren). Nur erfundene Beispielda
 | #150–#153 | Planner: Kalender, Termine, Zeitstrahl/Ressourcen, Stundenplan (2.53–2.56) | Meilenstein 0.9.0 |
 | #154–#156 | KI: Unterhaltung, Nachvollziehbarkeit, Datenschutz und Freigabe (2.57–2.59) | Meilenstein 0.9.0 |
 | #183–#187 | Fachbausteine aus den Prototypen und Rest INTRANET (2.60–2.71) | Meilenstein 0.10.0 |
+| #206 | Sitemap aus den Menüdaten (2.72) | Meilenstein 0.14.0 |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 

@@ -11,10 +11,14 @@ import {
     VIEW_ALIGN_LABELS,
     VIEW_WIDTH_CLASSES,
     VIEW_WIDTH_LABELS,
+    PAGE_KINDS,
+    PAGE_KIND_LABELS,
+    PAGE_KIND_MAX_WIDTH,
     ViewAlignToggle,
     ViewWidthToggle,
     resolveViewAlign,
     viewAlignClass,
+    viewWidthClass,
     type ViewAlign,
     type ViewWidth,
 } from '../../../../src/components/view-width-toggle';
@@ -44,6 +48,18 @@ export function ViewWidthToggleSeite() {
                             <div className={cn('mx-auto rounded-sm bg-muted p-3 text-center text-sm', VIEW_WIDTH_CLASSES[view])} aria-live="polite">
                                 Seitenbereich: {VIEW_WIDTH_LABELS[view]} (<code>{VIEW_WIDTH_CLASSES[view]}</code>)
                             </div>
+                        </div>
+                    </Example>
+                    <Example label="Seitenart: Höchststufe je Seite (#215)" className="space-y-2">
+                        <p className="text-sm text-muted-foreground">
+                            Gewählt: {VIEW_WIDTH_LABELS[view]}. Info-Seiten gehen bis «Breit», Arbeitsseiten (Eingaben, Tabellen, Listen) bis «Voll», schmale Seiten bleiben darstellungsoptimiert.
+                        </p>
+                        <div className="space-y-2 rounded-md border border-dashed border-border p-2" aria-live="polite">
+                            {PAGE_KINDS.map((k) => (
+                                <div key={k} className={cn('mx-auto rounded-sm bg-muted p-2 text-center text-sm', viewWidthClass(view, k))}>
+                                    {PAGE_KIND_LABELS[k]} (bis {VIEW_WIDTH_LABELS[PAGE_KIND_MAX_WIDTH[k]]}): <code>{viewWidthClass(view, k)}</code>
+                                </div>
+                            ))}
                         </div>
                     </Example>
                     <Example label="Ausrichtung zentriert oder links" className="space-y-3">
@@ -89,12 +105,14 @@ const sideNav = true;                     // Modul mit Seitenleiste (SidebarLayo
 <ViewWidthToggle value={view} onChange={setView} />
 <ViewAlignToggle sideNav={sideNav} />     // erscheint nur, wenn die Person es im Erscheinungsbild einschaltet
 <FullscreenButton />
-<div className={cn('w-full', viewWidthClass(view), viewAlignClass(align, sideNav))}>…</div>
+<div className={cn('w-full', viewWidthClass(view, 'work'), viewAlignClass(align, sideNav))}>…</div>
+// Seitenart (#215): 'info' bis Breit, 'work' bis Voll, 'narrow' immer darstellungsoptimiert (true = 'narrow')
 <AppFooter … widthClassName={viewWidthClass(view)} alignClassName={viewAlignClass(align, sideNav)} />
 `}
             pruefen={[
                 'Vier Symbol-Knöpfe Handy, Laptop, Pfeil, Maximieren; Tooltip und Bildschirmleser sagen die Ansicht',
                 'Seitenbereich wird 384 px, 1152 px, 1536 px bzw. ganz breit',
+                'Seitenart: bei «Voll» bleibt die Info-Seite auf Breit, die Arbeitsseite wird ganz breit, die schmale Seite bleibt 1152 px',
                 'Erscheinungsbild › «Ausrichtung in der Kopfzeile zeigen» blendet die drei Knöpfe neben der Breite ein',
                 'Ausrichtung: Automatisch = links mit Seitenleiste, zentriert ohne; Zentriert und Links übersteuern',
                 'Vollbild startet, Knopf heisst danach «Vollbild beenden», Escape beendet',

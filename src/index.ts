@@ -40,8 +40,8 @@ export { ColorSchemeToggle, useColorScheme, resolveDark, COLOR_SCHEMES, COLOR_SC
 export type { ColorScheme, ColorSchemeToggleProps } from './components/color-scheme-toggle';
 export { ContrastToggle, useContrast, CONTRAST_STORAGE_KEY } from './components/contrast-toggle';
 export type { ContrastToggleProps } from './components/contrast-toggle';
-export { ViewWidthToggle, FullscreenButton, useViewWidth, VIEW_WIDTHS, VIEW_WIDTH_LABELS, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, viewWidthClass, useViewAlign, resolveViewAlign, viewAlignClass, VIEW_ALIGNS, VIEW_ALIGN_LABELS, VIEW_ALIGN_STORAGE_KEY, VIEW_ALIGN_EVENT, ViewAlignToggle, useViewAlignInHeader, VIEW_ALIGN_HEADER_STORAGE_KEY } from './components/view-width-toggle';
-export type { ViewWidth, ViewAlign, ViewAlignToggleProps, ViewWidthToggleProps, FullscreenButtonProps } from './components/view-width-toggle';
+export { ViewWidthToggle, FullscreenButton, useViewWidth, VIEW_WIDTHS, VIEW_WIDTH_LABELS, VIEW_WIDTH_CLASSES, VIEW_WIDTH_STORAGE_KEY, viewWidthClass, limitViewWidth, PAGE_KINDS, PAGE_KIND_LABELS, PAGE_KIND_MAX_WIDTH, useViewAlign, resolveViewAlign, viewAlignClass, VIEW_ALIGNS, VIEW_ALIGN_LABELS, VIEW_ALIGN_STORAGE_KEY, VIEW_ALIGN_EVENT, ViewAlignToggle, useViewAlignInHeader, VIEW_ALIGN_HEADER_STORAGE_KEY } from './components/view-width-toggle';
+export type { ViewWidth, PageKind, ViewAlign, ViewAlignToggleProps, ViewWidthToggleProps, FullscreenButtonProps } from './components/view-width-toggle';
 export {
     AppearanceButton,
     AppearanceDialog,
@@ -258,3 +258,7 @@ export { FitLabel } from './components/fit-label';
 export type { FitLabelProps } from './components/fit-label';
 export { ApiEndpoint } from './components/api-endpoint';
 export type { HttpMethod, ApiParameter, ApiEndpointProps } from './components/api-endpoint';
+export { Sitemap, SITEMAP_LABELS } from './components/sitemap';
+export type { SitemapProps, SitemapLabels, SitemapLinkComponent } from './components/sitemap';
+export { buildSitemap, countSitemap, filterSitemap, hasPlaceholder, sitemapSearchText } from './lib/sitemap';
+export type { SitemapReach, SitemapPage, SitemapNode, SitemapSection, SitemapFilter } from './lib/sitemap';

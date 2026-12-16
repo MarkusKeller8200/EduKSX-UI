@@ -9,6 +9,24 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Sitemap** (#206, KONZEPT-BAUSTEINE §2.72): Baustein `Sitemap` und `buildSitemap`, `countSitemap`,
+  `filterSitemap` bauen die Pflichtseite `/sitemap` aus den Menüdaten (Architektur KONZEPT-MODULVORLAGE §4.5):
+  Menübaum nach Rechten, Seiten ohne Menüpunkt mit Kennzeichen und Weg, Suche, Filter «Nur ohne Menüpunkt»,
+  Kennzahlen; `linkComponent` für Inertia-Links. Im Menü der Person steht «Sitemap» zwischen «Hilfe» und «Abmelden».
+  `EDX-UI:sitemap`
+- **Seitenart für die Seitenbreite** (#215, KONZEPT-TOKENS 4.3): `viewWidthClass(view, kind)` mit
+  `'info'` (bis Breit), `'work'` (bis Voll) oder `'narrow'` (immer Darstellungsoptimiert) bzw. direkt einer Höchststufe;
+  dazu `limitViewWidth`, `PAGE_KINDS`, `PAGE_KIND_LABELS`, `PAGE_KIND_MAX_WIDTH`. Bisherige Aufrufe mit `true`/`false`
+  bleiben gleich. Formulare und Detailseiten dürfen neu «Voll» (`'work'`). `EDX-UI:ansicht`
+
+### Behoben
+
+- **Breadcrumbs auf dem Handy** (#216): Mittlere Einträge tragen kein `inline-flex` mehr neben `hidden`; auf dem Handy
+  stehen unabhängig von der CSS-Reihenfolge des Moduls nur erster Eintrag, «…» und letzter Eintrag. Module, die selbst
+  kürzen (Registry), können das entfernen. `EDX-UI:menue`
+
 ## [0.13.0] – 2026-12-14
 
 ### Hinzugefügt

@@ -127,9 +127,17 @@ eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe
 
 1. Alle vier Stufen werden angeboten, Vorgabe «Darstellungsoptimiert». «Mobil» darf auf dem Handy entfallen (dort ist
    die Seite ohnehin schmal); auf dem Desktop sind alle vier und der Vollbild-Knopf Pflicht (DS9).
-2. **Darstellungsoptimierte Seiten** (Detailseite, Konto, Anmeldung, Formulare, Formulare der Administration) bleiben bei
-   «Breit» und «Voll» auf 1152 px, ausgerichtet nach 4.3a (Vorgabe zentriert, mit Seitenleiste links); Listen und Tabellen nutzen die gewählte Breite. Welche Seiten das
-   sind, legt das Modul in seinem Konzept fest.
+2. **Seitenart – Höchststufe je Seite** (ergänzt 16.12.2026, #215; vorher: Detail- und Formularseiten immer schmal):
+
+   | Seitenart | Schlüssel | Beispiele | Höchststufe | bei «Voll» gilt |
+   | --- | --- | --- | --- | --- |
+   | Info-Seite | `info` | Text, Hilfe, Übersicht ohne Arbeitsfläche | Breit | Breit (lange Zeilen schlecht lesbar) |
+   | Arbeitsseite | `work` | Eingaben, Formulare, Detailseiten, Tabellen, Listen | Voll | Voll |
+   | Schmale Seite | `narrow` | Anmeldung, Konto | Darstellungsoptimiert | 1152 px |
+
+   Die gewählte Stufe wird auf die Höchststufe begrenzt (`min(gewählt, max)`); «Mobil» macht jede Seite schmal. Die Seite
+   richtet sich nach 4.3a aus (Vorgabe zentriert, mit Seitenleiste links). Welche Seite welche Art hat, legt das Modul in
+   seinem Konzept fest; ohne Angabe gilt `work`.
 3. Die Wahl gilt für Website und Administration gemeinsam und wird **nur im Browser** gespeichert (`localStorage`, feste
    Werte, ohne Personenbezug, kein Cookie, nicht im Konto). **Gleicher Speicher in allen Modulen (#72):** Schlüssel
    `eduksx:ansicht` mit den Werten `mobile` / `optimized` / `wide` / `full`; ein bisheriger Modul-Schlüssel
@@ -141,8 +149,10 @@ eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe
    anderen: Ansicht und Farbschema, ohne Einschränkung (Entscheid Markus 06.12.2026, #71).
 
 **Baustein (#19, #70):** `ViewWidthToggle` mit `useViewWidth()` (gespeichert als `eduksx:ansicht`, Vorgabe
-Darstellungsoptimiert; ein gespeichertes `narrow` gilt als `optimized`), `viewWidthClass(view, optimizedPage)` für den
-Seitenbereich (entspricht `pageWidthClass` im Glossary) bzw. `VIEW_WIDTH_CLASSES`; dazu `FullscreenButton`. In der
+Darstellungsoptimiert; ein gespeichertes `narrow` gilt als `optimized`), `viewWidthClass(view, kind)` für den
+Seitenbereich mit Seitenart `'info' | 'work' | 'narrow'` oder direkt einer Höchststufe (`true` = Kurzform für `'narrow'`,
+bisherige Aufrufe bleiben gültig; entspricht `pageWidthClass` im Glossary), dazu `limitViewWidth`, `PAGE_KIND_MAX_WIDTH`
+bzw. `VIEW_WIDTH_CLASSES`; dazu `FullscreenButton`. In der
 Kopfzeile rechts, auf dem Handy ausgeblendet (`desk:`). Testseite: «ViewWidthToggle». Module, die eigene Hooks haben
 (Glossary, Registry), behalten sie, solange Stufen, Breiten und Regeln gleich sind.
 
@@ -159,7 +169,7 @@ Zur Breite kommt eine zweite Einstellung: **wo** der Seitenbereich steht, wenn e
 **Regeln:**
 
 1. Wirkt nur, wenn der Inhalt schmaler als das Fenster ist; bei «Voll» gibt es keinen Unterschied.
-2. Darstellungsoptimierte Seiten (4.3 Regel 2) folgen derselben Ausrichtung; die Fusszeile (`AppFooter`) richtet sich wie
+2. Seiten jeder Seitenart (4.3 Regel 2) folgen derselben Ausrichtung; die Fusszeile (`AppFooter`) richtet sich wie
    der Inhalt aus.
 3. Das Modul sagt nur, ob es eine Navigation links hat (`sideNav`); die Person wählt im **Fenster «Erscheinungsbild»**
    (seltene Einstellung, Kopfzeile bleibt schlank, DS20). Dort kann sie zusätzlich **«Ausrichtung in der Kopfzeile
