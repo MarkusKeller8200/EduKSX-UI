@@ -4,7 +4,7 @@
 > `buildSitemap`/`countSitemap`/`filterSitemap` (KONZEPT-BAUSTEINE §2.72, Testseite `EDX-UI:sitemap`), #215 Seitenart
 > für die Seitenbreite (`viewWidthClass(view, 'info' | 'work' | 'narrow')`, KONZEPT-TOKENS 4.3 Regel 2 neu, DS15 in
 > Architektur ergänzen), #216 Breadcrumbs auf dem Handy, #207 Ausrollen prüft die Portfreigabe (Fehler bei 0.0.0.0).
-> #219 (Passwort in der App ändern) läuft separat.
+> #219 (Passwort in der App ändern) läuft separat. Referenzbilder des Bildvergleichs neu (Sitemap, Ansicht, Menü).
 >
 > Stand 10.12.2026 (17:00): Version 0.12.0 (Auftrag Markus: offene Issues umsetzen, abhaken, schliessen). Enthält
 > 0.11.0 (#191 Kennung für KI, #195 Lucide über `@eduksx/ui/lucide`, kein eigenes Release; Meilenstein als «Aufgegangen
