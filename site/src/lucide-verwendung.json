@@ -1,503 +1,751 @@
 {
   "Glossary": {
-    "ArchiveRestore": [
+    "ArchiveArrowUp": [
       {
         "seite": "resources/js/components/restore-panel.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "ArrowDown": [
       {
         "seite": "resources/js/components/data-grid.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "ArrowUp": [
       {
         "seite": "resources/js/components/data-grid.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "ArrowUpDown": [
       {
         "seite": "resources/js/components/data-grid.tsx",
-        "weg": "direkt"
-      }
-    ],
-    "BarChart3": [
-      {
-        "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "BookOpen": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "BookOpenText": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
+      }
+    ],
+    "ChartColumn": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "ui"
       }
     ],
     "Check": [
       {
         "seite": "resources/js/components/ui/checkbox.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/ui/dropdown-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "ChevronDown": [
       {
         "seite": "resources/js/components/export-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/ui/native-select.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/view-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "ChevronRight": [
       {
         "seite": "resources/js/components/data-grid.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/ui/dropdown-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "ChevronUp": [
       {
         "seite": "resources/js/components/site-footer.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Circle": [
       {
         "seite": "resources/js/components/ui/dropdown-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
+      }
+    ],
+    "CircleHelp": [
+      {
+        "seite": "resources/js/components/site-header.tsx",
+        "weg": "ui"
       }
     ],
     "ClipboardCheck": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/pages/admin/curation.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
-    "Code2": [
+    "CodeXml": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Copy": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Database": [
       {
         "seite": "resources/js/components/dump-panel.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Download": [
       {
         "seite": "resources/js/components/dump-panel.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/er-diagram.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/export-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/install-app.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "ExternalLink": [
       {
         "seite": "resources/js/components/tags.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/term-card.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Eye": [
       {
         "seite": "resources/js/pages/admin/proposals.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
-    "FileCode2": [
+    "FileCodeCorner": [
       {
         "seite": "resources/js/components/export-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "FileDown": [
       {
         "seite": "resources/js/components/glossary-pdf-dialog.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "FileSearch": [
       {
         "seite": "resources/js/pages/admin/curation.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "FileSpreadsheet": [
       {
         "seite": "resources/js/components/export-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "FileText": [
       {
         "seite": "resources/js/components/er-diagram.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/export-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "FileUp": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
-      }
-    ],
-    "Filter": [
-      {
-        "seite": "resources/js/pages/home.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Flag": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
+      }
+    ],
+    "Funnel": [
+      {
+        "seite": "resources/js/pages/home.tsx",
+        "weg": "ui"
       }
     ],
     "Globe": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "HardDriveDownload": [
       {
         "seite": "resources/js/components/restore-panel.tsx",
-        "weg": "direkt"
-      }
-    ],
-    "History": [
-      {
-        "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "KeyRound": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/pages/admin/service-accounts.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "LayoutDashboard": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "LayoutGrid": [
       {
         "seite": "resources/js/pages/home.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "LifeBuoy": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
-    "Link2": [
+    "LinkHorizontal": [
       {
         "seite": "resources/js/components/term-card.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "List": [
       {
         "seite": "resources/js/pages/home.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "LockKeyhole": [
       {
         "seite": "resources/js/components/dump-panel.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "LogIn": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/site-header.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "LogOut": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/site-header.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Maximize": [
       {
         "seite": "resources/js/components/er-diagram.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Maximize2": [
       {
         "seite": "resources/js/components/term-card.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Menu": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "MessageSquarePlus": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Minimize": [
       {
         "seite": "resources/js/components/er-diagram.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Minus": [
       {
         "seite": "resources/js/components/er-diagram.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Pencil": [
       {
         "seite": "resources/js/pages/admin/lists.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/pages/admin/source-check.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/pages/admin/terms.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/pages/admin/users.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Plus": [
       {
         "seite": "resources/js/components/er-diagram.tsx",
-        "weg": "direkt"
+        "weg": "ui"
+      }
+    ],
+    "RefreshCw": [
+      {
+        "seite": "resources/js/lib/admin-nav.ts",
+        "weg": "ui"
       }
     ],
     "RotateCcw": [
       {
         "seite": "resources/js/components/label-filter.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/view-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
+      }
+    ],
+    "RotateCcwClock": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "ui"
       }
     ],
     "Scan": [
       {
         "seite": "resources/js/components/er-diagram.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "ScanText": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
+      }
+    ],
+    "Search": [
+      {
+        "seite": "resources/js/components/manual-panel.tsx",
+        "weg": "ui"
       }
     ],
     "SearchX": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/pages/admin/curation.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Server": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Settings": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Share": [
       {
         "seite": "resources/js/components/install-app.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Sheet": [
       {
         "seite": "resources/js/components/export-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "ShieldCheck": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "SlidersHorizontal": [
       {
         "seite": "resources/js/components/view-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Sparkles": [
       {
         "seite": "resources/js/components/update-notice.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/pages/admin/curation.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Table2": [
       {
         "seite": "resources/js/pages/home.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Tags": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
-    "Trash2": [
+    "Trash": [
       {
         "seite": "resources/js/components/restore-panel.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/pages/admin/lists.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "UserRound": [
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/site-header.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "Users": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "direkt"
+        "weg": "ui"
       }
     ],
     "X": [
       {
         "seite": "resources/js/components/install-app.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/components/ui/dialog.tsx",
-        "weg": "direkt"
+        "weg": "ui"
       },
       {
         "seite": "resources/js/pages/term.tsx",
-        "weg": "direkt"
+        "weg": "ui"
+      }
+    ]
+  },
+  "Registry": {
+    "ArrowRightLeft": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Building2": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "CalendarRange": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "ChartColumn": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "ChevronLeft": [
+      {
+        "seite": "resources/js/components/page-layout.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ClipboardCheck": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Code": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "FileCheck": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "FileText": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Gavel": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Grid3x3": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Import": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Inbox": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "KeyRound": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "LayoutDashboard": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "LayoutList": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "List": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "ListChecks": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Mail": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "MessageSquareHeart": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "MessageSquareText": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Network": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Plug": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "QrCode": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Route": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "ScanLine": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "School": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "ScrollText": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Send": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Server": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Settings": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "SlidersHorizontal": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Trash2": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Upload": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "UserCheck": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Users": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Variable": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Workflow": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
       }
     ]
   }
