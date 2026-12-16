@@ -21,6 +21,7 @@ import { deviceFrame } from './devices';
 import { ENTRIES, type Entry } from './registry';
 import { alleSeiten, MENUE, ortVon, seitenVon } from './menue';
 import { useAnmeldung } from './anmeldung';
+import { PasswortAendernDialog } from './passwort-aendern';
 import { EMBEDDED, setSetting, useApplyScheme, useRoute, useSettings, type Ansicht, type Ausrichtung, type Menue, type Schema, type Theme } from './settings';
 import { BUILTIN_THEMES } from '../../src/generated/tokens';
 import { docUrl, IssueLinks, REPO, StatusBadge } from './ui';
@@ -134,6 +135,7 @@ function Kopf() {
     const befehle = useTestseiteBefehle();
     const ref = useKopfHoehe();
     const anmeldung = useAnmeldung();
+    const [passwortOffen, setPasswortOffen] = useState(false);
     const breite = ZU_BREITE[s.ansicht];
     return (
         <div ref={ref} data-print="hide" data-slot="testseite-kopf" className="sticky top-0 z-(--layer-header)">
@@ -155,9 +157,13 @@ function Kopf() {
                 {anmeldung.angemeldet && (
                     <>
                         <span className="hidden text-sm text-muted-foreground sm:inline">{anmeldung.benutzer}</span>
+                        <Button variant="outline" onClick={() => setPasswortOffen(true)}>
+                            Passwort ändern
+                        </Button>
                         <Button variant="outline" onClick={() => void anmeldung.abmelden()}>
                             Abmelden
                         </Button>
+                        <PasswortAendernDialog open={passwortOffen} onOpenChange={setPasswortOffen} benutzer={anmeldung.benutzer} />
                     </>
                 )}
             </AppHeader>
