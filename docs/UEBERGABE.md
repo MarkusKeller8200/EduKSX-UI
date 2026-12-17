@@ -5,6 +5,16 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 17.12.2026 (17:30) – Veröffentlichung auf npm (#223)
+
+- Workflow `npm-veroeffentlichen.yml` (nach «release» und von Hand): nimmt die Datei vom GitHub-Release, prüft die
+  Prüfsumme, veröffentlicht mit Trusted Publishing (kein Token im Repository). Status: Im Test.
+- Offen bei der projektverantwortlichen Person: npm-Organisation `eduksx` anlegen, erste Version von Hand
+  veröffentlichen (Trusted Publishing lässt sich erst am bestehenden Paket einrichten), beim Paket den Workflow
+  `npm-veroeffentlichen.yml` als vertrauenswürdigen Herausgeber eintragen, Variable `NPM_VEROEFFENTLICHEN` = `ja`
+  setzen. Status: Offen.
+- Danach: README und Module auf `npm install @eduksx/ui` umstellen, Renovate-Regeln ergänzen. Status: Offen.
+
 ## Nachtrag 17.12.2026 (13:30) – Backend-Wissen und axe im Browser (#224)
 
 - `@eduksx/ui/core` enthält `createCoreMailClient`; im Haupteinstieg ist der Name veraltet (`@deprecated`) und entfällt

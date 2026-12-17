@@ -11,6 +11,10 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Veröffentlichung auf npm vorbereitet (#223):** Der Workflow `npm-veroeffentlichen` stellt nach jedem Release die
+  Datei `eduksx-ui-X.Y.Z.tgz` vom GitHub-Release auf npm (geprüft gegen `SHA256SUMS.txt`, Anmeldung ohne Token über
+  Trusted Publishing). Er bleibt ohne Wirkung, bis die Repository-Variable `NPM_VEROEFFENTLICHEN` auf `ja` steht.
+  Die Installation über die Adresse am Release gilt weiter, bis das Paket auf npm liegt. `EDX-UI:allgemein`
 - **Einstieg `@eduksx/ui/core` (#224):** `createCoreMailClient` kennt das Backend von Core und liegt neu in einem eigenen
   Einstieg. **Übernahme nötig:** Import auf `@eduksx/ui/core` umstellen; aus `@eduksx/ui` bleibt der Name noch ein Release
   lang verfügbar (`@deprecated`) und entfällt danach. `MailProblem`, Typen und Beschriftungen bleiben im Haupteinstieg.
