@@ -78,7 +78,10 @@ export type { WorkspaceProps, WorkspaceWindow } from './components/workspace';
 // Test-UI für Core (#129): E-Mail-Versand (Core #85, #88–#92)
 export { MailConnections, mailInputOf } from './components/mail-connections';
 export type { MailConnectionsProps } from './components/mail-connections';
-export { createCoreMailClient, MailProblem, MAIL_PROVIDER_LABELS, MAIL_ENCRYPTION_LABELS, MAIL_SECRET_LABELS } from './lib/core-mail';
+// `createCoreMailClient` kennt das Backend von Core und gehört zu `@eduksx/ui/core` (#224). Hier bleibt es noch ein
+// Release lang als veraltet (@deprecated in core-mail-veraltet.ts), Entfernen frühestens im Release danach.
+export { createCoreMailClient } from './lib/core-mail-veraltet';
+export { MailProblem, MAIL_PROVIDER_LABELS, MAIL_ENCRYPTION_LABELS, MAIL_SECRET_LABELS } from './lib/core-mail';
 export type {
     MailClient,
     MailConnection,

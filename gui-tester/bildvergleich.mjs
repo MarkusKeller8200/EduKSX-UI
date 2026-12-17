@@ -7,6 +7,12 @@
 //   node bildvergleich.mjs                    vergleichen (dist-site/ muss gebaut sein: npm run site:build)
 //   node bildvergleich.mjs --aktualisieren    Referenzbilder bewusst neu schreiben (Änderung im PR sichtbar)
 //   node bildvergleich.mjs --seite tabellen   nur eine Seite (mehrfach möglich)
+//   node bildvergleich.mjs --axe-bekannt      bekannte axe-Funde neu festhalten (bildvergleich/axe-bekannt.json)
+//
+// Im selben Lauf prüft axe-core jede Seite im echten Browser (#224): Kontrast, Fokus und Namen lassen sich nur dort
+// verlässlich messen, jsdom (tests/a11y.ts) kennt weder Layout noch Farben. Funde der Stufen «serious» und «critical»
+// lassen den Lauf scheitern, ausser sie stehen in bildvergleich/axe-bekannt.json (Altlasten, je Variante und Seite die
+// Regel-IDs). Die Liste soll nur schrumpfen: Ein Eintrag, der nicht mehr auftritt, wird als Hinweis gemeldet.
 //
 // Referenz ist die Umgebung der CI (Linux, Chromium aus Playwright). Auf Windows weichen Schriften leicht ab; dort
 // den Workflow «bildvergleich» mit «aktualisieren» starten (bildvergleich.ps1).
@@ -16,13 +22,16 @@ import { existsSync } from 'node:fs';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync, inflateSync } from 'node:zlib';
+import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
+import { axeAbgleich } from './lib/axe-abgleich.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HIER, '..');
 const SITE = join(REPO, 'dist-site');
 const REFERENZ = join(HIER, 'bildvergleich', 'referenz');
 const ERGEBNIS = join(HIER, 'bildvergleich', 'ergebnis');
+const AXE_BEKANNT = join(HIER, 'bildvergleich', 'axe-bekannt.json');
 
 /** Ein Pixel gilt als anders, wenn ein Farbkanal um mehr als SCHWELLE abweicht (Kantenglättung bleibt ruhig). */
 export const SCHWELLE = 40;
@@ -198,6 +207,10 @@ async function main() {
     const args = process.argv.slice(2);
     const aktualisieren = args.includes('--aktualisieren');
     const nur = args.flatMap((a, i) => (a === '--seite' ? [args[i + 1]] : []));
+    const axeSchreiben = args.includes('--axe-bekannt');
+    const axeQuelle = await readFile(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+    const axeFunde = {};
+    const axeGeprueft = [];
     if (!existsSync(join(SITE, 'index.html'))) throw new Error('dist-site/ fehlt – zuerst «npm run site:build» im Repo ausführen.');
     const registry = await readFile(join(REPO, 'site', 'src', 'registry.ts'), 'utf8');
     const seiten = bausteinSeiten(registry).filter((s) => !nur.length || nur.includes(s));
@@ -228,6 +241,16 @@ async function main() {
                 const bereich = seite.locator('[data-slot="baustein-beispiele"]');
                 const ziel = (await bereich.count()) ? bereich.first() : seite.locator('main');
                 const bild = await ziel.screenshot({ animations: 'disabled', caret: 'hide' });
+                // axe-core im echten Browser (#224), nach dem Bild, damit das Skript das Bild nicht verändert
+                // Der Wechsel über den Hash lädt die Seite nicht neu: axe nur einfügen, wenn es fehlt
+                if (!(await seite.evaluate(() => 'axe' in window))) await seite.addScriptTag({ content: axeQuelle });
+                const regeln = await seite.evaluate(async () => {
+                    // eslint-disable-next-line no-undef
+                    const ergebnis = await axe.run(document, { resultTypes: ['violations'] });
+                    return ergebnis.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id);
+                });
+                axeGeprueft.push(`${v.id}/${id}`);
+                if (regeln.length) axeFunde[`${v.id}/${id}`] = [...new Set(regeln)].sort();
                 const ref = join(REFERENZ, v.id, `${id}.png`);
                 if (aktualisieren || !existsSync(ref)) {
                     await mkdir(dirname(ref), { recursive: true });
@@ -260,6 +283,24 @@ async function main() {
         s.close();
     }
     console.log(`\n${seiten.length} Seiten × ${VARIANTEN.length} Varianten: ${gleich} gleich, ${neu} neu geschrieben, ${fehler.length} Abweichungen.`);
+    if (axeSchreiben) {
+        const sortiert = Object.fromEntries(Object.entries(axeFunde).sort(([a], [b]) => (a < b ? -1 : 1)));
+        await writeFile(AXE_BEKANNT, JSON.stringify(sortiert, null, 2) + '\n');
+        console.log(`axe: ${Object.keys(sortiert).length} Seiten mit bekannten Funden festgehalten.`);
+    } else {
+        const bekannt = existsSync(AXE_BEKANNT) ? JSON.parse(await readFile(AXE_BEKANNT, 'utf8')) : {};
+        const abgleich = axeAbgleich(axeFunde, bekannt, axeGeprueft);
+        console.log(`axe: ${axeGeprueft.length} Prüfungen im Browser, ${abgleich.neu.length} neue Funde, ${abgleich.erledigt.length} erledigte Einträge.`);
+        if (abgleich.neu.length) {
+            console.log(`\nNeue axe-Funde (serious oder critical):\n- ${abgleich.neu.join('\n- ')}`);
+            // Beim Aktualisieren der Referenzbilder nur melden: sonst würden die Bilder nicht eingecheckt
+            if (!aktualisieren) process.exitCode = 1;
+        }
+        if (abgleich.erledigt.length) {
+            // Hinweis, kein Fehler: der Stand der Liste soll den Lauf nicht von der Umgebung abhängig machen
+            console.log(`\nNicht mehr vorhanden, aus bildvergleich/axe-bekannt.json entfernen (--axe-bekannt):\n- ${abgleich.erledigt.join('\n- ')}`);
+        }
+    }
     if (fehler.length) {
         console.log(`\nAbweichungen (Bilder unter gui-tester/bildvergleich/ergebnis/):\n- ${fehler.join('\n- ')}`);
         console.log('\nGewollte Änderung? Referenz bewusst aktualisieren: Workflow «bildvergleich» mit «aktualisieren» (bildvergleich.ps1).');

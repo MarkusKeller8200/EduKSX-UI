@@ -64,7 +64,8 @@ export function CoreMailSeite() {
                 </div>
             }
             code={`
-import { MailConnections, createCoreMailClient } from '@eduksx/ui';
+import { MailConnections } from '@eduksx/ui';
+import { createCoreMailClient } from '@eduksx/ui/core';
 
 // Endpunkte von EduKSX-Core (config eduksx.mail.routes = true, path, middleware mit Recht)
 const client = createCoreMailClient('/admin/mail-connections');
