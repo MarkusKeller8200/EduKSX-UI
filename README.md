@@ -73,6 +73,26 @@ npm run site    # Testseite lokal mit Neuladen bei Änderungen
 
 Tokens nur in `tokens/tokens.json` ändern; `dist/` und `src/generated/` entstehen beim Build.
 
+### Öffentliche Schnittstelle
+
+Das Paket hat zwei Einstiege mit unterschiedlicher Zusage (#222):
+
+| Stufe | Einstieg | Zusage |
+| --- | --- | --- |
+| stabil | `@eduksx/ui` (`src/index.ts`) | Ein Export bleibt. Was wegfällt, trägt zuerst ein Release lang `@deprecated` mit dem Ersatz und wird frühestens im Release danach entfernt. |
+| experimentell | `@eduksx/ui/experimental` (`src/experimental.ts`) | Darf sich in jedem Release ändern oder entfallen. Hier beginnen neue Bausteine, bis ein Modul sie produktiv nutzt. |
+
+`npm run api:check` (Teil von `npm run check`) vergleicht die stabilen Exporte mit dem letzten Release-Tag und scheitert,
+wenn einer fehlt oder von Wert zu Typ wechselt. Die Namen stehen in `api/stabil.json`; nach einem neuen Export
+`npm run api:update` ausführen, damit er im Pull Request sichtbar ist.
+
+- **Gewollter Bruch:** Name mit Begründung und Issue in `api/ausnahmen.json`, dazu «Übernahme nötig» im CHANGELOG. Nach dem
+  Release wird die Liste geleert.
+- **Grössenbudget:** `api/budget.json` nennt je gebauter Datei die Obergrenze in Bytes (gzip). Heute 130 000 für
+  `dist/index.js` bei rund 118 000 gemessen. Wer das Budget anhebt, begründet es im Pull Request.
+- **Grenzen:** Geprüft werden Namen und Art (Wert oder Typ) der Exporte, nicht die Eigenschaften der Bausteine. Geänderte
+  Eigenschaften stehen weiterhin als «Übernahme nötig» im CHANGELOG. CSS-Dateien, Tokens und Icons sind nicht Teil der Prüfung.
+
 ## Mitmachen
 
 Fehler, Verbesserungen und Ideen bitte über die Issue-Formulare melden. Wie Meldungen freigegeben und umgesetzt
