@@ -21,6 +21,7 @@ describe('scripts/schnittstelle.mjs', () => {
     it('liest Werte, Typen und umbenannte Exporte', () => {
         expect(exporte(einstieg)).toEqual({ Button: 'wert', ButtonProps: 'typ', Dialog: 'wert', DialogTitle: 'wert', Mode: 'typ', classNames: 'wert' });
         expect(exporte('/** leer */\nexport {};')).toEqual({});
+        expect(exporte("export { A } from './a'; // export { B } from './b';\nexport {\n    C, // alt\n    D,\n} from './c';")).toEqual({ A: 'wert', C: 'wert', D: 'wert' });
     });
 
     it('lehnt unbekannte Formen von export ab', () => {
