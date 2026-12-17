@@ -28,6 +28,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./experimental": {
+      "types": "./dist/experimental.d.ts",
+      "import": "./dist/experimental.js"
+    },
     "./lucide": {
       "types": "./dist/lucide.d.ts",
       "import": "./dist/lucide.js"
@@ -46,7 +50,9 @@
     "site:preview": "vite preview --config site/vite.config.ts",
     "typecheck": "npm run tokens && tsc --noEmit",
     "test": "npm run tokens && vitest run",
-    "check": "npm run typecheck && npm run test && npm run build && npm run site:build",
+    "check": "npm run typecheck && npm run test && npm run build && npm run api:check && npm run site:build",
+    "api:check": "node scripts/schnittstelle.mjs check",
+    "api:update": "node scripts/schnittstelle.mjs update",
     "prepare": "npm run build"
   },
   "dependencies": {

@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
     plugins: [react()],
     build: {
-        lib: { entry: { index: 'src/index.ts', lucide: 'src/lucide.ts' }, formats: ['es'], fileName: (_format, name) => `${name}.js` },
+        lib: { entry: { index: 'src/index.ts', experimental: 'src/experimental.ts', lucide: 'src/lucide.ts' }, formats: ['es'], fileName: (_format, name) => `${name}.js` },
         emptyOutDir: false,
         rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime', 'lucide-react'], output: { comments: { legal: true } } },
     },

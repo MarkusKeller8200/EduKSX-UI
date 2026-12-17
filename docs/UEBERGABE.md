@@ -5,6 +5,15 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 17.12.2026 (13:00) – Öffentliche Schnittstelle (#222)
+
+- Zwei Einstiege: `@eduksx/ui` (stabil, 655 Exporte in `api/stabil.json`) und `@eduksx/ui/experimental` (leer).
+  `scripts/schnittstelle.mjs` prüft gegen das letzte Release und das Grössenbudget (`api/budget.json`). Status: Im Test.
+- Offen: Welche bestehenden Bausteine in den experimentellen Einstieg wechseln, ist nicht entschieden; ein Wechsel ist
+  für Module ein Bruch und braucht einen Eintrag in `api/ausnahmen.json`. Status: Offen.
+- Nicht geprüft werden die Eigenschaften der Bausteine (Vergleich der Typdateien); TypeScript 7 bietet dafür keine
+  Schnittstelle für Skripte mehr. Status: Offen.
+
 ## Nachtrag 17.12.2026 (10:00) – Blueprint 0.13.0
 
 | Punkt | Status |

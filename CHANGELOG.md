@@ -9,6 +9,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Stabile und experimentelle Exporte (#222):** neuer Einstieg `@eduksx/ui/experimental` für Bausteine, die sich noch
+  ändern; er ist vorerst leer, alle bisherigen Exporte bleiben in `@eduksx/ui` und gelten als stabil. `npm run api:check`
+  (Teil von `npm run check`) scheitert, wenn ein stabiler Export gegenüber dem letzten Release fehlt, und prüft das
+  Grössenbudget von `dist/index.js` (130 000 Bytes gzip). README «Öffentliche Schnittstelle». `EDX-UI:allgemein`
+
 ### Doku
 
 - `CLAUDE.md` mit Abschnitt «Arbeitsweise»: Grundsätze (Konzepte, Datenschutz, Bedienbarkeit, Geschwindigkeit,
