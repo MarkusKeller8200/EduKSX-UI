@@ -1,9 +1,22 @@
 # Übergabe an einen neuen Chat – EduKSX-UI
 
-Stand: **06.12.2026 (13:15)** – siehe «Start nächster Chat» unten; ältere Abschnitte darunter sind Verlauf. Vorher: 22.11.2026 (03:50) – Grundgerüst `@eduksx/ui` 0.1 im PR (Meilenstein «0.1.0 – Grundgerüst»), noch kein Release.
+Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe «Start nächster Chat» unten; ältere Abschnitte darunter sind Verlauf. Vorher: 22.11.2026 (03:50) – Grundgerüst `@eduksx/ui` 0.1 im PR (Meilenstein «0.1.0 – Grundgerüst»), noch kein Release.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), Konzepte: EduKSX-Architektur `docs/KONZEPT-DESIGN.md`. Bei jeder Übergabe
 nachführen.
 
+
+## Nachtrag 17.12.2026 (10:00) – Blueprint 0.13.0
+
+| Punkt | Status |
+|---|---|
+| Blueprint 0.11.1 → 0.13.0 (c65f8e9) über Workflow «Blueprint aktualisieren», PR #227 squash-gemergt (0437a02) | Erledigt |
+| Entscheid Markus: PR-Vorlage mit Checkbox «Keine Abweichung vom Architekturkonzept» | Erledigt |
+| Entscheid Markus: `docs/GITHUB-ABLAUF.md` neu aus der Vorlage 0.13.0 | Erledigt |
+| Entscheid Markus: `[aktualisieren] workflows_als = "referenz"` – EduKSX-UI testet die Workflows als Aufruf auf den Blueprint-Commit (9 Workflows; `pruefungen.yml`, `blueprint-aktualisieren.yml` und eigene Workflows bleiben Kopien). Beim nächsten Release beobachten, ob `release.yml` (Paket-Artefakt) als Referenz sauber läuft | Im Test |
+| Neu Skill `.claude/skills/github-ablauf/SKILL.md`; AGENTS.md enthält nur noch Leitplanken | Erledigt |
+| Neue Einstellungen mit Vorgabe: `agenten.arbeitsweise`, `pages.einstellungen` (wirkt nicht, `[pages] aktiv = false`), `konformitaet.abweichungen = {}`, `[test_ausrollen]` und `[container]` aus | Erledigt |
+| «Einstellungen anwenden» nach dem Merge grün; `von_hand.py`: keine neuen Pflichtpunkte (nur «nach Bedarf»); Konformität 40 bestanden, 0 nicht bestanden | Erledigt |
+| Blueprint-Fehler: Update-Workflow kann gemeinsame Skills aus EduKSX-Registry nicht lesen (gh ohne Token im Unterprozess); harmlos, solange `skills_gemeinsam = []` | Offen (Blueprint) |
 
 ## Start nächster Chat (Übergabe 06.12.2026, 13:15 – Projekt «EduKSX-UI_Koordinator»)
 
