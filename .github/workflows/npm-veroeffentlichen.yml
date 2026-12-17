@@ -1,0 +1,101 @@
+name: npm-veroeffentlichen
+
+# Veröffentlicht @eduksx/ui auf npm (#223, Entscheid 17.12.2026: öffentlich über npm).
+# Läuft nach jedem erfolgreichen Lauf von «release» und von Hand. Veröffentlicht wird genau die Datei
+# eduksx-ui-X.Y.Z.tgz, die am GitHub-Release hängt (geprüft gegen SHA256SUMS.txt), nie ein neuer Bau.
+# Anmeldung ohne Token: npm «Trusted Publishing» (OIDC). Auf npmjs.com ist dafür beim Paket dieser Workflow
+# (Dateiname npm-veroeffentlichen.yml) als vertrauenswürdiger Herausgeber eingetragen.
+# Schalter: Repository-Variable NPM_VEROEFFENTLICHEN = "ja". Ohne sie endet der Lauf grün mit Hinweis.
+on:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version ohne «v», leer = neuestes Release"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-veroeffentlichen
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SCHALTER: ${{ vars.NPM_VEROEFFENTLICHEN }}
+      WUNSCH: ${{ inputs.version }}
+    steps:
+      - name: Schalter prüfen
+        id: schalter
+        run: |
+          if [ "$SCHALTER" != "ja" ]; then
+            echo "::notice title=npm::Variable NPM_VEROEFFENTLICHEN ist nicht «ja»; es wird nichts veröffentlicht."
+            echo "aktiv=nein" >> "$GITHUB_OUTPUT"
+          else
+            echo "aktiv=ja" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.schalter.outputs.aktiv == 'ja'
+        with:
+          node-version: '26'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Release bestimmen und Paket holen
+        id: paket
+        if: steps.schalter.outputs.aktiv == 'ja'
+        run: |
+          if [ -n "$WUNSCH" ]; then
+            case "$WUNSCH" in
+              *[!0-9A-Za-z.-]*) echo "::error::Ungültige Version."; exit 1 ;;
+            esac
+            tag="v$WUNSCH"
+          else
+            tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          fi
+          version="${tag#v}"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "eduksx-ui-$version.tgz" --pattern "SHA256SUMS.txt"
+          grep " eduksx-ui-$version.tgz\$" SHA256SUMS.txt | sha256sum --check --strict
+          im_paket=$(tar -xOf "eduksx-ui-$version.tgz" package/package.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const p=JSON.parse(s);console.log(p.name+"@"+p.version)})')
+          if [ "$im_paket" != "@eduksx/ui@$version" ]; then
+            echo "::error::Im Paket steht $im_paket, erwartet @eduksx/ui@$version."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Schon auf npm?
+        id: vorhanden
+        if: steps.schalter.outputs.aktiv == 'ja'
+        env:
+          VERSION: ${{ steps.paket.outputs.version }}
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@eduksx%2fui/$VERSION")
+          if [ "$status" = "200" ]; then
+            echo "::notice title=npm::@eduksx/ui $VERSION ist schon veröffentlicht."
+            echo "da=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "da=nein" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Veröffentlichen
+        if: steps.schalter.outputs.aktiv == 'ja' && steps.vorhanden.outputs.da == 'nein'
+        env:
+          VERSION: ${{ steps.paket.outputs.version }}
+        run: |
+          # Trusted Publishing braucht npm ab 11.5.1
+          node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);if(a<11||(a===11&&(b<5||(b===5&&c<1)))){console.error("npm "+process.argv[1]+" ist zu alt");process.exit(1)}' "$(npm --version)"
+          marke=latest
+          case "$VERSION" in *-*) marke=beta ;; esac
+          npm publish "eduksx-ui-$VERSION.tgz" --access public --tag "$marke"
