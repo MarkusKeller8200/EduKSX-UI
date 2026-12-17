@@ -9,6 +9,12 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Doku
+
+- `CLAUDE.md` mit Abschnitt «Arbeitsweise»: Grundsätze (Konzepte, Datenschutz, Bedienbarkeit, Geschwindigkeit,
+  Wartbarkeit), Tokenkosten, Fragen und Entscheide als Kachel mit Empfehlung und «Eigener Text»
+  (my-github-blueprint #176).
+
 ### Hinzugefügt
 
 - **Sitemap** (#206, KONZEPT-BAUSTEINE §2.72): Baustein `Sitemap` und `buildSitemap`, `countSitemap`,
