@@ -7,10 +7,13 @@ nachführen.
 
 ## Nachtrag 17.12.2026 (13:30) – Backend-Wissen und axe im Browser (#224)
 
-- `@eduksx/ui/core` enthält `createCoreMailClient` und `MailProblem`; im Haupteinstieg sind beide veraltet und entfallen
+- `@eduksx/ui/core` enthält `createCoreMailClient`; im Haupteinstieg ist der Name veraltet (`@deprecated`) und entfällt
   frühestens im Release nach 0.14 (dann Eintrag in `api/ausnahmen.json`). Registry stellt den Import um. Status: Im Test.
+- Der Testpunkt «Kein Import mit Backend-Wissen im Haupteinstieg» ist erst erfüllt, wenn der veraltete Name entfernt
+  ist. Status: Offen.
 - axe-core läuft im Lauf «bildvergleich» in Chromium mit. Bekannte Funde: `color-contrast` auf sieben Seiten (ansicht,
-  app-footer, app-header, erscheinungsbild, farbschema, menue, suche) in den hellen Varianten; im dunkeln Schema keine.
+  app-footer, app-header, erscheinungsbild, farbschema, menue, suche) in den Varianten hell, Kontrast und Handy; im
+  dunklen Schema keine.
   Erhoben lokal, die CI kann abweichen. Status: Offen (Funde beheben, Liste leeren).
 
 ## Nachtrag 17.12.2026 (13:00) – Öffentliche Schnittstelle (#222)

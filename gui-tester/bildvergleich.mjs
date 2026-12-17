@@ -242,7 +242,8 @@ async function main() {
                 const ziel = (await bereich.count()) ? bereich.first() : seite.locator('main');
                 const bild = await ziel.screenshot({ animations: 'disabled', caret: 'hide' });
                 // axe-core im echten Browser (#224), nach dem Bild, damit das Skript das Bild nicht verändert
-                await seite.addScriptTag({ content: axeQuelle });
+                // Der Wechsel über den Hash lädt die Seite nicht neu: axe nur einfügen, wenn es fehlt
+                if (!(await seite.evaluate(() => 'axe' in window))) await seite.addScriptTag({ content: axeQuelle });
                 const regeln = await seite.evaluate(async () => {
                     // eslint-disable-next-line no-undef
                     const ergebnis = await axe.run(document, { resultTypes: ['violations'] });
@@ -292,7 +293,8 @@ async function main() {
         console.log(`axe: ${axeGeprueft.length} Prüfungen im Browser, ${abgleich.neu.length} neue Funde, ${abgleich.erledigt.length} erledigte Einträge.`);
         if (abgleich.neu.length) {
             console.log(`\nNeue axe-Funde (serious oder critical):\n- ${abgleich.neu.join('\n- ')}`);
-            process.exitCode = 1;
+            // Beim Aktualisieren der Referenzbilder nur melden: sonst würden die Bilder nicht eingecheckt
+            if (!aktualisieren) process.exitCode = 1;
         }
         if (abgleich.erledigt.length) {
             // Hinweis, kein Fehler: der Stand der Liste soll den Lauf nicht von der Umgebung abhängig machen

@@ -11,12 +11,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
-- **Einstieg `@eduksx/ui/core` (#224):** `createCoreMailClient` und `MailProblem` kennen das Backend von Core und liegen
-  neu in einem eigenen Einstieg. **Übernahme nötig:** Import auf `@eduksx/ui/core` umstellen; aus `@eduksx/ui` bleiben
-  beide noch ein Release lang verfügbar (veraltet) und entfallen danach. `EDX-UI:core-mail`
+- **Einstieg `@eduksx/ui/core` (#224):** `createCoreMailClient` kennt das Backend von Core und liegt neu in einem eigenen
+  Einstieg. **Übernahme nötig:** Import auf `@eduksx/ui/core` umstellen; aus `@eduksx/ui` bleibt der Name noch ein Release
+  lang verfügbar (`@deprecated`) und entfällt danach. `MailProblem`, Typen und Beschriftungen bleiben im Haupteinstieg.
+  `EDX-UI:core-mail`
 - **axe-core im echten Browser (#224):** Der Lauf «bildvergleich» prüft jede Baustein-Seite in allen vier Varianten
   zusätzlich mit axe-core in Chromium. Neue Funde der Stufen «serious» und «critical» lassen den Lauf scheitern; die
-  heute bekannten Funde (Kontrast auf sieben Seiten im hellen Schema) stehen in
+  heute bekannten Funde (Kontrast auf sieben Seiten, hell und mit erhöhtem Kontrast) stehen in
   `gui-tester/bildvergleich/axe-bekannt.json`. `EDX-UI:allgemein`
 - **Stabile und experimentelle Exporte (#222):** neuer Einstieg `@eduksx/ui/experimental` für Bausteine, die sich noch
   ändern; er ist vorerst leer, alle bisherigen Exporte bleiben in `@eduksx/ui` und gelten als stabil. `npm run api:check`
