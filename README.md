@@ -27,11 +27,14 @@ vor (WCAG 2.1 AA, eCH-0059).
 
 ## Verwenden
 
-Bis zur Veröffentlichung auf npm über das gebaute Paket am Release (funktioniert auch mit `ignore-scripts=true`):
+Das Paket liegt öffentlich auf npm (ab 0.13.0):
 
 ```bash
-npm install https://github.com/MarkusKeller8200/EduKSX-UI/releases/download/v0.1.0/eduksx-ui-0.1.0.tgz
+npm install @eduksx/ui
 ```
+
+Vorabversionen tragen die Marke `beta` (`npm install @eduksx/ui@beta`). Jede Version hängt zusätzlich als
+`eduksx-ui-X.Y.Z.tgz` am GitHub-Release; auf npm liegt genau diese Datei.
 
 ```css
 /* app.css des Moduls (Tailwind 4) */

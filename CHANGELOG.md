@@ -11,10 +11,12 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
-- **Veröffentlichung auf npm vorbereitet (#223):** Der Workflow `npm-veroeffentlichen` stellt nach jedem Release die
-  Datei `eduksx-ui-X.Y.Z.tgz` vom GitHub-Release auf npm (geprüft gegen `SHA256SUMS.txt`, Anmeldung ohne Token über
-  Trusted Publishing). Er bleibt ohne Wirkung, bis die Repository-Variable `NPM_VEROEFFENTLICHEN` auf `ja` steht.
-  Die Installation über die Adresse am Release gilt weiter, bis das Paket auf npm liegt. `EDX-UI:allgemein`
+- **Paket auf npm (#223):** `@eduksx/ui` liegt öffentlich auf npm (`npm install @eduksx/ui`, ab 0.13.0). Der Workflow
+  `npm-veroeffentlichen` legt nach jedem Release die Datei `eduksx-ui-X.Y.Z.tgz` vom GitHub-Release auf npm zur Freigabe
+  vor (`npm stage publish`, geprüft gegen `SHA256SUMS.txt`, Anmeldung ohne Token über Trusted Publishing). Öffentlich
+  wird eine Version erst, wenn die projektverantwortliche Person sie auf npmjs.com unter «Staged Packages» mit dem
+  zweiten Faktor freigibt. Der Workflow bleibt ohne Wirkung, bis die Repository-Variable `NPM_VEROEFFENTLICHEN` auf
+  `ja` steht. Die Datei am Release bleibt als zweiter Weg bestehen. `EDX-UI:allgemein`
 - **Einstieg `@eduksx/ui/core` (#224):** `createCoreMailClient` kennt das Backend von Core und liegt neu in einem eigenen
   Einstieg. **Übernahme nötig:** Import auf `@eduksx/ui/core` umstellen; aus `@eduksx/ui` bleibt der Name noch ein Release
   lang verfügbar (`@deprecated`) und entfällt danach. `MailProblem`, Typen und Beschriftungen bleiben im Haupteinstieg.

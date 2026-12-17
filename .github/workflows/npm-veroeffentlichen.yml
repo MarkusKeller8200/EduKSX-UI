@@ -1,10 +1,13 @@
 name: npm-veroeffentlichen
 
-# Veröffentlicht @eduksx/ui auf npm (#223, Entscheid 17.12.2026: öffentlich über npm).
-# Läuft nach jedem erfolgreichen Lauf von «release» und von Hand. Veröffentlicht wird genau die Datei
+# Legt @eduksx/ui auf npm zur Freigabe vor (#223, Entscheide 17.12.2026: öffentlich über npm, Freigabe je Release).
+# Läuft nach jedem erfolgreichen Lauf von «release» und von Hand. Vorgelegt wird genau die Datei
 # eduksx-ui-X.Y.Z.tgz, die am GitHub-Release hängt (geprüft gegen SHA256SUMS.txt), nie ein neuer Bau.
+# Der Lauf veröffentlicht nichts: «npm stage publish» legt die Version nur vor. Öffentlich wird sie erst, wenn
+# die projektverantwortliche Person sie auf npmjs.com unter «Staged Packages» mit dem zweiten Faktor freigibt.
 # Anmeldung ohne Token: npm «Trusted Publishing» (OIDC). Auf npmjs.com ist dafür beim Paket dieser Workflow
-# (Dateiname npm-veroeffentlichen.yml) als vertrauenswürdiger Herausgeber eingetragen.
+# (Dateiname npm-veroeffentlichen.yml) als vertrauenswürdiger Herausgeber eingetragen, erlaubt ist ihm nur
+# «npm stage publish». Der Dateiname darf deshalb nicht geändert werden.
 # Schalter: Repository-Variable NPM_VEROEFFENTLICHEN = "ja". Ohne sie endet der Lauf grün mit Hinweis.
 on:
   workflow_run:
@@ -43,7 +46,7 @@ jobs:
         id: schalter
         run: |
           if [ "$SCHALTER" != "ja" ]; then
-            echo "::notice title=npm::Variable NPM_VEROEFFENTLICHEN ist nicht «ja»; es wird nichts veröffentlicht."
+            echo "::notice title=npm::Variable NPM_VEROEFFENTLICHEN ist nicht «ja»; es wird nichts vorgelegt."
             echo "aktiv=nein" >> "$GITHUB_OUTPUT"
           else
             echo "aktiv=ja" >> "$GITHUB_OUTPUT"
@@ -95,17 +98,19 @@ jobs:
           elif [ "$status" = "404" ]; then
             echo "da=nein" >> "$GITHUB_OUTPUT"
           else
-            echo "::error::npm antwortet mit $status; Stand unklar, es wird nichts veröffentlicht."
+            echo "::error::npm antwortet mit $status; Stand unklar, es wird nichts vorgelegt."
             exit 1
           fi
 
-      - name: Veröffentlichen
+      - name: Zur Freigabe vorlegen
         if: steps.schalter.outputs.aktiv == 'ja' && steps.vorhanden.outputs.da == 'nein'
         env:
           VERSION: ${{ steps.paket.outputs.version }}
         run: |
-          # Trusted Publishing braucht npm ab 11.5.1
-          node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);if(a<11||(a===11&&(b<5||(b===5&&c<1)))){console.error("npm "+process.argv[1]+" ist zu alt");process.exit(1)}' "$(npm --version)"
+          # «npm stage publish» braucht npm ab 11.15.0
+          node -e 'const [a,b]=process.argv[1].split(".").map(Number);if(a<11||(a===11&&b<15)){console.error("npm "+process.argv[1]+" ist zu alt");process.exit(1)}' "$(npm --version)"
           marke=latest
           case "$VERSION" in *-*) marke=beta ;; esac
-          npm publish "eduksx-ui-$VERSION.tgz" --access public --tag "$marke" --ignore-scripts
+          # Liegt dieselbe Version schon zur Freigabe vor, lehnt npm ab und der Lauf wird rot (nichts geht verloren).
+          npm stage publish "eduksx-ui-$VERSION.tgz" --access public --tag "$marke" --ignore-scripts
+          echo "::notice title=npm::@eduksx/ui $VERSION liegt zur Freigabe vor (Marke $marke). Freigeben auf npmjs.com, Paket @eduksx/ui, «Staged Packages»."
