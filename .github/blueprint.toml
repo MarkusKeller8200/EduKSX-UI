@@ -460,7 +460,7 @@ eigene_dateien = []               # z. B. [".github/workflows/pruefungen.yml"]
 # «referenz» legt je Workflow nur einen kurzen Aufruf an (uses: …/my-github-blueprint/.github/workflows/x.yml@Commit),
 # der die Skripte aus demselben Blueprint-Commit holt. Der Update-PR setzt nur noch den Commit. Ausgenommen sind
 # pruefungen.yml und blueprint-aktualisieren.yml (bleiben Kopien). Zuerst in einem Projekt ausprobieren.
-workflows_als = "kopie"
+workflows_als = "referenz"
 
 [paket_releases]
 # Pakete, die das Projekt als Datei aus einem GitHub-Release bezieht (Adresse …/releases/download/vX.Y.Z/…tgz in
