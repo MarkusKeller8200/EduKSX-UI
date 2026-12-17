@@ -31,7 +31,8 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
  * @returns {Record<string, 'wert' | 'typ'>}
  */
 export function exporte(source) {
-    const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    // Der Einstieg enthält nur Weiterreichungen; Pfade haben kein «//», darum gilt alles ab «//» als Kommentar
+    const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
     const found = {};
     const rest = code.replace(/export\s+(type\s+)?\{([^}]*)\}\s*from\s*['"][^'"]+['"]\s*;?/g, (_all, typeOnly, names) => {
         for (const part of names.split(',')) {
@@ -127,7 +128,12 @@ function standImRelease(tag) {
     try {
         return JSON.parse(git(['show', `${tag}:api/stabil.json`]));
     } catch {
+        // Releases vor #222 haben die Liste noch nicht
+    }
+    try {
         return exporte(git(['show', `${tag}:src/index.ts`]));
+    } catch (error) {
+        throw new Error(`Stand ${tag} lässt sich nicht lesen: ${error instanceof Error ? error.message : error}`);
     }
 }
 
@@ -170,5 +176,10 @@ function main(command) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    process.exit(main(process.argv[2] ?? 'check'));
+    try {
+        process.exit(main(process.argv[2] ?? 'check'));
+    } catch (error) {
+        console.error(`Schnittstelle: ${error instanceof Error ? error.message : error}`);
+        process.exit(2);
+    }
 }
