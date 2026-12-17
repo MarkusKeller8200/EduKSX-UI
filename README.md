@@ -75,11 +75,12 @@ Tokens nur in `tokens/tokens.json` ändern; `dist/` und `src/generated/` entsteh
 
 ### Öffentliche Schnittstelle
 
-Das Paket hat zwei Einstiege mit unterschiedlicher Zusage (#222):
+Das Paket hat mehrere Einstiege mit unterschiedlicher Zusage (#222, #224):
 
 | Stufe | Einstieg | Zusage |
 | --- | --- | --- |
 | stabil | `@eduksx/ui` (`src/index.ts`) | Ein Export bleibt. Was wegfällt, trägt zuerst ein Release lang `@deprecated` mit dem Ersatz und wird frühestens im Release danach entfernt. |
+| Core | `@eduksx/ui/core` (`src/core.ts`) | Alles, was das Backend von EduKSX-Core kennt (heute `createCoreMailClient`, `MailProblem`). Der Haupteinstieg bleibt ohne Wissen über ein Backend. |
 | experimentell | `@eduksx/ui/experimental` (`src/experimental.ts`) | Darf sich in jedem Release ändern oder entfallen. Hier beginnen neue Bausteine, bis ein Modul sie produktiv nutzt. |
 
 `npm run api:check` (Teil von `npm run check`) vergleicht die stabilen Exporte mit dem letzten Release-Tag und scheitert,
