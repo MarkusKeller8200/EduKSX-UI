@@ -5,15 +5,20 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
-## Nachtrag 17.12.2026 (17:30) – Veröffentlichung auf npm (#223)
+## Nachtrag 17.12.2026 (18:00) – Veröffentlichung auf npm (#223)
 
+- npm-Organisation `eduksx` angelegt, `@eduksx/ui` 0.13.0 von Hand veröffentlicht (Datei vom GitHub-Release,
+  Prüfsumme verglichen). Status: Erledigt.
+- Entscheid 17.12.2026: Freigabe je Release. Beim Paket ist `npm-veroeffentlichen.yml` als vertrauenswürdiger
+  Herausgeber eingetragen, erlaubt ist nur `npm stage publish`. Status: Erledigt. Die Verbindung gilt bei npm erst
+  als bestätigt, wenn der Workflow einmal vorgelegt hat (Frist von npm: 19.12.2026). Status: Offen.
 - Workflow `npm-veroeffentlichen.yml` (nach «release» und von Hand): nimmt die Datei vom GitHub-Release, prüft die
-  Prüfsumme, veröffentlicht mit Trusted Publishing (kein Token im Repository). Status: Im Test.
-- Offen bei der projektverantwortlichen Person: npm-Organisation `eduksx` anlegen, erste Version von Hand
-  veröffentlichen (Trusted Publishing lässt sich erst am bestehenden Paket einrichten), beim Paket den Workflow
-  `npm-veroeffentlichen.yml` als vertrauenswürdigen Herausgeber eintragen, Variable `NPM_VEROEFFENTLICHEN` = `ja`
-  setzen. Status: Offen.
-- Danach: README und Module auf `npm install @eduksx/ui` umstellen, Renovate-Regeln ergänzen. Status: Offen.
+  Prüfsumme und legt sie zur Freigabe vor; er veröffentlicht nichts. Freigabe durch die projektverantwortliche Person
+  auf npmjs.com, Paket `@eduksx/ui`, «Staged Packages». Liegt dieselbe Version schon vor, wird der Lauf rot.
+  Status: Im Test.
+- Variable `NPM_VEROEFFENTLICHEN` = `ja` setzen (projektverantwortliche Person). Status: Offen.
+- README auf `npm install @eduksx/ui` umgestellt. Status: Erledigt. Module umstellen und Renovate-Regeln ergänzen.
+  Status: Offen.
 
 ## Nachtrag 17.12.2026 (13:30) – Backend-Wissen und axe im Browser (#224)
 
