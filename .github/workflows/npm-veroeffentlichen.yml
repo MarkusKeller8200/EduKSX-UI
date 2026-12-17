@@ -26,7 +26,9 @@ concurrency:
 
 jobs:
   veroeffentlichen:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -63,11 +65,16 @@ jobs:
             esac
             tag="v$WUNSCH"
           else
-            tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+            # neuestes veröffentlichtes Release, Vorabversionen eingeschlossen, Entwürfe nicht
+            tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" --jq '[.[] | select(.draft | not)][0].tag_name // empty')
+            if [ -z "$tag" ]; then
+              echo "::error::Kein Release gefunden."
+              exit 1
+            fi
           fi
           version="${tag#v}"
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "eduksx-ui-$version.tgz" --pattern "SHA256SUMS.txt"
-          grep " eduksx-ui-$version.tgz\$" SHA256SUMS.txt | sha256sum --check --strict
+          grep -F "  eduksx-ui-$version.tgz" SHA256SUMS.txt | sha256sum --check --strict
           im_paket=$(tar -xOf "eduksx-ui-$version.tgz" package/package.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const p=JSON.parse(s);console.log(p.name+"@"+p.version)})')
           if [ "$im_paket" != "@eduksx/ui@$version" ]; then
             echo "::error::Im Paket steht $im_paket, erwartet @eduksx/ui@$version."
@@ -85,8 +92,11 @@ jobs:
           if [ "$status" = "200" ]; then
             echo "::notice title=npm::@eduksx/ui $VERSION ist schon veröffentlicht."
             echo "da=ja" >> "$GITHUB_OUTPUT"
-          else
+          elif [ "$status" = "404" ]; then
             echo "da=nein" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::npm antwortet mit $status; Stand unklar, es wird nichts veröffentlicht."
+            exit 1
           fi
 
       - name: Veröffentlichen
@@ -98,4 +108,4 @@ jobs:
           node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);if(a<11||(a===11&&(b<5||(b===5&&c<1)))){console.error("npm "+process.argv[1]+" ist zu alt");process.exit(1)}' "$(npm --version)"
           marke=latest
           case "$VERSION" in *-*) marke=beta ;; esac
-          npm publish "eduksx-ui-$VERSION.tgz" --access public --tag "$marke"
+          npm publish "eduksx-ui-$VERSION.tgz" --access public --tag "$marke" --ignore-scripts
