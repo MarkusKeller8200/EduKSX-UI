@@ -6,9 +6,13 @@ name: bildvergleich
 # Referenzbilder bewusst aktualisieren: am PR das Label «bildvergleich-aktualisieren» setzen, oder «Run workflow» auf
 # dem PR-Branch mit «aktualisieren» (bildvergleich.ps1). Der Lauf schreibt die neuen Bilder als Commit auf den Branch –
 # die Änderung ist im PR sichtbar – und nimmt das Label wieder weg. Nie auf main.
+# CI sparsam (Blueprint #201, my-github-blueprint#203): nur wenn Bausteine, Testseite oder Bildvergleich geändert sind
+# (keine Pflichtprüfung, darum Pfadfilter) und nicht im Entwurf – beim Wechsel auf «Bereit zur Prüfung» läuft er.
+# Das Label «bildvergleich-aktualisieren» wirkt auch im Entwurf.
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened, labeled, ready_for_review]
+    paths: ['site/**', 'src/**', 'tokens/**', 'icons/**', 'gui-tester/**', 'package.json', 'package-lock.json', '.github/workflows/bildvergleich.yml']
   workflow_dispatch:
     inputs:
       aktualisieren:
@@ -27,7 +31,7 @@ jobs:
   bildvergleich:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    if: ${{ github.event.action != 'labeled' || github.event.label.name == 'bildvergleich-aktualisieren' }}
+    if: ${{ (github.event.action != 'labeled' && !github.event.pull_request.draft) || github.event.label.name == 'bildvergleich-aktualisieren' }}
     permissions:
       contents: write
       pull-requests: write
