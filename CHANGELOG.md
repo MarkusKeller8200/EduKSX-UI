@@ -60,6 +60,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Behoben
 
+- `EDX-UI:designlabor` – Die Connect-Animation scrollt mit dem Schultag aus dem Bild und verdeckt keine Modulkarten mehr (#250).
+
 - **Breadcrumbs auf dem Handy** (#216): Mittlere Einträge tragen kein `inline-flex` mehr neben `hidden`; auf dem Handy
   stehen unabhängig von der CSS-Reihenfolge des Moduls nur erster Eintrag, «…» und letzter Eintrag. Module, die selbst
   kürzen (Registry), können das entfernen. `EDX-UI:menue`
