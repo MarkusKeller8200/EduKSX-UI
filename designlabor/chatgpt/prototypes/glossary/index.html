@@ -89,6 +89,7 @@ function openTerm(r){
  $('dialog div').innerHTML='<b class="code">'+(ab||'#')+'</b><h2>'+name+'</h2><p>'+desc+'</p><p>'+category.split(' ').join(' · ')+'<br>Herkunft · '+origin+'</p>'+(state?'<p>'+state+'</p>':'')+'<a class="primary" href="https://glossary.eduksx.ch/begriffe/'+slug+'">Originaleintrag öffnen</a>'
  box.showModal()
 }
+const esc=v=>String(v).replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')
 function render(){
  const t=normalize(q.value.trim())
  const rows=data.filter(r=>(letter==='Alle'||start(r)===letter)&&(!cat.value||r[2].split(' ').includes(cat.value))&&(!src.value||r[3].split(' ').includes(src.value))&&normalize(r.slice(0,5).join(' ')).includes(t))
@@ -102,7 +103,7 @@ function render(){
  rows.forEach((r,i)=>{
  let [ab,name,c,o,d,path,state]=r
  let a=document.createElement('article')
- a.innerHTML='<b class="code c'+(data.indexOf(r)%3)+'">'+(ab||'#')+'</b><div class="text"><h2>'+name+'</h2><p>'+d+'</p>'+(detail.checked?'<span class="extra">'+c.split(' ').join(' · ')+' · '+o+(state?' · '+state:'')+'</span>':'')+'</div><span class="tag">'+(cat.value||c.split(' ')[0])+'</span><span class="origin">'+o+'</span><button aria-label="Details zu '+name+'">'+icon('plus')+'</button>'
+ a.innerHTML='<b class="code c'+(data.indexOf(r)%3)+'">'+(ab||'#')+'</b><div class="text"><h2>'+name+'</h2><p>'+d+'</p>'+(detail.checked?'<span class="extra">'+c.split(' ').join(' · ')+' · '+o+(state?' · '+state:'')+'</span>':'')+'</div><span class="tag">'+esc(cat.value||c.split(' ')[0])+'</span><span class="origin">'+o+'</span><button aria-label="Details zu '+name+'">'+icon('plus')+'</button>'
  a.onclick=()=>openTerm(r);list.append(a)
  })
 }

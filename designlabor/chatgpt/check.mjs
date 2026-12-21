@@ -10,7 +10,7 @@ for (const path of pages) {
   for (const [,url] of html.matchAll(/["']((?:\.\.\/|[\w-]+\/)[\w./-]+\.(?:html|svg|js|css|md))["']/g)) {
     assert.ok(existsSync(resolve(root,dirname(path),url)), path+' → '+url);
   }
-  for (const [,code] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(code);
+  for (const [,code] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)) new Function(code);
 }
 new Function(read('animations/campus.js'));
 const sets = JSON.parse(read('gallery/index.html').split('const sets=')[1].split('\nconst labels=')[0]);
