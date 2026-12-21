@@ -11,6 +11,10 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Designlabor: Claude-Studien (#243):** Neuer Bereich `designlabor/claude/` mit einer interaktiven Landingpage als
+  Studie (Scroll-Story, 3D-Würfel-Logo, isometrische Modulbühne, Zielgruppen-Karussell). Eigenständiges HTML ohne
+  Paketbau und ohne externe Ressourcen; Icons aus `icons/svg/`. Keine Änderung am Paket, keine Freigabe von Motiven
+  oder Homepage. `EDX-UI:allgemein`
 - **Paket auf npm (#223):** `@eduksx/ui` liegt öffentlich auf npm (`npm install @eduksx/ui`, ab 0.13.0). Der Workflow
   `npm-veroeffentlichen` legt nach jedem Release die Datei `eduksx-ui-X.Y.Z.tgz` vom GitHub-Release auf npm zur Freigabe
   vor (`npm stage publish`, geprüft gegen `SHA256SUMS.txt`, Anmeldung ohne Token über Trusted Publishing). Öffentlich
