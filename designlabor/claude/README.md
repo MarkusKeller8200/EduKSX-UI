@@ -16,7 +16,8 @@ Angebote.
 
 | Studie | Stand | Status |
 | --- | --- | --- |
-| [Landingpage](prototypes/landingpage/index.html) | Scroll-Story mit 3D-Würfel-Logo, isometrischer Modulbühne (16 Module), Projektkarten mit Neigung, Zielgruppen-Karussell | Im Test (#243) |
+| [Microsite](microsite/index.html) | Sechs Seiten auf Basis der Landingpage: Start (Scroll-Story, Modulbühne), Module (Filter nach Bereich und Stand), Glossary, Codex, Prinzipien, Mitmachen. Gemeinsames CSS und JavaScript unter `microsite/assets/`. Auf GitHub Pages unter `designlabor/claude/microsite/` | Im Test (#247, #248) |
+| [Landingpage](prototypes/landingpage/index.html) | Scroll-Story mit 3D-Würfel-Logo, isometrischer Modulbühne (16 Module), Projektkarten mit Neigung, Zielgruppen-Karussell | Erledigt (#243), Würfel nachgeführt (#247) |
 
 ## Herkunft und Ressourcen
 
@@ -29,6 +30,19 @@ Angebote.
 - Inhalte: Module und Status nach `markussx.ch/eduksx` (Stand 23.11.2026), Glossary 0.17.1.
 - Bewegung: folgt der Einstellung «Bewegung reduzieren»; dann keine Animationen, alle Inhalte sichtbar. Ohne
   Unterstützung für `animation-timeline` (z. B. Safari, Firefox) entfällt nur das Einblenden beim Scrollen.
+
+## Würfel-Logo (#247)
+
+- Der vierte Würfel ist vollständig weiss (#F2F5F8), nicht mehr nur als Umriss.
+- Ecken: Variante «leicht gerundet, geschlossen» – Flächen mit 8 px Radius, dazu ein innerer Kern, der die Lücken an
+  den Kanten schliesst. Status: Im Test (Entscheid durch die projektverantwortliche Person offen).
+
+## GitHub Pages (#248)
+
+`npm run site:build` kopiert die Microsite mit Space Grotesk und den verwendeten Icons nach
+`dist-site/designlabor/claude/microsite/` (Plugin in `site/vite.config.ts`); Inter und JetBrains Mono kommen dort aus
+`dist-site/fonts/`. `scripts/check-site.mjs` prüft die Verweise. Die Testseite verlinkt die Microsite unter
+«Marke › Microsite (Designlabor)».
 
 ## Prüfen
 
