@@ -30,6 +30,9 @@ for (const page of ['prototypes/eduksx', 'gallery']) {
         continue;
     }
     const html = readFileSync(path, 'utf8');
+    // Diese statischen Seiten enthalten ihr Layout direkt im HTML (#250).
+    const source = join(out, '..', 'designlabor/chatgpt', page, 'index.html');
+    if (html !== readFileSync(source, 'utf8')) errors.push(page + ' weicht vom aktuellen Entwurf ab');
     for (const [, ref] of html.matchAll(/["']((?:\.\.\/)+[\w./-]+\.(?:svg|css|js|html))(?:#[^"']*)?["']/g)) {
         if (!existsSync(join(path, '..', ref))) errors.push(page + ' → ' + ref + ' fehlt');
     }
