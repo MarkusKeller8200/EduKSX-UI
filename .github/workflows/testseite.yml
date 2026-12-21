@@ -6,9 +6,9 @@ name: testseite
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'src/**', 'tokens/**', 'icons/**', 'docs/pruefseiten/**', 'scripts/**', 'package.json', 'package-lock.json', '.github/workflows/testseite.yml']
+    paths: ['site/**', 'src/**', 'tokens/**', 'icons/**', 'docs/pruefseiten/**', 'designlabor/**', 'scripts/**', 'package.json', 'package-lock.json', '.github/workflows/testseite.yml']
   pull_request:
-    paths: ['site/**', 'src/**', 'tokens/**', 'icons/**', 'docs/pruefseiten/**', 'scripts/**', 'package.json', 'package-lock.json', '.github/workflows/testseite.yml']
+    paths: ['site/**', 'src/**', 'tokens/**', 'icons/**', 'docs/pruefseiten/**', 'designlabor/**', 'scripts/**', 'package.json', 'package-lock.json', '.github/workflows/testseite.yml']
   workflow_dispatch:
 
 permissions:

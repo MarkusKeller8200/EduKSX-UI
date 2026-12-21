@@ -39,10 +39,11 @@ Angebote.
 
 ## GitHub Pages (#248)
 
-`npm run site:build` kopiert die Microsite mit Space Grotesk und den verwendeten Icons nach
-`dist-site/designlabor/claude/microsite/` (Plugin in `site/vite.config.ts`); Inter und JetBrains Mono kommen dort aus
-`dist-site/fonts/`. `scripts/check-site.mjs` prüft die Verweise. Die Testseite verlinkt die Microsite unter
-«Marke › Microsite (Designlabor)».
+Gleicher Weg wie bei den ChatGPT-Studien (#245): Das Vite-Plugin `eduksx-designlabor` in `site/vite.config.ts` liefert
+die sechs Seiten aus `microsite/` mit `microsite/assets/`, Space Grotesk, den selbst gehosteten Schriften
+(`site/public/fonts/`) und den verwendeten Icons am selben Pfad wie im Repository aus – im Entwicklungsserver und im
+statischen Build. README, AGENTS, Prüfskript und die erste Landingpage-Studie werden nicht ausgeliefert.
+`scripts/check-site.mjs` prüft alle Verweise. Die Testseite verlinkt die Microsite unter «Marke › Designlabor».
 
 ## Prüfen
 
