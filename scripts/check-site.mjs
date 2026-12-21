@@ -22,6 +22,18 @@ for (const f of files.filter((f) => /\.(html|css|js)$/.test(f))) {
 for (const need of ['index.html', 'fonts/fonts.css', 'fonts/inter-latin-opsz-normal.woff2', 'fonts/jetbrains-mono-latin-wght-normal.woff2']) {
     if (!existsSync(join(out, need))) errors.push(`${need} fehlt`);
 }
+// Auch unter /EduKSX-UI/ müssen die statischen Unterseiten ohne SPA-Fallback funktionieren.
+for (const page of ['prototypes/eduksx', 'gallery']) {
+    const path = join(out, 'designlabor/chatgpt', page, 'index.html');
+    if (!existsSync(path)) {
+        errors.push(page + ' fehlt im Designlabor');
+        continue;
+    }
+    const html = readFileSync(path, 'utf8');
+    for (const [, ref] of html.matchAll(/["']((?:\.\.\/)+[\w./-]+\.(?:svg|css|js|html))(?:#[^"']*)?["']/g)) {
+        if (!existsSync(join(path, '..', ref))) errors.push(page + ' → ' + ref + ' fehlt');
+    }
+}
 if (errors.length) {
     console.error(`Testseite fehlerhaft:\n- ${errors.join('\n- ')}`);
     process.exit(1);

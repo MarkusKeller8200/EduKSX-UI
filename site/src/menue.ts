@@ -21,7 +21,7 @@ export const MENUE: MenueGruppe[] = [
             { titel: 'Ansichten', seiten: ['ansichten', 'zustaende', 'druck'] },
         ],
     },
-    { id: 'marke', titel: 'Marke', seiten: ['wortmarken', 'icons', 'brand-wordmark', 'eduksx-icon'] },
+    { id: 'marke', titel: 'Marke', seiten: ['wortmarken', 'icons', 'brand-wordmark', 'eduksx-icon', 'designlabor'] },
     {
         id: 'app-rahmen',
         titel: 'App-Rahmen',
