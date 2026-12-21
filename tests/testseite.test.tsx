@@ -113,6 +113,14 @@ describe('Testseite', () => {
         }
     });
 
+    it('verlinkt die beiden statischen Studien mit relativen Pfaden (#245)', () => {
+        window.location.hash = '/designlabor';
+        render(<App />);
+        const lab = screen.getByRole('region', { name: 'Campus V4' });
+        expect(within(lab).getByRole('link', { name: /EduKSX entdecken/ })).toHaveAttribute('href', './designlabor/chatgpt/prototypes/eduksx/index.html');
+        expect(within(lab).getByRole('link', { name: /Icons vergleichen/ })).toHaveAttribute('href', './designlabor/chatgpt/gallery/index.html');
+    });
+
     it('zeigt in der Übersicht Freigaben und Status aller Bausteine (#44)', () => {
         window.location.hash = '';
         render(<App />);

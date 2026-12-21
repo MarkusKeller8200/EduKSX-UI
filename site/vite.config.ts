@@ -22,6 +22,41 @@ function versionJson(): Plugin {
     };
 }
 
+
+// Nur die Microsite, der Vergleich und ihre öffentlichen Ressourcen (#245).
+// Die Verzeichnisstruktur bleibt im Projekt-Unterpfad von GitHub Pages erhalten.
+function designlabor(): Plugin {
+    const lab = 'designlabor/chatgpt/';
+    const pages = [lab + 'prototypes/eduksx/index.html', lab + 'gallery/index.html'];
+    const files = new Set([...pages, lab + 'assets/OFL.txt', lab + 'assets/space.css', lab + 'assets/theme.js', lab + 'animations/campus.js']);
+    for (const page of pages) {
+        const html = readFileSync(repo + page, 'utf8');
+        for (const [, ref] of html.matchAll(/["']((?:\.\.\/)+[\w./-]+\.svg)["']/g)) {
+            const name = new URL(ref, 'https://local.invalid/' + page).pathname.slice(1);
+            if (!name.startsWith(lab) && !name.startsWith('icons/svg/')) throw new Error('Unerwarteter Icon-Pfad: ' + name);
+            files.add(name);
+        }
+    }
+    const mime: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml' };
+    return {
+        name: 'eduksx-designlabor',
+        generateBundle() {
+            for (const fileName of files) {
+                this.emitFile({ type: 'asset', fileName, source: readFileSync(repo + fileName) });
+            }
+        },
+        configureServer(server) {
+            server.middlewares.use((req, res, next) => {
+                const path = (req.url ?? '').split('?')[0].slice(1);
+                const name = path.endsWith('/') ? path + 'index.html' : path;
+                if (!files.has(name)) return next();
+                res.setHeader('Content-Type', (mime[name.split('.').pop()!] ?? 'text/plain') + '; charset=utf-8');
+                res.end(readFileSync(repo + name));
+            });
+        },
+    };
+}
+
 export default defineConfig({
     root,
     base: './',
@@ -30,7 +65,7 @@ export default defineConfig({
         __EDUKSX_STUFE__: JSON.stringify(STUFE),
         __EDUKSX_BUILD__: JSON.stringify(BUILD),
     },
-    plugins: [react(), tailwindcss(), versionJson()],
+    plugins: [react(), tailwindcss(), versionJson(), designlabor()],
     // Test-UI «Core» (#129): /core/… → Testhost von EduKSX-Core (wie gui-tester/server.mjs)
     server: {
         fs: { allow: [repo] },

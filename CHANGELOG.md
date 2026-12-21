@@ -11,6 +11,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- `EDX-UI:designlabor` – EduKSX-Microsite und Icon-Vergleich mit gemeinsamem Farbmodus auf der Testseite (#245).
+
 - **Designlabor: Claude-Studien (#243):** Neuer Bereich `designlabor/claude/` mit einer interaktiven Landingpage als
   Studie (Scroll-Story, 3D-Würfel-Logo, isometrische Modulbühne, Zielgruppen-Karussell). Eigenständiges HTML ohne
   Paketbau und ohne externe Ressourcen; Icons aus `icons/svg/`. Keine Änderung am Paket, keine Freigabe von Motiven

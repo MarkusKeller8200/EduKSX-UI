@@ -20,3 +20,9 @@ python -m http.server 8080 --bind 127.0.0.1
 | [Ressourcen](assets/) | Space Grotesk mit [Lizenz](assets/OFL.txt) |
 
 [Prüfung und mögliche Einführung](docs/abnahme.md) · [Regeln für Folgeaufträge](AGENTS.md)
+
+## GitHub Pages
+
+Im Hauptmenü der Testseite öffnet **Designlabor** die Auswahl zwischen [Microsite](prototypes/eduksx/index.html) und [Icon-Vergleich](gallery/index.html). Der Eintrag steht auch unter Marke. Die Auswahl Hell oder Dunkel gilt für beide Studien und bleibt im jeweiligen Browser gespeichert.
+
+Der Vite-Build übernimmt diese beiden Seiten, ihre referenzierten SVG-Dateien, Animation, Schrift, Lizenz und Farbmodus mit relativen Pfaden. Weitere Entwürfe und Arbeitsdateien bleiben ausserhalb des Builds. Prüfen mit `npm run site:build` und `npm run site:preview`. Die Live-Veröffentlichung erfolgt erst mit dem nächsten Pages-Deployment der Testseite.
