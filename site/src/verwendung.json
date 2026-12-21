@@ -327,6 +327,18 @@
   ],
   "brand-wordmark": [
     {
+      "modul": "Glossary",
+      "seite": "resources/js/components/mobile-menu.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/site-footer.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/site-header.tsx"
+    },
+    {
       "modul": "Registry",
       "seite": "resources/js/layouts/auth-layout.tsx"
     },
