@@ -34,6 +34,17 @@ for (const page of ['prototypes/eduksx', 'gallery']) {
         if (!existsSync(join(path, '..', ref))) errors.push(page + ' → ' + ref + ' fehlt');
     }
 }
+// Claude-Microsite (#248): alle sechs Seiten und ihre lokalen Verweise (CSS, Schriften, Skript, Icons, Unterseiten)
+for (const page of ['index', 'module', 'glossary', 'codex', 'prinzipien', 'mitmachen']) {
+    const path = join(out, 'designlabor/claude/microsite', page + '.html');
+    if (!existsSync(path)) {
+        errors.push('Claude-Microsite: ' + page + '.html fehlt');
+        continue;
+    }
+    for (const [, ref] of readFileSync(path, 'utf8').matchAll(/(?:href|src)="([^"#:]+)"/g)) {
+        if (!existsSync(join(path, '..', ref))) errors.push('Claude-Microsite: ' + page + '.html → ' + ref + ' fehlt');
+    }
+}
 if (errors.length) {
     console.error(`Testseite fehlerhaft:\n- ${errors.join('\n- ')}`);
     process.exit(1);

@@ -11,8 +11,15 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Designlabor: EduKSX-Microsite (#247):** Sechs Seiten unter `designlabor/claude/microsite/` auf Basis der
+  Landingpage-Studie: Start mit Scroll-Story und 3D-Modulbühne, Module mit Filter nach Bereich und Stand, Glossary,
+  Codex, Prinzipien, Mitmachen. Würfel-Logo: der vierte Würfel ist vollständig weiss, Ecken leicht gerundet und an den
+  Kanten geschlossen. Studie ohne Freigabe von Motiven oder Homepage. `EDX-UI:allgemein`
+- **Testseite: Claude-Microsite auf GitHub Pages (#248):** Gleicher Weg wie bei den ChatGPT-Studien (#245): das
+  Vite-Plugin `eduksx-designlabor` liefert zusätzlich die sechs Seiten aus `designlabor/claude/microsite/` mit ihren
+  Ressourcen aus, `check-site` prüft ihre Verweise, und die Seite «Designlabor» verlinkt sie. Der Workflow `testseite`
+  reagiert auch auf `designlabor/**`. `EDX-UI:designlabor`
 - `EDX-UI:designlabor` – EduKSX-Microsite und Icon-Vergleich mit gemeinsamem Farbmodus auf der Testseite (#245).
-
 - **Designlabor: Claude-Studien (#243):** Neuer Bereich `designlabor/claude/` mit einer interaktiven Landingpage als
   Studie (Scroll-Story, 3D-Würfel-Logo, isometrische Modulbühne, Zielgruppen-Karussell). Eigenständiges HTML ohne
   Paketbau und ohne externe Ressourcen; Icons aus `icons/svg/`. Keine Änderung am Paket, keine Freigabe von Motiven

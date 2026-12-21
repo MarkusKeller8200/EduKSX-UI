@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module – EduKSX</title>
+<meta name="description" content="Alle Module der EduKSX-Produktfamilie, filterbar nach Bereich und Entwicklungsstand.">
+<link rel="icon" href="../../../icons/svg/eduksx-tile-dark.svg">
+<link rel="stylesheet" href="../../../site/public/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/space.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="root">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<p class="lab-note">EduKSX-Designlabor · Microsite-Studie von Claude, Stand 21.12.2026 · Entwurf zur Diskussion, keine Freigabe</p>
+<header class="nav">
+<div class="nav-in">
+<a class="brand" href="index.html" aria-label="EduKSX – Startseite"><img src="../../../icons/svg/eduksx-tile-dark.svg" alt="" width="34" height="34"><span class="d"><span style="color:#B59AFF">E</span>du<span style="color:#FF8A00">K</span><span style="color:#32B8F2">SX</span></span></a>
+<nav class="navlinks" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="module.html" aria-current="page">Module</a><a href="glossary.html">Glossary</a><a href="codex.html">Codex</a><a href="prinzipien.html">Prinzipien</a><a href="mitmachen.html">Mitmachen</a></nav>
+<a class="btn navcta" href="https://glossary.eduksx.ch">Glossary öffnen ↗</a>
+<details class="mnav"><summary>Menü</summary><nav aria-label="Hauptnavigation mobil"><a href="index.html">Start</a><a href="module.html" aria-current="page">Module</a><a href="glossary.html">Glossary</a><a href="codex.html">Codex</a><a href="prinzipien.html">Prinzipien</a><a href="mitmachen.html">Mitmachen</a><a href="https://glossary.eduksx.ch">Glossary öffnen ↗</a></nav></details>
+</div>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<main id="inhalt">
+<section class="phero">
+<div class="wrap">
+<p class="m rv" style="color:#FF8A00">Die Produktfamilie</p>
+<h1 class="d rv">Alle Module im Überblick.</h1>
+<p class="lead rv">Jedes Modul lässt sich einzeln betreiben und später ohne Konflikte mit den anderen zusammenlegen. Filtern Sie nach Bereich oder nach Entwicklungsstand.</p>
+</div>
+</section>
+<section class="band tight">
+<div class="wrap">
+<div class="filters" role="group" aria-label="Nach Bereich filtern"><button type="button" class="chip" data-filter-group="alle" aria-pressed="true">Alle Bereiche</button><button type="button" class="chip" data-filter-group="grundlagen" aria-pressed="false">Grundlagen</button><button type="button" class="chip" data-filter-group="stammdaten" aria-pressed="false">Schulische Stammdaten</button><button type="button" class="chip" data-filter-group="dienste" aria-pressed="false">Dienste für Mitarbeitende</button><button type="button" class="chip" data-filter-group="planung" aria-pressed="false">Planung und Abläufe</button><button type="button" class="chip" data-filter-group="zugaenge" aria-pressed="false">Zugänge</button><button type="button" class="chip" data-filter-group="projekte" aria-pressed="false">Projekte in Arbeit</button></div>
+<div class="filters" role="group" aria-label="Nach Stand filtern"><button type="button" class="chip" data-filter-status="alle" aria-pressed="true">Alle</button><button type="button" class="chip" data-filter-status="online" aria-pressed="false">Online</button><button type="button" class="chip" data-filter-status="entwicklung" aria-pressed="false">In Entwicklung</button><button type="button" class="chip" data-filter-status="vorbereitet" aria-pressed="false">Repo angelegt</button><button type="button" class="chip" data-filter-status="geplant" aria-pressed="false">Geplant</button></div>
+<p class="m count" id="mcount" aria-live="polite">16 Module</p>
+<div class="mgrid persp" id="mgrid">
+<article class="mcard lift" data-group="grundlagen" data-status="entwicklung" style="--c:#B59AFF">
+<img src="../../../icons/svg/eduksx-core-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#B59AFF">Grundlagen</p>
+<h3 class="d">EduKSX-Core</h3>
+<p>Gemeinsame Bausteine aller Module – eine Bibliothek, kein eigener Dienst.</p>
+<span class="stat stat-entwicklung">Version 0.2</span>
+</article>
+<article class="mcard lift" data-group="grundlagen" data-status="entwicklung" style="--c:#B59AFF">
+<img src="../../../icons/svg/eduksx-ident-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#B59AFF">Grundlagen</p>
+<h3 class="d">EduKSX-Ident</h3>
+<p>Anmeldung, Konten, Organisationen und Rollen, mit Brücke zu Microsoft, Google und Edulog.</p>
+<span class="stat stat-entwicklung">Prototyp</span>
+</article>
+<article class="mcard lift" data-group="grundlagen" data-status="entwicklung" style="--c:#B59AFF">
+<img src="../../../icons/svg/eduksx-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#B59AFF">Grundlagen</p>
+<h3 class="d">EduKSX-UI</h3>
+<p>Gemeinsames Design-System mit Farben, Bausteinen und dem EduKSX-Icon-Set.</p>
+<span class="stat stat-entwicklung">Version 0.1</span>
+</article>
+<article class="mcard lift" data-group="stammdaten" data-status="vorbereitet" style="--c:#FF8A00">
+<img src="../../../icons/svg/eduksx-connect-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#FF8A00">Schulische Stammdaten</p>
+<h3 class="d">EduKSX-Connect</h3>
+<p>Systeme verbinden und Stammdaten synchronisieren.</p>
+<span class="stat stat-vorbereitet">Repo angelegt</span>
+</article>
+<article class="mcard lift" data-group="stammdaten" data-status="geplant" style="--c:#FF8A00">
+<img src="../../../icons/svg/eduksx-licence-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#FF8A00">Schulische Stammdaten</p>
+<h3 class="d">EduKSX-Licence</h3>
+<p>Softwarelizenzen und Zugänge zu Plattformen zuweisen.</p>
+<span class="stat stat-geplant">Geplant</span>
+</article>
+<article class="mcard lift" data-group="stammdaten" data-status="geplant" style="--c:#FF8A00">
+<img src="../../../icons/svg/eduksx-timetable-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#FF8A00">Schulische Stammdaten</p>
+<h3 class="d">EduKSX-Timetable</h3>
+<p>Stundenpläne für Klassen, Lehrpersonen, Räume und Lektionen planen.</p>
+<span class="stat stat-geplant">Geplant</span>
+</article>
+<article class="mcard lift" data-group="stammdaten" data-status="geplant" style="--c:#FF8A00">
+<img src="../../../icons/svg/eduksx-staffing-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#FF8A00">Schulische Stammdaten</p>
+<h3 class="d">EduKSX-Staffing</h3>
+<p>Einsätze von Mitarbeitenden und vor allem Lehrpersonen planen.</p>
+<span class="stat stat-geplant">Geplant</span>
+</article>
+<article class="mcard lift" data-group="dienste" data-status="vorbereitet" style="--c:#32B8F2">
+<img src="../../../icons/svg/eduksx-time-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#32B8F2">Dienste für Mitarbeitende</p>
+<h3 class="d">EduKSX-Time</h3>
+<p>Zeiterfassung oder Anbindung bestehender Systeme.</p>
+<span class="stat stat-vorbereitet">Repo angelegt</span>
+</article>
+<article class="mcard lift" data-group="dienste" data-status="vorbereitet" style="--c:#32B8F2">
+<img src="../../../icons/svg/eduksx-shop-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#32B8F2">Dienste für Mitarbeitende</p>
+<h3 class="d">EduKSX-Shop</h3>
+<p>Interner Shop für Hard- und Software, mit Schwerpunkt Klassenbestellungen.</p>
+<span class="stat stat-vorbereitet">Repo angelegt</span>
+</article>
+<article class="mcard lift" data-group="dienste" data-status="geplant" style="--c:#32B8F2">
+<img src="../../../icons/svg/eduksx-sign-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#32B8F2">Dienste für Mitarbeitende</p>
+<h3 class="d">EduKSX-Sign</h3>
+<p>Dokumente über Anbieter wie Deepsign oder SwissSign unterschreiben.</p>
+<span class="stat stat-geplant">Geplant</span>
+</article>
+<article class="mcard lift" data-group="planung" data-status="entwicklung" style="--c:#B59AFF">
+<img src="../../../icons/svg/eduksx-flow-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#B59AFF">Planung und Abläufe</p>
+<h3 class="d">EduKSX-Flow</h3>
+<p>Abläufe und Termine, die Schritte in anderen Modulen auslösen, mit Jahreskalender.</p>
+<span class="stat stat-entwicklung">Prototyp</span>
+</article>
+<article class="mcard lift" data-group="planung" data-status="geplant" style="--c:#B59AFF">
+<img src="../../../icons/svg/eduksx-planner-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#B59AFF">Planung und Abläufe</p>
+<h3 class="d">EduKSX-Planner</h3>
+<p>Jahresplanung der Schule.</p>
+<span class="stat stat-geplant">Geplant</span>
+</article>
+<article class="mcard lift" data-group="zugaenge" data-status="entwicklung" style="--c:#FF8A00">
+<img src="../../../icons/svg/eduksx-intranet-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#FF8A00">Zugänge</p>
+<h3 class="d">EduKSX-Intranet</h3>
+<p>Interne Plattform, die Module, Wissen und Links einer Schule zusammenbringt.</p>
+<span class="stat stat-entwicklung">Prototyp</span>
+</article>
+<article class="mcard lift" data-group="zugaenge" data-status="geplant" style="--c:#FF8A00">
+<img src="../../../icons/svg/eduksx-portal-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#FF8A00">Zugänge</p>
+<h3 class="d">EduKSX-Portal</h3>
+<p>Self-Service für Eltern, Ärztinnen und Ärzte und weitere Externe der Schule.</p>
+<span class="stat stat-geplant">Geplant</span>
+</article>
+<article class="mcard lift" data-group="projekte" data-status="online" style="--c:#32B8F2">
+<img src="../../../icons/svg/eduksx-glossary-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#32B8F2">Projekte in Arbeit</p>
+<h3 class="d">EduKSX-Glossary</h3>
+<p>Begriffe und Abkürzungen zentral verwalten, erklären und auffindbar machen. <a href="glossary.html">Mehr zum Glossary →</a></p>
+<span class="stat stat-online">Öffentliche Beta · 0.17.1</span>
+</article>
+<article class="mcard lift" data-group="projekte" data-status="geplant" style="--c:#32B8F2">
+<img src="../../../icons/svg/eduksx-codex-tile-dark.svg" alt="" width="64" height="64">
+<p class="m" style="color:#32B8F2">Projekte in Arbeit</p>
+<h3 class="d">EduKSX-Codex</h3>
+<p>Systematische Rechtssammlungen: Reglemente und Erlasse, versioniert und durchsuchbar. <a href="codex.html">Mehr zum Codex →</a></p>
+<span class="stat stat-geplant">Konzept</span>
+</article>
+</div>
+<p class="note">Stand 23.11.2026. Namen und Umfang der geplanten Module können sich noch ändern.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="foot-in">
+<div><a class="brand" href="index.html"><img src="../../../icons/svg/eduksx-tile-dark.svg" alt="" width="28" height="28"><span class="d"><span style="color:#B59AFF">E</span>du<span style="color:#FF8A00">K</span><span style="color:#32B8F2">SX</span></span></a>
+<p>Open Source for Education. EduKSX ist eine Wortmarke von <a href="https://markussx.ch/">MarKusSXCH</a>.</p></div>
+<nav aria-label="Fussnavigation"><p class="m">Seiten</p><a href="index.html">Start</a><a href="module.html">Module</a><a href="glossary.html">Glossary</a><a href="codex.html">Codex</a><a href="prinzipien.html">Prinzipien</a><a href="mitmachen.html">Mitmachen</a></nav>
+<nav aria-label="Weiterführend"><p class="m">Weiterführend</p><a href="https://glossary.eduksx.ch">glossary.eduksx.ch</a><a href="https://www.youtube.com/@EduKSXCH">YouTube @EduKSXCH</a><a href="https://markussx.ch/eduksx">markussx.ch/eduksx</a><a href="https://github.com/MarkusKeller8200/EduKSX-UI">EduKSX-UI auf GitHub</a></nav>
+</div>
+<div class="foot-sig"><span>Studie im EduKSX-Designlabor · Inhalte Stand 23.11.2026</span><span class="m">Code · Sound · Edu · Experience</span></div>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

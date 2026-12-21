@@ -119,6 +119,9 @@ describe('Testseite', () => {
         const lab = screen.getByRole('region', { name: 'Campus V4' });
         expect(within(lab).getByRole('link', { name: /EduKSX entdecken/ })).toHaveAttribute('href', './designlabor/chatgpt/prototypes/eduksx/index.html');
         expect(within(lab).getByRole('link', { name: /Icons vergleichen/ })).toHaveAttribute('href', './designlabor/chatgpt/gallery/index.html');
+        const claude = screen.getByRole('region', { name: 'Claude-Microsite' });
+        expect(within(claude).getByRole('link', { name: /EduKSX-Microsite \(Claude\)/ })).toHaveAttribute('href', './designlabor/claude/microsite/index.html');
+        expect(within(claude).getByRole('link', { name: /Alle Module \(Claude\)/ })).toHaveAttribute('href', './designlabor/claude/microsite/module.html');
     });
 
     it('zeigt in der Übersicht Freigaben und Status aller Bausteine (#44)', () => {
