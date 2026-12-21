@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designstudie · EduKSX – Digitale Lösungen für Schulen und Schulverwaltungen</title>
+<meta name="description" content="Vom Glossar bis zur Klassenbestellung. Entdecke die Open-Source-Module von EduKSX in einem Schultag.">
+<link rel="icon" href="../../../../icons/svg/eduksx-color.svg"><link rel="stylesheet" href="../../assets/space.css"><style>*{box-sizing:border-box}html{scroll-behavior:smooth;--ink:#12152a;--pad:max(7vw,(100vw - 1360px)/2);color:var(--ink);font:16px Space,Arial,sans-serif}body,h1,h2,p{margin:0}body{background:#fafbff}a,button{font:inherit;font-weight:600;color:inherit;text-decoration:none;cursor:pointer}button{background:none;padding:0;border:none}a:hover,button:hover{color:#7144c7}b,i,em{font:inherit;color:#7952b3}i{color:#ff8a00}em{color:#007ebb}header,footer,nav,.contact,.brand,.actions,.cta,.second,.label,.dock,.dock a,#filters{display:flex;align-items:center}header{position:fixed;top:0;inset-inline:0;z-index:10;justify-content:space-between;padding:0 var(--pad);height:86px;transition:.35s}header.solid{background:#fafbffeb;backdrop-filter:blur(18px);border-bottom:1px solid #17133710;height:72px}.brand{font-size:31px;color:#222;letter-spacing:-1.4px;font-weight:700;gap:7px}.brand img{width:43px;margin-left:-6px}nav{gap:3vw;position:absolute;left:50%;transform:translateX(-50%)}nav a{font-size:15px;position:relative;white-space:nowrap}nav a.active:after{content:'';position:absolute;bottom:-9px;left:25%;width:50%;height:3px;background:#ff8a00;border-radius:5px}.contact,.cta,.second{border-radius:50px;justify-content:center;padding:0 28px;height:56px;transition:.25s}.contact,.cta{color:white;background:var(--ink)}.contact{height:45px;font-size:15px}.contact:hover,.cta:hover{background:#5542ac;color:white;transform:translateY(-3px)}#menu{display:none}
+#journey{position:relative;background:linear-gradient(112deg,#fcfcff,#f2f4ff 55%,#f8faff);isolation:isolate}.stage{position:sticky;height:100svh;top:0;margin-bottom:-100svh;overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 95% 80%,#ccecff90,transparent 42%),radial-gradient(ellipse at 68% 26%,#ebdfff99,transparent 52%)}.halo{position:absolute;inset:0;opacity:.48;background-image:linear-gradient(90deg,#a1afd33b 1px,transparent 1px),linear-gradient(#a1afd33b 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 43% 65% at 78% 57%,black,transparent)}
+canvas{position:absolute;top:48%;left:73%;width:min(57vw,88svh,900px);aspect-ratio:1;transform:translate(-50%,-50%);cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+#journey section{height:100svh;min-height:665px;display:flex;align-items:center;padding:0 var(--pad) 4vh;pointer-events:none}.copy{width:49%;pointer-events:auto}.label{gap:12px;text-transform:uppercase;font-weight:700;letter-spacing:.14em;font-size:13px;color:#494867}.swiss{display:block;width:20px;height:20px;border-radius:5px;background:linear-gradient(white,white) center/12px 4px no-repeat,linear-gradient(white,white) center/4px 12px no-repeat,#ed3545}
+h1,h2{font-weight:650;letter-spacing:-.073em;line-height:.99}h1{font-size:clamp(65px,min(7.65vw,12.4vh),124px);margin:27px 0 24px}h1 span{background:linear-gradient(105deg,#8950c7 4%,#6156e1 45%,#007ebb 96%);color:transparent;background-clip:text}p{color:#50566b;font:400 clamp(18px,1.45vw,23px)/1.55 'Segoe UI',Arial,sans-serif;max-width:48ch}.copy p{max-width:24em}.actions{gap:14px;margin-top:36px}.cta{gap:10px;box-shadow:0 10px 25px #20175a21}.second,#filters button{border:1px solid #c9cbe0}.second:hover,#filters button:hover{border-color:#7952b3}.dock{position:sticky;bottom:4vh;justify-content:space-around;margin:-98px var(--pad) 0;height:86px;background:#ffffffc9;border:1px solid white;box-shadow:0 12px 40px #322f6810,inset 0 0 0 1px #2228500c;backdrop-filter:blur(20px);border-radius:24px;overflow:hidden}.dock a{flex:1;justify-content:center;gap:15px;height:100%;position:relative;font-size:18px}.dock a+a:before{content:'';position:absolute;left:0;height:38%;border-left:1px solid #dadce9}.dock img{width:35px}.dock a:hover,.dock a.on{background:#ecebff99}.dock a.on:after{position:absolute;content:'';bottom:0;height:4px;background:#7952b3;width:70%;border-radius:6px}
+h2{font-size:clamp(48px,5.4vw,95px);margin:24px 0}.story h2{font-size:clamp(45px,4.65vw,80px);line-height:1.05}.story .label img{width:32px}.story .label{letter-spacing:.08em}.story small{display:block;margin-top:22px;color:#545875;font-size:15px}#module,#idee{padding:120px var(--pad)}#module{background:white}#filters{gap:10px;flex-wrap:wrap;margin:36px 0}#filters button{font-size:15px;border-radius:24px;padding:10px 18px}#filters [aria-pressed=true]{background:var(--ink);color:white}#catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#catalog button{text-align:left;padding:24px 20px;display:grid;grid-template-columns:52px auto 18px;align-items:center;background:#f6f7fc;border-radius:17px;font-size:20px;transition:.2s}#catalog button:hover{background:#efedff;transform:translateY(-3px)}#catalog img{width:38px}#catalog small{font-size:14px;font-weight:500;color:#565b70;display:block;margin-top:4px}#idee{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:linear-gradient(115deg,#eeeaff,#ecf8ff)}#idee p,article p{margin-bottom:24px}#idee a,article a{display:inline-flex}footer{padding:36px var(--pad);gap:24px;flex-wrap:wrap;font-size:14px}footer span{margin-right:auto}dialog{border:0;border-radius:28px;width:min(520px,92vw);padding:42px;color:inherit}dialog::backdrop{background:#17103677;backdrop-filter:blur(8px)}dialog img{width:64px}dialog h2{font-size:clamp(26px,5vw,40px)}dialog p{font-size:18px}.close{position:absolute;right:24px;top:14px;font-size:32px}article small{display:block;margin:14px 0;font-size:15px}article a+a{margin-left:18px}
+@media(max-width:1050px){html{--pad:5vw}#catalog{grid-template-columns:1fr 1fr}.actions a{padding:0 20px}.copy p{font-size:18px}nav{gap:20px}.dock a{font-size:16px}}
+@media(max-width:800px){header,header.solid{height:66px}.brand{font-size:25px}.brand img{width:36px}.contact{height:37px;margin-left:auto;padding:0 18px;font-size:14px}#menu{display:block;margin-left:18px;font-size:23px}nav{display:none;top:64px;background:white;width:100%;padding:30px;box-shadow:0 12px 26px #25224212}nav.open{display:flex;flex-direction:column;gap:26px}
+#journey section{padding:86px var(--pad) 0;align-items:start;min-height:710px}.copy{width:100%;text-align:center}.label,.actions{justify-content:center}.label{font-size:12px;gap:8px}.swiss{width:16px;height:16px;background-size:10px 3px,3px 10px,auto}h1{font-size:min(13vw,8vh);margin:16px 0}.copy p{font-size:16px;line-height:1.4;margin:auto;max-width:390px}.actions{margin-top:19px;gap:9px}.actions a{font-size:14px;padding:0 16px;height:45px}.stage{height:max(710px,100svh);margin-bottom:min(-710px,-100svh)}canvas{left:50%;top:72%;width:min(99vw,max(325px,49svh))}.dock{height:65px;bottom:1.6vh;margin:-70px 3vw 0;border-radius:18px}.dock a{font-size:12px;flex-direction:column;gap:3px}.dock img{width:26px}.story h2{font-size:min(10vw,6vh);margin:15px 0}.story small{font-size:13px;margin-top:10px}.story .label img{width:24px}#catalog,#idee{grid-template-columns:1fr}#idee{gap:0}#module,#idee{padding:80px var(--pad)}#idee .label,#module .label{justify-content:start}#filters button{font-size:14px;padding:8px 12px}footer span{width:100%}dialog{padding:26px}article a+a{display:block;margin:16px 0 0}}
+@media(max-height:740px) and (max-width:800px){#journey section{padding-top:70px}h1{font-size:45px;margin:10px 0}.actions{margin-top:12px}canvas{top:70%;width:310px}.copy p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(min-width:801px) and (max-height:675px){#start h1{font-size:10vh;margin:14px 0}#start p{font-size:16px;line-height:1.4;margin:10px 0}#start .actions{margin-top:18px}#start .actions a{height:44px}}@media(min-width:801px) and (max-height:555px){.dock{display:none}}</style>
+<meta name="robots" content="noindex,nofollow"></head><body>
+<header><a class="brand" href="#start" aria-label="EduKSX Startseite"><img src="../../../../icons/svg/eduksx-color.svg" alt=""><span><b>E</b>du<i>K</i><em>SX</em></span></a>
+<nav><a href="#start">Start</a><a href="#glossary">Schultag</a><a href="#module">Module</a><a href="#idee">Über EduKSX</a></nav>
+<a class="contact" href="https://markussx.ch/kontakt">Kontakt</a>
+<button id="menu" aria-label="Menü öffnen" aria-expanded="false">☰</button></header>
+<main>
+<div id="journey">
+<div class="stage"><div class="halo"></div><canvas aria-label="Die vier schwebenden EduKSX-Bausteine. Zum Drehen ziehen." width="1000" height="1000"></canvas></div>
+<section id="start">
+<div class="copy"><div class="label"><span class="swiss"></span>Open Source aus der Schweiz</div>
+<h1>Schule, die<br><span>verbindet.</span></h1>
+<p>EduKSX verbindet Wissen, Menschen und Abläufe. Modulare Software für Schulen und Schulverwaltungen.</p>
+<div class="actions"><a class="cta" href="#glossary"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v5"/></svg>Schultag erleben</a><a class="second" href="#module">Alle Module</a></div></div>
+</section>
+<div id="chapters"></div>
+<div class="dock"></div>
+</div>
+<section id="module"><div class="label">Das Portfolio</div><h2>Alle Module</h2>
+<p>Was eure Schule heute ausprobieren kann und was noch entsteht.</p><div id="filters"></div><div id="catalog"></div></section>
+<section id="idee"><div><div class="label">Über EduKSX</div><h2>Im Schulalltag<br>entstanden.</h2></div><div><p>Am Anfang stand ein Intranet für die Schule. Beim Aufbau stellte sich eine einfache Frage. Warum sollte jede Schule dieselben Abkürzungen neu erklären?</p><p>Aus dieser Idee entstand Glossary. Heute entwickelt Markus Keller in der Schweiz eine Familie eigenständiger Open-Source-Module. Über offene Schnittstellen sollen Schulen die Lösungen miteinander und mit ihren bestehenden Systemen verbinden können.</p><a class="cta" href="https://markussx.ch/kontakt">Kontakt aufnehmen</a></div></section>
+</main>
+<footer><span>Developed by <strong><b>M</b>ar<i>K</i>us<em>SXCH</em></strong></span><a href="https://markussx.ch/eduksx">Projektseite</a><a href="#start">Zum Seitenanfang</a></footer>
+<dialog><button class="close" aria-label="Schliessen">×</button><article></article></dialog>
+<script>const assets={"codex-mono.svg": "../../../../icons/svg/eduksx-codex.svg", "codex.svg": "../../../../icons/svg/eduksx-codex-color.svg", "connect-mono.svg": "../../../../icons/svg/eduksx-connect.svg", "connect.svg": "../../../../icons/svg/eduksx-connect-color.svg", "core.svg": "../../../../icons/svg/eduksx-core-color.svg", "eduksx.svg": "../../../../icons/svg/eduksx-color.svg", "flow.svg": "../../../../icons/svg/eduksx-flow-color.svg", "glossary-mono.svg": "../../../../icons/svg/eduksx-glossary.svg", "glossary.svg": "../../../../icons/svg/eduksx-glossary-color.svg", "healthcare.svg": "../../../../icons/svg/eduksx-healthcare-color.svg", "ident.svg": "../../../../icons/svg/eduksx-ident-color.svg", "intranet.svg": "../../../../icons/svg/eduksx-intranet-color.svg", "licence.svg": "../../../../icons/svg/eduksx-licence-color.svg", "ops.svg": "../../../../icons/svg/eduksx-ops-color.svg", "planner.svg": "../../../../icons/svg/eduksx-planner-color.svg", "portal.svg": "../../../../icons/svg/eduksx-portal-color.svg", "registry.svg": "../../../../icons/svg/eduksx-registry-color.svg", "shop-mono.svg": "../../../../icons/svg/eduksx-shop.svg", "shop.svg": "../../../../icons/svg/eduksx-shop-color.svg", "sign.svg": "../../../../icons/svg/eduksx-sign-color.svg", "staffing.svg": "../../../../icons/svg/eduksx-staffing-color.svg", "time.svg": "../../../../icons/svg/eduksx-time-color.svg", "timetable.svg": "../../../../icons/svg/eduksx-timetable-color.svg"};
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const entries=[
+['Glossary','Wissen','Öffentliche Beta','Fachbegriffe und Abkürzungen im Bildungsbereich nachschlagen, nach Thema filtern und gemeinsam pflegen.'],
+['Codex','Wissen','In Entwicklung','Reglemente und Erlasse systematisch ordnen, öffentlich zugänglich machen und frühere Fassungen mit ihren Gültigkeitszeiträumen nachschlagen.'],
+['Shop','Verwaltung','In Vorbereitung','Lehrpersonen bestellen Hard- und Software für ihre Klassen über einen schulinternen Katalog.'],
+['Connect','Technik','In Vorbereitung','Stammdaten zwischen Schulverwaltung und angebundenen Systemen wie Microsoft 365 oder Apple School Manager abgleichen.'],
+['Registry','Verwaltung','In Entwicklung','Lernende in Klassen einteilen, ihre Schullaufbahn und sonderpädagogische Massnahmen dokumentieren und Statistiken erstellen.'],
+['Intranet','Wissen','Prototyp','Interne Informationen, häufig genutzte Links und die Module einer Schule an einem Ort zugänglich machen.'],
+['Flow','Planung','Prototyp','Mehrstufige Abläufe wie den Schuleintritt koordinieren. Für jeden Schritt festlegen, wer ihn übernimmt und bis wann er erledigt sein soll.'],
+['Planner','Planung','In Vorbereitung','Ferien, Anlässe und Projektwochen in einem gemeinsamen Jahreskalender planen.'],
+['Timetable','Planung','Geplant','Lektionen auf Klassen, Räume und Lehrpersonen verteilen und daraus Stundenpläne erstellen.'],
+['Staffing','Planung','Geplant','Den Einsatz von Lehrpersonen und weiteren Mitarbeitenden planen.'],
+['Licence','Verwaltung','Geplant','Softwarelizenzen und Zugänge zu Lernplattformen den richtigen Personen zuweisen.'],
+['Portal','Verwaltung','Geplant','Eltern und externe Fachpersonen sollen ihre Anliegen direkt an die Schule übermitteln können.'],
+['Sign','Verwaltung','Geplant','Dokumente über externe Signaturdienste digital unterschreiben.'],
+['Time','Verwaltung','In Vorbereitung','Arbeitszeiten erfassen oder eine bestehende Zeiterfassung anbinden.'],
+['Healthcare','Verwaltung','Geplant','Gesundheitsangaben für den schulärztlichen und schulzahnärztlichen Dienst verwalten.'],
+['Ident','Technik','In Entwicklung','Konten, Organisationen, Anmeldungen und Rollen für die Plattform verwalten.'],
+['Core','Technik','Bibliothek','Gemeinsame Programmbausteine für die Entwicklung der EduKSX-Module. Core läuft innerhalb der Anwendungen.'],
+['Ops','Technik','Intern geplant','Im internen Leitstand sollen die Betreiber den Zustand der Installationen prüfen und Updates koordinieren.']]
+const scenes=[
+['07.30','Was heisst<br>eigentlich DaZ?','Lea beginnt heute als Klassenlehrerin. Im Stundenplan steht «DaZ». In Glossary findet sie die Auflösung «Deutsch als Zweitsprache» und liest nach, was dahintersteckt.'],
+['09.45','Darf die Klasse<br>Fotos posten?','Für die Projektwoche plant Lea einen Fotoblog. Welches Reglement gilt? In Codex soll sie die aktuelle Fassung der schulinternen Vorgaben finden.'],
+['12.15','Ein Mikrofon<br>für jedes Team.','Die Klasse möchte auch Interviews aufnehmen. Im geplanten Schulkatalog wählt Lea die passenden Mikrofone aus und bestellt sie für alle Gruppen in einem Durchgang.'],
+['15.30','Neu in der Klasse.<br>Schon dabei.','Am Nachmittag meldet die Schulverwaltung ein neues Kind an. Connect soll die Klassenzuteilung an die angebundenen Systeme weitergeben. So muss das Team die Daten nur einmal erfassen.']]
+const key=i=>entries[i][0].toLowerCase(),icon=i=>'<img alt="" src="'+assets[key(i)+'.svg']+'">'
+scenes.forEach(([time,title,body],i)=>{
+ const [name,,status]=entries[i]
+ $('.dock').innerHTML+='<a href="#'+key(i)+'">'+icon(i)+name+'</a>'
+ $('#chapters').innerHTML+='<section class="story" id="'+key(i)+'"><div class="copy"><div class="label">'+icon(i)+time+' Uhr · EduKSX-'+name+'</div><h2>'+title+'</h2><p>'+body+'</p><small>'+status+'</small><div class="actions"><button class="cta" data-id="'+i+'">Mehr zu '+name+'</button><a class="second" href="'+(i===3?'#module':'#'+key(i+1))+'">'+(i===3?'Alle Module':scenes[i+1][0]+' Uhr')+'</a></div></div></section>'
+})
+const dialog=$('dialog')
+function detail(i){
+ const [name,group,status,desc]=entries[i]
+ $('article').innerHTML=icon(i)+'<small>'+group+' · '+status+'</small><h2>EduKSX-'+name+'</h2><p>'+desc+'</p>'+(i==0?'<a class="cta" href="https://glossary.eduksx.ch">Glossary öffnen</a><a href="https://youtu.be/CMe2sWttECk">Produktvideo</a>':'<a class="cta" href="https://markussx.ch/kontakt">Projekt anfragen</a>')
+ dialog.showModal()
+}
+$('.close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+function filter(group){
+ all('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===group))
+ $('#catalog').innerHTML=entries.map(([name,g,status],i)=>group==='Alle'||group===g?'<button data-id="'+i+'">'+icon(i)+'<span>'+name+'<small>'+status+'</small></span>+</button>':'').join('')
+}
+for(const g of ['Alle',...new Set(entries.map(e=>e[1]))]){let b=document.createElement('button');b.textContent=g;b.onclick=()=>filter(g);$('#filters').append(b)}
+filter('Alle')
+function menu(open){$('nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);$('#menu').textContent=open?'×':'☰';$('#menu').setAttribute('aria-label',open?'Menü schliessen':'Menü öffnen')}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-id]');if(b)detail(b.dataset.id);menu(e.target.id==='menu'&&!$('nav').classList.contains('open'))})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+const chapters=all('#journey section'),dock=all('.dock a'),links=all('nav a'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
+let progress=0
+function scrollUpdate(){
+ progress=scrollY/chapters[0].offsetHeight
+ const curr=Math.round(progress)-1
+ $('header').classList.toggle('solid',scrollY>20)
+ let page=$('#idee').getBoundingClientRect().top<innerHeight*.55||scrollY+innerHeight>=document.documentElement.scrollHeight-2?3:$('#module').getBoundingClientRect().top<innerHeight*.45?2:curr<0?0:1
+ links.forEach((a,i)=>a.classList.toggle('active',i===page))
+ dock.forEach((a,i)=>a.classList.toggle('on',i===curr))
+ chapters.forEach((el,i)=>{let d=i-progress;el.firstElementChild.style.opacity=reduced.matches||i===4&&d<0?1:Math.min(1,Math.max(0,(.72-Math.abs(d))*2.6))})
+}
+addEventListener('scroll',scrollUpdate,{passive:true});addEventListener('resize',scrollUpdate);scrollUpdate()
+
+
+const cv=$('canvas'),ctx=cv.getContext('2d')
+const palette=[
+['#d4b7ff','#9b6afe','#7241df','#4620b2','#2d117b'],
+['#ffffff','#fafaff','#dce6ff','#b1c3e8','#7484b3'],
+['#ffde8a','#ffac36','#ff8a00','#ec5104','#a82e06'],
+['#93eaff','#2eb9ff','#0385ed','#004ac4','#042772']]
+const images=scenes.map((s,i)=>{let im=new Image();im.src=assets[key(i)+'-mono.svg'];return im})
+let pitch=.35,yaw=-.48,roll=-.18,drag=0,px=0,py=0,down=null,hit=[],visible=true
+function rotate(x,y,z,a,b,c){
+ let u=Math.cos(b)*x+Math.sin(b)*z,v=Math.cos(b)*z-Math.sin(b)*x,w=Math.cos(a)*y-Math.sin(a)*v
+ return [Math.cos(c)*u-Math.sin(c)*w,Math.sin(c)*u+Math.cos(c)*w,Math.sin(a)*y+Math.cos(a)*v]
+}
+function grad(c,x,y,u,v,colors){
+ let g=c.createLinearGradient(x,y,u,v);colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));return g
+}
+function face(i){
+ let surface=document.createElement('canvas');surface.width=surface.height=660
+ let c=surface.getContext('2d'),p=palette[i]
+ c.scale(3,3);c.translate(110,110)
+ c.beginPath();c.roundRect(-108,-108,216,216,41);c.clip()
+ c.fillStyle=grad(c,-65,-120,56,123,[p[0],p[1],p[2],p[3]]);c.fill()
+ let shine=c.createRadialGradient(70,115,0,70,115,147)
+ shine.addColorStop(0,'#ffffff94');shine.addColorStop(.22,p[0]+'70');shine.addColorStop(1,'#ffffff00')
+ c.fillStyle=shine;c.fill()
+ c.lineWidth=12;c.strokeStyle=grad(c,-103,0,105,20,['#ffffffb5','#ffffff11','#ffffff00','#ffffff55']);c.stroke()
+ c.lineWidth=4;c.strokeStyle=grad(c,-92,-100,95,98,['white','#ffffff55','#ffffff11','#ffffffed']);c.stroke()
+ c.beginPath();c.roundRect(-101,-101,202,202,35);c.lineWidth=1;c.strokeStyle='#ffffff66';c.stroke()
+ c.fillStyle=grad(c,-65,-108,35,40,['#ffffff7a','#ffffff0a'])
+ c.beginPath();c.moveTo(-115,-112);c.lineTo(115,-112);c.lineTo(115,-65);c.quadraticCurveTo(-32,-40,-112,85);c.fill()
+ c.shadowColor=p[4]+'80';c.shadowBlur=17;c.shadowOffsetY=7
+ c.drawImage(images[i],-57,-57,114,114)
+ return surface
+}
+let faces=[]
+function block(o){
+ const {x,y,a,b,c,k,i}=o,p=palette[i],u=rotate(1,0,0,a,b,c),v=rotate(0,1,0,a,b,c),w=rotate(0,0,1,a,b,c)
+ ctx.save();ctx.translate(x,y);ctx.scale(k,k)
+ const mat=new DOMMatrix([u[0],u[1],v[0],v[1],0,0])
+ const side=grad(ctx,-136,-30,121,23,[p[4],p[3],p[2],p[1],p[3],p[4],p[3],p[0],p[3]])
+ const box=new Path2D();box.roundRect(-108,-108,216,216,41)
+ for(let d=-32;d<=32;d+=2){
+  ctx.save();ctx.translate(d*w[0],d*w[1]);ctx.transform(...[mat.a,mat.b,mat.c,mat.d,0,0])
+  ctx.fillStyle=d===-30||d===26?p[0]:d===-32?p[4]:side;ctx.fill(box)
+  ctx.lineWidth=2.4;ctx.strokeStyle=ctx.fillStyle;ctx.stroke(box)
+  ctx.restore()
+ }
+ ctx.translate(32*w[0],32*w[1]);ctx.transform(mat.a,mat.b,mat.c,mat.d,0,0)
+ hit.push([ctx.getTransform().inverse(),box,i])
+ ctx.drawImage(faces[i],-110,-110,220,220)
+ ctx.restore()
+}
+function bead(x,y,r,i){
+ const p=palette[i];ctx.save();ctx.translate(x,y)
+ const g=ctx.createRadialGradient(-.38*r,-.52*r,.03*r,0,0,r)
+ ;['#ffffff',p[0],p[1],p[2],p[3],p[0]].forEach((s,j)=>g.addColorStop([0,.16,.38,.7,.88,1][j],s))
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.restore()
+}
+function draw(t){
+ let size=Math.min(1800,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio)))
+ if(size!==cv.width)cv.width=cv.height=size
+ ctx.setTransform(size/730,0,0,size/730,size/2,size/2)
+ ctx.clearRect(-365,-365,730,730);hit=[]
+ const motion=reduced.matches?0:1
+ t*=motion
+ let s=reduced.matches?Math.round(progress):progress
+ let focus=scenes.map((_,i)=>{let f=Math.max(0,1-Math.abs(i+1-Math.min(s,4)));return f*f*(3-2*f)})
+ const strength=Math.min(1,focus.reduce((a,b)=>a+b,0))
+ const a=pitch+py*.14+.04*Math.cos(t),b=yaw+px*.2+drag+.06*Math.sin(t*.77),c=roll+.035*Math.cos(t*.9)+.11*Math.sin(s*3.14)
+ ctx.save();ctx.translate(5,284);ctx.scale(1,.16)
+ let shadow=ctx.createRadialGradient(0,0,0,0,0,258);shadow.addColorStop(0,'#5344ae54');shadow.addColorStop(1,'#748aff00');ctx.fillStyle=shadow;ctx.fillRect(-270,-270,540,540);ctx.restore()
+ bead(-259+px*10,-160+14*Math.cos(t),21,2);bead(243,-236+15*Math.sin(t),14,0);bead(287,111+12*Math.cos(t),26,3);bead(-193,238+9*Math.sin(t),11,0)
+ const list=focus.map((f,i)=>{
+ let [x,y,z]=rotate(i%2?122:-122,i<2?-122:122,0,a,b,c)
+ const rest=strength-f
+ const theta=(i*1.43-2.9)
+ x=x*(1-strength)+rest*Math.cos(theta)*244
+ y=y*(1-strength)+rest*Math.sin(theta)*238
+ return {x:x+12+Math.sin(t+i)*4,y:y-12+9*Math.cos(t*1.28+i)+Math.sin(t)*7,z:z+f*440,k:(1+z/1550)*(1-.61*rest)+.57*f,a:a*(1-.7*f),b:b*(1-.72*f),c:c*(1-.7*f)+rest*.23}
+ }).map((o,i)=>({...o,i})).sort((a,b)=>a.z-b.z)
+ list.forEach(block)
+}
+function pick(e){
+ let r=cv.getBoundingClientRect(),pt=new DOMPoint((e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height)
+ ctx.save();ctx.resetTransform()
+ let found=hit.slice().reverse().find(([m,path])=>{let p=pt.matrixTransform(m);return ctx.isPointInPath(path,p.x,p.y)})
+ ctx.restore();return found?.[2]
+}
+cv.onpointerdown=e=>{down=e.clientX;cv.setPointerCapture(e.pointerId)}
+cv.onpointermove=e=>{let r=cv.getBoundingClientRect();if(down!==null){drag=Math.min(1.32,Math.max(-.43,(e.clientX-down)*.005));cv.style.cursor='grabbing'}else{cv.style.cursor=pick(e)!=null?'pointer':'grab';px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5}}
+cv.onpointerup=e=>{let i=pick(e);if(down!==null&&Math.abs(e.clientX-down)<6&&i!=null){if(Math.abs(progress-i-1)<.2)detail(i);else chapters[i+1].scrollIntoView()}down=null}
+cv.onpointercancel=()=>down=null
+cv.onpointerleave=()=>{px=py=0}
+new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(cv)
+let last=0,previous=''
+function tick(ms){
+ if(visible&&ms-last>16){
+  if(down===null)drag*=.91
+  let state=[progress,cv.clientWidth,drag,px,py].join()
+  if(!reduced.matches||state!==previous)draw(ms/1100)
+  previous=state;last=ms
+ }
+ requestAnimationFrame(tick)
+}
+window.addEventListener("load",()=>{faces=images.map((_,i)=>face(i));draw(0);requestAnimationFrame(tick)})
+
+
+
+</script>
+</body></html>
+
