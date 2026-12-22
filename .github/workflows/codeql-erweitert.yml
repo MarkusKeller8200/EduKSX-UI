@@ -21,9 +21,9 @@ permissions:
 
 jobs:
   blueprint:
-    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/codeql-erweitert.yml@dcf3120401935e9500147cf4f046bea722efb3e0 # v0.15.0
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/codeql-erweitert.yml@fb6187f501648deb128b4e5d32be7ffb3970f71b # v0.16.0
     with:
-      blueprint_ref: dcf3120401935e9500147cf4f046bea722efb3e0
+      blueprint_ref: fb6187f501648deb128b4e5d32be7ffb3970f71b
       blueprint_repo: MarkusKeller8200/my-github-blueprint
     secrets:
       BLUEPRINT_ADMIN_TOKEN: ${{ secrets.BLUEPRINT_ADMIN_TOKEN }}
