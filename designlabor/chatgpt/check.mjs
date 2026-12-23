@@ -14,9 +14,12 @@ for (const path of pages) {
 }
 new Function(read('animations/campus.js'));
 const sets = JSON.parse(read('gallery/index.html').split('const sets=')[1].split('\nconst labels=')[0]);
-assert.equal(Object.keys(sets).length,19);
+assert.equal(Object.keys(sets).length,30);
 for (const files of Object.values(sets)) {
   assert.equal(files.length,20);
-  for (const path of files) assert.match(read('gallery/'+path), /<svg\b/);
+  for (const i of [0,1,2,18,19]) assert.ok(files[i]);
+  for (const path of files) {
+    if (path !== null) assert.match(read('gallery/'+path), /<svg\b/);
+  }
 }
-console.log('5 Seiten und 19 Motive mit je 20 Varianten geprüft.');
+console.log('5 Seiten und 30 Motive mit Original, vier Campus-V4-Varianten und vorhandenen Studien geprüft.');

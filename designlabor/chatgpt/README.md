@@ -13,7 +13,7 @@ python -m http.server 8080 --bind 127.0.0.1
 | [EduKSX](prototypes/eduksx/index.html) | Entwurf für die neue Homepage mit Campus V4 und Farbwechsel |
 | [Landingpage](prototypes/landingpage/index.html) | Frühe Vergleichsversion mit Originalen |
 | [Glossary](prototypes/glossary/index.html) | Lokale Designvorschau mit Campus Classic und Original |
-| [Galerie](gallery/index.html) | Vergleich der 19 ausgearbeiteten Motive, SVG und PNG |
+| [Galerie](gallery/index.html) | Vergleich der 30 ausgearbeiteten Motive, SVG und PNG |
 | [Campus](icons/campus/README.md) | Varianten und Archiv |
 | [Wortmarke](branding/wordmark/) und [Signet](branding/logo/README.md) | Markenstudien |
 | [Animationen](animations/) | Szene und vier Reliefs der neuen Homepage |
