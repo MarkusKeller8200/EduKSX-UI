@@ -30,6 +30,27 @@ macOS/Linux: `./start.sh` (gleiche Optionen: `--neu-bauen`, `--port`, `--ohne-br
 
 Danach `http://127.0.0.1:4180/` (Hauptmenü) – nur auf dem eigenen Rechner erreichbar.
 
+## Starten (lokal im Docker, #269)
+
+Braucht nur Git und Docker Desktop (Linux-Container), kein Node.js:
+
+```powershell
+.\docker-lokal.ps1                     # Stand von main holen, Abbild bauen, Container «eduksx-ui» neu erzeugen
+.\docker-lokal.ps1 -Branch mein-zweig  # Stand eines anderen Branches, z. B. eines Pull Requests
+.\docker-lokal.ps1 -Port 4181          # wenn 4180 belegt ist, z. B. durch start.ps1
+```
+
+Derselbe Aufruf aktualisiert: Er holt den neuesten Stand und ersetzt den Container. Schlägt der Bau fehl, läuft der
+bisherige Container weiter. Der Checkout liegt in `%LOCALAPPDATA%\eduksx-ui-docker`; der Arbeitsordner bleibt
+unberührt, nicht gepushte Änderungen sind nicht dabei (dafür `.\start.ps1`). Das Skript läuft auch ohne Repo-Ordner.
+
+Prototypen und Berichte liegen im Volume `eduksx-ui-daten` und bleiben bei der Aktualisierung erhalten; sie sind getrennt
+von den Daten von `start.ps1`. Der Container startet mit Docker Desktop wieder, bis `docker stop eduksx-ui`.
+Ganz entfernen: `docker rm -f eduksx-ui`, mit Daten zusätzlich `docker volume rm eduksx-ui-daten`.
+
+Grenzen: `localhost` ist im Container der Container selbst. Andere lokale Module und der Testhost von EduKSX-Core lassen
+sich darum nur mit `start.ps1` prüfen, die eigene Testseite geht. Branches von vor #269 sind im Container nicht erreichbar.
+
 ## GUI-Prototypen (#132)
 
 Der Server speichert Versionen, Status, Wünsche und Überarbeitungen der Bausteine in SQLite (`node:sqlite`, daher

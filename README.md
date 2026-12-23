@@ -63,7 +63,7 @@ GitHub Pages). Lokal: `npm run site`. Aufbau und neue Bausteine ergänzen: [docs
 ## GUI-Tester
 
 Prüft eine laufende Oberfläche (z. B. ein Modul auf `localhost`) oder die Testseite gegen alle Regeln, in allen
-Pflicht-Ansichten hell und dunkel: Windows `.\gui-tester\start.ps1`, sonst `./gui-tester/start.sh`. Nur lokal bzw.
+Pflicht-Ansichten hell und dunkel: Windows `.\gui-tester\start.ps1` (im Docker: `.\docker-lokal.ps1`), sonst `./gui-tester/start.sh`. Nur lokal bzw.
 auf einem DEV-System, nie PROD oder TEST – siehe [`gui-tester/README.md`](gui-tester/README.md).
 
 ## Entwickeln
