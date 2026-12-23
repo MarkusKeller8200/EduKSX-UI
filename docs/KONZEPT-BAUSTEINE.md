@@ -884,7 +884,9 @@ führt (EduKSX-Architektur KONZEPT-ROLLEN §8m, RO30, VM1–VM21). Experimentell
   (`limits`) stehen in den Daten, Ident prüft jeden Schritt selbst (VM7). Zusätzlich zeigt er nie Schritte an der
   eigenen Person und nie «Entziehen» bei einer Rolle, die nur aus einer Funktion stammt.
 - **Je Person:** Rollen mit Zustand (Symbol und Text), Herkunft (Funktion oder Modul, nie die Funktionsrolle) und
-  Gültigkeit. Rollen aus einer Funktion ändert die Rechteverwaltung der Schule; der Hinweis steht über der Liste.
+  Gültigkeit. Ein offener Antrag (`pending`) steht neben dem Zustand, weil die Rolle bis zur Bestätigung unverändert
+  gilt: Vergabe wartet auf die zweite Person, längere oder wiederholte Aussetzung auf die Rechteverwaltung der Schule.
+  Rollen aus einer Funktion ändert die Rechteverwaltung der Schule; der Hinweis steht über der Liste.
 - **Schritte:** «Rolle geben» (Rolle, Ende), «Entziehen», «Aussetzen» (Ende, Grund aus der Liste VM10, kein Freitext),
   «Aussetzung aufheben». Jeder Dialog endet mit «Weiter zu Ident»; vorher ändert sich nichts. Bei weitreichenden
   Rechten sagt der Dialog, dass eine zweite Person bestätigt.

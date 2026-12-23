@@ -43,8 +43,13 @@ export type AssignedRole = {
     description: string | null;
     /** Eine Rolle kann aus einer Funktion und aus einer Vergabe im Modul stammen */
     sources: { origin: 'function' | 'module'; valid_from: string | null; valid_until: string | null }[];
-    /** `requested`: wartet auf die zweite Person; `resting`: ruht bis zur Bestätigung (VM3) */
-    state: 'active' | 'suspended' | 'requested' | 'resting';
+    /** `resting`: ruht bis zur Bestätigung (VM3); `inactive`: nur beantragt, noch nie wirksam */
+    state: 'active' | 'suspended' | 'resting' | 'inactive';
+    /**
+     * Offener Antrag, unabhängig vom Zustand: `assign` wartet auf die zweite Person (VM5), `suspend` auf die
+     * Rechteverwaltung der Schule (VM10). Bis dahin gilt `state` weiter.
+     */
+    pending: 'assign' | 'suspend' | null;
     suspension: { since: string; until: string } | null;
     /** Schritte, die für diese Rolle möglich sind */
     actions: Exclude<AssignmentAction, 'assign'>[];
@@ -96,7 +101,9 @@ export const ROLE_ASSIGNMENTS_LABELS = {
     noRoles: 'Keine Rolle in diesem Modul.',
     active: 'wirksam',
     suspended: 'ausgesetzt',
-    requested: 'wartet auf zweite Person',
+    pendingAssign: 'Vergabe wartet auf zweite Person',
+    pendingSuspend: 'Aussetzung wartet auf Rechteverwaltung der Schule',
+    pendingOther: 'Antrag offen',
     resting: 'ruht bis zur Bestätigung',
     notEffective: 'nicht wirksam',
     originFunction: 'Aus einer Funktion an der Schule',
@@ -149,7 +156,7 @@ export const ROLE_ASSIGNMENTS_LABELS = {
     problemReviewPending: 'Frühere Änderungen warten auf die Sichtung durch die Schule. Danach geht es weiter. Entziehen und Aufheben bleiben möglich.',
     problemChanged: 'Die Rollen dieser Person haben sich inzwischen geändert. Die Seite neu laden und nochmals versuchen.',
     problemUnavailable: 'Ident ist zurzeit nicht erreichbar. Bitte später nochmals versuchen.',
-    resultAssigned: 'Rolle vergeben. Sie gilt ab der nächsten Anmeldung der Person.',
+    resultAssigned: 'Rolle vergeben. Ist die Person angemeldet, gilt sie nach wenigen Minuten, sonst ab der nächsten Anmeldung.',
     resultRequested: 'Antrag gestellt. Die Änderung gilt, sobald sie bestätigt ist.',
     resultRevoked: 'Rolle entzogen.',
     resultSuspended: 'Rolle ausgesetzt.',
@@ -226,7 +233,7 @@ function StateBadge({ state, t }: { state: AssignedRole['state']; t: RoleAssignm
             </Badge>
         );
     }
-    const text = { suspended: t.suspended, requested: t.requested, resting: t.resting }[state];
+    const text = { suspended: t.suspended, resting: t.resting, inactive: undefined }[state];
     return (
         <Badge variant="outline">
             {text ? <ClockSymbol /> : <MinusSymbol />} {text ?? t.notEffective}
@@ -494,7 +501,13 @@ export function RoleAssignments({ data, loadProblem, onRetry, onAction, result, 
                                                         <div className="grid min-w-0 gap-1">
                                                             <div className="flex flex-wrap items-center gap-2">
                                                                 <span className="min-w-0 break-words font-medium">{role.name}</span>
-                                                                <StateBadge state={role.state} t={t} />
+                                                                {/* Nur beantragt: Der offene Antrag sagt schon alles */}
+                                                                {!(role.state === 'inactive' && role.pending) && <StateBadge state={role.state} t={t} />}
+                                                                {role.pending && (
+                                                                    <Badge variant="outline" className="shrink whitespace-normal">
+                                                                        <ClockSymbol /> {role.pending === 'suspend' ? t.pendingSuspend : role.pending === 'assign' ? t.pendingAssign : t.pendingOther}
+                                                                    </Badge>
+                                                                )}
                                                             </div>
                                                             {role.description && <p className="text-muted-foreground">{role.description}</p>}
                                                             {role.sources.map((s, i) => (
