@@ -72,7 +72,7 @@ describe('RoleAssignments (#264)', () => {
         expect(zeile('Person A', 'Redaktion')).toHaveTextContent('Aus einer Funktion an der Schule · Gültig ab 01.08.2026, unbefristet');
         expect(zeile('Person A', 'Projektleitung')).toHaveTextContent('Im Modul vergeben · Gültig vom 01.12.2026 bis 31.07.2027');
         expect(zeile('Person B', 'Moderation')).toHaveTextContent('Ausgesetzt seit 04.01.2027 bis 29.01.2027');
-        expect(zeile('Person B', 'Fachleitung')).toHaveTextContent('Vergabe wartet auf zweite Person');
+        expect(zeile('Person B', 'Fachleitung')).toHaveTextContent('Antrag offen');
         expect(zeile('Person B', 'Fachleitung')).not.toHaveTextContent('wirksam');
         expect(screen.getByRole('link', { name: 'rechte@schule.example' })).toBeInTheDocument();
     });
@@ -80,9 +80,9 @@ describe('RoleAssignments (#264)', () => {
     it('offener Antrag steht neben dem Zustand: Die Rolle bleibt bis zur Bestätigung wirksam', () => {
         const mit = (pending: AssignedRole['pending']) => ({ ...DATEN, people: [{ ...DATEN.people[0], roles: [rolle('editor', 'Redaktion', { pending })] }] });
         const { rerender } = render(<RoleAssignments data={mit('suspend')} onAction={bereit()} />);
-        expect(zeile('Person A', 'Redaktion')).toHaveTextContent('wirksam Aussetzung wartet auf Rechteverwaltung der Schule');
+        expect(zeile('Person A', 'Redaktion')).toHaveTextContent(/wirksam Antrag offen.*Die Aussetzung wartet auf die Rechteverwaltung der Schule\./);
         rerender(<RoleAssignments data={mit('assign')} onAction={bereit()} />);
-        expect(zeile('Person A', 'Redaktion')).toHaveTextContent('wirksam Vergabe wartet auf zweite Person');
+        expect(zeile('Person A', 'Redaktion')).toHaveTextContent(/wirksam Antrag offen.*Die Vergabe wartet auf eine zweite Person\./);
         rerender(<RoleAssignments data={mit('new_request' as never)} onAction={bereit()} />);
         expect(zeile('Person A', 'Redaktion')).toHaveTextContent('Antrag offen');
         expect(document.body).not.toHaveTextContent('new_request');

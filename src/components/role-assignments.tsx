@@ -101,9 +101,9 @@ export const ROLE_ASSIGNMENTS_LABELS = {
     noRoles: 'Keine Rolle in diesem Modul.',
     active: 'wirksam',
     suspended: 'ausgesetzt',
-    pendingAssign: 'Vergabe wartet auf zweite Person',
-    pendingSuspend: 'Aussetzung wartet auf Rechteverwaltung der Schule',
-    pendingOther: 'Antrag offen',
+    pendingAssign: 'Die Vergabe wartet auf eine zweite Person.',
+    pendingSuspend: 'Die Aussetzung wartet auf die Rechteverwaltung der Schule.',
+    pending: 'Antrag offen',
     resting: 'ruht bis zur Bestätigung',
     notEffective: 'nicht wirksam',
     originFunction: 'Aus einer Funktion an der Schule',
@@ -504,8 +504,8 @@ export function RoleAssignments({ data, loadProblem, onRetry, onAction, result, 
                                                                 {/* Nur beantragt: Der offene Antrag sagt schon alles */}
                                                                 {!(role.state === 'inactive' && role.pending) && <StateBadge state={role.state} t={t} />}
                                                                 {role.pending && (
-                                                                    <Badge variant="outline" className="shrink whitespace-normal">
-                                                                        <ClockSymbol /> {role.pending === 'suspend' ? t.pendingSuspend : role.pending === 'assign' ? t.pendingAssign : t.pendingOther}
+                                                                    <Badge variant="outline">
+                                                                        <ClockSymbol /> {t.pending}
                                                                     </Badge>
                                                                 )}
                                                             </div>
@@ -517,6 +517,8 @@ export function RoleAssignments({ data, loadProblem, onRetry, onAction, result, 
                                                                     {validity(s.valid_from, s.valid_until)}
                                                                 </p>
                                                             ))}
+                                                            {role.pending === 'assign' && <p>{t.pendingAssign}</p>}
+                                                            {role.pending === 'suspend' && <p>{t.pendingSuspend}</p>}
                                                             {role.state === 'suspended' && role.suspension && <p>{suspension(role.suspension.since, role.suspension.until)}</p>}
                                                         </div>
                                                         {actions.length > 0 && (
