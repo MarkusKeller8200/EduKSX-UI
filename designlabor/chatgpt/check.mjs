@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 const root = dirname(fileURLToPath(import.meta.url));
 const read = path => readFileSync(resolve(root,path),'utf8');
-const pages = ['index.html','gallery/index.html',...['eduksx','landingpage','glossary'].map(n=>'prototypes/'+n+'/index.html')];
+const pages = ['index.html','prototypes/experience/index.html','gallery/index.html',...['eduksx','landingpage','glossary'].map(n=>'prototypes/'+n+'/index.html')];
 for (const path of pages) {
   const html = read(path);
   for (const [,url] of html.matchAll(/["']((?:\.\.\/|[\w-]+\/)[\w./-]+\.(?:html|svg|js|css|md))["']/g)) {
@@ -22,4 +22,8 @@ for (const files of Object.values(sets)) {
     if (path !== null) assert.match(read('gallery/'+path), /<svg\b/);
   }
 }
-console.log('5 Seiten und 30 Motive mit Original, vier Campus-V4-Varianten und vorhandenen Studien geprüft.');
+for (const file of ['experience.css','experience.js','model.js','controller.js']) {
+  assert.ok(existsSync(resolve(root,'prototypes/experience',file)),file);
+}
+await import('./prototypes/experience/test.mjs');
+console.log('6 Seiten und 30 Motive mit Original, vier Campus-V4-Varianten und vorhandenen Studien geprüft.');
