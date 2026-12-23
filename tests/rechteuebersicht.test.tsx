@@ -99,6 +99,25 @@ describe('RightsOverview (#262)', () => {
         for (const text of ['Schule Beispiel', 'Mitglied', 'Redaktion', 'Moderation', 'Fachleitung']) expect(document.body).not.toHaveTextContent(text);
     });
 
+    it('im Modul vergeben und im Modul ausgesetzt (#264, VM12)', () => {
+        const daten: RightsOverviewData = {
+            ...DATEN,
+            roles: [{ ...DATEN.roles[0], name: 'Bildpflege', origin: 'module', valid_until: '2027-07-31' }],
+            inactive: [],
+            suspended: [{ name: 'Kursleitung', description: null, since: '2027-01-04', until: '2027-01-29' }],
+        };
+        const { rerender } = render(<RightsOverview data={daten} />);
+        expect(rolle('Bildpflege')).toHaveTextContent('Im Modul vergeben, gespeichert in Ident · Gültig vom 01.08.2026 bis 31.07.2027');
+        expect(block('Eigene Rollen')).not.toHaveTextContent('Kursleitung');
+        const ausgesetzt = within(block('Nicht wirksame Rollen')).getByRole('listitem');
+        expect(ausgesetzt).toHaveTextContent('im Modul ausgesetzt');
+        expect(ausgesetzt).toHaveTextContent('Ausgesetzt seit 04.01.2027 bis 29.01.2027. Danach gilt die Rolle wieder.');
+        expect(ausgesetzt).toHaveTextContent('Auskunft gibt die Rechteverwaltung der Schule: rechte@schule.example');
+        expect(ausgesetzt).not.toHaveTextContent('Grund');
+        rerender(<RightsOverview data={{ ...daten, session: 'local_linked' }} />);
+        expect(document.body).not.toHaveTextContent('Kursleitung');
+    });
+
     it('unbekannte Werte erscheinen nie als technischer Schlüssel', () => {
         const fremd = {
             ...DATEN,

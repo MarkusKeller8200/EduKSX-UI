@@ -870,6 +870,45 @@ import { RightsOverview } from '@eduksx/ui/experimental';
 <RightsOverview data={rechte} identLoginHref="/anmelden/ident" />
 ```
 
+**Ergänzung #264 (KONZEPT-ROLLEN §8m, VM12):** `origin: 'module'` zeigt «Im Modul vergeben, gespeichert in Ident».
+Die freiwillige Liste `suspended` (`name`, `description`, `since`, `until`) erscheint im Block der nicht wirksamen Rollen
+mit «im Modul ausgesetzt», Beginn, Ende und der Rechteverwaltung der Schule als Stelle, ohne Grund und ohne Namen. Fehlt
+die Liste, ändert sich nichts.
+
+### 2.74 Rollen im Modul vergeben (#264) – `RoleAssignments`
+
+Kennung `EDX-UI:rollenvergabe`. Seite für Personen, die ein Modul für die Schule verwalten, in Organisationen, die Ident
+führt (EduKSX-Architektur KONZEPT-ROLLEN §8m, RO30, VM1–VM21). Experimenteller Einstieg `@eduksx/ui/experimental`.
+
+- **Der Baustein entscheidet nichts:** Vergebbare Rollen (`assignable`), mögliche Schritte (`actions`) und Fristen
+  (`limits`) stehen in den Daten, Ident prüft jeden Schritt selbst (VM7). Zusätzlich zeigt er nie Schritte an der
+  eigenen Person und nie «Entziehen» bei einer Rolle, die nur aus einer Funktion stammt.
+- **Je Person:** Rollen mit Zustand (Symbol und Text), Herkunft (Funktion oder Modul, nie die Funktionsrolle) und
+  Gültigkeit. Rollen aus einer Funktion ändert die Rechteverwaltung der Schule; der Hinweis steht über der Liste.
+- **Schritte:** «Rolle geben» (Rolle, Ende), «Entziehen», «Aussetzen» (Ende, Grund aus der Liste VM10, kein Freitext),
+  «Aussetzung aufheben». Jeder Dialog endet mit «Weiter zu Ident»; vorher ändert sich nichts. Bei weitreichenden
+  Rechten sagt der Dialog, dass eine zweite Person bestätigt.
+- **Rückkehr:** `result` zeigt den Ausgang (auch «Antrag gestellt» und «abgebrochen») und erhält den Fokus.
+- **Abgewiesen:** Der Dialog bleibt offen und nennt den Ausweg, nie den technischen Grund. Unbekannte Werte zeigen den
+  allgemeinen Text.
+- **Ladefehler:** keine Liste, auch keine alte. **Sichtung ausstehend** (`review_pending`): kein Vergeben und Aussetzen,
+  Entziehen und Aufheben bleiben (VM13).
+- **Nichts speichern:** Das Modul reicht die Daten im Durchlauf weiter (VM8). Suche und Seitenwechsel gibt es als
+  `toolbar` und `footer` herein.
+
+| Offener Punkt | Status |
+| --- | --- |
+| Form der Daten mit EduKSX-Core #509 abgleichen, sobald dort gebaut wird | Offen |
+| Wahl des Geltungsbereichs bei der Vergabe (VM20, im Konzept ZU PRÜFEN): im Baustein nicht enthalten | Offen |
+| Prüfung mit einem echten Screenreader | Offen |
+
+```tsx
+// EDX-UI:rollenvergabe
+import { RoleAssignments } from '@eduksx/ui/experimental';
+
+<RoleAssignments data={vergabe} loadProblem={fehler} onRetry={neuLaden} result={ausgang} onAction={zuIdent} />
+```
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -919,6 +958,7 @@ import { RightsOverview } from '@eduksx/ui/experimental';
 | #183–#187 | Fachbausteine aus den Prototypen und Rest INTRANET (2.60–2.71) | Meilenstein 0.10.0 |
 | #206 | Sitemap aus den Menüdaten (2.72) | Meilenstein 0.14.0 |
 | #262 | Rechteübersicht der Person (2.73) | Im Test |
+| #264 | Rollen im Modul vergeben (2.74), Ergänzung der Rechteübersicht (2.73) | Im Test |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 
@@ -1081,3 +1121,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-09: §6.10 Änderungen an die Module melden, «geändert in» aus dem CHANGELOG; §6.3 keine Version je Baustein
   mehr (#197, DS36).
 - 2026-12-23: 2.73 Rechteübersicht der Person (#262, EduKSX-Architektur RO29).
+- 2026-12-23: 2.74 Rollen im Modul vergeben, Ergänzung in 2.73 (#264, EduKSX-Architektur RO30).

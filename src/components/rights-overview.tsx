@@ -15,10 +15,13 @@ import { Collapsible } from './toggle';
  * - Drei getrennte Blöcke: eigene Rollen, nicht wirksame Rollen, weitere Rollen (ausgegraut). Jede Rolle trägt ihren
  *   Zustand als Symbol und Text, nie nur als Farbe. «Ausgegraut» heisst gedämpfte Schrift mit Kontrast AA und
  *   gestrichelter Rand, nie Transparenz.
+ * - Mit Ident im Modul vergebene und ausgesetzte Rollen (#264, §8m VM12): Herkunft «im Modul vergeben» bei den eigenen
+ *   Rollen; ausgesetzte Rollen im Block der nicht wirksamen Rollen mit Datum und Ende, ohne Grund und ohne Namen.
  * - Unbekannte Werte (neuer Grund, neue Herkunft) zeigen einen allgemeinen Text, nie den technischen Schlüssel.
  */
 
-export type RoleOrigin = 'ident' | 'local';
+/** `module`: im Modul vergeben, in Ident gespeichert (§8m); `local`: nur im Modul geführt */
+export type RoleOrigin = 'ident' | 'local' | 'module';
 export type InactiveRoleReason = 'linked' | 'organization_managed' | 'transition_ended' | 'expired' | 'not_yet_valid';
 export type AssigningOffice = 'ident' | 'module';
 
@@ -31,6 +34,8 @@ export type RightsOverviewData = {
     access_role: { name: string; description: string | null } | null;
     roles: { name: string; description: string | null; origin: RoleOrigin; valid_from: string | null; valid_until: string | null; rights: string[] }[];
     inactive: { name: string; description: string | null; reason: InactiveRoleReason; since: string | null; valid_from: string | null; valid_until: string | null }[];
+    /** Im Modul ausgesetzte Rollen (EduKSX-Core #509); fehlt, solange der Core sie nicht liefert */
+    suspended?: { name: string; description: string | null; since: string; until: string }[];
     available: { name: string; description: string | null }[];
     assigned_by: { office: AssigningOffice; contact: { type: 'email' | 'url'; value: string } | null } | null;
 };
@@ -43,6 +48,7 @@ export const RIGHTS_OVERVIEW_LABELS = {
     assigned: 'zugewiesen',
     originIdent: 'Aus Ident, über die Funktion an der Schule',
     originLocal: 'In diesem Modul vergeben',
+    originModule: 'Im Modul vergeben, gespeichert in Ident',
     rights: 'Rechte',
     ofRole: 'Rolle',
     basicRights: 'Grundrechte',
@@ -57,6 +63,9 @@ export const RIGHTS_OVERVIEW_LABELS = {
     reasonLinked: 'Das Konto ist mit Ident verknüpft. Es gelten die Rollen aus Ident.',
     reasonOrganizationManaged: 'Die Rollen dieser Schule werden in Ident geführt.',
     reasonTransitionEnded: 'Die Übergangsfrist für diese Rolle ist abgelaufen.',
+    suspended: 'im Modul ausgesetzt',
+    suspendedAfter: 'Danach gilt die Rolle wieder.',
+    suspendedOffice: 'Auskunft gibt die Rechteverwaltung der Schule',
     available: 'Weitere Rollen in diesem Modul',
     notAssigned: 'nicht zugewiesen',
     assignedBy: 'Vergeben durch',
@@ -82,11 +91,11 @@ export type RightsOverviewProps = {
     className?: string;
 };
 
-function day(value: string | null): string | null {
+export function day(value: string | null): string | null {
     return value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? formatDayShort(value) : null;
 }
 
-function validity(from: string | null, until: string | null): string {
+export function validity(from: string | null, until: string | null): string {
     const ab = day(from);
     const bis = day(until);
     if (ab && bis) return `Gültig vom ${ab} bis ${bis}`;
@@ -96,7 +105,7 @@ function validity(from: string | null, until: string | null): string {
 }
 
 /** Nur `mailto:` und `https:`; alles andere wird nicht zum Link und nicht gezeigt. */
-function contactLink(contact: { type: string; value: string } | null, pageLabel: string): { href: string; text: string } | null {
+export function contactLink(contact: { type: string; value: string } | null, pageLabel: string): { href: string; text: string } | null {
     if (contact?.type === 'email' && /^[^\s@]+@[^\s@]+$/.test(contact.value)) {
         return { href: `mailto:${contact.value.split('@').map(encodeURIComponent).join('@')}`, text: contact.value };
     }
@@ -104,6 +113,13 @@ function contactLink(contact: { type: string; value: string } | null, pageLabel:
         return { href: contact.value, text: pageLabel };
     }
     return null;
+}
+
+/** «Ausgesetzt seit … bis …»; fehlt eine Angabe oder ist sie unlesbar, entfällt nur dieser Teil. */
+export function suspension(since: string | null, until: string | null): string {
+    const seit = day(since);
+    const bis = day(until);
+    return ['Ausgesetzt', seit && `seit ${seit}`, bis && `bis ${bis}`].filter(Boolean).join(' ');
 }
 
 function inactiveTexts(role: RightsOverviewData['inactive'][number], t: RightsOverviewLabels): { state: string; reason?: string; date?: string } {
@@ -169,6 +185,7 @@ export function RightsOverview({ data, identLoginHref, level = 2, labels, classN
     const contact = contactLink(office?.contact ?? null, t.contactPage);
     const officeName = office?.office === 'ident' ? t.officeIdent : office?.office === 'module' ? t.officeModule : null;
     const how = office?.office === 'ident' ? t.howIdent : office?.office === 'module' ? t.howModule : null;
+    const suspended = (full && data.suspended) || [];
     const accessRole = full ? data.access_role : null;
 
     return (
@@ -218,6 +235,7 @@ export function RightsOverview({ data, identLoginHref, level = 2, labels, classN
                                     <p className="text-muted-foreground">
                                         {r.origin === 'ident' && <>{t.originIdent} · </>}
                                         {r.origin === 'local' && <>{t.originLocal} · </>}
+                                        {r.origin === 'module' && <>{t.originModule} · </>}
                                         {validity(r.valid_from, r.valid_until)}
                                     </p>
                                     {r.rights.length > 0 && (
@@ -261,9 +279,37 @@ export function RightsOverview({ data, identLoginHref, level = 2, labels, classN
                 </Block>
             )}
 
-            {full && data.inactive.length > 0 && (
+            {full && data.inactive.length + suspended.length > 0 && (
                 <Block title={t.inactive} hint={<p>{t.inactiveHint}</p>} level={sub}>
                     <ul className="grid gap-3">
+                        {suspended.map((r, i) => (
+                            <Role
+                                key={`suspended-${i}`}
+                                state="inactive"
+                                name={r.name}
+                                description={r.description}
+                                badge={
+                                    <Badge variant="outline">
+                                        <ClockSymbol /> {t.suspended}
+                                    </Badge>
+                                }
+                            >
+                                <p className="text-foreground">
+                                    {suspension(r.since, r.until)}. {day(r.until) && t.suspendedAfter}
+                                </p>
+                                <p>
+                                    {t.suspendedOffice}
+                                    {office?.office === 'ident' && contact && (
+                                        <>
+                                            {': '}
+                                            <a href={contact.href} rel="noreferrer" className="break-words text-link underline underline-offset-2">
+                                                {contact.text}
+                                            </a>
+                                        </>
+                                    )}
+                                </p>
+                            </Role>
+                        ))}
                         {data.inactive.map((r, i) => {
                             const { state, reason, date } = inactiveTexts(r, t);
                             return (

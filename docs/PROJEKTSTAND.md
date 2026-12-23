@@ -1,5 +1,9 @@
 # EduKSX-UI – Projektstand
 
+> Stand 23.12.2026 (abends): Rollen im Modul vergeben (#264, KONZEPT-BAUSTEINE §2.74, Architektur RO30) als
+> `RoleAssignments` in `@eduksx/ui/experimental`, Testseite `EDX-UI:rollenvergabe`; Rechteübersicht um «im Modul vergeben»
+> und «im Modul ausgesetzt» ergänzt. Status: Im Test. Daten aus EduKSX-Core #509. Status: Offen.
+>
 > Stand 23.12.2026: Rechteübersicht der Person (#262, KONZEPT-BAUSTEINE §2.73, Architektur RO29) als `RightsOverview` in
 > `@eduksx/ui/experimental`, Testseite `EDX-UI:rechteuebersicht`. Status: Im Test. Die Daten aus EduKSX-Core #506 und die
 > Übernahme in den Modulen folgen. Status: Offen.
