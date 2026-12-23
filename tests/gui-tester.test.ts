@@ -1,7 +1,7 @@
 // @ts-expect-error – .mjs ohne Typen
 import { ANSICHTEN, BEREICHE, REGELN } from '../gui-tester/lib/regeln.mjs';
 // @ts-expect-error – .mjs ohne Typen
-import { umgebungPruefen, zielErlaubt } from '../gui-tester/lib/umgebung.mjs';
+import { bindAdresse, umgebungPruefen, zielErlaubt } from '../gui-tester/lib/umgebung.mjs';
 // @ts-expect-error – .mjs ohne Typen
 import { esc, issueLink, zaehlen } from '../gui-tester/lib/bericht.mjs';
 // @ts-expect-error – .mjs ohne Typen
@@ -20,6 +20,12 @@ describe('GUI-Tester (#82)', () => {
             expect(r.quelle.length, r.id).toBeGreaterThan(3);
         }
         expect(ANSICHTEN.map((a: { id: string }) => a.id)).toEqual(['handy-hoch', 'handy-quer', 'tablet-hoch', 'tablet-quer', 'desktop-optimiert', 'desktop-breit', 'desktop-voll']);
+    });
+
+    it('hört lokal nur auf diesem Rechner, ausser im Container (#269)', () => {
+        expect(bindAdresse('local', {})).toBe('127.0.0.1');
+        expect(bindAdresse('local', { GUI_TESTER_BIND: '0.0.0.0' })).toBe('0.0.0.0');
+        expect(bindAdresse('dev', {})).toBe('0.0.0.0');
     });
 
     it('startet nur lokal oder auf DEV, nie PROD oder TEST', () => {

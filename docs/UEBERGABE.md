@@ -5,6 +5,11 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 23.12.2026 – Lokal im Docker testen (#269)
+
+- `docker-lokal.ps1`: Container `eduksx-ui` aus einer eigenen Kopie des Repos, gleiches Dockerfile wie DEV, Umgebung
+  `local`. Anleitung in `gui-tester/README.md`. Status: Im Test.
+
 ## Nachtrag 23.12.2026 – Rollen im Modul vergeben (#264)
 
 - `RoleAssignments` und Ergänzung von `RightsOverview` nach EduKSX-Architektur KONZEPT-ROLLEN §8m. Status: Im Test.

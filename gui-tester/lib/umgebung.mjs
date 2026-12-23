@@ -26,6 +26,14 @@ export function umgebungPruefen(env = process.env) {
     return wert;
 }
 
+/**
+ * Adresse, auf der der Server hört. Lokal nur dieser Rechner; im Container (#269) setzt das Abbild
+ * `GUI_TESTER_BIND=0.0.0.0`, dort begrenzt Docker den Zugriff auf 127.0.0.1 (docker-lokal.ps1).
+ */
+export function bindAdresse(umgebung, env = process.env) {
+    return env.GUI_TESTER_BIND || (umgebung === 'local' ? '127.0.0.1' : '0.0.0.0');
+}
+
 /** Hosts, die lokal immer geprüft werden dürfen. */
 const LOKAL = ['localhost', '127.0.0.1', '[::1]'];
 

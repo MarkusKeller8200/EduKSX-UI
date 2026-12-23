@@ -11,6 +11,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Lokal im Docker testen (#269):** `docker-lokal.ps1` holt den Stand aus GitHub, baut das Abbild und erzeugt den
+  Container `eduksx-ui` neu; derselbe Aufruf aktualisiert. Erreichbar nur auf dem eigenen Rechner. `EDX-UI:allgemein`
 - **Rollen im Modul vergeben (#264, KONZEPT-BAUSTEINE §2.74):** Baustein `RoleAssignments` in
   `@eduksx/ui/experimental`: je Person die Rollen mit Herkunft und Zustand, dazu «Rolle geben», «Entziehen»,
   «Aussetzen» (Ende und Grund aus fester Liste) und «Aussetzung aufheben». Bestätigt und gespeichert wird in Ident

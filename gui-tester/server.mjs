@@ -20,7 +20,7 @@ import { berichtSchreiben, issueLink, zaehlen } from './lib/bericht.mjs';
 import { fuerOberflaeche, Hinweis } from './lib/fehler.mjs';
 import { katalog } from './lib/regeln.mjs';
 import { coreWeiterleiten, coreZiel } from './lib/core-proxy.mjs';
-import { umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
+import { bindAdresse, umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
 import { githubEinstellungen, standNachGithub } from './lib/github-abgleich.mjs';
 import { anmeldungEinstellungen, cookieLesen, cookieSetzen, passwortAendern, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from './lib/anmeldung.mjs';
 import { ablageOeffnen, schluesselPruefen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
@@ -68,7 +68,7 @@ try {
 }
 
 const PORT = Number(process.env.GUI_TESTER_PORT ?? 4180);
-const HOST = umgebung === 'local' ? '127.0.0.1' : (process.env.GUI_TESTER_BIND ?? '0.0.0.0');
+const HOST = bindAdresse(umgebung);
 
 const TYPEN = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json' };
 
@@ -180,7 +180,7 @@ function info() {
         ? readdirSync(BERICHTE).filter((id) => /^[\w.-]+$/.test(id) && existsSync(join(BERICHTE, id, 'bericht.json'))).sort().reverse().slice(0, 10)
             .map((id) => { const b = berichtLaden(id); return { id, adresse: b.adresse, zeit: b.zeit, zaehler: b.zaehler }; })
         : [];
-    return { umgebung, version, branch: git('branch', '--show-current') || (process.env.EDUKSX_UI_COMMIT ? 'main' : ''), commit: git('rev-parse', '--short', 'HEAD') || (process.env.EDUKSX_UI_COMMIT ?? ''), berichte, core: CORE ? CORE.origin : null };
+    return { umgebung, version, branch: git('branch', '--show-current') || process.env.EDUKSX_UI_BRANCH || (process.env.EDUKSX_UI_COMMIT ? 'main' : ''), commit: git('rev-parse', '--short', 'HEAD') || (process.env.EDUKSX_UI_COMMIT ?? ''), berichte, core: CORE ? CORE.origin : null };
 }
 
 function berichtLaden(id) {
