@@ -11,6 +11,10 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Rechteübersicht der Person (#262, KONZEPT-BAUSTEINE §2.73):** Baustein `RightsOverview` in
+  `@eduksx/ui/experimental`: eigene Rollen mit Herkunft, Gültigkeit und Rechten, ruhende und abgelaufene Rollen getrennt
+  mit Grund, übrige Rollen des Moduls ausgegraut mit der Stelle, die sie vergibt (EduKSX-Architektur RO29). Die Daten
+  liefert der Core (EduKSX-Core #506), die Module übernehmen den Baustein danach. `EDX-UI:rechteuebersicht`
 - **Designlabor: EduKSX-Microsite (#247):** Sechs Seiten unter `designlabor/claude/microsite/` auf Basis der
   Landingpage-Studie: Start mit Scroll-Story und 3D-Modulbühne, Module mit Filter nach Bereich und Stand, Glossary,
   Codex, Prinzipien, Mitmachen. Würfel-Logo: der vierte Würfel ist vollständig weiss, Ecken leicht gerundet und an den

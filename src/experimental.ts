@@ -4,4 +4,6 @@
  * in den stabilen Einstieg (`src/index.ts`), sobald ihn ein Modul produktiv nutzt; ab dann schützt ihn
  * `scripts/schnittstelle.mjs` vor dem Entfernen.
  */
-export {};
+// Rechteübersicht der Person (#262, KONZEPT-BAUSTEINE 2.73)
+export { RightsOverview, RIGHTS_OVERVIEW_LABELS } from './components/rights-overview';
+export type { RightsOverviewData, RightsOverviewProps, RightsOverviewLabels, RoleOrigin, InactiveRoleReason, AssigningOffice } from './components/rights-overview';
