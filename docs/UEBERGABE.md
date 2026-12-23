@@ -9,6 +9,9 @@ nachführen.
 
 - `docker-lokal.ps1`: Container `eduksx-ui` aus einer eigenen Kopie des Repos, gleiches Dockerfile wie DEV, Umgebung
   `local`. Anleitung in `gui-tester/README.md`. Status: Im Test.
+- PR #270 gemergt. Projektverantwortliche:r arbeitet die Testliste in #269 ab (Umstellen auf `main`, Oberfläche, ganzer
+  Lauf des GUI-Testers im Container) und schliesst das Issue. Status: Im Test.
+- Andere lokale Module und den Core-Testhost aus dem Container prüfen: #271 (`triage`). Status: Offen.
 
 ## Nachtrag 23.12.2026 – Rollen im Modul vergeben (#264)
 
