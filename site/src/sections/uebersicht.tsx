@@ -135,7 +135,7 @@ function FreigabenStatus() {
 const KACHELN: { id: string; titel: string; text: string }[] = [
     { id: 'guideline', titel: 'Guideline', text: 'Wann was eingesetzt wird, mit Beispielen.' },
     { id: 'farben', titel: 'Grundlagen', text: 'Farben, Kontrast, Themes, Typografie, Abstände, Ansichten.' },
-    { id: 'designlabor', titel: 'Designlabor', text: 'EduKSX erleben und Icon-Varianten vergleichen.' },
+    { id: 'designlabor', titel: 'Designlabor', text: 'Prototypen, Wortmarken, Animationen und alle 30 Campus-Motive vergleichen.' },
     { id: 'wortmarken', titel: 'Marke', text: 'Wortmarken, Schreibweisen und Icons.' },
     { id: 'button', titel: 'Bausteine', text: 'Alle Bausteine von @eduksx/ui zum Ausprobieren.' },
     { id: 'kalender', titel: 'Planner', text: 'Kalender, Termine, Zeitstrahl, Ressourcen und Stundenplan.' },

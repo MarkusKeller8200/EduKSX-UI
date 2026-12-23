@@ -23,13 +23,16 @@ function versionJson(): Plugin {
 }
 
 
-// Nur die Microsites, der Vergleich und ihre öffentlichen Ressourcen (#245, Claude-Microsite #248).
+// Öffentliche Vorschauseiten beider Designlabore, ohne Arbeitsdateien (#258).
 // Die Verzeichnisstruktur bleibt im Projekt-Unterpfad von GitHub Pages erhalten.
 function designlabor(): Plugin {
     const lab = 'designlabor/chatgpt/';
     const claude = 'designlabor/claude/';
     const claudePages = ['index', 'module', 'glossary', 'codex', 'prinzipien', 'mitmachen'].map((n) => claude + 'microsite/' + n + '.html');
-    const pages = [lab + 'prototypes/eduksx/index.html', lab + 'gallery/index.html', ...claudePages];
+    const pages = [
+        ...['index', 'prototypes/eduksx/index', 'prototypes/landingpage/index', 'prototypes/glossary/index', 'gallery/index'].map(n => lab + n + '.html'),
+        claude + 'index.html', claude + 'prototypes/landingpage/index.html', ...claudePages,
+    ];
     const files = new Set([...pages, lab + 'assets/OFL.txt', lab + 'assets/space.css', lab + 'assets/theme.js', lab + 'animations/campus.js']);
     // Claude-Microsite: gemeinsames CSS/JS, Space Grotesk und die selbst gehosteten Schriften am Repo-Pfad (#248)
     for (const f of ['microsite/assets/site.css', 'microsite/assets/site.js', 'assets/space.css', 'assets/OFL.txt']) files.add(claude + f);
@@ -38,7 +41,7 @@ function designlabor(): Plugin {
     for (const [, woff] of readFileSync(repo + fonts + 'fonts.css', 'utf8').matchAll(/url\(\.\/([\w.-]+\.woff2)\)/g)) files.add(fonts + woff);
     for (const page of pages) {
         const html = readFileSync(repo + page, 'utf8');
-        for (const [, ref] of html.matchAll(/["']((?:\.\.\/)+[\w./-]+\.svg)["']/g)) {
+        for (const [, ref] of html.matchAll(/["']((?:\.\.\/|[\w-]+\/)[\w./-]+\.svg)["']/g)) {
             const name = new URL(ref, 'https://local.invalid/' + page).pathname.slice(1);
             if (!name.startsWith(lab) && !name.startsWith(claude) && !name.startsWith('icons/svg/')) throw new Error('Unerwarteter Icon-Pfad: ' + name);
             files.add(name);

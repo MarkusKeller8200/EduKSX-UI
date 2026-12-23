@@ -40,9 +40,9 @@ Angebote.
 ## GitHub Pages (#248)
 
 Gleicher Weg wie bei den ChatGPT-Studien (#245): Das Vite-Plugin `eduksx-designlabor` in `site/vite.config.ts` liefert
-die sechs Seiten aus `microsite/` mit `microsite/assets/`, Space Grotesk, den selbst gehosteten Schriften
+die Übersicht, die erste Landingpage und die sechs Seiten aus `microsite/` mit `microsite/assets/`, Space Grotesk, den selbst gehosteten Schriften
 (`site/public/fonts/`) und den verwendeten Icons am selben Pfad wie im Repository aus – im Entwicklungsserver und im
-statischen Build. README, AGENTS, Prüfskript und die erste Landingpage-Studie werden nicht ausgeliefert.
+statischen Build. README, AGENTS, und Prüfskript werden nicht ausgeliefert.
 `scripts/check-site.mjs` prüft alle Verweise. Die Testseite verlinkt die Microsite unter «Marke › Designlabor».
 
 ## Prüfen

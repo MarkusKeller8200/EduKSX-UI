@@ -23,7 +23,7 @@ for (const need of ['index.html', 'fonts/fonts.css', 'fonts/inter-latin-opsz-nor
     if (!existsSync(join(out, need))) errors.push(`${need} fehlt`);
 }
 // Auch unter /EduKSX-UI/ müssen die statischen Unterseiten ohne SPA-Fallback funktionieren.
-for (const page of ['prototypes/eduksx', 'gallery']) {
+for (const page of ['', 'prototypes/eduksx', 'prototypes/glossary', 'prototypes/landingpage', 'gallery']) {
     const path = join(out, 'designlabor/chatgpt', page, 'index.html');
     if (!existsSync(path)) {
         errors.push(page + ' fehlt im Designlabor');
@@ -33,13 +33,23 @@ for (const page of ['prototypes/eduksx', 'gallery']) {
     // Diese statischen Seiten enthalten ihr Layout direkt im HTML (#250).
     const source = join(out, '..', 'designlabor/chatgpt', page, 'index.html');
     if (html !== readFileSync(source, 'utf8')) errors.push(page + ' weicht vom aktuellen Entwurf ab');
-    for (const [, ref] of html.matchAll(/["']((?:\.\.\/)+[\w./-]+\.(?:svg|css|js|html))(?:#[^"']*)?["']/g)) {
+    for (const [, ref] of html.matchAll(/["']((?:\.\.\/|[\w-]+\/)[\w./-]+\.(?:svg|css|js|html))(?:#[^"']*)?["']/g)) {
         if (!existsSync(join(path, '..', ref))) errors.push(page + ' → ' + ref + ' fehlt');
     }
 }
+const gallery = readFileSync(join(out, 'designlabor/chatgpt/gallery/index.html'), 'utf8');
+const sets = JSON.parse(gallery.split('const sets=')[1].split('\nconst labels=')[0]);
+if (Object.keys(sets).length !== 30) errors.push('Campus V4: 30 Motive erwartet');
+for (const name of Object.keys(sets)) {
+    const stem = name === 'EduKSX' ? 'eduksx' : 'eduksx-' + name.toLowerCase();
+    for (const mode of ['2d', '3d', '2d-dark', '3d-dark']) {
+        const asset = 'designlabor/chatgpt/icons/campus/v4/' + mode + '/' + stem + '-color.svg';
+        if (!existsSync(join(out, asset))) errors.push(asset + ' fehlt');
+    }
+}
 // Claude-Microsite (#248): alle sechs Seiten und ihre lokalen Verweise (CSS, Schriften, Skript, Icons, Unterseiten)
-for (const page of ['index', 'module', 'glossary', 'codex', 'prinzipien', 'mitmachen']) {
-    const path = join(out, 'designlabor/claude/microsite', page + '.html');
+for (const page of ['index', 'prototypes/landingpage/index', ...['index', 'module', 'glossary', 'codex', 'prinzipien', 'mitmachen'].map(n => 'microsite/' + n)]) {
+    const path = join(out, 'designlabor/claude', page + '.html');
     if (!existsSync(path)) {
         errors.push('Claude-Microsite: ' + page + '.html fehlt');
         continue;
