@@ -5,6 +5,14 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 23.12.2026 – Rechteübersicht der Person (#262)
+
+- `RightsOverview` in `@eduksx/ui/experimental` nach EduKSX-Architektur KONZEPT-ROLLEN §8l (RU1–RU8). Status: Im Test.
+- Form der Daten steht in EduKSX-Core #506 als Entwurf; ändert sie sich dort, `RightsOverviewData` nachführen.
+  Status: Offen.
+- Übernahme in den Modulen mit eigenen Issues, nach dem Core-Baustein; danach Wechsel in den stabilen Einstieg.
+  Status: Offen.
+
 ## Nachtrag 17.12.2026 (18:00) – Veröffentlichung auf npm (#223)
 
 - npm-Organisation `eduksx` angelegt, `@eduksx/ui` 0.13.0 von Hand veröffentlicht (Datei vom GitHub-Release,

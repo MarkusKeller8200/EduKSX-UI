@@ -1,5 +1,9 @@
 # EduKSX-UI – Projektstand
 
+> Stand 23.12.2026: Rechteübersicht der Person (#262, KONZEPT-BAUSTEINE §2.73, Architektur RO29) als `RightsOverview` in
+> `@eduksx/ui/experimental`, Testseite `EDX-UI:rechteuebersicht`. Status: Im Test. Die Daten aus EduKSX-Core #506 und die
+> Übernahme in den Modulen folgen. Status: Offen.
+>
 > Stand 16.12.2026 (02:00): Offene Issues umgesetzt (Auftrag Markus, Meilenstein 0.14.0): #206 Baustein `Sitemap` mit
 > `buildSitemap`/`countSitemap`/`filterSitemap` (KONZEPT-BAUSTEINE §2.72, Testseite `EDX-UI:sitemap`), #215 Seitenart
 > für die Seitenbreite (`viewWidthClass(view, 'info' | 'work' | 'narrow')`, KONZEPT-TOKENS 4.3 Regel 2 neu, DS15 in

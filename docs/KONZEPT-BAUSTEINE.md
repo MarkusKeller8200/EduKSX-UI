@@ -842,6 +842,34 @@ const sections = buildSitemap(sekNav(auth.can), SITEMAP_PAGES);
 <Sitemap sections={[...sections, publicSection]} linkComponent={InertiaLink} />
 ```
 
+### 2.73 Rechteübersicht der Person (#262) – `RightsOverview`
+
+Kennung `EDX-UI:rechteuebersicht`. Jedes Modul mit Anmeldung zeigt der angemeldeten Person im eigenen Konto ihre Rollen
+(Pflicht, EduKSX-Architektur KONZEPT-ROLLEN §8l, RO29, RU1–RU8). Der Baustein liegt im experimentellen Einstieg
+`@eduksx/ui/experimental`, bis ein Modul ihn produktiv nutzt.
+
+- **Daten** (`RightsOverviewData`): unverändert aus dem Baustein im EduKSX-Core (Issue #506, «Form der Daten»). Module
+  rechnen nichts nach und ergänzen nichts. Fehlt ein Block in den Daten, erscheint er nicht, auch kein Hinweis darauf.
+- **Eigene Rollen:** Bezeichnung, Kurzbeschreibung, Herkunft (aus Ident oder im Modul vergeben), Gültigkeit, aufklappbar
+  die wirksamen Rechte. Ohne Rolle ein Satz. Danach die Grundrechte und, wo vorhanden, die Zugangsrolle.
+- **Nicht wirksame Rollen:** eigener Block mit Zustand («ruht», «abgelaufen», «noch nicht gültig»), Datum und Grund aus
+  der festen Liste, ohne einzelne Rechte.
+- **Weitere Rollen (ausgegraut):** je Rolle «nicht zugewiesen» und die Stelle, die sie vergibt; darüber der Weg zur Rolle
+  und die Kontaktangabe der Stelle (nur `mailto:` und `https:`). Kein Name einer Person, keine Anzahl, kein Antrag (RU8).
+- **Nie nur Farbe:** Zustand immer als Symbol und Text; ausgegraut heisst `muted-foreground` und gestrichelter Rand, nie
+  Transparenz (Kontrast AA bleibt). Ausgegraute Rollen sind Text, keine gesperrten Bedienelemente.
+- **Lokale Sitzung eines verknüpften Kontos** (`session: 'local_linked'`): nur Hinweis und Grundrechte, mit
+  `identLoginHref` ein Link zur Anmeldung über Ident.
+- Unbekannte Werte zeigen einen allgemeinen Text, nie den technischen Schlüssel. Texte Deutsch
+  (`RIGHTS_OVERVIEW_LABELS`), übersteuerbar; `level` setzt die Überschriftenebene.
+
+```tsx
+// EDX-UI:rechteuebersicht
+import { RightsOverview } from '@eduksx/ui/experimental';
+
+<RightsOverview data={rechte} identLoginHref="/anmelden/ident" />
+```
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -890,6 +918,7 @@ const sections = buildSitemap(sekNav(auth.can), SITEMAP_PAGES);
 | #154–#156 | KI: Unterhaltung, Nachvollziehbarkeit, Datenschutz und Freigabe (2.57–2.59) | Meilenstein 0.9.0 |
 | #183–#187 | Fachbausteine aus den Prototypen und Rest INTRANET (2.60–2.71) | Meilenstein 0.10.0 |
 | #206 | Sitemap aus den Menüdaten (2.72) | Meilenstein 0.14.0 |
+| #262 | Rechteübersicht der Person (2.73) | Im Test |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 
@@ -1051,3 +1080,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-08: §6.9 Kennung `EDX-UI:<seite>/<beispiel>` und «Für KI kopieren» auf der Testseite (#191, DS33).
 - 2026-12-09: §6.10 Änderungen an die Module melden, «geändert in» aus dem CHANGELOG; §6.3 keine Version je Baustein
   mehr (#197, DS36).
+- 2026-12-23: 2.73 Rechteübersicht der Person (#262, EduKSX-Architektur RO29).
