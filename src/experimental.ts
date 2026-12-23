@@ -7,3 +7,18 @@
 // Rechteübersicht der Person (#262, KONZEPT-BAUSTEINE 2.73)
 export { RightsOverview, RIGHTS_OVERVIEW_LABELS } from './components/rights-overview';
 export type { RightsOverviewData, RightsOverviewProps, RightsOverviewLabels, RoleOrigin, InactiveRoleReason, AssigningOffice } from './components/rights-overview';
+// Rollen im Modul vergeben, gespeichert in Ident (#264, KONZEPT-BAUSTEINE 2.74)
+export { RoleAssignments, ROLE_ASSIGNMENTS_LABELS } from './components/role-assignments';
+export type {
+    RoleAssignmentsData,
+    RoleAssignmentsProps,
+    RoleAssignmentsLabels,
+    AssignmentPerson,
+    AssignedRole,
+    AssignableRole,
+    AssignmentAction,
+    AssignmentRequest,
+    AssignmentProblem,
+    AssignmentResult,
+    SuspensionReason,
+} from './components/role-assignments';

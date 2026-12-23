@@ -11,6 +11,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Rollen im Modul vergeben (#264, KONZEPT-BAUSTEINE §2.74):** Baustein `RoleAssignments` in
+  `@eduksx/ui/experimental`: je Person die Rollen mit Herkunft und Zustand, dazu «Rolle geben», «Entziehen»,
+  «Aussetzen» (Ende und Grund aus fester Liste) und «Aussetzung aufheben». Bestätigt und gespeichert wird in Ident
+  (EduKSX-Architektur RO30). Die Daten liefert der Core (EduKSX-Core #509). `EDX-UI:rollenvergabe`
+- **Rechteübersicht (#264, KONZEPT-BAUSTEINE §2.73):** `RightsOverview` kennt die Herkunft `module` («Im Modul vergeben,
+  gespeichert in Ident») und die freiwillige Liste `suspended` («im Modul ausgesetzt» mit Datum und Ende, ohne Grund und
+  Namen). `EDX-UI:rechteuebersicht`
 - **Rechteübersicht der Person (#262, KONZEPT-BAUSTEINE §2.73):** Baustein `RightsOverview` in
   `@eduksx/ui/experimental`: eigene Rollen mit Herkunft, Gültigkeit und Rechten, ruhende und abgelaufene Rollen getrennt
   mit Grund, übrige Rollen des Moduls ausgegraut mit der Stelle, die sie vergibt (EduKSX-Architektur RO29). Die Daten

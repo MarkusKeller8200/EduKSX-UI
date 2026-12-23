@@ -5,6 +5,13 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 23.12.2026 – Rollen im Modul vergeben (#264)
+
+- `RoleAssignments` und Ergänzung von `RightsOverview` nach EduKSX-Architektur KONZEPT-ROLLEN §8m. Status: Im Test.
+- Form der Daten (`RoleAssignmentsData`) ist ein Vorschlag an EduKSX-Core #509 (0.13.0); dort abgleichen. Status: Offen.
+- Geltungsbereich bei der Vergabe (VM20, ZU PRÜFEN) fehlt bewusst. Status: Offen.
+- Prüfung mit einem echten Screenreader bei der Übernahme im ersten Modul. Status: Offen.
+
 ## Nachtrag 23.12.2026 – Rechteübersicht der Person (#262)
 
 - `RightsOverview` in `@eduksx/ui/experimental` nach EduKSX-Architektur KONZEPT-ROLLEN §8l (RU1–RU8). Status: Im Test.

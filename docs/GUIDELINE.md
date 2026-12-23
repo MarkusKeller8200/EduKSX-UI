@@ -69,6 +69,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 | Fallzahlen von Personen in Statistiken | `StatCount` mit `StatCountLegend` (Pflicht, DS17) | rohe Kleinzahlen im Browser; eigene Darstellung von «< 5» |
 | Änderungen eines Eintrags | `HistoryList` (Verlauf) | eigene Verlaufsansicht |
 | Eigene Rollen und Rechte im Konto | `RightsOverview` (Pflicht, Architektur RO29) | eigene Darstellung; Rollen nur mit Farbe oder Transparenz ausgrauen |
+| Rollen des Moduls vergeben, wenn Ident die Schule führt | `RoleAssignments` (Architektur RO30) | eigene Seite der Vergabe; Zuweisungen aus Ident im Modul speichern |
 | Kopfzeile | `AppHeader` mit `ModuleSwitcher` | eigene Kopfzeile je Modul |
 | Fusszeile | `AppFooter` (§4.1) | eigene Fusszeile je Modul; Links nur auf der Startseite |
 | Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |
