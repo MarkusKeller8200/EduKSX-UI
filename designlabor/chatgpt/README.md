@@ -23,6 +23,6 @@ python -m http.server 8080 --bind 127.0.0.1
 
 ## GitHub Pages
 
-Im Hauptmenü der Testseite öffnet **Designlabor** die Auswahl zwischen [Microsite](prototypes/eduksx/index.html) und [Icon-Vergleich](gallery/index.html). Der Eintrag steht auch unter Marke. Die Auswahl Hell oder Dunkel gilt für beide Studien und bleibt im jeweiligen Browser gespeichert.
+Unter Marke → Designlabor zeigt die Testseite die fünf ChatGPT-Seiten und die acht Claude-Seiten, die Wortmarken, die vier animierten Szenen und alle 30 Campus-V4-Motive in vier Varianten. Die EduKSX-Microsite und die Galerie teilen sich die im Browser gespeicherte Farbauswahl.
 
-Der Vite-Build übernimmt diese beiden Seiten, ihre referenzierten SVG-Dateien, Animation, Schrift, Lizenz und Farbmodus mit relativen Pfaden. Weitere Entwürfe und Arbeitsdateien bleiben ausserhalb des Builds. Prüfen mit `npm run site:build` und `npm run site:preview`. Die Live-Veröffentlichung erfolgt erst mit dem nächsten Pages-Deployment der Testseite.
+Der Build übernimmt die öffentlichen Seiten und zugehörigen Ressourcen. Interne Dokumente bleiben im Repository. Prüfen mit `npm run site:build` und `npm run site:preview`.

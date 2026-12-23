@@ -38,11 +38,45 @@ small{display:block;margin:12px 0 18px}
 .mat-option input{width:18px;height:18px}
 .dark.backing .original img{background:white;border-radius:16%}
 @media(max-width:830px){.mat-option{grid-column:1/-1}header{gap:6px}header a,header button{font-size:13px}header button{padding:10px 8px}label:nth-last-child(3){grid-column:1/3}label:nth-last-child(2){grid-column:3}}
+.studies{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 16px}
+.studies summary{padding:14px 0;font-weight:600;cursor:pointer;color:var(--primary)}
+.studies h2{font-size:17px;margin:0 0 10px}
+.studies section{margin:6px 0 20px}
+.studies section div{display:flex;gap:10px;flex-wrap:wrap}
+.studies a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;min-height:44px;box-sizing:border-box;border-radius:10px;background:var(--soft)}
+.studies a:hover{text-decoration:underline}
+.studies .brand{max-width:100%;background:#fff}.studies .night{background:#181832}
+.studies .brand img{max-width:68%}
 </style></head><body>
 <header><a href="../prototypes/eduksx/index.html#labor"><img src="../icons/campus/v4/3d/eduksx-color.svg" alt="">← EduKSX</a>
 <a href="../../../index.html#/designlabor">Designlabor</a><button id="theme">Dunkel</button></header>
 <h1>Icon-Vergleich</h1>
 <p>Vergleiche 30 Motive. Lade deine Auswahl als SVG oder als PNG mit 1024 × 1024 Pixeln herunter.</p>
+<details class="studies">
+<summary>Designlabor · Wortmarken, Animationen und Prototypen</summary>
+<section><h2>Signet und Wortmarke</h2><div>
+<a class="brand" href="../branding/wordmark/eduksx.svg"><img src="../icons/campus/v4/2d/eduksx-color.svg" width="40" alt=""><img width="146" src="../branding/wordmark/eduksx.svg" alt="EduKSX auf Hell"></a>
+<a class="brand night" href="../branding/wordmark/eduksx-dark.svg"><img src="../icons/campus/v4/2d-dark/eduksx-color.svg" width="40" alt=""><img width="146" src="../branding/wordmark/eduksx-dark.svg" alt="EduKSX auf Dunkel"></a>
+</div></section>
+<section><h2>Animationen im Schultag</h2><div>
+<a href="../prototypes/eduksx/index.html#glossary"><img width="36" src="../animations/glossary.svg" alt="">Glossary</a>
+<a href="../prototypes/eduksx/index.html#codex"><img width="36" src="../animations/codex.svg" alt="">Codex</a>
+<a href="../prototypes/eduksx/index.html#shop"><img width="36" src="../animations/shop.svg" alt="">Shop</a>
+<a href="../prototypes/eduksx/index.html#connect"><img width="36" src="../animations/connect.svg" alt="">Connect</a>
+</div></section>
+<section><h2>ChatGPT-Studien</h2><div>
+<a href="../index.html">Übersicht</a><a href="../prototypes/eduksx/index.html">EduKSX entdecken</a><a href="../prototypes/glossary/index.html">Glossary</a><a href="../prototypes/landingpage/index.html">Erste Landingpage</a>
+</div></section>
+<section><h2>Claude-Studien</h2><div>
+<a href="../../claude/index.html">Übersicht</a><a href="../../claude/prototypes/landingpage/index.html">Erste Landingpage</a>
+<a href="../../claude/microsite/index.html">Microsite</a>
+<a href="../../claude/microsite/module.html">Module</a>
+<a href="../../claude/microsite/glossary.html">Glossary</a>
+<a href="../../claude/microsite/codex.html">Codex</a>
+<a href="../../claude/microsite/prinzipien.html">Prinzipien</a>
+<a href="../../claude/microsite/mitmachen.html">Mitmachen</a>
+</div></section>
+</details>
 <nav aria-label="Vergleich einstellen">
 <label>Links<select id="left"></select></label>
 <button id="swap" aria-label="Varianten tauschen" title="Varianten tauschen">⇄</button>
