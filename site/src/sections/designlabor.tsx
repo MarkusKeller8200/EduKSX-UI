@@ -14,7 +14,7 @@ const studies = [
     [lab + 'prototypes/landingpage/index.html', 'Erste Landingpage', 'intranet', 'Den frühen Entwurf des Schultags mit den ursprünglichen Icons ansehen.'],
 ] as const;
 const pages = [
-    ['index', 'Startseite'], ['module', 'Alle Module'], ['glossary', 'Glossary'],
+    ['index', 'EduKSX-Microsite (Claude)'], ['module', 'Alle Module (Claude)'], ['glossary', 'Glossary'],
     ['codex', 'Codex'], ['prinzipien', 'Prinzipien'], ['mitmachen', 'Mitmachen'],
 ] as const;
 const link = 'text-link underline underline-offset-4';
@@ -23,7 +23,7 @@ const tile = 'rounded-xl border border-border bg-card p-4 text-card-foreground h
 export function Designlabor() {
     return (
         <div className="space-y-10">
-            <section className="space-y-4" aria-label="ChatGPT-Studien">
+            <section className="space-y-4" aria-label="Campus V4">
                 <h2 className="text-xl font-semibold">Campus V4 und Prototypen</h2>
                 <p>Diese Entwürfe gehören zum <a className={link} href={lab + 'index.html'} target="_top">ChatGPT-Designlabor</a>. Die freigegebenen Symbole findest du unter <a className={link} href="#/icons">Icons</a>.</p>
                 <div className="grid gap-4 md:grid-cols-2">
@@ -36,10 +36,10 @@ export function Designlabor() {
                     ))}
                 </div>
             </section>
-            <section className="space-y-4" aria-label="Claude-Studien">
+            <section className="space-y-4" aria-label="Claude-Microsite">
                 <h2 className="text-xl font-semibold">Claude-Microsite</h2>
                 <p>Vergleiche das Würfellogo und die Modulbühne der <a className={link} href={claude + 'prototypes/landingpage/index.html'} target="_top">ersten Landingpage</a> mit den sechs Seiten der Microsite.</p>
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
                     {pages.map(([path, title]) => (
                         <a className={tile} key={path} href={claude + 'microsite/' + path + '.html'} target="_top">{title} <span aria-hidden="true">↗</span></a>
                     ))}
