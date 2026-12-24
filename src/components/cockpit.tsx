@@ -24,7 +24,7 @@ export function ProgressRing({ value, max = 100, label, valueText, detail, size 
     const c = 2 * Math.PI * r;
     const text = valueText ?? `${Math.round(ratio * 100)} %`;
     return (
-        <figure data-slot="progress-ring" className={cn('inline-flex flex-col items-center gap-2 text-center', className)}>
+        <figure data-edx="startseite" data-slot="progress-ring" className={cn('inline-flex flex-col items-center gap-2 text-center', className)}>
             <div className="relative" style={{ width: size, height: size }}>
                 <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true" className="-rotate-90">
                     <circle cx="50" cy="50" r={r} fill="none" strokeWidth="10" className="stroke-muted" />
@@ -75,7 +75,7 @@ export function TrendLine({ values, target, label, labels, unit = '', className 
     const fmt = (v: number) => `${v.toLocaleString('de-CH')}${unit ? ` ${unit}` : ''}`;
     const last = values[values.length - 1];
     return (
-        <figure data-slot="trend-line" className={cn('grid gap-2', className)}>
+        <figure data-edx="startseite" data-slot="trend-line" className={cn('grid gap-2', className)}>
             <figcaption id={id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                 <span className="font-medium">{label}</span>
                 <span className="text-muted-foreground">

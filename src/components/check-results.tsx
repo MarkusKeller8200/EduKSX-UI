@@ -54,7 +54,7 @@ export function CheckResults({ results, title = 'Prüfergebnis', checkedAt, onRe
     const zahl = (l: CheckLevel) => results.filter((r) => r.level === l).length;
     const sortiert = [...results].sort((a, b) => ['error', 'warning', 'info'].indexOf(a.level) - ['error', 'warning', 'info'].indexOf(b.level));
     return (
-        <section data-slot="check-results" aria-label={title} className={cn('grid gap-3 rounded-lg border border-border bg-card p-4', className)}>
+        <section data-edx="pruefergebnis" data-slot="check-results" aria-label={title} className={cn('grid gap-3 rounded-lg border border-border bg-card p-4', className)}>
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-semibold">{title}</h3>
                 <div className="flex flex-wrap items-center gap-3 text-sm">

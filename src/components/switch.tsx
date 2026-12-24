@@ -26,7 +26,7 @@ export function Switch({ checked, onCheckedChange, label, hint, disabled, showSt
     const sid = id ?? auto;
     const hintId = hint ? `${sid}-hint` : undefined;
     return (
-        <div data-slot="switch" data-disabled={disabled || undefined} className={cn('grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1', className)}>
+        <div data-edx="schalter" data-slot="switch" data-disabled={disabled || undefined} className={cn('grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1', className)}>
             <button
                 type="button"
                 role="switch"

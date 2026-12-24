@@ -52,7 +52,7 @@ export function TaskInbox({ tasks, title = 'Für Sie', className }: TaskInboxPro
         .filter((t) => art === 'alle' || t.kind === art)
         .sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999'));
     return (
-        <section data-slot="task-inbox" aria-label={title} className={cn('grid gap-3', className)}>
+        <section data-edx="aufgabeneingang" data-slot="task-inbox" aria-label={title} className={cn('grid gap-3', className)}>
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 font-semibold">
                     <InboxSymbol className="size-4 text-muted-foreground" />
@@ -128,6 +128,7 @@ export function NotificationBell({ notifications, onMarkAllRead, onShowAll, clas
             className="w-80 max-w-[calc(100vw-2rem)]"
             trigger={
                 <button
+                    data-edx="aufgabeneingang"
                     type="button"
                     data-slot="notification-bell"
                     aria-label={name}

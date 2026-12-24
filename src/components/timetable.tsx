@@ -137,7 +137,7 @@ export function Timetable({ periods, entries, view, caption, days = 5, onEntrySe
     };
 
     return (
-        <div data-slot="timetable" className={cn('space-y-3', className)}>
+        <div data-edx="stundenplan" data-slot="timetable" className={cn('space-y-3', className)}>
             {/* Stundenplan druckt quer (KONZEPT-TOKENS §5b) */}
             <style>{'@media print { @page { size: A4 landscape; } }'}</style>
             {konflikte.length > 0 && (

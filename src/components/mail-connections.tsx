@@ -190,15 +190,15 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
 
     if (loadError && !data) {
         return (
-            <Alert variant="destructive" title="Verbindungen nicht geladen" action={<Button variant="outline" size="sm" onClick={() => void load()}>Erneut versuchen</Button>} className={className}>
+            <Alert data-edx="core-mail" variant="destructive" title="Verbindungen nicht geladen" action={<Button variant="outline" size="sm" onClick={() => void load()}>Erneut versuchen</Button>} className={className}>
                 {loadError}
             </Alert>
         );
     }
-    if (!data) return <p className={className} role="status" aria-live="polite" aria-busy="true">Verbindungen werden geladen …</p>;
+    if (!data) return <p data-edx="core-mail" className={className} role="status" aria-live="polite" aria-busy="true">Verbindungen werden geladen …</p>;
 
     return (
-        <div data-slot="mail-connections" className={['grid gap-4', className].filter(Boolean).join(' ')}>
+        <div data-edx="core-mail" data-slot="mail-connections" className={['grid gap-4', className].filter(Boolean).join(' ')}>
             {data.locked ? (
                 <Alert variant="info" title="Über die Umgebung eingestellt">
                     Der Versand ist auf dem Server über die Umgebung eingestellt (MAIL_*). Verbindungen lassen sich hier nicht ändern.

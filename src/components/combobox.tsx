@@ -78,7 +78,7 @@ export function Combobox({ options, value, onChange, placeholder = 'Suchen …',
     const optId = (i: number) => `${listId}-o${i}`;
 
     return (
-        <div ref={rahmen} className={cn('relative', className)} data-slot="combobox">
+        <div data-edx="auswahl-suche" ref={rahmen} className={cn('relative', className)} data-slot="combobox">
             <SearchSymbol className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
                 ref={feld}
@@ -189,7 +189,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
         return () => document.removeEventListener('mousedown', klick);
     }, [offen]);
     return (
-        <div ref={rahmen} className={cn('relative grid gap-2', className)} data-slot="multi-select">
+        <div data-edx="mehrfachauswahl" ref={rahmen} className={cn('relative grid gap-2', className)} data-slot="multi-select">
             <button
                 type="button"
                 aria-expanded={offen}

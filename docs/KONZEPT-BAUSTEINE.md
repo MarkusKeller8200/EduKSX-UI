@@ -911,6 +911,36 @@ import { RoleAssignments } from '@eduksx/ui/experimental';
 <RoleAssignments data={vergabe} loadProblem={fehler} onRetry={neuLaden} result={ausgang} onAction={zuIdent} />
 ```
 
+### 2.75 Entwicklermodus (#281, DS39) – `DeveloperMode`
+
+Kennung `EDX-UI:entwicklermodus`. Zeigt in einem Modul, welche Bausteine aus `@eduksx/ui` eine Seite nutzt, auf Basis der
+Kennung im HTML (§6.9). Experimenteller Einstieg `@eduksx/ui/experimental`.
+
+- **Freigabe:** Der Server des Moduls entscheidet: nur in DEV und TEST und nur mit dem Recht `system.develop`
+  (EduKSX-Architektur KONZEPT-ROLLEN §4). Ohne `allowed` fehlt der Befehl, und die Anzeige wird nicht geladen.
+- **Einschalten** über die Suche (Ctrl/⌘ K), Befehl «UI-Bausteine anzeigen oder ausblenden»; beenden mit demselben Befehl
+  oder «Beenden» in der Leiste. Der Zustand gilt nur im Tab (`sessionStorage`).
+- **Hover** (Vorgabe): Rahmen und Schild mit Kennung, Name, Teil und Variante unter Maus oder Tastaturfokus.
+- **Rahmen:** alle sichtbaren Bausteine mit der Kennung oben links. Hat ein Schild keinen Platz, entfällt es; der Name
+  steht dann beim Überfahren. Verdecktes und Weggescrolltes bleibt ohne Rahmen, Teile desselben Bausteins ebenso.
+- **Liste:** Bausteine der Seite mit Anzahl, «Zeigen» und «Kopieren»; der Weg für Tastatur und Handy.
+- **Alt+Klick** kopiert die Kennung und löst im Modul nichts aus. Ein normaler Klick bedient das Modul wie immer.
+- **Bausteine des Moduls** (`data-slot` ohne `data-edx`) sind gestrichelt, Schild «Modul: <Teil>».
+- **Ohne Nebenwirkung:** eigene oberste Ebene, auch über einem offenen Dialog, kein Einfluss auf das Layout, fehlt im
+  Druck. Gelesen werden nur Kennung, Teil und Variante, nie Texte oder Werte; gesendet wird nichts.
+
+| Offener Punkt | Status |
+| --- | --- |
+| Übernahme je Modul mit eigenem Issue, nach dem Release | Offen |
+
+```tsx
+// EDX-UI:entwicklermodus
+import { DeveloperMode, developerModeCommands } from '@eduksx/ui/experimental';
+
+<CommandPaletteButton items={[...befehle, ...developerModeCommands(darfEntwickeln)]} />
+<DeveloperMode allowed={darfEntwickeln} />
+```
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -1078,6 +1108,11 @@ oder raten muss.
      wiederfinden lässt (Ergänzung zu «Verwendet in», §6.4).
 - Die Anweisung ist auch ohne Testseite verständlich; Grundlagen-Seiten ohne Baustein (z. B. Farben) verweisen auf
   Tokens und Klassen aus `eduksx.css`.
+- **Kennung im HTML** (#280, DS39): Jeder sichtbare Baustein und jeder Teil mit `data-slot` trägt `data-edx="<seite>"`,
+  ohne `/<beispiel>`. Setzt sich ein Baustein aus einem anderen zusammen, gilt die äussere Kennung (z. B. `loeschen` statt
+  `button`). Ausnahmen stehen mit Grund im Test `tests/entwicklermodus.test.tsx`; die Zuordnung Datei → Seite steht in
+  `scripts/verwendung.mjs`. Ein neuer Baustein ohne Kennung lässt den Test scheitern. Das Attribut enthält keine
+  Personendaten und steht in allen Umgebungen, damit TEST und PROD denselben Build nutzen.
 
 ### 6.10 Änderungen an die Module melden (#197, DS36)
 
@@ -1124,3 +1159,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
   mehr (#197, DS36).
 - 2026-12-23: 2.73 Rechteübersicht der Person (#262, EduKSX-Architektur RO29).
 - 2026-12-23: 2.74 Rollen im Modul vergeben, Ergänzung in 2.73 (#264, EduKSX-Architektur RO30).
+- 2026-12-24: 2.75 Entwicklermodus und §6.9 Kennung im HTML (#280, #281, DS39).

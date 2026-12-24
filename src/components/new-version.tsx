@@ -145,6 +145,7 @@ export type NewVersionBannerProps = {
 export function NewVersionBanner({ latest, onReload, onLater, className }: NewVersionBannerProps) {
     return (
         <Banner
+            data-edx="neue-version"
             variant="info"
             data-new-version=""
             aria-label="Neue Version"
@@ -178,7 +179,7 @@ export function NewVersionNotice({ className, ...options }: NewVersionNoticeProp
     const { latest, available, dismiss, reload } = useNewVersion(options);
     return (
         <>
-            <div role="status" aria-live="polite" className="sr-only">
+            <div data-edx="neue-version" role="status" aria-live="polite" className="sr-only">
                 {available && latest ? `${NEW_VERSION_LABELS.title} ${latest.version}` : ''}
             </div>
             {available && latest && <NewVersionBanner latest={latest} onReload={reload} onLater={dismiss} className={className} />}

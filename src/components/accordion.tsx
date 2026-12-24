@@ -55,7 +55,7 @@ export function Accordion({ items, multiple = false, defaultOpen = [], level = 3
     };
 
     return (
-        <div ref={root} data-slot="accordion" className={cn('divide-y divide-border rounded-lg border border-border', className)}>
+        <div data-edx="akkordeon" ref={root} data-slot="accordion" className={cn('divide-y divide-border rounded-lg border border-border', className)}>
             {items.map((item) => {
                 const isOpen = open.includes(item.id);
                 const hid = `${base}-h-${item.id}`;

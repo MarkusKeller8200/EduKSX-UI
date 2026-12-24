@@ -248,7 +248,7 @@ export function ViewAlignToggle({ sideNav = false, always = false, label = 'Ausr
     const [inHeader] = useViewAlignInHeader();
     if (!inHeader && !always) return null;
     return (
-        <div role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
+        <div data-edx="ansicht" role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {VIEW_ALIGNS.map((a) => {
                 const Icon = ALIGN_ICONS[a];
                 const active = a === align;
@@ -293,7 +293,7 @@ const ICONS: Record<ViewWidth, typeof LaptopSymbol> = {
  */
 export function ViewWidthToggle({ value, onChange, label = 'Ansicht', options = VIEW_WIDTHS, tooltipSide = 'bottom', className }: ViewWidthToggleProps) {
     return (
-        <div role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
+        <div data-edx="ansicht" role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {options.map((v) => {
                 const Icon = ICONS[v];
                 const active = v === value;
@@ -332,6 +332,7 @@ export function FullscreenButton({ tooltipSide = 'bottom', className }: Fullscre
     if (!supported) return null;
     return (
         <IconButton
+            data-edx="ansicht"
             label={active ? 'Vollbild beenden' : 'Vollbild'}
             icon={active ? <ShrinkSymbol /> : <ExpandSymbol />}
             size="icon"

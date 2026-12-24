@@ -54,6 +54,7 @@ export type ContrastToggleProps = {
 export function ContrastToggle({ value, onChange, tooltipSide = 'bottom', className }: ContrastToggleProps) {
     return (
         <IconButton
+            data-edx="farbschema"
             label="Kontrast erhöht"
             icon={<ContrastSymbol />}
             pressed={value}

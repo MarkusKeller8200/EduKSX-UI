@@ -45,6 +45,7 @@ export function Alert({ variant = 'info', title, announce = false, action, onDis
     const role = announce ? (variant === 'destructive' || variant === 'warning' ? 'alert' : 'status') : undefined;
     return (
         <div
+            data-edx="hinweisbox"
             data-slot="alert"
             data-variant={variant}
             data-status={variant === 'success' || variant === 'warning' ? variant : undefined}

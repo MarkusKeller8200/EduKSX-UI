@@ -71,7 +71,7 @@ export function Popover({ trigger, children, label, side = 'bottom', align = 'st
     }, [open]);
 
     return (
-        <span ref={rahmen} className="relative inline-flex" data-slot="popover">
+        <span data-edx="popover" ref={rahmen} className="relative inline-flex" data-slot="popover">
             {cloneElement(trigger, {
                 'aria-expanded': open,
                 'data-state': open ? 'open' : 'closed',
@@ -92,6 +92,7 @@ export function Popover({ trigger, children, label, side = 'bottom', align = 'st
                     role="dialog"
                     aria-label={label}
                     tabIndex={-1}
+                    data-edx="popover"
                     data-slot="popover-content"
                     data-side={side}
                     onBlur={(e) => {

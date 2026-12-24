@@ -35,6 +35,7 @@ export function Banner({ variant = 'info', title, action, onDismiss, dismissLabe
     const v = VARIANTS[variant];
     return (
         <div
+            data-edx="banner"
             data-slot="banner"
             data-variant={variant}
             data-offline={variant === 'offline' || undefined}

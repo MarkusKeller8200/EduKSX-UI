@@ -26,6 +26,7 @@ const BADGE: Record<BadgeVariant, string> = {
 export function Badge({ variant = 'default', className, ...rest }: HTMLAttributes<HTMLSpanElement> & { variant?: BadgeVariant }) {
     return (
         <span
+            data-edx="badges"
             data-slot="badge"
             data-variant={variant}
             data-status={variant === 'success' || variant === 'warning' ? variant : undefined}
@@ -54,6 +55,7 @@ export function StageBadge({ stage = 'beta', build, className }: { stage?: Relea
     const label = STAGE_LABEL[stage as keyof typeof STAGE_LABEL] ?? stage;
     return (
         <span
+            data-edx="badges"
             data-slot="stage-badge"
             data-stage={stage}
             title={build ? `${label}, Build ${build}` : label}
@@ -89,6 +91,7 @@ export function ValueBadge({ color = 'slate', dot = false, children, className }
     const c = VALUE_COLOR_CLASSES[color] ?? VALUE_COLOR_CLASSES.slate;
     return (
         <span
+            data-edx="badges"
             data-slot="value-badge"
             data-color={color}
             className={cn(
@@ -121,6 +124,7 @@ export function countText(count: number, max = 99): string {
 export function CountBadge({ count, max = 99, label, className }: { count: number; max?: number; label: string; className?: string }) {
     return (
         <span
+            data-edx="badges"
             data-slot="count-badge"
             aria-label={`${count} ${label}`}
             className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-2xs font-semibold tabular-nums text-primary-foreground', count <= 0 && 'bg-muted text-muted-foreground', className)}
@@ -145,6 +149,7 @@ export function Avatar({ name, src, size = 'default', className }: { name: strin
     const [failed, setFailed] = useState(false);
     return (
         <span
+            data-edx="badges"
             data-slot="avatar"
             role="img"
             aria-label={name}
@@ -161,7 +166,7 @@ export function AvatarGroup({ names, max = 4, className }: { names: string[]; ma
     const shown = names.slice(0, max);
     const rest = names.length - shown.length;
     return (
-        <span data-slot="avatar-group" className={cn('flex -space-x-2 [&>*]:ring-2 [&>*]:ring-background', className)}>
+        <span data-edx="badges" data-slot="avatar-group" className={cn('flex -space-x-2 [&>*]:ring-2 [&>*]:ring-background', className)}>
             {shown.map((n) => (
                 <Avatar key={n} name={n} />
             ))}

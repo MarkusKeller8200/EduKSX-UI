@@ -401,7 +401,7 @@ export function RoleAssignments({ data, loadProblem, onRetry, onAction, result, 
     const canAssign = (person: AssignmentPerson) => !person.self && !shown?.review_pending && !!shown?.assignable_roles.some((r) => person.assignable.includes(r.role));
 
     return (
-        <div data-slot="role-assignments" className={cn('grid gap-6', className)}>
+        <div data-edx="rollenvergabe" data-slot="role-assignments" className={cn('grid gap-6', className)}>
             <div className="grid gap-1">
                 <H className="text-lg font-semibold">{t.title}</H>
                 {shown && (
@@ -474,7 +474,7 @@ export function RoleAssignments({ data, loadProblem, onRetry, onAction, result, 
                     ) : (
                         <ul className="grid gap-3">
                             {shown.people.map((person) => (
-                                <li key={person.id} data-slot="role-assignments-person" className="grid gap-3 rounded-lg border border-border bg-card p-4 text-sm">
+                                <li key={person.id} data-edx="rollenvergabe" data-slot="role-assignments-person" className="grid gap-3 rounded-lg border border-border bg-card p-4 text-sm">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div className="flex min-w-0 flex-wrap items-center gap-2">
                                             <HPerson className="min-w-0 break-words font-semibold" translate="no">

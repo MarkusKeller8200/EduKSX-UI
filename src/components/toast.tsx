@@ -65,6 +65,7 @@ export function ToastProvider({ children, label = 'Meldungen' }: { children: Rea
         <Ctx.Provider value={wert}>
             {children}
             <section
+                data-edx="meldungen"
                 ref={bereich}
                 aria-label={label}
                 data-slot="toaster"
@@ -90,6 +91,7 @@ function ToastItem({ eintrag, onDismiss }: { eintrag: Eintrag; onDismiss: () => 
     }, [dauer, pause, onDismiss]);
     return (
         <div
+            data-edx="meldungen"
             data-slot="toast"
             data-variant={variant}
             role={variant === 'destructive' || variant === 'warning' ? 'alert' : 'status'}

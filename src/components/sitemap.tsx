@@ -80,7 +80,7 @@ function Knoten({ node, showPaths, l, Link }: { node: SitemapNode; showPaths: bo
         <span className={cn('font-medium', (node.planned || node.context) && 'text-muted-foreground')}>{node.label}</span>
     );
     return (
-        <li data-slot="sitemap-node" data-reach={node.reach} data-planned={node.planned ? '' : undefined} data-context={node.context ? '' : undefined}>
+        <li data-edx="sitemap" data-slot="sitemap-node" data-reach={node.reach} data-planned={node.planned ? '' : undefined} data-context={node.context ? '' : undefined}>
             <div className={cn('grid gap-x-4 gap-y-0.5 py-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,auto)]', ohneMenue && 'border-l-2 border-destructive ps-2')}>
                 <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                     {name}
@@ -122,7 +122,7 @@ export function Sitemap({ sections, showPaths = true, labels, linkComponent, def
     const gefiltert = query.trim() !== '' || art === 'without';
     const anker = (s: SitemapSection) => `${id}-${s.id}`.replace(/:/g, '');
     return (
-        <div data-slot="sitemap" className={cn('grid gap-6', className)}>
+        <div data-edx="sitemap" data-slot="sitemap" className={cn('grid gap-6', className)}>
             <div className="grid gap-4">
                 <dl className="flex flex-wrap gap-x-8 gap-y-2">
                     <div className="grid">
@@ -170,7 +170,7 @@ export function Sitemap({ sections, showPaths = true, labels, linkComponent, def
                 )}
             </div>
             {gezeigt.map((s) => (
-                <section key={s.id} aria-labelledby={anker(s)} data-slot="sitemap-section" className="grid gap-2 border-l-4 ps-4" style={{ borderLeftColor: s.color ?? 'var(--border)' }}>
+                <section key={s.id} aria-labelledby={anker(s)} data-edx="sitemap" data-slot="sitemap-section" className="grid gap-2 border-l-4 ps-4" style={{ borderLeftColor: s.color ?? 'var(--border)' }}>
                     <h2 id={anker(s)} className="scroll-mt-16 text-lg font-semibold">
                         {s.label}
                     </h2>

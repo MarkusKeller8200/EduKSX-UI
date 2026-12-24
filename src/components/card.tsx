@@ -11,7 +11,7 @@ import { cn } from '../lib/cn';
 
 export function PageHeader({ title, description, actions, className }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; className?: string }) {
     return (
-        <header data-slot="page-header" className={cn('flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between', className)}>
+        <header data-edx="karten" data-slot="page-header" className={cn('flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between', className)}>
             <div className="grid min-w-0 gap-1">
                 <h1 className="text-2xl font-bold tracking-tight text-foreground text-balance">{title}</h1>
                 {description && <p className="text-sm text-muted-foreground text-pretty">{description}</p>}
@@ -22,13 +22,13 @@ export function PageHeader({ title, description, actions, className }: { title: 
 }
 
 export function Card({ className, ...rest }: HTMLAttributes<HTMLElement>) {
-    return <section data-slot="card" className={cn('flex flex-col gap-4 rounded-xl border border-border bg-card py-5 text-card-foreground shadow-xs', className)} {...rest} />;
+    return <section data-edx="karten" data-slot="card" className={cn('flex flex-col gap-4 rounded-xl border border-border bg-card py-5 text-card-foreground shadow-xs', className)} {...rest} />;
 }
 
 export function CardHeader({ title, description, action, level = 2, className }: { title: ReactNode; description?: ReactNode; action?: ReactNode; level?: 2 | 3 | 4; className?: string }) {
     const H = `h${level}` as 'h2';
     return (
-        <div data-slot="card-header" className={cn('flex items-start justify-between gap-3 px-5', className)}>
+        <div data-edx="karten" data-slot="card-header" className={cn('flex items-start justify-between gap-3 px-5', className)}>
             <div className="grid min-w-0 gap-1">
                 <H className="text-base font-semibold leading-tight">{title}</H>
                 {description && <p className="text-sm text-muted-foreground">{description}</p>}
@@ -39,11 +39,11 @@ export function CardHeader({ title, description, action, level = 2, className }:
 }
 
 export function CardContent({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-    return <div data-slot="card-content" className={cn('px-5 text-sm', className)} {...rest} />;
+    return <div data-edx="karten" data-slot="card-content" className={cn('px-5 text-sm', className)} {...rest} />;
 }
 
 export function CardFooter({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-    return <div data-slot="card-footer" className={cn('flex flex-wrap items-center gap-2 border-t border-border px-5 pt-4', className)} {...rest} />;
+    return <div data-edx="karten" data-slot="card-footer" className={cn('flex flex-wrap items-center gap-2 border-t border-border px-5 pt-4', className)} {...rest} />;
 }
 
 /** Veränderung als Text mit Vorzeichen, z. B. «+12 % seit Vormonat». */
@@ -69,7 +69,7 @@ export type MetricProps = {
 export function Metric({ label, value, change, changeUnit = '%', changeText, higherIsBetter = true, icon, className }: MetricProps) {
     const good = change === undefined || change === 0 ? undefined : change > 0 === higherIsBetter;
     return (
-        <div data-slot="metric" className={cn('grid gap-1 rounded-xl border border-border bg-card p-4', className)}>
+        <div data-edx="karten" data-slot="metric" className={cn('grid gap-1 rounded-xl border border-border bg-card p-4', className)}>
             <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
                 <span>{label}</span>
                 {icon && <span className="[&_svg]:size-4" aria-hidden="true">{icon}</span>}
@@ -87,7 +87,7 @@ export function Metric({ label, value, change, changeUnit = '%', changeText, hig
 
 export function EmptyState({ icon, title, description, action, className }: { icon?: ReactNode; title: ReactNode; description?: ReactNode; action?: ReactNode; className?: string }) {
     return (
-        <div data-slot="empty-state" className={cn('grid justify-items-center gap-2 rounded-xl border border-dashed border-border px-6 py-10 text-center', className)}>
+        <div data-edx="karten" data-slot="empty-state" className={cn('grid justify-items-center gap-2 rounded-xl border border-dashed border-border px-6 py-10 text-center', className)}>
             {icon && <div className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground [&_svg]:size-6" aria-hidden="true">{icon}</div>}
             <p className="text-base font-semibold text-foreground">{title}</p>
             {description && <p className="max-w-prose text-sm text-muted-foreground text-pretty">{description}</p>}

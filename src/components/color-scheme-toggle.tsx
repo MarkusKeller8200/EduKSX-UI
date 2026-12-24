@@ -102,7 +102,7 @@ const ICONS: Record<ColorScheme, typeof SunSymbol> = { light: SunSymbol, dark: M
  */
 export function ColorSchemeToggle({ value, onChange, label = 'Farbschema', tooltipSide = 'bottom', className }: ColorSchemeToggleProps) {
     return (
-        <div role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
+        <div data-edx="farbschema" role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {COLOR_SCHEMES.map((s) => {
                 const Icon = ICONS[s];
                 const active = s === value;

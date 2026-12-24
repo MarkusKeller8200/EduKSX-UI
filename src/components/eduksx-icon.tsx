@@ -53,7 +53,7 @@ export function EduksxIcon({ name, variant = 'color', size = 24, title, classNam
 
     if (variant === 'tile') {
         return (
-            <svg viewBox="0 0 48 48" width={size} height={size} className={cn('shrink-0', className)} {...a11y} {...rest}>
+            <svg data-edx="eduksx-icon" viewBox="0 0 48 48" width={size} height={size} className={cn('shrink-0', className)} {...a11y} {...rest}>
                 <rect width="48" height="48" rx="11" fill="var(--icon-tile)" />
                 <rect
                     x="0.25"
@@ -72,7 +72,7 @@ export function EduksxIcon({ name, variant = 'color', size = 24, title, classNam
     }
 
     return (
-        <svg viewBox="0 0 24 24" width={size} height={size} className={cn('shrink-0', className)} {...a11y} {...rest}>
+        <svg data-edx="eduksx-icon" viewBox="0 0 24 24" width={size} height={size} className={cn('shrink-0', className)} {...a11y} {...rest}>
             {shapes}
         </svg>
     );

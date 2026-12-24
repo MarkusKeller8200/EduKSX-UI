@@ -50,12 +50,13 @@ export function HoverCard({ children, content, delay = 500, side = 'bottom', cla
 
     const describedBy = [children.props['aria-describedby'], open ? id : undefined].filter(Boolean).join(' ');
     return (
-        <span className="relative inline-flex" data-slot="hover-card" onMouseEnter={() => show(delay)} onMouseLeave={() => hide()} onFocus={() => show(0)} onBlur={() => hide(0)}>
+        <span data-edx="vorschaukarte" className="relative inline-flex" data-slot="hover-card" onMouseEnter={() => show(delay)} onMouseLeave={() => hide()} onFocus={() => show(0)} onBlur={() => hide(0)}>
             {cloneElement(children, { 'aria-describedby': describedBy || undefined })}
             {open && (
                 <span
                     id={id}
                     role="tooltip"
+                    data-edx="vorschaukarte"
                     data-slot="hover-card-content"
                     className={cn(
                         'absolute left-0 z-(--layer-dropdown) block w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-4 text-sm font-normal text-popover-foreground shadow-lg',

@@ -54,8 +54,8 @@ export function SplitView({ start, end, defaultSize = 40, size: gesteuert, onSiz
         setzen(ziel);
     };
     return (
-        <div ref={rahmen} data-slot="split-view" className={cn('flex flex-col overflow-hidden rounded-lg border border-border sm:flex-row', className)} style={{ ['--split-hoehe' as string]: height, ['--split-groesse' as string]: `${size}%` }}>
-            <div className="min-w-0 shrink-0 overflow-auto sm:h-[var(--split-hoehe)] sm:basis-[var(--split-groesse)] max-sm:border-b max-sm:border-border" data-slot="split-view-start">
+        <div data-edx="geteilte-ansicht" ref={rahmen} data-slot="split-view" className={cn('flex flex-col overflow-hidden rounded-lg border border-border sm:flex-row', className)} style={{ ['--split-hoehe' as string]: height, ['--split-groesse' as string]: `${size}%` }}>
+            <div className="min-w-0 shrink-0 overflow-auto sm:h-[var(--split-hoehe)] sm:basis-[var(--split-groesse)] max-sm:border-b max-sm:border-border" data-edx="geteilte-ansicht" data-slot="split-view-start">
                 {start}
             </div>
             <div
@@ -80,7 +80,7 @@ export function SplitView({ start, end, defaultSize = 40, size: gesteuert, onSiz
             >
                 <span aria-hidden="true" className="h-8 w-1 rounded-full bg-muted-foreground/60 group-hover:bg-foreground" />
             </div>
-            <div className="min-w-0 flex-1 overflow-auto sm:h-[var(--split-hoehe)]" data-slot="split-view-end">
+            <div className="min-w-0 flex-1 overflow-auto sm:h-[var(--split-hoehe)]" data-edx="geteilte-ansicht" data-slot="split-view-end">
                 {end}
             </div>
         </div>

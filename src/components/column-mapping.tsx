@@ -82,7 +82,7 @@ export type ColumnMappingProps = {
 export function ColumnMapping({ headers, targets, mapping, onMappingChange, sample, caption = 'Spalten zuordnen', className }: ColumnMappingProps) {
     const base = useId();
     return (
-        <div data-slot="column-mapping" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
+        <div data-edx="muster-import-export" data-slot="column-mapping" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
             <table className="w-full border-collapse text-sm">
                 <caption className="sr-only">{caption}</caption>
                 <thead className="bg-muted text-left">

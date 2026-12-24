@@ -54,6 +54,7 @@ export function Tooltip({ content, children, side = 'top', delay = 300, describe
 
     return (
         <span
+            data-edx="tooltip"
             className="relative inline-flex"
             onMouseEnter={() => show(delay)}
             onMouseLeave={hide}
@@ -67,6 +68,7 @@ export function Tooltip({ content, children, side = 'top', delay = 300, describe
                     id={id}
                     role={describe ? 'tooltip' : undefined}
                     aria-hidden={describe ? undefined : true}
+                    data-edx="tooltip"
                     data-slot="tooltip"
                     data-side={side}
                     className={cn(
