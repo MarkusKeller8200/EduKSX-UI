@@ -6,6 +6,7 @@
     .\docker-lokal.ps1                     Stand von main
     .\docker-lokal.ps1 -Branch mein-zweig  Stand eines anderen Branches (z. B. eines Pull Requests)
     .\docker-lokal.ps1 -Port 4181          anderer Port, wenn 4180 belegt ist (z. B. durch start.ps1)
+    .\docker-lokal.ps1 -LokaleModule      GUI-Tester darf Module auf diesem Rechner prüfen (localhost, *.localhost, *.test)
     .\docker-lokal.ps1 -OhneBrowser
 
   Der Checkout liegt in einer eigenen Kopie (%LOCALAPPDATA%\eduksx-ui-docker); der Arbeitsordner bleibt unberührt,
@@ -15,6 +16,7 @@
 param(
     [string]$Branch = 'main',
     [ValidateRange(1024, 65535)][int]$Port = 4180,
+    [switch]$LokaleModule,
     [switch]$OhneBrowser
 )
 $ErrorActionPreference = 'Stop'
@@ -56,10 +58,12 @@ Ausfuehren 'docker' @('build', '--file', (Join-Path $Kopie 'gui-tester/Dockerfil
 Schritt "Container «$Name» neu erzeugen"
 $alt = & docker ps --all --quiet --filter "name=^/$Name$"
 if ($alt) { Ausfuehren 'docker' @('rm', '--force', $Name) }
+# Ohne -LokaleModule bleibt der Container für sich (#271)
+$module = if ($LokaleModule) { 'ja' } else { 'nein' }
 & docker run --detach --name $Name --restart unless-stopped --init --shm-size 1g `
     --security-opt no-new-privileges:true `
     --publish "127.0.0.1:${Port}:${Port}" --volume "${Volume}:/data" `
-    --env GUI_TESTER_ENV=local --env "GUI_TESTER_PORT=$Port" --env "EDUKSX_UI_BRANCH=$Branch" $Abbild
+    --env GUI_TESTER_ENV=local --env "GUI_TESTER_PORT=$Port" --env "EDUKSX_UI_BRANCH=$Branch" --env "GUI_TESTER_LOKALE_MODULE=$module" $Abbild
 if ($LASTEXITCODE -ne 0) { throw "Der Container startet nicht. Ist Port $Port belegt (z. B. durch start.ps1)? Dann beenden oder -Port 4181 verwenden." }
 
 Schritt 'Läuft die App?'
@@ -79,5 +83,6 @@ if (-not $info) {
 Write-Host ''
 Write-Host "Läuft: @eduksx/ui $($info.version), Branch $($info.branch), Commit $($info.commit)" -ForegroundColor Green
 Write-Host "Adresse:      $adresse" -ForegroundColor Green
+if ($LokaleModule) { Write-Host 'Lokale Module: GUI-Tester und «Core» erreichen diesen Rechner (localhost, *.localhost, *.test)' }
 Write-Host "Aktualisieren: Skript nochmals aufrufen.  Anhalten: docker stop $Name  Starten: docker start $Name"
 if (-not $OhneBrowser) { Start-Process $adresse }

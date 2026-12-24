@@ -34,6 +34,25 @@ export function bindAdresse(umgebung, env = process.env) {
     return env.GUI_TESTER_BIND || (umgebung === 'local' ? '127.0.0.1' : '0.0.0.0');
 }
 
+/**
+ * Eigener Rechner aus dem Container (#271): nur in der Umgebung «local» und nur mit `GUI_TESTER_LOKALE_MODULE=ja`
+ * (docker-lokal.ps1 -LokaleModule). Gibt den Namen des Rechners aus Sicht des Containers zurück, sonst null.
+ */
+export function eigenerRechner(umgebung, env = process.env) {
+    return umgebung === 'local' && env.GUI_TESTER_LOKALE_MODULE === 'ja' ? 'host.docker.internal' : null;
+}
+
+/**
+ * Startangaben für Chromium: lokale Namen führen zum eigenen Rechner, der Port des Testers bleibt im Container. Die
+ * Adresse der Seite ändert sich nicht; welche Ziele erlaubt sind, entscheidet weiterhin nur `zielErlaubt`.
+ */
+export function browserAngaben(rechner, port) {
+    if (!rechner) return [];
+    const eigene = ['localhost', '127.0.0.1'].map((h) => `MAP ${h}:${port} 127.0.0.1:${port}`);
+    const lokale = ['localhost', '127.0.0.1', '*.localhost', '*.test'].map((h) => `MAP ${h} ${rechner}`);
+    return [`--host-resolver-rules=${[...eigene, ...lokale].join(', ')}`];
+}
+
 /** Hosts, die lokal immer geprüft werden dürfen. */
 const LOKAL = ['localhost', '127.0.0.1', '[::1]'];
 

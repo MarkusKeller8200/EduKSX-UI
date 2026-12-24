@@ -21,7 +21,8 @@ export function coreZiel(roh = process.env.EDUKSX_CORE_URL ?? 'http://127.0.0.1:
     }
 }
 
-export async function coreWeiterleiten(req, res, ziel, pfad, suche) {
+/** `rechner`: eigener Rechner aus Sicht des Containers (#271); die Verbindung geht dorthin, der Host der Anfrage bleibt lokal. */
+export async function coreWeiterleiten(req, res, ziel, pfad, suche, rechner = null) {
     const teile = [];
     let groesse = 0;
     for await (const t of req) {
@@ -33,10 +34,11 @@ export async function coreWeiterleiten(req, res, ziel, pfad, suche) {
         teile.push(t);
     }
     const kopf = Object.fromEntries(KOPF.filter((k) => req.headers[k]).map((k) => [k, req.headers[k]]));
+    if (rechner) kopf.host = ziel.host;
     const basis = ziel.pathname.replace(/\/+$/, '');
     await new Promise((fertig) => {
         const weiter = request(
-            { hostname: ziel.hostname.replace(/^\[|\]$/g, ''), port: ziel.port || 80, method: req.method, path: `${basis}${pfad}${suche}`, headers: kopf, timeout: 30_000 },
+            { hostname: rechner ?? ziel.hostname.replace(/^\[|\]$/g, ''), port: ziel.port || 80, method: req.method, path: `${basis}${pfad}${suche}`, headers: kopf, timeout: 30_000 },
             (antwort) => {
                 const typ = antwort.headers['content-type'] ?? 'application/json; charset=utf-8';
                 res.writeHead(antwort.statusCode ?? 502, { 'Content-Type': typ, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
