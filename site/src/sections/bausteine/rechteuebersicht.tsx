@@ -22,7 +22,7 @@ const MITARBEITEND: RightsOverviewData = {
     suspended: [{ name: 'Kursleitung', description: 'Leitet interne Kurse', since: '2027-01-04', until: '2027-01-29' }],
     available: [
         { name: 'Fachleitung', description: 'Betreut die Beiträge eines Fachs' },
-        { name: 'Lektorat', description: 'Korrigiert Beiträge vor der Veröffentlichung' },
+        { name: 'Lektorat', description: 'Korrigiert Beiträge vor der Veröffentlichung', in_module: true },
     ],
     assigned_by: { office: 'ident', contact: { type: 'email', value: 'rechte@schule.example' } },
 };

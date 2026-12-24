@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppHeader, BrandWordmark, HistoryList, ModuleSwitcher, formatDateTime, moduleLinks } from '../src';
 
@@ -30,6 +30,33 @@ describe('Modulwechsel nach S7 (#231)', () => {
         rerender(<ModuleSwitcher modules={[{ key: 'codex', name: 'Codex', url: 'https://codex.example' }]} current="codex" />);
         expect(screen.getByRole('status')).toHaveTextContent('Keine weiteren Module');
         expect(screen.getByRole('link', { name: 'Codex' })).toHaveAttribute('aria-current', 'page');
+    });
+});
+
+describe('AppHeader: stehend, Handy, zweite Zeile (#275)', () => {
+    it('setzt --kopf-hoehe nur, wenn sie stehen bleibt', () => {
+        const { rerender, unmount } = render(<AppHeader product="X" />);
+        expect(document.documentElement.style.getPropertyValue('--kopf-hoehe')).toBe('');
+        rerender(<AppHeader product="X" sticky />);
+        expect(screen.getByRole('banner')).toHaveClass('sticky');
+        expect(document.documentElement.style.getPropertyValue('--kopf-hoehe')).toMatch(/px$/);
+        unmount();
+        expect(document.documentElement.style.getPropertyValue('--kopf-hoehe')).toBe('');
+    });
+
+    it('Menü auf dem Handy: öffnen, Link schliesst, Esc schliesst und gibt den Fokus zurück', async () => {
+        const user = userEvent.setup();
+        render(<AppHeader product="X" secondRow={<p>Bereich</p>} mobileActions={<button type="button">Konto</button>} mobileMenu={<a href="#begriffe">Begriffe</a>} linkComponent={({ children, ...p }) => <a data-framework="" {...p}>{children}</a>} />);
+        expect(screen.getByRole('link', { name: 'EduKSX-X' })).toHaveAttribute('data-framework');
+        expect(screen.getByText('Bereich')).toBeInTheDocument();
+        const knopf = screen.getByRole('button', { name: 'Menü öffnen' });
+        await user.click(knopf);
+        await user.click(within(screen.getByRole('dialog', { name: 'Menü' })).getByRole('link', { name: 'Begriffe' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+        await user.click(knopf);
+        fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(knopf).toHaveFocus();
     });
 });
 
