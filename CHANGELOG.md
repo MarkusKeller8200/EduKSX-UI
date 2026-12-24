@@ -38,6 +38,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   in Schritten. Bisherige Aufrufe bleiben gleich. `EDX-UI:tabellen`
 - **GUI-Tester im Docker (#271):** `docker-lokal.ps1 -LokaleModule` lässt den Container Module und den Core-Testhost auf
   dem eigenen Rechner erreichen; ohne die Angabe bleibt er für sich. `EDX-UI:gui-tester`
+- **Alles in einem Schritt (#271):** `aktualisieren.ps1` holt den neuesten Stand von `main` in den lokalen Ordner, baut
+  und rollt den Docker-Container «eduksx-ui» aus. `EDX-UI:gui-tester`
 - **Kopfzeile (#275):** `AppHeader` mit `sticky` (setzt `--kopf-hoehe`), Menü und Symbolen auf dem Handy (`mobileMenu`,
   `mobileActions`), zweiter Zeile (`secondRow`), `linkComponent`, `widthClassName` und `alignClassName`. Bisherige
   Aufrufe bleiben gleich. `EDX-UI:app-header`

@@ -8,11 +8,13 @@ nachführen.
 ## Nachtrag 24.12.2026 – Version 0.15.0, erster Teil
 
 - Umgesetzt, nach dem Merge zum Testen: #231, #236, #266, #267, #268, #271, #273, #274, #275, #276, #277, #278.
-  Status: Im Test, sobald der PR gemergt ist.
+  Status: Im Test (PR #283 gemergt).
 - Entscheide 24.12.2026 (Kacheln): Fusszeile im Glossary-Stil, kompakt, für alle Module (#277); GUI-Tester im
   Docker-Container prüft lokale Module nur mit `docker-lokal.ps1 -LokaleModule` (#271). Status: Erledigt.
 - Nicht geprüft: `-LokaleModule` mit echtem Docker Desktop auf Windows; die Umleitung ist nur mit Chromium auf Linux
   nachgewiesen. Status: Offen, steht in der Testliste von #271.
+- `aktualisieren.ps1` (Auftrag 24.12.2026): Ordner auf den Stand von `main` bringen, bauen, im Docker ausrollen. Status:
+  Im Test.
 - #255 Bausteine für EduKSX-Ident: Etappe 1 (`Memberships`) per Kachel freigegeben und gebaut. Status: Im Test nach dem
   Merge. Anträge mit zweiter Person, Überprüfung, Rollenzuordnung und Einladungen (§2.76). Status: Offen.
 - Bildvergleich: Das Label `bildvergleich-aktualisieren` vor dem Push setzen. Danach gesetzt, bricht es den laufenden
