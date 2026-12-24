@@ -117,9 +117,17 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
 - **Auswahl** (`selectable`): Kästchen je Zeile mit Namen, Kopf-Kästchen «alle sichtbaren» (teilweise = gemischt).
 - **Farbige Werte** (`colors` je Spalte) als `ValueBadge` (2.39). Kopfzeile bleibt beim Scrollen stehen, der Bereich
   scrollt in sich (höchstens 32 rem hoch).
+- **Gruppen** (`groupKeys`, #274): Auswahl «Gruppieren»; Zwischenzeilen mit Name und Anzahl, als Knopf auf- und
+  zuklappbar (`aria-expanded`). Sortieren wirkt in der Gruppe; ist nach der Gruppenspalte sortiert, dreht das die Gruppen.
+- **Spaltenbreiten** (`resizable`): Splitter am Kopf (`role="separator"`): ziehen, Pfeiltasten 16 px, mit Umschalt 64 px;
+  Doppelklick oder Enter passt an den Inhalt an. «Spalten» › «Breiten zurücksetzen». Vorgabe je Spalte mit `width`.
+- **Merken** (`storageKey`): Breiten und Sortierung im Browser unter `eduksx:tabelle:<name>`, ohne Personenbezug.
+- **Stehende Spalten** (`pin: 'left' | 'right'`): Schlüsselspalte links, Aktionen rechts; auf dem Handy nur links.
+- **Freier Inhalt** (`cell`), eigener Wert zum Sortieren (`sortValue`), Knopfspalte (`action`: ohne Sortieren, Filter,
+  Suche und Export). **Viele Zeilen:** die ersten 80 sofort, der Rest in Schritten.
 - **Aus dem INTRANET noch offen** (nach Bedarf, je eigene Version): Kopieren/Einfügen von Bereichen (auch aus Excel),
-  Bereiche mit Umschalt wählen, Ctrl+Y, Gruppieren (auch nach Mehrfachwerten), Spalten verschieben (Einrastpunkt),
-  fixieren, Breite ziehen/automatisch, Kachelansicht, Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
+  Bereiche mit Umschalt wählen, Ctrl+Y, Gruppieren nach Mehrfachwerten, Spalten verschieben (Einrastpunkt),
+  Kachelansicht, Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
   Zeile, Tabelle und Kopf mit eigenen Zeilen-Einträgen, «Neue Zeile», eigene Exporte, Editoren für Mehrfachauswahl
   (Häkchen-Liste) und Datum (Kalender, Leeren, Heute), Sortieren-Dialog mit drei Stufen.
 

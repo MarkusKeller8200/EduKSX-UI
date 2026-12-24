@@ -44,11 +44,47 @@ const SPALTEN: DataColumn<Person>[] = [
     { key: 'ort', label: 'Standort', type: 'select', options: ['Nord', 'Süd'], hidden: true },
 ];
 
+type Geraet = DataRow & { nr: string; art: string; standort: string; raum: string; preis: number; jahr: number; bemerkung: string };
+
+const ARTEN = ['Beamer', 'Drucker', 'Laptop', 'Tablet'];
+const GERAETE: Geraet[] = Array.from({ length: 240 }, (_, i) => ({
+    id: `g${i}`,
+    nr: `G-${String(i + 1).padStart(4, '0')}`,
+    art: ARTEN[(i * 7) % 4]!,
+    standort: ['Schulhaus Nord', 'Schulhaus Süd', 'Verwaltung'][(i * 5) % 3]!,
+    raum: `Zimmer ${101 + (i % 30)}`,
+    preis: 250 + ((i * 137) % 1400),
+    jahr: 2020 + (i % 7),
+    bemerkung: i % 9 === 0 ? 'Netzteil fehlt, Ersatz ist bestellt und trifft nächste Woche ein' : '',
+}));
+
+const GERAETE_SPALTEN: DataColumn<Geraet>[] = [
+    { key: 'nr', label: 'Gerät', pin: 'left', cell: (g) => <a href="#/tabellen" className="text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring">{g.nr}</a> },
+    { key: 'art', label: 'Art', type: 'select', options: ARTEN },
+    { key: 'standort', label: 'Standort' },
+    { key: 'raum', label: 'Raum' },
+    { key: 'preis', label: 'Preis CHF', type: 'number' },
+    { key: 'alter', label: 'Alter', type: 'number', sortValue: (g) => 2026 - g.jahr, cell: (g) => (2026 - g.jahr === 1 ? '1 Jahr' : `${2026 - g.jahr} Jahre`) },
+    { key: 'bemerkung', label: 'Bemerkung', width: 260 },
+    {
+        key: 'aktionen',
+        label: 'Aktionen',
+        action: true,
+        pin: 'right',
+        cell: (g) => (
+            <Button variant="ghost" size="sm" aria-label={`Ausleihen: ${g.nr}`}>
+                Ausleihen
+            </Button>
+        ),
+    },
+];
+
 export function TabellenSeite() {
     const [rows, setRows] = useState(PERSONEN);
     return (
         <BausteinSeite
             beispiele={
+                <>
                 <Example label="Bearbeitbare Tabelle (Personen)">
                     <DataTable
                         caption="Personen (erfundene Beispieldaten)"
@@ -63,6 +99,20 @@ export function TabellenSeite() {
                         ]}
                     />
                 </Example>
+                <Example label="Gruppen, Spaltenbreiten und stehende Spalten">
+                    <DataTable
+                        caption="Geräte (erfundene Beispieldaten)"
+                        columns={GERAETE_SPALTEN}
+                        rows={GERAETE}
+                        selectable
+                        resizable
+                        storageKey="testseite-geraete"
+                        groupKeys={['art', 'standort']}
+                        defaultGroupBy="art"
+                        exportName="geraete"
+                    />
+                </Example>
+                </>
             }
             code={`
 import { DataTable, type DataColumn } from '@eduksx/ui';
@@ -73,12 +123,22 @@ const spalten: DataColumn<Person>[] = [
   { key: 'pensum', label: 'Pensum %', type: 'number' },
 ];
 <DataTable caption="Personen" columns={spalten} rows={rows} onRowsChange={setRows} selectable views={ansichten} />
+
+const geraete: DataColumn<Geraet>[] = [
+  { key: 'nr', label: 'Gerät', pin: 'left', cell: (g) => <Link href={g.url}>{g.nr}</Link> },
+  { key: 'alter', label: 'Alter', type: 'number', sortValue: (g) => alter(g), cell: (g) => alterText(g) },
+  { key: 'aktionen', label: 'Aktionen', action: true, pin: 'right', cell: (g) => <Ausleihen geraet={g} /> },
+];
+<DataTable caption="Geräte" columns={geraete} rows={rows} resizable storageKey="geraete" groupKeys={['art', 'standort']} />
 `}
             pruefen={[
                 'Suche und Filter je Spalte (Zahl auch «>50»), Anzahl Zeilen wird angesagt',
                 'Klick sortiert auf/ab/aus, Umschalt+Klick fügt Stufen hinzu (Nummer neben dem Pfeil)',
                 'Zelle mit Pfeiltasten wählen, lostippen oder Enter bearbeitet, Enter/Tab speichert, Esc bricht ab, Ctrl+Z',
                 'Spalten ein-/ausblenden, Ansicht wählen, Export als CSV öffnet in Excel richtig',
+                'Spalte mit Maus und Pfeiltasten breiter ziehen, neu laden: Breite und Sortierung bleiben; Doppelklick passt an den Inhalt an',
+                'Schmales Fenster, seitlich scrollen: erste und letzte Spalte bleiben sichtbar (Handy: nur die erste)',
+                'Gruppieren: Zwischenzeilen mit Anzahl, auf- und zuklappen, Sortieren wirkt in der Gruppe',
                 'Kopfzeile bleibt beim Scrollen stehen; einfache Tabelle für kurze Listen: Baustein «Tabelle»',
             ]}
         />

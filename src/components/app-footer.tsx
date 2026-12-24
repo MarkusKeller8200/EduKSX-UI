@@ -164,9 +164,9 @@ export function AppFooter({
     const [open, setOpen] = useState(false);
     const panelId = useId();
     const items = footerLinks(linkProps);
-    /** Sichtbar nur die Nummer; der Name des Links sagt für Bildschirmleser auch «Version». */
+    /** Sichtbar nur die Nummer, auf dem Handy ohne Zusatz (die Stufe zeigt der Stempel); der Name des Links sagt für Bildschirmleser auch «Version». */
     const versionLink = (short: boolean) => {
-        const text = short ? `v${version.split('+')[0]}` : version;
+        const text = short ? `v${version.split(/[-+]/)[0]}` : version;
         const label = (
             <>
                 <span className="sr-only">{FOOTER_LABELS.version}</span>{' '}
@@ -192,12 +192,12 @@ export function AppFooter({
                     <StageBadge stage={stage} build={build} className="align-middle" />
                     {items.map((link) => (
                         <Fragment key={`${link.label}|${link.href}`}>
-                            <span aria-hidden="true"> · </span>
+                            <span aria-hidden="true">{'\u00a0· '}</span>
                             <FooterAnchor link={link} component={linkComponent} />
                         </Fragment>
                     ))}
                 </div>
-                <div className="flex w-full items-center gap-2 desk:w-auto desk:shrink-0">
+                <div className="flex w-full flex-wrap items-center gap-x-2 desk:w-auto desk:shrink-0">
                     {signature && (
                         <a
                             href={signatureHref}
