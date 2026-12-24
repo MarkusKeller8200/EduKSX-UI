@@ -55,15 +55,6 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   ändern; er ist vorerst leer, alle bisherigen Exporte bleiben in `@eduksx/ui` und gelten als stabil. `npm run api:check`
   (Teil von `npm run check`) scheitert, wenn ein stabiler Export gegenüber dem letzten Release fehlt, und prüft das
   Grössenbudget von `dist/index.js` (130 000 Bytes gzip). README «Öffentliche Schnittstelle». `EDX-UI:allgemein`
-
-### Doku
-
-- `CLAUDE.md` mit Abschnitt «Arbeitsweise»: Grundsätze (Konzepte, Datenschutz, Bedienbarkeit, Geschwindigkeit,
-  Wartbarkeit), Tokenkosten, Fragen und Entscheide als Kachel mit Empfehlung und «Eigener Text»
-  (my-github-blueprint #176). `EDX-UI:allgemein`
-
-### Hinzugefügt
-
 - **Sitemap** (#206, KONZEPT-BAUSTEINE §2.72): Baustein `Sitemap` und `buildSitemap`, `countSitemap`,
   `filterSitemap` bauen die Pflichtseite `/sitemap` aus den Menüdaten (Architektur KONZEPT-MODULVORLAGE §4.5):
   Menübaum nach Rechten, Seiten ohne Menüpunkt mit Kennzeichen und Weg, Suche, Filter «Nur ohne Menüpunkt»,
@@ -85,6 +76,12 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Breadcrumbs auf dem Handy** (#216): Mittlere Einträge tragen kein `inline-flex` mehr neben `hidden`; auf dem Handy
   stehen unabhängig von der CSS-Reihenfolge des Moduls nur erster Eintrag, «…» und letzter Eintrag. Module, die selbst
   kürzen (Registry), können das entfernen. `EDX-UI:menue`
+
+### Doku
+
+- `CLAUDE.md` mit Abschnitt «Arbeitsweise»: Grundsätze (Konzepte, Datenschutz, Bedienbarkeit, Geschwindigkeit,
+  Wartbarkeit), Tokenkosten, Fragen und Entscheide als Kachel mit Empfehlung und «Eigener Text»
+  (my-github-blueprint #176). `EDX-UI:allgemein`
 
 ## [0.13.0] – 2026-12-14
 

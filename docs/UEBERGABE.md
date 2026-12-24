@@ -11,7 +11,9 @@ nachführen.
   #240, #243, #245, #247, #248, #250, #256, #258, #262, #264, #269. Status: Erledigt.
 - Bereits geschlossene #222, #223, #224 aus der Sammlung «Stabile Schnittstelle und Verteilung» in den Meilenstein
   0.14.0 verschoben. Status: Erledigt.
-- Im Meilenstein 0.14.0 noch offen: #254, #271, #276 (`triage`). Status: Offen.
+- Version 0.14.0: Release vom Projektverantwortlichen per Kachel gewünscht, Version-PR #279. Status: In Arbeit.
+- Meilenstein «0.15.0 – Fehler und Bausteine für die Module» angelegt; alle 15 offenen Issues (auch aus den Sammlungen)
+  sind dort und zur Umsetzung freigegeben. Status: In Arbeit.
 
 ## Nachtrag 23.12.2026 – Lokal im Docker testen (#269)
 
