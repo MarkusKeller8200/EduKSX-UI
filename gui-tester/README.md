@@ -45,6 +45,10 @@ Derselbe Aufruf aktualisiert: Er holt den neuesten Stand und ersetzt den Contain
 bisherige Container weiter. Der Checkout liegt in `%LOCALAPPDATA%\eduksx-ui-docker`; der Arbeitsordner bleibt
 unberührt, nicht gepushte Änderungen sind nicht dabei (dafür `.\start.ps1`). Das Skript läuft auch ohne Repo-Ordner.
 
+**Alles in einem Schritt:** `.\aktualisieren.ps1` bringt zusätzlich den Arbeitsordner auf den neuesten Stand von `main`
+(fehlt er, wird er ausgecheckt) und ruft danach `docker-lokal.ps1 -LokaleModule` auf. Bei nicht eingecheckten Änderungen
+oder eigenen Commits auf `main` bricht es ab, ohne etwas zu ändern. `-OhneLokaleModule` lässt den Container für sich.
+
 Prototypen und Berichte liegen im Volume `eduksx-ui-daten` und bleiben bei der Aktualisierung erhalten; sie sind getrennt
 von den Daten von `start.ps1`. Der Container startet mit Docker Desktop wieder, bis `docker stop eduksx-ui`.
 Ganz entfernen: `docker rm -f eduksx-ui`, mit Daten zusätzlich `docker volume rm eduksx-ui-daten`.
