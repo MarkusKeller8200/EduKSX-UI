@@ -1,5 +1,9 @@
 # EduKSX-UI – Projektstand
 
+> Stand 24.12.2026 (abends): Version 0.14.0 veröffentlicht. Status: Erledigt. Für 0.15.0 umgesetzt: Kopfzeile (#275),
+> Fusszeile (#236, #277), Tabelle (#274), Diagramme (#278), Modulwechsel (#231), Rechteübersicht (#267), Fehler (#266,
+> #268, #273, #276) und GUI-Tester im Docker (#271). Status: Im Test nach dem Merge. Offen: #254, #255.
+>
 > Stand 23.12.2026 (abends): Rollen im Modul vergeben (#264, KONZEPT-BAUSTEINE §2.74, Architektur RO30) als
 > `RoleAssignments` in `@eduksx/ui/experimental`, Testseite `EDX-UI:rollenvergabe`; Rechteübersicht um «im Modul vergeben»
 > und «im Modul ausgesetzt» ergänzt. Status: Erledigt. Daten aus EduKSX-Core #509. Status: Offen.
