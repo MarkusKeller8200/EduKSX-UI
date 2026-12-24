@@ -40,6 +40,26 @@ describe('AppFooter (#123)', () => {
         expect(screen.getByText('Version 1.0.0')).toBeInTheDocument();
     });
 
+    it('Pflichtlinks nach MV8 in fester Reihenfolge, externe in neuem Tab (#236)', () => {
+        const alle = {
+            ...PFLICHT,
+            imprintHref: '/impressum',
+            apiHref: '/api/docs',
+            developerHref: '/entwickler',
+            aiHref: '/ki',
+            dataLicense: 'Daten CC BY 4.0',
+            dataLicenseUrl: 'https://lizenz.example',
+            pagesUrl: 'https://pages.example',
+            sponsorUrl: 'https://ko-fi.example',
+            links: [{ label: 'Text prüfen', href: '/text' }],
+        };
+        const links = footerLinks(alle);
+        expect(links.map((l) => l.label)).toEqual(['Hilfe', 'Datenschutz', 'Rechtliches', 'Impressum', 'API', 'Entwickler', 'KI-Hinweise', 'Text prüfen', 'Daten CC BY 4.0', 'GitHub Pages', 'Quellcode (AGPL-3.0)', 'Ko-fi', 'Fehler melden']);
+        expect(links.filter((l) => l.external).map((l) => l.label)).toEqual(['Daten CC BY 4.0', 'GitHub Pages', 'Quellcode (AGPL-3.0)', 'Ko-fi', 'Fehler melden']);
+        expect(footerLinks({ ...alle, pagesUrl: '', sponsorUrl: '' }).map((l) => l.label)).not.toContain('Ko-fi');
+        expect(footerLinks({ legalHref: '/r', dataLicense: 'Daten nicht freigegeben' })).toContainEqual({ label: 'Daten nicht freigegeben', href: '/r' });
+    });
+
     it('Signatur abschaltbar (M4)', () => {
         render(<AppFooter {...PFLICHT} signature={false} />);
         expect(screen.queryByRole('link', { name: 'Developed by MarKusSXCH' })).toBeNull();

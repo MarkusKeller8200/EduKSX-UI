@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AppHeader, BrandWordmark, HistoryList, formatDateTime } from '../src';
+import { AppHeader, BrandWordmark, HistoryList, ModuleSwitcher, formatDateTime, moduleLinks } from '../src';
 
 describe('BrandWordmark', () => {
     it('schreibt EduKSX-Glossary exakt mit den Segmentfarben', () => {
@@ -9,6 +9,27 @@ describe('BrandWordmark', () => {
         const tones = [...mark.querySelectorAll('[data-tone]')].map((s) => `${s.getAttribute('data-text')}:${s.getAttribute('data-tone')}`);
         expect(tones).toEqual(['E:violet', 'du:neutral', 'K:orange', 'SX:blue', '-Glossary:neutral']);
         expect(mark).toHaveAttribute('data-wortmarke'); // Logo, WCAG 1.4.3 (#86)
+    });
+});
+
+describe('Modulwechsel nach S7 (#231)', () => {
+    it('übernimmt die Antwort und lässt Adressen ohne https weg', () => {
+        const m = moduleLinks({ organization: 'x', modules: [{ module: 'codex', name: 'Codex', url: 'https://codex.example', icon: 'http://unsicher.example/i.svg' }, { module: 'boese', name: 'X', url: 'javascript:alert(1)' }] });
+        expect(m).toEqual([{ key: 'codex', name: 'Codex', url: 'https://codex.example' }]);
+    });
+
+    it('zeigt laden, leer und nur ein Modul; ohne Angabe bleibt der Knopf bei leerer Liste weg', async () => {
+        const user = userEvent.setup();
+        const { rerender, container } = render(<ModuleSwitcher modules={[]} />);
+        expect(container).toBeEmptyDOMElement();
+        rerender(<ModuleSwitcher modules={[]} loading />);
+        await user.click(screen.getByRole('button', { name: 'Module' }));
+        expect(screen.getByRole('status')).toHaveTextContent('Module werden geladen');
+        rerender(<ModuleSwitcher modules={[]} showEmpty />);
+        expect(screen.getByRole('status')).toHaveTextContent('Keine Module verfügbar.');
+        rerender(<ModuleSwitcher modules={[{ key: 'codex', name: 'Codex', url: 'https://codex.example' }]} current="codex" />);
+        expect(screen.getByRole('status')).toHaveTextContent('Keine weiteren Module');
+        expect(screen.getByRole('link', { name: 'Codex' })).toHaveAttribute('aria-current', 'page');
     });
 });
 

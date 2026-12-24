@@ -330,6 +330,12 @@ export function DiagrammeSeite() {
                     <Example label="Verlauf als Linien">
                         <LineChart title="Tickets je Monat" labels={['Aug', 'Sep', 'Okt', 'Nov', 'Dez']} series={[{ label: 'neu', values: [24, 41, 33, 28, 19] }, { label: 'erledigt', values: [20, 35, 38, 30, 22] }]} />
                     </Example>
+                    <Example label="Grosse Beträge und fehlende Monate">
+                        <LineChart title="Kosten kumuliert" unit="CHF" labels={['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']} series={[{ label: 'Budget', values: [104000, 208000, 312000, 416000, 520000, 624000, 728000, 832000, 936000, 1040000, 1144000, 1248000] }, { label: 'Ist', values: [98000, 187500, 305200, 402100, 498700, null, null, null, null, null, null, null] }]} />
+                    </Example>
+                    <Example label="Lange Bezeichnungen über den Balken">
+                        <BarChart title="Aufwand nach Konto" unit="CHF" labelPosition="top" data={[{ label: 'Lehrmittel und Verbrauchsmaterial Primarstufe', value: 184250 }, { label: 'Informatik, Unterhalt und Ersatz der Geräte', value: 184250 }, { label: 'Exkursionen', value: 8400 }]} />
+                    </Example>
                     <Example label="Anteile als Ring">
                         <DonutChart title="Geräte nach Zustand" data={[{ label: 'in Betrieb', value: 498 }, { label: 'in Reparatur', value: 21 }, { label: 'ausgemustert', value: 35 }]} />
                     </Example>
@@ -339,10 +345,11 @@ export function DiagrammeSeite() {
 import { BarChart, LineChart, DonutChart } from '@eduksx/ui';
 
 <BarChart title="Lizenzen" valueLabel="zugewiesen" secondaryLabel="gekauft" data={[{ label: 'Office', value: 412, secondary: 450 }]} />
-<LineChart title="Tickets je Monat" labels={monate} series={[{ label: 'neu', values }]} />
+<LineChart title="Tickets je Monat" labels={monate} series={[{ label: 'neu', values }]} />   // null = kein Wert
+<BarChart title="Aufwand" labelPosition="top" data={…} />                  // lange Bezeichnungen
 <DonutChart title="Geräte nach Zustand" data={…} />
 `}
-            pruefen={['Jedes Diagramm hat einen Titel und «Als Tabelle»', 'Werte als Zahl sichtbar, nicht nur Farbe', 'Farben chart-1…5 in hell, dunkel und Kontrast unterscheidbar', 'Achse beginnt bei 0']}
+            pruefen={['Jedes Diagramm hat einen Titel und «Als Tabelle»', 'Werte als Zahl sichtbar, nicht nur Farbe', 'Farben chart-1…5 in hell, dunkel und Kontrast unterscheidbar', 'Achse beginnt bei 0', 'Gleiche Werte ergeben gleich lange Balken, fehlende Werte stehen als «–» in der Tabelle']}
         />
     );
 }

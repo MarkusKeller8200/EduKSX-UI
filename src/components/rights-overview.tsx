@@ -36,7 +36,8 @@ export type RightsOverviewData = {
     inactive: { name: string; description: string | null; reason: InactiveRoleReason; since: string | null; valid_from: string | null; valid_until: string | null }[];
     /** Im Modul ausgesetzte Rollen (EduKSX-Core #509); fehlt, solange der Core sie nicht liefert */
     suspended?: { name: string; description: string | null; since: string; until: string }[];
-    available: { name: string; description: string | null }[];
+    /** `in_module`: auch die Verwaltung dieses Moduls an der Schule vergibt die Rolle (RU6, VM3); fehlt, solange der Core es nicht liefert */
+    available: { name: string; description: string | null; in_module?: boolean }[];
     assigned_by: { office: AssigningOffice; contact: { type: 'email' | 'url'; value: string } | null } | null;
 };
 
@@ -71,6 +72,7 @@ export const RIGHTS_OVERVIEW_LABELS = {
     assignedBy: 'Vergeben durch',
     officeIdent: 'Rechteverwaltung der Schule',
     officeModule: 'Rechteverwaltung in diesem Modul',
+    alsoInModule: 'auch durch die Verwaltung dieses Moduls',
     howIdent: 'Rollen folgen der Funktion an der Schule. Die Rechteverwaltung der Schule trägt die Funktion in Ident ein, die Rolle gilt ab der nächsten Anmeldung.',
     howModule: 'Die Rechteverwaltung vergibt diese Rollen in diesem Modul.',
     contact: 'Kontakt',
@@ -368,6 +370,7 @@ export function RightsOverview({ data, identLoginHref, level = 2, labels, classN
                                 {officeName && (
                                     <p>
                                         {t.assignedBy}: {officeName}
+                                        {r.in_module === true && office?.office === 'ident' && `, ${t.alsoInModule}`}
                                     </p>
                                 )}
                             </Role>

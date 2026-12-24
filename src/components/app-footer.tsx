@@ -22,17 +22,33 @@ export type AppFooterProps = {
     build?: string;
     /** Versionsseite des Moduls (Änderungen, Releases). */
     versionHref?: string;
-    /** Pflichtlinks (GUIDELINE §4.1), in fester Reihenfolge. Fehlt eine Adresse, entfällt der Link. */
+    /** Pflichtlinks (GUIDELINE §4.1, W1–W13), in fester Reihenfolge. Fehlt eine Adresse, entfällt der Link. */
     helpHref?: string;
     privacyHref?: string;
     legalHref?: string;
+    /** Impressum als eigene Seite (W8) */
+    imprintHref?: string;
+    /** API-Beschreibung, `/api/docs` (W2) */
+    apiHref?: string;
+    /** Entwicklerhinweise (W3) */
+    developerHref?: string;
+    /** KI-Hinweise (W4) */
+    aiHref?: string;
+    /** Text zur Lizenz der Daten (W10), z. B. «Daten CC BY 4.0» oder «Daten nicht freigegeben» */
+    dataLicense?: string;
+    /** Adresse der Lizenz; ohne Adresse führt der Text auf «Rechtliches» */
+    dataLicenseUrl?: string;
+    /** Übersichtsseite des Repositorys (W11), Einstellung der Instanz */
+    pagesUrl?: string;
+    /** Ko-fi (W12), Einstellung der Instanz; nur ein einfacher Link */
+    sponsorUrl?: string;
     /** Quellcode der laufenden Version (AGPL-3.0 §13), z. B. Tag auf GitHub. */
     sourceUrl?: string;
     /** Lizenz des Quellcodes im Linktext, Vorgabe «AGPL-3.0». */
     sourceLicense?: string;
     /** Fehler melden, z. B. Issue-Formular des Moduls. */
     issuesUrl?: string;
-    /** Modulspezifische Links (API, Entwickler, Daten CC BY 4.0 …), stehen nach den Pflichtlinks. */
+    /** Zusätzliche Links des Moduls (z. B. «Text prüfen», «Administration»), stehen nach den KI-Hinweisen. */
     links?: FooterLink[];
     /** Signatur «Developed by MarKusSXCH» (M4: Vorgabe ein, Admin der Instanz darf abschalten). */
     signature?: boolean;
@@ -54,28 +70,55 @@ export const FOOTER_LABELS = {
     help: 'Hilfe',
     privacy: 'Datenschutz',
     legal: 'Rechtliches',
+    imprint: 'Impressum',
+    api: 'API',
+    developer: 'Entwickler',
+    ai: 'KI-Hinweise',
+    pages: 'GitHub Pages',
+    sponsor: 'Ko-fi',
     source: 'Quellcode',
     issues: 'Fehler melden',
     toggleOpen: 'Version und Links ausblenden',
     toggleClosed: 'Version und Links anzeigen',
 } as const;
 
+export type FooterLinksInput = Pick<
+    AppFooterProps,
+    'helpHref' | 'privacyHref' | 'legalHref' | 'imprintHref' | 'apiHref' | 'developerHref' | 'aiHref' | 'dataLicense' | 'dataLicenseUrl' | 'pagesUrl' | 'sponsorUrl' | 'sourceUrl' | 'sourceLicense' | 'issuesUrl' | 'links'
+>;
+
 /** Links der Fusszeile in der verbindlichen Reihenfolge (ohne Version). */
 export function footerLinks({
     helpHref,
     privacyHref,
     legalHref,
+    imprintHref,
+    apiHref,
+    developerHref,
+    aiHref,
+    dataLicense,
+    dataLicenseUrl,
+    pagesUrl,
+    sponsorUrl,
     sourceUrl,
     sourceLicense = 'AGPL-3.0',
     issuesUrl,
     links = [],
-}: Pick<AppFooterProps, 'helpHref' | 'privacyHref' | 'legalHref' | 'sourceUrl' | 'sourceLicense' | 'issuesUrl' | 'links'>): FooterLink[] {
+}: FooterLinksInput): FooterLink[] {
     const result: FooterLink[] = [];
     if (helpHref) result.push({ label: FOOTER_LABELS.help, href: helpHref });
     if (privacyHref) result.push({ label: FOOTER_LABELS.privacy, href: privacyHref });
     if (legalHref) result.push({ label: FOOTER_LABELS.legal, href: legalHref });
+    if (imprintHref) result.push({ label: FOOTER_LABELS.imprint, href: imprintHref });
+    if (apiHref) result.push({ label: FOOTER_LABELS.api, href: apiHref });
+    if (developerHref) result.push({ label: FOOTER_LABELS.developer, href: developerHref });
+    if (aiHref) result.push({ label: FOOTER_LABELS.ai, href: aiHref });
     result.push(...links);
+    if (dataLicense && dataLicenseUrl) result.push({ label: dataLicense, href: dataLicenseUrl, external: true });
+    else if (dataLicense && legalHref) result.push({ label: dataLicense, href: legalHref });
+    if (pagesUrl) result.push({ label: FOOTER_LABELS.pages, href: pagesUrl, external: true });
     if (sourceUrl) result.push({ label: `${FOOTER_LABELS.source} (${sourceLicense})`, href: sourceUrl, external: true });
+    if (sponsorUrl) result.push({ label: FOOTER_LABELS.sponsor, href: sponsorUrl, external: true });
     if (issuesUrl) result.push({ label: FOOTER_LABELS.issues, href: issuesUrl, external: true });
     return result;
 }
@@ -98,23 +141,17 @@ export function AppFooter({
     stage,
     build,
     versionHref,
-    helpHref,
-    privacyHref,
-    legalHref,
-    sourceUrl,
-    sourceLicense,
-    issuesUrl,
-    links,
     signature = true,
     signatureHref = 'https://markussx.ch/eduksx',
     sticky = true,
     widthClassName = 'max-w-page-optimized',
     alignClassName = 'mx-auto',
     className,
+    ...linkProps
 }: AppFooterProps) {
     const [open, setOpen] = useState(false);
     const panelId = useId();
-    const items = footerLinks({ helpHref, privacyHref, legalHref, sourceUrl, sourceLicense, issuesUrl, links });
+    const items = footerLinks(linkProps);
     const versionText = `${FOOTER_LABELS.version} ${version}`;
 
     return (

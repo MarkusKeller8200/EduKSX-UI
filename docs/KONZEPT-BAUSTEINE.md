@@ -503,6 +503,12 @@ Wert, Anteil und Total). Werte stehen als Zahl daneben, nie nur Farbe; Zahlen im
 Zahl, Achse ab 0. Formen: einfache Balken, zwei Werte je Zeile (gekauft/zugewiesen), Verlauf als Linien, Anteile als
 Ring (Prozent ergeben genau 100). Kleine Verläufe im Cockpit: `TrendLine`.
 
+- **Grosse Beträge** (#278): Die y-Achse nimmt den Platz, den ihre Zahlen brauchen. Die Schrift bleibt auf dem Handy
+  gleich gross; passen nicht alle Bezeichnungen der x-Achse, steht nur jede zweite, dritte …
+- **Fehlende Werte** (`null`): Lücke in der Linie, «–» in der Tabelle, nie 0.
+- **Balken** aller Zeilen liegen im selben Raster: Gleiche Werte sind gleich lang. Lange Bezeichnungen brechen um oder
+  stehen mit `labelPosition="top"` über dem Balken.
+
 ### 2.43 Zeitleiste (#138) – `Timeline`
 
 Verlauf mit Datum (Versionen, Änderungen, Status einer Bestellung), **neueste oben**. Eintrag mit Datum (`<time>`,
@@ -865,7 +871,8 @@ Kennung `EDX-UI:rechteuebersicht`. Jedes Modul mit Anmeldung zeigt der angemelde
   die wirksamen Rechte. Ohne Rolle ein Satz. Danach die Grundrechte und, wo vorhanden, die Zugangsrolle.
 - **Nicht wirksame Rollen:** eigener Block mit Zustand («ruht», «abgelaufen», «noch nicht gültig»), Datum und Grund aus
   der festen Liste, ohne einzelne Rechte.
-- **Weitere Rollen (ausgegraut):** je Rolle «nicht zugewiesen» und die Stelle, die sie vergibt; darüber der Weg zur Rolle
+- **Weitere Rollen (ausgegraut):** je Rolle «nicht zugewiesen» und die Stelle, die sie vergibt, bei im Modul
+  vergebbaren Rollen (`in_module`, RU6, #267) zusätzlich «auch durch die Verwaltung dieses Moduls»; darüber der Weg zur Rolle
   und die Kontaktangabe der Stelle (nur `mailto:` und `https:`). Kein Name einer Person, keine Anzahl, kein Antrag (RU8).
 - **Nie nur Farbe:** Zustand immer als Symbol und Text; ausgegraut heisst `muted-foreground` und gestrichelter Rand, nie
   Transparenz (Kontrast AA bleibt). Ausgegraute Rollen sind Text, keine gesperrten Bedienelemente.

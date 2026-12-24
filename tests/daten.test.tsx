@@ -15,6 +15,7 @@ import {
     formatTimelineDate,
     GlossaryProvider,
     initials,
+    LineChart,
     matchesFilter,
     MeterBar,
     nextSort,
@@ -34,6 +35,7 @@ import {
     type DataRow,
     type TermEntry,
 } from '../src';
+import { lineSegments } from '../src/components/charts';
 import { expectAccessible } from './a11y';
 
 type P = DataRow & { name: string; rolle: string; pensum: number };
@@ -148,6 +150,21 @@ describe('Daten anzeigen aus dem INTRANET (#138)', () => {
         expect(screen.getByRole('table')).toHaveTextContent('Office450412');
         render(<DonutChart title="Zustand" data={[{ label: 'in Betrieb', value: 3 }, { label: 'defekt', value: 1 }]} />);
         expect(screen.getByRole('table', { name: 'Zustand' })).toHaveTextContent('75 %');
+    });
+
+    it('Diagramme (#278): fehlende Werte als «–», breite Achse, ein Raster für alle Balken', async () => {
+        const user = userEvent.setup();
+        expect(lineSegments([1, 2, null, 4, undefined, 6, 7])).toEqual([[0, 1], [3], [5, 6]]);
+        const { container, unmount } = render(<LineChart title="Kosten" labels={['Jan', 'Feb', 'Mär', 'Apr']} series={[{ label: 'Ist', values: [120000, 1250000, null] }]} />);
+        const achse = container.querySelector('svg text')!;
+        expect(Number(achse.getAttribute('x'))).toBeGreaterThan(50);
+        expect(container.querySelectorAll('circle')).toHaveLength(2);
+        await user.click(screen.getByRole('button', { name: 'Als Tabelle' }));
+        expect(screen.getAllByRole('cell').map((c) => c.textContent).slice(2)).toEqual(['–', '–']);
+        unmount();
+        const bar = render(<BarChart title="Budget" labelPosition="top" data={[{ label: 'Lehrmittel und Verbrauchsmaterial', value: 5 }, { label: 'IT', value: 120000 }]} />);
+        for (const li of bar.container.querySelectorAll('li')) expect(li).toHaveClass('grid-cols-subgrid');
+        expect(screen.getByText('Lehrmittel und Verbrauchsmaterial')).not.toHaveClass('truncate');
     });
 
     it('Zeitleiste: neueste oben, Datum TT.MM.JJJJ', () => {
