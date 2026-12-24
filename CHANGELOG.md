@@ -9,6 +9,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.14.0] – 2026-12-24
+
 ### Hinzugefügt
 
 - **Lokal im Docker testen (#269):** `docker-lokal.ps1` holt den Stand aus GitHub, baut das Abbild und erzeugt den
