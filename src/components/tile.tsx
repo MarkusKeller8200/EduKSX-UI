@@ -23,6 +23,7 @@ export type TileProps = {
 export function Tile({ title, icon, children, href, action, span = 1, className }: TileProps) {
     return (
         <article
+            data-edx="startseite"
             data-slot="tile"
             className={cn(
                 'relative flex min-h-36 flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-xs',
@@ -54,7 +55,7 @@ export function Tile({ title, icon, children, href, action, span = 1, className 
 /** Raster der Kacheln: auf dem Handy einspaltig, sonst so viele Spalten wie Platz (mind. 16 rem breit). */
 export function TileGrid({ children, label, className }: { children: ReactNode; label?: string; className?: string }) {
     return (
-        <section aria-label={label} className={cn('grid grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]', className)}>
+        <section data-edx="startseite" aria-label={label} className={cn('grid grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]', className)}>
             {children}
         </section>
     );
@@ -69,6 +70,7 @@ export type DockAction = { label: string; icon: ReactNode; href?: string; onClic
 export function Dock({ actions, label = 'Hauptaktionen', preview = false, className }: { actions: DockAction[]; label?: string; /** Nur Vorschau (Testseite): im Fluss statt fest unten, immer sichtbar */ preview?: boolean; className?: string }) {
     return (
         <nav
+            data-edx="startseite"
             data-slot="dock"
             aria-label={label}
             className={cn(

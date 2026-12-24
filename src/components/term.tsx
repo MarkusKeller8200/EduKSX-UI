@@ -195,7 +195,7 @@ function TermTrigger({ entries, href, children, className }: { entries: TermEntr
     const handlers = { onMouseEnter: show, onMouseLeave: hide, onFocus: show, onBlur: hide, onPointerDown: (e: PointerEvent) => (pointer.current = e.pointerType), onClick };
 
     return (
-        <span ref={anchor} data-slot="term">
+        <span data-edx="begriff" ref={anchor} data-slot="term">
             {single ? (
                 <a href={href(entries[0]!.id)} className={classes} aria-describedby={open ? cardId : undefined} data-term={entries[0]!.id} {...handlers}>
                     {children}

@@ -30,7 +30,7 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
-- **Zugehörigkeiten der Schule (#255, KONZEPT-BAUSTEINE §2.75):** Baustein `Memberships` in `@eduksx/ui/experimental`
+- **Zugehörigkeiten der Schule (#255, KONZEPT-BAUSTEINE §2.76):** Baustein `Memberships` in `@eduksx/ui/experimental`
   für das Portal von EduKSX-Ident: Vorschläge bestätigen oder ablehnen, Zugehörigkeiten entziehen, Übersicht der Personen
   mit Rollen. `EDX-UI:zugehoerigkeiten`
 - **Tabelle (#274):** `DataTable` mit Gruppen (`groupKeys`), einstellbaren Spaltenbreiten (`resizable`), Merken im Browser
@@ -54,6 +54,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   dieses Moduls». `EDX-UI:rechteuebersicht`
 - **`FieldRow` (#276):** Felder nebeneinander, bündig auch mit nur einem Hinweis. `EDX-UI:formularfelder`
 - **`ApiEndpoint` mit `level` (#273):** Stufe der Überschrift wählbar. `EDX-UI:muster-entwickler`
+- **Entwicklermodus (#281, DS39, KONZEPT-BAUSTEINE §2.75):** `DeveloperMode` und `developerModeCommands` in
+  `@eduksx/ui/experimental` zeigen in einem Modul die genutzten Bausteine beim Überfahren, als Rahmen oder als Liste;
+  Alt+Klick kopiert die Kennung. Nur in DEV und TEST mit dem Recht `system.develop`; die Anzeige wird erst beim
+  Einschalten geladen. `EDX-UI:entwicklermodus`
+- **Kennung im HTML (#280, DS39, KONZEPT-BAUSTEINE §6.9):** Jeder sichtbare Baustein trägt `data-edx="<seite>"`. Am
+  Aussehen ändert sich nichts; Momentaufnahmen von HTML in Modul-Tests können abweichen. «Verwendet in» erfasst dazu 30
+  weitere Dateien. `EDX-UI:allgemein`
 
 ## [0.14.0] – 2026-12-24
 

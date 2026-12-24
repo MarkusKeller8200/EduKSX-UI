@@ -96,7 +96,9 @@ Anschauung; alle Personen erfunden.
 2. Eintrag in `ENTRIES` (`site/src/registry.ts`), Gruppe `Bausteine`, Status (`entwicklung` → `beta` →
    `freigegeben`), Konzept und Issues; dazu die id an der passenden Stelle in `site/src/menue.ts` (Hauptmenü bzw.
    Untergruppe), sonst schlägt der Test der Menüstruktur fehl.
-3. `npm run check` – der Test zeichnet jede Seite und prüft die Überschrift.
+3. Kennung im HTML: `data-edx="<id>"` am äussersten Element und an jedem Teil mit `data-slot`, dazu die Zuordnung in
+   `scripts/verwendung.mjs` und der Name in `src/inspector-titel.ts` (#280; Test `tests/entwicklermodus.test.tsx`).
+4. `npm run check` – der Test zeichnet jede Seite und prüft die Überschrift.
 
 Neue Grundlagen (Tokens), Prüfseiten und Werkzeuge genauso, immer als Seite der App mit den Bausteinen von
 `@eduksx/ui` (keine eigenen HTML-Seiten, #97). Neue Hauptbereiche bekommen zusätzlich eine Kachel im Hauptmenü

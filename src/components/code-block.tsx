@@ -59,7 +59,7 @@ export function CodeBlock({
         }
     };
     return (
-        <figure data-slot="code-block" data-variant={variant} className={cn('overflow-hidden rounded-lg border border-border text-sm', consoleLike ? 'bg-console text-console-foreground' : 'bg-muted/40', className)}>
+        <figure data-edx="codeblock" data-slot="code-block" data-variant={variant} className={cn('overflow-hidden rounded-lg border border-border text-sm', consoleLike ? 'bg-console text-console-foreground' : 'bg-muted/40', className)}>
             <figcaption className={cn('flex items-center justify-between gap-2 border-b px-3 py-1.5 text-xs', consoleLike ? 'border-console-accent text-console-muted' : 'border-border bg-muted/60 text-muted-foreground')}>
                 <span className="truncate" translate="no">
                     {title ?? language ?? (consoleLike ? 'Konsole' : 'Code')}

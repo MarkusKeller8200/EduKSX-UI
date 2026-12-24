@@ -506,7 +506,7 @@ export function DataTable<T extends DataRow>({ caption, columns, rows, onRowsCha
     };
 
     return (
-        <div data-slot="data-table" data-empty={shown.length === 0 || undefined} className={cn('grid gap-3', className)}>
+        <div data-edx="tabellen" data-slot="data-table" data-empty={shown.length === 0 || undefined} className={cn('grid gap-3', className)}>
             <div className="flex flex-wrap items-center gap-2">
                 <label className="relative min-w-48 flex-1 sm:max-w-xs">
                     <span className="sr-only">In der Tabelle suchen</span>
@@ -694,7 +694,7 @@ export function DataTable<T extends DataRow>({ caption, columns, rows, onRowsCha
                     </thead>
                     <tbody>
                         {gefiltert.length === 0 && (
-                            <tr data-slot="table-empty">
+                            <tr data-edx="tabellen" data-slot="table-empty">
                                 <td colSpan={cols.length + (selectable ? 1 : 0)} className="p-6 text-center text-muted-foreground">
                                     Keine Zeilen für diese Suche oder Filter.
                                 </td>
@@ -706,7 +706,7 @@ export function DataTable<T extends DataRow>({ caption, columns, rows, onRowsCha
                                   const ab = gruppen.slice(0, i).reduce((n, x) => n + (zu.includes(x.key) ? 0 : x.rows.length), 0);
                                   return (
                                       <Fragment key={g.key}>
-                                          <tr data-slot="table-group" className="border-t border-border bg-muted">
+                                          <tr data-edx="tabellen" data-slot="table-group" className="border-t border-border bg-muted">
                                               <td colSpan={cols.length + (selectable ? 1 : 0)} role={editable ? 'gridcell' : undefined} className="h-9 px-2 text-left font-medium">
                                                   <button
                                                       type="button"

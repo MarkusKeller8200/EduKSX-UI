@@ -25,6 +25,7 @@ export function Item({ media, title, description, meta, actions, variant = 'outl
     const Root = 'li' as const;
     return (
         <Root
+            data-edx="eintrag"
             data-slot="item"
             data-variant={variant}
             className={cn(
@@ -57,7 +58,7 @@ export function Item({ media, title, description, meta, actions, variant = 'outl
 /** Liste von Einträgen mit Trennlinien; die Einträge darin ohne eigenen Rahmen. */
 export function ItemList({ children, label, className }: { children: ReactNode; label?: string; className?: string }) {
     return (
-        <ul data-slot="item-list" aria-label={label} className={cn('divide-y divide-border rounded-lg border border-border [&>li]:rounded-none [&>li]:border-0', className)}>
+        <ul data-edx="eintrag" data-slot="item-list" aria-label={label} className={cn('divide-y divide-border rounded-lg border border-border [&>li]:rounded-none [&>li]:border-0', className)}>
             {children}
         </ul>
     );
@@ -66,7 +67,7 @@ export function ItemList({ children, label, className }: { children: ReactNode; 
 /** Einzelne Einträge ohne Trennlinien (Abstand zwischen den Karten). */
 export function ItemGroup({ children, label, className }: { children: ReactNode; label?: string; className?: string }) {
     return (
-        <ul data-slot="item-group" aria-label={label} className={cn('grid gap-2', className)}>
+        <ul data-edx="eintrag" data-slot="item-group" aria-label={label} className={cn('grid gap-2', className)}>
             {children}
         </ul>
     );

@@ -48,7 +48,7 @@ export function ResponsibilityMatrix({ caption, roles, tasks, values, codes = DE
     };
     let letzteGruppe: string | undefined;
     return (
-        <div data-slot="responsibility-matrix" className={cn('grid gap-2', className)}>
+        <div data-edx="funktionendiagramm" data-slot="responsibility-matrix" className={cn('grid gap-2', className)}>
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Legende">
                 {codes.map((c) => (
                     <span key={c.code} className="inline-flex items-center gap-1">

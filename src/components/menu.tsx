@@ -78,6 +78,7 @@ function MenuList({ items, label, onClose, autoFocus, className, style, listRef 
             ref={ref}
             role="menu"
             aria-label={label}
+            data-edx="menue"
             data-slot="menu"
             onKeyDown={onKey}
             style={style}
@@ -163,7 +164,7 @@ export function DropdownMenu({ trigger, label, items, align = 'start', triggerCl
         },
     };
     return (
-        <span ref={rahmen} className="relative inline-flex" data-slot="dropdown-menu">
+        <span data-edx="menue" ref={rahmen} className="relative inline-flex" data-slot="dropdown-menu">
             {renderTrigger ? (
                 renderTrigger(props)
             ) : (
@@ -237,6 +238,7 @@ export function ContextMenu({ items, label, children, className }: ContextMenuPr
     }, [pos]);
     return (
         <div
+            data-edx="kontextmenue"
             ref={rahmen}
             data-slot="context-menu"
             className={className}
@@ -279,7 +281,7 @@ export type BreadcrumbsProps = {
 export function Breadcrumbs({ items, onMenu, label = 'Pfad', className }: BreadcrumbsProps) {
     const letzte = items.length - 1;
     return (
-        <nav aria-label={label} data-slot="breadcrumbs" className={className}>
+        <nav data-edx="menue" aria-label={label} data-slot="breadcrumbs" className={className}>
             <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
                 {items.map((it, i) => {
                     // Auf dem Handy nur erster und letzter Eintrag, dazwischen «…». Mittlere Einträge tragen kein
@@ -306,12 +308,12 @@ export function Breadcrumbs({ items, onMenu, label = 'Pfad', className }: Breadc
                         );
                     return (
                         <Fragment key={i}>
-                            <li data-slot="breadcrumb-item" className={mitte ? 'hidden items-center gap-1.5 sm:inline-flex' : 'inline-flex items-center gap-1.5'}>
+                            <li data-edx="menue" data-slot="breadcrumb-item" className={mitte ? 'hidden items-center gap-1.5 sm:inline-flex' : 'inline-flex items-center gap-1.5'}>
                                 {inhalt}
                                 {i < letzte && <ChevronRightSymbol className="size-3.5" />}
                             </li>
                             {i === 0 && letzte > 1 && (
-                                <li aria-hidden="true" data-slot="breadcrumb-ellipsis" className="inline-flex items-center gap-1.5 sm:hidden">
+                                <li aria-hidden="true" data-edx="menue" data-slot="breadcrumb-ellipsis" className="inline-flex items-center gap-1.5 sm:hidden">
                                     …<ChevronRightSymbol className="size-3.5" />
                                 </li>
                             )}
@@ -332,6 +334,7 @@ export function NavMenu({ groups, current, label = 'Navigation', className }: Na
     useAussenKlick(auf !== null, rahmen, () => setAuf(null));
     return (
         <nav
+            data-edx="menue"
             ref={rahmen}
             aria-label={label}
             data-slot="nav-menu"

@@ -27,17 +27,17 @@ export type StatCountProps = {
  */
 export function StatCount({ value, threshold = STAT_THRESHOLD_DEFAULT, className }: StatCountProps) {
     const base = cn('tabular-nums whitespace-nowrap', className);
-    if (typeof value === 'number') return <span className={base}>{format(value)}</span>;
+    if (typeof value === 'number') return <span data-edx="kleinzahl" className={base}>{format(value)}</span>;
     if (value.suppressed === 'small') {
         return (
-            <span className={base} title={`weniger als ${threshold}`}>
+            <span data-edx="kleinzahl" className={base} title={`weniger als ${threshold}`}>
                 <span aria-hidden="true">&lt; {threshold}</span>
                 <span className="sr-only">weniger als {threshold}</span>
             </span>
         );
     }
     return (
-        <span className={cn(base, 'text-muted-foreground')} title="ausgeblendet zum Schutz vor Rückrechnung">
+        <span data-edx="kleinzahl" className={cn(base, 'text-muted-foreground')} title="ausgeblendet zum Schutz vor Rückrechnung">
             <span aria-hidden="true">–</span>
             <span className="sr-only">ausgeblendet</span>
         </span>
@@ -49,7 +49,7 @@ export type StatCountLegendProps = { threshold?: number; className?: string };
 /** Pflicht-Legende unter einer Statistik mit Kleinzahlregel. */
 export function StatCountLegend({ threshold = STAT_THRESHOLD_DEFAULT, className }: StatCountLegendProps) {
     return (
-        <p className={cn('text-xs text-muted-foreground', className)}>
+        <p data-edx="kleinzahl" className={cn('text-xs text-muted-foreground', className)}>
             «&lt; {threshold}»: weniger als {threshold} Fälle. «–»: ausgeblendet, damit sich kleine Zahlen nicht zurückrechnen
             lassen. Zum Schutz der Personen.
         </p>

@@ -69,6 +69,7 @@ export function ModuleSwitcher({ modules, current, label = 'Module', loading = f
 
     return (
         <div
+            data-edx="module-switcher"
             ref={root}
             className="relative"
             onBlur={(e) => {

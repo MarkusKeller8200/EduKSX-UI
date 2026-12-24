@@ -27,7 +27,7 @@ export type ToggleGroupProps<T extends string> = {
 
 export function ToggleGroup<T extends string>({ options, value, onChange, label, iconOnly, tooltipSide = 'top', className }: ToggleGroupProps<T>) {
     return (
-        <div role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
+        <div data-edx="umschalter" role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {options.map((o) => {
                 const on = o.value === value;
                 return iconOnly && o.icon ? (
@@ -54,7 +54,7 @@ export type ToggleProps = {
 
 export function Toggle({ pressed, onPressedChange, children, icon, disabled, className }: ToggleProps) {
     return (
-        <Button variant="outline" aria-pressed={pressed} disabled={disabled} data-slot="toggle" className={className} onClick={() => onPressedChange(!pressed)}>
+        <Button data-edx="umschalter" variant="outline" aria-pressed={pressed} disabled={disabled} data-slot="toggle" className={className} onClick={() => onPressedChange(!pressed)}>
             {icon && <span aria-hidden="true" className="contents">{icon}</span>}
             {children}
         </Button>
@@ -76,7 +76,7 @@ export function Collapsible({ title, children, open: offenVon, defaultOpen = fal
     const open = offenVon ?? eigen;
     const id = useId();
     return (
-        <div data-slot="collapsible" data-state={open ? 'open' : 'closed'} className={cn('rounded-md border border-border', className)}>
+        <div data-edx="umschalter" data-slot="collapsible" data-state={open ? 'open' : 'closed'} className={cn('rounded-md border border-border', className)}>
             <button
                 type="button"
                 aria-expanded={open}

@@ -14,8 +14,15 @@ nachführen.
 - Nicht geprüft: `-LokaleModule` mit echtem Docker Desktop auf Windows; die Umleitung ist nur mit Chromium auf Linux
   nachgewiesen. Status: Offen, steht in der Testliste von #271.
 - #255 Bausteine für EduKSX-Ident: Etappe 1 (`Memberships`) per Kachel freigegeben und gebaut. Status: Im Test nach dem
-  Merge. Anträge mit zweiter Person, Überprüfung, Rollenzuordnung und Einladungen (§2.75). Status: Offen.
+  Merge. Anträge mit zweiter Person, Überprüfung, Rollenzuordnung und Einladungen (§2.76). Status: Offen.
 - #254 alten SSH-Weg entfernen: erst, wenn dev einige Tage ohne Rückweg gelaufen ist (seit 22.12.2026). Status: Offen.
+
+## Nachtrag 24.12.2026 – Entwicklermodus (#280, #281)
+
+- Kennung `data-edx` an allen Bausteinen, `DeveloperMode` in `@eduksx/ui/experimental`, Testseite
+  `EDX-UI:entwicklermodus` (KONZEPT-BAUSTEINE §2.75 und §6.9, Architektur DS39). Status: Im Test.
+- Nach dem Release je Modul ein Issue: Recht `system.develop`, Freigabe nur DEV und TEST, Einbau in App-Rahmen und Suche.
+  Status: Offen.
 
 ## Nachtrag 24.12.2026 – Issues im Test abgeschlossen
 

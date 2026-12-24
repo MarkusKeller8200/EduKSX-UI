@@ -147,6 +147,7 @@ function Role({ state, name, description, badge, children }: { state: 'assigned'
     const muted = state !== 'assigned';
     return (
         <li
+            data-edx="rechteuebersicht"
             data-slot="rights-overview-role"
             data-role-state={state}
             className={cn('grid content-start gap-2 rounded-lg border border-border bg-card p-4 text-sm', muted && 'border-dashed bg-transparent text-muted-foreground')}
@@ -191,7 +192,7 @@ export function RightsOverview({ data, identLoginHref, level = 2, labels, classN
     const accessRole = full ? data.access_role : null;
 
     return (
-        <div data-slot="rights-overview" className={cn('grid gap-6', className)}>
+        <div data-edx="rechteuebersicht" data-slot="rights-overview" className={cn('grid gap-6', className)}>
             <div className="grid gap-1">
                 <H className="text-lg font-semibold">{t.title}</H>
                 {full && data.organization && (

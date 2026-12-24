@@ -43,9 +43,9 @@ function show(value: unknown): string {
 
 /** Ansicht «Verlauf» – gleich in allen Modulen (KONZEPT-DESIGN 4, DB A7). */
 export function HistoryList({ entries, fieldLabels = {}, timeZone }: HistoryListProps) {
-    if (entries.length === 0) return <p className="text-sm text-muted-foreground">Noch keine Änderungen.</p>;
+    if (entries.length === 0) return <p data-edx="history-list" className="text-sm text-muted-foreground">Noch keine Änderungen.</p>;
     return (
-        <ol className="space-y-3">
+        <ol data-edx="history-list" className="space-y-3">
             {entries.map((e) => (
                 <li key={e.event_id} className="rounded-md border border-border p-3">
                     <p className="text-sm">

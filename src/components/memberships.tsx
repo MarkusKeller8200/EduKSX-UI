@@ -11,7 +11,7 @@ import { day, validity } from './rights-overview';
 import { CheckSymbol, ClockSymbol, MinusSymbol } from './symbols';
 
 /*
- * Baustein «Zugehörigkeiten und Übersicht der Organisation» für das Portal von EduKSX-Ident (KONZEPT-BAUSTEINE 2.75,
+ * Baustein «Zugehörigkeiten und Übersicht der Organisation» für das Portal von EduKSX-Ident (KONZEPT-BAUSTEINE 2.76,
  * #255; EduKSX-Architektur KONZEPT-IDENT §3b, Etappe 1: VS7, VS9, VS10).
  * - Der Baustein entscheidet nichts. Mögliche Schritte stehen in den Daten (`actions`); Ident prüft jeden Schritt selbst.
  *   Zusätzlich bietet er nie Schritte an der eigenen Person an.
@@ -341,7 +341,7 @@ export function Memberships({ data, loadProblem, onRetry, onAction, result, onDi
     const mail = (email: string | null): [string, ReactNode][] => (email ? [[t.email, <span key="m" translate="no">{email}</span>]] : []);
 
     return (
-        <div data-slot="memberships" className={cn('grid gap-6', className)}>
+        <div data-edx="zugehoerigkeiten" data-slot="memberships" className={cn('grid gap-6', className)}>
             <div className="grid gap-1">
                 <H className="text-lg font-semibold">{t.title}</H>
                 {shown && (
@@ -398,7 +398,7 @@ export function Memberships({ data, loadProblem, onRetry, onAction, result, onDi
                     ) : (
                         <ul className="grid gap-3">
                             {shown.proposals.map((p) => (
-                                <li key={p.id} data-slot="memberships-proposal" className={card}>
+                                <li key={p.id} data-edx="zugehoerigkeiten" data-slot="memberships-proposal" className={card}>
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <HPerson className="min-w-0 break-words font-semibold" translate="no">
                                             {p.name}
@@ -442,7 +442,7 @@ export function Memberships({ data, loadProblem, onRetry, onAction, result, onDi
                     ) : (
                         <ul className="grid gap-3">
                             {shown.members.map((m) => (
-                                <li key={m.id} data-slot="memberships-member" className={card}>
+                                <li key={m.id} data-edx="zugehoerigkeiten" data-slot="memberships-member" className={card}>
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div className="flex min-w-0 flex-wrap items-center gap-2">
                                             <HPerson className="min-w-0 break-words font-semibold" translate="no">

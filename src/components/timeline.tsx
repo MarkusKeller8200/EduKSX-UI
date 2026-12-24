@@ -35,7 +35,7 @@ export function formatTimelineDate(iso: string): string {
 export function Timeline({ entries, label, sort = true, className }: { entries: TimelineEntry[]; label?: string; sort?: boolean; className?: string }) {
     const list = sort ? sortTimeline(entries) : entries;
     return (
-        <ol data-slot="timeline" aria-label={label} className={cn('relative ml-1.5 grid gap-5 border-l border-border pl-5', className)}>
+        <ol data-edx="zeitleiste" data-slot="timeline" aria-label={label} className={cn('relative ml-1.5 grid gap-5 border-l border-border pl-5', className)}>
             {list.map((e) => {
                 const tone = e.tone ?? 'default';
                 return (

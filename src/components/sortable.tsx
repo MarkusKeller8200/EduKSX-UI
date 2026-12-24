@@ -48,10 +48,10 @@ export function SortableList({ items, onReorder, label, className }: SortableLis
     };
     return (
         <>
-            <p id={anleitung} className="sr-only">
+            <p data-edx="drag-drop" id={anleitung} className="sr-only">
                 Leertaste hebt den Eintrag an, Pfeiltasten verschieben, Leertaste legt ab, Esc bricht ab.
             </p>
-            <ul ref={liste} aria-label={label} data-slot="sortable-list" className={cn('grid gap-1.5', className)}>
+            <ul data-edx="drag-drop" ref={liste} aria-label={label} data-slot="sortable-list" className={cn('grid gap-1.5', className)}>
                 {items.map((it, i) => {
                     const oben = gehoben?.id === it.id;
                     return (
@@ -113,7 +113,7 @@ export function SortableList({ items, onReorder, label, className }: SortableLis
                     );
                 })}
             </ul>
-            <p className="sr-only" aria-live="assertive">
+            <p data-edx="drag-drop" className="sr-only" aria-live="assertive">
                 {ansage}
             </p>
         </>
@@ -142,7 +142,7 @@ export function AssignBoard({ columns, items, onMove, label, className }: Assign
         setAnsage(`${name(it)} nach «${spalte.title}» verschoben`);
     };
     return (
-        <section aria-label={label} data-slot="assign-board" className={cn('grid gap-3 sm:grid-flow-col sm:auto-cols-fr', className)}>
+        <section data-edx="drag-drop" aria-label={label} data-slot="assign-board" className={cn('grid gap-3 sm:grid-flow-col sm:auto-cols-fr', className)}>
             {columns.map((c) => {
                 const karten = items.filter((i) => i.column === c.id);
                 return (

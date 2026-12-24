@@ -79,7 +79,7 @@ export function FolderTree({ label, folders, selected, onSelect, defaultExpanded
         }
     };
     return (
-        <ul ref={rahmen} role="tree" aria-label={label} data-slot="folder-tree" className={cn('grid gap-0.5 text-sm', className)}>
+        <ul data-edx="ablage" ref={rahmen} role="tree" aria-label={label} data-slot="folder-tree" className={cn('grid gap-0.5 text-sm', className)}>
             {liste.map((f) => {
                 const kinder = Boolean(f.node.children?.length);
                 const auf = offen.has(f.node.id);
@@ -165,12 +165,12 @@ export type FileListProps = {
 export function FileList({ caption, files, onOpen, actions, empty, className }: FileListProps) {
     if (files.length === 0)
         return (
-            <div data-slot="file-list" className={cn('rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground', className)}>
+            <div data-edx="ablage" data-slot="file-list" className={cn('rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground', className)}>
                 {empty ?? 'Dieser Ordner ist leer.'}
             </div>
         );
     return (
-        <div data-slot="file-list" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
+        <div data-edx="ablage" data-slot="file-list" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
             <table className="w-full text-sm">
                 <caption className="sr-only">{caption}</caption>
                 <thead className="bg-muted text-left text-xs text-muted-foreground">

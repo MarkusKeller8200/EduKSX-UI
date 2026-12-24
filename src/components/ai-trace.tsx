@@ -23,12 +23,12 @@ export type SourceListProps = { sources: AiSource[]; /** Präfix der Anker, dami
 export function SourceList({ sources, idPrefix, className }: SourceListProps) {
     if (!sources.length)
         return (
-            <p data-slot="source-list" className={cn('text-xs text-muted-foreground', className)}>
+            <p data-edx="ki-nachvollziehbarkeit" data-slot="source-list" className={cn('text-xs text-muted-foreground', className)}>
                 Ohne Quelle: Die Antwort stützt sich auf kein Dokument. Bitte selbst prüfen.
             </p>
         );
     return (
-        <section data-slot="source-list" aria-label="Quellen" className={cn('rounded-lg border border-border bg-muted/40 p-3', className)}>
+        <section data-edx="ki-nachvollziehbarkeit" data-slot="source-list" aria-label="Quellen" className={cn('rounded-lg border border-border bg-muted/40 p-3', className)}>
             <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quellen</h4>
             <ol className="grid gap-2 text-sm">
                 {sources.map((s, i) => (
@@ -60,7 +60,7 @@ export function SourceList({ sources, idPrefix, className }: SourceListProps) {
 /** Verweis im Text: [n] springt zur Quelle n (Fokus auf den Eintrag). */
 export function Citation({ n, idPrefix, title }: { n: number; idPrefix: string; title?: string }) {
     return (
-        <sup>
+        <sup data-edx="ki-nachvollziehbarkeit">
             <a
                 href={`#${idPrefix}-${n}`}
                 aria-label={`Quelle ${n}${title ? `: ${title}` : ''}`}
@@ -116,7 +116,7 @@ export function AiTrace({ steps, defaultOpen = false, className }: { steps: AiTr
     const total = steps.reduce((s, x) => s + (x.durationMs ?? 0), 0);
     const fehler = steps.filter((s) => s.status === 'fehler').length;
     return (
-        <div data-slot="ai-trace" className={cn('rounded-lg border border-border bg-card', className)}>
+        <div data-edx="ki-nachvollziehbarkeit" data-slot="ai-trace" className={cn('rounded-lg border border-border bg-card', className)}>
             <button type="button" aria-expanded={offen} aria-controls={id} onClick={() => setOffen(!offen)} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
                 <ChevronDownSymbol className={cn('size-4 transition-transform motion-reduce:transition-none', !offen && '-rotate-90')} />
                 <span className="font-medium">Ablauf anzeigen</span>
@@ -242,7 +242,7 @@ export function AiDiff({ before, after, title, onAccept, onReject, className }: 
             </del>
         );
     return (
-        <section data-slot="ai-diff" className={cn('rounded-lg border border-border bg-card', className)} aria-label={typeof title === 'string' ? title : 'Änderungen der KI'}>
+        <section data-edx="ki-nachvollziehbarkeit" data-slot="ai-diff" className={cn('rounded-lg border border-border bg-card', className)} aria-label={typeof title === 'string' ? title : 'Änderungen der KI'}>
             <header className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
                 <SparklesSymbol className="size-4 text-primary" />
                 <h4 className="mr-auto text-sm font-semibold">{title}</h4>

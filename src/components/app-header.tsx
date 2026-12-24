@@ -82,7 +82,7 @@ export function AppHeader({
 
     return (
         <>
-            <header ref={kopf} data-slot="app-header" className={cn('border-b border-border bg-background text-foreground', sticky && 'sticky top-0 z-(--layer-header) print:static', className)}>
+            <header ref={kopf} data-edx="app-header" data-slot="app-header" className={cn('border-b border-border bg-background text-foreground', sticky && 'sticky top-0 z-(--layer-header) print:static', className)}>
                 <div className={cn(inhalt, 'gap-y-2 py-2', handy ? 'gap-x-2 desk:flex-wrap desk:gap-x-4' : 'flex-wrap gap-x-4')}>
                     {mobileMenu !== undefined && (
                         <span className="-ml-2 shrink-0 desk:hidden">
@@ -106,7 +106,7 @@ export function AppHeader({
                     </div>
                 </div>
                 {secondRow !== undefined && (
-                    <div data-slot="app-header-second-row" className={cn(inhalt, 'pb-2')}>
+                    <div data-edx="app-header" data-slot="app-header-second-row" className={cn(inhalt, 'pb-2')}>
                         {secondRow}
                     </div>
                 )}

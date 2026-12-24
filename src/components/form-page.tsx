@@ -35,6 +35,7 @@ export function ErrorSummary({ errors, title, autoFocus = true, attempt = 0, cla
     const text = title ?? (anzahl === 1 ? 'Bitte 1 Angabe korrigieren' : `Bitte ${anzahl} Angaben korrigieren`);
     return (
         <div
+            data-edx="muster-formular"
             ref={ref}
             tabIndex={-1}
             role="alert"
@@ -87,6 +88,7 @@ export type FormActionsProps = {
 export function FormActions({ dirty = false, saving = false, saveLabel = 'Speichern', cancelLabel = 'Abbrechen', onSave, onCancel, sticky = false, extra, className }: FormActionsProps) {
     return (
         <div
+            data-edx="muster-formular"
             data-slot="form-actions"
             data-dirty={dirty || undefined}
             className={cn(

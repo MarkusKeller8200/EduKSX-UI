@@ -9,6 +9,7 @@ import { AppearanceButton, useAppearance } from '../../src/components/appearance
 import { Button, IconButton, TOGGLE_GROUP_CLASSES } from '../../src/components/button';
 import { ColorSchemeToggle, type ColorScheme } from '../../src/components/color-scheme-toggle';
 import { APPEARANCE_COMMAND, CommandPaletteButton, type CommandItem } from '../../src/components/command-palette';
+import { DeveloperMode, developerModeCommands } from '../../src/components/developer-mode';
 import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
 import { FullscreenButton, ViewAlignToggle, ViewWidthToggle, useViewAlign, viewAlignClass, type ViewWidth } from '../../src/components/view-width-toggle';
 import { cn } from '../../src/lib/cn';
@@ -88,6 +89,8 @@ function useTestseiteBefehle(): CommandItem[] {
                 onSelect: () => setSetting('theme', t.key as Theme),
             })),
             APPEARANCE_COMMAND,
+            // Testseite ohne Personendaten und ohne Anmeldung: Entwicklermodus immer freigegeben (#281)
+            ...developerModeCommands(true),
             { id: 'start', group: 'Seiten', label: 'Hauptmenü', suggested: true, onSelect: () => (window.location.hash = '/uebersicht') },
         ],
         [],
@@ -141,6 +144,7 @@ function Kopf() {
         <div ref={ref} data-print="hide" data-slot="testseite-kopf" className="sticky top-0 z-(--layer-header)">
             <AppHeader product="UI" homeUrl="#/uebersicht">
                 <CommandPaletteButton items={befehle} />
+                <DeveloperMode allowed />
                 <div className="hidden items-center gap-2 desk:inline-flex">
                     <ViewWidthToggle
                         // In der Geräte-Vorschau ist keine Desktop-Ansicht gewählt.

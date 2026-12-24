@@ -50,7 +50,7 @@ export function BrandWordmark({ brand = 'education', suffix, className }: BrandW
     ];
     const name = segments.map((s) => s.text).join('');
     return (
-        <span role="img" aria-label={name} translate="no" data-wortmarke="" className={cn('font-semibold whitespace-nowrap', className)}>
+        <span data-edx="brand-wordmark" role="img" aria-label={name} translate="no" data-wortmarke="" className={cn('font-semibold whitespace-nowrap', className)}>
             {segments.map((s, i) => (
                 <span key={i} aria-hidden="true" data-tone={s.tone} data-text={s.text} className={cn('before:content-[attr(data-text)]', COLOR[s.tone])} />
             ))}

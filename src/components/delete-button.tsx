@@ -31,9 +31,9 @@ export function DeleteButton({ itemName, itemKind, consequence = 'Das lässt sic
     return (
         <>
             {iconOnly ? (
-                <IconButton label={name} icon={<TrashSymbol />} variant="ghost" size={size === 'sm' ? 'icon-sm' : 'icon'} onClick={() => setOffen(true)} disabled={disabled} className={className} />
+                <IconButton data-edx="loeschen" label={name} icon={<TrashSymbol />} variant="ghost" size={size === 'sm' ? 'icon-sm' : 'icon'} onClick={() => setOffen(true)} disabled={disabled} className={className} />
             ) : (
-                <Button variant="outline" size={size} icon={<TrashSymbol />} onClick={() => setOffen(true)} disabled={disabled} className={className} data-slot="delete-button">
+                <Button data-edx="loeschen" variant="outline" size={size} icon={<TrashSymbol />} onClick={() => setOffen(true)} disabled={disabled} className={className} data-slot="delete-button">
                     Löschen
                 </Button>
             )}

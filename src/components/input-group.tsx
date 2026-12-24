@@ -34,7 +34,7 @@ export function InputGroup({ prefix, suffix, action, groupClassName, className, 
     const zusatzId = id ? `${id}-zusatz` : undefined;
     const beschrieben = [p['aria-describedby'], typeof suffix === 'string' || typeof prefix === 'string' ? zusatzId : undefined].filter(Boolean).join(' ') || undefined;
     return (
-        <div data-slot="input-group" className={cn(RAHMEN, groupClassName)}>
+        <div data-edx="eingabegruppe" data-slot="input-group" className={cn(RAHMEN, groupClassName)}>
             {prefix && (
                 <span className={cn(ZUSATZ, 'pr-0')} aria-hidden={typeof prefix !== 'string' || undefined}>
                     {prefix}
@@ -122,7 +122,7 @@ export function CopyField({ value, label = 'Kopieren', ...rest }: Omit<InputGrou
                     />
                 }
             />
-            <span className="sr-only" aria-live="polite">
+            <span data-edx="eingabegruppe" className="sr-only" aria-live="polite">
                 {kopiert ? 'In die Zwischenablage kopiert' : ''}
             </span>
         </>

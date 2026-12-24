@@ -5,6 +5,10 @@
 > #268, #273, #276), GUI-Tester im Docker (#271), Zugehörigkeiten für Ident (#255, Etappe 1). Status: Im Test nach dem
 > Merge. Offen: #254.
 >
+> Stand 24.12.2026: Entwicklermodus (#280, #281, KONZEPT-BAUSTEINE §2.75, Architektur DS39): Kennung `data-edx` an allen
+> Bausteinen, Anzeige `DeveloperMode` in `@eduksx/ui/experimental`, Testseite `EDX-UI:entwicklermodus`. Status: Im Test.
+> Übernahme in den Modulen nach dem Release. Status: Offen.
+>
 > Stand 23.12.2026 (abends): Rollen im Modul vergeben (#264, KONZEPT-BAUSTEINE §2.74, Architektur RO30) als
 > `RoleAssignments` in `@eduksx/ui/experimental`, Testseite `EDX-UI:rollenvergabe`; Rechteübersicht um «im Modul vergeben»
 > und «im Modul ausgesetzt» ergänzt. Status: Erledigt. Daten aus EduKSX-Core #509. Status: Offen.

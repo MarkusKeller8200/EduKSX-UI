@@ -166,7 +166,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
     const describedBy = [p['aria-describedby'], fehler ? fehlerId : undefined].filter(Boolean).join(' ') || undefined;
 
     return (
-        <div ref={rahmen} className={cn('relative grid gap-1.5', className)} data-slot="date-picker">
+        <div data-edx="datumsauswahl" ref={rahmen} className={cn('relative grid gap-1.5', className)} data-slot="date-picker">
             <div className="flex gap-1">
                 <input
                     {...p}
@@ -184,7 +184,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
                     onKeyDown={(e) => e.key === 'Enter' && uebernehmen()}
                     className={cn(FIELD_CONTROL_CLASSES, 'h-9 max-w-40 px-3 py-1 font-mono tabular-nums')}
                 />
-                <span data-slot="date-picker-button">
+                <span data-edx="datumsauswahl" data-slot="date-picker-button">
                     <IconButton
                         label="Kalender öffnen"
                         icon={<CalendarSymbol />}

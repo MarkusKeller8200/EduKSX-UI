@@ -37,7 +37,7 @@ export function sharePercents(values: number[]): number[] {
 function ChartFrame({ title, table, children, className }: { title: ReactNode; table: ReactNode; children: ReactNode; className?: string }) {
     const [asTable, setAsTable] = useState(false);
     return (
-        <figure data-slot="chart" className={cn('grid gap-3', className)}>
+        <figure data-edx="diagramme" data-slot="chart" className={cn('grid gap-3', className)}>
             <figcaption className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-foreground">{title}</span>
                 <Button variant="ghost" size="sm" aria-pressed={asTable} onClick={() => setAsTable((t) => !t)}>
@@ -230,7 +230,7 @@ export function DonutChart({ title, data, unit = '', className }: { title: strin
     const r = 15.915;
     let offset = 25;
     return (
-        <figure data-slot="chart" className={cn('grid gap-3', className)}>
+        <figure data-edx="diagramme" data-slot="chart" className={cn('grid gap-3', className)}>
             <figcaption className="text-sm font-semibold text-foreground">{title}</figcaption>
             <div className="flex flex-wrap items-center gap-6">
                 <svg viewBox="0 0 42 42" className="size-36 shrink-0" aria-hidden="true">

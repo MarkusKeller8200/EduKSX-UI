@@ -52,7 +52,7 @@ export function Tabs({ label, tabs, value, defaultValue, onValueChange, classNam
         refs.current[next]?.focus();
     };
     return (
-        <div className={cn('space-y-6', className)} data-slot="tabs">
+        <div data-edx="reiter" className={cn('space-y-6', className)} data-slot="tabs">
             <div role="tablist" aria-label={label} className="flex flex-wrap gap-1 border-b border-border">
                 {tabs.map((t, i) => {
                     const on = t.id === active;

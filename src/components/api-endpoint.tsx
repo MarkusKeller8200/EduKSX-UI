@@ -49,7 +49,7 @@ export function ApiEndpoint({ method, path, summary, description, parameters = [
     const H = `h${level}` as 'h4';
     const mehr = Boolean(description || parameters.length || request || response || permission);
     return (
-        <article data-slot="api-endpoint" data-method={method} className={cn('rounded-lg border border-border bg-card', className)}>
+        <article data-edx="muster-entwickler" data-slot="api-endpoint" data-method={method} className={cn('rounded-lg border border-border bg-card', className)}>
             <H className="m-0">
                 <button
                     type="button"

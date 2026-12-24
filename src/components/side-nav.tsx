@@ -270,7 +270,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
 
     if (iconOnly) {
         return (
-            <nav aria-label={label} data-slot="side-nav" data-variant={variant} data-icon-only="" className={cn('w-full text-sidebar-foreground', className)}>
+            <nav data-edx="menue" aria-label={label} data-slot="side-nav" data-variant={variant} data-icon-only="" className={cn('w-full text-sidebar-foreground', className)}>
                 <ul className="grid gap-1 p-1">
                     {groups.flatMap((g) => (g.items?.length ? flach(g.items, g.icon) : [{ id: g.id, label: g.label, href: g.href, icon: g.icon } as NavLink])).map((l) => {
                         const g = groups.find((x) => x.id === l.id || (x.items && flach(x.items).some((i) => i.id === l.id)));
@@ -286,9 +286,9 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
     }
 
     return (
-        <nav aria-label={label} data-slot="side-nav" data-variant={variant} className={cn('w-full text-sidebar-foreground', !rahmen && 'rounded-lg bg-sidebar p-2', className)}>
+        <nav data-edx="menue" aria-label={label} data-slot="side-nav" data-variant={variant} className={cn('w-full text-sidebar-foreground', !rahmen && 'rounded-lg bg-sidebar p-2', className)}>
             {zeigeSteuerung && (
-                <div data-slot="side-nav-controls" className="sticky top-0 z-(--layer-raised) flex items-center gap-1 bg-sidebar px-1 pb-1">
+                <div data-edx="menue" data-slot="side-nav-controls" className="sticky top-0 z-(--layer-raised) flex items-center gap-1 bg-sidebar px-1 pb-1">
                     <IconButton
                         label={steuerTitel}
                         icon={zuklappen ? <ChevronsDownUpSymbol /> : <ChevronsUpDownSymbol />}
@@ -325,7 +325,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                                     {symbol}
                                     <span className="flex-1 truncate">{g.label}</span>
                                     {!auf && mitAktuell && (
-                                        <span data-slot="side-nav-dot" className="inline-flex shrink-0 items-center">
+                                        <span data-edx="menue" data-slot="side-nav-dot" className="inline-flex shrink-0 items-center">
                                             <span aria-hidden="true" className="size-2 rounded-full bg-(--nav-symbol) [:root[data-kontrast=an]_&]:bg-sidebar-foreground" />
                                             <span className="sr-only">(enthält die aktuelle Seite)</span>
                                         </span>
@@ -467,7 +467,7 @@ export function SideNavHeader({ brand, mark, organization, homeHref = '/', aside
     const eingeklappt = rahmen ? rahmen.collapsed && !rahmen.sheet : false;
     if (eingeklappt)
         return (
-            <div data-slot="side-nav-header" className={cn('flex justify-center p-2', className)}>
+            <div data-edx="menue" data-slot="side-nav-header" className={cn('flex justify-center p-2', className)}>
                 {mark && (
                     <a href={homeHref} aria-label="Zur Startseite" className={cn('rounded-md', ZIEL)}>
                         {mark}
@@ -476,7 +476,7 @@ export function SideNavHeader({ brand, mark, organization, homeHref = '/', aside
             </div>
         );
     return (
-        <div data-slot="side-nav-header" className={cn('grid gap-1 px-3 pt-3 pb-2', className)}>
+        <div data-edx="menue" data-slot="side-nav-header" className={cn('grid gap-1 px-3 pt-3 pb-2', className)}>
             <a href={homeHref} title="Zur Startseite" className={cn('block rounded-md p-1', ZIEL)}>
                 {brand}
                 <span className="sr-only"> – zur Startseite</span>
@@ -513,6 +513,7 @@ export function SideNavVersion({ version, build, stage, stageTitle, note, href, 
     if (rahmen && rahmen.collapsed && !rahmen.sheet) return null;
     return (
         <a
+            data-edx="menue"
             href={href}
             data-slot="side-nav-version"
             title="Versionen und Änderungen"
@@ -553,7 +554,7 @@ export function SideNavLanguage({ languages, value, onChange, label = 'Sprache',
     if (rahmen && rahmen.collapsed && !rahmen.sheet) return null;
     const gewaehlt = languages.find((l) => l.code === value);
     return (
-        <label data-slot="side-nav-language" className={cn('relative flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-sidebar-accent has-focus-visible:outline-2 has-focus-visible:outline-ring', className)}>
+        <label data-edx="menue" data-slot="side-nav-language" className={cn('relative flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-sidebar-accent has-focus-visible:outline-2 has-focus-visible:outline-ring', className)}>
             {gewaehlt?.flag && (
                 <span aria-hidden="true" className="inline-flex shrink-0">
                     {gewaehlt.flag}
@@ -593,7 +594,7 @@ export function SideNavUser({ name, detail, initials, items, className }: SideNa
         </span>
     );
     return (
-        <div data-slot="side-nav-user" className={cn('[&_[data-slot=dropdown-menu]]:w-full [&_[data-slot=dropdown-menu]>div]:top-auto [&_[data-slot=dropdown-menu]>div]:bottom-full [&_[data-slot=dropdown-menu]>div]:mb-1', className)}>
+        <div data-edx="menue" data-slot="side-nav-user" className={cn('[&_[data-slot=dropdown-menu]]:w-full [&_[data-slot=dropdown-menu]>div]:top-auto [&_[data-slot=dropdown-menu]>div]:bottom-full [&_[data-slot=dropdown-menu]>div]:mb-1', className)}>
             <DropdownMenu
                 trigger={null}
                 label={`Menü für ${name}`}
@@ -654,7 +655,7 @@ export function SidebarTrigger({ className }: { className?: string }) {
     const r = useSidebar();
     if (!r) return null;
     const auf = r.sheet ? r.openSheet : !r.collapsed;
-    return <IconButton label={r.sheet ? 'Menü öffnen' : auf ? 'Menü einklappen' : 'Menü ausklappen'} icon={<PanelLeftSymbol />} size="icon-sm" aria-expanded={auf} onClick={r.toggle} className={className} />;
+    return <IconButton data-edx="menue" label={r.sheet ? 'Menü öffnen' : auf ? 'Menü einklappen' : 'Menü ausklappen'} icon={<PanelLeftSymbol />} size="icon-sm" aria-expanded={auf} onClick={r.toggle} className={className} />;
 }
 
 /** Wischen auf dem Handy: von links nach rechts öffnet, von rechts nach links schliesst. */
@@ -770,7 +771,7 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
     const inhalt = (
         <div className="flex h-full min-h-0 flex-col">
             {header && <div className="shrink-0">{header}</div>}
-            <div ref={navRef} data-slot="sidebar-nav" className="min-h-0 flex-1 overflow-y-auto px-2 py-1">
+            <div ref={navRef} data-edx="menue" data-slot="sidebar-nav" className="min-h-0 flex-1 overflow-y-auto px-2 py-1">
                 {nav}
             </div>
             {footer && <div className="grid shrink-0 gap-1 border-t border-sidebar-border p-2">{footer}</div>}
@@ -781,9 +782,9 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
 
     return (
         <SidebarContext.Provider value={ctx}>
-            <div data-slot="sidebar-layout" data-mode={sheet ? 'sheet' : collapsed ? 'icons' : 'docked'} className={cn('flex min-h-0 w-full', className)}>
+            <div data-edx="menue" data-slot="sidebar-layout" data-mode={sheet ? 'sheet' : collapsed ? 'icons' : 'docked'} className={cn('flex min-h-0 w-full', className)}>
                 {!sheet && (
-                    <aside data-slot="sidebar" aria-label="Seitenleiste" style={{ width: breitePx, height, top }} className="sticky top-0 flex shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
+                    <aside data-edx="menue" data-slot="sidebar" aria-label="Seitenleiste" style={{ width: breitePx, height, top }} className="sticky top-0 flex shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
                         {inhalt}
                         {!collapsed && <Splitter breite={breite} onChange={breiteSetzen} />}
                     </aside>
@@ -795,7 +796,7 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
                 )}
                 <div className="flex min-w-0 flex-1 flex-col">
                     {/* Breadcrumbs bleiben immer stehen (§2.17): die Leiste klebt unter der Kopfzeile, scrollt nie mit. */}
-                    <div data-slot="sidebar-topbar" role="region" aria-label="Kopfleiste" style={{ top }} className="sticky z-(--layer-raised) flex items-center gap-2 border-b border-border bg-background px-2 py-1.5 print:static">
+                    <div data-edx="menue" data-slot="sidebar-topbar" role="region" aria-label="Kopfleiste" style={{ top }} className="sticky z-(--layer-raised) flex items-center gap-2 border-b border-border bg-background px-2 py-1.5 print:static">
                         <SidebarTrigger />
                         <div className="min-w-0 flex-1">{topbar}</div>
                     </div>

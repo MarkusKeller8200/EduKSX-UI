@@ -55,7 +55,7 @@ export function TargetActual({ label, target, actual, unit, hours = false, decim
 
     if (compact)
         return (
-            <span data-slot="target-actual" data-tone={ton} className={cn('inline-flex flex-wrap items-baseline gap-x-2 text-sm tabular-nums', className)}>
+            <span data-edx="soll-ist" data-slot="target-actual" data-tone={ton} className={cn('inline-flex flex-wrap items-baseline gap-x-2 text-sm tabular-nums', className)}>
                 <span className="sr-only">{label}: </span>
                 <span>
                     {fmt(actual)} / {fmt(target)} {unit}
@@ -69,7 +69,7 @@ export function TargetActual({ label, target, actual, unit, hours = false, decim
         );
 
     return (
-        <div data-slot="target-actual" data-tone={ton} className={cn('grid gap-2 rounded-lg border border-border bg-card p-3', className)}>
+        <div data-edx="soll-ist" data-slot="target-actual" data-tone={ton} className={cn('grid gap-2 rounded-lg border border-border bg-card p-3', className)}>
             <div className="text-sm font-medium">{label}</div>
             <dl className="grid grid-cols-3 gap-2 tabular-nums">
                 <div>

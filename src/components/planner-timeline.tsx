@@ -99,7 +99,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
     };
 
     return (
-        <section data-slot="planner-timeline" className={cn('space-y-3', className)} aria-label={typeof caption === 'string' ? caption : 'Zeitstrahl'}>
+        <section data-edx="zeitstrahl" data-slot="planner-timeline" className={cn('space-y-3', className)} aria-label={typeof caption === 'string' ? caption : 'Zeitstrahl'}>
             <div className="flex flex-wrap items-center gap-3">
                 <h3 className="mr-auto text-base font-semibold">{caption}</h3>
                 <ToggleGroup
@@ -183,7 +183,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                                 }),
                             )}
                         </svg>
-                        {jetzt >= 0 && jetzt < n && <div aria-hidden="true" data-slot="now-line" className="absolute inset-y-0 z-(--layer-raised) border-l-2 border-destructive" style={{ left: `${((jetzt + 0.5) / n) * 100}%` }} />}
+                        {jetzt >= 0 && jetzt < n && <div aria-hidden="true" data-edx="zeitstrahl" data-slot="now-line" className="absolute inset-y-0 z-(--layer-raised) border-l-2 border-destructive" style={{ left: `${((jetzt + 0.5) / n) * 100}%` }} />}
                         {/* Balken */}
                         <ul aria-label="Aufgaben und Meilensteine">
                             {zeilen.flatMap((z) =>
@@ -207,6 +207,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                                                 aria-label={name(i)}
                                                 title={name(i)}
                                                 onClick={() => onItemSelect?.(i)}
+                                                data-edx="zeitstrahl"
                                                 data-slot="timeline-item"
                                                 className={cn('relative block h-6 w-full cursor-pointer overflow-hidden rounded-md border text-left text-xs focus-visible:outline-2 focus-visible:outline-ring', c.badge, warn && 'border-2 border-dashed border-warning')}
                                             >
@@ -288,7 +289,7 @@ export type ResourcePlanProps = {
 export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect, caption, className }: ResourcePlanProps) {
     const tage = eachDay(from, addDays(from, days - 1));
     return (
-        <div data-slot="resource-plan" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
+        <div data-edx="zeitstrahl" data-slot="resource-plan" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
             <table className="w-full min-w-[36rem] border-collapse text-sm">
                 <caption className="border-b border-border px-3 py-2 text-left font-semibold">{caption}</caption>
                 <thead className="bg-muted/50">

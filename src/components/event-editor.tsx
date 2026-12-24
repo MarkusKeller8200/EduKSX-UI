@@ -31,7 +31,7 @@ export type EventCardProps = {
 export function EventCard({ event, date = event.date, children, actions, className }: EventCardProps) {
     const c = VALUE_COLOR_CLASSES[event.color ?? 'brand'] ?? VALUE_COLOR_CLASSES.brand;
     return (
-        <article data-slot="event-card" className={cn('relative overflow-hidden rounded-lg border border-border bg-card p-4 pl-5 text-card-foreground', event.tentative && 'border-dashed', className)}>
+        <article data-edx="termine" data-slot="event-card" className={cn('relative overflow-hidden rounded-lg border border-border bg-card p-4 pl-5 text-card-foreground', event.tentative && 'border-dashed', className)}>
             <span aria-hidden="true" className={cn('absolute inset-y-0 left-0 w-1.5', c.dot)} />
             <div className="flex items-start justify-between gap-3">
                 <h3 className="font-semibold">{event.title}</h3>
@@ -107,7 +107,7 @@ export function RecurrenceEditor({ value, onChange, start, className }: Recurren
         onChange(v === 'keine' ? null : map[v]);
     };
     return (
-        <fieldset data-slot="recurrence-editor" className={cn('grid gap-3', className)}>
+        <fieldset data-edx="termine" data-slot="recurrence-editor" className={cn('grid gap-3', className)}>
             <legend className="sr-only">Wiederholung</legend>
             <Field label="Wiederholung" id={`${id}-art`} className="max-w-xs">
                 <NativeSelect value={vorlage} onChange={(e) => setze(e.target.value as Vorlage)}>
@@ -230,6 +230,7 @@ export function EventEditor({ value, onChange, onSave, onCancel, onDelete, child
     const ganztaegig = !value.start;
     return (
         <form
+            data-edx="termine"
             data-slot="event-editor"
             noValidate
             className={cn('grid gap-4', className)}
@@ -317,7 +318,7 @@ const STATUS_TEXT = { frei: 'frei', besetzt: 'besetzt', teilweise: 'teilweise fr
 export function SlotPicker({ slots, value, onChange, label, className }: SlotPickerProps) {
     const name = useId();
     return (
-        <fieldset data-slot="slot-picker" className={cn('grid gap-2', className)}>
+        <fieldset data-edx="termine" data-slot="slot-picker" className={cn('grid gap-2', className)}>
             <legend className="mb-1 text-sm font-medium">{label}</legend>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2">
                 {slots.map((s) => {
@@ -384,7 +385,7 @@ export function Availability({ rows, from, to, highlight, caption, className }: 
     const stunden: number[] = [];
     for (let h = Math.ceil(a / 60); h * 60 <= b; h++) stunden.push(h);
     return (
-        <figure data-slot="availability" className={cn('rounded-lg border border-border bg-card p-3', className)}>
+        <figure data-edx="termine" data-slot="availability" className={cn('rounded-lg border border-border bg-card p-3', className)}>
             <figcaption className="mb-2 text-sm font-medium">{caption}</figcaption>
             <div className="grid grid-cols-[minmax(6rem,10rem)_1fr] items-center gap-x-3 gap-y-2 text-sm">
                 <span />

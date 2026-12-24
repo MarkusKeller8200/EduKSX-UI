@@ -31,7 +31,7 @@ export function Progress({ label, value, max = 100, showValue = true, hint, tone
     const known = typeof value === 'number';
     const pct = known ? percentOf(value, max) : 0;
     return (
-        <div data-slot="progress" className={cn('grid gap-1.5', className)}>
+        <div data-edx="fortschritt" data-slot="progress" className={cn('grid gap-1.5', className)}>
             <div className="flex items-center justify-between gap-2 text-sm">
                 <span className="text-foreground">{label}</span>
                 {showValue && known && <span className="text-muted-foreground tabular-nums">{pct} %</span>}
@@ -61,7 +61,7 @@ export function MeterBar({ label, value, max, unit = '', warnAt = 0.9, className
     const tone = ratio >= 1 ? 'destructive' : ratio >= warnAt ? 'warning' : 'default';
     const fmt = (n: number) => n.toLocaleString('de-CH');
     return (
-        <div data-slot="meter-bar" className={cn('grid gap-1.5', className)}>
+        <div data-edx="fortschritt" data-slot="meter-bar" className={cn('grid gap-1.5', className)}>
             <div className="flex items-baseline justify-between gap-2 text-sm">
                 <span className="text-foreground">{label}</span>
                 <span className="tabular-nums text-muted-foreground">

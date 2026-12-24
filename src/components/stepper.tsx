@@ -31,7 +31,7 @@ const ZUSTAND_TEXT: Record<StepState, string> = { erledigt: 'erledigt', aktuell:
 export function Stepper({ steps, current, label = 'Schritte', orientation = 'horizontal', className }: StepperProps) {
     const quer = orientation === 'horizontal';
     return (
-        <ol aria-label={label} data-slot="stepper" className={cn('flex flex-col gap-4', quer && 'sm:flex-row sm:gap-2', className)}>
+        <ol data-edx="schrittanzeige" aria-label={label} data-slot="stepper" className={cn('flex flex-col gap-4', quer && 'sm:flex-row sm:gap-2', className)}>
             {steps.map((s, i) => {
                 const z = stepState(i, current);
                 return (
