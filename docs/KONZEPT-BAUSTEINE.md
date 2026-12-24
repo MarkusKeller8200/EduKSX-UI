@@ -937,6 +937,24 @@ import { RoleAssignments } from '@eduksx/ui/experimental';
 <RoleAssignments data={vergabe} loadProblem={fehler} onRetry={neuLaden} result={ausgang} onAction={zuIdent} />
 ```
 
+### 2.75 Rechteverwaltung für EduKSX-Ident (#255) – Bestand
+
+Welche Komponenten das Portal der Schule braucht (EduKSX-Architektur KONZEPT-IDENT §3b, VS2, VS7–VS9, EL1–EL13) und was
+heute bereitsteht. Stand 24.12.2026.
+
+| Komponente | Regel | Bestand | Status |
+| --- | --- | --- | --- |
+| Rollen je Person: vergeben, entziehen, aussetzen | VS8 | `RoleAssignments` (§2.74, experimentell). Texte gehen vom Modul aus («Weiter zu Ident») und lassen sich über `labels` ersetzen | Erledigt |
+| Eigene Rollen und Rechte der Person | VS15 | `RightsOverview` (§2.73, experimentell) | Erledigt |
+| Stand einer Freigabe mit zweiter Person | VS8 | `ApprovalFlow` zeigt die Stufen; Liste offener Anträge mit Bestätigen und Ablehnen fehlt | Offen |
+| Überprüfung der Zuweisungen (bestätigen, nicht bestätigen, Frist) | VS9 | fehlt; `RoleAssignments` zeigt nur den Hinweis «Sichtung ausstehend» | Offen |
+| Rollen und Zuordnung (welche Rolle woraus folgt) | VS2 | fehlt; `ResponsibilityMatrix` ist ein Funktionendiagramm, keine Rollenverwaltung | Offen |
+| Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | fehlt | Offen |
+| Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | fehlt; Grundlage `DataTable` ohne Export | Offen |
+| Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | fehlt | Offen |
+
+Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Konzept eine eigene Freigabe.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
