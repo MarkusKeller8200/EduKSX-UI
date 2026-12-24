@@ -13,7 +13,8 @@ nachführen.
   Docker-Container prüft lokale Module nur mit `docker-lokal.ps1 -LokaleModule` (#271). Status: Erledigt.
 - Nicht geprüft: `-LokaleModule` mit echtem Docker Desktop auf Windows; die Umleitung ist nur mit Chromium auf Linux
   nachgewiesen. Status: Offen, steht in der Testliste von #271.
-- #255 Bausteine für die Rechteverwaltung in EduKSX-Ident. Status: Offen.
+- #255 Bausteine für EduKSX-Ident: Etappe 1 (`Memberships`) per Kachel freigegeben und gebaut. Status: Im Test nach dem
+  Merge. Anträge mit zweiter Person, Überprüfung, Rollenzuordnung und Einladungen (§2.75). Status: Offen.
 - #254 alten SSH-Weg entfernen: erst, wenn dev einige Tage ohne Rückweg gelaufen ist (seit 22.12.2026). Status: Offen.
 
 ## Nachtrag 24.12.2026 – Issues im Test abgeschlossen

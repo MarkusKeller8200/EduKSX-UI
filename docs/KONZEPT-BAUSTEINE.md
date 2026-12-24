@@ -937,7 +937,7 @@ import { RoleAssignments } from '@eduksx/ui/experimental';
 <RoleAssignments data={vergabe} loadProblem={fehler} onRetry={neuLaden} result={ausgang} onAction={zuIdent} />
 ```
 
-### 2.75 Rechteverwaltung für EduKSX-Ident (#255) – Bestand
+### 2.75 Rechteverwaltung für EduKSX-Ident (#255) – `Memberships` und Bestand
 
 Welche Komponenten das Portal der Schule braucht (EduKSX-Architektur KONZEPT-IDENT §3b, VS2, VS7–VS9, EL1–EL13) und was
 heute bereitsteht. Stand 24.12.2026.
@@ -949,11 +949,28 @@ heute bereitsteht. Stand 24.12.2026.
 | Stand einer Freigabe mit zweiter Person | VS8 | `ApprovalFlow` zeigt die Stufen; Liste offener Anträge mit Bestätigen und Ablehnen fehlt | Offen |
 | Überprüfung der Zuweisungen (bestätigen, nicht bestätigen, Frist) | VS9 | fehlt; `RoleAssignments` zeigt nur den Hinweis «Sichtung ausstehend» | Offen |
 | Rollen und Zuordnung (welche Rolle woraus folgt) | VS2 | fehlt; `ResponsibilityMatrix` ist ein Funktionendiagramm, keine Rollenverwaltung | Offen |
-| Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | fehlt | Offen |
-| Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | fehlt; Grundlage `DataTable` ohne Export | Offen |
+| Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | `Memberships` (Etappe 1, freigegeben 24.12.2026, experimentell) | Im Test |
+| Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | `Memberships`, Teil «Personen der Schule», ohne Export | Im Test |
 | Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | fehlt | Offen |
 
 Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Konzept eine eigene Freigabe.
+
+`Memberships` (Kennung `EDX-UI:zugehoerigkeiten`, Einstieg `@eduksx/ui/experimental`):
+
+- **Der Baustein entscheidet nichts:** Mögliche Schritte stehen in den Daten (`actions`), Ident prüft jeden Schritt
+  selbst. Zusätzlich zeigt er nie Schritte an der eigenen Person.
+- **Bestätigen:** «Mitglied» ist immer vorgewählt, auch wenn Edulog «Admin» vorschlägt. «Admin» wird ein Antrag mit
+  zweiter Person (VS8). **Ablehnen** löscht den Vorschlag, **Entziehen** nennt die Folge für Zugang und Konto.
+- **Übersicht:** je Person Rolle in der Schule, Anmeldeweg, Funktionsrollen mit Stand, seit, bis und durch wen (VS9).
+- **Datenminimierung (VS10):** Die Typen kennen weder Kennung des Anbieters noch Anmeldezeit noch andere Schulen;
+  E-Mail nur, wenn sie gleichnamige Personen unterscheidet. Kein Export, nichts wird im Browser gespeichert.
+- **Abgewiesen, Ladefehler, Ausgang** wie bei `RoleAssignments` (§2.74).
+
+| Offener Punkt | Status |
+| --- | --- |
+| Form der Daten ist ein Vorschlag; mit EduKSX-Ident abgleichen, sobald dort gebaut wird | Offen |
+| Frist bis zur Löschung eines Kontos ohne Zugehörigkeit (VS7, 30 Tage ZU PRÜFEN): Text nennt darum keine Zahl | Offen |
+| Prüfung mit einem echten Screenreader | Offen |
 
 ## 3. Technik und Tokens
 

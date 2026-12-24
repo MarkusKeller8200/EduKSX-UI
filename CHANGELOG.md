@@ -30,6 +30,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Zugehörigkeiten der Schule (#255, KONZEPT-BAUSTEINE §2.75):** Baustein `Memberships` in `@eduksx/ui/experimental`
+  für das Portal von EduKSX-Ident: Vorschläge bestätigen oder ablehnen, Zugehörigkeiten entziehen, Übersicht der Personen
+  mit Rollen. `EDX-UI:zugehoerigkeiten`
 - **Tabelle (#274):** `DataTable` mit Gruppen (`groupKeys`), einstellbaren Spaltenbreiten (`resizable`), Merken im Browser
   (`storageKey`), stehenden Spalten (`pin`), freiem Zellinhalt (`cell`, `sortValue`, `action`); lange Listen erscheinen
   in Schritten. Bisherige Aufrufe bleiben gleich. `EDX-UI:tabellen`

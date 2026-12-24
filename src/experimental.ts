@@ -22,3 +22,20 @@ export type {
     AssignmentResult,
     SuspensionReason,
 } from './components/role-assignments';
+
+// Zugehörigkeiten und Übersicht der Organisation im Portal von Ident (#255, KONZEPT-BAUSTEINE 2.75)
+export { Memberships, MEMBERSHIPS_LABELS } from './components/memberships';
+export type {
+    MembershipsData,
+    MembershipsProps,
+    MembershipsLabels,
+    MembershipRequest,
+    MembershipResult,
+    MembershipProblem,
+    MembershipProposal,
+    MembershipLogin,
+    MembershipSource,
+    MembershipRole,
+    MemberFunctionRole,
+    OrganizationMember,
+} from './components/memberships';
