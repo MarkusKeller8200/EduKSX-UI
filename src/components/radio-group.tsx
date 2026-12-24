@@ -32,6 +32,7 @@ export function RadioGroup({ legend, options, value, onChange, name, hint, error
     const errorId = error ? `${auto}-error` : undefined;
     return (
         <fieldset
+            data-edx="optionsfelder"
             data-slot="radio-group"
             aria-describedby={[hintId, errorId].filter(Boolean).join(' ') || undefined}
             data-invalid={error ? true : undefined}

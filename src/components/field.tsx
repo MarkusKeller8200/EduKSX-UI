@@ -61,7 +61,7 @@ export function Field({ label, hint, error, required = false, disabled = false, 
     };
     return (
         <FieldContext.Provider value={ctx}>
-            <div data-slot="field" data-invalid={ctx.invalid || undefined} data-disabled={disabled || undefined} className={cn('grid gap-1.5', className)}>
+            <div data-edx="formularfelder" data-slot="field" data-invalid={ctx.invalid || undefined} data-disabled={disabled || undefined} className={cn('grid gap-1.5', className)}>
                 <Label htmlFor={fieldId} required={required}>
                     {label}
                 </Label>
@@ -78,7 +78,7 @@ export type LabelProps = LabelHTMLAttributes<HTMLLabelElement> & { required?: bo
 /** Beschriftung; `required` zeigt `*` (für Bildschirmleser genügt `required` am Feld). */
 export function Label({ required, className, children, ...rest }: LabelProps) {
     return (
-        <label data-slot="label" className={cn('text-sm font-medium leading-normal text-foreground', className)} {...rest}>
+        <label data-edx="formularfelder" data-slot="label" className={cn('text-sm font-medium leading-normal text-foreground', className)} {...rest}>
             {children}
             {required && (
                 <span aria-hidden="true" className="ml-0.5 text-destructive-foreground">
@@ -90,13 +90,13 @@ export function Label({ required, className, children, ...rest }: LabelProps) {
 }
 
 export function FieldHint({ className, ...rest }: { id?: string; className?: string; children: ReactNode }) {
-    return <p data-slot="field-hint" className={cn('text-sm text-muted-foreground', className)} {...rest} />;
+    return <p data-edx="formularfelder" data-slot="field-hint" className={cn('text-sm text-muted-foreground', className)} {...rest} />;
 }
 
 /** Fehlermeldung immer mit Symbol und Text (KONZEPT-MARKE 6.2), nie nur rote Farbe. */
 export function FieldError({ className, children, ...rest }: { id?: string; className?: string; children: ReactNode }) {
     return (
-        <p data-slot="field-error" className={cn('flex items-start gap-1.5 text-sm font-medium text-destructive-foreground', className)} {...rest}>
+        <p data-edx="formularfelder" data-slot="field-error" className={cn('flex items-start gap-1.5 text-sm font-medium text-destructive-foreground', className)} {...rest}>
             <ErrorSymbol className="mt-0.5 size-4 shrink-0" />
             <span>
                 <span className="sr-only">Fehler:</span> {children}
@@ -126,7 +126,7 @@ export type InputProps = InputHTMLAttributes<HTMLInputElement> & { ref?: Ref<HTM
 /** Textfeld, Zahl, E-Mail, Datum … (natives `input`). */
 export function Input({ className, type = 'text', ...props }: InputProps) {
     const p = useFieldControl(props);
-    return <input type={type} data-slot="input" data-readonly={props.readOnly || undefined} className={cn(CONTROL, 'h-9 px-3 py-1', className)} {...p} />;
+    return <input data-edx="formularfelder" type={type} data-slot="input" data-readonly={props.readOnly || undefined} className={cn(CONTROL, 'h-9 px-3 py-1', className)} {...p} />;
 }
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
@@ -134,7 +134,7 @@ export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
 /** Textbereich, in der Höhe verstellbar. */
 export function Textarea({ className, rows = 3, ...props }: TextareaProps) {
     const p = useFieldControl(props);
-    return <textarea rows={rows} data-slot="textarea" data-readonly={props.readOnly || undefined} className={cn(CONTROL, 'min-h-16 resize-y px-3 py-2', className)} {...p} />;
+    return <textarea data-edx="formularfelder" rows={rows} data-slot="textarea" data-readonly={props.readOnly || undefined} className={cn(CONTROL, 'min-h-16 resize-y px-3 py-2', className)} {...p} />;
 }
 
 export type NativeSelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
@@ -146,7 +146,7 @@ export type NativeSelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
 export function NativeSelect({ className, placeholder, children, ...props }: NativeSelectProps) {
     const p = useFieldControl(props);
     return (
-        <span data-slot="native-select" className="relative block">
+        <span data-edx="formularfelder" data-slot="native-select" className="relative block">
             <select className={cn(CONTROL, 'h-9 cursor-pointer appearance-none py-1 pr-9 pl-3', className)} {...p}>
                 {placeholder !== undefined && (
                     <option value="" disabled={p.required ? true : undefined}>
@@ -179,7 +179,7 @@ export function Checkbox({ label, hint, error, indeterminate = false, id, classN
     const hintId = hint ? `${boxId}-hint` : undefined;
     const errorId = error ? `${boxId}-error` : undefined;
     return (
-        <div data-slot="checkbox" data-disabled={disabled || undefined} className={cn('grid grid-cols-[auto_1fr] gap-x-2 gap-y-1', className)}>
+        <div data-edx="formularfelder" data-slot="checkbox" data-disabled={disabled || undefined} className={cn('grid grid-cols-[auto_1fr] gap-x-2 gap-y-1', className)}>
             <input
                 ref={ref}
                 type="checkbox"
@@ -219,7 +219,7 @@ export type FieldGroupProps = {
 /** Feldgruppe mit Überschrift (fieldset/legend), z. B. «Adresse»; Bildschirmleser lesen die Überschrift mit jedem Feld. */
 export function FieldGroup({ title, description, children, className }: FieldGroupProps) {
     return (
-        <fieldset data-slot="field-group" className={cn('grid gap-4 rounded-lg border border-border p-4', className)}>
+        <fieldset data-edx="formularfelder" data-slot="field-group" className={cn('grid gap-4 rounded-lg border border-border p-4', className)}>
             <legend className="px-1 text-sm font-semibold text-foreground">{title}</legend>
             {description && <p className="-mt-2 text-sm text-muted-foreground">{description}</p>}
             {children}
@@ -240,7 +240,7 @@ export type SettingRowProps = {
 /** Einstellung als Zeile: Beschriftung und Hinweis links, Steuerelement rechts; auf dem Handy untereinander. */
 export function SettingRow({ label, hint, children, labelId, className }: SettingRowProps) {
     return (
-        <div data-slot="setting-row" className={cn('flex flex-col gap-2 border-b border-border py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6', className)}>
+        <div data-edx="formularfelder" data-slot="setting-row" className={cn('flex flex-col gap-2 border-b border-border py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6', className)}>
             <div className="min-w-0">
                 <p id={labelId} className="text-sm font-medium text-foreground">
                     {label}

@@ -78,6 +78,7 @@ export function Button({ variant = 'default', size = 'default', loading = false,
     };
     return (
         <button
+            data-edx="button"
             type={type}
             data-slot="button"
             data-variant={variant}

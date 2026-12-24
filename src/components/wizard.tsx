@@ -95,7 +95,7 @@ export function Wizard({ steps, summary, onFinish, finishLabel = 'Abschliessen',
     };
 
     return (
-        <section aria-label={label} data-slot="wizard" className={cn('grid gap-6', className)}>
+        <section data-edx="muster-assistent" aria-label={label} data-slot="wizard" className={cn('grid gap-6', className)}>
             <Stepper steps={anzeige} current={step} label={`${label}: Schritte`} />
             <div className="grid gap-4">
                 <div>
@@ -107,14 +107,14 @@ export function Wizard({ steps, summary, onFinish, finishLabel = 'Abschliessen',
                     </h2>
                 </div>
                 {fehler && <Alert variant="destructive">{fehler}</Alert>}
-                <div data-slot="wizard-content">{uebersicht ? summary?.(goTo) : aktuell?.content}</div>
+                <div data-edx="muster-assistent" data-slot="wizard-content">{uebersicht ? summary?.(goTo) : aktuell?.content}</div>
                 {abschlussFehler && (
                     <Alert variant="destructive" announce>
                         {abschlussFehler}
                     </Alert>
                 )}
             </div>
-            <div data-slot="wizard-actions" className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
+            <div data-edx="muster-assistent" data-slot="wizard-actions" className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
                 <div className="flex flex-wrap gap-2">
                     {step > 0 && (
                         <Button variant="outline" onClick={() => goTo(step - 1)} disabled={busy}>

@@ -102,7 +102,7 @@ export function Workspace({ view, windows, label = 'Arbeitsfläche', fallback, o
     const available = workspaceAvailable(view, desk ?? detected);
     if (!available) {
         return (
-            <div data-slot="workspace-fallback" className={className}>
+            <div data-edx="arbeitsflaeche" data-slot="workspace-fallback" className={className}>
                 {fallback ?? (
                     <div className="space-y-4">
                         {windows.map((w) => (
@@ -267,7 +267,7 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
 
     const hintId = `${baseId}-hinweis`;
     return (
-        <div data-slot="workspace" className={cn('flex flex-col overflow-hidden rounded-lg border border-border bg-muted/40', className)}>
+        <div data-edx="arbeitsflaeche" data-slot="workspace" className={cn('flex flex-col overflow-hidden rounded-lg border border-border bg-muted/40', className)}>
             <div ref={areaRef} role="region" aria-label={label} aria-describedby={hintId} onKeyDown={onAreaKey} className="relative shrink-0 overflow-hidden" style={{ height }}>
                 <p id={hintId} className="sr-only">
                     Alt+Bild ab und Alt+Bild auf wechseln das Fenster. Griffe «verschieben» und «Grösse ändern» mit den Pfeiltasten bedienen, mit Shift in grösseren Schritten.
@@ -288,6 +288,7 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
                             aria-modal="false"
                             aria-labelledby={titleId}
                             tabIndex={-1}
+                            data-edx="arbeitsflaeche"
                             data-slot="workspace-window"
                             data-aktiv={active ? 'an' : undefined}
                             onFocusCapture={() => !active && activate(w.id)}
@@ -326,7 +327,7 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
                 })}
                 {open.length === 0 && <p className="p-4 text-sm text-muted-foreground">Keine Fenster offen.</p>}
             </div>
-            <div role="group" aria-label="Taskleiste" data-slot="workspace-taskbar" className="flex flex-wrap items-center gap-1 border-t border-border bg-background p-1">
+            <div role="group" aria-label="Taskleiste" data-edx="arbeitsflaeche" data-slot="workspace-taskbar" className="flex flex-wrap items-center gap-1 border-t border-border bg-background p-1">
                 {stack.length > 0 &&
                     [...open].map((w) => {
                         const l = layoutOf(w.id);

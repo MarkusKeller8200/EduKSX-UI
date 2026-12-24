@@ -19,30 +19,31 @@ export type TableProps = HTMLAttributes<HTMLTableElement> & {
 export function Table({ className, scrollLabel, ...rest }: TableProps) {
     return (
         <div
+            data-edx="tabelle"
             data-slot="table-container"
             className="relative w-full overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             {...(scrollLabel ? { role: 'region', 'aria-label': scrollLabel, tabIndex: 0 } : {})}
         >
-            <table data-slot="table" className={cn('w-full caption-bottom border-collapse text-sm', className)} {...rest} />
+            <table data-edx="tabelle" data-slot="table" className={cn('w-full caption-bottom border-collapse text-sm', className)} {...rest} />
         </div>
     );
 }
 
 /** Titel der Tabelle; Vorgabe oben und sichtbar (für Bildschirmleser der Name der Tabelle). */
 export function TableCaption({ className, ...rest }: HTMLAttributes<HTMLTableCaptionElement>) {
-    return <caption data-slot="table-caption" className={cn('caption-top pb-2 text-left text-sm font-medium text-foreground', className)} {...rest} />;
+    return <caption data-edx="tabelle" data-slot="table-caption" className={cn('caption-top pb-2 text-left text-sm font-medium text-foreground', className)} {...rest} />;
 }
 
 export function TableHeader({ className, ...rest }: HTMLAttributes<HTMLTableSectionElement>) {
-    return <thead data-slot="table-header" className={cn('[&_tr]:border-b [&_tr]:border-border [&_tr]:hover:bg-transparent', className)} {...rest} />;
+    return <thead data-edx="tabelle" data-slot="table-header" className={cn('[&_tr]:border-b [&_tr]:border-border [&_tr]:hover:bg-transparent', className)} {...rest} />;
 }
 
 export function TableBody({ className, ...rest }: HTMLAttributes<HTMLTableSectionElement>) {
-    return <tbody data-slot="table-body" className={cn('[&_tr:last-child]:border-0', className)} {...rest} />;
+    return <tbody data-edx="tabelle" data-slot="table-body" className={cn('[&_tr:last-child]:border-0', className)} {...rest} />;
 }
 
 export function TableFooter({ className, ...rest }: HTMLAttributes<HTMLTableSectionElement>) {
-    return <tfoot data-slot="table-footer" className={cn('border-t border-border bg-muted font-medium', className)} {...rest} />;
+    return <tfoot data-edx="tabelle" data-slot="table-footer" className={cn('border-t border-border bg-muted font-medium', className)} {...rest} />;
 }
 
 export type TableRowProps = HTMLAttributes<HTMLTableRowElement> & {
@@ -53,6 +54,7 @@ export type TableRowProps = HTMLAttributes<HTMLTableRowElement> & {
 export function TableRow({ className, selected, ...rest }: TableRowProps) {
     return (
         <tr
+            data-edx="tabelle"
             data-slot="table-row"
             data-state={selected ? 'selected' : undefined}
             aria-selected={selected}
@@ -83,6 +85,7 @@ export function TableHead({ className, numeric, sort, onSort, children, scope = 
     const SortIcon = sort === 'asc' ? ArrowUpSymbol : sort === 'desc' ? ArrowDownSymbol : ChevronsUpDownSymbol;
     return (
         <th
+            data-edx="tabelle"
             data-slot="table-head"
             scope={scope}
             aria-sort={sortable ? SORT_ARIA[sort] : undefined}
@@ -112,13 +115,13 @@ export function TableHead({ className, numeric, sort, onSort, children, scope = 
 export type TableCellProps = TdHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean };
 
 export function TableCell({ className, numeric, ...rest }: TableCellProps) {
-    return <td data-slot="table-cell" className={cn('p-2 align-middle', numeric && 'text-right tabular-nums', className)} {...rest} />;
+    return <td data-edx="tabelle" data-slot="table-cell" className={cn('p-2 align-middle', numeric && 'text-right tabular-nums', className)} {...rest} />;
 }
 
 /** Leere Tabelle: eine Zeile über alle Spalten mit Hinweis. */
 export function TableEmpty({ colSpan, children = 'Keine Einträge.' }: { colSpan: number; children?: ReactNode }) {
     return (
-        <tr data-slot="table-empty" data-empty="">
+        <tr data-edx="tabelle" data-slot="table-empty" data-empty="">
             <td colSpan={colSpan} className="p-6 text-center text-sm text-muted-foreground">
                 {children}
             </td>

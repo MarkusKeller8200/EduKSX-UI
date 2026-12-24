@@ -113,7 +113,7 @@ export function Markdown({ source, headingOffset = 2, renderText, className }: M
         bloecke.push(<p key={b++}>{inline(absatz.join(' '), renderText, `p${b}`)}</p>);
     }
     return (
-        <div data-slot="markdown" className={cn('max-w-prose space-y-3 text-sm leading-relaxed', className)}>
+        <div data-edx="markdown" data-slot="markdown" className={cn('max-w-prose space-y-3 text-sm leading-relaxed', className)}>
             {bloecke}
         </div>
     );

@@ -66,7 +66,7 @@ export function FileDrop({ files, onFilesChange, label = 'Datei hierher ziehen o
     };
     const hinweis = [typeLabel, maxSize ? `höchstens ${formatBytes(maxSize)}` : '', multiple ? 'mehrere möglich' : ''].filter(Boolean).join(' · ');
     return (
-        <div className={cn('grid gap-3', className)} data-slot="file-drop">
+        <div data-edx="datei-hochladen" className={cn('grid gap-3', className)} data-slot="file-drop">
             <button
                 type="button"
                 disabled={disabled}
@@ -167,7 +167,7 @@ export function Attachment({ file, progress, error, onRemove, className }: Attac
         };
     }, [file]);
     return (
-        <div data-slot="attachment" className={cn('flex items-center gap-3 rounded-md border border-border bg-card p-2 text-sm', Boolean(error) && 'border-destructive', className)}>
+        <div data-edx="datei-hochladen" data-slot="attachment" className={cn('flex items-center gap-3 rounded-md border border-border bg-card p-2 text-sm', Boolean(error) && 'border-destructive', className)}>
             <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-sm bg-muted text-muted-foreground">
                 <canvas ref={leinwand} width={80} height={80} aria-hidden="true" className={cn('size-full', !bild && 'hidden')} />
                 {!bild && <FileSymbol className="size-5" />}

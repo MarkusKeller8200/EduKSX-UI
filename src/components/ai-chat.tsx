@@ -35,7 +35,7 @@ export function ChatThread({ label, busy = false, children, className }: ChatThr
         if (el) el.scrollTop = el.scrollHeight;
     });
     return (
-        <div ref={ref} role="log" aria-label={label} aria-live="polite" aria-busy={busy} tabIndex={0} data-slot="chat-thread" className={cn('flex flex-col gap-4 overflow-y-auto p-1 focus-visible:outline-2 focus-visible:outline-ring', className)}>
+        <div data-edx="ki-unterhaltung" ref={ref} role="log" aria-label={label} aria-live="polite" aria-busy={busy} tabIndex={0} data-slot="chat-thread" className={cn('flex flex-col gap-4 overflow-y-auto p-1 focus-visible:outline-2 focus-visible:outline-ring', className)}>
             {children}
         </div>
     );
@@ -60,14 +60,14 @@ export type ChatMessageProps = {
 export function ChatMessage({ role, children, author, time, status = 'done', actions, footer, className }: ChatMessageProps) {
     if (role === 'system')
         return (
-            <p data-slot="chat-message" data-role="system" className={cn('mx-auto max-w-prose text-center text-xs text-muted-foreground', className)}>
+            <p data-edx="ki-unterhaltung" data-slot="chat-message" data-role="system" className={cn('mx-auto max-w-prose text-center text-xs text-muted-foreground', className)}>
                 {children}
             </p>
         );
     const ki = role === 'assistant';
     const name = author ?? (ki ? 'KI' : 'Ich');
     return (
-        <article data-slot="chat-message" data-role={role} data-status={status} aria-label={`${name}${time ? `, ${time}` : ''}`} className={cn('flex max-w-[min(42rem,92%)] gap-2', ki ? 'self-start' : 'flex-row-reverse self-end', className)}>
+        <article data-edx="ki-unterhaltung" data-slot="chat-message" data-role={role} data-status={status} aria-label={`${name}${time ? `, ${time}` : ''}`} className={cn('flex max-w-[min(42rem,92%)] gap-2', ki ? 'self-start' : 'flex-row-reverse self-end', className)}>
             <span aria-hidden="true" className={cn('mt-0.5 grid size-7 shrink-0 place-items-center rounded-full', ki ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground')}>
                 {ki ? <SparklesSymbol className="size-4" /> : <UserSymbol className="size-4" />}
             </span>
@@ -113,7 +113,7 @@ export function ChatResponseActions({ streaming, onStop, copyText, onRegenerate,
     const id = useId();
     if (streaming)
         return (
-            <div className={cn('flex items-center gap-2 text-xs text-muted-foreground', className)} data-slot="chat-response-actions">
+            <div data-edx="ki-unterhaltung" className={cn('flex items-center gap-2 text-xs text-muted-foreground', className)} data-slot="chat-response-actions">
                 <span role="status">Antwort wird erstellt …</span>
                 {onStop && (
                     <Button size="sm" variant="outline" onClick={onStop}>
@@ -123,7 +123,7 @@ export function ChatResponseActions({ streaming, onStop, copyText, onRegenerate,
             </div>
         );
     return (
-        <div data-slot="chat-response-actions" className={cn('space-y-2', className)}>
+        <div data-edx="ki-unterhaltung" data-slot="chat-response-actions" className={cn('space-y-2', className)}>
             <div className="flex flex-wrap items-center gap-0.5" role="group" aria-label="Aktionen zur Antwort">
                 {copyText !== undefined && (
                     <IconButton
@@ -232,6 +232,7 @@ export function ChatComposer({ value, onChange, onSend, busy = false, onStop, su
     };
     return (
         <form
+            data-edx="ki-unterhaltung"
             data-slot="chat-composer"
             className={cn('grid gap-2', className)}
             onSubmit={(e) => {

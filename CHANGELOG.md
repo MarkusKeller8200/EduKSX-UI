@@ -9,6 +9,16 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Entwicklermodus (#281, DS39, KONZEPT-BAUSTEINE §2.75):** `DeveloperMode` und `developerModeCommands` in
+  `@eduksx/ui/experimental` zeigen in einem Modul die genutzten Bausteine beim Überfahren, als Rahmen oder als Liste;
+  Alt+Klick kopiert die Kennung. Nur in DEV und TEST mit dem Recht `system.develop`; die Anzeige wird erst beim
+  Einschalten geladen. `EDX-UI:entwicklermodus`
+- **Kennung im HTML (#280, DS39, KONZEPT-BAUSTEINE §6.9):** Jeder sichtbare Baustein trägt `data-edx="<seite>"`. Am
+  Aussehen ändert sich nichts; Momentaufnahmen von HTML in Modul-Tests können abweichen. «Verwendet in» erfasst dazu 30
+  weitere Dateien. `EDX-UI:allgemein`
+
 ## [0.14.0] – 2026-12-24
 
 ### Hinzugefügt

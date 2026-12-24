@@ -18,6 +18,7 @@ export type ButtonGroupProps = {
 export function ButtonGroup({ label, children, className }: ButtonGroupProps) {
     return (
         <div
+            data-edx="knopfgruppe"
             role="group"
             aria-label={label}
             data-slot="button-group"

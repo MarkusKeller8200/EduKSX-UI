@@ -58,7 +58,7 @@ export function SyncStatus({ state, savedAt, pending = 0, onRetry, onResolve, co
     const text = syncText(state, savedAt, pending);
     const dringend = state === 'error' || state === 'conflict';
     return (
-        <span data-slot="sync-status" data-state={state} className={cn('inline-flex flex-wrap items-center gap-2 text-sm', className)}>
+        <span data-edx="abgleich" data-slot="sync-status" data-state={state} className={cn('inline-flex flex-wrap items-center gap-2 text-sm', className)}>
             <span role={dringend ? 'alert' : 'status'} aria-live={dringend ? 'assertive' : 'polite'} className={cn('inline-flex items-center gap-1.5', SYMBOL[state].cls)} title={compact ? text : undefined}>
                 {SYMBOL[state].icon}
                 <span className={compact ? 'sr-only' : undefined}>{text}</span>
@@ -126,7 +126,7 @@ export function InstallAppButton({ appName, forcePlatform, className }: InstallA
     };
     return (
         <>
-            <Button variant="outline" size="sm" icon={<DownloadSymbol />} onClick={klick} className={className} data-slot="install-app">
+            <Button data-edx="abgleich" variant="outline" size="sm" icon={<DownloadSymbol />} onClick={klick} className={className} data-slot="install-app">
                 App installieren
             </Button>
             <Dialog open={anleitung} onOpenChange={setAnleitung} title={`${appName} auf dem Home-Bildschirm`} description="Auf iPhone und iPad geht das über Safari.">

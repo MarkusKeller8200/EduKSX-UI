@@ -74,7 +74,7 @@ export function Questionnaire({ questions, onSubmit, title = 'Umfrage', classNam
     const anteil = Math.round((Math.min(schritt, questions.length) / questions.length) * 100);
 
     return (
-        <section aria-label={title} data-slot="questionnaire" className={cn('grid gap-5', className)}>
+        <section data-edx="fragebogen" aria-label={title} data-slot="questionnaire" className={cn('grid gap-5', className)}>
             <div className="grid gap-1.5">
                 <p className="text-sm text-muted-foreground">{uebersicht ? 'Übersicht vor dem Absenden' : `Frage ${schritt + 1} von ${questions.length}`}</p>
                 <progress max={100} value={anteil} aria-label="Fortschritt" className="h-1.5 w-full overflow-hidden rounded-full accent-primary" />

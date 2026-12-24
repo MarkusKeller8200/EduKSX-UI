@@ -22,3 +22,6 @@ export type {
     AssignmentResult,
     SuspensionReason,
 } from './components/role-assignments';
+// Entwicklermodus: UI-Bausteine in den Modulen anzeigen (#281, DS39, KONZEPT-BAUSTEINE 2.75)
+export { DeveloperMode, developerModeCommands, DEVELOPER_MODE_EVENT } from './components/developer-mode';
+export type { DeveloperModeProps } from './components/developer-mode';

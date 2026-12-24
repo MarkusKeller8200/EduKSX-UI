@@ -41,7 +41,7 @@ export function ProcessingBadge({ location, provider, country, className }: Proc
     const o = ORT[location];
     const text = location === 'ausland' && country ? `${o.text} (${country})` : o.text;
     const badge = (
-        <Badge variant={o.variant} data-location={location} className={cn('text-xs', className)} tabIndex={provider ? 0 : undefined}>
+        <Badge data-edx="ki-datenschutz" variant={o.variant} data-location={location} className={cn('text-xs', className)} tabIndex={provider ? 0 : undefined}>
             {o.icon}
             {text}
             {provider && <span className="sr-only">, Anbieter: {provider}</span>}
@@ -135,7 +135,7 @@ function markiert(text: string, replacements: Replacement[]) {
 export function AnonymizationPreview({ original, terms = [], location, country, provider, className }: AnonymizationPreviewProps) {
     const { text, replacements } = pseudonymize(original, terms);
     return (
-        <section data-slot="anonymization-preview" aria-label="Vorschau der gesendeten Daten" className={cn('rounded-lg border border-border bg-card', className)}>
+        <section data-edx="ki-datenschutz" data-slot="anonymization-preview" aria-label="Vorschau der gesendeten Daten" className={cn('rounded-lg border border-border bg-card', className)}>
             <header className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
                 <h4 className="mr-auto text-sm font-semibold">Das geht an die KI</h4>
                 <ProcessingBadge location={location} country={country} provider={provider} />
@@ -199,7 +199,7 @@ export function AiApproval({ title, changes, affects, state, onApprove, onReject
     const [fehler, setFehler] = useState(false);
     const id = useId();
     return (
-        <section data-slot="ai-approval" data-state={state} aria-labelledby={`${id}-t`} className={cn('rounded-lg border bg-card', state === 'offen' ? 'border-primary' : 'border-border', className)}>
+        <section data-edx="ki-datenschutz" data-slot="ai-approval" data-state={state} aria-labelledby={`${id}-t`} className={cn('rounded-lg border bg-card', state === 'offen' ? 'border-primary' : 'border-border', className)}>
             <header className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2.5">
                 <SparklesSymbol className="size-4 text-primary" />
                 <p className="text-xs font-medium text-muted-foreground">Vorschlag der KI · braucht Freigabe</p>
@@ -278,6 +278,7 @@ export function AiLabel({ reviewedBy, reviewedAt, model, className }: AiLabelPro
     const text = reviewedBy ? `Mit KI erstellt · geprüft von ${reviewedBy}${reviewedAt ? ` am ${reviewedAt}` : ''}` : 'Mit KI erstellt · nicht geprüft';
     const badge = (
         <span
+            data-edx="ki-datenschutz"
             data-slot="ai-label"
             data-reviewed={reviewedBy ? 'true' : 'false'}
             tabIndex={model ? 0 : undefined}

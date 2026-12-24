@@ -49,6 +49,7 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
     };
     return (
         <dialog
+            data-edx="seitenpanel"
             ref={ref}
             data-slot="sheet"
             data-side={side}

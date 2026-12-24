@@ -43,7 +43,7 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, label 
     const seiten = pageRange(page, pageCount, siblings);
     const knopf = (aktiv: boolean) => cn(buttonClasses({ variant: aktiv ? 'outline' : 'ghost', size: 'icon' }), 'min-w-9 w-auto px-2', aktiv && 'border-primary font-semibold');
     return (
-        <nav aria-label={label} data-slot="pagination" className={cn('flex items-center justify-center gap-1', className)}>
+        <nav data-edx="seitenweise" aria-label={label} data-slot="pagination" className={cn('flex items-center justify-center gap-1', className)}>
             <button type="button" className={buttonClasses({ variant: 'ghost' })} onClick={() => onPageChange(page - 1)} disabled={page <= 1}>
                 <ChevronLeftSymbol />
                 <span>Zurück</span>

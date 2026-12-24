@@ -73,6 +73,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
     };
     return (
         <dialog
+            data-edx="dialog"
             ref={ref}
             data-slot="dialog"
             aria-labelledby={titleId}
@@ -148,6 +149,7 @@ export function AlertDialog({ open, onOpenChange, title, description, confirmLab
     };
     return (
         <dialog
+            data-edx="dialog"
             ref={ref}
             role="alertdialog"
             aria-modal="true"

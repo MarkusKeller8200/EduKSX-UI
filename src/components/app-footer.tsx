@@ -119,6 +119,7 @@ export function AppFooter({
 
     return (
         <footer
+            data-edx="app-footer"
             data-slot="app-footer"
             className={cn(
                 'border-t border-border bg-background text-sm text-muted-foreground',

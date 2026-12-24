@@ -36,7 +36,7 @@ export type AuthLayoutProps = {
 /** Seitengerüst der Anmeldung: Marke, Titel, Formular in einer schmalen Spalte, Markenlinie oben. Die Seite legt es in `<main>`. */
 export function AuthLayout({ title, description, brand, suffix, logo, children, footer, className }: AuthLayoutProps) {
     return (
-        <div data-slot="auth-layout" className={cn('flex min-h-svh flex-col items-center justify-center border-t-4 border-t-brand-orange bg-background p-6 text-foreground md:p-10', className)}>
+        <div data-edx="anmeldung" data-slot="auth-layout" className={cn('flex min-h-svh flex-col items-center justify-center border-t-4 border-t-brand-orange bg-background p-6 text-foreground md:p-10', className)}>
             <div className="grid w-full max-w-sm gap-8">
                 <div className="grid justify-items-center gap-4 text-center">
                     <span className="text-3xl">{logo ?? <BrandWordmark brand={brand} suffix={suffix} />}</span>
@@ -100,7 +100,7 @@ export function LoginForm({ onSubmit, defaultUser = '', userLabel = 'Benutzernam
     };
 
     return (
-        <form data-slot="login-form" onSubmit={absenden} noValidate={false} className={cn('grid gap-4', className)}>
+        <form data-edx="anmeldung" data-slot="login-form" onSubmit={absenden} noValidate={false} className={cn('grid gap-4', className)}>
             {notice && !fehler && <Alert variant="info">{notice}</Alert>}
             {fehler && (
                 <Alert variant="destructive" announce>

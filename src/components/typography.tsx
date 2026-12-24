@@ -19,21 +19,21 @@ const HEADING: Record<Level, string> = {
 
 export function Heading({ level = 2, className, ...rest }: HTMLAttributes<HTMLHeadingElement> & { level?: Level }) {
     const Tag = `h${level}` as 'h1';
-    return <Tag data-slot="heading" className={cn('text-foreground text-balance', HEADING[level], className)} {...rest} />;
+    return <Tag data-edx="text" data-slot="heading" className={cn('text-foreground text-balance', HEADING[level], className)} {...rest} />;
 }
 
 /** Einleitung unter dem Titel: grösser und gedämpft. */
 export function Lead({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
-    return <p data-slot="lead" className={cn('text-lg text-muted-foreground text-pretty', className)} {...rest} />;
+    return <p data-edx="text" data-slot="lead" className={cn('text-lg text-muted-foreground text-pretty', className)} {...rest} />;
 }
 
 export function Text({ className, size = 'default', muted, ...rest }: HTMLAttributes<HTMLParagraphElement> & { size?: 'default' | 'small'; muted?: boolean }) {
-    return <p data-slot="text" className={cn(size === 'small' ? 'text-sm' : 'text-base', muted && 'text-muted-foreground', 'leading-relaxed', className)} {...rest} />;
+    return <p data-edx="text" data-slot="text" className={cn(size === 'small' ? 'text-sm' : 'text-base', muted && 'text-muted-foreground', 'leading-relaxed', className)} {...rest} />;
 }
 
 export function Blockquote({ className, cite, children, ...rest }: HTMLAttributes<HTMLQuoteElement> & { cite?: ReactNode }) {
     return (
-        <figure data-slot="blockquote" className={cn('grid gap-1', className)}>
+        <figure data-edx="text" data-slot="blockquote" className={cn('grid gap-1', className)}>
             <blockquote className="border-l-4 border-border pl-4 italic text-foreground" {...rest}>
                 {children}
             </blockquote>
@@ -44,13 +44,14 @@ export function Blockquote({ className, cite, children, ...rest }: HTMLAttribute
 
 /** Code im Text: Dateinamen, Befehle, Werte. Wird nicht übersetzt. */
 export function InlineCode({ className, ...rest }: HTMLAttributes<HTMLElement>) {
-    return <code data-slot="inline-code" translate="no" className={cn('rounded bg-muted px-1.5 py-0.5 font-mono text-[0.875em]', className)} {...rest} />;
+    return <code data-edx="text" data-slot="inline-code" translate="no" className={cn('rounded bg-muted px-1.5 py-0.5 font-mono text-[0.875em]', className)} {...rest} />;
 }
 
 /** Taste, z. B. <Kbd>Ctrl</Kbd>. */
 export function Kbd({ className, ...rest }: HTMLAttributes<HTMLElement>) {
     return (
         <kbd
+            data-edx="text"
             data-slot="kbd"
             className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded border border-b-2 border-border bg-muted px-1 font-mono text-2xs font-medium text-muted-foreground', className)}
             {...rest}
@@ -61,7 +62,7 @@ export function Kbd({ className, ...rest }: HTMLAttributes<HTMLElement>) {
 /** Tastenkürzel «Ctrl + K»; auf dem Mac ⌘ statt Ctrl über die Aufrufstelle. */
 export function KbdGroup({ keys, className }: { keys: string[]; className?: string }) {
     return (
-        <span data-slot="kbd-group" className={cn('inline-flex items-center gap-1', className)}>
+        <span data-edx="text" data-slot="kbd-group" className={cn('inline-flex items-center gap-1', className)}>
             {keys.map((k, i) => (
                 <span key={`${k}-${i}`} className="inline-flex items-center gap-1">
                     {i > 0 && <span className="text-xs text-muted-foreground" aria-hidden="true">+</span>}
@@ -76,6 +77,7 @@ export function KbdGroup({ keys, className }: { keys: string[]; className?: stri
 export function Separator({ orientation = 'horizontal', decorative = true, className }: { orientation?: 'horizontal' | 'vertical'; decorative?: boolean; className?: string }) {
     return (
         <div
+            data-edx="text"
             data-slot="separator"
             role={decorative ? 'none' : 'separator'}
             aria-orientation={decorative || orientation === 'horizontal' ? undefined : orientation}
@@ -88,6 +90,7 @@ export function Separator({ orientation = 'horizontal', decorative = true, class
 export function Prose({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
     return (
         <div
+            data-edx="text"
             data-slot="prose"
             className={cn(
                 'max-w-[70ch] text-base leading-relaxed text-foreground',

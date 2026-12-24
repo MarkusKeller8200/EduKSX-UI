@@ -184,7 +184,7 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                 </>
             }
         >
-            <div className="grid gap-5">
+            <div data-edx="erscheinungsbild" className="grid gap-5">
                 {defaultsLabel && <p className="text-sm text-muted-foreground">{defaultsLabel}</p>}
                 {themes.length > 1 && (
                     <fieldset className="grid gap-2">
@@ -302,6 +302,7 @@ export function AppearanceButton({ defaults = APPEARANCE_DEFAULTS, themes = APPE
     return (
         <>
             <IconButton
+                data-edx="erscheinungsbild"
                 label="Erscheinungsbild"
                 icon={<PaletteSymbol />}
                 size="icon"

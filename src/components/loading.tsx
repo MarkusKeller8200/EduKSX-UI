@@ -19,7 +19,7 @@ const GROESSE = { sm: 'size-4', default: 'size-5', lg: 'size-8' };
 
 export function Spinner({ label = 'Wird geladen', showLabel = false, size = 'default', className, ...rest }: SpinnerProps) {
     return (
-        <span data-slot="spinner" role="status" className={cn('inline-flex items-center gap-2 text-muted-foreground', className)} {...rest}>
+        <span data-edx="ladezustaende" data-slot="spinner" role="status" className={cn('inline-flex items-center gap-2 text-muted-foreground', className)} {...rest}>
             <SpinnerSymbol className={cn('animate-spin motion-reduce:animate-none', GROESSE[size])} />
             <span className={showLabel ? 'text-sm' : 'sr-only'}>{label}</span>
         </span>
@@ -28,13 +28,13 @@ export function Spinner({ label = 'Wird geladen', showLabel = false, size = 'def
 
 /** Platzhalter-Fläche; für Bildschirmleser unsichtbar (den Zustand sagt der Spinner bzw. `aria-busy`). */
 export function Skeleton({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-    return <div data-slot="skeleton" aria-hidden="true" className={cn('animate-pulse rounded-md bg-muted motion-reduce:animate-none', className)} {...rest} />;
+    return <div data-edx="ladezustaende" data-slot="skeleton" aria-hidden="true" className={cn('animate-pulse rounded-md bg-muted motion-reduce:animate-none', className)} {...rest} />;
 }
 
 /** Mehrere Textzeilen als Platzhalter, die letzte kürzer. */
 export function SkeletonText({ lines = 3, className }: { lines?: number; className?: string }) {
     return (
-        <div data-slot="skeleton-text" aria-hidden="true" className={cn('grid gap-2', className)}>
+        <div data-edx="ladezustaende" data-slot="skeleton-text" aria-hidden="true" className={cn('grid gap-2', className)}>
             {Array.from({ length: lines }, (_, i) => (
                 <Skeleton key={i} className={cn('h-4', i === lines - 1 && lines > 1 ? 'w-2/3' : 'w-full')} />
             ))}

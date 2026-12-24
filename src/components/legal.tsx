@@ -55,11 +55,11 @@ export function LegalRef({ law, nr, detail, title, kind = 'para', href, onOpen, 
         </>
     );
     const el = onOpen ? (
-        <button type="button" data-slot="legal-ref" className={cls} onClick={onOpen}>
+        <button data-edx="recht" type="button" data-slot="legal-ref" className={cls} onClick={onOpen}>
             {inhalt}
         </button>
     ) : (
-        <a data-slot="legal-ref" href={ziel} className={cls} {...(extern ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        <a data-edx="recht" data-slot="legal-ref" href={ziel} className={cls} {...(extern ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             {inhalt}
         </a>
     );
@@ -113,7 +113,7 @@ export function LawViewer({ law, title, meta, sections, kind = 'para', numbered 
     const treffer = gefiltert.reduce((n, s) => n + s.items.length, 0);
     const zeichen = kind === 'art' ? 'Art.' : '§';
     return (
-        <section data-slot="law-viewer" aria-label={title} className={cn('grid gap-4', className)}>
+        <section data-edx="recht" data-slot="law-viewer" aria-label={title} className={cn('grid gap-4', className)}>
             <header className="grid gap-1">
                 <h2 className="flex items-center gap-2 text-lg font-semibold">
                     <ScaleSymbol className="size-5 text-muted-foreground" />

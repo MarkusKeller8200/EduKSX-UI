@@ -132,6 +132,7 @@ export function CommandPalette({ open, onOpenChange, items, placeholder = 'Suche
 
     return (
         <dialog
+            data-edx="suche"
             ref={ref}
             data-slot="command-palette"
             aria-label="Suchen und Befehle"
@@ -233,6 +234,7 @@ export function CommandPaletteButton({ tooltipSide = 'bottom', className, ...pal
     return (
         <>
             <IconButton
+                data-edx="suche"
                 label="Suchen (Ctrl/⌘ K)"
                 icon={<SearchSymbol />}
                 size="icon"

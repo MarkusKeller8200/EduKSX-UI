@@ -89,7 +89,7 @@ export function ApprovalFlow({ title = 'Freigabeweg', stages, mode = 'sequential
         setBemerkung('');
     };
     return (
-        <section data-slot="approval-flow" data-state={gesamt} aria-labelledby={`${id}-t`} className={cn('grid gap-3 rounded-lg border border-border bg-card p-4', className)}>
+        <section data-edx="freigabeweg" data-slot="approval-flow" data-state={gesamt} aria-labelledby={`${id}-t`} className={cn('grid gap-3 rounded-lg border border-border bg-card p-4', className)}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 id={`${id}-t`} className="font-semibold">
                     {title}

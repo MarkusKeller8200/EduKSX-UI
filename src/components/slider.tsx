@@ -29,7 +29,7 @@ export function Slider({ label, value, onValueChange, min = 0, max = 100, step =
     const id = useId();
     const text = format ? format(value) : `${value}${unit ? (unit === '%' ? ' %' : ` ${unit}`) : ''}`;
     return (
-        <div data-slot="slider" className={cn('grid gap-1.5', className)}>
+        <div data-edx="schieberegler" data-slot="slider" className={cn('grid gap-1.5', className)}>
             <div className="flex items-baseline justify-between gap-4">
                 <label htmlFor={id} className="text-sm font-medium text-foreground">
                     {label}

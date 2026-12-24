@@ -22,6 +22,7 @@ export function ScrollArea({
 }) {
     return (
         <div
+            data-edx="scrollbereich"
             data-slot="scroll-area"
             role="region"
             aria-label={label}

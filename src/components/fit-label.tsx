@@ -33,7 +33,7 @@ export function FitLabel({ text, short, className }: FitLabelProps) {
         return () => ro.disconnect();
     }, [text]);
     return (
-        <span ref={rahmen} data-slot="fit-label" data-short={kurz || undefined} className={cn('relative inline-block max-w-full whitespace-nowrap', className)} title={kurz ? text : undefined}>
+        <span data-edx="kurzbezeichnung" ref={rahmen} data-slot="fit-label" data-short={kurz || undefined} className={cn('relative inline-block max-w-full whitespace-nowrap', className)} title={kurz ? text : undefined}>
             <span ref={mass} aria-hidden="true" className="invisible absolute left-0 top-0 whitespace-nowrap">
                 {text}
             </span>

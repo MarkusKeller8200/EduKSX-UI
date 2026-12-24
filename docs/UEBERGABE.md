@@ -5,6 +5,13 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 24.12.2026 – Entwicklermodus (#280, #281)
+
+- Kennung `data-edx` an allen Bausteinen, `DeveloperMode` in `@eduksx/ui/experimental`, Testseite
+  `EDX-UI:entwicklermodus` (KONZEPT-BAUSTEINE §2.75 und §6.9, Architektur DS39). Status: Im Test.
+- Nach dem Release je Modul ein Issue: Recht `system.develop`, Freigabe nur DEV und TEST, Einbau in App-Rahmen und Suche.
+  Status: Offen.
+
 ## Nachtrag 24.12.2026 – Issues im Test abgeschlossen
 
 - Auf Anweisung der projektverantwortlichen Person Testlisten abgehakt, Meilenstein 0.14.0 gesetzt und geschlossen:

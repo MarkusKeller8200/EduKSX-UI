@@ -86,7 +86,7 @@ const MARK_LABEL: Record<DayMark['kind'], string> = { ferien: 'Ferien', feiertag
 /** Legende für Ferien, Feiertage und schulfreie Tage (gehört unter jede Kalenderansicht mit Markierungen). */
 export function CalendarLegend({ kinds = ['ferien', 'feiertag', 'schulfrei'], className }: { kinds?: DayMark['kind'][]; className?: string }) {
     return (
-        <ul className={cn('flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground', className)} aria-label="Legende">
+        <ul data-edx="kalender" className={cn('flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground', className)} aria-label="Legende">
             {kinds.map((k) => (
                 <li key={k} className="flex items-center gap-1.5">
                     <span aria-hidden="true" className={cn('inline-block size-3 rounded-sm border border-border', MARK_CLASSES[k])} />
@@ -156,7 +156,7 @@ export function MiniCalendar({ value, onChange, eventDays = [], marks = [], show
         onChange(d);
     };
     return (
-        <div data-slot="mini-calendar" className={cn('w-fit rounded-lg border border-border bg-card p-3 text-card-foreground', className)}>
+        <div data-edx="kalender" data-slot="mini-calendar" className={cn('w-fit rounded-lg border border-border bg-card p-3 text-card-foreground', className)}>
             <div className="mb-2 flex items-center justify-between gap-2">
                 <IconButton label="Vorheriger Monat" icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => onChange(addMonths(value, -1))} />
                 <h3 id={titelId} aria-live="polite" className="text-sm font-semibold">
@@ -239,6 +239,7 @@ function TerminChip({ occ, onSelect, kompakt }: { occ: CalendarOccurrence; onSel
             tabIndex={kompakt ? -1 : 0}
             aria-label={name}
             title={name}
+            data-edx="kalender"
             data-slot="calendar-event"
             onClick={() => onSelect?.(occ)}
             className={cn('block w-full cursor-pointer truncate rounded border px-1.5 py-0.5 text-left text-xs hover:brightness-95 focus-visible:outline-2 focus-visible:outline-ring', c.badge, ev.tentative && 'border-dashed')}
@@ -273,12 +274,12 @@ export function Agenda({ events, from, days = 14, marks = [], onEventSelect, lev
     const H = `h${level}` as 'h3';
     if (!tage.length)
         return (
-            <p data-slot="agenda" className={cn('rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground', className)}>
+            <p data-edx="kalender" data-slot="agenda" className={cn('rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground', className)}>
                 {emptyText}
             </p>
         );
     return (
-        <div data-slot="agenda" className={cn('space-y-4', className)}>
+        <div data-edx="kalender" data-slot="agenda" className={cn('space-y-4', className)}>
             {tage.map((d) => (
                 <section key={d} aria-label={formatDayLong(d)}>
                     <H className={cn('mb-1.5 flex flex-wrap items-baseline gap-2 text-sm font-semibold', d === todayIso() && 'text-primary')}>
@@ -392,7 +393,7 @@ export function CalendarView({
     const zeitraum = { jahr: 'Jahr', monat: 'Monat', woche: 'Woche', tag: 'Tag' }[view];
 
     return (
-        <section data-slot="calendar" data-view={view} aria-labelledby={titelId} className={cn('space-y-3', className)}>
+        <section data-edx="kalender" data-slot="calendar" data-view={view} aria-labelledby={titelId} className={cn('space-y-3', className)}>
             <div className="flex flex-wrap items-center gap-2">
                 <Button variant="outline" size="sm" onClick={() => onDateChange(today)}>
                     Heute
@@ -581,7 +582,7 @@ function Zeitraster({
     const stunden = Array.from({ length: h1 - h0 }, (_, i) => h0 + i);
     const spalten = `3.5rem repeat(${tage.length}, minmax(0, 1fr))`;
     return (
-        <div data-slot="calendar-time-grid" className={cn('grid overflow-x-auto rounded-lg border border-border bg-card', className)} style={{ gridTemplateColumns: spalten }}>
+        <div data-edx="kalender" data-slot="calendar-time-grid" className={cn('grid overflow-x-auto rounded-lg border border-border bg-card', className)} style={{ gridTemplateColumns: spalten }}>
             <div className="border-b border-border" />
             {tage.map((d) => {
                 const mk = marksOn(d, marks)[0];
@@ -651,6 +652,7 @@ function Zeitraster({
                                 <button
                                     key={o.event.id}
                                     type="button"
+                                    data-edx="kalender"
                                     data-slot="calendar-event"
                                     aria-label={`${o.event.title}, ${formatDayLong(d)}, ${formatTimeRange(o.event.start, o.event.end)}${o.event.location ? `, ${o.event.location}` : ''}${o.event.tentative ? ', provisorisch' : ''}`}
                                     onClick={() => onEventSelect?.(o)}
@@ -673,7 +675,7 @@ function JetztLinie({ h0, h1, px, time }: { h0: number; h1: number; px: number; 
     const jetzt = new Date();
     const min = time ? minutesOf(time) : jetzt.getHours() * 60 + jetzt.getMinutes();
     if (min < h0 * 60 || min > h1 * 60) return null;
-    return <div aria-hidden="true" data-slot="now-line" className="pointer-events-none absolute inset-x-0 z-(--layer-raised) border-t-2 border-destructive" style={{ top: ((min - h0 * 60) / 60) * px }} />;
+    return <div aria-hidden="true" data-edx="kalender" data-slot="now-line" className="pointer-events-none absolute inset-x-0 z-(--layer-raised) border-t-2 border-destructive" style={{ top: ((min - h0 * 60) / 60) * px }} />;
 }
 
 function Jahresansicht({ start, events, marks, today, onMonth }: { start: IsoDate; events: CalendarEvent[]; marks: DayMark[]; today: IsoDate; onMonth: (d: IsoDate) => void }) {
