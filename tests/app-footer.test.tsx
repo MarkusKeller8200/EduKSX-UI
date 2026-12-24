@@ -19,7 +19,7 @@ describe('AppFooter (#123)', () => {
         const footer = screen.getByRole('contentinfo');
         const names = within(footer)
             .getAllByRole('link')
-            .map((a) => a.textContent);
+            .map((a) => a.textContent + (a.querySelector('[data-wortmarke]')?.getAttribute('aria-label') ?? ''));
         expect(names).toEqual([
             'Version 0.17.1',
             'Hilfe',

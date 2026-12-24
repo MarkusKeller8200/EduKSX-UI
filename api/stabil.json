@@ -196,6 +196,8 @@
   "FieldGroupProps": "typ",
   "FieldHint": "wert",
   "FieldProps": "typ",
+  "FieldRow": "wert",
+  "FieldRowProps": "typ",
   "FileCheck": "typ",
   "FileDrop": "wert",
   "FileDropProps": "typ",

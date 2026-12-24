@@ -1,4 +1,4 @@
-import { Checkbox, Field, FieldGroup, Input, NativeSelect, SettingRow, Textarea } from '../../../../src/components/field';
+import { Checkbox, Field, FieldGroup, FieldRow, Input, NativeSelect, SettingRow, Textarea } from '../../../../src/components/field';
 import { Switch } from '../../../../src/components/switch';
 import { useState } from 'react';
 import { Example } from '../../ui';
@@ -25,6 +25,28 @@ export function FieldSeite() {
                         </Field>
                         <Field label="Gesperrt" disabled>
                             <Input defaultValue="Nur lesbar" />
+                        </Field>
+                    </Example>
+                    <Example label="Felder nebeneinander, Auswahl, Datei und nur lesen" className="grid max-w-2xl gap-4">
+                        <FieldRow>
+                            <Field label="Vorname">
+                                <Input defaultValue="Mia" />
+                            </Field>
+                            <Field label="Kürzel" hint="Drei Zeichen, erscheint im Stundenplan.">
+                                <Input defaultValue="mia" />
+                            </Field>
+                            <Field label="Rolle">
+                                <NativeSelect defaultValue="lp">
+                                    <option value="lp">Lehrperson</option>
+                                    <option value="sl">Schulleitung</option>
+                                </NativeSelect>
+                            </Field>
+                            <Field label="Personalnummer" hint="Kommt aus dem Personalsystem.">
+                                <Input readOnly defaultValue="1024" />
+                            </Field>
+                        </FieldRow>
+                        <Field label="Anhang">
+                            <Input type="file" />
                         </Field>
                     </Example>
                     <Example label="Checkboxen" className="grid max-w-xl gap-3">
@@ -57,17 +79,19 @@ export function FieldSeite() {
                 </div>
             }
             code={`
-import { Field, Input, Textarea, NativeSelect, Checkbox } from '@eduksx/ui';
+import { Field, FieldRow, Input, Textarea, NativeSelect, Checkbox } from '@eduksx/ui';
 
 <Field label="Begriff" hint="So, wie er im Alltag verwendet wird." required>
     <Input />                                  // id, aria-describedby und aria-invalid setzt Field
 </Field>
 <Field label="Kurzbeschreibung" error="Bitte höchstens 200 Zeichen."><Textarea /></Field>
 <Checkbox label="Im Glossar veröffentlichen" />
+<FieldRow columns={2}><Field …/><Field …/></FieldRow>   // bündig, auch wenn nur ein Feld einen Hinweis hat
 `}
             pruefen={[
                 'Beschriftung über dem Feld, Klick darauf setzt den Fokus ins Feld',
                 'Fehler mit Symbol und Text, vom Bildschirmleser zum Feld vorgelesen',
+                'Felder nebeneinander sind bündig; nur schreibgeschützte und gesperrte Felder sind grau',
                 'Rahmen der Felder mind. 3 : 1 (WCAG 1.4.11)',
             ]}
         />

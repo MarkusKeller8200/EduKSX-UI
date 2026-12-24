@@ -22,14 +22,18 @@ import { ChevronDownSymbol, ErrorSymbol } from './symbols';
 
 type FieldContextValue = { id: string; hintId?: string; errorId?: string; invalid: boolean; required: boolean; disabled: boolean };
 const FieldContext = createContext<FieldContextValue | null>(null);
+const FieldRowContext = createContext(false);
 
-/** Rahmen 3:1 zum Hintergrund (`input`, WCAG 1.4.11); Zustände Normal, Hover, Fokus, Fehler, Gesperrt, Nur lesen. */
+/**
+ * Rahmen 3:1 zum Hintergrund (`input`, WCAG 1.4.11); Zustände Normal, Hover, Fokus, Fehler, Gesperrt, Nur lesen.
+ * «Nur lesen» hängt an `data-readonly`, nicht an `:read-only`: das trifft auch auf `select`, Dateifelder und Knöpfe zu.
+ */
 const CONTROL =
     'w-full min-w-0 rounded-md border border-input bg-background text-base text-foreground shadow-xs transition-colors ' +
     'placeholder:text-muted-foreground hover:border-muted-foreground ' +
     'focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring ' +
     'aria-invalid:border-destructive aria-invalid:hover:border-destructive ' +
-    'disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60 read-only:bg-muted read-only:hover:border-input md:text-sm';
+    'disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60 data-readonly:bg-muted data-readonly:hover:border-input md:text-sm';
 
 export const FIELD_CONTROL_CLASSES = CONTROL;
 
@@ -50,6 +54,7 @@ export type FieldProps = {
 /** Feld mit Beschriftung, Hinweis und Fehler (Field). Pflichtfelder: `*` sichtbar, `required` am Feld. */
 export function Field({ label, hint, error, required = false, disabled = false, id, className, children }: FieldProps) {
     const auto = useId();
+    const inRow = useContext(FieldRowContext);
     const fieldId = id ?? auto;
     const ctx: FieldContextValue = {
         id: fieldId,
@@ -61,15 +66,50 @@ export function Field({ label, hint, error, required = false, disabled = false, 
     };
     return (
         <FieldContext.Provider value={ctx}>
-            <div data-slot="field" data-invalid={ctx.invalid || undefined} data-disabled={disabled || undefined} className={cn('grid gap-1.5', className)}>
+            <div data-slot="field" data-invalid={ctx.invalid || undefined} data-disabled={disabled || undefined} className={cn(inRow ? 'row-span-4 mb-4 grid min-w-0 grid-rows-subgrid content-start' : 'grid gap-1.5', className)}>
                 <Label htmlFor={fieldId} required={required}>
                     {label}
                 </Label>
-                {hint && <FieldHint id={ctx.hintId}>{hint}</FieldHint>}
-                {children}
-                {error && <FieldError id={ctx.errorId}>{error}</FieldError>}
+                {hint && (
+                    <FieldHint id={ctx.hintId} className={inRow ? 'row-start-2 mt-1.5' : undefined}>
+                        {hint}
+                    </FieldHint>
+                )}
+                {inRow ? (
+                    <FieldRowContext.Provider value={false}>
+                        <div className="row-start-3 mt-1.5 min-w-0">{children}</div>
+                    </FieldRowContext.Provider>
+                ) : (
+                    children
+                )}
+                {error && (
+                    <FieldError id={ctx.errorId} className={inRow ? 'row-start-4 mt-1.5' : undefined}>
+                        {error}
+                    </FieldError>
+                )}
             </div>
         </FieldContext.Provider>
+    );
+}
+
+export type FieldRowProps = {
+    /** Felder nebeneinander ab Tablet (Vorgabe 2); auf dem Handy untereinander */
+    columns?: 2 | 3 | 4;
+    /** nur `Field` als direkte Kinder */
+    children: ReactNode;
+    className?: string;
+};
+
+const FIELD_ROW_COLUMNS = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' } as const;
+
+/** Felder nebeneinander, bündig auch wenn nur eines einen Hinweis oder Fehler hat (Subgrid: Beschriftung, Hinweis, Feld, Fehler). */
+export function FieldRow({ columns = 2, children, className }: FieldRowProps) {
+    return (
+        <FieldRowContext.Provider value={true}>
+            <div data-slot="field-row" className={cn('-mb-4 grid gap-x-4', FIELD_ROW_COLUMNS[columns], className)}>
+                {children}
+            </div>
+        </FieldRowContext.Provider>
     );
 }
 

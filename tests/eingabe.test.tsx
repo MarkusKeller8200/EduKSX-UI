@@ -45,12 +45,49 @@ describe('Eingabe aus dem INTRANET (#137)', () => {
         const feld = screen.getByRole('textbox');
         await user.clear(feld);
         await user.type(feld, '15.02.2027{Enter}');
-        expect(screen.getByText(/Datum zwischen 01.03.2027/)).toBeInTheDocument();
+        expect(screen.getByText(/Datum ab 01.03.2027/)).toBeInTheDocument();
         await user.click(screen.getByRole('button', { name: 'Kalender öffnen' }));
         expect(screen.getAllByRole('columnheader')[0]).toHaveTextContent('Mo');
         expect(screen.getByRole('button', { name: 'Montag, 15. März 2027' })).toHaveFocus();
         await user.keyboard('{ArrowRight}{Enter}');
         expect(fn).toHaveBeenLastCalledWith('2027-03-16');
+    });
+
+    it('Datum (#268): ungültige Eingabe sperrt das Absenden und wird gemeldet', async () => {
+        const user = userEvent.setup();
+        const senden = vi.fn((e: Event | { preventDefault: () => void }) => e.preventDefault());
+        const gueltig = vi.fn();
+        function Formular() {
+            const [d, setD] = useState<string | null>(null);
+            return (
+                <form onSubmit={senden}>
+                    <DatePicker aria-label="Ablauf" value={d} onChange={setD} min="2027-03-01" max="2027-06-30" onValidityChange={gueltig} />
+                    <button type="submit">Speichern</button>
+                </form>
+            );
+        }
+        render(<Formular />);
+        const feld = screen.getByRole<HTMLInputElement>('textbox');
+        const speichern = screen.getByRole('button', { name: 'Speichern' });
+        await user.type(feld, '31.02.2027');
+        expect(feld.checkValidity()).toBe(false);
+        await user.click(speichern);
+        expect(senden).not.toHaveBeenCalled();
+        expect(screen.getByText(/Datum als TT.MM.JJJJ/)).toBeInTheDocument();
+        expect(gueltig).toHaveBeenLastCalledWith(expect.stringMatching(/TT.MM.JJJJ/));
+        await user.clear(feld);
+        await user.type(feld, '01.07.2027');
+        await user.click(speichern);
+        expect(senden).not.toHaveBeenCalled();
+        expect(screen.getByText('Datum zwischen 01.03.2027 und 30.06.2027 wählen.')).toBeInTheDocument();
+        await user.clear(feld);
+        await user.type(feld, '15.03.2027');
+        await user.click(speichern);
+        expect(senden).toHaveBeenCalledTimes(1);
+        expect(gueltig).toHaveBeenLastCalledWith(null);
+        await user.clear(feld);
+        await user.click(speichern);
+        expect(senden).toHaveBeenCalledTimes(2);
     });
 
     it('Datei: Typ und Grösse', () => {

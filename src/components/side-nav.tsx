@@ -795,7 +795,7 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
                 )}
                 <div className="flex min-w-0 flex-1 flex-col">
                     {/* Breadcrumbs bleiben immer stehen (§2.17): die Leiste klebt unter der Kopfzeile, scrollt nie mit. */}
-                    <div data-slot="sidebar-topbar" style={{ top }} className="sticky z-(--layer-raised) flex items-center gap-2 border-b border-border bg-background px-2 py-1.5 print:static">
+                    <div data-slot="sidebar-topbar" role="region" aria-label="Kopfleiste" style={{ top }} className="sticky z-(--layer-raised) flex items-center gap-2 border-b border-border bg-background px-2 py-1.5 print:static">
                         <SidebarTrigger />
                         <div className="min-w-0 flex-1">{topbar}</div>
                     </div>

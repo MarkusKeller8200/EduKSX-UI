@@ -57,6 +57,8 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
   stumm (`describe={false}`).
 - Nur Zusatzinformation: nichts, was man zum Bedienen zwingend braucht, keine Links darin. Auf Touch-Geräten gibt es
   keinen Hover – darum hat jeder Symbol-Knopf zusätzlich sein `aria-label`.
+- **Am Rand** (#276) verschiebt er sich seitlich in den sichtbaren Bereich (Fenster bzw. scrollende Leiste) und wechselt
+  ohne Platz auf die andere Seite. Er macht die Seite nie breiter.
 
 ### 2.3 Formularfelder (2.3, 2.5) – `Field`, `Input`, `Textarea`, `NativeSelect`, `Checkbox`, `Label`, `FieldHint`, `FieldError`
 
@@ -69,6 +71,10 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
 - `Field` verbindet Beschriftung (`for`/`id`), Hinweis und Fehler (`aria-describedby`, `aria-invalid`,
   `aria-errormessage`) automatisch; `required` und `disabled` gehen an das Feld.
 - **Reihenfolge:** Beschriftung, Hinweis, Feld, Fehler. Beschriftung immer sichtbar – der Platzhalter ersetzt sie nie.
+- **Nebeneinander** (#276): `FieldRow` (`columns` 2–4) stellt Beschriftung, Hinweis, Feld und Fehler in gemeinsame
+  Zeilen (Subgrid); Felder bleiben bündig, auch wenn nur eines einen Hinweis hat. Auf dem Handy untereinander.
+- **Grau** sind nur gesperrte und schreibgeschützte Felder. Eigene Felder mit `FIELD_CONTROL_CLASSES` setzen dafür
+  `data-readonly`.
 - **Pflicht:** `*` hinter der Beschriftung (für Bildschirmleser `required` am Feld). Formulare mit Pflichtfeldern
   erklären `*` einmal oben («* Pflichtfeld»).
 - **Fehler** immer mit Symbol und Text, beginnt für Bildschirmleser mit «Fehler:»; der Text sagt, was falsch ist und
@@ -414,6 +420,8 @@ Mehrere Werte (Klassen, Zielgruppen): Knopf mit Anzahl, Liste mit Suche und Kont
 Datum **eintippen** (TT.MM.JJJJ, auch «15.3.27») oder im **Kalender** wählen. Woche beginnt am Montag, heute ist
 markiert, frühestes/spätestes Datum gesperrt und beim Eintippen geprüft (Fehler sagt den erlaubten Bereich). Kalender:
 Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat (Shift: Jahr), Pos1/Ende, Enter, Esc. Werte als `JJJJ-MM-TT`.
+Eine ungültige oder nicht erlaubte Eingabe **sperrt das Absenden** des Formulars (`setCustomValidity`, #268); Formulare
+mit `noValidate` erfahren davon über `onValidityChange`.
 
 ### 2.33 Datei hochladen (#137) – `FileDrop`, `Attachment`
 
@@ -609,6 +617,8 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
   Wiederholung mit Symbol. Mehrtägige Termine erscheinen an jedem Tag.
 - **Tastatur** im Monat und im Mini-Kalender wie in der Datumsauswahl (2.32): Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat
   (Shift ±1 Jahr), Pos1/Ende, Enter öffnet den Tag. Termine im Monat öffnen sich per Maus oder über die Tagesansicht.
+- **Heute** hat in allen Ansichten die Fläche `primary`, in der `Agenda` das Wort «heute» (#273). Der Name von Terminen
+  und Tagen beginnt mit dem sichtbaren Text (WCAG 2.5.3).
 - **Schmal** (unter `md`): «Woche» zeigt die `Agenda` (Liste nach Tagen); Monat scrollt waagrecht.
 - `Agenda`: Liste nach Tagen, leere Tage fallen weg, Feiertage und schulfreie Tage bleiben («Keine Termine.»).
 - Datumshilfen ohne Abhängigkeit in `src/lib/calendar.ts` (`addDays`, `isoWeek`, `monthWeeks`, `formatDayLong` …).
@@ -807,7 +817,8 @@ EduKSX-Glossary, nie geraten.
 
 Für das Seitenmuster «Entwickler» (KONZEPT-OBERFLAECHE §3.16): Aufruf mit **Methode als Text** (GET, POST, PUT, PATCH,
 DELETE; Farbe zusätzlich), Pfad in Mono, Zusammenfassung; aufklappbar Berechtigung, Parameter (Pflicht mit *),
-Beispiel-Anfrage und -Antwort (CodeBlock mit Kopieren). Nur erfundene Beispieldaten.
+Beispiel-Anfrage und -Antwort (CodeBlock mit Kopieren). Nur erfundene Beispieldaten. `level` setzt die Stufe der
+Überschrift (Vorgabe 4, #273).
 
 ### 2.72 Sitemap (#206) – `Sitemap`, `buildSitemap`, `countSitemap`, `filterSitemap`
 

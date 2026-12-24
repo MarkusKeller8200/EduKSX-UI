@@ -26,8 +26,8 @@ export { Button, IconButton, buttonClasses, BUTTON_VARIANTS, BUTTON_SIZES, TOGGL
 export type { ButtonProps, IconButtonProps, ButtonVariant, ButtonSize } from './components/button';
 export { Tooltip } from './components/tooltip';
 export type { TooltipProps } from './components/tooltip';
-export { Field, Label, FieldHint, FieldError, Input, Textarea, NativeSelect, Checkbox, FieldGroup, SettingRow, FIELD_CONTROL_CLASSES } from './components/field';
-export type { FieldProps, LabelProps, InputProps, TextareaProps, NativeSelectProps, CheckboxProps, FieldGroupProps, SettingRowProps } from './components/field';
+export { Field, FieldRow, Label, FieldHint, FieldError, Input, Textarea, NativeSelect, Checkbox, FieldGroup, SettingRow, FIELD_CONTROL_CLASSES } from './components/field';
+export type { FieldProps, FieldRowProps, LabelProps, InputProps, TextareaProps, NativeSelectProps, CheckboxProps, FieldGroupProps, SettingRowProps } from './components/field';
 export { Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableEmpty } from './components/table';
 export type { TableProps, TableRowProps, TableHeadProps, TableCellProps, SortDirection } from './components/table';
 export { Dialog, AlertDialog } from './components/dialog';

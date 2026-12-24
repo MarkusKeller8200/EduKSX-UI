@@ -93,8 +93,17 @@ describe('CalendarView, MiniCalendar, Agenda (#150)', () => {
         await user.click(screen.getByRole('button', { name: 'Woche' }));
         expect(screen.getByRole('heading', { name: /KW 11/ })).toBeInTheDocument();
         expect(container.querySelector('[data-slot="now-line"]')).not.toBeNull();
-        expect(screen.getAllByRole('button', { name: /Schulleitung, Dienstag, 16\. März 2027, 14:00–15:00/ }).length).toBeGreaterThan(0);
+        expect(screen.getAllByRole('button', { name: /^Schulleitung 14:00–15:00, Dienstag, 16\. März 2027/ }).length).toBeGreaterThan(0);
         await expectAccessible(container, 'CalendarView Woche');
+        // Sichtbarer Text ist Teil des Namens (WCAG 2.5.3, #273)
+        expect(screen.getByRole('button', { name: 'Di 16. März 2027, Tag öffnen' })).toBeInTheDocument();
+    });
+
+    it('nennt heute in der Jahresansicht mit eigener Fläche statt mit Schriftfarbe (#273)', () => {
+        const { container } = render(<Test start="jahr" />);
+        const heute = Array.from(container.querySelectorAll('td span')).filter((e) => e.textContent?.endsWith('(heute)') && e.classList.contains('bg-primary'));
+        expect(heute).toHaveLength(1);
+        expect(container.querySelector('td.text-primary')).toBeNull();
     });
 
     it('Mini-Kalender und Agenda', async () => {
