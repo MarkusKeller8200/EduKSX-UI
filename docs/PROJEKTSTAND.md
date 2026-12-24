@@ -2,10 +2,10 @@
 
 > Stand 23.12.2026 (abends): Rollen im Modul vergeben (#264, KONZEPT-BAUSTEINE §2.74, Architektur RO30) als
 > `RoleAssignments` in `@eduksx/ui/experimental`, Testseite `EDX-UI:rollenvergabe`; Rechteübersicht um «im Modul vergeben»
-> und «im Modul ausgesetzt» ergänzt. Status: Im Test. Daten aus EduKSX-Core #509. Status: Offen.
+> und «im Modul ausgesetzt» ergänzt. Status: Erledigt. Daten aus EduKSX-Core #509. Status: Offen.
 >
 > Stand 23.12.2026: Rechteübersicht der Person (#262, KONZEPT-BAUSTEINE §2.73, Architektur RO29) als `RightsOverview` in
-> `@eduksx/ui/experimental`, Testseite `EDX-UI:rechteuebersicht`. Status: Im Test. Die Daten aus EduKSX-Core #506 und die
+> `@eduksx/ui/experimental`, Testseite `EDX-UI:rechteuebersicht`. Status: Erledigt. Die Daten aus EduKSX-Core #506 und die
 > Übernahme in den Modulen folgen. Status: Offen.
 >
 > Stand 16.12.2026 (02:00): Offene Issues umgesetzt (Auftrag Markus, Meilenstein 0.14.0): #206 Baustein `Sitemap` mit

@@ -5,24 +5,33 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 24.12.2026 – Issues im Test abgeschlossen
+
+- Auf Anweisung der projektverantwortlichen Person Testlisten abgehakt, Meilenstein 0.14.0 gesetzt und geschlossen:
+  #240, #243, #245, #247, #248, #250, #256, #258, #262, #264, #269. Status: Erledigt.
+- Bereits geschlossene #222, #223, #224 aus der Sammlung «Stabile Schnittstelle und Verteilung» in den Meilenstein
+  0.14.0 verschoben. Status: Erledigt.
+- Version 0.14.0: Release vom Projektverantwortlichen per Kachel gewünscht, Version-PR #279. Status: In Arbeit.
+- Meilenstein «0.15.0 – Fehler und Bausteine für die Module» angelegt; alle 15 offenen Issues (auch aus den Sammlungen)
+  sind dort und zur Umsetzung freigegeben. Status: In Arbeit.
+
 ## Nachtrag 23.12.2026 – Lokal im Docker testen (#269)
 
 - `docker-lokal.ps1`: Container `eduksx-ui` aus einer eigenen Kopie des Repos, gleiches Dockerfile wie DEV, Umgebung
-  `local`. Anleitung in `gui-tester/README.md`. Status: Im Test.
-- PR #270 gemergt. Projektverantwortliche:r arbeitet die Testliste in #269 ab (Umstellen auf `main`, Oberfläche, ganzer
-  Lauf des GUI-Testers im Container) und schliesst das Issue. Status: Im Test.
+  `local`. Anleitung in `gui-tester/README.md`. Status: Erledigt.
+- PR #270 gemergt, #269 am 24.12.2026 abgehakt und geschlossen. Status: Erledigt.
 - Andere lokale Module und den Core-Testhost aus dem Container prüfen: #271 (`triage`). Status: Offen.
 
 ## Nachtrag 23.12.2026 – Rollen im Modul vergeben (#264)
 
-- `RoleAssignments` und Ergänzung von `RightsOverview` nach EduKSX-Architektur KONZEPT-ROLLEN §8m. Status: Im Test.
+- `RoleAssignments` und Ergänzung von `RightsOverview` nach EduKSX-Architektur KONZEPT-ROLLEN §8m. Status: Erledigt.
 - Form der Daten (`RoleAssignmentsData`) ist ein Vorschlag an EduKSX-Core #509 (0.13.0); dort abgleichen. Status: Offen.
 - Geltungsbereich bei der Vergabe (VM20, ZU PRÜFEN) fehlt bewusst. Status: Offen.
 - Prüfung mit einem echten Screenreader bei der Übernahme im ersten Modul. Status: Offen.
 
 ## Nachtrag 23.12.2026 – Rechteübersicht der Person (#262)
 
-- `RightsOverview` in `@eduksx/ui/experimental` nach EduKSX-Architektur KONZEPT-ROLLEN §8l (RU1–RU8). Status: Im Test.
+- `RightsOverview` in `@eduksx/ui/experimental` nach EduKSX-Architektur KONZEPT-ROLLEN §8l (RU1–RU8). Status: Erledigt.
 - Form der Daten steht in EduKSX-Core #506 als Entwurf; ändert sie sich dort, `RightsOverviewData` nachführen.
   Status: Offen.
 - Übernahme in den Modulen mit eigenen Issues, nach dem Core-Baustein; danach Wechsel in den stabilen Einstieg.
