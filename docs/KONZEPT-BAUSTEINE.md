@@ -57,6 +57,8 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
   stumm (`describe={false}`).
 - Nur Zusatzinformation: nichts, was man zum Bedienen zwingend braucht, keine Links darin. Auf Touch-Geräten gibt es
   keinen Hover – darum hat jeder Symbol-Knopf zusätzlich sein `aria-label`.
+- **Am Rand** (#276) verschiebt er sich seitlich in den sichtbaren Bereich (Fenster bzw. scrollende Leiste) und wechselt
+  ohne Platz auf die andere Seite. Er macht die Seite nie breiter.
 
 ### 2.3 Formularfelder (2.3, 2.5) – `Field`, `Input`, `Textarea`, `NativeSelect`, `Checkbox`, `Label`, `FieldHint`, `FieldError`
 
@@ -69,6 +71,10 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
 - `Field` verbindet Beschriftung (`for`/`id`), Hinweis und Fehler (`aria-describedby`, `aria-invalid`,
   `aria-errormessage`) automatisch; `required` und `disabled` gehen an das Feld.
 - **Reihenfolge:** Beschriftung, Hinweis, Feld, Fehler. Beschriftung immer sichtbar – der Platzhalter ersetzt sie nie.
+- **Nebeneinander** (#276): `FieldRow` (`columns` 2–4) stellt Beschriftung, Hinweis, Feld und Fehler in gemeinsame
+  Zeilen (Subgrid); Felder bleiben bündig, auch wenn nur eines einen Hinweis hat. Auf dem Handy untereinander.
+- **Grau** sind nur gesperrte und schreibgeschützte Felder. Eigene Felder mit `FIELD_CONTROL_CLASSES` setzen dafür
+  `data-readonly`.
 - **Pflicht:** `*` hinter der Beschriftung (für Bildschirmleser `required` am Feld). Formulare mit Pflichtfeldern
   erklären `*` einmal oben («* Pflichtfeld»).
 - **Fehler** immer mit Symbol und Text, beginnt für Bildschirmleser mit «Fehler:»; der Text sagt, was falsch ist und
@@ -111,9 +117,17 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
 - **Auswahl** (`selectable`): Kästchen je Zeile mit Namen, Kopf-Kästchen «alle sichtbaren» (teilweise = gemischt).
 - **Farbige Werte** (`colors` je Spalte) als `ValueBadge` (2.39). Kopfzeile bleibt beim Scrollen stehen, der Bereich
   scrollt in sich (höchstens 32 rem hoch).
+- **Gruppen** (`groupKeys`, #274): Auswahl «Gruppieren»; Zwischenzeilen mit Name und Anzahl, als Knopf auf- und
+  zuklappbar (`aria-expanded`). Sortieren wirkt in der Gruppe; ist nach der Gruppenspalte sortiert, dreht das die Gruppen.
+- **Spaltenbreiten** (`resizable`): Splitter am Kopf (`role="separator"`): ziehen, Pfeiltasten 16 px, mit Umschalt 64 px;
+  Doppelklick oder Enter passt an den Inhalt an. «Spalten» › «Breiten zurücksetzen». Vorgabe je Spalte mit `width`.
+- **Merken** (`storageKey`): Breiten und Sortierung im Browser unter `eduksx:tabelle:<name>`, ohne Personenbezug.
+- **Stehende Spalten** (`pin: 'left' | 'right'`): Schlüsselspalte links, Aktionen rechts; auf dem Handy nur links.
+- **Freier Inhalt** (`cell`), eigener Wert zum Sortieren (`sortValue`), Knopfspalte (`action`: ohne Sortieren, Filter,
+  Suche und Export). **Viele Zeilen:** die ersten 80 sofort, der Rest in Schritten.
 - **Aus dem INTRANET noch offen** (nach Bedarf, je eigene Version): Kopieren/Einfügen von Bereichen (auch aus Excel),
-  Bereiche mit Umschalt wählen, Ctrl+Y, Gruppieren (auch nach Mehrfachwerten), Spalten verschieben (Einrastpunkt),
-  fixieren, Breite ziehen/automatisch, Kachelansicht, Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
+  Bereiche mit Umschalt wählen, Ctrl+Y, Gruppieren nach Mehrfachwerten, Spalten verschieben (Einrastpunkt),
+  Kachelansicht, Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
   Zeile, Tabelle und Kopf mit eigenen Zeilen-Einträgen, «Neue Zeile», eigene Exporte, Editoren für Mehrfachauswahl
   (Häkchen-Liste) und Datum (Kalender, Leeren, Heute), Sortieren-Dialog mit drei Stufen.
 
@@ -414,6 +428,8 @@ Mehrere Werte (Klassen, Zielgruppen): Knopf mit Anzahl, Liste mit Suche und Kont
 Datum **eintippen** (TT.MM.JJJJ, auch «15.3.27») oder im **Kalender** wählen. Woche beginnt am Montag, heute ist
 markiert, frühestes/spätestes Datum gesperrt und beim Eintippen geprüft (Fehler sagt den erlaubten Bereich). Kalender:
 Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat (Shift: Jahr), Pos1/Ende, Enter, Esc. Werte als `JJJJ-MM-TT`.
+Eine ungültige oder nicht erlaubte Eingabe **sperrt das Absenden** des Formulars (`setCustomValidity`, #268); Formulare
+mit `noValidate` erfahren davon über `onValidityChange`.
 
 ### 2.33 Datei hochladen (#137) – `FileDrop`, `Attachment`
 
@@ -494,6 +510,12 @@ Titel und ist **immer auch als Tabelle** lesbar (Umschalter «Als Tabelle»; bei
 Wert, Anteil und Total). Werte stehen als Zahl daneben, nie nur Farbe; Zahlen im Schweizer Format, Einheit nach der
 Zahl, Achse ab 0. Formen: einfache Balken, zwei Werte je Zeile (gekauft/zugewiesen), Verlauf als Linien, Anteile als
 Ring (Prozent ergeben genau 100). Kleine Verläufe im Cockpit: `TrendLine`.
+
+- **Grosse Beträge** (#278): Die y-Achse nimmt den Platz, den ihre Zahlen brauchen. Die Schrift bleibt auf dem Handy
+  gleich gross; passen nicht alle Bezeichnungen der x-Achse, steht nur jede zweite, dritte …
+- **Fehlende Werte** (`null`): Lücke in der Linie, «–» in der Tabelle, nie 0.
+- **Balken** aller Zeilen liegen im selben Raster: Gleiche Werte sind gleich lang. Lange Bezeichnungen brechen um oder
+  stehen mit `labelPosition="top"` über dem Balken.
 
 ### 2.43 Zeitleiste (#138) – `Timeline`
 
@@ -609,6 +631,8 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
   Wiederholung mit Symbol. Mehrtägige Termine erscheinen an jedem Tag.
 - **Tastatur** im Monat und im Mini-Kalender wie in der Datumsauswahl (2.32): Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat
   (Shift ±1 Jahr), Pos1/Ende, Enter öffnet den Tag. Termine im Monat öffnen sich per Maus oder über die Tagesansicht.
+- **Heute** hat in allen Ansichten die Fläche `primary`, in der `Agenda` das Wort «heute» (#273). Der Name von Terminen
+  und Tagen beginnt mit dem sichtbaren Text (WCAG 2.5.3).
 - **Schmal** (unter `md`): «Woche» zeigt die `Agenda` (Liste nach Tagen); Monat scrollt waagrecht.
 - `Agenda`: Liste nach Tagen, leere Tage fallen weg, Feiertage und schulfreie Tage bleiben («Keine Termine.»).
 - Datumshilfen ohne Abhängigkeit in `src/lib/calendar.ts` (`addDays`, `isoWeek`, `monthWeeks`, `formatDayLong` …).
@@ -807,7 +831,8 @@ EduKSX-Glossary, nie geraten.
 
 Für das Seitenmuster «Entwickler» (KONZEPT-OBERFLAECHE §3.16): Aufruf mit **Methode als Text** (GET, POST, PUT, PATCH,
 DELETE; Farbe zusätzlich), Pfad in Mono, Zusammenfassung; aufklappbar Berechtigung, Parameter (Pflicht mit *),
-Beispiel-Anfrage und -Antwort (CodeBlock mit Kopieren). Nur erfundene Beispieldaten.
+Beispiel-Anfrage und -Antwort (CodeBlock mit Kopieren). Nur erfundene Beispieldaten. `level` setzt die Stufe der
+Überschrift (Vorgabe 4, #273).
 
 ### 2.72 Sitemap (#206) – `Sitemap`, `buildSitemap`, `countSitemap`, `filterSitemap`
 
@@ -854,7 +879,8 @@ Kennung `EDX-UI:rechteuebersicht`. Jedes Modul mit Anmeldung zeigt der angemelde
   die wirksamen Rechte. Ohne Rolle ein Satz. Danach die Grundrechte und, wo vorhanden, die Zugangsrolle.
 - **Nicht wirksame Rollen:** eigener Block mit Zustand («ruht», «abgelaufen», «noch nicht gültig»), Datum und Grund aus
   der festen Liste, ohne einzelne Rechte.
-- **Weitere Rollen (ausgegraut):** je Rolle «nicht zugewiesen» und die Stelle, die sie vergibt; darüber der Weg zur Rolle
+- **Weitere Rollen (ausgegraut):** je Rolle «nicht zugewiesen» und die Stelle, die sie vergibt, bei im Modul
+  vergebbaren Rollen (`in_module`, RU6, #267) zusätzlich «auch durch die Verwaltung dieses Moduls»; darüber der Weg zur Rolle
   und die Kontaktangabe der Stelle (nur `mailto:` und `https:`). Kein Name einer Person, keine Anzahl, kein Antrag (RU8).
 - **Nie nur Farbe:** Zustand immer als Symbol und Text; ausgegraut heisst `muted-foreground` und gestrichelter Rand, nie
   Transparenz (Kontrast AA bleibt). Ausgegraute Rollen sind Text, keine gesperrten Bedienelemente.
@@ -940,6 +966,41 @@ import { DeveloperMode, developerModeCommands } from '@eduksx/ui/experimental';
 <CommandPaletteButton items={[...befehle, ...developerModeCommands(darfEntwickeln)]} />
 <DeveloperMode allowed={darfEntwickeln} />
 ```
+
+### 2.76 Rechteverwaltung für EduKSX-Ident (#255) – `Memberships` und Bestand
+
+Welche Komponenten das Portal der Schule braucht (EduKSX-Architektur KONZEPT-IDENT §3b, VS2, VS7–VS9, EL1–EL13) und was
+heute bereitsteht. Stand 24.12.2026.
+
+| Komponente | Regel | Bestand | Status |
+| --- | --- | --- | --- |
+| Rollen je Person: vergeben, entziehen, aussetzen | VS8 | `RoleAssignments` (§2.74, experimentell). Texte gehen vom Modul aus («Weiter zu Ident») und lassen sich über `labels` ersetzen | Erledigt |
+| Eigene Rollen und Rechte der Person | VS15 | `RightsOverview` (§2.73, experimentell) | Erledigt |
+| Stand einer Freigabe mit zweiter Person | VS8 | `ApprovalFlow` zeigt die Stufen; Liste offener Anträge mit Bestätigen und Ablehnen fehlt | Offen |
+| Überprüfung der Zuweisungen (bestätigen, nicht bestätigen, Frist) | VS9 | fehlt; `RoleAssignments` zeigt nur den Hinweis «Sichtung ausstehend» | Offen |
+| Rollen und Zuordnung (welche Rolle woraus folgt) | VS2 | fehlt; `ResponsibilityMatrix` ist ein Funktionendiagramm, keine Rollenverwaltung | Offen |
+| Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | `Memberships` (Etappe 1, freigegeben 24.12.2026, experimentell) | Im Test |
+| Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | `Memberships`, Teil «Personen der Schule», ohne Export | Im Test |
+| Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | fehlt | Offen |
+
+Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Konzept eine eigene Freigabe.
+
+`Memberships` (Kennung `EDX-UI:zugehoerigkeiten`, Einstieg `@eduksx/ui/experimental`):
+
+- **Der Baustein entscheidet nichts:** Mögliche Schritte stehen in den Daten (`actions`), Ident prüft jeden Schritt
+  selbst. Zusätzlich zeigt er nie Schritte an der eigenen Person.
+- **Bestätigen:** «Mitglied» ist immer vorgewählt, auch wenn Edulog «Admin» vorschlägt. «Admin» wird ein Antrag mit
+  zweiter Person (VS8). **Ablehnen** löscht den Vorschlag, **Entziehen** nennt die Folge für Zugang und Konto.
+- **Übersicht:** je Person Rolle in der Schule, Anmeldeweg, Funktionsrollen mit Stand, seit, bis und durch wen (VS9).
+- **Datenminimierung (VS10):** Die Typen kennen weder Kennung des Anbieters noch Anmeldezeit noch andere Schulen;
+  E-Mail nur, wenn sie gleichnamige Personen unterscheidet. Kein Export, nichts wird im Browser gespeichert.
+- **Abgewiesen, Ladefehler, Ausgang** wie bei `RoleAssignments` (§2.74).
+
+| Offener Punkt | Status |
+| --- | --- |
+| Form der Daten ist ein Vorschlag; mit EduKSX-Ident abgleichen, sobald dort gebaut wird | Offen |
+| Frist bis zur Löschung eines Kontos ohne Zugehörigkeit (VS7, 30 Tage ZU PRÜFEN): Text nennt darum keine Zahl | Offen |
+| Prüfung mit einem echten Screenreader | Offen |
 
 ## 3. Technik und Tokens
 

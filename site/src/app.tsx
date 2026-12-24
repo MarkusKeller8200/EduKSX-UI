@@ -184,6 +184,7 @@ function VorschauLeiste() {
     const s = useSettings();
     const device = s.ansicht === 'handy' || s.ansicht === 'tablet';
     return (
+        <section aria-label="Vorschau der Testseite">
         <div role="toolbar" aria-label="Vorschau" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-sidebar px-4 py-1.5 text-sidebar-foreground">
             <span className="text-sm text-muted-foreground">Vorschau</span>
             <ToggleGroupBar
@@ -228,6 +229,7 @@ function VorschauLeiste() {
             />
             {s.vergleich && <span className="text-xs text-muted-foreground">Vergleich: Die Seite bleibt hell, jedes Beispiel erscheint hell und dunkel nebeneinander.</span>}
         </div>
+        </section>
     );
 }
 

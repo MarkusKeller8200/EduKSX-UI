@@ -22,6 +22,24 @@ export type {
     AssignmentResult,
     SuspensionReason,
 } from './components/role-assignments';
+
+// Zugehörigkeiten und Übersicht der Organisation im Portal von Ident (#255, KONZEPT-BAUSTEINE 2.76)
+export { Memberships, MEMBERSHIPS_LABELS } from './components/memberships';
+export type {
+    MembershipsData,
+    MembershipsProps,
+    MembershipsLabels,
+    MembershipRequest,
+    MembershipResult,
+    MembershipProblem,
+    MembershipProposal,
+    MembershipLogin,
+    MembershipSource,
+    MembershipRole,
+    MemberFunctionRole,
+    OrganizationMember,
+} from './components/memberships';
+
 // Entwicklermodus: UI-Bausteine in den Modulen anzeigen (#281, DS39, KONZEPT-BAUSTEINE 2.75)
 export { DeveloperMode, developerModeCommands, DEVELOPER_MODE_EVENT } from './components/developer-mode';
 export type { DeveloperModeProps } from './components/developer-mode';

@@ -9,8 +9,51 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Behoben
+
+- **Auswahl- und Dateifelder sind nicht mehr grau (#276):** nur noch gesperrte und schreibgeschützte Felder. Wer
+  `FIELD_CONTROL_CLASSES` für eigene Felder mit `readOnly` verwendet, setzt dazu `data-readonly`. `EDX-UI:formularfelder`
+- **Tooltips am Rand (#276):** bleiben ganz lesbar, machen die Seite nicht breiter und wechseln ohne Platz auf die
+  andere Seite. `EDX-UI:tooltip`
+- **Datumsfeld (#268):** ungültige oder nicht erlaubte Eingaben sperren das Absenden des Formulars; neu meldet
+  `onValidityChange` den Zustand. `EDX-UI:datumsauswahl`
+- **Kalender (#273):** «heute» ist auch in Ferien genügend kontrastreich; der Name von Terminen und Tagen beginnt mit dem
+  sichtbaren Text. Tests, die Termine über den Namen suchen, sind anzupassen. `EDX-UI:kalender`
+- **Wortmarke (#266):** Segmente erscheinen über `::before`, axe-core meldet den Kontrast des Logos nicht mehr. Tests, die
+  den Text der Wortmarke lesen, prüfen neu den Namen (`aria-label`). `EDX-UI:brand-wordmark`
+- **Fusszeile (#277):** Darstellung in allen Modulen im ruhigen Glossary-Stil: Links in Linkfarbe, unterstrichen beim
+  Zeigen, ganze Linktexte ohne Trennung, «Developed by» rechts. Auf dem Handy öffnen die Links über der Zeile mit dem
+  Knopf. Neu `linkComponent` für Links des Frameworks. Tests, die «Version x» als einen Text suchen, prüfen neu den Namen
+  des Links. `EDX-UI:app-footer`
+- **Kopfleiste der Seitenleiste (#273, #266):** `SidebarLayout` zeichnet sie als benannten Bereich aus, damit ihre Knöpfe
+  in einer Landmarke liegen. `EDX-UI:menue`
+
 ### Hinzugefügt
 
+- **Zugehörigkeiten der Schule (#255, KONZEPT-BAUSTEINE §2.76):** Baustein `Memberships` in `@eduksx/ui/experimental`
+  für das Portal von EduKSX-Ident: Vorschläge bestätigen oder ablehnen, Zugehörigkeiten entziehen, Übersicht der Personen
+  mit Rollen. `EDX-UI:zugehoerigkeiten`
+- **Tabelle (#274):** `DataTable` mit Gruppen (`groupKeys`), einstellbaren Spaltenbreiten (`resizable`), Merken im Browser
+  (`storageKey`), stehenden Spalten (`pin`), freiem Zellinhalt (`cell`, `sortValue`, `action`); lange Listen erscheinen
+  in Schritten. Bisherige Aufrufe bleiben gleich. `EDX-UI:tabellen`
+- **GUI-Tester im Docker (#271):** `docker-lokal.ps1 -LokaleModule` lässt den Container Module und den Core-Testhost auf
+  dem eigenen Rechner erreichen; ohne die Angabe bleibt er für sich. `EDX-UI:gui-tester`
+- **Kopfzeile (#275):** `AppHeader` mit `sticky` (setzt `--kopf-hoehe`), Menü und Symbolen auf dem Handy (`mobileMenu`,
+  `mobileActions`), zweiter Zeile (`secondRow`), `linkComponent`, `widthClassName` und `alignClassName`. Bisherige
+  Aufrufe bleiben gleich. `EDX-UI:app-header`
+- **Fusszeile mit allen Pflichtlinks nach MV8 (#236, GUIDELINE §4.1):** `AppFooter` kennt neu `imprintHref`, `apiHref`,
+  `developerHref`, `aiHref`, `dataLicense`, `dataLicenseUrl`, `pagesUrl` und `sponsorUrl`, in fester Reihenfolge.
+  **Übernahme nötig:** Impressum, API, Entwickler, KI-Hinweise, Datenlizenz, GitHub Pages und Ko-fi über diese Angaben
+  setzen statt über `links`. `EDX-UI:app-footer`
+- **Modulwechsel nach S7 (#231):** `moduleLinks` übernimmt die Antwort von `GET /api/v1/me/modules`; `ModuleSwitcher`
+  zeigt «lädt» (`loading`), «leer» (`showEmpty`) und «nur ein Modul». `EDX-UI:module-switcher`
+- **Diagramme (#278):** `LineChart` mit Achse nach Bedarf, gleich grosser Schrift auf dem Handy und `null` für fehlende
+  Werte («–» in der Tabelle); `BarChart` mit gleich langen Balken für gleiche Werte und `labelPosition="top"`.
+  `EDX-UI:diagramme`
+- **Rechteübersicht (#267, RU6):** freiwilliges Merkmal `in_module` je weitere Rolle, Text «auch durch die Verwaltung
+  dieses Moduls». `EDX-UI:rechteuebersicht`
+- **`FieldRow` (#276):** Felder nebeneinander, bündig auch mit nur einem Hinweis. `EDX-UI:formularfelder`
+- **`ApiEndpoint` mit `level` (#273):** Stufe der Überschrift wählbar. `EDX-UI:muster-entwickler`
 - **Entwicklermodus (#281, DS39, KONZEPT-BAUSTEINE §2.75):** `DeveloperMode` und `developerModeCommands` in
   `@eduksx/ui/experimental` zeigen in einem Modul die genutzten Bausteine beim Überfahren, als Rahmen oder als Liste;
   Alt+Klick kopiert die Kennung. Nur in DEV und TEST mit dem Recht `system.develop`; die Anzeige wird erst beim

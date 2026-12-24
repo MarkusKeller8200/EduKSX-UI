@@ -232,7 +232,8 @@ function TerminChip({ occ, onSelect, kompakt }: { occ: CalendarOccurrence; onSel
     const ev = occ.event;
     const c = farbe(ev.color);
     const zeit = ev.start ? `${ev.start} ` : '';
-    const name = `${ev.title}, ${formatTimeRange(ev.start, ev.end)}${ev.location ? `, ${ev.location}` : ''}${ev.tentative ? ', provisorisch' : ''}`;
+    // Beginnt mit dem sichtbaren Text «HH:MM Titel» (WCAG 2.5.3)
+    const name = `${zeit}${ev.title}, ${ev.start ? (ev.end ? `bis ${ev.end}` : 'ohne Ende') : 'ganztägig'}${ev.location ? `, ${ev.location}` : ''}${ev.tentative ? ', provisorisch' : ''}`;
     return (
         <button
             type="button"
@@ -282,8 +283,9 @@ export function Agenda({ events, from, days = 14, marks = [], onEventSelect, lev
         <div data-edx="kalender" data-slot="agenda" className={cn('space-y-4', className)}>
             {tage.map((d) => (
                 <section key={d} aria-label={formatDayLong(d)}>
-                    <H className={cn('mb-1.5 flex flex-wrap items-baseline gap-2 text-sm font-semibold', d === todayIso() && 'text-primary')}>
+                    <H className="mb-1.5 flex flex-wrap items-baseline gap-2 text-sm font-semibold">
                         {formatDayLong(d, false)}
+                        {d === todayIso() && <span className="rounded bg-primary px-1.5 text-xs font-semibold text-primary-foreground">heute</span>}
                         {marksOn(d, marks).map((mk) => (
                             <span key={mk.label} className={cn('rounded px-1.5 text-xs font-normal text-foreground', MARK_CLASSES[mk.kind])}>
                                 {MARK_LABEL[mk.kind]}: {mk.label}
@@ -595,8 +597,10 @@ function Zeitraster({
                 return (
                     <div key={d} className={cn('border-b border-l border-border px-2 py-1.5 text-center text-sm', mk ? MARK_CLASSES[mk.kind] : isWeekend(d) && 'bg-muted/60')}>
                         {onDay ? (
-                            <button type="button" aria-label={formatDayLong(d)} onClick={() => onDay(d)} className="cursor-pointer rounded px-1 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
+                            <button type="button" onClick={() => onDay(d)} className="cursor-pointer rounded px-1 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
                                 {inhalt}
+                                {' '}
+                                <span className="sr-only">{`${MONTHS_DE[dateParts(d).m - 1]} ${dateParts(d).y}, Tag öffnen`}</span>
                             </button>
                         ) : (
                             <span>{inhalt}</span>
@@ -654,13 +658,14 @@ function Zeitraster({
                                     type="button"
                                     data-edx="kalender"
                                     data-slot="calendar-event"
-                                    aria-label={`${o.event.title}, ${formatDayLong(d)}, ${formatTimeRange(o.event.start, o.event.end)}${o.event.location ? `, ${o.event.location}` : ''}${o.event.tentative ? ', provisorisch' : ''}`}
                                     onClick={() => onEventSelect?.(o)}
                                     className={cn('absolute cursor-pointer overflow-hidden rounded-md border px-1.5 py-0.5 text-left text-xs hover:brightness-95 focus-visible:z-(--layer-raised) focus-visible:outline-2 focus-visible:outline-ring', c.badge, o.event.tentative && 'border-dashed')}
                                     style={{ top: ((s - h0 * 60) / 60) * PX + 1, height: Math.max(20, ((e - s) / 60) * PX - 2), left: `calc(${(spur[i] / spuren) * 100}% + 2px)`, width: `calc(${100 / spuren}% - 4px)` }}
                                 >
                                     <span className="block truncate font-medium">{o.event.title}</span>
+                                    {' '}
                                     <span className="block truncate font-mono tabular-nums opacity-90">{formatTimeRange(o.event.start, o.event.end)}</span>
+                                    <span className="sr-only">{`, ${formatDayLong(d)}${o.event.location ? `, ${o.event.location}` : ''}${o.event.tentative ? ', provisorisch' : ''}`}</span>
                                 </button>
                             );
                         })}
@@ -712,9 +717,9 @@ function Jahresansicht({ start, events, marks, today, onMonth }: { start: IsoDat
                                                 <td
                                                     key={d}
                                                     title={tagesName(d, marks, tageMitTermin.has(d) ? 1 : 0).replace(/1 Termin$/, 'mit Terminen')}
-                                                    className={cn('h-5 tabular-nums', mk ? MARK_CLASSES[mk.kind] : isWeekend(d) && 'bg-muted/60 text-muted-foreground', d === today && 'font-bold text-primary underline', tageMitTermin.has(d) && 'font-semibold')}
+                                                    className={cn('h-5 tabular-nums', mk ? MARK_CLASSES[mk.kind] : isWeekend(d) && 'bg-muted/60 text-muted-foreground', tageMitTermin.has(d) && 'font-semibold')}
                                                 >
-                                                    {dateParts(d).d}
+                                                    {d === today ? <span className="inline-block min-w-4 rounded bg-primary px-0.5 font-bold text-primary-foreground">{dateParts(d).d}<span className="sr-only"> (heute)</span></span> : dateParts(d).d}
                                                     {tageMitTermin.has(d) && <span className="sr-only"> (Termine)</span>}
                                                 </td>
                                             );

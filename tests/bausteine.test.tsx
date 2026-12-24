@@ -4,10 +4,13 @@ import { useState } from 'react';
 import {
     Alert,
     AlertDialog,
+    BrandWordmark,
     Button,
     Checkbox,
     Dialog,
+    FIELD_CONTROL_CLASSES,
     Field,
+    FieldRow,
     IconButton,
     Input,
     NativeSelect,
@@ -24,6 +27,7 @@ import {
     buttonClasses,
     type SortDirection,
 } from '../src';
+import { tooltipShift } from '../src/components/tooltip';
 
 describe('Button', () => {
     it('ist ein Knopf vom Typ «button» mit Variante und Tastaturbedienung', async () => {
@@ -392,5 +396,54 @@ describe('Hinweisbox', () => {
         );
         await user.click(screen.getByRole('button', { name: 'Hinweis schliessen' }));
         expect(onDismiss).toHaveBeenCalledOnce();
+    });
+});
+
+describe('Darstellung (#276, #266)', () => {
+    it('färbt nur schreibgeschützte Felder, nicht Auswahl- und Dateifelder', () => {
+        expect(FIELD_CONTROL_CLASSES).not.toMatch(/(^|\s)read-only:/);
+        const { container } = render(
+            <>
+                <Input readOnly defaultValue="a" />
+                <Input type="file" />
+            </>,
+        );
+        const [lesen, datei] = Array.from(container.querySelectorAll('input'));
+        expect(lesen).toHaveAttribute('data-readonly');
+        expect(datei).not.toHaveAttribute('data-readonly');
+    });
+
+    it('FieldRow stellt Beschriftung, Hinweis, Feld und Fehler in gemeinsame Zeilen', () => {
+        const { container } = render(
+            <FieldRow>
+                <Field label="Vorname">
+                    <Input />
+                </Field>
+                <Field label="Kürzel" hint="Drei Zeichen" error="Fehlt">
+                    <Input />
+                </Field>
+            </FieldRow>,
+        );
+        const felder = Array.from(container.querySelectorAll('[data-slot="field"]'));
+        expect(felder).toHaveLength(2);
+        for (const f of felder) {
+            expect(f).toHaveClass('grid-rows-subgrid', 'row-span-4');
+            expect(f.querySelector('input')?.parentElement).toHaveClass('row-start-3');
+        }
+        expect(screen.getByLabelText(/Kürzel/)).toHaveAccessibleDescription(/Drei Zeichen/);
+    });
+
+    it('schiebt den Tooltip in den sichtbaren Bereich', () => {
+        expect(tooltipShift(-20, 60, 8, 312)).toBe(28);
+        expect(tooltipShift(280, 360, 8, 312)).toBe(-48);
+        expect(tooltipShift(100, 200, 8, 312)).toBe(0);
+        expect(tooltipShift(20, 400, 8, 312)).toBe(-12);
+    });
+
+    it('Wortmarke ist ein Bild mit Namen, ohne Fliesstext', () => {
+        render(<BrandWordmark suffix="Ident" />);
+        const marke = screen.getByRole('img', { name: 'EduKSX-Ident' });
+        expect(marke).toHaveTextContent('');
+        expect(Array.from(marke.children).map((e) => e.getAttribute('data-text')).join('')).toBe('EduKSX-Ident');
     });
 });

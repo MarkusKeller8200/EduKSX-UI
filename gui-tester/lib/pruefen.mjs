@@ -153,9 +153,9 @@ function reflowImBrowser() {
  * Prüft eine Adresse. `fortschritt(text, anteil)` meldet den Stand. Gibt { ergebnisse, laeufe, fotos } zurück.
  * ergebnisse[regelId] = { status: 'ok'|'fehler'|'warnung'|'hand'|'nicht-geprueft', funde: [{ansicht, schema, detail}] }
  */
-export async function pruefen(adresse, ordner, fortschritt = () => {}, erlaubt = () => true) {
+export async function pruefen(adresse, ordner, fortschritt = () => {}, erlaubt = () => true, browserArgs = []) {
     const { chromium } = require('playwright');
-    const browser = await chromium.launch();
+    const browser = await chromium.launch({ args: browserArgs });
     const axe = axeQuelle();
     const laeufe = [];
     const fotos = [];

@@ -291,7 +291,7 @@ import { DatePicker } from '@eduksx/ui';
 
 <Field label="Rückgabe am" hint="TT.MM.JJJJ"><DatePicker value={datum} onChange={setDatum} min="2027-03-01" /></Field>
 `}
-            pruefen={['Eintippen TT.MM.JJJJ (auch 15.3.27) oder Kalender', 'Woche beginnt am Montag, heute unterstrichen', 'Frühestes/spätestes Datum gesperrt und geprüft', 'Tastatur: Pfeile, Bild auf/ab (Shift: Jahr), Pos1/Ende, Esc']}
+            pruefen={['Eintippen TT.MM.JJJJ (auch 15.3.27) oder Kalender', 'Woche beginnt am Montag, heute unterstrichen', 'Frühestes/spätestes Datum gesperrt und geprüft', 'Ungültige Eingabe sperrt das Absenden des Formulars', 'Tastatur: Pfeile, Bild auf/ab (Shift: Jahr), Pos1/Ende, Esc']}
         />
     );
 }

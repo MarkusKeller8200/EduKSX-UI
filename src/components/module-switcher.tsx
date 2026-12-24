@@ -4,18 +4,39 @@ import { cn } from '../lib/cn';
 /** Eintrag aus GET /api/v1/me/modules (Plattform S7). */
 export type ModuleLink = { key: string; name: string; url: string; icon?: string };
 
+/** Antwort von `GET /api/v1/me/modules` (EduKSX-Architektur `spec/v1/me-modules.schema.json`). */
+export type MeModulesResponse = { organization: string; modules: { module: string; name: string; url: string; icon?: string }[] };
+
+const istHttps = (s: unknown): s is string => typeof s === 'string' && URL.canParse(s) && new URL(s).protocol === 'https:';
+
+/** Antwort von S7 → Einträge für `ModuleSwitcher`; Einträge ohne `https:`-Adresse entfallen (Vertrag S7). */
+export function moduleLinks(response: MeModulesResponse): ModuleLink[] {
+    return response.modules.filter((m) => istHttps(m.url)).map((m) => ({ key: m.module, name: m.name, url: m.url, ...(istHttps(m.icon) ? { icon: m.icon } : {}) }));
+}
+
+export const MODULE_SWITCHER_LABELS = {
+    loading: 'Module werden geladen …',
+    empty: 'Keine Module verfügbar.',
+    single: 'Keine weiteren Module verfügbar.',
+};
+
 export type ModuleSwitcherProps = {
     modules: ModuleLink[];
     /** Modulschlüssel des aktuellen Moduls (Modulregister). */
     current?: string;
     label?: string;
+    /** Liste lädt noch: der Knopf steht schon da, die Liste sagt es */
+    loading?: boolean;
+    /** Leere Liste zeigen statt den Knopf wegzulassen (Vorgabe: ohne Module kein Knopf) */
+    showEmpty?: boolean;
+    labels?: Partial<typeof MODULE_SWITCHER_LABELS>;
 };
 
 /**
  * Modulwechsel als Schaltfläche mit Liste (Muster «Disclosure», kein ARIA-Menü).
  * Tastatur: Enter/Leertaste öffnet, Escape schliesst; verlässt der Fokus Knopf und Liste (Tab, Shift+Tab), schliesst die Liste.
  */
-export function ModuleSwitcher({ modules, current, label = 'Module' }: ModuleSwitcherProps) {
+export function ModuleSwitcher({ modules, current, label = 'Module', loading = false, showEmpty = false, labels }: ModuleSwitcherProps) {
     const [open, setOpen] = useState(false);
     const listId = useId();
     const button = useRef<HTMLButtonElement>(null);
@@ -42,7 +63,9 @@ export function ModuleSwitcher({ modules, current, label = 'Module' }: ModuleSwi
         };
     }, [open]);
 
-    if (modules.length === 0) return null;
+    if (modules.length === 0 && !loading && !showEmpty) return null;
+    const t = { ...MODULE_SWITCHER_LABELS, ...labels };
+    const hinweis = loading ? t.loading : modules.length === 0 ? t.empty : modules.length === 1 && modules[0].key === current ? t.single : null;
 
     return (
         <div
@@ -72,6 +95,7 @@ export function ModuleSwitcher({ modules, current, label = 'Module' }: ModuleSwi
                     id={listId}
                     className="absolute right-0 z-(--layer-dropdown) mt-2 min-w-56 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md"
                 >
+                    {!loading && modules.length > 0 && (
                     <ul>
                         {modules.map((m) => (
                             <li key={m.key}>
@@ -89,6 +113,12 @@ export function ModuleSwitcher({ modules, current, label = 'Module' }: ModuleSwi
                             </li>
                         ))}
                     </ul>
+                    )}
+                    {hinweis && (
+                        <p role="status" aria-busy={loading || undefined} className="px-3 py-2 text-sm text-muted-foreground">
+                            {hinweis}
+                        </p>
+                    )}
                 </div>
             )}
         </div>

@@ -21,6 +21,21 @@ export function AppFooterSeite() {
                     <Example label="AppFooter mit Pflichtlinks und Modullinks" className="p-0">
                         <AppFooter {...PFLICHT} sticky={false} links={[{ label: 'API', href: '#/app-footer' }, { label: 'Daten CC BY 4.0', href: '#/app-footer' }]} />
                     </Example>
+                    <Example label="AppFooter mit allen Pflichtlinks (MV8)" className="p-0">
+                        <AppFooter
+                            {...PFLICHT}
+                            sticky={false}
+                            imprintHref="#/app-footer"
+                            apiHref="#/app-footer"
+                            developerHref="#/app-footer"
+                            aiHref="#/app-footer"
+                            dataLicense="Daten CC BY 4.0"
+                            dataLicenseUrl="https://creativecommons.org/licenses/by/4.0/deed.de"
+                            pagesUrl="https://markuskeller8200.github.io/EduKSX-UI/"
+                            sponsorUrl="https://ko-fi.com/markussxch"
+                            links={[{ label: 'Text prüfen', href: '#/app-footer' }, { label: 'Administration', href: '#/app-footer' }]}
+                        />
+                    </Example>
                     <Example label="AppFooter auf einer langen Seite (sticky)" className="p-0">
                         <div className="h-56 overflow-y-auto" tabIndex={0} aria-label="Lange Beispielseite">
                             <div className="space-y-3 p-4">
@@ -49,15 +64,23 @@ const [view] = useViewWidth();
     helpHref="/hilfe"
     privacyHref="/datenschutz"
     legalHref="/rechtliches"
+    imprintHref="/impressum"
+    apiHref="/api/docs"
+    developerHref="/entwickler"
+    aiHref="/ki-hinweise"
+    dataLicense="Daten CC BY 4.0"
+    dataLicenseUrl="https://creativecommons.org/licenses/by/4.0/deed.de"
+    pagesUrl={einstellungen.pages}      // leer: Link entfällt
+    sponsorUrl={einstellungen.kofi}
     sourceUrl="https://github.com/MarkusKeller8200/EduKSX-Glossary/tree/v0.17.1"
     issuesUrl="https://github.com/MarkusKeller8200/EduKSX-Glossary/issues/new/choose"
-    links={[{ label: 'API', href: '/api' }]}
+    links={[{ label: 'Text prüfen', href: '/text-pruefen' }]}
     widthClassName={viewWidthClass(view)}
 />
 `}
             pruefen={[
-                'Desktop: links Version · Hilfe · Datenschutz · Rechtliches · Modullinks · Quellcode (AGPL-3.0) · Fehler melden, rechts «Developed by MarKusSXCH»',
-                'Handy hoch: eingeklappt, nur Kurzversion, Ausklapp-Knopf und Signatur; Knopf mit Tab erreichbar, Enter/Leertaste klappt auf, Bildschirmleser sagt «ausgeklappt»/«eingeklappt»',
+                'Desktop: links Version · Hilfe · Datenschutz · Rechtliches · Impressum · API · Entwickler · KI-Hinweise · Modullinks · Datenlizenz · GitHub Pages · Quellcode · Ko-fi · Fehler melden, rechts «Developed by MarKusSXCH»',
+                'Handy hoch: eingeklappt, eine Zeile mit Signatur, Kurzversion und Ausklapp-Knopf; die Links öffnen darüber, der Knopf bleibt am selben Ort; Knopf mit Tab erreichbar, Enter/Leertaste klappt auf, Bildschirmleser sagt «ausgeklappt»/«eingeklappt»',
                 'Lange Seite: Fusszeile bleibt unten, der letzte Absatz lässt sich ganz darüber scrollen',
                 'Links hell und dunkel gut lesbar (Kontrast 4,5 : 1), Fokus sichtbar',
             ]}

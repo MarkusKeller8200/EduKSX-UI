@@ -20,7 +20,7 @@ import { berichtSchreiben, issueLink, zaehlen } from './lib/bericht.mjs';
 import { fuerOberflaeche, Hinweis } from './lib/fehler.mjs';
 import { katalog } from './lib/regeln.mjs';
 import { coreWeiterleiten, coreZiel } from './lib/core-proxy.mjs';
-import { bindAdresse, umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
+import { bindAdresse, browserAngaben, eigenerRechner, umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
 import { githubEinstellungen, standNachGithub } from './lib/github-abgleich.mjs';
 import { anmeldungEinstellungen, cookieLesen, cookieSetzen, passwortAendern, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from './lib/anmeldung.mjs';
 import { ablageOeffnen, schluesselPruefen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
@@ -52,6 +52,7 @@ const SPERRE = sperreErstellen();
 
 /** Testhost von EduKSX-Core für die Test-UI «Core» (#129), nur lokal */
 const CORE = umgebung === 'local' ? coreZiel() : null;
+const RECHNER = eigenerRechner(umgebung);
 
 /** GUI-Prototypen (#132): SQLite-Datei; leer → Ausgangslage aus site/src/stand.json. Person aus der Umgebung. */
 const STAND_DATEI = join(REPO, 'site', 'src', 'stand.json');
@@ -154,7 +155,7 @@ async function pruefungStarten(adresse) {
     mkdirSync(ordner, { recursive: true });
     auftrag = { id, adresse, status: 'laeuft', schritt: 'Start', anteil: 0, fehler: null };
     try {
-        const { ergebnisse, laeufe, fotos } = await pruefen(intern(adresse), ordner, (schritt, anteil) => Object.assign(auftrag, { schritt, anteil }), navigationErlaubt);
+        const { ergebnisse, laeufe, fotos } = await pruefen(intern(adresse), ordner, (schritt, anteil) => Object.assign(auftrag, { schritt, anteil }), navigationErlaubt, browserAngaben(RECHNER, PORT));
         const bericht = { id, adresse, zeit, umgebung, ergebnisse, laeufe, fotos, hand: {}, zaehler: zaehlen(ergebnisse) };
         berichtSchreiben(ordner, bericht);
         Object.assign(auftrag, { status: 'fertig', anteil: 1, schritt: 'Fertig' });
@@ -310,7 +311,7 @@ const server = createServer(async (req, res) => {
             return senden(res, 401, { fehler: 'Bitte anmelden.' });
         }
         if (ANMELDUNG && !benutzer && pfad === '/api/info') return senden(res, 200, { umgebung, version: info().version });
-        if (CORE && pfad.startsWith('/core/')) return await coreWeiterleiten(req, res, CORE, pfad.slice('/core'.length), url.search);
+        if (CORE && pfad.startsWith('/core/')) return await coreWeiterleiten(req, res, CORE, pfad.slice('/core'.length), url.search, RECHNER);
         if (req.method === 'GET' && pfad === '/api/katalog') return senden(res, 200, { ...katalog(), umgebung });
         if (req.method === 'GET' && pfad === '/api/info') return senden(res, 200, info());
         if (req.method === 'GET' && (pfad === '/tester' || pfad === '/tester/')) return senden(res, 302, '', 'text/plain', { Location: '/#/gui-tester' });
@@ -351,5 +352,6 @@ mkdirSync(BERICHTE, { recursive: true });
 server.listen(PORT, HOST, () => {
     console.log(`GUI-Tester (${umgebung}) läuft: http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}/`);
     console.log(`Berichte: ${BERICHTE}`);
+    if (RECHNER) console.log(`Lokale Module: localhost, *.localhost und *.test führen zum eigenen Rechner (${RECHNER})`);
     if (CORE) console.log(`Core-Testhost: /core/ → ${CORE.origin} (EDUKSX_CORE_URL)`);
 });

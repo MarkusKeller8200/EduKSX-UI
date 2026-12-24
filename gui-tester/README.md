@@ -37,6 +37,7 @@ Braucht nur Git und Docker Desktop (Linux-Container), kein Node.js:
 ```powershell
 .\docker-lokal.ps1                     # Stand von main holen, Abbild bauen, Container «eduksx-ui» neu erzeugen
 .\docker-lokal.ps1 -Branch mein-zweig  # Stand eines anderen Branches, z. B. eines Pull Requests
+.\docker-lokal.ps1 -LokaleModule       # GUI-Tester prüft auch Module auf diesem Rechner
 .\docker-lokal.ps1 -Port 4181          # wenn 4180 belegt ist, z. B. durch start.ps1
 ```
 
@@ -48,8 +49,10 @@ Prototypen und Berichte liegen im Volume `eduksx-ui-daten` und bleiben bei der A
 von den Daten von `start.ps1`. Der Container startet mit Docker Desktop wieder, bis `docker stop eduksx-ui`.
 Ganz entfernen: `docker rm -f eduksx-ui`, mit Daten zusätzlich `docker volume rm eduksx-ui-daten`.
 
-Grenzen: `localhost` ist im Container der Container selbst. Andere lokale Module und der Testhost von EduKSX-Core lassen
-sich darum nur mit `start.ps1` prüfen, die eigene Testseite geht. Branches von vor #269 sind im Container nicht erreichbar.
+Lokale Module (#271): `localhost` ist im Container der Container selbst. Erst mit `-LokaleModule` führen `localhost`,
+`*.localhost` und `*.test` zum eigenen Rechner, für den GUI-Tester und für den Testhost von EduKSX-Core
+(`http://127.0.0.1:8000`). Die Adresse bleibt die gewohnte, z. B. `http://localhost:8080`. Die Einstellung gilt bis zum
+nächsten Aufruf ohne `-LokaleModule`, wirkt nur in der Umgebung `local`, und fremde Adressen bleiben gesperrt. Branches von vor #269 sind im Container nicht erreichbar.
 
 ## GUI-Prototypen (#132)
 

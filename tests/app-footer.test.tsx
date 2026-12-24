@@ -19,7 +19,7 @@ describe('AppFooter (#123)', () => {
         const footer = screen.getByRole('contentinfo');
         const names = within(footer)
             .getAllByRole('link')
-            .map((a) => a.textContent);
+            .map((a) => a.textContent + (a.querySelector('[data-wortmarke]')?.getAttribute('aria-label') ?? ''));
         expect(names).toEqual([
             'Version 0.17.1',
             'Hilfe',
@@ -29,6 +29,7 @@ describe('AppFooter (#123)', () => {
             'Quellcode (AGPL-3.0)',
             'Fehler melden',
             'Developed by MarKusSXCH',
+            'Version v0.17.1',
         ]);
         expect(within(footer).getByRole('link', { name: 'Quellcode (AGPL-3.0)' })).toHaveAttribute('rel', 'noopener noreferrer');
         expect(within(footer).getByRole('link', { name: 'Developed by MarKusSXCH' })).toHaveAttribute('href', 'https://markussx.ch/eduksx');
@@ -37,7 +38,43 @@ describe('AppFooter (#123)', () => {
     it('lässt fehlende Links weg und zeigt die Version ohne Link als Text', () => {
         expect(footerLinks({ privacyHref: '/d' }).map((l) => l.label)).toEqual(['Datenschutz']);
         render(<AppFooter version="1.0.0" />);
-        expect(screen.getByText('Version 1.0.0')).toBeInTheDocument();
+        expect(screen.getByText('1.0.0')).toHaveTextContent('Version 1.0.0');
+        expect(screen.queryByRole('link', { name: /^Version/ })).toBeNull();
+    });
+
+    it('Pflichtlinks nach MV8 in fester Reihenfolge, externe in neuem Tab (#236)', () => {
+        const alle = {
+            ...PFLICHT,
+            imprintHref: '/impressum',
+            apiHref: '/api/docs',
+            developerHref: '/entwickler',
+            aiHref: '/ki',
+            dataLicense: 'Daten CC BY 4.0',
+            dataLicenseUrl: 'https://lizenz.example',
+            pagesUrl: 'https://pages.example',
+            sponsorUrl: 'https://ko-fi.example',
+            links: [{ label: 'Text prüfen', href: '/text' }],
+        };
+        const links = footerLinks(alle);
+        expect(links.map((l) => l.label)).toEqual(['Hilfe', 'Datenschutz', 'Rechtliches', 'Impressum', 'API', 'Entwickler', 'KI-Hinweise', 'Text prüfen', 'Daten CC BY 4.0', 'GitHub Pages', 'Quellcode (AGPL-3.0)', 'Ko-fi', 'Fehler melden']);
+        expect(links.filter((l) => l.external).map((l) => l.label)).toEqual(['Daten CC BY 4.0', 'GitHub Pages', 'Quellcode (AGPL-3.0)', 'Ko-fi', 'Fehler melden']);
+        expect(footerLinks({ ...alle, pagesUrl: '', sponsorUrl: '' }).map((l) => l.label)).not.toContain('Ko-fi');
+        expect(footerLinks({ legalHref: '/r', dataLicense: 'Daten nicht freigegeben' })).toContainEqual({ label: 'Daten nicht freigegeben', href: '/r' });
+    });
+
+    it('Links des Frameworks nur für interne Adressen (#277)', () => {
+        render(<AppFooter {...PFLICHT} apiHref="/api/docs" linkComponent={({ children, ...p }) => <a data-framework="" {...p}>{children}</a>} />);
+        expect(screen.getByRole('link', { name: 'Hilfe' })).toHaveAttribute('data-framework');
+        expect(screen.getByRole('link', { name: 'Version 0.17.1' })).toHaveAttribute('data-framework');
+        expect(screen.getByRole('link', { name: 'API' })).not.toHaveAttribute('data-framework');
+        expect(screen.getByRole('link', { name: 'Quellcode (AGPL-3.0)' })).not.toHaveAttribute('data-framework');
+    });
+
+    it('Handy: Links stehen vor der Zeile mit dem Knopf (#277)', () => {
+        render(<AppFooter {...PFLICHT} />);
+        const button = screen.getByRole('button', { name: 'Version und Links anzeigen' });
+        const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+        expect(panel.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     it('Signatur abschaltbar (M4)', () => {

@@ -38,16 +38,19 @@ export type ApiEndpointProps = {
     /** Rolle bzw. Berechtigung, z. B. «staffing.admin» */
     permission?: string;
     defaultOpen?: boolean;
+    /** Stufe der Überschrift (Vorgabe 4), passend zur Überschrift darüber */
+    level?: 2 | 3 | 4 | 5 | 6;
     className?: string;
 };
 
-export function ApiEndpoint({ method, path, summary, description, parameters = [], request, response, permission, defaultOpen = false, className }: ApiEndpointProps) {
+export function ApiEndpoint({ method, path, summary, description, parameters = [], request, response, permission, defaultOpen = false, level = 4, className }: ApiEndpointProps) {
     const [auf, setAuf] = useState(defaultOpen);
     const id = useId();
+    const H = `h${level}` as 'h4';
     const mehr = Boolean(description || parameters.length || request || response || permission);
     return (
         <article data-edx="muster-entwickler" data-slot="api-endpoint" data-method={method} className={cn('rounded-lg border border-border bg-card', className)}>
-            <h4 className="m-0">
+            <H className="m-0">
                 <button
                     type="button"
                     aria-expanded={mehr ? auf : undefined}
@@ -61,7 +64,7 @@ export function ApiEndpoint({ method, path, summary, description, parameters = [
                     <code className="font-mono text-sm break-all">{path}</code>
                     <span className="text-muted-foreground">{summary}</span>
                 </button>
-            </h4>
+            </H>
             {mehr && auf && (
                 <div id={id} className="grid gap-3 border-t border-border p-3 text-sm">
                     {description && <div>{description}</div>}

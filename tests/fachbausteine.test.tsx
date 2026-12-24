@@ -274,5 +274,8 @@ describe('Markdown, Löschen, Kurzbezeichnung, Schnittstelle (#187)', () => {
         expect(knopf).toHaveAttribute('aria-expanded', 'true');
         expect(screen.getByText('schoolYear')).toBeInTheDocument();
         await expectAccessible(container, 'ApiEndpoint');
+        expect(screen.getByRole('heading', { level: 4 })).toBeInTheDocument();
+        render(<ApiEndpoint level={3} method="POST" path="/x" summary="Anlegen" />);
+        expect(screen.getByRole('heading', { level: 3 })).toBeInTheDocument();
     });
 });

@@ -101,6 +101,7 @@ export const DATEI_ZU_BAUSTEIN = {
     'responsibility-matrix': 'funktionendiagramm',
     'rights-overview': 'rechteuebersicht',
     'role-assignments': 'rollenvergabe',
+    memberships: 'zugehoerigkeiten',
     'side-nav': 'menue',
     sitemap: 'sitemap',
     'sync-status': 'abgleich',

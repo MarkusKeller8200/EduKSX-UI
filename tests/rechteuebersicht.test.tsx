@@ -70,6 +70,15 @@ describe('RightsOverview (#262)', () => {
         expect(screen.getByRole('link', { name: 'Kontaktseite der Stelle' })).toHaveAttribute('href', 'https://schule.example/rechte');
     });
 
+    it('nennt bei im Modul vergebbaren Rollen zusätzlich die Verwaltung des Moduls (#267, RU6)', () => {
+        const available = [{ name: 'Fachleitung', description: null, in_module: true }, { name: 'Lektorat', description: null }];
+        const { rerender } = render(<RightsOverview data={{ ...DATEN, available }} />);
+        expect(rolle('Fachleitung')).toHaveTextContent('Vergeben durch: Rechteverwaltung der Schule, auch durch die Verwaltung dieses Moduls');
+        expect(rolle('Lektorat')).not.toHaveTextContent('auch durch');
+        rerender(<RightsOverview data={{ ...DATEN, available, assigned_by: { office: 'module', contact: null } }} />);
+        expect(rolle('Fachleitung')).not.toHaveTextContent('auch durch');
+    });
+
     it.each([
         { type: 'url', value: 'javascript:alert(1)' },
         { type: 'url', value: 'http://schule.example' },

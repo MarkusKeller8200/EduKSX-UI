@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { Button } from './button';
 
@@ -100,7 +100,19 @@ function Legend({ items }: { items: { label: string; color: string; line?: boole
 
 export type BarDatum = { label: string; value: number; secondary?: number };
 
-export function BarChart({ title, data, unit = '', valueLabel = 'Wert', secondaryLabel, className }: { title: string; data: BarDatum[]; unit?: string; valueLabel?: string; secondaryLabel?: string; className?: string }) {
+export type BarChartProps = {
+    title: string;
+    data: BarDatum[];
+    unit?: string;
+    valueLabel?: string;
+    secondaryLabel?: string;
+    /** Bezeichnung links neben dem Balken (Vorgabe, bricht um) oder darüber, z. B. bei langen Bezeichnungen */
+    labelPosition?: 'left' | 'top';
+    className?: string;
+};
+
+export function BarChart({ title, data, unit = '', valueLabel = 'Wert', secondaryLabel, labelPosition = 'left', className }: BarChartProps) {
+    const oben = labelPosition === 'top';
     const max = Math.max(1, ...data.map((d) => Math.max(d.value, d.secondary ?? 0)));
     const pair = secondaryLabel !== undefined;
     const head = pair ? ['', secondaryLabel!, valueLabel] : ['', valueLabel];
@@ -115,10 +127,11 @@ export function BarChart({ title, data, unit = '', valueLabel = 'Wert', secondar
                     ]}
                 />
             )}
-            <ul className="grid gap-2" aria-hidden="true">
+            {/* Ein Raster für alle Zeilen (Subgrid), damit gleiche Werte gleich lange Balken ergeben */}
+            <ul className={cn('grid gap-x-2 gap-y-2', oben ? 'grid-cols-[minmax(0,1fr)_auto]' : 'grid-cols-[fit-content(8rem)_minmax(0,1fr)_auto]')} aria-hidden="true">
                 {data.map((d) => (
-                    <li key={d.label} className="grid grid-cols-[minmax(4rem,8rem)_1fr_auto] items-center gap-2 text-sm">
-                        <span className="truncate text-muted-foreground">{d.label}</span>
+                    <li key={d.label} className={cn('grid grid-cols-subgrid items-center gap-y-1 text-sm', oben ? 'col-span-2' : 'col-span-3')}>
+                        <span className={cn('min-w-0 break-words hyphens-auto text-muted-foreground', oben && 'col-span-2')}>{d.label}</span>
                         <span className="relative h-4 rounded bg-muted">
                             {d.secondary !== undefined && (
                                 <span className="absolute inset-y-0 left-0 rounded" style={{ width: `${(d.secondary / max) * 100}%`, backgroundColor: 'color-mix(in srgb, var(--color-chart-1) 35%, transparent)' }} />
@@ -135,42 +148,78 @@ export function BarChart({ title, data, unit = '', valueLabel = 'Wert', secondar
     );
 }
 
-export type LineSeries = { label: string; values: number[] };
+/** `null` oder fehlend: kein Wert (z. B. Monate, die noch kommen); die Linie hat dort eine Lücke, die Tabelle zeigt «–» */
+export type LineSeries = { label: string; values: (number | null)[] };
+
+const SCHRIFT = 11;
+/** Geschätzte Breite eines Texts in px (Inter, 11 px), genügt für Achsen */
+const textBreite = (s: string) => s.length * SCHRIFT * 0.62;
+
+/** Zusammenhängende Abschnitte ohne Lücken als Listen von Positionen. */
+export function lineSegments(values: (number | null | undefined)[]): number[][] {
+    const out: number[][] = [];
+    values.forEach((v, i) => {
+        if (v === null || v === undefined) return;
+        const letzter = out[out.length - 1];
+        if (letzter && letzter[letzter.length - 1] === i - 1) letzter.push(i);
+        else out.push([i]);
+    });
+    return out;
+}
 
 export function LineChart({ title, labels, series, unit = '', className }: { title: string; labels: string[]; series: LineSeries[]; unit?: string; className?: string }) {
-    const max = Math.max(1, ...series.flatMap((s) => s.values));
-    const w = 600;
+    // Gezeichnet in der wirklichen Breite: die Schrift bleibt auf dem Handy gleich gross
+    const rahmen = useRef<HTMLDivElement>(null);
+    const [w, setW] = useState(600);
+    useEffect(() => {
+        const el = rahmen.current;
+        if (!el || typeof ResizeObserver === 'undefined') return;
+        const ro = new ResizeObserver(([e]) => e && e.contentRect.width > 0 && setW(Math.round(e.contentRect.width)));
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+    const max = Math.max(1, ...series.flatMap((s) => s.values.filter((v) => v !== null)));
     const h = 200;
     const pad = 28;
-    const x = (i: number) => pad + (i * (w - 2 * pad)) / Math.max(1, labels.length - 1);
+    const achse = [0, 0.5, 1].map((f) => ({ f, text: formatNumber(Math.round(max * f)) }));
+    const links = Math.max(pad, Math.ceil(Math.max(...achse.map((a) => textBreite(a.text)))) + 10);
+    // Platz für eine Bezeichnung: passt nicht jede, steht nur jede zweite, dritte …
+    const breiteste = Math.max(0, ...labels.map(textBreite)) + 8;
+    const schritt = Math.max(1, Math.ceil((breiteste * Math.max(1, labels.length - 1)) / Math.max(1, w - links - pad)));
+    const x = (i: number) => links + (i * (w - links - pad)) / Math.max(1, labels.length - 1);
     const y = (v: number) => h - pad - (v / max) * (h - 2 * pad);
-    const rows = labels.map((l, i) => [l, ...series.map((s) => formatNumber(s.values[i] ?? 0, unit))]);
+    const rows = labels.map((l, i) => [l, ...series.map((s) => (s.values[i] === null || s.values[i] === undefined ? '–' : formatNumber(s.values[i], unit)))]);
     return (
         <ChartFrame title={title} table={<DataTable head={['', ...series.map((s) => s.label)]} rows={rows} />} className={className}>
             <Legend items={series.map((s, i) => ({ label: s.label, color: CHART_COLORS[i % 5]!, line: true }))} />
-            <svg viewBox={`0 0 ${w} ${h}`} className="h-auto w-full" aria-hidden="true">
-                {[0, 0.5, 1].map((f) => (
+            <div ref={rahmen} className="min-w-0">
+            <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" aria-hidden="true">
+                {achse.map(({ f, text }) => (
                     <g key={f}>
-                        <line x1={pad} x2={w - pad} y1={y(max * f)} y2={y(max * f)} stroke="var(--color-border)" strokeDasharray="3 3" />
-                        <text x={pad - 6} y={y(max * f) + 4} textAnchor="end" fontSize={10} fill="var(--color-muted-foreground)">
-                            {formatNumber(Math.round(max * f))}
+                        <line x1={links} x2={w - pad} y1={y(max * f)} y2={y(max * f)} stroke="var(--color-border)" strokeDasharray="3 3" />
+                        <text x={links - 6} y={y(max * f) + 4} textAnchor="end" fontSize={SCHRIFT} fill="var(--color-muted-foreground)">
+                            {text}
                         </text>
                     </g>
                 ))}
                 {series.map((s, si) => (
                     <g key={s.label}>
-                        <polyline fill="none" stroke={CHART_COLORS[si % 5]} strokeWidth={2.5} strokeLinejoin="round" points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} />
-                        {s.values.map((v, i) => (
-                            <circle key={i} cx={x(i)} cy={y(v)} r={3.5} fill={CHART_COLORS[si % 5]} />
+                        {lineSegments(s.values).map((teil) => (
+                            <polyline key={teil[0]} fill="none" stroke={CHART_COLORS[si % 5]} strokeWidth={2.5} strokeLinejoin="round" points={teil.map((i) => `${x(i)},${y(s.values[i]!)}`).join(' ')} />
                         ))}
+                        {s.values.map((v, i) => v !== null && <circle key={i} cx={x(i)} cy={y(v)} r={3.5} fill={CHART_COLORS[si % 5]} />)}
                     </g>
                 ))}
-                {labels.map((l, i) => (
-                    <text key={l} x={x(i)} y={h - 6} textAnchor="middle" fontSize={11} fill="var(--color-muted-foreground)">
-                        {l}
-                    </text>
-                ))}
+                {labels.map(
+                    (l, i) =>
+                        i % schritt === 0 && (
+                            <text key={l} x={x(i)} y={h - 6} textAnchor="middle" fontSize={SCHRIFT} fill="var(--color-muted-foreground)">
+                                {l}
+                            </text>
+                        ),
+                )}
             </svg>
+            </div>
         </ChartFrame>
     );
 }

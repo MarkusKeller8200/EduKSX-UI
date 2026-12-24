@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { FIELD_CONTROL_CLASSES, useFieldControl } from './field';
@@ -73,6 +73,8 @@ export type DatePickerProps = {
     min?: string;
     /** spätestes Datum (JJJJ-MM-TT) */
     max?: string;
+    /** Meldet, wenn eine Eingabe ungültig ist (Text der Meldung) und wenn sie es nicht mehr ist (`null`), z. B. für Formulare mit `noValidate` */
+    onValidityChange?: (error: string | null) => void;
     id?: string;
     disabled?: boolean;
     required?: boolean;
@@ -81,10 +83,12 @@ export type DatePickerProps = {
     className?: string;
 };
 
-export function DatePicker({ value, onChange, min, max, className, ...rest }: DatePickerProps) {
+export function DatePicker({ value, onChange, min, max, onValidityChange, className, ...rest }: DatePickerProps) {
     const p = useFieldControl(rest);
     const [text, setText] = useState(value ? formatDate(value) : '');
-    const [fehler, setFehler] = useState<string | null>(null);
+    const [fehler, setFehlerZustand] = useState<string | null>(null);
+    const gemeldet = useRef<string | null>(null);
+    const eingabe = useRef<HTMLInputElement>(null);
     const [offen, setOffen] = useState(false);
     const [fokus, setFokus] = useState(value ?? heute());
     const rahmen = useRef<HTMLDivElement>(null);
@@ -92,7 +96,18 @@ export function DatePicker({ value, onChange, min, max, className, ...rest }: Da
     const titelId = useId();
     const fehlerId = useId();
 
-    useEffect(() => setText(value ? formatDate(value) : ''), [value]);
+    const setFehler = (f: string | null) => {
+        setFehlerZustand(f);
+        if (gemeldet.current !== f) {
+            gemeldet.current = f;
+            onValidityChange?.(f);
+        }
+    };
+    useEffect(() => {
+        setText(value ? formatDate(value) : '');
+        setFehler(null);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [value]);
     useEffect(() => {
         if (offen) raster.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
     }, [offen, fokus]);
@@ -107,21 +122,32 @@ export function DatePicker({ value, onChange, min, max, className, ...rest }: Da
 
     const imBereich = (s: string) => (!min || s >= min) && (!max || s <= max);
     const knopfFokus = () => rahmen.current?.querySelector<HTMLElement>('[data-slot="date-picker-button"] button, button[data-slot="date-picker-button"]')?.focus();
+    /** Meldung zu einer Eingabe oder `null`; leer ist gültig (Pflicht prüft `required`) */
+    const pruefen = (s: string): string | null => {
+        if (!s.trim()) return null;
+        const d = parseDate(s);
+        if (!d) return 'Datum als TT.MM.JJJJ eingeben, z. B. 15.03.2027.';
+        if (imBereich(d)) return null;
+        if (min && max) return `Datum zwischen ${formatDate(min)} und ${formatDate(max)} wählen.`;
+        return min ? `Datum ab ${formatDate(min)} wählen.` : `Datum bis ${formatDate(max!)} wählen.`;
+    };
+    // Sperrt das Absenden schon beim Tippen, sichtbar wird der Fehler beim Verlassen des Felds oder beim Absenden (#268)
+    const meldung = pruefen(text);
+    useLayoutEffect(() => eingabe.current?.setCustomValidity(meldung ?? ''), [meldung]);
     const uebernehmen = () => {
         if (!text.trim()) {
             setFehler(null);
             onChange(null);
             return;
         }
-        const d = parseDate(text);
-        if (!d) return setFehler('Datum als TT.MM.JJJJ eingeben, z. B. 15.03.2027.');
-        if (!imBereich(d)) return setFehler(`Datum zwischen ${min ? formatDate(min) : '…'} und ${max ? formatDate(max) : '…'} wählen.`);
+        if (meldung) return setFehler(meldung);
         setFehler(null);
-        onChange(d);
+        onChange(parseDate(text));
     };
     const waehlen = (d: string) => {
         if (!imBereich(d)) return;
         setFehler(null);
+        setText(formatDate(d));
         onChange(d);
         setOffen(false);
         knopfFokus();
@@ -144,6 +170,7 @@ export function DatePicker({ value, onChange, min, max, className, ...rest }: Da
             <div className="flex gap-1">
                 <input
                     {...p}
+                    ref={eingabe}
                     type="text"
                     inputMode="numeric"
                     placeholder="TT.MM.JJJJ"
@@ -153,6 +180,7 @@ export function DatePicker({ value, onChange, min, max, className, ...rest }: Da
                     aria-invalid={fehler ? true : p['aria-invalid']}
                     onChange={(e) => setText(e.target.value)}
                     onBlur={uebernehmen}
+                    onInvalid={() => meldung && setFehler(meldung)}
                     onKeyDown={(e) => e.key === 'Enter' && uebernehmen()}
                     className={cn(FIELD_CONTROL_CLASSES, 'h-9 max-w-40 px-3 py-1 font-mono tabular-nums')}
                 />

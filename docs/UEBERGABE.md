@@ -5,6 +5,21 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 24.12.2026 – Version 0.15.0, erster Teil
+
+- Umgesetzt, nach dem Merge zum Testen: #231, #236, #266, #267, #268, #271, #273, #274, #275, #276, #277, #278.
+  Status: Im Test, sobald der PR gemergt ist.
+- Entscheide 24.12.2026 (Kacheln): Fusszeile im Glossary-Stil, kompakt, für alle Module (#277); GUI-Tester im
+  Docker-Container prüft lokale Module nur mit `docker-lokal.ps1 -LokaleModule` (#271). Status: Erledigt.
+- Nicht geprüft: `-LokaleModule` mit echtem Docker Desktop auf Windows; die Umleitung ist nur mit Chromium auf Linux
+  nachgewiesen. Status: Offen, steht in der Testliste von #271.
+- #255 Bausteine für EduKSX-Ident: Etappe 1 (`Memberships`) per Kachel freigegeben und gebaut. Status: Im Test nach dem
+  Merge. Anträge mit zweiter Person, Überprüfung, Rollenzuordnung und Einladungen (§2.76). Status: Offen.
+- Bildvergleich: Das Label `bildvergleich-aktualisieren` vor dem Push setzen. Danach gesetzt, bricht es den laufenden
+  Vergleich ab, und der Lauf ohne Label meldet neue Seiten als Abweichung. Der Commit mit den Bildern startet keine
+  Prüfungen, darum danach noch einen eigenen Commit pushen. Status: Erledigt.
+- #254 alten SSH-Weg entfernen: erst, wenn dev einige Tage ohne Rückweg gelaufen ist (seit 22.12.2026). Status: Offen.
+
 ## Nachtrag 24.12.2026 – Entwicklermodus (#280, #281)
 
 - Kennung `data-edx` an allen Bausteinen, `DeveloperMode` in `@eduksx/ui/experimental`, Testseite
@@ -18,7 +33,7 @@ nachführen.
   #240, #243, #245, #247, #248, #250, #256, #258, #262, #264, #269. Status: Erledigt.
 - Bereits geschlossene #222, #223, #224 aus der Sammlung «Stabile Schnittstelle und Verteilung» in den Meilenstein
   0.14.0 verschoben. Status: Erledigt.
-- Version 0.14.0: Release vom Projektverantwortlichen per Kachel gewünscht, Version-PR #279. Status: In Arbeit.
+- Version 0.14.0: veröffentlicht am 24.12.2026 (PR #279). Status: Erledigt.
 - Meilenstein «0.15.0 – Fehler und Bausteine für die Module» angelegt; alle 15 offenen Issues (auch aus den Sammlungen)
   sind dort und zur Umsetzung freigegeben. Status: In Arbeit.
 
@@ -27,7 +42,7 @@ nachführen.
 - `docker-lokal.ps1`: Container `eduksx-ui` aus einer eigenen Kopie des Repos, gleiches Dockerfile wie DEV, Umgebung
   `local`. Anleitung in `gui-tester/README.md`. Status: Erledigt.
 - PR #270 gemergt, #269 am 24.12.2026 abgehakt und geschlossen. Status: Erledigt.
-- Andere lokale Module und den Core-Testhost aus dem Container prüfen: #271 (`triage`). Status: Offen.
+- Andere lokale Module und den Core-Testhost aus dem Container prüfen: #271, siehe oben. Status: In Arbeit.
 
 ## Nachtrag 23.12.2026 – Rollen im Modul vergeben (#264)
 

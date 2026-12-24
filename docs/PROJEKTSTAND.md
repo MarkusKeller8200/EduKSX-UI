@@ -1,5 +1,10 @@
 # EduKSX-UI – Projektstand
 
+> Stand 24.12.2026 (abends): Version 0.14.0 veröffentlicht. Status: Erledigt. Für 0.15.0 umgesetzt: Kopfzeile (#275),
+> Fusszeile (#236, #277), Tabelle (#274), Diagramme (#278), Modulwechsel (#231), Rechteübersicht (#267), Fehler (#266,
+> #268, #273, #276), GUI-Tester im Docker (#271), Zugehörigkeiten für Ident (#255, Etappe 1). Status: Im Test nach dem
+> Merge. Offen: #254.
+>
 > Stand 24.12.2026: Entwicklermodus (#280, #281, KONZEPT-BAUSTEINE §2.75, Architektur DS39): Kennung `data-edx` an allen
 > Bausteinen, Anzeige `DeveloperMode` in `@eduksx/ui/experimental`, Testseite `EDX-UI:entwicklermodus`. Status: Im Test.
 > Übernahme in den Modulen nach dem Release. Status: Offen.

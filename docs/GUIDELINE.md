@@ -89,6 +89,8 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
   Suche, Ansicht, Farbschema, Kontrast, Modulwechsel, Person. Auf dem Handy bricht sie um; die Ansicht entfällt dort.
   Zugänge für Externe haben dieselben Umschalter für Ansicht und Farbschema (#71). PDFs bleiben immer hell.
   Module mit Seitenleiste: schlankere Kopfzeile nach §4.2.
+  Module ohne Seitenleiste (#275): `sticky`, auf dem Handy eine Zeile mit Menü links (`mobileMenu`) und Symbolen rechts
+  (`mobileActions`); das Menü des Bereichs steht in der zweiten Zeile (`secondRow`).
 - **Seitenbreite (verbindlich, DS15, #70):** vier Stufen wie in EduKSX-Glossary – Mobil 384 px, Darstellungsoptimiert
   1152 px (Vorgabe), Breit 1536 px, Voll. Ausrichtung nach KONZEPT-TOKENS 4.3a (`viewWidthClass`, `viewAlignClass`).
   Höchststufe je **Seitenart** (#215): Info-Seiten bis Breit, Arbeitsseiten (Eingaben, Formulare, Detailseiten,
@@ -107,7 +109,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 - **Leere Zustände** sagen, warum nichts da ist, und bieten den nächsten Schritt an («Noch keine Begriffe.
   Begriff anlegen»).
 
-### 4.1 Fusszeile (BESCHLOSSEN 07.12.2026, #123)
+### 4.1 Fusszeile (BESCHLOSSEN 07.12.2026, #123; Darstellung 24.12.2026, #277)
 
 Alle Module verwenden `AppFooter` aus `@eduksx/ui`, auf **jeder** Seite (nicht nur auf der Startseite). Vorbild ist die
 Fusszeile von EduKSX-Glossary.
@@ -119,23 +121,35 @@ Fusszeile von EduKSX-Glossary.
   Die Fusszeile verdeckt keinen Inhalt: sie steht im Fluss am Ende der Seite, nicht `fixed`.
 - **Pflichtlinks in dieser Reihenfolge** (Texte fest, `FOOTER_LABELS`):
 
-  | # | Text | Ziel | Prop |
-  | --- | --- | --- | --- |
-  | 1 | Version X.Y.Z | Versionsseite des Moduls (Änderungen) | `version`, `versionHref` |
-  | 2 | Hilfe | Hilfe bzw. Anleitung | `helpHref` |
-  | 3 | Datenschutz | Datenschutzerklärung der Instanz | `privacyHref` |
-  | 4 | Rechtliches | Impressum und Nutzungsbedingungen (Klartext «Markus Keller», KONZEPT-MARKE §3.3) | `legalHref` |
-  | – | *modulspezifisch* | z. B. API, Entwickler, Daten CC BY 4.0 – wählt das Modul | `links` |
-  | 5 | Quellcode (AGPL-3.0) | Quellcode **der laufenden Version** (Tag), AGPL-3.0 §13 | `sourceUrl`, `sourceLicense` |
-  | 6 | Fehler melden | Issue-Formular des Moduls | `issuesUrl` |
+  | # | MV8 | Text | Ziel | Prop |
+  | --- | --- | --- | --- | --- |
+  | 1 | W1 | Version X.Y.Z | Versionsseite des Moduls («Das ist neu») | `version`, `versionHref` |
+  | 2 | W5 | Hilfe | Hilfe in Einfacher Sprache | `helpHref` |
+  | 3 | W6 | Datenschutz | Datenschutzhinweise der Instanz | `privacyHref` |
+  | 4 | W7 | Rechtliches | Nutzungsbedingungen und Lizenzangaben | `legalHref` |
+  | 5 | W8 | Impressum | eigene Seite, Angaben zur Betreiberin | `imprintHref` |
+  | 6 | W2 | API | API-Beschreibung, `/api/docs` | `apiHref` |
+  | 7 | W3 | Entwickler | Entwicklerhinweise, öffentlich | `developerHref` |
+  | 8 | W4 | KI-Hinweise | Nutzung mit KI-Werkzeugen | `aiHref` |
+  | – | – | *modulspezifisch* | z. B. Text prüfen, Administration, Sitemap | `links` |
+  | 9 | W10 | z. B. «Daten CC BY 4.0» | Lizenz der Daten; ohne Freigabe sagt der Text das, Ziel «Rechtliches» | `dataLicense`, `dataLicenseUrl` |
+  | 10 | W11 | GitHub Pages | Übersichtsseite des Repositorys | `pagesUrl` |
+  | 11 | W9 | Quellcode (AGPL-3.0) | Quellcode **der laufenden Version** (Tag), AGPL-3.0 §13 | `sourceUrl`, `sourceLicense` |
+  | 12 | W12 | Ko-fi | Sponsorseite; nur ein einfacher Link, nichts von fremden Servern | `sponsorUrl` |
+  | 13 | W13 | Fehler melden | Issue-Formular des Moduls | `issuesUrl` |
 
   Fehlt eine Adresse, entfällt der Link; ein Modul ohne Pflichtlink vermerkt das als Abweichung (KONZEPT-MARKE §8).
-- **Handy** (ohne `desk:`): eingeklappt – Kurzversion «vX.Y.Z», Ausklapp-Knopf und Signatur. Der Knopf ist ein
-  `IconButton` mit `aria-expanded` und `aria-controls` («Version und Links anzeigen» / «… ausblenden») und klappt
-  Version und Links unter der Zeile auf. **Tablet und Desktop** (`desk:`): immer ausgeklappt, kein Knopf.
-- **Links:** Text `foreground` auf `background`, unterstrichen (nicht nur über Farbe erkennbar, WCAG 1.4.1),
-  Fokus sichtbar; externe Links (Quellcode, Fehler melden) öffnen in neuem Tab.
-- Alle sechs Links sind Pflicht, auch «Hilfe» und «Fehler melden» (Entscheid Markus 07.12.2026).
+- **Handy** (ohne `desk:`): eingeklappt eine Zeile – Signatur, rechts Kurzversion «vX.Y.Z» und Ausklapp-Knopf. Der Knopf ist ein
+  `IconButton` mit `aria-expanded` und `aria-controls` («Version und Links anzeigen» / «… ausblenden») und öffnet
+  Version und Links **über** der Zeile; er bleibt dabei am selben Ort. **Tablet und Desktop** (`desk:`): immer ausgeklappt, kein Knopf.
+- **Links** (Glossary-Stil, kompakt, Entscheid Markus 24.12.2026): Linkfarbe `link`, unterstrichen beim Zeigen; als
+  Fliesstext mit Zeilenhöhe 24 px (Abstand der Klickziele, WCAG 2.5.8), ein Linktext wird nie getrennt. Der Text der
+  Fusszeile besteht nur aus Links, darum genügt die Farbe (WCAG 1.4.1). Fokus sichtbar; interne Links über
+  `linkComponent` (z. B. Inertia); externe Links (Datenlizenz, GitHub Pages, Quellcode, Ko-fi, Fehler melden) öffnen in
+  neuem Tab.
+- **Alle 13 Punkte sind Pflicht** (EduKSX-Architektur KONZEPT-MODULVORLAGE §4.7, MV8, beschlossen 20.12.2026; #236).
+  Für Oberflächen, die nur Entwickler:innen zum Testen dienen, genügen Version, Datenschutz, Impressum, Quellcode und
+  Fehler melden (MV8-O1).
 - **Beta-Stempel** (Wunsch Markus 07.12.2026): Jeder Build vor der stabilen Version zeigt seine Stufe als Stempel
   hinter der Version (`StageBadge`, Text «Beta», «Alpha» oder «RC», auch auf dem Handy neben «vX.Y.Z»); im Text der
   Version `0.7.0-beta` (`versionWithStage`). Die Stufe setzt der Build (`AppFooter stage="beta" build="<commit>"`),
@@ -273,5 +287,6 @@ Testfälle (TS und PHP): 2027 → «SJ 27/28» / «Schuljahr 2027/28»; 2099 →
 
 - 08.12.2026: §4.1 Version-Box in der Seitenleiste zusätzlich erlaubt; §4.2 Module mit Seitenleiste (#174, DS31).
 - 07.12.2026: §4.1 Beta-Stempel hinter der Version (`StageBadge`).
+- 24.12.2026: §4.1 Darstellung der Fusszeile im Glossary-Stil, kompakt, für alle Module (#277, Entscheid Markus).
 - 07.12.2026: §4.1 Fusszeile mit `AppFooter` und Pflichtlinks (#123); Hilfe und Fehler melden Pflicht (Entscheid Markus).
 - 22.11.2026: Angelegt (#28) mit GUI-Profilen (#43, DS12).

@@ -87,4 +87,5 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     vorschaukarte: 'HoverCard (Vorschaukarte)',
     zeitleiste: 'Timeline (Zeitleiste)',
     zeitstrahl: 'Zeitstrahl und Ressourcen',
+    zugehoerigkeiten: 'Zugehörigkeiten der Schule',
 };

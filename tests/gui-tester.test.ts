@@ -1,7 +1,7 @@
 // @ts-expect-error – .mjs ohne Typen
 import { ANSICHTEN, BEREICHE, REGELN } from '../gui-tester/lib/regeln.mjs';
 // @ts-expect-error – .mjs ohne Typen
-import { bindAdresse, umgebungPruefen, zielErlaubt } from '../gui-tester/lib/umgebung.mjs';
+import { bindAdresse, browserAngaben, eigenerRechner, umgebungPruefen, zielErlaubt } from '../gui-tester/lib/umgebung.mjs';
 // @ts-expect-error – .mjs ohne Typen
 import { esc, issueLink, zaehlen } from '../gui-tester/lib/bericht.mjs';
 // @ts-expect-error – .mjs ohne Typen
@@ -70,6 +70,30 @@ describe('GUI-Tester (#82)', () => {
         expect(ladefehler(new Error('page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:9/\nCall log: …'))).toMatch(/Verbindung abgelehnt/);
         expect(ladefehler(new Error('at Object.<anonymous> (/app/x.js:1:1)'))).not.toMatch(/\/app/);
         still.mockRestore();
+    });
+});
+
+describe('Lokale Module aus dem Container (#271)', () => {
+    it('nur lokal und nur mit ausdrücklicher Einstellung', () => {
+        expect(eigenerRechner('local', {})).toBeNull();
+        expect(eigenerRechner('local', { GUI_TESTER_LOKALE_MODULE: 'nein' })).toBeNull();
+        expect(eigenerRechner('dev', { GUI_TESTER_LOKALE_MODULE: 'ja' })).toBeNull();
+        expect(eigenerRechner('local', { GUI_TESTER_LOKALE_MODULE: 'ja' })).toBe('host.docker.internal');
+    });
+
+    it('lenkt nur lokale Namen um, der eigene Port bleibt im Container', () => {
+        expect(browserAngaben(null, 4180)).toEqual([]);
+        const [regeln] = browserAngaben('host.docker.internal', 4180);
+        expect(regeln).toMatch(/^--host-resolver-rules=MAP localhost:4180 127\.0\.0\.1:4180, /);
+        expect(regeln).toContain('MAP *.test host.docker.internal');
+        expect(regeln).not.toMatch(/MAP \* /);
+    });
+
+    it('fremde Adressen bleiben gesperrt, auch der Name des Rechners selbst', () => {
+        const env = { GUI_TESTER_LOKALE_MODULE: 'ja' };
+        expect(zielErlaubt('https://example.com/', 'local', env).ok).toBe(false);
+        expect(zielErlaubt('http://host.docker.internal:8000/', 'local', env).ok).toBe(false);
+        expect(zielErlaubt('http://192.168.1.10/', 'local', env).ok).toBe(false);
     });
 });
 
