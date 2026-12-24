@@ -109,7 +109,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 - **Leere Zustände** sagen, warum nichts da ist, und bieten den nächsten Schritt an («Noch keine Begriffe.
   Begriff anlegen»).
 
-### 4.1 Fusszeile (BESCHLOSSEN 07.12.2026, #123)
+### 4.1 Fusszeile (BESCHLOSSEN 07.12.2026, #123; Darstellung 24.12.2026, #277)
 
 Alle Module verwenden `AppFooter` aus `@eduksx/ui`, auf **jeder** Seite (nicht nur auf der Startseite). Vorbild ist die
 Fusszeile von EduKSX-Glossary.
@@ -139,11 +139,13 @@ Fusszeile von EduKSX-Glossary.
   | 13 | W13 | Fehler melden | Issue-Formular des Moduls | `issuesUrl` |
 
   Fehlt eine Adresse, entfällt der Link; ein Modul ohne Pflichtlink vermerkt das als Abweichung (KONZEPT-MARKE §8).
-- **Handy** (ohne `desk:`): eingeklappt – Kurzversion «vX.Y.Z», Ausklapp-Knopf und Signatur. Der Knopf ist ein
-  `IconButton` mit `aria-expanded` und `aria-controls` («Version und Links anzeigen» / «… ausblenden») und klappt
-  Version und Links unter der Zeile auf. **Tablet und Desktop** (`desk:`): immer ausgeklappt, kein Knopf.
-- **Links:** Text `foreground` auf `background`, unterstrichen (nicht nur über Farbe erkennbar, WCAG 1.4.1),
-  Fokus sichtbar; externe Links (Datenlizenz, GitHub Pages, Quellcode, Ko-fi, Fehler melden) öffnen in
+- **Handy** (ohne `desk:`): eingeklappt eine Zeile – Signatur, rechts Kurzversion «vX.Y.Z» und Ausklapp-Knopf. Der Knopf ist ein
+  `IconButton` mit `aria-expanded` und `aria-controls` («Version und Links anzeigen» / «… ausblenden») und öffnet
+  Version und Links **über** der Zeile; er bleibt dabei am selben Ort. **Tablet und Desktop** (`desk:`): immer ausgeklappt, kein Knopf.
+- **Links** (Glossary-Stil, kompakt, Entscheid Markus 24.12.2026): Linkfarbe `link`, unterstrichen beim Zeigen; als
+  Fliesstext mit Zeilenhöhe 24 px (Abstand der Klickziele, WCAG 2.5.8), ein Linktext wird nie getrennt. Der Text der
+  Fusszeile besteht nur aus Links, darum genügt die Farbe (WCAG 1.4.1). Fokus sichtbar; interne Links über
+  `linkComponent` (z. B. Inertia); externe Links (Datenlizenz, GitHub Pages, Quellcode, Ko-fi, Fehler melden) öffnen in
   neuem Tab.
 - **Alle 13 Punkte sind Pflicht** (EduKSX-Architektur KONZEPT-MODULVORLAGE §4.7, MV8, beschlossen 20.12.2026; #236).
   Für Oberflächen, die nur Entwickler:innen zum Testen dienen, genügen Version, Datenschutz, Impressum, Quellcode und
@@ -285,5 +287,6 @@ Testfälle (TS und PHP): 2027 → «SJ 27/28» / «Schuljahr 2027/28»; 2099 →
 
 - 08.12.2026: §4.1 Version-Box in der Seitenleiste zusätzlich erlaubt; §4.2 Module mit Seitenleiste (#174, DS31).
 - 07.12.2026: §4.1 Beta-Stempel hinter der Version (`StageBadge`).
+- 24.12.2026: §4.1 Darstellung der Fusszeile im Glossary-Stil, kompakt, für alle Module (#277, Entscheid Markus).
 - 07.12.2026: §4.1 Fusszeile mit `AppFooter` und Pflichtlinks (#123); Hilfe und Fehler melden Pflicht (Entscheid Markus).
 - 22.11.2026: Angelegt (#28) mit GUI-Profilen (#43, DS12).

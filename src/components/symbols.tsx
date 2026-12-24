@@ -47,6 +47,7 @@ export const XSymbol = make(
 );
 /** Lucide `ChevronDown` – Auswahlfeld */
 export const ChevronDownSymbol = make(<path d="m6 9 6 6 6-6" />);
+export const ChevronUpSymbol = make(<path d="m18 15-6-6-6 6" />);
 /** Lucide `ChevronsUpDown` – Spalte nicht sortiert */
 export const ChevronsUpDownSymbol = make(
     <>

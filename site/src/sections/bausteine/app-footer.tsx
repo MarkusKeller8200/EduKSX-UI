@@ -80,7 +80,7 @@ const [view] = useViewWidth();
 `}
             pruefen={[
                 'Desktop: links Version · Hilfe · Datenschutz · Rechtliches · Impressum · API · Entwickler · KI-Hinweise · Modullinks · Datenlizenz · GitHub Pages · Quellcode · Ko-fi · Fehler melden, rechts «Developed by MarKusSXCH»',
-                'Handy hoch: eingeklappt, nur Kurzversion, Ausklapp-Knopf und Signatur; Knopf mit Tab erreichbar, Enter/Leertaste klappt auf, Bildschirmleser sagt «ausgeklappt»/«eingeklappt»',
+                'Handy hoch: eingeklappt, eine Zeile mit Signatur, Kurzversion und Ausklapp-Knopf; die Links öffnen darüber, der Knopf bleibt am selben Ort; Knopf mit Tab erreichbar, Enter/Leertaste klappt auf, Bildschirmleser sagt «ausgeklappt»/«eingeklappt»',
                 'Lange Seite: Fusszeile bleibt unten, der letzte Absatz lässt sich ganz darüber scrollen',
                 'Links hell und dunkel gut lesbar (Kontrast 4,5 : 1), Fokus sichtbar',
             ]}
