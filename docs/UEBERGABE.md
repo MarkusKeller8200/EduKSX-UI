@@ -17,6 +17,12 @@ nachführen.
 - #356 (triage): axe meldet auf Funktionendiagramm, Stundenplan und Zeitstrahl Namen ohne den sichtbaren Kurztext; bis zur
   Behebung in `gui-tester/bildvergleich/axe-bekannt.json`. Status: Offen.
 
+## Nachtrag 25.12.2026 – Modul-Icon links oben (#361)
+
+- Auftrag vom 25.12.2026: Jedes Modul zeigt links oben sein Icon in der gewählten Fassung. `AppHeader` und
+  `SideNavHeader` (`module`) angepasst. Status: Im Test nach dem Merge.
+- Übernahme nach dem Release 0.17.0: Glossary entfernt sein eigenes `icon`, Registry prüfen. Status: Offen.
+
 ## Nachtrag 25.12.2026 – Wartungsseite (#324)
 
 - `dist/wartungsseite.html` wird aus den Tokens erzeugt (KONZEPT-BAUSTEINE §2.78). Status: Erledigt.

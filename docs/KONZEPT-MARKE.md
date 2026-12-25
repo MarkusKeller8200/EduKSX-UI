@@ -146,7 +146,7 @@ deutsche Bezeichnung steht als Untertitel – auch Intranet, Stundenplan und Ein
 Schreibweise, Wortmarke und Icon brauchen sie nicht.
 
 **Regeln (BESCHLOSSEN, M1):**
-- Kopfzeile: Wortmarke `EduKSX-<Begriff>`; im Modulwechsel Icon, Name und die deutsche Bezeichnung als Untertitel.
+- Kopfzeile: Modul-Icon in der gewählten Fassung (#361, GUIDELINE §4) und Wortmarke `EduKSX-<Begriff>`; im Modulwechsel Icon, Name und die deutsche Bezeichnung als Untertitel.
 - Fenstertitel: `<Seite> · EduKSX-<Begriff>`; eigener Titel der Instanz ersetzt nur den Produktnamen.
 - Prototypen tragen den Zielnamen (`EduKSX-<Begriff>`), die Funktionsbezeichnung als Untertitel.
 

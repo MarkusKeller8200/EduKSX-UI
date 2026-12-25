@@ -23,6 +23,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Geändert
 
+- **Modul-Icon links oben (#361, GUIDELINE §4):** `AppHeader` zeigt das Icon des Moduls von selbst, in der gewählten Fassung
+  (Klar, Campus 2D, Campus 3D). **Übernahme nötig:** ein eigenes `icon` am `AppHeader` entfernen, sonst bleibt es bei
+  «Klar»; `currentModule` setzen, wenn `product` nicht dem Modulschlüssel entspricht. `EDX-UI:app-header`
+- **Modul-Icon in der Seitenleiste (#361):** `SideNavHeader` kennt `module` und zeigt das Icon vor der Wortmarke und in der
+  eingeklappten Leiste. **Übernahme nötig:** `module` mit dem Modulschlüssel setzen. `EDX-UI:menue`
 - **Bildvergleich (#349):** Fachbausteine und Seitenmuster sind dabei, 25 Seiten mehr. Fehlt der Browser, endet der Lauf mit
   einer Meldung, statt stehen zu bleiben. `EDX-UI:allgemein`
 
