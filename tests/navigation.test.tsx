@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { Breadcrumbs, Button, clampSize, Collapsible, ContextMenu, DropdownMenu, MoreMenu, orderMenuItems, pageRange, Pagination, Sheet, SideNav, SplitView, Stepper, stepState, Tabs, Toggle, ToggleGroup, type MenuItem } from '../src';
+import { Breadcrumbs, Button, clampSize, Collapsible, ContextMenu, DropdownMenu, MoreMenu, NavMenu, orderMenuItems, pageRange, Pagination, Sheet, SideNav, SplitView, Stepper, stepState, Tabs, Toggle, ToggleGroup, type MenuItem } from '../src';
 
 const items = (fn = vi.fn()): MenuItem[] => [
     { id: 'loeschen', label: 'Löschen', destructive: true, onSelect: () => fn('loeschen') },
@@ -192,5 +192,38 @@ describe('Navigation & Aufbau aus dem INTRANET (#136)', () => {
         expect(s).toHaveAttribute('aria-valuenow', '20');
         await user.dblClick(s);
         expect(s).toHaveAttribute('aria-valuenow', '40');
+    });
+});
+
+describe('Befunde aus der Abnahme, Gruppe 2', () => {
+    it('Gefährliches im Menü trägt die Fehlertext-Farbe, nicht die Flächenfarbe (#307)', async () => {
+        const user = userEvent.setup();
+        render(<DropdownMenu trigger="Aktionen" label="Aktionen" items={[{ id: 'weg', label: 'Löschen', destructive: true, onSelect: () => {} }]} />);
+        await user.click(screen.getByRole('button', { name: 'Aktionen' }));
+        const eintrag = screen.getByRole('menuitem', { name: 'Löschen' });
+        expect(eintrag).toHaveClass('text-destructive-foreground');
+        expect(eintrag).not.toHaveClass('text-destructive');
+    });
+
+    it('Navigationsmenü rückt die Liste ins Fenster, wenn sie rechts hinausragt (#308)', async () => {
+        const user = userEvent.setup();
+        const breite = vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(360);
+        const lage = vi.spyOn(HTMLUListElement.prototype, 'getBoundingClientRect');
+        const gruppen = [{ id: 'v', label: 'Verwaltung', items: [{ id: 'k', label: 'Konten', href: '#k' }] }];
+        const liste = () => screen.getByRole('link', { name: 'Konten' }).closest('ul')!;
+        try {
+            lage.mockReturnValue({ right: 420 } as DOMRect);
+            render(<NavMenu groups={gruppen} />);
+            const knopf = screen.getByRole('button', { name: 'Verwaltung' });
+            await user.click(knopf);
+            expect(liste().style.left).toBe('-68px');
+            await user.click(knopf);
+            lage.mockReturnValue({ right: 300 } as DOMRect);
+            await user.click(knopf);
+            expect(liste().style.left).toBe('');
+        } finally {
+            breite.mockRestore();
+            lage.mockRestore();
+        }
     });
 });

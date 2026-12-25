@@ -77,6 +77,21 @@
       "min": 4.5
     },
     {
+      "foreground": "destructive-foreground",
+      "background": "popover",
+      "min": 4.5
+    },
+    {
+      "foreground": "destructive-foreground",
+      "background": "accent",
+      "min": 4.5
+    },
+    {
+      "foreground": "destructive-foreground",
+      "background": "card",
+      "min": 4.5
+    },
+    {
       "foreground": "success",
       "background": "success-soft",
       "min": 4.5

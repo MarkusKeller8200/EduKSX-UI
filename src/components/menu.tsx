@@ -100,7 +100,7 @@ function MenuList({ items, label, onClose, autoFocus, className, style, listRef 
                         className={cn(
                             'flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left outline-none [&_svg]:size-4 [&_svg]:shrink-0',
                             'hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
-                            item.destructive && 'text-destructive hover:text-destructive focus:text-destructive',
+                            item.destructive && 'text-destructive-foreground hover:text-destructive-foreground focus:text-destructive-foreground',
                             item.disabled && 'cursor-not-allowed opacity-50',
                         )}
                     >
@@ -172,7 +172,7 @@ export function DropdownMenu({ trigger, label, items, align = 'start', triggerCl
                     type="button"
                     {...props}
                     className={cn(
-                        'inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-4',
+                        'inline-flex h-9 cursor-pointer items-center gap-2 rounded-button border border-input bg-background px-3 text-sm font-medium shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-4',
                         triggerClassName,
                     )}
                 >
@@ -332,6 +332,14 @@ export function NavMenu({ groups, current, label = 'Navigation', className }: Na
     const [auf, setAuf] = useState<string | null>(null);
     const rahmen = useRef<HTMLElement>(null);
     useAussenKlick(auf !== null, rahmen, () => setAuf(null));
+    /* Reicht die Liste rechts aus dem Fenster (Handy), rückt sie so weit nach links, dass sie ganz sichtbar ist (#308). */
+    const liste = useRef<HTMLUListElement>(null);
+    useLayoutEffect(() => {
+        const el = liste.current;
+        if (!el) return;
+        const zuViel = el.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+        if (zuViel > 0) el.style.left = `${-zuViel}px`;
+    }, [auf]);
     return (
         <nav
             data-edx="menue"
@@ -363,7 +371,7 @@ export function NavMenu({ groups, current, label = 'Navigation', className }: Na
                                         <ChevronDownSymbol className={cn('transition-transform', auf === g.id && 'rotate-180')} />
                                     </button>
                                     {auf === g.id && (
-                                        <ul className="absolute top-full left-0 z-(--layer-dropdown) mt-1 grid min-w-56 gap-0.5 rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
+                                        <ul ref={liste} className="absolute top-full left-0 z-(--layer-dropdown) mt-1 grid min-w-56 gap-0.5 rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
                                             {g.items.map((it) => (
                                                 <li key={it.id}>
                                                     <a
