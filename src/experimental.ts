@@ -53,6 +53,18 @@ export type {
     AccessRequestProblem,
     AccessRequestResult,
 } from './components/access-requests';
+export { Invitations, INVITATIONS_LABELS } from './components/invitations';
+export type {
+    InvitationsData,
+    InvitationsProps,
+    InvitationsLabels,
+    OpenInvitation,
+    ClosedInvitation,
+    InvitationRequest,
+    InvitationOutcome,
+    InvitationProblem,
+    InvitationResult,
+} from './components/invitations';
 export { RoleMapping, ROLE_MAPPING_LABELS } from './components/role-mapping';
 export type {
     RoleMappingData,
