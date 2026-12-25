@@ -4,13 +4,15 @@ import { IconButton, TOGGLE_GROUP_CLASSES } from './button';
 import { AlignCenterSymbol, AlignStartSymbol, ExpandSymbol, LaptopSymbol, SparklesSymbol, Maximize2Symbol, MoveHorizontalSymbol, ShrinkSymbol, SmartphoneSymbol } from './symbols';
 
 /**
- * Seitenbreite der Ansicht (KONZEPT-TOKENS 4.3, #19, verbindlich für alle Module seit #70 / DS15): Mobil,
- * Darstellungsoptimiert (Vorgabe), Breit, Voll – das Konzept von EduKSX-Glossary. Glossary nennt «Darstellungsoptimiert»
+ * Seitenbreite der Ansicht (KONZEPT-TOKENS 4.3, #19, verbindlich für alle Module seit #70 / DS15):
+ * Darstellungsoptimiert (Vorgabe), Breit, Voll – das Konzept von EduKSX-Glossary. «Mobil» ist seit #365 abgelöst: Es machte
+ * die Seite nur schmal; die Handy-Fassung zeigt `DevicePreview`. Der Wert `mobile` bleibt für bestehende Aufrufe gültig. Glossary nennt «Darstellungsoptimiert»
  * intern `narrow`; gespeicherte Werte `narrow` werden als `optimized` gelesen.
  */
 export type ViewWidth = 'mobile' | 'optimized' | 'wide' | 'full';
 
-export const VIEW_WIDTHS: ViewWidth[] = ['mobile', 'optimized', 'wide', 'full'];
+/** Angebotene Stufen, von schmal nach breit. */
+export const VIEW_WIDTHS: ViewWidth[] = ['optimized', 'wide', 'full'];
 
 export const VIEW_WIDTH_LABELS: Record<ViewWidth, string> = {
     mobile: 'Mobil',
@@ -35,7 +37,6 @@ export const VIEW_WIDTH_CLASSES: Record<ViewWidth, string> = {
  * - `info`: Info- und Textseiten – Darstellungsoptimiert und Breit; bei «Voll» gilt Breit (lange Zeilen).
  * - `work`: Seiten mit Eingaben, Tabellen, Listen, auch Formulare und Detailseiten – alle Stufen inkl. Voll.
  * - `narrow`: schmale Seiten (Anmeldung, Konto) – immer Darstellungsoptimiert.
- * «Mobil» macht jede Seite schmal.
  */
 export type PageKind = 'info' | 'work' | 'narrow';
 
@@ -54,7 +55,7 @@ export const PAGE_KIND_MAX_WIDTH: Record<PageKind, ViewWidth> = {
     narrow: 'optimized',
 };
 
-/** Gewählte Ansicht, begrenzt auf die Höchststufe (`min(gewählt, max)` in der Reihenfolge von `VIEW_WIDTHS`). */
+/** Gewählte Ansicht, begrenzt auf die Höchststufe (`min(gewählt, max)` in der Reihenfolge von `VIEW_WIDTHS`; das alte `mobile` bleibt schmal). */
 export function limitViewWidth(view: ViewWidth, max: ViewWidth = 'full'): ViewWidth {
     return VIEW_WIDTHS.indexOf(view) <= VIEW_WIDTHS.indexOf(max) ? view : max;
 }
@@ -70,7 +71,7 @@ function maxOf(limit: boolean | ViewWidth | PageKind | undefined): ViewWidth {
  * Breite des Seitenbereichs für eine Seite (#70, DS15; Seitenart #215). Zweites Argument:
  * - Seitenart `'info' | 'work' | 'narrow'` oder eine Höchststufe (`'optimized' | 'wide' | 'full'`);
  * - `true` = Kurzform für `'narrow'` (darstellungsoptimierte Seite, bisherige Schreibweise), `false`/leer = ohne Grenze.
- * «Mobil» bleibt immer `max-w-page-mobile`. Entspricht `pageWidthClass` in EduKSX-Glossary.
+ * Entspricht `pageWidthClass` in EduKSX-Glossary.
  */
 export function viewWidthClass(view: ViewWidth, limit: boolean | ViewWidth | PageKind = false): string {
     return VIEW_WIDTH_CLASSES[limitViewWidth(view, maxOf(limit))];
@@ -81,7 +82,7 @@ export const VIEW_WIDTH_STORAGE_KEY = 'eduksx:ansicht';
 function readStored(key: string): ViewWidth {
     try {
         const raw = window.localStorage.getItem(key);
-        if (raw === 'narrow') return 'optimized';
+        if (raw === 'narrow' || raw === 'mobile') return 'optimized';
         return raw && (VIEW_WIDTHS as string[]).includes(raw) ? (raw as ViewWidth) : 'optimized';
     } catch {
         return 'optimized';
@@ -274,7 +275,7 @@ export type ViewWidthToggleProps = {
     value: ViewWidth;
     onChange: (view: ViewWidth) => void;
     label?: string;
-    /** Welche Ansichten angeboten werden; «Mobil» lässt sich weglassen, wenn das Modul keine eigene Mobilansicht hat */
+    /** Welche Ansichten angeboten werden, Vorgabe alle (`VIEW_WIDTHS`) */
     options?: ViewWidth[];
     tooltipSide?: 'top' | 'bottom';
     className?: string;

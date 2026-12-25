@@ -85,7 +85,8 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 
 ## 4. Seitenaufbau und Layout (BESCHLOSSEN, KONZEPT-DESIGN 6, KONZEPT-TOKENS §3–4)
 
-- **Kopfzeile** auf allen Seiten gleich, von links: Modul-Icon und Wortmarke des Moduls (oder Logo der Instanz, M3), danach rechts
+- **Kopfzeile** auf allen Seiten gleich, von links: Modul-Icon und Wortmarke des Moduls (oder Logo der Instanz, M3), für Entwickler
+  direkt daneben die Gerätevorschau (`DevicePreview` in `brandActions`, nur DEV und TEST, #365), danach rechts
   Suche, Ansicht, Farbschema, Kontrast, Modulwechsel, Person. Auf dem Handy bricht sie um; die Ansicht entfällt dort.
   Zugänge für Externe haben dieselben Umschalter für Ansicht und Farbschema (#71). PDFs bleiben immer hell.
   Module mit Seitenleiste: schlankere Kopfzeile nach §4.2.
@@ -95,7 +96,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
   Icon «EduKSX». Unter 360 px Breite entfällt es in der Kopfzeile mit Handy-Menü und steht oben im Menü.
   Module ohne Seitenleiste (#275): `sticky`, auf dem Handy eine Zeile mit Menü links (`mobileMenu`) und Symbolen rechts
   (`mobileActions`); das Menü des Bereichs steht in der zweiten Zeile (`secondRow`).
-- **Seitenbreite (verbindlich, DS15, #70):** vier Stufen wie in EduKSX-Glossary – Mobil 384 px, Darstellungsoptimiert
+- **Seitenbreite (verbindlich, DS15, #70):** drei Stufen (#365, «Mobil» entfällt) – Darstellungsoptimiert
   1152 px (Vorgabe), Breit 1536 px, Voll. Ausrichtung nach KONZEPT-TOKENS 4.3a (`viewWidthClass`, `viewAlignClass`).
   Höchststufe je **Seitenart** (#215): Info-Seiten bis Breit, Arbeitsseiten (Eingaben, Formulare, Detailseiten,
   Tabellen, Listen) bis Voll, schmale Seiten (Anmeldung, Konto) immer 1152 px. Gilt für alle Module, auch ohne

@@ -68,7 +68,7 @@ function Pane({ dark, children, className }: { dark: boolean; children: ReactNod
 }
 
 /**
- * Beispielfläche. Im Vergleich «Hell und Dunkel» (Vorschau-Leiste) erscheint der Inhalt zweimal nebeneinander,
+ * Beispielfläche. Im Vergleich «Hell und Dunkel» (Kopfzeile) erscheint der Inhalt zweimal nebeneinander,
  * links im hellen, rechts im dunklen Farbsatz. Neue Bausteine zeigen ihre Beispiele immer in <Example>.
  * Mit `label` erscheint darüber die Beschriftung mit Kennung `EDX-UI:<seite>/<beispiel>` und «Für KI kopieren» (#191).
  */

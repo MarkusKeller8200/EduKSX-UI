@@ -5,7 +5,7 @@ import { Block, Example, docUrl } from '../../ui';
 
 /*
  * Gerüst einer Seitenmuster-Seite (DS28, #146–#149): Beispiel als ganze Seite in <Example> (hell/dunkel, Vergleich,
- * Geräte der Vorschau-Leiste), darunter Aufbau, Verwendung und «Zum Prüfen». Muster sind Vorlagen aus den Bausteinen
+ * Geräte der Gerätevorschau), darunter Aufbau, Verwendung und «Zum Prüfen». Muster sind Vorlagen aus den Bausteinen
  * von @eduksx/ui (O11), keine eigenen Seitenbausteine.
  */
 export function MusterSeite({ beispiel, aufbau, code, pruefen, abschnitt }: { beispiel: ReactNode; aufbau: string[]; code: string; pruefen: string[]; abschnitt: string }) {

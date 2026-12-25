@@ -26,6 +26,8 @@ export type AppHeaderProps = {
     icon?: ReactNode;
     /** Bereich neben dem Schriftzug, z. B. «Administration»; auf dem Handy ausgeblendet */
     area?: string;
+    /** Direkt neben dem Modulnamen in derselben Zeile, z. B. `DevicePreview` für Entwickler (#365); auf dem Handy ausgeblendet */
+    brandActions?: ReactNode;
     /** Logo der Organisation (zusätzlich zur Wortmarke, KONZEPT-DESIGN 5). */
     organizationLogo?: { src: string; alt: string };
     modules?: ModuleLink[];
@@ -60,6 +62,7 @@ export function AppHeader({
     homeUrl = '/',
     icon,
     area,
+    brandActions,
     organizationLogo,
     modules = [],
     currentModule,
@@ -142,6 +145,11 @@ export function AppHeader({
                         <a href={homeUrl} className={markeKlassen}>
                             {marke}
                         </a>
+                    )}
+                    {brandActions && (
+                        <div data-edx="app-header" data-slot="app-header-brand-actions" className="hidden items-center gap-2 desk:flex">
+                            {brandActions}
+                        </div>
                     )}
                     {organizationLogo && <img src={organizationLogo.src} alt={organizationLogo.alt} className={cn('h-8 w-auto', handy && 'hidden desk:block')} />}
                     {mobileActions !== undefined && <div className="ml-auto flex min-w-0 items-center justify-end gap-1 desk:hidden">{mobileActions}</div>}

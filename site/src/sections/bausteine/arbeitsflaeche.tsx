@@ -6,8 +6,8 @@ import { useSettings, type Ansicht } from '../../settings';
 import { Example } from '../../ui';
 import { BausteinSeite } from './vorlage';
 
-/** Ansicht der Vorschau-Leiste als Ansicht eines Moduls (Handy und Tablet zählen nicht als Breit/Voll). */
-const ANSICHT_ZU_VIEW: Record<Ansicht, ViewWidth> = { handy: 'mobile', tablet: 'optimized', optimiert: 'optimized', breit: 'wide', voll: 'full' };
+/** Ansicht der Testseite als Ansicht eines Moduls. */
+const ANSICHT_ZU_VIEW: Record<Ansicht, ViewWidth> = { optimiert: 'optimized', breit: 'wide', voll: 'full' };
 
 // Nur erfundene Beispieldaten (AGENTS.md).
 const FENSTER: WorkspaceWindow[] = [
@@ -68,7 +68,7 @@ export function ArbeitsflaecheSeite() {
             beispiele={
                 <div className="space-y-4">
                     <p className="max-w-prose text-sm" aria-live="polite">
-                        <strong>Stand:</strong> <Grund view={view} desk={desk} /> Ansicht in der Vorschau-Leiste umstellen (Darstellungsoptimiert,
+                        <strong>Stand:</strong> <Grund view={view} desk={desk} /> Ansicht oder Gerät in der Kopfzeile umstellen (Darstellungsoptimiert,
                         Breit, Voll, Handy, Tablet).
                     </p>
                     <Example label="Arbeitsfläche mit drei Fenstern">

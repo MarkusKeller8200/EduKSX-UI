@@ -6,7 +6,7 @@ import { MODULES } from './beispieldaten';
 import { BausteinSeite } from './vorlage';
 
 export function ColorSchemeToggleSeite() {
-    // Nur Anzeige: Das Beispiel ändert die Testseite nicht (dafür ist die Vorschau-Leiste da).
+    // Nur Anzeige: Das Beispiel ändert die Testseite nicht (dafür ist die Kopfzeile da).
     const [scheme, setScheme] = useState<ColorScheme>('system');
     const [inHeader, setInHeader] = useState<ColorScheme>('light');
     return (

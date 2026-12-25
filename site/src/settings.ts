@@ -1,42 +1,40 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
+import { isDevicePreview } from '../../src/components/device-preview';
 import { APPEARANCE_EVENT, THEME_STORAGE_KEY } from '../../src/components/appearance';
 
 /**
- * Einstellungen der Vorschau-Leiste (#17, #19, #21). Gespeichert je Browser in localStorage; die eingebettete Seite
+ * Einstellungen der Vorschau (#17, #19, #21). Gespeichert je Browser in localStorage; die eingebettete Seite
  * (Geräte-Ansichten im iframe) hört über das storage-Ereignis mit. Nur Anzeige, ändert nichts für andere.
  */
 export type Schema = 'hell' | 'dunkel' | 'system';
-export type Ansicht = 'handy' | 'tablet' | 'optimiert' | 'breit' | 'voll';
-export type Ausrichtung = 'hoch' | 'quer';
+export type Ansicht = 'optimiert' | 'breit' | 'voll';
 /** Theme der Vorschau (DS11, #105): Standard «EduKSX - Orange» oder ein mitgeliefertes Theme. */
 export type Theme = 'eduksx' | 'blau' | 'violett' | 'neutral';
 /** Menü der Testseite (#179): Seitenleiste `SideNav` in der Variante Schlicht (Vorgabe, #362), Fläche oder Balken. */
 export type Menue = 'schlicht' | 'flaeche' | 'balken';
 
-type Settings = { schema: Schema; theme: Theme; vergleich: boolean; ansicht: Ansicht; ausrichtung: Ausrichtung; menue: Menue };
+type Settings = { schema: Schema; theme: Theme; vergleich: boolean; ansicht: Ansicht; menue: Menue };
 
 const PREFIX = 'eduksx-testseite:';
-const DEFAULTS: Settings = { schema: 'system', theme: 'eduksx', vergleich: false, ansicht: 'optimiert', ausrichtung: 'hoch', menue: 'schlicht' };
+const DEFAULTS: Settings = { schema: 'system', theme: 'eduksx', vergleich: false, ansicht: 'optimiert', menue: 'schlicht' };
 const ALLOWED = {
     schema: ['hell', 'dunkel', 'system'],
     theme: ['eduksx', 'blau', 'violett', 'neutral'],
-    ansicht: ['handy', 'tablet', 'optimiert', 'breit', 'voll'],
-    ausrichtung: ['hoch', 'quer'],
+    ansicht: ['optimiert', 'breit', 'voll'],
     menue: ['schlicht', 'flaeche', 'balken'],
 } as const;
 
-/** In der eingebetteten Seite (iframe der Geräte-Ansicht) läuft nur der Inhalt, ohne Vorschau-Leiste. */
-export const EMBEDDED = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('embed') === '1';
+/** In der eingebetteten Seite (iframe der Gerätevorschau) fehlen die Werkzeuge der Vorschau. */
+export const EMBEDDED = isDevicePreview();
 
 /**
  * Gleicher Speicher wie in jedem Modul (#72, #86): Farbschema unter `eduksx:farbschema`, die Desktop-Ansichten unter
- * `eduksx:ansicht`. Nur die Geräte-Vorschau (Handy, Tablet) und die übrigen Werkzeug-Einstellungen bleiben unter
- * `eduksx-testseite:…`. So prüft der GUI-Tester die Testseite wie ein Modul.
+ * `eduksx:ansicht`. Nur die übrigen Werkzeug-Einstellungen bleiben unter `eduksx-testseite:…`. So prüft der GUI-Tester die Testseite wie ein Modul.
  */
 const SCHEMA_ZU_MODUL: Record<string, string> = { hell: 'light', dunkel: 'dark', system: 'system' };
 const SCHEMA_VON_MODUL: Record<string, string> = { light: 'hell', dark: 'dunkel', system: 'system' };
 const ANSICHT_ZU_MODUL: Record<string, string> = { optimiert: 'optimized', breit: 'wide', voll: 'full' };
-const ANSICHT_VON_MODUL: Record<string, string> = { optimized: 'optimiert', wide: 'breit', full: 'voll', mobile: 'handy' };
+const ANSICHT_VON_MODUL: Record<string, string> = { optimized: 'optimiert', wide: 'breit', full: 'voll', mobile: 'optimiert' };
 
 function stored(key: keyof Settings): string | null {
     const ls = window.localStorage;
@@ -46,10 +44,8 @@ function stored(key: keyof Settings): string | null {
         return ls.getItem(PREFIX + key); // ältere Wahl der Testseite
     }
     if (key === 'ansicht') {
-        const geraet = ls.getItem(PREFIX + key);
-        if (geraet === 'handy' || geraet === 'tablet') return geraet;
         const m = ls.getItem('eduksx:ansicht');
-        return m && ANSICHT_VON_MODUL[m] ? ANSICHT_VON_MODUL[m] : geraet;
+        return m && ANSICHT_VON_MODUL[m] ? ANSICHT_VON_MODUL[m] : null;
     }
     // Theme: gleicher Speicher wie das Fenster «Erscheinungsbild» in jedem Modul (DS20, #107).
     if (key === 'theme') return ls.getItem(THEME_STORAGE_KEY);
@@ -71,7 +67,7 @@ function read<K extends keyof Settings>(key: K): Settings[K] {
 const listeners = new Set<() => void>();
 let cache: Settings | null = null;
 function snapshot(): Settings {
-    if (!cache) cache = { schema: read('schema'), theme: read('theme'), vergleich: read('vergleich'), ansicht: read('ansicht'), ausrichtung: read('ausrichtung'), menue: read('menue') };
+    if (!cache) cache = { schema: read('schema'), theme: read('theme'), vergleich: read('vergleich'), ansicht: read('ansicht'), menue: read('menue') };
     return cache;
 }
 function emit() {

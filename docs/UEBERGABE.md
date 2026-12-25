@@ -30,6 +30,16 @@ nachführen.
 - #358 (triage): GitHub-Token auf dem DEV-Server, damit Freigaben auf ui-dev als Pull Request ankommen. Umsetzung erst nach
   Freigabe, das Token trägt Projektverantwortliche:r selbst ein. Status: Offen.
 
+## Nachtrag 25.12.2026 – Gerätevorschau in der Kopfzeile und in den Modulen (#365)
+
+- Auftrag vom 25.12.2026: Vorschau direkt neben den Modulnamen, für Entwickler auch in den Modulen, «Mobil» entfällt.
+  `DevicePreview`, `AppHeader` mit `brandActions`, `ViewWidthToggle` mit drei Stufen. Status: Im Test nach dem Merge.
+- PR #366, 16 Referenzbilder neu (Ansicht, Arbeitsfläche, Suche, Gerätevorschau). PR #364 (Seitenleiste) ist
+  eingearbeitet. Status: In Arbeit.
+- Übernahme nach dem Release 0.17.0 (alle `triage`): EduKSX-Glossary#922, EduKSX-Registry#550; DS15 nachführen:
+  EduKSX-Architektur#458. Status: Offen.
+- Nicht geprüft: Einbau in einem Modul, Screenreader. Status: Offen.
+
 ## Nachtrag 25.12.2026 – Modul-Icon links oben (#361)
 
 - Auftrag vom 25.12.2026: Jedes Modul zeigt links oben sein Icon in der gewählten Fassung. `AppHeader` und

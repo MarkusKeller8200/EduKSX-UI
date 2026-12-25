@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Block, Code, Example } from '../ui';
 
 // Prüfseite zu Entscheid M7 (#97: früher eigene HTML-Datei docs/pruefseiten/schriftgewichte.html).
-// Hell und dunkel nebeneinander über den Vergleich in der Vorschau-Leiste.
+// Hell und dunkel nebeneinander über den Vergleich in der Kopfzeile.
 
 function Fliesstext({ gewicht, rueckfall = false }: { gewicht: number; rueckfall?: boolean }) {
     return (
@@ -53,7 +53,7 @@ export function Schriftgewichte() {
         <div className="space-y-10" style={{ fontSize: `${groesse}px` }}>
             <p className="max-w-prose">
                 Vergleich für Entscheid M7 (entschieden 22.11.2026: 400/500/600/700, keine Zwischengewichte). Hell und dunkel
-                nebeneinander mit dem Vergleich-Knopf in der Vorschau-Leiste.
+                nebeneinander mit dem Vergleich-Knopf in der Kopfzeile.
             </p>
             <label className="flex max-w-sm items-center gap-3 text-sm">
                 Schriftgrösse

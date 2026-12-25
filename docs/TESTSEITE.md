@@ -17,8 +17,8 @@ abnahmebereit, wenn er dort hell und dunkel und in allen Pflicht-Ansichten (§3)
 | --- | --- | --- |
 | Inhaltsverzeichnis | `site/src/registry.ts` | eine Zeile je Seite: Gruppe, Status, Konzept, Issues, Komponente |
 | Menüstruktur | `site/src/menue.ts` | 11 Hauptmenüs mit Untergruppen (#179); jede Seite genau einmal (Test) |
-| Menü umschalten | Vorschau-Leiste «Menü» | Seitenleiste (`SidebarLayout` + `SideNav`) in der Variante Schlicht (Vorgabe, #362), Fläche oder Balken, gemerkt je Browser |
-| Kopfzeile, Vorschau-Leiste, Fusszeile, Rahmen | `site/src/app.tsx` | `AppHeader`/`AppFooter` wie in den Modulen; Gerät, Ausrichtung, Vergleich; Navigation |
+| Menü umschalten | Kopfzeile «Menü» | Seitenleiste (`SidebarLayout` + `SideNav`) in der Variante Schlicht (Vorgabe, #362), Fläche oder Balken, gemerkt je Browser |
+| Kopfzeile mit Vorschau, Fusszeile, Rahmen | `site/src/app.tsx` | `AppHeader`/`AppFooter` wie in den Modulen; Gerätevorschau, Menü, Vergleich; Navigation |
 | Einstellungen | `site/src/settings.ts` | je Browser in `localStorage`, nur Anzeige, ändert nichts für andere |
 | Hilfsbausteine | `site/src/ui.tsx` | `Example`, `Block`, `Table`, `StatusBadge`, `Swatch` |
 | Seiten | `site/src/sections/` | Grundlagen, Marke; Bausteine unter `sections/bausteine/` |
@@ -32,12 +32,12 @@ Werkzeug (BESCHLOSSEN 22.11.2026): eigene Vite-Seite mit React statt Storybook �
 zeigt die echten Bausteine im EduKSX-Look und lässt sich zum GUI-Tester nach Intranet-Vorbild ausbauen (#21).
 Tailwind 4 und Lucide sind nur Entwicklungsabhängigkeiten der Testseite, nicht des Pakets.
 
-## 3. Kopfzeile, Vorschau-Leiste und Fusszeile
+## 3. Kopfzeile, Vorschau und Fusszeile
 
 Seit #163 hat die Testseiten-App dieselbe **Kopfzeile** und **Fusszeile** wie jedes Modul (GUIDELINE §4 und §4.1,
 Vorbild EduKSX-Registry): `AppHeader` mit Wortmarke «EduKSX-UI», rechts Suche, Ansicht und Vollbild, Farbschema,
 Kontrast, Erscheinungsbild; unten `AppFooter` mit Version, Beta-Stempel, Hilfe, Quellcode (MIT), Fehler melden und
-Signatur. Die Werkzeuge nur der Testseite stehen in einer schmalen **Vorschau-Leiste** unter der Kopfzeile.
+Signatur. Seit #365 steht die **Vorschau** in derselben Zeile direkt neben dem Modulnamen (vorher eigene Leiste).
 
 | Ort | Gruppe | Optionen | Herkunft |
 | --- | --- | --- | --- |
@@ -46,13 +46,12 @@ Signatur. Die Werkzeuge nur der Testseite stehen in einer schmalen **Vorschau-Le
 | Kopfzeile | Farbschema | `ColorSchemeToggle` Hell, Dunkel, Wie System | Idee #17, DS16 |
 | Kopfzeile | Kontrast | `ContrastToggle`, `data-kontrast="an"`, gespeichert unter `eduksx:kontrast` | DS19 |
 | Kopfzeile | Erscheinungsbild | `AppearanceButton`: Stil (Klassisch, Campus, Bühne), Modul-Symbole, Theme (EduKSX - Orange, Blau, Violett, Neutral), Dichte, Animationen, Transparenz | DS11, DS20 |
-| Vorschau-Leiste | Gerät | Desktop (`Monitor`), Handy (`Smartphone`), Tablet (`Tablet`) | Idee #19 |
-| Vorschau-Leiste | Ausrichtung (Handy, Tablet) | Hochformat (`RectangleVertical`), Querformat (`RectangleHorizontal`) | Idee #19 |
-| Vorschau-Leiste | Vergleich | Beispiele hell und dunkel nebeneinander (`Columns2`); die Seite bleibt dabei hell | #15 |
+| Neben dem Modulnamen | Gerätevorschau | `DevicePreview`: Desktop, Handy, Tablet, dazu «Querformat» | Idee #19, #365 |
+| Neben dem Modulnamen | Vergleich | Beispiele hell und dunkel nebeneinander (`Columns2`); die Seite bleibt dabei hell | #15 |
 
 Handy und Tablet zeigen dieselbe Seite in einem `iframe` in Gerätegrösse, damit Breakpoints und `desk:` wirklich
 greifen (mit Kopf- und Fusszeile in der Handy-Form); passt das Gerät nicht ins Fenster, wird es verkleinert (Angabe in Prozent). Gerätegrössen (EMPFOHLEN):
-Handy 390 × 844, Tablet 820 × 1180 CSS-Pixel (`site/src/devices.ts`).
+Handy 390 × 844, Tablet 820 × 1180 CSS-Pixel (`PREVIEW_DEVICE_SIZES`).
 
 **Pflicht-Ansichten** (aus Idee #19, für jede Oberfläche): Handy hoch und quer, Tablet hoch und quer,
 Darstellungsoptimiert, Breit, Voll – jeweils hell und dunkel.

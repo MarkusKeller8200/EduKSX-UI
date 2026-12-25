@@ -79,7 +79,7 @@ export const MENUE: MenueGruppe[] = [
         kurz: 'Muster',
         seiten: ['muster-liste', 'muster-detail', 'muster-liste-detail', 'muster-formular', 'muster-assistent', 'muster-einstellungen', 'muster-suchtreffer', 'muster-import-export', 'muster-entwickler'],
     },
-    { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', kurz: 'Werkzeuge', seiten: ['entwicklermodus', 'gui-tester', 'aenderungen', 'schriftgewichte'] },
+    { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', kurz: 'Werkzeuge', seiten: ['entwicklermodus', 'geraetevorschau', 'gui-tester', 'aenderungen', 'schriftgewichte'] },
 ];
 
 const NACH_ID = new Map(ENTRIES.map((e) => [e.id, e]));

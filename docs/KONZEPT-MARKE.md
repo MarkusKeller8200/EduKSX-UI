@@ -361,7 +361,8 @@ Für Bedienung, Menü und Zustände – nicht für Modul-Icons – gilt:
 | Zweck | Lucide-Symbol |
 | --- | --- |
 | Farbschema hell / dunkel / wie System | `Sun` / `Moon` / `SunMoon` |
-| Ansicht Mobil / Darstellungsoptimiert / Breit / Voll | `Smartphone` / `Laptop` / `MoveHorizontal` / `Maximize2` |
+| Gerätevorschau Desktop / Handy / Tablet / Querformat | `Monitor` / `Smartphone` / `Tablet` / `RectangleHorizontal` |
+| Ansicht Darstellungsoptimiert / Breit / Voll | `Laptop` / `MoveHorizontal` / `Maximize2` |
 | Startseite (Modul Intranet) | `LayoutGrid` (EduKSX: `intranet`) |
 | Portal | `AppWindow` (EduKSX: `portal`) |
 | Glossar, Begriff | `BookA` (EduKSX: `glossary`) |

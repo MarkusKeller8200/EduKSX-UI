@@ -111,13 +111,12 @@ Desktop-Bedienung (Navigation, Seitenleiste) `desk:` statt `sm:` verwenden; `sm:
 
 ### 4.3 Seitenbreiten – Ansicht (BESCHLOSSEN 06.12.2026, #70, DS15: verbindlich für alle Module)
 
-Alle EduKSX-Module übernehmen das Konzept der Ansicht aus **EduKSX-Glossary** (DEC-023, #76, #144): **vier Stufen**,
+Alle EduKSX-Module übernehmen das Konzept der Ansicht aus **EduKSX-Glossary** (DEC-023, #76, #144), seit #365 mit **drei Stufen** ohne «Mobil»,
 gleiche Breiten, gleiche Regel für darstellungsoptimierte Seiten. Weniger Stufen oder andere Breiten sind nicht erlaubt;
 eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe), nicht nur im Modul.
 
 | Ansicht | Schlüssel | Token | Breite | Tailwind |
 | --- | --- | --- | --- | --- |
-| Mobil | `mobile` | `container.page-mobile` | 384 px | `max-w-page-mobile` |
 | Darstellungsoptimiert (**Vorgabe**) | `optimized` (Glossary: `narrow`) | `container.page-optimized` | 1152 px | `max-w-page-optimized` |
 | Breit | `wide` | `container.page-wide` | 1536 px | `max-w-page-wide` |
 | Voll | `full` | – | ganze Fensterbreite | `max-w-none` |
@@ -125,8 +124,9 @@ eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe
 
 **Pflicht in jedem Modul:**
 
-1. Alle vier Stufen werden angeboten, Vorgabe «Darstellungsoptimiert». «Mobil» darf auf dem Handy entfallen (dort ist
-   die Seite ohnehin schmal); auf dem Desktop sind alle vier und der Vollbild-Knopf Pflicht (DS9).
+1. Auf dem Desktop sind alle drei Stufen und der Vollbild-Knopf Pflicht (DS9), Vorgabe «Darstellungsoptimiert».
+   «Mobil» (384 px) entfällt seit 25.12.2026 (#365): Es machte die Seite nur schmal und zeigte nicht die Handy-Fassung.
+   Ein gespeichertes `mobile` gilt als `optimized`. Die Handy-Fassung zeigt die Gerätevorschau (KONZEPT-BAUSTEINE §2.79).
 2. **Seitenart – Höchststufe je Seite** (ergänzt 16.12.2026, #215; vorher: Detail- und Formularseiten immer schmal):
 
    | Seitenart | Schlüssel | Beispiele | Höchststufe | bei «Voll» gilt |
@@ -135,12 +135,12 @@ eine Abweichung braucht einen Entscheid in diesem Konzept (Regel 1 der Übergabe
    | Arbeitsseite | `work` | Eingaben, Formulare, Detailseiten, Tabellen, Listen | Voll | Voll |
    | Schmale Seite | `narrow` | Anmeldung, Konto | Darstellungsoptimiert | 1152 px |
 
-   Die gewählte Stufe wird auf die Höchststufe begrenzt (`min(gewählt, max)`); «Mobil» macht jede Seite schmal. Die Seite
+   Die gewählte Stufe wird auf die Höchststufe begrenzt (`min(gewählt, max)`). Die Seite
    richtet sich nach 4.3a aus (Vorgabe zentriert, mit Seitenleiste links). Welche Seite welche Art hat, legt das Modul in
    seinem Konzept fest; ohne Angabe gilt `work`.
 3. Die Wahl gilt für Website und Administration gemeinsam und wird **nur im Browser** gespeichert (`localStorage`, feste
    Werte, ohne Personenbezug, kein Cookie, nicht im Konto). **Gleicher Speicher in allen Modulen (#72):** Schlüssel
-   `eduksx:ansicht` mit den Werten `mobile` / `optimized` / `wide` / `full`; ein bisheriger Modul-Schlüssel
+   `eduksx:ansicht` mit den Werten `optimized` / `wide` / `full`; ein bisheriger Modul-Schlüssel
    (Glossary `view-width`, Registry `registry:ansicht`) wird beim ersten Laden einmalig übernommen und danach gelöscht.
 4. **Eigenständig:** Die Ansicht setzt keine EduKSX-Plattform voraus (kein Ident, Connect oder Leitstand); sie
    funktioniert in jedem Modul allein, auch in öffentlichen Modulen ohne EduKSX-Kontext (z. B. Registry).

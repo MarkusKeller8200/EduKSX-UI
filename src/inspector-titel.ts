@@ -36,6 +36,7 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     fragebogen: 'Questionnaire (Fragebogen)',
     freigabeweg: 'Freigabeweg',
     funktionendiagramm: 'Funktionendiagramm',
+    geraetevorschau: 'Gerätevorschau',
     'geteilte-ansicht': 'SplitView (geteilte Ansicht)',
     hinweisbox: 'Hinweisbox',
     'history-list': 'HistoryList',
