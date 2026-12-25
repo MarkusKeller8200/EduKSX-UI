@@ -9,6 +9,12 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.16.0] – 2026-12-25
+
+**In Kürze:** Neben dem Theme gibt es neu Stile: Klassisch, Campus und Bühne. Dazu kommen neue Symbole für die Module und
+ein Startbild für öffentliche Seiten. Alle Bausteine sind geprüft und freigegeben, viele wurden dabei verbessert.
+EduKSX-Ident erhält Bausteine für Rollen und Einladungen zum Ausprobieren.
+
 ### Hinzugefügt
 
 - **Wartungsseite (#324, KONZEPT-BAUSTEINE §2.78):** fertige Datei `@eduksx/ui/wartungsseite.html` für Proxy und
