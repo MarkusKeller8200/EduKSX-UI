@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 25.12.2026: 14 Issues von 0.15.0 abgeschlossen, 0.14.0 auf npm öffentlich. Status: Erledigt. Ident Etappe 2
+> (#255): `AccessRequests` und `AccessReview`. Status: Im Test nach dem Merge.
+>
 > Stand 24.12.2026 (abends): Version 0.14.0 veröffentlicht. Status: Erledigt. Für 0.15.0 umgesetzt: Kopfzeile (#275),
 > Fusszeile (#236, #277), Tabelle (#274), Diagramme (#278), Modulwechsel (#231), Rechteübersicht (#267), Fehler (#266,
 > #268, #273, #276), GUI-Tester im Docker (#271), Zugehörigkeiten für Ident (#255, Etappe 1). Status: Im Test nach dem

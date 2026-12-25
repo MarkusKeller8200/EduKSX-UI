@@ -102,6 +102,8 @@ export const DATEI_ZU_BAUSTEIN = {
     'rights-overview': 'rechteuebersicht',
     'role-assignments': 'rollenvergabe',
     memberships: 'zugehoerigkeiten',
+    'access-requests': 'antraege',
+    'access-review': 'ueberpruefung',
     'side-nav': 'menue',
     sitemap: 'sitemap',
     'sync-status': 'abgleich',

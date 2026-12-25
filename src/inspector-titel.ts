@@ -88,4 +88,6 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     zeitleiste: 'Timeline (Zeitleiste)',
     zeitstrahl: 'Zeitstrahl und Ressourcen',
     zugehoerigkeiten: 'Zugehörigkeiten der Schule',
+    antraege: 'Anträge mit zweiter Person',
+    ueberpruefung: 'Überprüfung der Zuweisungen',
 };

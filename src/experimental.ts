@@ -40,6 +40,32 @@ export type {
     OrganizationMember,
 } from './components/memberships';
 
+// Anträge mit zweiter Person und Überprüfung der Zuweisungen im Portal von Ident (#255, KONZEPT-BAUSTEINE 2.76)
+export { AccessRequests, ACCESS_REQUESTS_LABELS } from './components/access-requests';
+export type {
+    AccessRequestsData,
+    AccessRequestsProps,
+    AccessRequestsLabels,
+    AccessRequest,
+    AccessRequestKind,
+    AccessRequestAction,
+    AccessRequestDecision,
+    AccessRequestProblem,
+    AccessRequestResult,
+} from './components/access-requests';
+export { AccessReview, ACCESS_REVIEW_LABELS } from './components/access-review';
+export type {
+    AccessReviewData,
+    AccessReviewProps,
+    AccessReviewLabels,
+    AccessReviewDecision,
+    AccessReviewProblem,
+    AccessReviewResult,
+    ReviewDecision,
+    ReviewItem,
+    ReviewPerson,
+} from './components/access-review';
+
 // Entwicklermodus: UI-Bausteine in den Modulen anzeigen (#281, DS39, KONZEPT-BAUSTEINE 2.75)
 export { DeveloperMode, developerModeCommands, DEVELOPER_MODE_EVENT } from './components/developer-mode';
 export type { DeveloperModeProps } from './components/developer-mode';
