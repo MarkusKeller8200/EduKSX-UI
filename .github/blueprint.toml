@@ -438,6 +438,17 @@ umgebungen = []
 # X.Y.Z-beta.N, Pre-Release) und «stabil» (finale Version X.Y.Z)
 kanaele = ["entwicklung", "beta", "stabil"]
 
+[lokal]
+# Auf dem eigenen Rechner in Docker bauen und starten (#367, my-github-blueprint#246), nur mit erfundenen Daten. Einstieg
+# docker/lokal.sh mit festem Vertrag (docs/GITHUB-ABLAUF.md §6, ab Blueprint 0.17.0).
+aktiv = true
+projekt = "eduksx-ui"             # Compose-Projektname, gleich wie «name:» in docker/compose.lokal.yaml
+compose = ["docker/compose.lokal.yaml"]
+dienst = "ui"                     # Dienst, dessen Adresse am Schluss genannt wird
+port = 4180                       # Port dieses Dienstes im Container
+dateien = []                      # nicht versionierte Dateien, die der Start braucht
+volumes = ["eduksx-ui-daten"]     # stammt aus der Zeit vor Compose, darum hier genannt
+
 [konformitaet]
 # Workflow «Konformität prüfen»: monatlich die Pflichtregeln prüfen (About, Dokumente, Issues/Meilensteine,
 # Versionierung, Umgebungen, KI-Übergabe) und Abweichungen in einem Issue sammeln. Vom Blueprint aus:
