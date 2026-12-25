@@ -181,7 +181,7 @@ markenrelevanten:
 | Rolle | Token | Hell | Dunkel | Regel |
 | --- | --- | --- | --- | --- |
 | Hauptknopf, Flächen mit Schrift | `primary` / `primary-foreground` | `#FF8A00` / `#222222` | `#FF8A00` / `#151B24` | CI-Orange als **Fläche** mit dunkler Schrift (6,73 : 1); die Schrift macht den Knopf erkennbar, die Fläche selbst erreicht auf Weiss nur 2,36 : 1 (#286, BESCHLOSSEN 25.12.2026, ändert DS19) |
-| Dünne Markierungen | `primary-mark` | `#D97400` | `#FF8A00` | Striche, Schalter, Balken, Auswahl, Rahmen: 3,26 : 1 auf Weiss, 3,01 auf `muted` (WCAG 1.4.11). Nie für Flächen mit Schrift (#286) |
+| Dünne Markierungen | `primary-mark` | `#D97400` | `#FF8A00` | Striche, Schalter, Balken, Auswahl, Rahmen: 3,26 : 1 auf Weiss, 3,01 auf `muted` (WCAG 1.4.11). Nie für Flächen mit Schrift (#286) und auf hellem Orange (`secondary`, `sidebar-accent`: 2,98 : 1) nie der einzige Hinweis. Flächen in `primary` tragen immer Text oder Symbol in `primary-foreground` (DS19) |
 | Link, Fokus, Info | `link`, `ring`, `info` | `#0272AD` | `#32B8F2` | funktionales Blau statt Markenblau (5,23 : 1) |
 | Sekundärtext | `muted-foreground` | `#5A6678` | `#AAB6C7` | ersetzt CI `text.muted` `#64748B` («ggf. prüfen») |
 | Begriff unterstrichen | `term-underline` | `#7952B3` | `#B59AFF` | Violett als Akzent |
