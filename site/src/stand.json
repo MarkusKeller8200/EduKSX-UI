@@ -1,9 +1,272 @@
 {
+  "abgleich": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "ablage": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "akkordeon": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/verwaltung.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "anmeldung": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "ansicht": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Glossary",
+        "seite": "resources/js/components/view-width-tabs.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/header-tools.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/registry-footer.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/test-mode-bar.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/view-width-tabs.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/hooks/use-view-width.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/info-layout.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/parent-layout.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/sidebar-shell.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/transition-layout.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "antraege": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "app-footer": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/registry-footer.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
   "app-header": {
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Gemeinsame Kopfzeile mit Modulwechsel.",
         "issues": [
           6
@@ -20,6 +283,566 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/info-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/parent-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/transition-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      }
+    ]
+  },
+  "arbeitsflaeche": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "aufgabeneingang": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "auswahl-suche": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "badges": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Glossary",
+        "seite": "resources/js/components/version-label.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/mail-placeholders.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-info-section.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/second-talk-request.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/slot-section.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/index.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/show.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/system.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/umgebung.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/vorlage.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/statistik.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/uebersicht.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/angaben.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/rueckmeldung.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/termin.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/uebersicht.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/schritte.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/gemeinde.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kind.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kinder.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/klassen.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/start.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/sitemap.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/code.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/eltern.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/kind.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/klasse.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/rueckseite.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/create.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ablauf.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/sek-klassen/liste.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "banner": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "begriff": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
@@ -31,7 +854,7 @@
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Wortmarke als Text mit Farbsegmenten nach CI.",
         "issues": [
           5
@@ -48,18 +871,61 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
     ],
     "wuensche": [],
-    "ueberarbeiten": []
+    "ueberarbeiten": [
+      {
+        "modul": "Glossary",
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Glossary",
+        "seite": "resources/js/components/site-footer.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Glossary",
+        "seite": "resources/js/components/site-header.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/auth-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/sidebar-shell.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      }
+    ]
   },
   "button": {
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Varianten und Grössen wie shadcn/ui, Zustände über Tokens.",
         "issues": [
           27
@@ -76,6 +942,732 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/board-hearing.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/calendar-sources.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/career-measures.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/delete-learner-button.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/demo-tour.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/escola-login.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/mail-routes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/mail-step-up.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/municipality-deliveries.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/onsite-signature.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-decision-mail.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-info-section.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-wishes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/placement-wishes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/role-request-table.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/second-talk-appointment.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/second-talk-request.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/slot-calendar.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/slot-section.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/step-nav.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/test-mode-bar.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/info-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/parent-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/transition-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/bestaetigen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/system.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/verbindungen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/vorlage.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/login.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/passwort-setzen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/recovery-codes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/two-factor-challenge.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/two-factor-setup.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/interesse.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/mail.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/postfach.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/adresse.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/angaben.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/code.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/rueckmeldung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/termin.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/fehler.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/hilfe.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/primarschulverwaltung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/schritte.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/gemeinde.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kinder.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/code.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/eltern.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/klasse.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/rueckseite.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/create.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/importprofil.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/auskunft.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/sek-klassen/liste.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      }
+    ]
+  },
+  "codeblock": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "core-mail": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Glossary",
+        "seite": "resources/js/pages/admin/system.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/verbindungen.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "datei-hochladen": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "datumsauswahl": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "diagramme": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
@@ -87,7 +1679,7 @@
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Dialog und Rückfrage auf dem nativen <dialog>.",
         "issues": [
           27
@@ -104,6 +1696,317 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/board-hearing.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/career-measures.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/delete-learner-button.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/municipality-deliveries.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/onsite-signature.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-decision-mail.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-wishes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/placement-wishes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/slot-section.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/parent-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/angaben.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/termin.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/gemeinde.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kinder.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/eltern.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      }
+    ]
+  },
+  "drag-drop": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "dropdown": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
@@ -115,7 +2018,7 @@
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Icon-Set im Code, Farben über Markentokens.",
         "issues": [
           31,
@@ -133,6 +2036,90 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Glossary",
+        "seite": "resources/js/components/glossary-icon.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/sidebar-shell.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      }
+    ]
+  },
+  "eingabegruppe": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/sitemap.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "einladungen": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
@@ -140,11 +2127,141 @@
     "wuensche": [],
     "ueberarbeiten": []
   },
+  "eintrag": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "entwicklermodus": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "erscheinungsbild": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/header-tools.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "farbschema": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Glossary",
+        "seite": "resources/js/components/appearance-tabs.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/app.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/header-tools.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
   "formularfelder": {
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Field mit Beschriftung, Hinweis und Fehler.",
         "issues": [
           27
@@ -161,6 +2278,581 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/board-hearing.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/calendar-sources.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/career-event-fields.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/career-measures.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/delete-learner-button.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/demo-tour.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/escola-login.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/mail-routes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/municipality-deliveries.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/onsite-signature.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-decision-mail.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-info-section.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/placement-wishes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/round-form.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/second-talk-appointment.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/second-talk-request.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/slot-calendar.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/slot-section.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/step-nav.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/test-mode-bar.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/bestaetigen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/umgebung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/verbindungen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/vorlage.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/statistik.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/login.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/passwort-setzen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/two-factor-challenge.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/two-factor-setup.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/interesse.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/angaben.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/code.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/schritte.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/gemeinde.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kinder.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/code.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/rueckseite.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/create.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ablauf.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/importprofil.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/auskunft.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      }
+    ]
+  },
+  "fortschritt": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "fragebogen": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "freigabeweg": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "funktionendiagramm": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "geteilte-ansicht": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
@@ -172,7 +2864,7 @@
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Hinweisbox Info, Erfolg, Warnung, Fehler.",
         "issues": [
           27,
@@ -190,18 +2882,553 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
     ],
     "wuensche": [],
-    "ueberarbeiten": []
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/board-hearing.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/calendar-sources.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/career-measures.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/demo-hint.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/escola-login.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/legal-basis.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/mail-routes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/mail-step-up.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/onsite-signature.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-decision-mail.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-info-section.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/parent-wishes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/placement-wishes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/second-talk-appointment.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/second-talk-request.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/slot-calendar.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/teacher-guide.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/auth-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/parent-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/sidebar-shell.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/transition-layout.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/system.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/verbindungen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/vorlage.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/rollenantraege.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/statistik.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/uebersicht.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/recovery-codes.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/auth/two-factor-setup.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/interesse.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/postfach.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/adresse.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/angaben.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/code.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/termin.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/uebersicht.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/lehrpersonen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/primarschulverwaltung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/verwaltung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/gemeinde.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kinder.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/code.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/eltern.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/klasse.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/rueckseite.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/create.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ablauf.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/auskunft.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/loeschvorschlag.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      }
+    ]
   },
   "history-list": {
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Ansicht «Verlauf» nach DB A7, mit vorher/nachher für Bildschirmleser.",
         "issues": [
           7,
@@ -219,6 +3446,12 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
@@ -226,11 +3459,446 @@
     "wuensche": [],
     "ueberarbeiten": []
   },
+  "kalender": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "karten": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/transition-timeline.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/schritte.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "ki-datenschutz": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "ki-nachvollziehbarkeit": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "ki-unterhaltung": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "kleinzahl": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/statistik.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/uebersicht.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "knopfgruppe": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "kontextmenue": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "kurzbezeichnung": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "ladezustaende": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "loeschen": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "markdown": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "mehrfachauswahl": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "meldungen": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "menue": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/page-trail.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/layouts/sidebar-shell.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
   "module-switcher": {
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Modulwechsel als Disclosure; schliesst bei Fokusverlust.",
         "issues": [
           6,
@@ -248,6 +3916,12 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
@@ -255,11 +3929,603 @@
     "wuensche": [],
     "ueberarbeiten": []
   },
+  "neue-version": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "optionsfelder": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/eltern/rueckmeldung.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/auskunft.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "popover": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "pruefergebnis": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "recht": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "rechteuebersicht": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "reiter": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "rollenvergabe": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "rollenzuordnung": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "schalter": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "schieberegler": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "schrittanzeige": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/schritte.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "scrollbereich": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "seitenpanel": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "seitenweise": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "sitemap": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "soll-ist": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "startseite": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/index.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "stil": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "stundenplan": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "suche": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/header-tools.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
   "tabelle": {
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Einfache Tabelle mit Sortierknopf.",
         "issues": [
           27
@@ -276,6 +4542,345 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/career-measures.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/legal-basis.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/municipality-deliveries.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/role-request-table.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/slot-section.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/components/teacher-guide.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/benutzer/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/system.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/einstellungen/umgebung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/protokoll.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/statistik.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/admin/uebersicht.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/demo/postfach.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/primarschulverwaltung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/info/verwaltung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/gemeinde.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/kinder.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/primar/start.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/eltern.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/klasse.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/loeschvorschlag.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/sek-klassen/liste.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      },
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
+        "version": "1.0.0",
+        "erledigt": false
+      }
+    ]
+  },
+  "tabellen": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }
@@ -283,11 +4888,70 @@
     "wuensche": [],
     "ueberarbeiten": []
   },
+  "termine": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "text": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/start.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
   "tooltip": {
     "versionen": [
       {
         "version": "1.0.0",
-        "status": "pruefung",
+        "status": "freigegeben",
         "aenderungen": "Tooltip nach WCAG 1.4.13.",
         "issues": [
           27
@@ -304,6 +4968,201 @@
             "person": "Markus Keller",
             "status": "pruefung",
             "bemerkung": "Zur Prüfung auf der Testseite (Beta-Test)."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "ueberpruefung": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "umschalter": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": [
+      {
+        "modul": "Registry",
+        "seite": "resources/js/pages/sitemap.tsx",
+        "version": "stand-1",
+        "erledigt": false
+      }
+    ]
+  },
+  "vorschaukarte": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "wartungsseite": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "zeitleiste": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "zeitstrahl": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "zugehoerigkeiten": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
+          },
+          {
+            "datum": "25.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Abnahme für 0.16.0 (#295), aus der Freigabe auf DEV nachgetragen."
           }
         ]
       }

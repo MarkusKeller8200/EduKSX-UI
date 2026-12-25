@@ -7,7 +7,7 @@ nachführen.
 
 ## Nachtrag 25.12.2026 – Wartungsseite (#324)
 
-- `dist/wartungsseite.html` wird aus den Tokens erzeugt (KONZEPT-BAUSTEINE §2.78). Status: Im Test nach dem Merge.
+- `dist/wartungsseite.html` wird aus den Tokens erzeugt (KONZEPT-BAUSTEINE §2.78). Status: Erledigt.
 - Übernahme nach dem nächsten Release: Glossary (503-Seite, EduKSX-Glossary#908) und die gemeinsame Seite im
   Betriebs-Repo (heute eigene Datei). Status: Offen.
 - Testseite: keine `iframe` mit `srcDoc` in Beispielen, der Bildvergleich bleibt in der CI beim Wechsel zur nächsten Seite
@@ -18,11 +18,11 @@ nachführen.
 
 - Auftrag vom 25.12.2026, herausgekommen beim Umstieg des Glossary (EduKSX-Glossary#866, PR 904 und 905). Umgesetzt:
   Tabelle auf dem Handy als Karten, Werkzeugleiste in einer Zeile, Liste und Karten, Kopfzeile mit Symbol, Bereich und
-  Handy-Menü wie im Glossary, CI-Farben und Status in Farbe. Status: Im Test nach dem Merge.
+  Handy-Menü wie im Glossary, CI-Farben und Status in Farbe. Status: Erledigt.
 - Gewählt: Bearbeitbare Tabellen bleiben auf dem Handy Tabelle; zugeklappte Gruppen werden nicht gemerkt (mögliche
-  Personendaten); Status bleibt bei `Badge` (`colored`), `ValueBadge` ist für Auswahlwerte. Status: Im Test.
+  Personendaten); Status bleibt bei `Badge` (`colored`), `ValueBadge` ist für Auswahlwerte. Status: Erledigt.
 - Nicht geprüft: Screenreader, Einbau im Glossary. Das Glossary stellt nach dem Release 0.16.0 um (dort #866). Status: Offen.
-- Für die Abnahme (#295): Kopfzeile (Gruppe 1), Tabelle und Kennzeichen (Gruppe 6) erst nach dem Merge prüfen. Status: Offen.
+- Für die Abnahme (#295): Kopfzeile (Gruppe 1), Tabelle und Kennzeichen (Gruppe 6) erst nach dem Merge prüfen. Status: Erledigt.
 
 ## Nachtrag 25.12.2026 – Wählbare Stile (#287) und Designlabor (#260)
 
@@ -47,7 +47,7 @@ nachführen.
   #276, die er damals ebenfalls übersah. Status: Erledigt.
 - Liste einladen (#293): in die nächste Version verschoben, braucht eine Freigabe. Status: Offen.
 - #255, #260, #287 und #289 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
-- #295 (Kachel 25.12.2026): Alle 9 Gruppen werden vor dem Release 0.16.0 abgenommen. Status: In Arbeit.
+- #295 (Kachel 25.12.2026): Alle 9 Gruppen werden vor dem Release 0.16.0 abgenommen. Status: Erledigt.
   - Gruppe 1 vorgeprüft (8 Seiten, 3 Stile, hell, dunkel, Kontrast, Handy; ohne Screenreader): abnehmen Farbschema,
     Erscheinungsbild, Ansicht, Stil; Modulwechsel, Kopfzeile, Neue Version und Fusszeile nach #299 bis #301. Status: Erledigt.
   - #299 bis #303 (Kachel 25.12.2026) umgesetzt, PR #298, 27 Referenzbilder neu (Pfeil im Modulwechsel, Banner und
@@ -82,10 +82,14 @@ nachführen.
     25.12.2026 abgenommen: Alle Seitenmuster stehen auf «Beschlossen» (`site/src/registry.ts`). Menü auf dem Handy
     (#346), Liste mit Detail (#347) und Import auf dem Handy (#348) umgesetzt, PR #350 am
     25.12.2026 gemergt; 1 neues Referenzbild. Status: Erledigt.
-  - Sammelfreigabe in «Freigaben & Status» (#351, Kachel 25.12.2026): mehrere Bausteine auf einmal freigeben. Status: Im Test nach dem Merge.
-  - «Freigeben» der Bausteine und Fachbausteine setzt Projektverantwortliche:r damit auf der DEV-Seite. Status: Offen.
+  - Sammelfreigabe in «Freigaben & Status» (#351, Kachel 25.12.2026): mehrere Bausteine auf einmal freigeben. Status: Erledigt.
+  - «Freigeben» der Bausteine und Fachbausteine setzt Projektverantwortliche:r damit auf der DEV-Seite. Am
+    25.12.2026 als abgenommen gemeldet. Status: Erledigt.
+  - Der Stand kam nicht als Pull Request auf GitHub (vermutlich kein `GUI_PROTOTYP_GITHUB_TOKEN` auf dem Server). Per Kachel vom
+    25.12.2026 sind die 88 Freigaben in `site/src/stand.json` nachgetragen. Status: Erledigt.
+  - GitHub-Token auf dem DEV-Server eintragen, damit Freigaben selbst einen Pull Request öffnen. Status: Offen.
   - #299 bis #344 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
-- Version 0.16.0 «Stile und geprüfte Bausteine» (Titel per Kachel 25.12.2026): Version-PR erst nach der Abnahme. Status: Offen.
+- Version 0.16.0 «Stile und geprüfte Bausteine» (Titel per Kachel 25.12.2026): Version-PR vorbereitet, Merge nur nach Freigabe. Status: In Arbeit.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
 
@@ -99,7 +103,7 @@ nachführen.
 - #289: Der Bildvergleich übersah kleinere Farbänderungen, die Referenzbilder zeigten noch das alte Orange. Behoben, siehe
   Nachtrag zu 0.16.0. Status: Erledigt.
 - Entscheid 25.12.2026 (Kachel): Theme «EduKSX - Orange» hell mit CI-Orange #FF8A00 auf Flächen; #D97400 nur noch für
-  dünne Markierungen (Striche, Schalter, Balken, Auswahl), neues Token `primary-mark` (#286). Status: Im Test
+  dünne Markierungen (Striche, Schalter, Balken, Auswahl), neues Token `primary-mark` (#286). Status: Erledigt
   (PR #288). DS19 in EduKSX-Architektur nachgeführt (dort PR 447). Status: Erledigt.
 - Entscheid 25.12.2026 (Kacheln, #287): Umschaltung «Stil» neben dem Theme, Start mit Klassisch, Campus und Bühne;
   später Clay und Glas. M6 ergänzt (Space Grotesk für Titel), DS20 ist in EduKSX-Architektur nachgeführt. Nichts gebaut,
@@ -115,19 +119,19 @@ nachführen.
   nachgewiesen. Status: Offen, steht in der Testliste von #271.
 - `aktualisieren.ps1` (Auftrag 24.12.2026): Ordner auf den Stand von `main` bringen, bauen, im Docker ausrollen. Status:
   Im Test.
-- #255 Bausteine für EduKSX-Ident: Etappe 1 (`Memberships`) per Kachel freigegeben und gebaut. Status: Im Test nach dem
-  Merge. Anträge mit zweiter Person, Überprüfung, Rollenzuordnung und Einladungen (§2.76). Status: Offen.
+- #255 Bausteine für EduKSX-Ident: Etappe 1 (`Memberships`) per Kachel freigegeben und gebaut. Status: Erledigt.
+  Anträge mit zweiter Person, Überprüfung, Rollenzuordnung und Einladungen (§2.76). Status: Offen.
 - Bildvergleich: Das Label `bildvergleich-aktualisieren` vor dem Push setzen. Danach gesetzt, bricht es den laufenden
   Vergleich ab, und der Lauf ohne Label meldet neue Seiten als Abweichung. Der Commit mit den Bildern startet keine
   Prüfungen, darum danach noch einen eigenen Commit pushen. Status: Erledigt.
 - #254 alten SSH-Weg entfernt: Workflow «DEV-Abbild» baut nur noch (mit Herkunftsnachweis), Komodo holt das Abbild. Dev
-  zeigt immer `main`, ein eigenes Tag `:dev` gibt es nicht. Status: Im Test (PR #290). Schlüssel, Secrets und
+  zeigt immer `main`, ein eigenes Tag `:dev` gibt es nicht. Status: Erledigt (PR #290). Schlüssel, Secrets und
   Variablen für den SSH-Weg entfernt die Betriebsplattform nach eigener Freigabe. Status: Offen.
 
 ## Nachtrag 24.12.2026 – Entwicklermodus (#280, #281)
 
 - Kennung `data-edx` an allen Bausteinen, `DeveloperMode` in `@eduksx/ui/experimental`, Testseite
-  `EDX-UI:entwicklermodus` (KONZEPT-BAUSTEINE §2.75 und §6.9, Architektur DS39). Status: Im Test.
+  `EDX-UI:entwicklermodus` (KONZEPT-BAUSTEINE §2.75 und §6.9, Architektur DS39). Status: Erledigt.
 - Nach dem Release je Modul ein Issue: Recht `system.develop`, Freigabe nur DEV und TEST, Einbau in App-Rahmen und Suche.
   Status: Offen.
 

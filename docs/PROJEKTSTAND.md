@@ -1,7 +1,10 @@
 # EduKSX-UI – Projektstand
 
-> Stand 25.12.2026 (unveröffentlicht): Wartungsseite als fertige HTML-Datei `@eduksx/ui/wartungsseite.html` (#324,
-> KONZEPT-BAUSTEINE §2.78), Testseite `EDX-UI:wartungsseite`. Status: Im Test.
+> Stand 25.12.2026 (0.16.0): Alle 88 Bausteine und die 9 Seitenmuster geprüft und freigegeben (#295), Sammelfreigabe auf der
+> Testseite (#351). Status: Erledigt.
+>
+> Stand 25.12.2026 (0.16.0): Wartungsseite als fertige HTML-Datei `@eduksx/ui/wartungsseite.html` (#324,
+> KONZEPT-BAUSTEINE §2.78), Testseite `EDX-UI:wartungsseite`. Status: Erledigt.
 >
 > Stand 25.12.2026 (0.16.0): Wählbare Stile Klassisch, Campus und Bühne, Modul-Symbole Campus 2D und 3D, Startbild
 > `PublicHero` (#287, KONZEPT-OBERFLAECHE §2.1a), Testseite `EDX-UI:stil`. Status: Erledigt.
@@ -20,7 +23,7 @@
 > Merge. Offen: #254.
 >
 > Stand 24.12.2026: Entwicklermodus (#280, #281, KONZEPT-BAUSTEINE §2.75, Architektur DS39): Kennung `data-edx` an allen
-> Bausteinen, Anzeige `DeveloperMode` in `@eduksx/ui/experimental`, Testseite `EDX-UI:entwicklermodus`. Status: Im Test.
+> Bausteinen, Anzeige `DeveloperMode` in `@eduksx/ui/experimental`, Testseite `EDX-UI:entwicklermodus`. Status: Erledigt.
 > Übernahme in den Modulen nach dem Release. Status: Offen.
 >
 > Stand 23.12.2026 (abends): Rollen im Modul vergeben (#264, KONZEPT-BAUSTEINE §2.74, Architektur RO30) als
