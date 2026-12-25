@@ -220,6 +220,22 @@ describe('Daten anzeigen aus dem INTRANET (#138)', () => {
             expect(screen.getByRole('button', { name: /^Tablet/ })).toHaveAttribute('aria-expanded', 'false');
         });
 
+        it('Handy: lange Listen in Schritten von 25, Fokus auf dem ersten neuen Eintrag', async () => {
+            alsHandy();
+            const user = userEvent.setup();
+            const viele = Array.from({ length: 60 }, (_, i) => ({ id: String(i), name: `N${i}`, art: i < 30 ? 'Laptop' : 'Tablet' }));
+            render(<DataTable caption="Geräte" columns={SPALTEN} rows={viele} groupKeys={['art']} defaultGroupBy="art" />);
+            const karten = () => document.querySelectorAll('[data-slot="data-card"]');
+            expect(karten()).toHaveLength(25);
+            expect(screen.queryByRole('button', { name: /^Tablet/ })).toBeNull();
+            await user.click(screen.getByRole('button', { name: 'Weitere 25 von 35 anzeigen' }));
+            expect(karten()).toHaveLength(50);
+            await waitFor(() => expect(karten()[25]).toHaveFocus());
+            await user.click(screen.getByRole('button', { name: 'Weitere 10 von 10 anzeigen' }));
+            expect(karten()).toHaveLength(60);
+            expect(screen.queryByRole('button', { name: /^Weitere/ })).toBeNull();
+        });
+
         it('Sortierung von aussen, gleiche Reihenfolge als Tabelle, Liste und Karten', async () => {
             const user = userEvent.setup();
             const melden = vi.fn();

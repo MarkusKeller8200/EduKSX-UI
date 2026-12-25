@@ -138,6 +138,7 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
 - **Sortierung von aussen** (`sort`, `onSortChange`, #312): z. B. für ein Ansichtsmenü; sie wird dann nicht gemerkt.
 - **Handy** (#304): Jede Zeile erscheint als Karte; sichtbar sind nur die Suche und «Anzeige» (Sortieren, Gruppieren,
   Filter, Felder, Export, eigene Knöpfe). Bearbeitbare Tabellen bleiben Tabelle, `mobileLayout` ändert die Vorgabe.
+  Lange Listen zeigen 25 Einträge und den Knopf «Weitere anzeigen», damit das Seitenende erreichbar bleibt.
 - **Stehende Spalten** (`pin: 'left' | 'right'`): Schlüsselspalte links, Aktionen rechts; auf dem Handy nur links.
 - **Freier Inhalt** (`cell`), eigener Wert zum Sortieren (`sortValue`), Knopfspalte (`action`: ohne Sortieren, Filter,
   Suche und Export). **Viele Zeilen:** die ersten 80 sofort, der Rest in Schritten.

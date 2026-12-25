@@ -162,6 +162,8 @@ export const COLUMN_WIDTH = { min: 56, max: 800, step: 16 } as const;
 const breite = (px: number) => Math.round(Math.min(COLUMN_WIDTH.max, Math.max(COLUMN_WIDTH.min, px)));
 /** So viele Zeilen erscheinen sofort, der Rest folgt in Schritten. */
 const ERSTE_ZEILEN = 80;
+/** Karten und Liste auf dem Handy wachsen mit der Seite: so viele Einträge je «Weitere anzeigen». */
+const HANDY_SCHRITT = 25;
 const KASTEN = '#auswahl';
 const LEER = 'Keine Zeilen für diese Suche oder Filter.';
 const FELD = 'rounded-md border border-input bg-background focus-visible:outline-2 focus-visible:outline-ring';
@@ -298,6 +300,8 @@ export function DataTable<T extends DataRow>({
     const [breiter, setBreiter] = useState(false);
     const [masse, setMasse] = useState<Record<string, number>>({});
     const [grenze, setGrenze] = useState(ERSTE_ZEILEN);
+    const [handyGrenze, setHandyGrenze] = useState(HANDY_SCHRITT);
+    const stapel = useRef<HTMLDivElement>(null);
     const [visible, setVisible] = useState<string[]>(columns.filter((c) => !c.hidden).map((c) => c.key));
     const [view, setView] = useState('');
     const [selOwn, setSelOwn] = useState<string[]>([]);
@@ -698,6 +702,7 @@ export function DataTable<T extends DataRow>({
                 data-edx="tabellen"
                 data-slot={karte ? 'data-card' : 'data-item'}
                 data-selected={isSel || undefined}
+                tabIndex={handy ? -1 : undefined}
                 className={cn('flex min-w-0 gap-3 border-border', karte ? 'items-start rounded-md border bg-card p-3 text-card-foreground' : 'items-center border-t px-3 py-2 first:border-t-0', isSel && 'bg-accent/60')}
             >
                 {selectable && (
@@ -758,8 +763,17 @@ export function DataTable<T extends DataRow>({
         </ul>
     );
 
+    const bis = handy ? Math.min(grenze, handyGrenze) : grenze;
+    const rest = handy ? shown.length - handyGrenze : 0;
+    const weitere = () => {
+        const ab = handyGrenze;
+        setHandyGrenze(ab + HANDY_SCHRITT);
+        // Fokus auf den ersten neuen Eintrag, damit Tastatur und Bildschirmleser dort weiterfahren
+        window.setTimeout(() => stapel.current?.querySelectorAll<HTMLElement>('[data-slot="data-card"], [data-slot="data-item"]')[ab]?.focus());
+    };
+
     const ohneTabelle = (
-        <div className={cn('grid gap-3', scroll === 'area' && !handy && 'max-h-[32rem] overflow-y-auto p-0.5 [scrollbar-width:thin]')} role="region" aria-label={caption} tabIndex={scroll === 'area' && !handy ? 0 : -1}>
+        <div ref={stapel} className={cn('grid gap-3', scroll === 'area' && !handy && 'max-h-[32rem] overflow-y-auto p-0.5 [scrollbar-width:thin]')} role="region" aria-label={caption} tabIndex={scroll === 'area' && !handy ? 0 : -1}>
             {selectable && shown.length > 0 && (
                 <label className="flex min-h-6 w-fit items-center gap-2 text-sm">
                     {alleKasten}
@@ -774,14 +788,20 @@ export function DataTable<T extends DataRow>({
             {gruppen
                 ? gruppen.map((g, i) => {
                       const ab = gruppen.slice(0, i).reduce((n, x) => n + (istZu(x.key) ? 0 : x.rows.length), 0);
+                      if (handy && shown.length > bis && ab >= bis) return null;
                       return (
                           <div key={g.key} data-edx="tabellen" data-slot="table-group" className="grid gap-2">
                               <div className="rounded-md bg-muted px-2 py-1.5 text-sm font-medium">{gruppenKnopf(g)}</div>
-                              {!istZu(g.key) && grenze > ab && eintraege(g.rows.slice(0, grenze - ab), g.label)}
+                              {!istZu(g.key) && bis > ab && eintraege(g.rows.slice(0, bis - ab), g.label)}
                           </div>
                       );
                   })
-                : shown.length > 0 && eintraege(shown.slice(0, grenze), caption)}
+                : shown.length > 0 && eintraege(shown.slice(0, bis), caption)}
+            {rest > 0 && (
+                <Button variant="outline" onClick={weitere}>
+                    Weitere {Math.min(rest, HANDY_SCHRITT)} von {rest} anzeigen
+                </Button>
+            )}
         </div>
     );
 

@@ -30,6 +30,7 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   EduKSX-Ident: einzelne Personen einladen, offene Einladungen widerrufen, Ausgang sehen. `EDX-UI:einladungen`
 - **Anträge (#255):** `AccessRequests` kennt die Art `mapping` für weitreichende Zuordnungen. `EDX-UI:antraege`
 - **Tabelle auf dem Handy (#304):** `DataTable` zeigt jede Zeile als Karte, Werkzeuge liegen hinter «Anzeige».
+  Lange Listen zeigen 25 Einträge und «Weitere anzeigen».
   **Übernahme nötig:** Tests und Seiten, die auf dem Handy die Tabelle erwarten, anpassen oder `mobileLayout="table"`
   setzen; bearbeitbare Tabellen bleiben Tabelle. `EDX-UI:tabellen`
 - **Tabelle, Werkzeugleiste (#305):** eigene Filter mit `toolbarStart`, bei wenig Platz nur Symbole, `exportable={false}`
