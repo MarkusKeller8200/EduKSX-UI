@@ -1,13 +1,6 @@
 import { cloneElement, useEffect, useId, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
-import { RAND, sichtbarerBereich } from '../lib/placement';
-
-/** Verschiebung in px, damit `left`–`right` zwischen `min` und `max` liegt; passt es nicht, zählt der linke Rand. */
-export function tooltipShift(left: number, right: number, min: number, max: number): number {
-    if (left < min) return min - left;
-    if (right > max) return Math.max(min - left, max - right);
-    return 0;
-}
+import { RAND, shiftIntoView, sichtbarerBereich } from '../lib/placement';
 
 export type TooltipProps = {
     /** Text des Tooltips (kurz, ohne Bedienelemente darin) */
@@ -77,7 +70,7 @@ export function Tooltip({ content, children, side = 'top', delay = 300, describe
         const oben = a.top - b.top >= hoehe;
         const unten = b.bottom - a.bottom >= hoehe;
         const seite = side === 'top' ? (oben || !unten ? 'top' : 'bottom') : unten || !oben ? 'bottom' : 'top';
-        const x = tooltipShift(r.left, r.right, b.left + RAND, b.right - RAND);
+        const x = shiftIntoView(r.left, r.right, b.left + RAND, b.right - RAND);
         el.style.marginLeft = `${x}px`;
         setPlatz({ x, side: seite, max: breite });
     }, [open, side, content]);

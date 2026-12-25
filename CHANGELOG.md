@@ -70,6 +70,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   Legende für das Auge aus. `EDX-UI:fragebogen`, `EDX-UI:optionsfelder`
 - **Schieberegler und Fortschrittsbalken (#323):** in den Farben des Themes statt des Browsers.
   `EDX-UI:schieberegler`, `EDX-UI:datei-hochladen`, `EDX-UI:fragebogen`
+- **Popover und Vorschaukarte (#326):** bleiben auf dem Handy ganz im Fenster und öffnen auf der anderen Seite, wenn der
+  Platz fehlt. Das gilt auch für Filter der Tabelle und Mitteilungen. `EDX-UI:popover`, `EDX-UI:vorschaukarte`
 
 ## [0.15.0] – 2026-12-25
 
