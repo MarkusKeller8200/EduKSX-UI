@@ -228,6 +228,12 @@ Kompakt nur ab `desk`), «Animationen reduzieren» (`eduksx:bewegung`, setzt `--
 `prefers-reduced-motion`) und «Transparenz deaktivieren» (`eduksx:transparenz`), gebündelt im Fenster
 «Erscheinungsbild». Regeln und Kombinationen: `KONZEPT-OBERFLAECHE.md` §2.
 
+### 4.7 Stil (DS20, #287)
+
+Je Stil ein Satz Werte in `tokens/stile.json` (Titelschrift, Radien, Schatten, Seitenfläche, Startbild), ausgegeben als
+`[data-stil="…"]` in `tokens.css`. Keine Farb-Tokens. Neue Tokens `font.title`, `radius.button`, `shadow.card`,
+`shadow.flat`. Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Status: Im Test.
+
 ## 5. Animation (#26, BESCHLOSSEN 22.11.2026)
 
 | Token | Wert | Verwendung |

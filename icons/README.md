@@ -24,6 +24,12 @@ Namen: `eduksx` (Familie) und `eduksx-<schlüssel>` für glossary, codex, core, 
 services, sign, time, intranet, timetable, staffing, ops, flow, planner, websnapshot, api, aiconverter, mcp, bill,
 ticket, booking, checklist, absence, ai, registry, healthcare.
 
+## Campus 2D und 3D (#287)
+
+`campus/2d`, `campus/2d-dark`, `campus/3d`, `campus/3d-dark`: alle 30 Motive als wählbare Modul-Symbole, übernommen aus
+dem Designlabor (Campus V4). Freigegeben am 25.12.2026 durch die projektverantwortliche Person. Nur in der Oberfläche über `ModuleSymbol`;
+App-Icons, Favicons und Logo bleiben im Set oben. `npm run tokens` macht daraus die nachladbaren Dateien des Pakets.
+
 ## Gestaltung
 
 - 24er-Raster, Strichstärke 1,75, runde Enden und Ecken

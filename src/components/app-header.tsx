@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } fr
 import { cn } from '../lib/cn';
 import { BrandWordmark, type BrandKey } from './brand-wordmark';
 import { IconButton } from './button';
-import { ModuleSwitcher, type ModuleLink } from './module-switcher';
+import { ModuleLinkIcon, ModuleSwitcher, type ModuleLink } from './module-switcher';
 import { Sheet } from './sheet';
 import type { SitemapLinkComponent } from './sitemap';
 import { MenuSymbol } from './symbols';
@@ -125,7 +125,7 @@ export function AppHeader({
                                         aria-current={m.key === currentModule ? 'page' : undefined}
                                         className="flex min-h-9 items-center gap-2 rounded-md px-2 text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:font-semibold"
                                     >
-                                        {m.icon && <img src={m.icon} alt="" width={20} height={20} />}
+                                        <ModuleLinkIcon module={m} />
                                         {m.name}
                                     </a>
                                 ))}

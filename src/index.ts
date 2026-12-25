@@ -53,12 +53,18 @@ export {
     APPEARANCE_EVENT,
     DENSITIES,
     DENSITY_LABELS,
+    APPEARANCE_STYLES,
+    MODULE_SYMBOLS_LABELS,
     THEME_STORAGE_KEY,
+    STYLE_STORAGE_KEY,
+    MODULE_SYMBOLS_STORAGE_KEY,
     DENSITY_STORAGE_KEY,
     MOTION_STORAGE_KEY,
     TRANSPARENCY_STORAGE_KEY,
 } from './components/appearance';
-export type { Appearance, AppearanceButtonProps, AppearanceDialogProps, Density, ThemeOption } from './components/appearance';
+export type { Appearance, AppearanceButtonProps, AppearanceDialogProps, Density, StilOption, ThemeOption } from './components/appearance';
+export { MODULE_SYMBOLS, STILE } from './lib/stil';
+export type { ModuleSymbols, Stil } from './lib/stil';
 export {
     CommandPalette,
     CommandPaletteButton,

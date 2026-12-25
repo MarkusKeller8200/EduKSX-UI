@@ -15,7 +15,7 @@ export type ButtonSize = 'sm' | 'default' | 'lg' | 'icon' | 'icon-sm' | 'icon-xs
  * Hover/Gedrückt mischen die Fläche so, dass der Schriftkontrast steigt oder gleich bleibt (Test `buttons.test`).
  */
 const BASE =
-    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ' +
+    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-button text-sm font-medium ' +
     'transition-colors select-none ' +
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ' +
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 ' +

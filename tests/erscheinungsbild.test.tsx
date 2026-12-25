@@ -27,7 +27,7 @@ describe('Erscheinungsbild', () => {
     it('ungültige oder nicht freigegebene Werte fallen auf die Vorgabe zurück', () => {
         window.localStorage.setItem('eduksx:theme', 'gibt-es-nicht');
         window.localStorage.setItem('eduksx:dichte', 'riesig');
-        expect(readAppearance()).toEqual({ theme: 'eduksx', density: 'normal', reduceMotion: false, reduceTransparency: false });
+        expect(readAppearance()).toEqual({ theme: 'eduksx', density: 'normal', reduceMotion: false, reduceTransparency: false, stil: 'klassisch', moduleSymbols: 'stil' });
         window.localStorage.setItem('eduksx:theme', 'blau');
         expect(readAppearance().theme).toBe('blau');
         expect(readAppearance(undefined, [{ key: 'eduksx', name: 'EduKSX - Orange' }]).theme).toBe('eduksx');

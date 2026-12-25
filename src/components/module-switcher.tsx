@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '../lib/cn';
+import { useModuleSymbols } from '../lib/stil';
+import { ModuleSymbol, moduleSymbolName } from './module-symbol';
 
 /** Eintrag aus GET /api/v1/me/modules (Plattform S7). */
 export type ModuleLink = { key: string; name: string; url: string; icon?: string };
@@ -19,6 +21,14 @@ export const MODULE_SWITCHER_LABELS = {
     empty: 'Keine Module verfügbar.',
     single: 'Keine weiteren Module verfügbar.',
 };
+
+/** Symbol eines Eintrags: Campus-Symbol, wenn die Person es gewählt hat und das Modul eines hat (#287), sonst das Bild aus S7. */
+export function ModuleLinkIcon({ module }: { module: ModuleLink }) {
+    const set = useModuleSymbols();
+    const name = moduleSymbolName(module.key);
+    if (!module.icon) return null;
+    return set !== 'klar' && name ? <ModuleSymbol name={name} size={20} set={set} /> : <img data-edx="module-switcher" src={module.icon} alt="" width={20} height={20} />;
+}
 
 export type ModuleSwitcherProps = {
     modules: ModuleLink[];
@@ -107,7 +117,7 @@ export function ModuleSwitcher({ modules, current, label = 'Module', loading = f
                                         m.key === current && 'font-semibold',
                                     )}
                                 >
-                                    {m.icon && <img src={m.icon} alt="" width={20} height={20} />}
+                                    <ModuleLinkIcon module={m} />
                                     {m.name}
                                 </a>
                             </li>

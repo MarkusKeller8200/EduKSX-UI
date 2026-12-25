@@ -30,6 +30,8 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 | Ansicht (DS15) | Mobil / Darstellungsoptimiert / Breit / Voll | `eduksx:ansicht` | – | Kopfzeile | Person |
 | Kontrast (DS19) | aus / an | `eduksx:kontrast` | `data-kontrast="an"` | Kopfzeile | Person |
 | Theme = Akzent (DS11, DS20) | EduKSX - Orange (Vorgabe), - Blau, - Violett, - Neutral, Themes der Organisation | `eduksx:theme` (neu, #107) | `data-theme` | Fenster «Erscheinungsbild» | Organisation gibt frei, Person wählt daraus |
+| Stil (DS20, #287) | Klassisch (Vorgabe) / Campus / Bühne | `eduksx:stil` (`klassisch`/`campus`/`buehne`) | `data-stil` | Fenster «Erscheinungsbild» | Modul oder Organisation gibt vor und frei, Person wählt daraus |
+| Modul-Symbole (#287) | Wie Stil (Vorgabe) / Klar / Campus 2D / Campus 3D | `eduksx:modul-symbole` (`stil`/`klar`/`campus-2d`/`campus-3d`) | `data-symbole` | Fenster «Erscheinungsbild» | Person |
 | Dichte (DS21) | Kompakt / Normal (Vorgabe) / Komfortabel | `eduksx:dichte` | `data-dichte` | Fenster «Erscheinungsbild» | Person |
 | Animationen reduzieren (DS22) | aus / an | `eduksx:bewegung` = `aus` | `data-bewegung="aus"` | Fenster «Erscheinungsbild» | Person |
 | Transparenz deaktivieren (DS22) | aus / an | `eduksx:transparenz` = `aus` | `data-transparenz="aus"` | Fenster «Erscheinungsbild» | Person |
@@ -38,14 +40,34 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 - **Speicher:** nur im Browser, feste Werte, kein Cookie, nicht im Konto, ohne Personenbezug (wie DS15/DS16); läuft
   ohne EduKSX-Plattform. Die Vorgabe der Organisation ist der Startwert. Fehlt ein Schlüssel, gilt die Vorgabe.
 - **Kein Aufblitzen:** `colorSchemeInitScript()` setzt alle Attribute vor dem ersten Zeichnen.
-- **Fenster «Erscheinungsbild»** (Baustein `AppearanceDialog`): Theme, Dichte, Ausrichtung der Seite, Animationen, Transparenz und der Knopf
+- **Fenster «Erscheinungsbild»** (Baustein `AppearanceDialog`): Stil, Modul-Symbole, Theme, Dichte, Ausrichtung der Seite, Animationen, Transparenz und der Knopf
   «Auf Vorgabe zurücksetzen». Alles wirkt sofort. Öffnet über einen Knopf in der Kopfzeile und über die Suche (§3.1).
 - **Stil** (Formensprache neben dem Theme, Entscheid 25.12.2026, ändert DS20): Start mit **Klassisch** (heute),
-  **Campus** (Vorgabe Modul-Symbole Campus 2D) und **Bühne**; später Clay und Glas; Papier ist nicht vorgesehen. Status: Offen, nichts gebaut. Technik,
-  Modul-Symbole und Vorgabe sind in #287 vorgeschlagen und brauchen eine eigene Freigabe. Bausteine verwenden nur Tokens
+  **Campus** (Vorgabe Modul-Symbole Campus 2D) und **Bühne**; später Clay und Glas; Papier ist nicht vorgesehen.
+  Status: Im Test (Umsetzung freigegeben 25.12.2026, «Alles auf einmal»), Regeln in §2.1a. Bausteine verwenden nur Tokens
   (Flächen, Schatten, Rundung, Abstände). Ein Stil darf nie den Farbschema-Schalter sperren («immer dunkel»), die Schrift
   nur bei Titeln ändern (M6) und muss die Kontrastprüfung bestehen.
 - **Kein Grün und kein Rot als Hauptfarbe:** verwechselbar mit Erfolg und Fehler.
+
+### 2.1a Stil, Modul-Symbole und Startbild (DS20, #287)
+
+Theme = Farbe. Stil = Formen, Flächen, Schatten, Titelschrift und Bildsprache. Bedienmuster (§3) bleiben davon getrennt.
+
+| Punkt | Regel | Status |
+| --- | --- | --- |
+| Technik | Je Stil ein Satz Werte in `tokens/stile.json` über denselben Bausteinen, `data-stil` am Wurzelelement oder an einem Bereich. Ein Stil setzt **keine** Farb-Tokens. Kein Baustein braucht eine eigene Fassung je Stil, ausser Modul-Symbolen und Startbild | Im Test |
+| Neue Tokens | `font-title`, `radius-button`, `shadow-card`, `shadow-flat`; im Stil Klassisch gleich wie bisher | Im Test |
+| Klassisch | unverändert, ohne Attribut | Im Test |
+| Campus | Space Grotesk für Titel, rundere Ecken, weiche Schatten, heller Verlauf als Seite | Im Test |
+| Bühne | Space Grotesk für Titel, grössere Seitentitel, runde Knöpfe, ruhige graue Seite | Im Test |
+| Seitenfläche | Der Stil färbt `body`. Module mit einer eigenen deckenden Fläche über der ganzen Seite entfernen sie, sonst ist der Verlauf nicht sichtbar | Im Test |
+| Schrift | Module liefern Space Grotesk selbst aus (M6). Fehlt sie, erscheint Inter | Im Test |
+| Modul-Symbole | `ModuleSymbol` folgt der Wahl der Person. «Wie Stil» heisst im Stil Campus Campus 2D, sonst Klar. Der Modulwechsel zeigt Campus-Symbole für Module aus dem Icon-Set. Die Sets werden erst geladen, wenn sie gebraucht werden; als `data:`-Bild, die CSP des Moduls muss `img-src data:` erlauben | Im Test |
+| Startbild | `PublicHero`: Text und Knöpfe in jedem Stil gleich; Bild Klassisch = Liste der Module, Campus = vier Kacheln mit Symbolen, Bühne = Bausteine in den Markenfarben | Im Test |
+| Vorgabe | `defaults.stil` (Modul oder Organisation), `styles` = freigegebene Stile; die Person darf wechseln. Mit nur einem Stil entfällt die Auswahl | Im Test |
+| Kontrast vor Stil | Im Kontrastmodus keine Verläufe und Schatten; «Wie Stil» zeigt Klar, eine ausdrückliche Wahl der Symbole bleibt | Im Test |
+| Prüfung | Jede Fläche mit jedem Theme hell und dunkel in der Kontrastprüfung (`tests/stile.test.tsx`), Testseite `EDX-UI:stil` im Bildvergleich hell, dunkel, Kontrast und Handy | Im Test |
+| Clay und Glas | später, je mit eigener Freigabe | Offen |
 
 ### 2.2 Dichte (DS21)
 
@@ -67,11 +89,13 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 
 ### 2.4 Kombinationen
 
-Rangfolge: **Kontrast vor Theme vor Dichte.**
+Rangfolge: **Kontrast vor Stil und Theme vor Dichte.** Stil und Theme sind unabhängig voneinander.
 
 | Kombination | Urteil | Regel |
 | --- | --- | --- |
 | Kontrastmodus + jedes Theme | sinnvoll | Kontrast übersteuert Rahmen, Schatten, Fokus (DS19); jedes Theme bleibt in seinem Farbton, abgedunkelt |
+| Stil + jedes Theme | sinnvoll | der Stil setzt keine Farb-Tokens |
+| Kontrastmodus + Stil Campus oder Bühne | sinnvoll | Formen und Titelschrift bleiben, Verläufe und Schatten entfallen |
 | Kontrastmodus + Dichte Kompakt | sinnvoll | Zeilenhöhe Kompakt mindestens 32 px |
 | Dichte Kompakt + Touch (Handy, Tablet) | nicht sinnvoll | Kompakt wirkt nur ab `desk` |
 | Dichte Kompakt + öffentliche Leseseite | nicht sinnvoll | Seite bleibt Normal |
@@ -324,6 +348,7 @@ Betrieb, hinter der Anmeldung mit passender Rolle.
 
 ## 6. Verlauf
 
+- 2026-12-25: §2.1a Stil, Modul-Symbole und Startbild umgesetzt (#287, DS20); Rangfolge §2.4 ergänzt.
 - 2026-12-07: Seitenmuster §3.8–§3.15 (DS28, #146–#149), Entscheide O11–O15; Bausteine `Wizard`, `ErrorSummary`, `FormActions`, `ColumnMapping`; Testseite Gruppe «Seitenmuster».
 - 2026-12-07: Baustein `Workspace` für die Arbeitsfläche (#111), Testseite «Workspace (Arbeitsfläche)».
 - 2026-12-06: Angelegt aus dem Prototyp GUI-EX 0.6.0; zehn Entscheide von Markus (DS20–DS24, EduKSX-Architektur).

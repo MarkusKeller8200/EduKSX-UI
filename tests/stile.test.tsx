@@ -1,0 +1,147 @@
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { AppearanceButton, APPEARANCE_STYLES, BUILTIN_THEMES, Button, ModuleSwitcher, checkTheme, colorSchemeInitScript, readAppearance } from '../src';
+import { ModuleSymbol, PublicHero, moduleSymbolName, resolveModuleSymbols } from '../src/experimental';
+import { THEME_CSS, TOKENS_CSS } from '../src/generated/css';
+import { STYLES } from '../src/generated/tokens';
+import { checkA11y } from './a11y';
+
+const root = document.documentElement;
+const leeren = () => {
+    window.localStorage.clear();
+    ['data-stil', 'data-symbole', 'data-kontrast', 'data-theme'].forEach((a) => root.removeAttribute(a));
+};
+
+// Stile neben dem Theme (DS20, #287): Klassisch, Campus, Bühne; Modul-Symbole und Startbild.
+describe('Stile', () => {
+    beforeEach(leeren);
+    afterEach(leeren);
+
+    it('sind Klassisch, Campus und Bühne', () => {
+        expect(APPEARANCE_STYLES.map((s) => s.name)).toEqual(['Klassisch', 'Campus', 'Bühne']);
+    });
+
+    const themes = [{ name: 'EduKSX - Orange', light: {}, dark: {} }, ...BUILTIN_THEMES];
+    const faelle = STYLES.flatMap((s) =>
+        (['page', 'hero'] as const).flatMap((f) => (s[f] ? themes.flatMap((t) => (['light', 'dark'] as const).flatMap((m) => s[f]![m].map((farbe) => [s.name, f, t.name, m, farbe, t] as const))) : [])),
+    );
+    it.each(faelle)('%s, Fläche %s, %s, %s: %s besteht die Kontrastprüfung', (_stil, flaeche, _theme, mode, farbe, theme) => {
+        const funde = checkTheme({ [mode]: { ...theme[mode], background: farbe } })
+            // Nur Schrift und Linien direkt auf der Fläche. `input` ausgenommen: Felder und Umriss-Knöpfe haben eine eigene
+            // Füllung (`background`), ihr Rahmen hebt sich davon ab. Auf dem Startbild stehen keine dünnen Markierungen.
+            .filter((x) => x.mode === mode && x.background === 'background' && x.foreground !== 'input')
+            .filter((x) => flaeche === 'page' || !['primary-mark', 'primary'].includes(x.foreground));
+        expect(funde).toEqual([]);
+    });
+
+    it('setzen keine Farb-Tokens und lassen Kontrast und Klassisch unberührt', () => {
+        for (const s of STYLES) {
+            const block = TOKENS_CSS.split(`[data-stil="${s.key}"] {\n`)[1].split('}')[0];
+            for (const name of ['background', 'foreground', 'primary', 'card', 'border']) expect(block).not.toContain(`--${name}:`);
+        }
+        expect(TOKENS_CSS).toMatch(/:root\[data-kontrast="an"\] \[data-stil\][^{]*\{\s*--stil-page: var\(--background\);\s*--stil-page-bild: none;/);
+        expect(TOKENS_CSS).toContain('[data-stil] [data-wortmarke] {\n    font-family: var(--font-sans);');
+        expect(TOKENS_CSS).toMatch(/:root \{[^}]*--font-title: Inter, system-ui, sans-serif;/);
+        expect(THEME_CSS).toContain('@utility typo-h1 {\n    font-family: var(--font-title);');
+        expect(THEME_CSS).toContain('@utility typo-body {\n    font-family: var(--font-sans);');
+    });
+
+    it('Fenster wechselt Stil und Symbole unabhängig vom Theme und setzt auf die Vorgabe des Moduls zurück', async () => {
+        window.localStorage.setItem('eduksx:theme', 'blau');
+        render(<AppearanceButton defaults={{ theme: 'eduksx', density: 'normal', reduceMotion: false, reduceTransparency: false, stil: 'buehne' }} />);
+        expect(root).toHaveAttribute('data-stil', 'buehne');
+        fireEvent.click(screen.getByRole('button', { name: 'Erscheinungsbild' }));
+        const stil = screen.getByRole('group', { name: 'Stil' });
+        fireEvent.click(within(stil).getByRole('radio', { name: 'Campus' }));
+        fireEvent.click(screen.getByRole('radio', { name: 'Klar' }));
+        expect(root).toHaveAttribute('data-stil', 'campus');
+        expect(root).toHaveAttribute('data-symbole', 'klar');
+        expect(root).toHaveAttribute('data-theme', 'blau');
+        expect(window.localStorage.getItem('eduksx:stil')).toBe('campus');
+        expect((await checkA11y(document.body)).blocking.map((v) => v.id)).toEqual([]);
+        fireEvent.click(within(stil).getByRole('radio', { name: 'Klassisch' }));
+        expect(root).not.toHaveAttribute('data-stil');
+        fireEvent.click(screen.getByRole('button', { name: 'Auf Vorgabe zurücksetzen' }));
+        expect(root).toHaveAttribute('data-stil', 'buehne');
+        expect(root).not.toHaveAttribute('data-symbole');
+        expect(window.localStorage.getItem('eduksx:stil')).toBeNull();
+    });
+
+    it('nicht freigegebene und ungültige Stile fallen auf die Vorgabe; mit einem Stil entfällt die Auswahl', () => {
+        window.localStorage.setItem('eduksx:stil', 'papier');
+        window.localStorage.setItem('eduksx:modul-symbole', 'x');
+        expect(readAppearance()).toMatchObject({ stil: 'klassisch', moduleSymbols: 'stil' });
+        window.localStorage.setItem('eduksx:stil', 'buehne');
+        const nur = APPEARANCE_STYLES.filter((s) => s.key === 'klassisch');
+        expect(readAppearance(undefined, undefined, nur).stil).toBe('klassisch');
+        render(<AppearanceButton styles={nur} />);
+        fireEvent.click(screen.getByRole('button', { name: 'Erscheinungsbild' }));
+        expect(screen.queryByRole('group', { name: 'Stil' })).toBeNull();
+        expect(screen.queryByRole('group', { name: 'Modul-Symbole' })).toBeNull();
+    });
+
+    it('Skript gegen Aufblitzen setzt Stil und Symbole, nur bekannte Werte', () => {
+        window.localStorage.setItem('eduksx:stil', 'campus');
+        window.localStorage.setItem('eduksx:modul-symbole', 'campus-3d');
+        new Function(colorSchemeInitScript())();
+        expect(root).toHaveAttribute('data-stil', 'campus');
+        expect(root).toHaveAttribute('data-symbole', 'campus-3d');
+        leeren();
+        window.localStorage.setItem('eduksx:stil', 'x"onload');
+        new Function(colorSchemeInitScript())();
+        expect(root).not.toHaveAttribute('data-stil');
+    });
+});
+
+describe('Modul-Symbole', () => {
+    beforeEach(leeren);
+    afterEach(leeren);
+
+    it('«Wie Stil» löst auf: Campus 2D nur im Stil Campus und nicht im Kontrastmodus', () => {
+        expect(resolveModuleSymbols('stil', 'klassisch')).toBe('klar');
+        expect(resolveModuleSymbols('stil', 'campus')).toBe('campus-2d');
+        expect(resolveModuleSymbols('stil', 'campus', true)).toBe('klar');
+        expect(resolveModuleSymbols('campus-3d', 'klassisch', true)).toBe('campus-3d');
+        expect(moduleSymbolName('glossary')).toBe('glossary');
+        expect(moduleSymbolName('gibt-es-nicht')).toBeUndefined();
+    });
+
+    it('alle 30 Symbole gibt es in Campus 2D und 3D, hell und dunkel', async () => {
+        const { EDUKSX_ICON_NAMES } = await import('../src');
+        for (const set of [await import('../src/generated/campus-2d'), await import('../src/generated/campus-3d')]) {
+            for (const f of [set.hell, set.dunkel]) {
+                expect(Object.keys(f).sort()).toEqual([...EDUKSX_ICON_NAMES].sort());
+                for (const svg of Object.values(f)) expect(svg).not.toMatch(/<script|<image|\son\w+=|href="(?!#)|url\((?!#)/i);
+            }
+        }
+    });
+
+    it('folgt dem Stil der Seite, auch im Modulwechsel', async () => {
+        render(
+            <>
+                <ModuleSymbol name="codex" title="Codex" />
+                <ModuleSwitcher modules={[{ key: 'glossary', name: 'Glossary', url: 'https://g.example', icon: 'https://g.example/i.svg' }]} showEmpty />
+            </>,
+        );
+        expect(screen.getByRole('img', { name: 'Codex' }).tagName.toLowerCase()).toBe('svg');
+        root.setAttribute('data-stil', 'campus');
+        await waitFor(() => expect(screen.getByRole('img', { name: 'Codex' })).toHaveAttribute('data-set', 'campus-2d'));
+        fireEvent.click(screen.getByRole('button', { name: 'Module' }));
+        await waitFor(() => expect(screen.getByRole('link', { name: 'Glossary' }).querySelector('[data-slot="module-symbol"]')).not.toBeNull());
+        root.setAttribute('data-kontrast', 'an');
+        await waitFor(() => expect(screen.getByRole('img', { name: 'Codex' }).tagName.toLowerCase()).toBe('svg'));
+        expect(screen.getByRole('link', { name: 'Glossary' }).querySelector('img')).toHaveAttribute('src', 'https://g.example/i.svg');
+    });
+});
+
+describe('Startbild (PublicHero)', () => {
+    it.each(['klassisch', 'campus', 'buehne'] as const)('%s: gleicher Text, ein H1, ohne Befund', async (stil) => {
+        const { container } = render(
+            <main>
+                <PublicHero stil={stil} title="Schule, die" highlight="verbindet." description="Text" actions={<Button>Los</Button>} modules={[{ icon: 'glossary', name: 'Glossary', description: 'Begriffe' }]} />
+            </main>,
+        );
+        expect(screen.getByRole('heading', { level: 1, name: 'Schule, die verbindet.' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Los' })).toBeInTheDocument();
+        expect((await checkA11y(container)).blocking.map((v) => v.id)).toEqual([]);
+    });
+});

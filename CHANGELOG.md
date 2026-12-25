@@ -11,6 +11,18 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Stil neben dem Theme (#287, DS20, KONZEPT-OBERFLAECHE §2.1a):** Im Fenster «Erscheinungsbild» wählt die Person
+  Klassisch (wie bisher), Campus oder Bühne. Das Modul gibt mit `defaults.stil` vor und mit `styles` frei.
+  **Übernahme nötig:** Space Grotesk selbst ausliefern (sonst erscheint Inter) und eine deckende Fläche über der ganzen
+  Seite entfernen; wer die Stile noch nicht anbieten will, übergibt `styles` mit nur einem Eintrag.
+  `EDX-UI:erscheinungsbild`
+- **Modul-Symbole (#287):** Wahl zwischen Klar, Campus 2D und Campus 3D, auch im Modulwechsel; neuer Baustein
+  `ModuleSymbol` in `@eduksx/ui/experimental`. **Übernahme nötig:** Die CSP des Moduls muss `img-src data:` erlauben.
+  `EDX-UI:stil`
+- **Startbild für öffentliche Seiten (#287):** `PublicHero` in `@eduksx/ui/experimental`, je Stil eine Darstellung.
+  `EDX-UI:stil`
+- **Tokens (#287):** `font-title`, `radius-button`, `shadow-card` und `shadow-flat`, im Stil Klassisch mit den bisherigen
+  Werten. `EDX-UI:allgemein`
 - **Rollen und Zuordnung (#255, KONZEPT-BAUSTEINE §2.76):** Baustein `RoleMapping` in `@eduksx/ui/experimental` für das
   Portal von EduKSX-Ident: je Modul festlegen, welche Funktion an der Schule welche Rolle ergibt. Das Modul wählt die
   Darstellung mit `variant`: `detailed` (Vorgabe) oder `compact`. `EDX-UI:rollenzuordnung`

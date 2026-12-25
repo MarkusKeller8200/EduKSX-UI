@@ -25,6 +25,8 @@ export const DATEI_ZU_BAUSTEIN = {
     'eduksx-icons.data': 'eduksx-icon',
     'eduksx-icon-bundles': 'eduksx-icon',
     'module-switcher': 'module-switcher',
+    'module-symbol': 'stil',
+    'public-hero': 'stil',
     'app-header': 'app-header',
     'app-footer': 'app-footer',
     'history-list': 'history-list',
