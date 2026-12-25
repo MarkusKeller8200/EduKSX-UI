@@ -10,7 +10,7 @@ for(const name of ['registry','ident','flow','staffing','planner','time','checkl
 }
 const html=read('index.html')
  .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,file)=>'<style>'+read(file)+'</style>')
- .replace(/<script src="([^"]+)"><\/script>/g,(_,file)=>'<script>'+read(file)+'</script>')
+ .replace(/<script src="([^"]+)">/g,(_,file)=>'<script>'+read(file))
  .replace('<body>',()=>'<body><!-- '+read('../../assets/OFL.txt').replaceAll('--','–')+' --><script>const embeddedIcons='+JSON.stringify(icons)+'</script>')
 if(!process.argv[2])throw Error('Zielpfad für die HTML-Vorschau fehlt')
 writeFileSync(process.argv[2],html)
