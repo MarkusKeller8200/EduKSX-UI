@@ -981,7 +981,8 @@ heute bereitsteht. Stand 25.12.2026.
 | Rollen und Zuordnung (welche Rolle woraus folgt) | VS2 | `RoleMapping` (Etappe 3, freigegeben 25.12.2026, experimentell); `ResponsibilityMatrix` bleibt ein Funktionendiagramm, keine Rollenverwaltung | Im Test |
 | Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | `Memberships` (Etappe 1, freigegeben 24.12.2026, experimentell) | Erledigt |
 | Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | `Memberships`, Teil «Personen der Schule», ohne Export | Erledigt |
-| Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | fehlt | Offen |
+| Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | `Invitations` (Etappe 4, freigegeben 25.12.2026, experimentell) | Im Test |
+| Ganze Liste einladen | SL1–SL5 | fehlt, #293; Grenzen und Gruppe sind im Konzept noch zu klären | Offen |
 
 Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Konzept eine eigene Freigabe.
 
@@ -1030,6 +1031,17 @@ Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Ko
 - **Ohne Datenschutzhinweis** (`notice_ready`) lässt sich nur weglassen.
 - **Weitreichendes** (`needs_approval`) wird ein Antrag und erscheint in `AccessRequests`.
 - **Speichern je Modul:** Es gelten alle Entscheide oder keiner; bei einer Ablehnung bleibt die Auswahl.
+
+`Invitations` (Kennung `EDX-UI:einladungen`), Einladungen der Schule (EL1–EL13):
+
+- **Einladen:** Adresse, Personengruppe und die Bestätigung, dass es keine Lernenden sind (EL7). Lernende und
+  Erziehungsberechtigte zeigt der Baustein nie, auch wenn die Daten sie nennen. Es entsteht immer «Mitglied».
+- **Rollen vormerken** (EL2): nur, was Ident in `roles` anbietet. Weitreichendes folgt nach der Annahme als Antrag.
+- **Datenminimierung** (EL8, EL9): kein Name, kein Freitext. Abgeschlossene Einladungen haben im Typ keine Adresse, nur
+  Ausgang, Daten und einladende Person.
+- **Keine Aufzählung** (EL10): Der Baustein meldet nur, ob jemand zur eigenen Schule gehört oder schon eingeladen ist, nie
+  ob die Adresse ein Konto in Ident hat. Es gibt keine Erinnerung und kein Verlängern.
+- **Nicht enthalten:** die Seite, auf der die eingeladene Person annimmt (EL4), und das Einladen einer Liste (#293).
 
 | Offener Punkt | Status |
 | --- | --- |

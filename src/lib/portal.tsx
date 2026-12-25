@@ -27,6 +27,8 @@ export function Facts({ items }: { items: [string, ReactNode][] }) {
 export type PortalHeadProps = {
     level: 2 | 3;
     organization: string | null;
+    /** Hauptaktion der Seite, ab `sm` rechts neben dem Titel */
+    action?: ReactNode;
     outcome: Outcome | null;
     /** Aus `useResultFocus` */
     outcomeRef: RefObject<HTMLDivElement | null>;
@@ -51,18 +53,21 @@ export function useResultFocus(result: string | null | undefined) {
 }
 
 /** Kopf der Seite */
-export function PortalHead({ level, organization, outcome, outcomeRef, onDismissResult, loadProblem, onRetry, loading, text }: PortalHeadProps) {
+export function PortalHead({ level, organization, action, outcome, outcomeRef, onDismissResult, loadProblem, onRetry, loading, text }: PortalHeadProps) {
     const H = `h${level}` as 'h2';
     return (
         <>
-            <div className="grid gap-1">
-                <H className="text-lg font-semibold">{text.title}</H>
-                {organization && (
-                    <p className="text-sm text-muted-foreground">
-                        {text.school}: <span translate="no">{organization}</span>
-                    </p>
-                )}
-                <p className="max-w-prose text-sm text-muted-foreground">{text.intro}</p>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="grid gap-1">
+                    <H className="text-lg font-semibold">{text.title}</H>
+                    {organization && (
+                        <p className="text-sm text-muted-foreground">
+                            {text.school}: <span translate="no">{organization}</span>
+                        </p>
+                    )}
+                    <p className="max-w-prose text-sm text-muted-foreground">{text.intro}</p>
+                </div>
+                {action}
             </div>
             {outcome && (
                 <div ref={outcomeRef} tabIndex={-1} className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">

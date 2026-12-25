@@ -15,13 +15,15 @@ nachführen.
 - #260 (PR #261, Registry im Designlabor): Testliste im Browser durchgegangen, 20 Kombinationen hell und dunkel, Handy
   und Desktop, ohne Befund. Merge braucht eine Freigabe. Status: Im Test.
 
-## Nachtrag 25.12.2026 – Version 0.16.0, Ident Etappe 3
+## Nachtrag 25.12.2026 – Version 0.16.0, Ident Etappen 3 und 4
 
 - Version 0.15.0 veröffentlicht am 25.12.2026 (PR #291), auf npm öffentlich. Status: Erledigt.
 - #255 Etappe 3 (Entscheid 25.12.2026): `RoleMapping` mit zwei Darstellungen, ausführlich und kompakt mit zugeklappten
   Einzelheiten; das Modul wählt (`variant`). Weitreichende Zuordnungen in `AccessRequests`.
   PR #292. Nicht geprüft: Screenreader, Einbau in EduKSX-Ident. Status: Im Test nach dem Merge.
-- Danach offen in 0.16.0: Einladungen (#255), «Stil» (#287), Bildvergleich (#289), je mit eigener Freigabe; dazu #260.
+- #255 Etappe 4 (Kachel 25.12.2026): `Invitations` für einzelne Personen (PR #294). Nicht geprüft: Screenreader, Einbau in
+  EduKSX-Ident. Status: Im Test nach dem Merge. Damit sind alle Bausteine aus #255 gebaut; das Einladen einer Liste ist #293 (triage). Status: Offen.
+- Danach offen in 0.16.0: Bildvergleich (#289) und Liste einladen (#293), je mit eigener Freigabe; dazu #260.
   Status: Offen.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
