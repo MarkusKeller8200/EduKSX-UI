@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '../lib/cn';
+import { PROGRESS_CLASSES } from '../lib/native-bars';
 import { Button } from './button';
 import { Checkbox, FieldError, Textarea } from './field';
 import { RadioGroup } from './radio-group';
@@ -77,7 +78,7 @@ export function Questionnaire({ questions, onSubmit, title = 'Umfrage', classNam
         <section data-edx="fragebogen" aria-label={title} data-slot="questionnaire" className={cn('grid gap-5', className)}>
             <div className="grid gap-1.5">
                 <p className="text-sm text-muted-foreground">{uebersicht ? 'Übersicht vor dem Absenden' : `Frage ${schritt + 1} von ${questions.length}`}</p>
-                <progress max={100} value={anteil} aria-label="Fortschritt" className="h-1.5 w-full overflow-hidden rounded-full accent-primary-mark" />
+                <progress max={100} value={anteil} aria-label="Fortschritt" className={cn('h-1.5 w-full', PROGRESS_CLASSES)} />
             </div>
             {uebersicht ? (
                 <>
@@ -126,7 +127,7 @@ export function Questionnaire({ questions, onSubmit, title = 'Umfrage', classNam
                     </h2>
                     <div aria-describedby={fehler ? fehlerId : undefined}>
                         {q.type === 'single' && (
-                            <RadioGroup legend={<span className="sr-only">{q.title}</span>} hint={q.hint} required={q.required} options={q.options} value={(antworten[q.id] as string) ?? null} onChange={setzen} />
+                            <RadioGroup legend={q.title} hideLegend hint={q.hint} required={q.required} options={q.options} value={(antworten[q.id] as string) ?? null} onChange={setzen} />
                         )}
                         {q.type === 'multi' && (
                             <fieldset className="grid gap-2">

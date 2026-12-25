@@ -435,13 +435,16 @@ Zustand ist ohne Farbe erkennbar (Lage, optional «Ein»/«Aus»). Einstellungen
 
 Wert in einem Bereich (Anzahl Geräte, Prozent). Der Wert steht **immer daneben** mit Einheit und wird mit Einheit
 vorgelesen. Natives `input type="range"`: Pfeile im Schritt, Bild auf/ab, Pos1/Ende. Für genaue Werte zusätzlich ein
-Zahlenfeld.
+Zahlenfeld. Gefüllter Teil in `primary-mark`, Rest in `input`, im Kontrastmodus leer mit Rand (#323); im Modus «Hoher Kontrast» des Betriebssystems zeichnet der Browser.
 
 ### 2.30 Auswahl mit Suche (#137) – `Combobox`
 
 Auswahl aus langen Listen (eine Person aus 500, ein Gerät). Tippen filtert **ohne Akzente und Gross/Klein**
 (`normalizeSearch`: «zurcher» findet «Zürcher»), mehrere Wörter grenzen ein. Zusatzangabe je Eintrag rechts (Klasse).
 Pfeile, Enter wählt, Esc schliesst; die Anzahl Treffer wird angesagt. Höchstens 50 Treffer sichtbar.
+
+Listen und Kalender (2.30 bis 2.32) öffnen nach unten; fehlt dort der Platz und passen sie über das Feld, öffnen sie nach
+oben (#320).
 
 ### 2.31 Mehrfachauswahl (#137) – `MultiSelect`
 
