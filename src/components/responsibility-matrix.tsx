@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 
 /*
@@ -94,10 +94,12 @@ export function ResponsibilityMatrix({ caption, roles, tasks, values, codes = DE
                                         const inhalt = v ? (
                                             <span className="inline-flex gap-0.5">
                                                 {v.split(',').map((c) => (
-                                                    <span key={c} className={cn('inline-flex size-6 items-center justify-center rounded font-semibold', TON[c] ?? 'bg-muted')} title={name(c)}>
-                                                        {c}
-                                                        <span className="sr-only"> {name(c)}</span>
-                                                    </span>
+                                                    <Fragment key={c}>
+                                                        <span className={cn('inline-flex size-6 items-center justify-center rounded font-semibold', TON[c] ?? 'bg-muted')} title={name(c)}>
+                                                            {c}
+                                                            <span className="sr-only"> {name(c)}</span>
+                                                        </span>{' '}
+                                                    </Fragment>
                                                 ))}
                                             </span>
                                         ) : (
@@ -111,7 +113,7 @@ export function ResponsibilityMatrix({ caption, roles, tasks, values, codes = DE
                                                     <button
                                                         type="button"
                                                         className="inline-flex min-h-8 min-w-10 items-center justify-center rounded-md hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
-                                                        aria-label={`${r.label}: ${v ? v.split(',').map(name).join(', ') : 'keine Zuständigkeit'}. Ändern`}
+                                                        aria-label={`${r.label}: ${v ? [...v.split(','), ...v.split(',').map(name)].join(', ') : 'keine Zuständigkeit'}. Ändern`}
                                                         onClick={() => onChange(t.id, r.id, weiter(v?.split(',')[0]))}
                                                     >
                                                         {inhalt}

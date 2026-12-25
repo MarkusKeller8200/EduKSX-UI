@@ -175,7 +175,7 @@ describe('Zeitstrahl und Ressourcen (#152)', () => {
         }
         const { container } = render(<Test />);
         expect(screen.getByRole('status')).toHaveTextContent('«Dezimalzahlen» beginnt vor dem Ende von «Prüfung Brüche»');
-        expect(screen.getAllByRole('button', { name: /^Lesekiste, 08\.03\.2027 bis 19\.03\.2027, 70 % erledigt/ }).length).toBeGreaterThan(0);
+        expect(screen.getAllByRole('button', { name: /^Lesekiste, 70 % erledigt, 08\.03\.2027 bis 19\.03\.2027/ }).length).toBeGreaterThan(0);
         expect(screen.getAllByRole('button', { name: /Prüfung Brüche, Meilenstein am Donnerstag, 18\. März 2027, nach Brüche/ }).length).toBeGreaterThan(0);
         await user.click(screen.getByRole('checkbox', { name: 'Deutsch' }));
         expect(screen.queryAllByRole('button', { name: /^Lesekiste/ })).toHaveLength(0);
@@ -184,7 +184,7 @@ describe('Zeitstrahl und Ressourcen (#152)', () => {
 
     it('Ressourcen: Auslastung und «überbucht» als Text', async () => {
         const { container } = render(<ResourcePlan caption="KW 11" resources={RESSOURCEN} bookings={BUCHUNGEN} from="2027-03-15" onCellSelect={() => undefined} />);
-        expect(screen.getByRole('button', { name: /Aula, Donnerstag, 18\. März 2027: 2 von 1 belegt, überbucht/ })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /Aula, Donnerstag, 18\. März 2027: 2\/1, überbucht, 2 von 1 belegt/ })).toBeInTheDocument();
         expect(screen.getAllByText('überbucht')).toHaveLength(2);
         await expectAccessible(container, 'ResourcePlan');
     });
@@ -206,6 +206,19 @@ describe('Stundenplan (#153)', () => {
         await expectAccessible(container, 'Timetable');
         render(<Timetable periods={LEKTIONEN} entries={timetableFor(STUNDENPLAN, 'klasse', '1a')} view="klasse" caption="Klasse 1a" />);
         expect(screen.getAllByText('Werken')[0].closest('td')).toHaveAttribute('rowspan', '3'); // Doppellektion über die Pause
+    });
+
+    it('Name der Lektion beginnt mit dem sichtbaren Text, dann Tag und Zeit (#356)', () => {
+        const { container } = render(<Timetable periods={LEKTIONEN} entries={timetableFor(STUNDENPLAN, 'lehrperson', 'Beat Beispiel')} view="lehrperson" caption="Beat Beispiel" onEntrySelect={() => undefined} />);
+        const knoepfe = [...container.querySelectorAll('button')];
+        const woerter = (s: string) => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ');
+        expect(knoepfe.length).toBeGreaterThan(0);
+        for (const k of knoepfe) {
+            const name = k.getAttribute('aria-label')!;
+            expect(woerter(name).startsWith(woerter(k.textContent!))).toBe(true);
+            expect(name).toMatch(/(Mon|Diens|Mitt|Donners|Frei)\S* \d\d:\d\d–\d\d:\d\d$/);
+        }
+        expect(knoepfe.some((k) => k.getAttribute('aria-label')!.includes(', Konflikt, Donnerstag'))).toBe(true);
     });
 
     it('Doppellektion ohne Pause und Ausfall', () => {

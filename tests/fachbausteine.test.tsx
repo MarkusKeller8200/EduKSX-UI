@@ -169,7 +169,7 @@ describe('Soll/Ist und Funktionendiagramm (#185)', () => {
     it('Matrix mit Legende, Zelle schaltet weiter', async () => {
         const user = userEvent.setup();
         function T() {
-            const [v, setV] = useState<Record<string, Record<string, string | undefined>>>({ t1: { sl: 'A' } });
+            const [v, setV] = useState<Record<string, Record<string, string | undefined>>>({ t1: { sl: 'A', sp: 'V,M' } });
             return (
                 <ResponsibilityMatrix
                     caption="Funktionendiagramm Personal"
@@ -182,8 +182,10 @@ describe('Soll/Ist und Funktionendiagramm (#185)', () => {
         }
         const { container } = render(<T />);
         expect(screen.getByRole('table', { name: 'Funktionendiagramm Personal' })).toBeInTheDocument();
-        await user.click(screen.getByRole('button', { name: 'Schulleitung: Antrag. Ändern' }));
-        expect(screen.getByRole('button', { name: 'Schulleitung: Entscheid. Ändern' })).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: 'Schulleitung: A, Antrag. Ändern' }));
+        expect(screen.getByRole('button', { name: 'Schulleitung: E, Entscheid. Ändern' })).toBeInTheDocument();
+        // sichtbare Kürzel stehen zusammenhängend im Namen (#356)
+        expect(screen.getByRole('button', { name: 'Schulpflege: V, M, Vollzug, Mitsprache. Ändern' })).toBeInTheDocument();
         await expectAccessible(container, 'Matrix');
     });
 });

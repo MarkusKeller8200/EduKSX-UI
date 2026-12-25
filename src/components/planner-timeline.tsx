@@ -90,9 +90,11 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
     const hoehe = y;
     const jetzt = daysBetween(from, today);
 
+    // zuerst der sichtbare Text (Titel, Fortschritt) in derselben Reihenfolge (WCAG 2.5.3), dann der Rest
     const name = (i: TimelineItem) => {
-        const teile = [i.title, i.kind === 'meilenstein' ? `Meilenstein am ${formatDayLong(i.start)}` : `${formatDayShort(i.start)} bis ${formatDayShort(i.end ?? i.start)}`];
+        const teile = [i.title];
         if (i.progress !== undefined && i.kind !== 'meilenstein') teile.push(`${i.progress} % erledigt`);
+        teile.push(i.kind === 'meilenstein' ? `Meilenstein am ${formatDayLong(i.start)}` : `${formatDayShort(i.start)} bis ${formatDayShort(i.end ?? i.start)}`);
         if (i.dependsOn?.length) teile.push(`nach ${i.dependsOn.map((v) => nachId.get(v)?.title ?? v).join(', ')}`);
         if (istKaputt(i.id)) teile.push('Warnung: beginnt vor dem Ende des Vorgängers');
         return teile.join(', ');
@@ -214,7 +216,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                                                 {i.progress !== undefined && <span aria-hidden="true" className={cn('absolute inset-y-0 left-0 opacity-30', c.dot)} style={{ width: `${i.progress}%` }} />}
                                                 <span className="relative flex items-center gap-1 truncate px-1.5 leading-[1.4rem]">
                                                     {warn && <WarningSymbol className="size-3 shrink-0" />}
-                                                    <span className="truncate font-medium">{i.title}</span>
+                                                    <span className="truncate font-medium">{i.title}</span>{' '}
                                                     {i.progress !== undefined && <span className="ml-auto shrink-0 tabular-nums">{i.progress} %</span>}
                                                 </span>
                                             </button>
@@ -323,16 +325,19 @@ export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect
                                     .filter((b) => b.resource === r.id && b.date === d)
                                     .map((b) => `${b.label ?? 'Buchung'} (${b.amount})`)
                                     .join(', ');
+                                const zustand = ueber ? 'überbucht' : voll ? 'fast voll' : undefined;
+                                // zuerst der sichtbare Text (WCAG 2.5.3), dann ausgeschrieben
+                                const name = `${r.name}, ${formatDayLong(d)}: ${[`${last}/${r.capacity}`, zustand, `${last} von ${r.capacity} belegt`].filter(Boolean).join(', ')}${titel ? ` – ${titel}` : ''}`;
                                 const inhalt = (
                                     <>
                                         <span className="block font-mono text-xs tabular-nums">
                                             {last}/{r.capacity}
-                                        </span>
+                                        </span>{' '}
                                         <span aria-hidden="true" className="mt-1 block h-1.5 overflow-hidden rounded-full bg-muted">
                                             <span className={cn('block h-full', ueber ? 'bg-destructive' : voll ? 'bg-warning' : 'bg-primary-mark')} style={{ width: `${Math.min(100, anteil * 100)}%` }} />
                                         </span>
-                                        {ueber && <span className="mt-0.5 block text-2xs font-medium text-destructive-foreground">überbucht</span>}
-                                        {voll && <span className="mt-0.5 block text-2xs text-muted-foreground">fast voll</span>}
+                                        {ueber && <span className="mt-0.5 block text-2xs font-medium text-destructive-foreground">{zustand}</span>}
+                                        {voll && <span className="mt-0.5 block text-2xs text-muted-foreground">{zustand}</span>}
                                     </>
                                 );
                                 return (
@@ -340,7 +345,7 @@ export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect
                                         {onCellSelect ? (
                                             <button
                                                 type="button"
-                                                aria-label={`${r.name}, ${formatDayLong(d)}: ${last} von ${r.capacity} belegt${ueber ? ', überbucht' : ''}${titel ? ` – ${titel}` : ''}`}
+                                                aria-label={name}
                                                 onClick={() => onCellSelect(r, d)}
                                                 className="w-full cursor-pointer rounded p-1 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
                                             >
