@@ -47,7 +47,7 @@ export function HistoryList({ entries, fieldLabels = {}, timeZone }: HistoryList
     return (
         <ol data-edx="history-list" className="space-y-3">
             {entries.map((e) => (
-                <li key={e.event_id} className="rounded-md border border-border p-3">
+                <li key={e.event_id} className="@container rounded-md border border-border p-3">
                     <p className="text-sm">
                         <time dateTime={e.occurred_at} className="font-medium">
                             {formatDateTime(e.occurred_at, timeZone)}
@@ -57,11 +57,11 @@ export function HistoryList({ entries, fieldLabels = {}, timeZone }: HistoryList
                         {e.source && <span className="text-muted-foreground"> · {SOURCE_LABELS[e.source] ?? e.source}</span>}
                     </p>
                     {e.changes && Object.keys(e.changes).length > 0 && (
-                        <dl className="mt-2 grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1 text-sm">
+                        <dl className="mt-2 grid gap-x-3 gap-y-1 @xs:grid-cols-[max-content_minmax(0,1fr)] text-sm">
                             {Object.entries(e.changes).map(([field, change]) => (
                                 <div key={field} className="contents">
                                     <dt className="text-muted-foreground">{fieldLabels[field] ?? field}</dt>
-                                    <dd>
+                                    <dd className="min-w-0 wrap-anywhere">
                                         {change === 'changed' ? (
                                             'geändert (Wert wird nicht angezeigt)'
                                         ) : (

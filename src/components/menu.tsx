@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { useShiftIntoView } from '../lib/placement';
 import { IconButton } from './button';
 import { ChevronDownSymbol, ChevronRightSymbol, EllipsisSymbol } from './symbols';
 import type { NavGroup } from './side-nav';
@@ -142,6 +143,8 @@ export function DropdownMenu({ trigger, label, items, align = 'start', triggerCl
     const [offen, setOffen] = useState<false | 'first' | 'last'>(false);
     const id = useId();
     const rahmen = useRef<HTMLSpanElement>(null);
+    const flaeche = useRef<HTMLDivElement>(null);
+    useShiftIntoView(flaeche, Boolean(offen));
     const schliessen = (zurueck = true) => {
         setOffen(false);
         if (zurueck) rahmen.current?.querySelector<HTMLElement>('[aria-haspopup="menu"]')?.focus();
@@ -181,7 +184,7 @@ export function DropdownMenu({ trigger, label, items, align = 'start', triggerCl
                 </button>
             )}
             {offen && (
-                <div id={id} className={cn('absolute top-full z-(--layer-dropdown) mt-1', align === 'start' ? 'left-0' : 'right-0')}>
+                <div id={id} ref={flaeche} className={cn('absolute top-full z-(--layer-dropdown) mt-1', align === 'start' ? 'left-0' : 'right-0')}>
                     <MenuList items={items} label={label} autoFocus={offen} onClose={schliessen} />
                 </div>
             )}

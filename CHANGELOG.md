@@ -92,6 +92,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Handy (#343):** «Abbrechen» und «Speichern» bleiben beim Termin zusammen, die Belegung zeigt nur ganze Beschriftungen,
   der Saldo steht wie Soll und Ist mit kleiner Einheit, der Titel eines Erlasses bricht um. `EDX-UI:termine`,
   `EDX-UI:soll-ist`, `EDX-UI:recht`
+- **Menü (#346):** Auf dem Handy bleibt es seitlich im Bild, auch hinter «…». `EDX-UI:menue`, `EDX-UI:muster-detail`
+- **Verlauf (#347):** Bei wenig Platz steht der Wert unter dem Feldnamen und bleibt in der Karte. `EDX-UI:history-list`,
+  `EDX-UI:muster-liste-detail`
+- **Import (#348):** `ColumnMapping` zeigt das Beispiel auf dem Handy unter der Auswahl, ohne seitliches Scrollen.
+  `EDX-UI:muster-import-export`
 
 ## [0.15.0] – 2026-12-25
 

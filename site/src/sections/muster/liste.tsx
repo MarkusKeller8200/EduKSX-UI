@@ -252,7 +252,7 @@ function ListeDetailBeispiel() {
     const [schmalDetail, setSchmalDetail] = useState(false);
     const g = GERAETE.find((x) => x.id === gewaehlt);
     const liste = (
-        <ul aria-label="Geräte" className="grid gap-1 p-2">
+        <ul aria-label="Geräte" className="grid grid-cols-1 gap-1 p-2">
             {GERAETE.map((x, i) => (
                 <li key={x.id}>
                     <button

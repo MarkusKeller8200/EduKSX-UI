@@ -69,4 +69,17 @@ export function useKeepInView(flaeche: RefObject<HTMLElement | null>, offen: boo
     }, [flaeche, offen, seite]);
 }
 
+/** Menü unter einem Knopf (#346): bleibt vor dem Zeichnen seitlich im sichtbaren Bereich, die Öffnungsrichtung bleibt. */
+export function useShiftIntoView(flaeche: RefObject<HTMLElement | null>, offen: boolean) {
+    useLayoutEffect(() => {
+        const el = flaeche.current;
+        const anker = el?.parentElement;
+        if (!offen || !el || !anker) return;
+        const b = sichtbarerBereich(anker);
+        const r = el.getBoundingClientRect();
+        const x = shiftIntoView(r.left, r.right, b.left + RAND, b.right - RAND);
+        if (x) el.style.translate = `${x}px`;
+    }, [flaeche, offen]);
+}
+
 export const SIDE_CLASSES = 'data-[side=bottom]:top-full data-[side=bottom]:mt-2 data-[side=top]:bottom-full data-[side=top]:mb-2';
