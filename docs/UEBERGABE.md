@@ -11,8 +11,8 @@ nachführen.
 - #255 Etappe 3 (Entscheid 25.12.2026): `RoleMapping` mit zwei Darstellungen, ausführlich und kompakt mit zugeklappten
   Einzelheiten; das Modul wählt (`variant`). Weitreichende Zuordnungen in `AccessRequests`.
   PR #292. Nicht geprüft: Screenreader, Einbau in EduKSX-Ident. Status: Im Test nach dem Merge.
-- #255 Etappe 4 (Kachel 25.12.2026): `Invitations` für einzelne Personen. Status: Im Test nach dem Merge. Damit sind alle
-  Bausteine aus #255 gebaut; das Einladen einer Liste ist #293 (triage). Status: Offen.
+- #255 Etappe 4 (Kachel 25.12.2026): `Invitations` für einzelne Personen (PR #294). Nicht geprüft: Screenreader, Einbau in
+  EduKSX-Ident. Status: Im Test nach dem Merge. Damit sind alle Bausteine aus #255 gebaut; das Einladen einer Liste ist #293 (triage). Status: Offen.
 - Danach offen in 0.16.0: «Stil» (#287), Bildvergleich (#289), je mit eigener Freigabe; dazu #260.
   Status: Offen.
 
