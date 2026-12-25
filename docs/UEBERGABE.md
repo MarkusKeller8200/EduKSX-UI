@@ -9,7 +9,8 @@ nachführen.
 
 - Version 0.15.0 veröffentlicht am 25.12.2026 (PR #291), auf npm öffentlich. Status: Erledigt.
 - #255 Etappe 3 (Entscheid 25.12.2026): `RoleMapping` mit zwei Darstellungen, ausführlich und kompakt mit zugeklappten
-  Einzelheiten; das Modul wählt (`variant`). Weitreichende Zuordnungen in `AccessRequests`. Status: Im Test nach dem Merge.
+  Einzelheiten; das Modul wählt (`variant`). Weitreichende Zuordnungen in `AccessRequests`.
+  PR #292. Nicht geprüft: Screenreader, Einbau in EduKSX-Ident. Status: Im Test nach dem Merge.
 - Danach offen in 0.16.0: Einladungen (#255), «Stil» (#287), Bildvergleich (#289), je mit eigener Freigabe; dazu #260.
   Status: Offen.
 
