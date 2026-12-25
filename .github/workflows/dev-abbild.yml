@@ -59,7 +59,9 @@ jobs:
           # Cookie ist «Secure» (DEV läuft hinter HTTPS): hier von Hand mitgeben
           sitzung="$(curl -fsS -D - -o /dev/null -H 'Content-Type: application/json' -d "{\"benutzer\":\"markus\",\"passwort\":\"$probe_pw\"}" http://127.0.0.1:4180/api/anmelden | sed -n 's/^[Ss]et-[Cc]ookie: \(eduksx_dev_sitzung=[^;]*\).*/\1/p')"
           test -n "$sitzung"
-          curl -fsS -H "Cookie: $sitzung" http://127.0.0.1:4180/api/prototypen | head -c 200; echo
+          # Erst ganz holen, dann kürzen: «| head» bricht curl bei langen Antworten ab (#354)
+          prototypen="$(curl -fsS -H "Cookie: $sitzung" http://127.0.0.1:4180/api/prototypen)"
+          echo "${prototypen:0:200}"
           docker rm -f probe
       - name: Veröffentlichen
         id: veroeffentlichen
