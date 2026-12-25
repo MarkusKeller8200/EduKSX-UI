@@ -81,7 +81,7 @@ export function AppHeaderSeite() {
                     <Example label="AppHeader ohne Modulwechsel" className="p-0">
                         <AppHeader homeUrl="#/app-header" />
                     </Example>
-                    <Example label="Stehende Kopfzeile mit zweiter Zeile, auf dem Handy mit Menü" className="p-0">
+                    <Example label="Stehende Kopfzeile mit zweiter Zeile, auf dem Handy mit Menü" className="p-0!">
                         <KopfMitMenue />
                     </Example>
                 </div>

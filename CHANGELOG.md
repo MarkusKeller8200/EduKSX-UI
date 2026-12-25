@@ -77,6 +77,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Tabelle (#331):** Kästchen zur Auswahl stehen auf der Höhe des Textes. `EDX-UI:tabellen`
 - **Diagramme als Tabelle (#332):** Die erste Spalte hat einen Titel für Bildschirmleser, Wert und Einheit bleiben
   zusammen. `EDX-UI:diagramme`
+- **Startseite (#335):** Titel der Kacheln stehen auf gleicher Höhe, mit und ohne Link. `EDX-UI:startseite`
+- **Einladungen (#337):** «Widerrufen» in der Rückfrage ist rot. `EDX-UI:einladungen`
 
 ## [0.15.0] – 2026-12-25
 

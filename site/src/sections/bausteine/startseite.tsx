@@ -33,7 +33,7 @@ export function StartseiteSeite() {
                             </Tile>
                         </TileGrid>
                     </Example>
-                    <Example label="Dock (auf dem Handy fest unten, hier als Vorschau)">
+                    <Example label="Dock (auf dem Handy fest unten, hier als Vorschau)" className="max-sm:px-0!">
                         <div className="max-w-sm">
                             <Dock
                                 preview
