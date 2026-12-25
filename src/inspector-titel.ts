@@ -92,5 +92,6 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     antraege: 'Anträge mit zweiter Person',
     ueberpruefung: 'Überprüfung der Zuweisungen',
     einladungen: 'Einladungen',
+    listenvergleich: 'Mit Liste vergleichen',
     rollenzuordnung: 'Rollen und Zuordnung',
 };

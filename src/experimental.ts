@@ -64,7 +64,21 @@ export type {
     InvitationOutcome,
     InvitationProblem,
     InvitationResult,
+    InvitationListLimits,
+    InvitationListCheck,
 } from './components/invitations';
+export { MembershipComparison, MEMBERSHIP_COMPARISON_LABELS } from './components/membership-comparison';
+export type {
+    MembershipComparisonData,
+    MembershipComparisonProps,
+    MembershipComparisonLabels,
+    MembershipComparisonOutcome,
+    MembershipComparisonRequest,
+    MissingMember,
+    IncomparableMember,
+    ComparisonProblem,
+    ComparisonResult,
+} from './components/membership-comparison';
 export { RoleMapping, ROLE_MAPPING_LABELS } from './components/role-mapping';
 export type {
     RoleMappingData,

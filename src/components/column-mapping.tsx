@@ -16,6 +16,11 @@ export type ImportTarget = { key: string; label: string; required?: boolean; /**
 export type ColumnMap = Record<string, number | null>;
 
 export function parseCsv(text: string, delimiter?: ';' | ',' | '\t'): string[][] {
+    return parseCsvRows(text, delimiter).filter((z) => z.some((f) => f.trim() !== ''));
+}
+
+/** Wie `parseCsv`, mit leeren Zeilen: Der Index entspricht der Zeile in Excel. Nicht Teil der Schnittstelle. */
+export function parseCsvRows(text: string, delimiter?: ';' | ',' | '\t'): string[][] {
     const inhalt = text.replace(/^﻿/, '');
     const ersteZeile = inhalt.split(/\r?\n/, 1)[0] ?? '';
     const trenner = delimiter ?? ([';', '\t', ','] as const).reduce((best, d) => (ersteZeile.split(d).length > ersteZeile.split(best).length ? d : best), ';' as ';' | ',' | '\t');
@@ -47,7 +52,7 @@ export function parseCsv(text: string, delimiter?: ';' | ',' | '\t'): string[][]
         zeile.push(feld);
         zeilen.push(zeile);
     }
-    return zeilen.filter((z) => z.some((f) => f.trim() !== ''));
+    return zeilen;
 }
 
 export function guessMapping(headers: string[], targets: ImportTarget[]): ColumnMap {

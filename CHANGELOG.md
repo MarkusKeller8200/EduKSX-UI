@@ -9,6 +9,23 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Ganze Liste einladen (#293, KONZEPT-BAUSTEINE §2.76):** `Invitations` liest eine CSV- oder Textdatei im Browser, zeigt
+  doppelte und ungültige Zeilen und wer schon zur Schule gehört; ab der Grenze aus Ident wird der Versand ein Antrag mit
+  zweiter Person. **Übernahme nötig:** `InvitationRequest` kennt neu `invite_list`; der Knopf erscheint erst mit
+  `data.list` und `onCheckList`. `EDX-UI:einladungen`
+- **Mit Liste vergleichen (#293):** Baustein `MembershipComparison` in `@eduksx/ui/experimental` zeigt, wer zur Schule
+  gehört und nicht auf einer neuen Liste steht. Entzogen wird nur, was ausgewählt und bestätigt ist.
+  `EDX-UI:listenvergleich`
+- **Anträge für ganze Listen (#293):** `AccessRequests` kennt die Arten `invite_list` und `revoke_list` und zeigt der zweiten
+  Person vor dem Entscheid, wen es betrifft. `EDX-UI:antraege`
+
+### Geändert
+
+- **Bildvergleich (#349):** Fachbausteine und Seitenmuster sind dabei, 25 Seiten mehr. Fehlt der Browser, endet der Lauf mit
+  einer Meldung, statt stehen zu bleiben. `EDX-UI:allgemein`
+
 ## [0.16.0] – 2026-12-25
 
 **In Kürze:** Neben dem Theme gibt es neu Stile: Klassisch, Campus und Bühne. Dazu kommen neue Symbole für die Module und

@@ -1,4 +1,6 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { fill } from '../lib/address-list';
+import { CountedList } from '../lib/address-list-field';
 import { cn } from '../lib/cn';
 import { Facts, PortalHead, useResultFocus, useStep, type Outcome } from '../lib/portal';
 import { Alert } from './alert';
@@ -22,9 +24,11 @@ import { ClockSymbol } from './symbols';
 
 /**
  * Rolle vergeben, Rolle «Admin» in der Organisation, längere oder wiederholte Aussetzung, Zuordnung einer Funktion zu
- * einer Rolle im Modul (`RoleMapping`); bei `mapping` steht in `person` die Funktion statt einer Person
+ * einer Rolle im Modul (`RoleMapping`); bei `mapping` steht in `person` die Funktion statt einer Person.
+ * Ganze Listen (#293): Einladungen versenden (`invite_list`, SL3) und Zugehörigkeiten entziehen (`revoke_list`, SL4); wen es
+ * betrifft, steht in `people`, und `person` bleibt leer.
  */
-export type AccessRequestKind = 'assign' | 'admin' | 'suspend' | 'mapping';
+export type AccessRequestKind = 'assign' | 'admin' | 'suspend' | 'mapping' | 'invite_list' | 'revoke_list';
 export type AccessRequestAction = 'approve' | 'reject' | 'withdraw';
 export type AccessRequestProblem = 'not_possible' | 'same_person' | 'changed' | 'unavailable';
 export type AccessRequestResult = 'approved' | 'rejected' | 'withdrawn' | 'cancelled' | AccessRequestProblem;
@@ -34,12 +38,14 @@ export type AccessRequest = {
     id: string;
     kind: AccessRequestKind;
     person: string;
+    /** Nur bei ganzen Listen: Adressen bei `invite_list`, Namen bei `revoke_list`; die zweite Person sieht sie vor dem Entscheid */
+    people?: string[];
     /** Der Antrag betrifft das eigene Konto: kein Bestätigen und kein Ablehnen */
     person_self: boolean;
     /** Bezeichnung der Rolle; bei `admin` nicht nötig */
     role: string | null;
     description: string | null;
-    /** Geltungsbereich in Worten, z. B. ein Schulhaus */
+    /** Geltungsbereich in Worten, z. B. ein Schulhaus; bei `invite_list` die Personengruppe */
     scope: string | null;
     valid_from: string | null;
     valid_until: string | null;
@@ -83,6 +89,16 @@ export const ACCESS_REQUESTS_LABELS = {
     kindAdmin: 'Rolle in der Schule',
     kindSuspend: 'Rolle aussetzen',
     kindMapping: 'Rolle im Modul',
+    kindInviteList: 'Liste einladen',
+    kindRevokeList: 'Zugehörigkeiten entziehen',
+    inviteList: '{n} Einladungen',
+    revokeList: '{n} Personen',
+    inviteListPeople: 'Adressen',
+    revokeListPeople: 'Betroffene Personen',
+    approveInviteList: 'Danach gehen die Einladungen raus. Bitte prüfen, dass keine Lernenden auf der Liste stehen.',
+    approveRevokeList: 'Diese Personen verlieren danach den Zugang zur Schule und alle Rollen, die daran hängen.',
+    rejectList: 'Es ändert sich nichts. Der Antrag wird mit seiner Liste gelöscht.',
+    group: 'Gruppe',
     functionRole: 'Funktion an der Schule',
     admin: 'Admin',
     adminDescription: 'Verwaltet Zugehörigkeiten und Rollen der Schule.',
@@ -191,7 +207,11 @@ function offered(r: AccessRequest): AccessRequestAction[] {
     return (['approve', 'reject', 'withdraw'] as const).filter((a) => r.actions.includes(a) && (a === 'withdraw' ? r.requested_self : !r.requested_self && !r.person_self));
 }
 
-const kindText = (r: AccessRequest, t: AccessRequestsLabels) => ({ assign: t.kindAssign, admin: t.kindAdmin, suspend: t.kindSuspend, mapping: t.kindMapping })[r.kind] ?? t.role;
+const kindText = (r: AccessRequest, t: AccessRequestsLabels) => ({ assign: t.kindAssign, admin: t.kindAdmin, suspend: t.kindSuspend, mapping: t.kindMapping, invite_list: t.kindInviteList, revoke_list: t.kindRevokeList })[r.kind] ?? t.role;
+const isList = (r: AccessRequest) => r.kind === 'invite_list' || r.kind === 'revoke_list';
+/** Überschrift des Antrags: Person, Funktion oder bei Listen die Anzahl */
+const subject = (r: AccessRequest, t: AccessRequestsLabels) => (isList(r) ? fill(r.kind === 'invite_list' ? t.inviteList : t.revokeList, { n: r.people?.length ?? 0 }) : r.person);
+const scopeText = (r: AccessRequest, t: AccessRequestsLabels) => (r.kind === 'invite_list' ? t.group : t.scope);
 const roleName = (r: AccessRequest, t: AccessRequestsLabels) => r.role ?? (r.kind === 'admin' ? t.admin : t.unknownRole);
 
 /** Formular eines Schritts; wird mit jedem Öffnen neu angelegt, darum bleibt kein Haken stehen. */
@@ -212,19 +232,28 @@ function StepForm({ step, t, formId, onSubmit }: { step: Step; t: AccessRequests
     return (
         <form id={formId} noValidate onSubmit={submit} className="grid gap-4 text-sm">
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-                <dt className="text-muted-foreground">{entry.kind === 'mapping' ? t.functionRole : t.person}</dt>
-                <dd className="min-w-0 break-words font-medium" translate="no">
-                    {entry.person}
-                </dd>
-                <dt className="text-muted-foreground">{kindText(entry, t)}</dt>
-                <dd className="min-w-0 break-words font-medium">{roleName(entry, t)}</dd>
+                {isList(entry) ? (
+                    <>
+                        <dt className="text-muted-foreground">{kindText(entry, t)}</dt>
+                        <dd className="min-w-0 break-words font-medium">{subject(entry, t)}</dd>
+                    </>
+                ) : (
+                    <>
+                        <dt className="text-muted-foreground">{entry.kind === 'mapping' ? t.functionRole : t.person}</dt>
+                        <dd className="min-w-0 break-words font-medium" translate="no">
+                            {entry.person}
+                        </dd>
+                        <dt className="text-muted-foreground">{kindText(entry, t)}</dt>
+                        <dd className="min-w-0 break-words font-medium">{roleName(entry, t)}</dd>
+                    </>
+                )}
                 {entry.scope && (
                     <>
-                        <dt className="text-muted-foreground">{t.scope}</dt>
+                        <dt className="text-muted-foreground">{scopeText(entry, t)}</dt>
                         <dd className="min-w-0 break-words">{entry.scope}</dd>
                     </>
                 )}
-                {entry.kind !== 'mapping' && (
+                {entry.kind !== 'mapping' && !isList(entry) && (
                     <>
                         <dt className="text-muted-foreground">{t.period}</dt>
                         <dd>{validity(entry.valid_from, entry.valid_until)}</dd>
@@ -235,7 +264,8 @@ function StepForm({ step, t, formId, onSubmit }: { step: Step; t: AccessRequests
                     {entry.requested_by}
                 </dd>
             </dl>
-            <p>{action === 'approve' ? { suspend: t.approveSuspend, mapping: t.approveMapping, assign: t.approveAssign, admin: t.approveAssign }[entry.kind] : action === 'reject' ? (entry.kind === 'mapping' ? t.rejectMapping : t.rejectText) : t.withdrawText}</p>
+            <p>{action === 'approve' ? { suspend: t.approveSuspend, mapping: t.approveMapping, assign: t.approveAssign, admin: t.approveAssign, invite_list: t.approveInviteList, revoke_list: t.approveRevokeList }[entry.kind] : action === 'reject' ? (isList(entry) ? t.rejectList : entry.kind === 'mapping' ? t.rejectMapping : t.rejectText) : t.withdrawText}</p>
+            {isList(entry) && <CountedList title={entry.kind === 'invite_list' ? t.inviteListPeople : t.revokeListPeople} items={(entry.people ?? []).map((p) => <span translate="no">{p}</span>)} />}
             {asks && (
                 <div className="grid gap-3 rounded-lg border border-border p-3">
                     {entry.holders!.length > 0 ? (
@@ -284,7 +314,7 @@ export function AccessRequests({ data, loadProblem, onRetry, onAction, result, o
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <HRequest className="min-w-0 break-words font-semibold" translate="no">
-                        {r.person}
+                        {subject(r, t)}
                     </HRequest>
                     {r.person_self && r.kind !== 'mapping' && <Badge variant="outline">{t.ownAccount}</Badge>}
                     {r.requested_self && <Badge variant="outline">{t.ownRequest}</Badge>}
@@ -293,15 +323,18 @@ export function AccessRequests({ data, loadProblem, onRetry, onAction, result, o
                     {offered(r).map((a) => (
                         <Button key={a} variant="outline" size="sm" onClick={() => open({ action: a, entry: r })}>
                             {actionLabels[a]}
-                            <span className="sr-only">{`, ${t.ofRequest} ${r.person}: ${roleName(r, t)}`}</span>
+                            <span className="sr-only">{`, ${t.ofRequest} ${subject(r, t)}: ${isList(r) ? kindText(r, t) : roleName(r, t)}`}</span>
                         </Button>
                     ))}
                 </div>
             </div>
             <div className="grid gap-1">
                 <p>
-                    <span className="text-muted-foreground">{kindText(r, t)}: </span>
-                    <span className="font-medium">{roleName(r, t)}</span>
+                    <span className="text-muted-foreground">
+                        {kindText(r, t)}
+                        {!isList(r) && ': '}
+                    </span>
+                    {!isList(r) && <span className="font-medium">{roleName(r, t)}</span>}
                 </p>
                 {(r.description ?? (r.kind === 'admin' ? t.adminDescription : null)) && <p className="text-muted-foreground">{r.description ?? t.adminDescription}</p>}
             </div>
@@ -313,8 +346,8 @@ export function AccessRequests({ data, loadProblem, onRetry, onAction, result, o
             )}
             <Facts
                 items={[
-                    ...(r.scope ? [[t.scope, r.scope] as [string, ReactNode]] : []),
-                    ...(r.kind === 'mapping' ? [] : [[t.period, validity(r.valid_from, r.valid_until)] as [string, ReactNode]]),
+                    ...(r.scope ? [[scopeText(r, t), r.scope] as [string, ReactNode]] : []),
+                    ...(r.kind === 'mapping' || isList(r) ? [] : [[t.period, validity(r.valid_from, r.valid_until)] as [string, ReactNode]]),
                     [t.requestedBy, `${r.requested_by}, ${t.requestedOn} ${day(r.requested_at) ?? t.unknown}`],
                     ...(day(r.expires_at) ? [[t.expires, day(r.expires_at)] as [string, ReactNode]] : []),
                 ]}

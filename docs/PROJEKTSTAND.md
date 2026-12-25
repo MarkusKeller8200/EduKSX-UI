@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 25.12.2026 (0.17.0 in Arbeit): Ganze Liste einladen und mit einer neuen Liste vergleichen (#293, `Invitations`,
+> `MembershipComparison`), Bildvergleich auch für Fachbausteine und Seitenmuster (#349). Status: Im Test nach dem Merge.
+>
 > Stand 25.12.2026 (0.16.0): Alle 88 Bausteine und die 9 Seitenmuster geprüft und freigegeben (#295), Sammelfreigabe auf der
 > Testseite (#351). Status: Erledigt.
 >

@@ -1,5 +1,5 @@
-// Bildvergleichstests (#144, DS27, TESTSEITE §5d): jede Baustein-Seite der Testseite wird mit einem Referenzbild
-// verglichen – hell, dunkel und Kontrast auf dem Desktop, hell auf dem Handy. Weicht ein Bild ab, endet der Lauf mit
+// Bildvergleichstests (#144, DS27, TESTSEITE §5d): jede Seite der Bausteine, Fachbausteine und Seitenmuster (#349)
+// wird mit einem Referenzbild verglichen – hell, dunkel und Kontrast auf dem Desktop, hell auf dem Handy. Weicht ein Bild ab, endet der Lauf mit
 // Fehler; Ist-Bild und Differenzbild liegen unter gui-tester/bildvergleich/ergebnis/.
 //
 // Ohne neue Abhängigkeit (B1): Playwright ist im GUI-Tester schon da; PNG lesen, schreiben und
@@ -26,6 +26,7 @@ import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 import { axeAbgleich } from './lib/axe-abgleich.mjs';
 import { pngLesen, pngSchreiben, vergleichen } from './lib/bild.mjs';
+import { vergleichSeiten } from './lib/vergleich-seiten.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HIER, '..');
@@ -40,11 +41,6 @@ export const VARIANTEN = [
     { id: 'desktop-kontrast', breite: 1280, hoehe: 800, schema: 'light', kontrast: true },
     { id: 'handy-hell', breite: 390, hoehe: 844, schema: 'light', kontrast: false },
 ];
-
-/** Baustein-Seiten aus dem Inhaltsverzeichnis der Testseite (site/src/registry.ts). */
-export function bausteinSeiten(registry) {
-    return [...registry.matchAll(/\{ id: '([a-z0-9-]+)', title: '[^']*', group: 'Bausteine'/g)].map((m) => m[1]);
-}
 
 // ---------- Lauf ----------
 
@@ -86,12 +82,13 @@ async function main() {
     const axeGeprueft = [];
     if (!existsSync(join(SITE, 'index.html'))) throw new Error('dist-site/ fehlt – zuerst «npm run site:build» im Repo ausführen.');
     const registry = await readFile(join(REPO, 'site', 'src', 'registry.ts'), 'utf8');
-    const seiten = bausteinSeiten(registry).filter((s) => !nur.length || nur.includes(s));
+    const seiten = vergleichSeiten(registry).filter((s) => !nur.length || nur.includes(s));
     await rm(ERGEBNIS, { recursive: true, force: true });
 
+    // Browser zuerst: Fehlt er, endet der Lauf mit der Meldung, statt mit offenem Server stehen zu bleiben
+    const browser = await chromium.launch(process.env.EDUKSX_CHROMIUM ? { executablePath: process.env.EDUKSX_CHROMIUM } : {});
     const s = await server();
     const basis = `http://127.0.0.1:${s.address().port}/index.html`;
-    const browser = await chromium.launch(process.env.EDUKSX_CHROMIUM ? { executablePath: process.env.EDUKSX_CHROMIUM } : {});
     const fehler = [];
     let neu = 0;
     let gleich = 0;
