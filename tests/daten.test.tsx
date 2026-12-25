@@ -4,6 +4,7 @@ import { useState } from 'react';
 import {
     Accordion,
     Avatar,
+    Badge,
     BarChart,
     CodeBlock,
     copyText,
@@ -30,6 +31,7 @@ import {
     TermText,
     Timeline,
     toCsv,
+    ValueBadge,
     toggleOpen,
     type DataColumn,
     type DataRow,
@@ -175,6 +177,118 @@ describe('Daten anzeigen aus dem INTRANET (#138)', () => {
         expect(document.querySelectorAll('tbody tr')).toHaveLength(80);
         expect(screen.getByText('300 Zeilen')).toBeInTheDocument();
         await waitFor(() => expect(document.querySelectorAll('tbody tr')).toHaveLength(300));
+    });
+
+    describe('Wünsche aus dem Glossary (#304, #305, #311, #312)', () => {
+        const GERAETE = [
+            { id: '1', name: 'B', art: 'Tablet' },
+            { id: '2', name: 'C', art: 'Laptop' },
+            { id: '3', name: 'A', art: 'Tablet' },
+        ];
+        const SPALTEN = [
+            { key: 'name', label: 'Name' },
+            { key: 'art', label: 'Art' },
+            { key: 'aktion', label: 'Aktion', action: true, cell: (r: { name: string }) => <button type="button">Bearbeiten {r.name}</button> },
+        ];
+        const alsHandy = () => vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => undefined, removeEventListener: () => undefined }));
+        afterEach(() => {
+            vi.unstubAllGlobals();
+            window.localStorage.clear();
+        });
+
+        it('ohne Export, eigene Filter nach der Suche', () => {
+            render(<DataTable caption="Konten" columns={SPALTEN} rows={GERAETE} exportable={false} toolbarStart={<button type="button">Aktive</button>} />);
+            expect(screen.queryByRole('button', { name: /Export/ })).toBeNull();
+            const suche = screen.getByRole('searchbox');
+            const filter = screen.getByRole('button', { name: 'Aktive' });
+            expect(suche.compareDocumentPosition(filter) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+            expect(filter.compareDocumentPosition(screen.getByRole('button', { name: 'Spalten' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        });
+
+        it('Gruppen anfangs zu; gemerkt wird nur die Spalte, nie die Namen der Gruppen', async () => {
+            const user = userEvent.setup();
+            const tabelle = <DataTable caption="Geräte" columns={SPALTEN} rows={GERAETE} groupKeys={['art']} groupsCollapsed storageKey="gruppen" />;
+            const { unmount } = render(tabelle);
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Gruppieren' }), 'art');
+            expect(document.querySelectorAll('td[data-cell]')).toHaveLength(0);
+            await user.click(screen.getByRole('button', { name: /^Tablet/ }));
+            expect(document.querySelectorAll('td[data-cell$="-0"]')).toHaveLength(2);
+            expect(window.localStorage.getItem('eduksx:tabelle:gruppen')).toBe('{"widths":{},"sort":[],"group":"art"}');
+            unmount();
+            render(tabelle);
+            expect(screen.getByRole('combobox', { name: 'Gruppieren' })).toHaveValue('art');
+            expect(screen.getByRole('button', { name: /^Tablet/ })).toHaveAttribute('aria-expanded', 'false');
+        });
+
+        it('Sortierung von aussen, gleiche Reihenfolge als Tabelle, Liste und Karten', async () => {
+            const user = userEvent.setup();
+            const melden = vi.fn();
+            const { rerender } = render(<DataTable caption="Geräte" columns={SPALTEN} rows={GERAETE} sort={[{ key: 'name', dir: 'desc' }]} onSortChange={melden} />);
+            const namen = () => screen.getAllByRole('button', { name: /^Bearbeiten/ }).map((b) => b.textContent!.slice(-1));
+            expect(namen()).toEqual(['C', 'B', 'A']);
+            await user.click(screen.getByRole('button', { name: 'Art' }));
+            expect(melden).toHaveBeenCalledWith([{ key: 'art', dir: 'asc' }]);
+            expect(namen()).toEqual(['C', 'B', 'A']);
+            for (const layout of ['list', 'cards'] as const) {
+                rerender(<DataTable caption="Geräte" columns={SPALTEN} rows={GERAETE} sort={[{ key: 'name', dir: 'desc' }]} layout={layout} />);
+                expect(screen.queryByRole('table')).toBeNull();
+                expect(within(screen.getByRole('list', { name: 'Geräte' })).getAllByRole('listitem')).toHaveLength(3);
+                expect(namen()).toEqual(['C', 'B', 'A']);
+            }
+            rerender(<DataTable caption="Geräte" columns={SPALTEN} rows={GERAETE} layout="cards" renderCard={(r) => <b>Karte {r.name}</b>} />);
+            expect(screen.getByText('Karte A')).toBeInTheDocument();
+        });
+
+        it('Handy: Karten mit Titel, Feldern und Knöpfen; Werkzeuge hinter «Anzeige»', async () => {
+            alsHandy();
+            const user = userEvent.setup();
+            const { container } = render(<DataTable caption="Geräte" columns={SPALTEN} rows={GERAETE} groupKeys={['art']} selectable />);
+            expect(screen.queryByRole('table')).toBeNull();
+            expect(screen.queryByRole('button', { name: /Export/ })).toBeNull();
+            expect(screen.getAllByRole('button', { name: /^Bearbeiten/ })).toHaveLength(3);
+            await expectAccessible(container);
+            await user.click(screen.getByRole('checkbox', { name: 'Zeile B auswählen' }));
+            await user.click(screen.getByRole('button', { name: 'Anzeige' }));
+            const panel = within(screen.getByRole('dialog', { name: 'Anzeige' }));
+            await user.selectOptions(panel.getByRole('combobox', { name: 'Sortieren nach' }), 'name');
+            await user.selectOptions(panel.getByRole('combobox', { name: 'Gruppieren' }), 'art');
+            await user.type(panel.getByRole('textbox', { name: 'Filter Art' }), 'tab');
+            await user.click(panel.getByRole('button', { name: 'Schliessen' }));
+            expect(screen.getAllByRole('button', { name: /^Bearbeiten/ }).map((b) => b.textContent)).toEqual(['Bearbeiten A', 'Bearbeiten B']);
+            expect(screen.getByText(/2 von 3 Zeilen, 1 ausgewählt/)).toBeInTheDocument();
+            expect(screen.getByRole('button', { name: /Anzeige.*1.*Filter aktiv/ })).toBeInTheDocument();
+            await user.click(screen.getByRole('button', { name: /^Tablet/ }));
+            expect(screen.queryByRole('button', { name: /^Bearbeiten/ })).toBeNull();
+            await user.type(screen.getByRole('searchbox'), 'gibt es nicht');
+            expect(screen.getByText('Keine Zeilen für diese Suche oder Filter.')).toBeInTheDocument();
+        });
+
+        it('Handy: bearbeitbare Tabellen bleiben Tabelle', () => {
+            alsHandy();
+            render(<DataTable caption="Personen" columns={COLS} rows={ROWS} onRowsChange={() => undefined} />);
+            expect(screen.getByRole('grid')).toBeInTheDocument();
+            expect(screen.queryByRole('textbox', { name: 'Filter Name' })).toBeNull();
+        });
+    });
+
+    it('Kennzeichen: CI-Farben, Status in Farbe, Erklärung mit der Tastatur (#314)', async () => {
+        const user = userEvent.setup();
+        render(
+            <>
+                <ValueBadge color="ci-blue" hint="Datenschutzbeauftragte Person">DSB</ValueBadge>
+                <ValueBadge title="Titel">Wert</ValueBadge>
+                <Badge variant="success" colored>aktuell</Badge>
+                <Badge colored>Neu</Badge>
+            </>,
+        );
+        expect(screen.getByText('aktuell')).toHaveClass('text-success');
+        expect(screen.getByText('Neu')).toHaveClass('bg-primary');
+        expect(screen.getByText('Wert')).toHaveAttribute('title', 'Titel');
+        await user.tab();
+        expect(screen.getByText('DSB')).toHaveFocus();
+        expect(screen.getByRole('tooltip')).toHaveTextContent('Datenschutzbeauftragte Person');
+        await user.keyboard('{Escape}');
+        expect(screen.queryByRole('tooltip')).toBeNull();
     });
 
     it('Akkordeon: einer oder mehrere offen, Pfeiltasten', async () => {

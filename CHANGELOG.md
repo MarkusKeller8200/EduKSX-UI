@@ -29,6 +29,20 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Einladungen (#255, KONZEPT-BAUSTEINE §2.76):** Baustein `Invitations` in `@eduksx/ui/experimental` für das Portal von
   EduKSX-Ident: einzelne Personen einladen, offene Einladungen widerrufen, Ausgang sehen. `EDX-UI:einladungen`
 - **Anträge (#255):** `AccessRequests` kennt die Art `mapping` für weitreichende Zuordnungen. `EDX-UI:antraege`
+- **Tabelle auf dem Handy (#304):** `DataTable` zeigt jede Zeile als Karte, Werkzeuge liegen hinter «Anzeige».
+  **Übernahme nötig:** Tests und Seiten, die auf dem Handy die Tabelle erwarten, anpassen oder `mobileLayout="table"`
+  setzen; bearbeitbare Tabellen bleiben Tabelle. `EDX-UI:tabellen`
+- **Tabelle, Werkzeugleiste (#305):** eigene Filter mit `toolbarStart`, bei wenig Platz nur Symbole, `exportable={false}`
+  ohne Export. `width` ist neu ein Richtwert, Spalten werden bei wenig Platz schmaler. `EDX-UI:tabellen`
+- **Tabelle, Seite und Gruppen (#311):** `scroll="page"` ohne eigenen Scrollbereich, `groupsCollapsed`, `storageKey` merkt
+  auch die Spalte der Gruppierung. `EDX-UI:tabellen`
+- **Liste und Karten (#312):** `layout`, `renderCard`, `renderItem`, `card` je Spalte; Sortierung von aussen mit `sort` und
+  `onSortChange`. `EDX-UI:tabellen`
+- **Kopfzeile (#306, #313):** Menü auf dem Handy wie im Glossary mit Symbol und Schriftzug, festem Bereich unten
+  (`mobileMenuFooter`) und `close` für Knöpfe; neu `icon` und `area`, z. B. «Administration». `EDX-UI:app-header`,
+  `EDX-UI:seitenpanel`
+- **Kennzeichen (#314):** `ValueBadge` mit CI-Farben, `Badge` mit `colored` für Status in Farbe, beide mit Erklärung (`hint`).
+  `EDX-UI:badges`
 
 ### Behoben
 

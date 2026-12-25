@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppHeader, BrandWordmark, HistoryList, ModuleSwitcher, formatDateTime, moduleLinks } from '../src';
 
@@ -69,6 +69,30 @@ describe('AppHeader: stehend, Handy, zweite Zeile (#275)', () => {
         fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
         expect(screen.queryByRole('dialog')).toBeNull();
         expect(knopf).toHaveFocus();
+    });
+});
+
+describe('AppHeader: Symbol, Bereich und Menü wie im Glossary (#306, #313)', () => {
+    it('zeigt Symbol und Bereich, das Menü hat einen festen Fuss und schliesst auch über Knöpfe', async () => {
+        const user = userEvent.setup();
+        const suche = vi.fn();
+        render(
+            <AppHeader
+                product="X"
+                icon={<svg data-testid="symbol" />}
+                area="Administration"
+                mobileMenu={(close) => <button type="button" onClick={() => close(suche)}>Suchen</button>}
+                mobileMenuFooter={<p>Farbschema</p>}
+            />,
+        );
+        expect(screen.getByRole('link', { name: 'EduKSX-X Administration' })).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: 'Menü öffnen' }));
+        const menue = within(screen.getByRole('dialog', { name: 'Menü' }));
+        expect(menue.getByTestId('symbol')).toBeInTheDocument();
+        expect(menue.getByText('Farbschema').closest('footer')).not.toBeNull();
+        await user.click(menue.getByRole('button', { name: 'Suchen' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+        await waitFor(() => expect(suche).toHaveBeenCalledOnce());
     });
 });
 
