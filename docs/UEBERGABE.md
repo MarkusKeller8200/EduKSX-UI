@@ -7,10 +7,10 @@ nachführen.
 
 ## Nachtrag 25.12.2026 – Wählbare Stile (#287) und Designlabor (#260)
 
-- #287 mit Kachel vom 25.12.2026 ganz freigegeben («Alles auf einmal»): Stile Klassisch, Campus, Bühne; Modul-Symbole
+- #287 mit Kachel vom 25.12.2026 ganz freigegeben, umgesetzt mit PR #296 («Alles auf einmal»): Stile Klassisch, Campus, Bühne; Modul-Symbole
   Klar, Campus 2D, Campus 3D; Startbild `PublicHero`. Werte in `tokens/stile.json`. Status: Im Test nach dem Merge.
 - Nicht geprüft: Screenreader, Einbau in einem Modul (Schrift, CSP `img-src data:`, eigene Seitenfläche). Status: Offen.
-- Architektur DS20: Technik, Modul-Symbole und Vorgabe dort noch als «OFFEN» geführt, nachführen. Status: Offen.
+- Architektur DS20: Technik, Modul-Symbole und Vorgabe dort noch als «OFFEN» geführt, nachführen (Issue EduKSX-Architektur#450). Status: Offen.
 - Clay und Glas: später, je mit eigener Freigabe. Status: Offen.
 - #260 (PR #261, Registry im Designlabor): Testliste im Browser durchgegangen, 20 Kombinationen hell und dunkel, Handy
   und Desktop, ohne Befund. Merge braucht eine Freigabe. Status: Im Test.
