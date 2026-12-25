@@ -31,6 +31,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Bildvergleich (#349):** Fachbausteine und Seitenmuster sind dabei, 25 Seiten mehr. Fehlt der Browser, endet der Lauf mit
   einer Meldung, statt stehen zu bleiben. `EDX-UI:allgemein`
 
+### Behoben
+
+- **Sichtbarer Text im Namen (#356, WCAG 2.5.3):** Knöpfe in `Timetable`, `PlannerTimeline`, `ResourcePlan` und
+  `ResponsibilityMatrix` enthalten im Namen den sichtbaren Text am Stück, damit die Sprachsteuerung sie trifft; Tag, Zeit und die ausgeschriebene
+  Zuständigkeit bleiben. Wer in Tests nach dem alten Namen sucht, passt die Suche an.
+  `EDX-UI:stundenplan` `EDX-UI:zeitstrahl` `EDX-UI:funktionendiagramm`
+
 ## [0.16.0] – 2026-12-25
 
 **In Kürze:** Neben dem Theme gibt es neu Stile: Klassisch, Campus und Bühne. Dazu kommen neue Symbole für die Module und

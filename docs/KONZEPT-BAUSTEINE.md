@@ -694,8 +694,10 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
   ein Nachfolger vor dem Ende des Vorgängers, wird die Linie gestrichelt, der Balken bekommt ein Warnsymbol und oben
   steht die Warnung als Text (`brokenDependencies`). Kein automatisches Verschieben.
 - **Schmal** (unter `md`): senkrechte Liste nach Datum mit Bahn, Zeitraum, Vorgänger und Fortschritt.
+- **Name des Balkens** (#356, WCAG 2.5.3): zuerst Titel und Fortschritt wie sichtbar, dann Zeitraum, Vorgänger, Warnung.
 - **Ressourcen und Kapazität** (`ResourcePlan`): Tabelle Ressource × Tag (Raum, Gerät, Person mit Kapazität und
   Einheit); Zelle «belegt/Kapazität» mit Balken, ab 90 % «fast voll», darüber «überbucht» (rot, Text).
+  Der Name der Zelle nennt Ressource, Tag, den sichtbaren Wert und ihn ausgeschrieben (#356).
 
 ### 2.56 Stundenplan (#153) – `Timetable`
 
@@ -708,6 +710,7 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
 - **Druck** nach KONZEPT-TOKENS §5b, **A4 quer**, mit `PrintHeader` (Wortmarke, Titel mit Sicht und Schuljahr); Auswahl
   und Knöpfe mit `data-print="hide"`.
 - **Schmal** (unter `md`): je Tag eine Liste mit Zeit und Lektion.
+- **Name der Lektion** (#356, WCAG 2.5.3): zuerst der sichtbare Text in derselben Reihenfolge, dann Tag und Zeit.
 
 ### 2.57 KI-Unterhaltung (#154) – `ChatThread`, `ChatMessage`, `ChatComposer`, `ChatResponseActions`, `aiMenuItems`
 
@@ -821,7 +824,8 @@ Für Zeit (Time), Pensen und Budget (Staffing), Last (Flow).
 Zuständigkeiten Aufgaben × Rollen/Gremien (Flow, Codex, Staffing). Kürzel nach Verwaltungspraxis, Vorgabe **A** Antrag,
 **E** Entscheid, **V** Vollzug, **M** Mitsprache (übersteuerbar). Legende über der Tabelle ist Pflicht. Kürzel als Text,
 leere Zelle «–». Bearbeiten: Zelle schaltet A → E → V → M → leer. Kopfzeile und erste Spalte bleiben stehen, Gruppen
-als Zwischenzeilen. Regel «genau ein E je Aufgabe» prüft das Modul (z. B. mit `CheckResults`).
+als Zwischenzeilen. Regel «genau ein E je Aufgabe» prüft das Modul (z. B. mit `CheckResults`). Der Name der Zelle nennt
+Rolle, Kürzel und ausgeschriebene Zuständigkeit (#356, WCAG 2.5.3).
 
 ### 2.66 Ablage (#186, DS32) – `FolderTree`, `FileList`, `formatFileSize`
 

@@ -7,15 +7,17 @@ nachführen.
 
 ## Nachtrag 25.12.2026 – Version 0.17.0
 
-- Auftrag vom 25.12.2026 («mit 0.17.0 weiter machen»): #293 und #349 umgesetzt, PR #357.
-  Status: Im Test nach dem Merge.
+- Auftrag vom 25.12.2026 («mit 0.17.0 weiter machen»): #293 und #349 umgesetzt, PR #357
+  am 25.12.2026 gemergt, auf ui-dev. Status: Im Test.
 - #293: eine Gruppe für die ganze Liste (Kachel 25.12.2026). Die Grenzen aus SL3 liefert Ident, der Baustein kennt keine
-  eigenen Zahlen. Status: Im Test.
+  eigenen Zahlen (Kachel 25.12.2026: «Ident liefert die Grenzen»). Status: Erledigt.
 - #293 nicht geprüft: Screenreader, Einbau in EduKSX-Ident, echte Excel-Dateien von Windows. Status: Offen.
 - #349: 25 Seiten mehr im Bildvergleich, dazu «Mit Liste vergleichen»; die neuen Referenzbilder stammen aus
   der CI. Beispiele mit dem heutigen Datum brauchen keine Änderung, der Lauf stellt die Uhr fest. Status: Im Test.
-- #356 (triage): axe meldet auf Funktionendiagramm, Stundenplan und Zeitstrahl Namen ohne den sichtbaren Kurztext; bis zur
-  Behebung in `gui-tester/bildvergleich/axe-bekannt.json`. Status: Offen.
+- #356 (Kachel 25.12.2026): Namen in Funktionendiagramm, Stundenplan und Zeitstrahl enthalten den sichtbaren Text;
+  `gui-tester/bildvergleich/axe-bekannt.json` ist leer. Status: Im Test nach dem Merge.
+- #358 (triage): GitHub-Token auf dem DEV-Server, damit Freigaben auf ui-dev als Pull Request ankommen. Umsetzung erst nach
+  Freigabe, das Token trägt Projektverantwortliche:r selbst ein. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Modul-Icon links oben (#361)
 
@@ -107,12 +109,12 @@ nachführen.
     25.12.2026 als abgenommen gemeldet. Status: Erledigt.
   - Der Stand kam nicht als Pull Request auf GitHub (vermutlich kein `GUI_PROTOTYP_GITHUB_TOKEN` auf dem Server). Per Kachel vom
     25.12.2026 sind die 88 Freigaben in `site/src/stand.json` nachgetragen. Status: Erledigt.
-  - GitHub-Token auf dem DEV-Server eintragen, damit Freigaben selbst einen Pull Request öffnen. Status: Offen.
+  - GitHub-Token auf dem DEV-Server eintragen, damit Freigaben selbst einen Pull Request öffnen (#358). Status: Offen.
   - #299 bis #344 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
 - Version 0.16.0 «Stile und geprüfte Bausteine» (Titel per Kachel 25.12.2026): am 25.12.2026 veröffentlicht (PR #353).
-  Status: Erledigt. Paket auf npm freigeben (Projektverantwortliche:r). Status: Offen.
-- DEV-Abbild brach nach 0.16.0 ab, weil die Probe die längere Antwort mit `head` kürzte (#354, Kachel 25.12.2026). Status: Im Test
-  nach dem Merge.
+  Status: Erledigt. Paket auf npm freigeben (Projektverantwortliche:r). Status: Erledigt.
+- DEV-Abbild brach nach 0.16.0 ab, weil die Probe die längere Antwort mit `head` kürzte (#354, Kachel 25.12.2026,
+  PR #355), geschlossen. Status: Erledigt.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
 
