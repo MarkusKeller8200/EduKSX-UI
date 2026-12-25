@@ -49,39 +49,40 @@ nachführen.
 - #255, #260, #287 und #289 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
 - #295 (Kachel 25.12.2026): Alle 9 Gruppen werden vor dem Release 0.16.0 abgenommen. Status: In Arbeit.
   - Gruppe 1 vorgeprüft (8 Seiten, 3 Stile, hell, dunkel, Kontrast, Handy; ohne Screenreader): abnehmen Farbschema,
-    Erscheinungsbild, Ansicht, Stil; Modulwechsel, Kopfzeile, Neue Version und Fusszeile nach #299 bis #301. Status: Im Test.
+    Erscheinungsbild, Ansicht, Stil; Modulwechsel, Kopfzeile, Neue Version und Fusszeile nach #299 bis #301. Status: Erledigt.
   - #299 bis #303 (Kachel 25.12.2026) umgesetzt, PR #298, 27 Referenzbilder neu (Pfeil im Modulwechsel, Banner und
-    Fusszeile auf dem Handy, Beispiel «Ausrichtung»), gemergt am 25.12.2026. Status: Im Test.
+    Fusszeile auf dem Handy, Beispiel «Ausrichtung»), gemergt am 25.12.2026. Status: Erledigt.
   - Gruppe 2 vorgeprüft (9 Seiten, gleiche Ansichten): abnehmen Sitemap, Seitenpanel, Reiter, Schrittanzeige, Geteilte
     Ansicht; Menü, Kontextmenü, Umschalter und Seitenweise Anzeige nach #307 bis #310 (Kachel 25.12.2026), umgesetzt; 17 neue
     Referenzbilder.
-  - PR #315 (Gruppe 2) am 25.12.2026 gemergt. Status: Im Test.
+  - PR #315 (Gruppe 2) am 25.12.2026 gemergt. Status: Erledigt.
   - Gruppe 3 vorgeprüft (16 Seiten, gleiche Ansichten), per Kachel vom 25.12.2026 abgenommen: Guideline, Themes, Breakpoints und
     Ansichten, Ebenen, Zustände und Druck stehen neu auf «Beschlossen» (`site/src/registry.ts`, ohne Reiter «Status &
     Verlauf»). BrandWordmark und EduksxIcon haben den Reiter, dort setzt Projektverantwortliche:r «Freigegeben» auf der
-    DEV-Seite. Das Designlabor bleibt «In Entwicklung». #316 und #317 umgesetzt, PR #319 am 25.12.2026 gemergt. Status: Im Test.
+    DEV-Seite. Das Designlabor bleibt «In Entwicklung». #316 und #317 umgesetzt, PR #319 am 25.12.2026 gemergt. Status: Erledigt.
   - Gruppe 4 vorgeprüft (15 Seiten, gleiche Ansichten, dazu offene Listen): abnehmen Button, Knopfgruppe, Löschen,
     Formularfelder, Eingabegruppe, Optionsfelder, Schalter, Drag & Drop; Dropdown, Auswahl mit Suche, Mehrfachauswahl,
     Datumsauswahl, Fragebogen, Schieberegler und Datei hochladen nach #320 bis #323 (Kachel 25.12.2026), umgesetzt, PR #325 am
-    25.12.2026 gemergt; 12 neue Referenzbilder. Status: Im Test.
+    25.12.2026 gemergt; 12 neue Referenzbilder. Status: Erledigt.
   - Gruppe 5 vorgeprüft (8 Seiten, dazu offene Fenster): abnehmen Tooltip, Hinweisbox, Banner, Toast, Dialog und Rückfrage,
     Ladezustände; Popover und Vorschaukarte nach #326 (Kachel 25.12.2026), umgesetzt, PR #328 am
-    25.12.2026 gemergt. Status: Im Test.
+    25.12.2026 gemergt. Status: Erledigt.
   - Gruppe 6 vorgeprüft (17 Seiten, mit den Änderungen aus PR #318): abnehmen alle ausser Badges, Fortschritt,
     bearbeitbare Tabelle und Diagramme, diese nach #329 bis #332; Testseite #333 (Kachel 25.12.2026), umgesetzt,
-    PR #334 am 25.12.2026 gemergt; 19 neue Referenzbilder. Status: Im Test.
+    PR #334 am 25.12.2026 gemergt; 19 neue Referenzbilder. Status: Erledigt.
   - Gruppe 7 vorgeprüft (10 Seiten, dazu offene Fenster und die Kopfzeile nach PR #318): abnehmen alle ausser Startseite
     (#335) und Einladungen (#337); Testseite #336. Kachel 25.12.2026, umgesetzt, PR #338 am
-    25.12.2026 gemergt; 8 neue Referenzbilder. Status: Im Test.
+    25.12.2026 gemergt; 8 neue Referenzbilder. Status: Erledigt.
   - Gruppe 8 vorgeprüft (16 Seiten, dazu offene Fenster): sechs Befunde, umgesetzt (Kachel 25.12.2026):
     orange Schrift (#339), Knopf im Kontrastmodus (#340), Ablage und Funktionendiagramm (#341), Aufgabeneingang
     (#342), Umbrüche auf dem Handy (#343), Testseite Abgleich (#344), PR #345. Ohne Referenzbilder: Der Bildvergleich
     deckt Fachbausteine und Seitenmuster nicht ab (#349, triage, 0.17.0).
-    Am 25.12.2026 gemergt. Status: Im Test.
+    Am 25.12.2026 gemergt. Status: Erledigt.
   - Gruppe 9 vorgeprüft (9 Seitenmuster, dazu Fehler, spätere Schritte und Menüs): per Kachel vom
     25.12.2026 abgenommen: Alle Seitenmuster stehen auf «Beschlossen» (`site/src/registry.ts`). Menü auf dem Handy
-    (#346), Liste mit Detail (#347) und Import auf dem Handy (#348) umgesetzt. Status: Im Test nach dem Merge.
+    (#346), Liste mit Detail (#347) und Import auf dem Handy (#348) umgesetzt, PR #350; 1 neues Referenzbild. Status: Im Test nach dem Merge.
   - «Freigeben» der Bausteine und Fachbausteine setzt Projektverantwortliche:r auf der DEV-Seite. Status: Offen.
+  - #299 bis #344 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
 - Version 0.16.0: Version-PR erst nach der Abnahme. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
