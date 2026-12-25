@@ -11,6 +11,8 @@ nachführen.
   Testseite. Fläche und Balken bleiben wählbar, die Vorgabe der Module bleibt Balken. Status: Im Test nach dem Merge.
 - Vertikalmenü als eigenes Menü nicht gewählt, sein Ansatz gilt aber eingeklappt in allen Varianten: ein Eintrag je
   Hauptmenü, Vorgabe mit Kurzwort, nur Symbole mit `collapsedText={false}` (Kachel vom 25.12.2026). Status: Im Test nach dem Merge.
+- Übernahme nach dem Release 0.17.0: Module mit Seitenleiste setzen je Hauptmenü ein eigenes `icon` und ein Kurzwort
+  `short`. Referenzbilder der Seite «Menü» neu (4 Bilder), alle anderen Seiten unverändert. Status: Offen.
 - Architektur DS31 nennt noch zwei Varianten, nachführen (EduKSX-Architektur#453). Status: Offen.
 - Nicht geprüft: Screenreader. Status: Offen.
 
