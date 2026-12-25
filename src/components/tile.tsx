@@ -26,7 +26,7 @@ export function Tile({ title, icon, children, href, action, span = 1, className 
             data-edx="startseite"
             data-slot="tile"
             className={cn(
-                'relative flex min-h-36 flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-xs',
+                'relative flex min-h-36 flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-card',
                 href && 'transition-colors hover:bg-accent/40 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring',
                 span === 2 && 'sm:col-span-2',
                 className,

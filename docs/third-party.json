@@ -156,6 +156,14 @@
       "url": "https://www.jetbrains.com/lp/mono/"
     },
     {
+      "id": "font-space-grotesk",
+      "group": "entwicklung",
+      "name": "Space Grotesk Variable (über @fontsource-variable/space-grotesk 5.3.1)",
+      "use": "Titelschrift der Stile Campus und Bühne auf der Testseite, selbst gehostet unter site/public/fonts/ (M6, #287); nicht im Paket",
+      "license": "OFL-1.1",
+      "url": "https://github.com/floriankarsten/space-grotesk"
+    },
+    {
       "id": "github-pages-actions",
       "group": "dienst",
       "name": "GitHub Pages mit actions/configure-pages, upload-pages-artifact, deploy-pages",

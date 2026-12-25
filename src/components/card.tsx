@@ -22,7 +22,7 @@ export function PageHeader({ title, description, actions, className }: { title: 
 }
 
 export function Card({ className, ...rest }: HTMLAttributes<HTMLElement>) {
-    return <section data-edx="karten" data-slot="card" className={cn('flex flex-col gap-4 rounded-xl border border-border bg-card py-5 text-card-foreground shadow-xs', className)} {...rest} />;
+    return <section data-edx="karten" data-slot="card" className={cn('flex flex-col gap-4 rounded-xl border border-border bg-card py-5 text-card-foreground shadow-card', className)} {...rest} />;
 }
 
 export function CardHeader({ title, description, action, level = 2, className }: { title: ReactNode; description?: ReactNode; action?: ReactNode; level?: 2 | 3 | 4; className?: string }) {
@@ -69,7 +69,7 @@ export type MetricProps = {
 export function Metric({ label, value, change, changeUnit = '%', changeText, higherIsBetter = true, icon, className }: MetricProps) {
     const good = change === undefined || change === 0 ? undefined : change > 0 === higherIsBetter;
     return (
-        <div data-edx="karten" data-slot="metric" className={cn('grid gap-1 rounded-xl border border-border bg-card p-4', className)}>
+        <div data-edx="karten" data-slot="metric" className={cn('grid gap-1 rounded-xl border border-border bg-card p-4 shadow-flat', className)}>
             <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
                 <span>{label}</span>
                 {icon && <span className="[&_svg]:size-4" aria-hidden="true">{icon}</span>}

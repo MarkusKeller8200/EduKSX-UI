@@ -1038,6 +1038,15 @@ Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Ko
 | Frist bis zur Löschung eines Kontos ohne Zugehörigkeit (VS7, 30 Tage ZU PRÜFEN): Text nennt darum keine Zahl | Offen |
 | Prüfung mit einem echten Screenreader | Offen |
 
+### 2.77 Modul-Symbol und Startbild (#287, DS20) – `ModuleSymbol`, `PublicHero`
+
+Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Experimenteller Einstieg `@eduksx/ui/experimental`. Status: Im Test.
+
+- `ModuleSymbol` (`name`, `size`, `set`, `title`): Symbol eines Moduls im gewählten Set. Bis das Campus-Set geladen ist
+  oder wenn es nicht geladen werden kann, steht das klare Symbol in derselben Grösse da. Ohne `title` dekorativ.
+- `PublicHero` (`eyebrow`, `title`, `highlight`, `description`, `actions`, `modules`, `level`, `stil`): Kopfbereich einer
+  öffentlichen Seite. Das Bild ist in Campus und Bühne reiner Schmuck; Inhalte stehen immer auch als Text auf der Seite.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -1258,3 +1267,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-23: 2.73 Rechteübersicht der Person (#262, EduKSX-Architektur RO29).
 - 2026-12-23: 2.74 Rollen im Modul vergeben, Ergänzung in 2.73 (#264, EduKSX-Architektur RO30).
 - 2026-12-24: 2.75 Entwicklermodus und §6.9 Kennung im HTML (#280, #281, DS39).
+- 2026-12-25: 2.77 Modul-Symbol und Startbild (#287, DS20).

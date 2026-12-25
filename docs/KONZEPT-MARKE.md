@@ -109,7 +109,7 @@ MarKusSXCH                Entwicklermarke (Dachmarke), Markus Keller
   (`Inter, Aptos, system-ui, sans-serif`): Microsoft-Schrift, nicht frei fürs Web, nur auf Geräten mit Office.
 - **Titelschrift je Stil** (M6 ergänzt 25.12.2026, #287): Die Stile Campus und Bühne dürfen für Titel **Space Grotesk**
   (SIL OFL 1.1, selbst gehostet) verwenden. Fliesstext, Bedienelemente und Wortmarke bleiben Inter; im Stil Klassisch
-  auch die Titel. Status: Offen (nichts gebaut).
+  auch die Titel. Token `font.title`, Module liefern die Schrift selbst aus. Status: Im Test.
 - **Code und IDs** (Codeblock, technische Schlüssel, Prüfsummen): **JetBrains Mono** (SIL OFL 1.1), selbst gehostet;
   Rückfall `ui-monospace, monospace` (`tokens.json` › `font.mono`, CSS `--font-mono`, Tailwind `font-mono`).
   Gewicht 400, für Hervorhebung 600.
@@ -274,6 +274,10 @@ Signatur.
 - 13.12.2026 (#208): Für die Admin-Seiten von **MarKusSX-Operation** gibt es fünf Icons im gleichen Stil als eigene
   Familie `markussx-*` in `icons/markussx/` (Rack, Stapel, Haken, Tacho, Blatt mit Lupe; freigegeben 13.12.2026). Sie
   gehören nicht zum EduKSX-Set, nicht ins Paket und nicht in `EduksxIcon`.
+
+- 25.12.2026 (#287): **Campus 2D und Campus 3D** sind als wählbare Modul-Symbole freigegeben (`icons/campus/`,
+  Baustein `ModuleSymbol`). Sie erscheinen nur in der Oberfläche und nur, wenn die Person oder der Stil Campus sie
+  wählt. App-Icons, Favicons, Logo und Bediensymbole bleiben unverändert. Status: Im Test.
 
 ### 6.1 Dateien und Baustein (BESCHLOSSEN 22.11.2026)
 
@@ -516,3 +520,4 @@ Nach dem Entscheid: M3 ändert ggf. DS4 in `KONZEPT-DESIGN.md` (EduKSX-Architekt
 - 06.12.2026: 6.1a Logo 240 × 56 auf BESCHLOSSEN gesetzt (#59 am 29.11.2026 nach Beta-Test geschlossen).
 - 25.12.2026: CI-Orange #FF8A00 auf Flächen im hellen Modus, Token `primary-mark` für dünne Markierungen (#286, ändert DS19).
 - 25.12.2026: M6 ergänzt: Space Grotesk für Titel in den Stilen Campus und Bühne (#287).
+- 25.12.2026: §3.4 und §6: Space Grotesk für Titel und Campus-Symbole umgesetzt (#287).
