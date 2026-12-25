@@ -84,8 +84,15 @@ function zusatz(e: TimetableEntry, view: TimetableView): string {
     return `${e.className} · ${e.teacher}`;
 }
 
-function zelleName(e: TimetableEntry, view: TimetableView, p: TimetablePeriod & { nr: number }, end: string) {
-    return `${e.subject}, ${WEEKDAYS_DE[e.day]} ${p.start}–${end}, ${zusatz(e, view).replace(' · ', ', ')}${e.note ? `, ${e.note}` : ''}${e.cancelled ? ', fällt aus' : ''}`;
+/** Name der Karte: zuerst der sichtbare Text in derselben Reihenfolge (WCAG 2.5.3), dann Tag und Zeit. */
+function zelleName(e: TimetableEntry, view: TimetableView, p: TimetablePeriod & { nr: number }, end: string, titel: string, konflikt: boolean) {
+    const teile = [titel, zusatz(e, view)];
+    if (e.note) teile.push(e.note);
+    if (e.cancelled) teile.push('fällt aus');
+    if (konflikt) teile.push('Konflikt');
+    if (titel !== e.subject) teile.push(e.subject);
+    teile.push(`${WEEKDAYS_DE[e.day]} ${p.start}–${end}`);
+    return teile.join(', ');
 }
 
 export function Timetable({ periods, entries, view, caption, days = 5, onEntrySelect, className }: TimetableProps) {
@@ -111,12 +118,14 @@ export function Timetable({ periods, entries, view, caption, days = 5, onEntrySe
     const karte = (e: TimetableEntry, p: TimetablePeriod & { nr: number }, kurz = false) => {
         const c = VALUE_COLOR_CLASSES[e.color ?? 'slate'] ?? VALUE_COLOR_CLASSES.slate;
         const ende = endeVon(e.period, e.span);
+        const titel = kurz && e.short ? e.short : e.subject;
+        // Leerzeichen zwischen den Zeilen: ohne sie wird der sichtbare Text zu einem Wort zusammengezogen
         const inhalt = (
             <>
-                <span className={cn('block font-semibold', e.cancelled && 'line-through')}>{kurz && e.short ? e.short : e.subject}</span>
-                <span className="block truncate text-2xs opacity-90">{zusatz(e, view)}</span>
-                {e.note && <span className="block truncate text-2xs italic">{e.note}</span>}
-                {e.cancelled && <span className="block text-2xs font-medium">fällt aus</span>}
+                <span className={cn('block font-semibold', e.cancelled && 'line-through')}>{titel}</span>{' '}
+                <span className="block truncate text-2xs opacity-90">{zusatz(e, view)}</span>{' '}
+                {e.note && <span className="block truncate text-2xs italic">{e.note}</span>}{' '}
+                {e.cancelled && <span className="block text-2xs font-medium">fällt aus</span>}{' '}
                 {imKonflikt.has(e.id) && (
                     <span className="mt-0.5 flex items-center gap-1 text-2xs font-medium">
                         <WarningSymbol className="size-3" /> Konflikt
@@ -126,7 +135,7 @@ export function Timetable({ periods, entries, view, caption, days = 5, onEntrySe
         );
         const klassen = cn('block h-full w-full min-w-0 overflow-hidden rounded-md border px-1.5 py-1 text-left text-xs', c.badge, e.cancelled && 'border-dashed opacity-80', imKonflikt.has(e.id) && 'border-2 border-warning');
         return onEntrySelect ? (
-            <button key={e.id} type="button" aria-label={zelleName(e, view, p, ende)} onClick={() => onEntrySelect(e)} className={cn(klassen, 'cursor-pointer hover:brightness-95 focus-visible:outline-2 focus-visible:outline-ring')}>
+            <button key={e.id} type="button" aria-label={zelleName(e, view, p, ende, titel, imKonflikt.has(e.id))} onClick={() => onEntrySelect(e)} className={cn(klassen, 'cursor-pointer hover:brightness-95 focus-visible:outline-2 focus-visible:outline-ring')}>
                 {inhalt}
             </button>
         ) : (
