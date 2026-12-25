@@ -9,8 +9,9 @@ nachführen.
 
 - `docker/lokal.sh` und `docker/compose.lokal.yaml` nach dem Vertrag des Blueprints (§6 «Lokal in Docker»), damit neue Stände
   auf dem Entwicklungsrechner von selbst laufen. Das Volume `eduksx-ui-daten` bleibt (`external`), der Container von vor
-  Compose wird beim ersten Lauf abgelöst; Port und «lokale Module» übernimmt das Skript von ihm. Status: Im Test nach dem Merge.
-- Nicht geprüft: `docker-lokal.ps1` und `aktualisieren.ps1` unter Windows. Status: Offen, von Hand nach dem Merge.
+  Compose wird beim ersten Lauf abgelöst; Port und «lokale Module» übernimmt das Skript von ihm. PR #369
+  gemergt, erster Build auf dem Entwicklungsrechner gelungen, Daten noch da, #367 geschlossen. Status: Erledigt.
+- Nicht geprüft: `docker-lokal.ps1` und `aktualisieren.ps1` unter Windows (#370, `triage`). Status: Offen.
 
 ## Nachtrag 25.12.2026 – Seitenleiste «Schlicht» (#362, PR #364)
 
