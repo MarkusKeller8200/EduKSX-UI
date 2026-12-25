@@ -107,6 +107,9 @@ MarKusSXCH                Entwicklermarke (Dachmarke), Markus Keller
   als Rückfall nur generische System-Stacks (`system-ui`, `ui-monospace`, `sans-serif`, `monospace`), keine
   benannten Betriebssystem- oder Office-Schriften. Darum entfällt **Aptos** aus dem CI-Vorschlag
   (`Inter, Aptos, system-ui, sans-serif`): Microsoft-Schrift, nicht frei fürs Web, nur auf Geräten mit Office.
+- **Titelschrift je Stil** (M6 ergänzt 25.12.2026, #287): Die Stile Campus und Bühne dürfen für Titel **Space Grotesk**
+  (SIL OFL 1.1, selbst gehostet) verwenden. Fliesstext, Bedienelemente und Wortmarke bleiben Inter; im Stil Klassisch
+  auch die Titel. Status: Offen (nichts gebaut).
 - **Code und IDs** (Codeblock, technische Schlüssel, Prüfsummen): **JetBrains Mono** (SIL OFL 1.1), selbst gehostet;
   Rückfall `ui-monospace, monospace` (`tokens.json` › `font.mono`, CSS `--font-mono`, Tailwind `font-mono`).
   Gewicht 400, für Hervorhebung 600.
@@ -444,7 +447,7 @@ EduKSX-Architektur #89 (A10, A12, A13, DS4 nach M3), EduKSX-Prototyp #72 (A11 na
 | M3 | Marke links oben in einer Instanz | EduKSX + Logo zusätzlich (DS4) / EduKSX oder eigenes Logo / EduKSX, MarKusSXCH oder eigenes Logo | EduKSX-Wortmarke oder eigenes Logo der Instanz (White-Label) in allen Modulen; MarKusSXCH nicht als Produktmarke, nur in der Signatur. DS4 in KONZEPT-DESIGN ist anzupassen | BESCHLOSSEN 22.11.2026 |
 | M4 | Signatur «Developed by MarKusSXCH» | abschaltbar (Vorgabe ein) / immer sichtbar | abschaltbar durch Admin der Instanz, Vorgabe eingeschaltet | BESCHLOSSEN 22.11.2026 |
 | M5 | GitHub-Vorschaubilder | CI-Farben im Blueprint / bleibt neutral | CI-Farben: `[social_preview]` mit `farbe = "#151b24"`, `akzent = "#ff8a00"` in jedem EduKSX-Repo; Vorschlag als Vorgabe im Blueprint | BESCHLOSSEN 22.11.2026 |
-| M6 | Schriften (3.4) | Aptos als Rückfall wie CI / nur freie, selbst gehostete Schriften | keine plattformabhängigen Schriften; Inter für Oberfläche, JetBrains Mono für Code und IDs, Rückfall nur generische System-Stacks; kein Aptos | BESCHLOSSEN 22.11.2026 |
+| M6 | Schriften (3.4) | Aptos als Rückfall wie CI / nur freie, selbst gehostete Schriften | keine plattformabhängigen Schriften; Inter für Oberfläche, JetBrains Mono für Code und IDs, Rückfall nur generische System-Stacks; kein Aptos; Space Grotesk nur für Titel in den Stilen Campus und Bühne (#287) | BESCHLOSSEN 22.11.2026, ergänzt 25.12.2026 |
 | M7 | Schriftgewichte (3.4) | 450/550 mit Inter Variable / 400/500/600/700 statisch | statisch 400, 500, 600, 700; keine Zwischengewichte, Inter Variable nicht Pflicht (geprüft mit der Prüfseite «Schriftgewichte» der Testseite) | BESCHLOSSEN 22.11.2026 |
 
 Nach dem Entscheid: M3 ändert ggf. DS4 in `KONZEPT-DESIGN.md` (EduKSX-Architektur); M1/M2 das Modulregister.
@@ -511,3 +514,5 @@ Nach dem Entscheid: M3 ändert ggf. DS4 in `KONZEPT-DESIGN.md` (EduKSX-Architekt
 - 10.12.2026: Icon EduKSX-Healthcare (#202), Motiv C «Schild mit Herz» von Markus gewählt (Rotes Kreuz bewusst nicht, geschützt); Bundle `healthcare`. Abnahme im Beta-Test.
 - 06.12.2026: Wortmarke gilt als Logo (WCAG 1.4.3), keine Kontrastanforderung; `data-wortmarke` (#86, Entscheid Markus).
 - 06.12.2026: 6.1a Logo 240 × 56 auf BESCHLOSSEN gesetzt (#59 am 29.11.2026 nach Beta-Test geschlossen).
+- 25.12.2026: CI-Orange #FF8A00 auf Flächen im hellen Modus, Token `primary-mark` für dünne Markierungen (#286, ändert DS19).
+- 25.12.2026: M6 ergänzt: Space Grotesk für Titel in den Stilen Campus und Bühne (#287).

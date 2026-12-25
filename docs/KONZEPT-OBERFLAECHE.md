@@ -17,7 +17,7 @@ Zwei Dinge sind getrennt:
 Es gibt nicht *ein* Layout für alles (GUI-EX, 24.11.2026): eine Befehlszeile eignet sich nicht zum Bearbeiten von
 Tabellen, eine Tabelle nicht für den Tagesüberblick auf dem Handy.
 
-**Nichtziele:** keine frei konfigurierbaren Layouts je Person; keine wählbaren Stile (Formensprache) vorerst; keine
+**Nichtziele:** keine frei konfigurierbaren Layouts je Person; keine
 zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 
 ## 2. Erscheinungsbild (DS20–DS22)
@@ -40,10 +40,11 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 - **Kein Aufblitzen:** `colorSchemeInitScript()` setzt alle Attribute vor dem ersten Zeichnen.
 - **Fenster «Erscheinungsbild»** (Baustein `AppearanceDialog`): Theme, Dichte, Ausrichtung der Seite, Animationen, Transparenz und der Knopf
   «Auf Vorgabe zurücksetzen». Alles wirkt sofort. Öffnet über einen Knopf in der Kopfzeile und über die Suche (§3.1).
-- **Keine Stile** (Formensprache wie «Glas», «Papier», «Neo-Dunkel»): eine Formensprache für alle. Bausteine verwenden
-  trotzdem nur Tokens (Flächen, Schatten, Rundung, Abstände), damit Stile später möglich bleiben. Ein späterer Stil darf
-  nie den Farbschema-Schalter sperren («immer dunkel»), nie die Schrift ändern (Inter, M6) und muss die Kontrastprüfung
-  bestehen.
+- **Stil** (Formensprache neben dem Theme, Entscheid 25.12.2026, ändert DS20): Start mit **Klassisch** (heute),
+  **Campus** und **Bühne**; später Clay und Glas; Papier ist nicht vorgesehen. Status: Offen, nichts gebaut. Technik,
+  Modul-Symbole und Vorgabe sind in #287 vorgeschlagen und brauchen eine eigene Freigabe. Bausteine verwenden nur Tokens
+  (Flächen, Schatten, Rundung, Abstände). Ein Stil darf nie den Farbschema-Schalter sperren («immer dunkel»), die Schrift
+  nur bei Titeln ändern (M6) und muss die Kontrastprüfung bestehen.
 - **Kein Grün und kein Rot als Hauptfarbe:** verwechselbar mit Erfolg und Fehler.
 
 ### 2.2 Dichte (DS21)
