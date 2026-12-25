@@ -808,7 +808,7 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
         <SidebarContext.Provider value={ctx}>
             <div data-edx="menue" data-slot="sidebar-layout" data-mode={sheet ? 'sheet' : collapsed ? 'icons' : 'docked'} className={cn('flex min-h-0 w-full', className)}>
                 {!sheet && (
-                    <aside data-edx="menue" data-slot="sidebar" aria-label="Seitenleiste" style={{ width: breitePx, height, top }} className="sticky top-0 flex shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
+                    <aside data-edx="menue" data-slot="sidebar" data-print="hide" aria-label="Seitenleiste" style={{ width: breitePx, height, top }} className="sticky top-0 flex shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
                         {inhalt}
                         {!collapsed && <Splitter breite={breite} onChange={breiteSetzen} />}
                     </aside>
@@ -820,7 +820,7 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
                 )}
                 <div className="flex min-w-0 flex-1 flex-col">
                     {/* Breadcrumbs bleiben immer stehen (§2.17): die Leiste klebt unter der Kopfzeile, scrollt nie mit. */}
-                    <div data-edx="menue" data-slot="sidebar-topbar" role="region" aria-label="Kopfleiste" style={{ top }} className="sticky z-(--layer-raised) flex items-center gap-2 border-b border-border bg-background px-2 py-1.5 print:static">
+                    <div data-edx="menue" data-slot="sidebar-topbar" data-print="hide" role="region" aria-label="Kopfleiste" style={{ top }} className="sticky z-(--layer-raised) flex items-center gap-2 border-b border-border bg-background px-2 py-1.5">
                         <SidebarTrigger />
                         <div className="min-w-0 flex-1">{topbar}</div>
                     </div>

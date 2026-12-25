@@ -67,7 +67,7 @@ function server() {
 
 const RUHIG = `
     *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
-    header[data-print="hide"], aside[data-print="hide"], nav[data-print="hide"], footer[data-print="hide"] { display: none !important; }
+    header[data-print="hide"], nav[data-print="hide"], footer[data-print="hide"] { display: none !important; }
     [data-slot="testseite-kopf"], .testseite-fuss { display: none !important; }
     [data-slot="testseite-rahmen"] > [data-slot="sidebar-layout"] > [data-slot="sidebar"] { display: none !important; }
 `;

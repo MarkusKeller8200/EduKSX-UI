@@ -44,6 +44,15 @@ beforeEach(() => window.localStorage.clear());
 afterEach(() => window.localStorage.clear());
 
 describe('Seitenleiste (#174)', () => {
+    it('Druck (#362): Seitenleiste und Pfad-Leiste erscheinen nicht auf dem Papier', () => {
+        const { container } = render(
+            <SidebarLayout forceMode="desk" nav={<SideNav groups={GRUPPEN} />}>
+                Inhalt
+            </SidebarLayout>,
+        );
+        for (const teil of ['sidebar', 'sidebar-topbar']) expect(container.querySelector(`[data-slot="${teil}"]`)).toHaveAttribute('data-print', 'hide');
+    });
+
     it('Variante Schlicht (#362): Untergruppen als Zwischentitel, Hauptmenüs klappen, keine Farbe je Gruppe', async () => {
         const user = userEvent.setup();
         const { container } = render(<SideNav groups={GRUPPEN} current="b2a" variant="schlicht" />);

@@ -140,7 +140,8 @@ const SPRACHEN = [
 const VARIANTEN: Record<SideNavVariant, string> = { schlicht: 'Schlicht', flaeche: 'Fläche', balken: 'Balken' };
 
 function Leiste({ variant }: { variant: SideNavVariant }) {
-    return <SideNav groups={LEISTE} current="u-plan" variant={variant} label={`Hauptmenü, Variante ${VARIANTEN[variant]}`} />;
+    // Eigenständig: folgt nicht der Seitenleiste der Testseite (eingeklappt), Fläche wie ausserhalb von `SidebarLayout`
+    return <SideNav groups={LEISTE} current="u-plan" variant={variant} iconOnly={false} className="rounded-lg bg-sidebar p-2" label={`Hauptmenü, Variante ${VARIANTEN[variant]}`} />;
 }
 
 function Rahmen({ variant, modus, melden }: { variant: SideNavVariant; modus: 'desk' | 'mobile'; melden: (t: string) => void }) {
@@ -246,7 +247,7 @@ export function MenueSeite() {
                         <NavMenu groups={MENUE} current="konten" />
                     </Example>
                     <Sheet open={menueOffen} onOpenChange={setMenueOffen} side="left" size="sm" title="Menü">
-                        <SideNav groups={MENUE} current="begriffe-neu" label="Hauptmenü im Seitenpanel" className="bg-transparent p-0" />
+                        <SideNav groups={MENUE} current="begriffe-neu" iconOnly={false} label="Hauptmenü im Seitenpanel" className="bg-transparent p-0" />
                     </Sheet>
                 </div>
             }
@@ -313,7 +314,7 @@ export function SeitenpanelSeite() {
                         }
                     >
                         {seite === 'left' ? (
-                            <SideNav groups={MENUE} current="start" className="bg-transparent p-0" />
+                            <SideNav groups={MENUE} current="start" iconOnly={false} className="bg-transparent p-0" />
                         ) : seite === 'bottom' ? (
                             <div className="grid gap-2">
                                 {['Teilen', 'Kopieren', 'Archivieren'].map((a) => (

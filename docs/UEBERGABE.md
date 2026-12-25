@@ -9,7 +9,8 @@ nachführen.
 
 - Auftrag vom 25.12.2026 (Kachel, anhand von Bildern): `SideNav` mit `variant="schlicht"` ersetzt die Menüliste der
   Testseite. Fläche und Balken bleiben wählbar, die Vorgabe der Module bleibt Balken. Status: Im Test nach dem Merge.
-- Architektur DS31 nennt noch zwei Varianten, nachführen (Issue im Architektur-Repository). Status: Offen.
+- Vertikalmenü (schmale Leiste mit Symbol und Kurzwort) als Entwurf gezeigt, nicht gewählt. Status: Erledigt.
+- Architektur DS31 nennt noch zwei Varianten, nachführen (EduKSX-Architektur#453). Status: Offen.
 - Nicht geprüft: Screenreader. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Version 0.17.0
