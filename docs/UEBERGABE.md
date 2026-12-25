@@ -56,7 +56,10 @@ nachführen.
     Datumsauswahl, Fragebogen, Schieberegler und Datei hochladen nach #320 bis #323 (Kachel 25.12.2026), umgesetzt, PR #325 am
     25.12.2026 gemergt; 12 neue Referenzbilder. Status: Im Test.
   - Gruppe 5 vorgeprüft (8 Seiten, dazu offene Fenster): abnehmen Tooltip, Hinweisbox, Banner, Toast, Dialog und Rückfrage,
-    Ladezustände; Popover und Vorschaukarte nach #326 (Kachel 25.12.2026), umgesetzt.
+    Ladezustände; Popover und Vorschaukarte nach #326 (Kachel 25.12.2026), umgesetzt, PR #328 am
+    25.12.2026 gemergt. Status: Im Test.
+  - Gruppe 6 vorgeprüft (17 Seiten, mit den Änderungen aus PR #318): abnehmen alle ausser Badges, Fortschritt,
+    bearbeitbare Tabelle und Diagramme, diese nach #329 bis #332; Testseite #333 (Kachel 25.12.2026), umgesetzt.
     Status: Im Test nach dem Merge.
   - «Freigeben» setzt Projektverantwortliche:r auf der DEV-Seite; Gruppe 9 (Seitenmuster) hat dort noch keinen
     Reiter «Status & Verlauf». Status: Offen.

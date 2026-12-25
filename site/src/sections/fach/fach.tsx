@@ -11,6 +11,7 @@ import { LawViewer, LegalRef, type LawSection } from '../../../../src/components
 import { Markdown } from '../../../../src/components/markdown';
 import { MoreMenu } from '../../../../src/components/menu';
 import { ResponsibilityMatrix } from '../../../../src/components/responsibility-matrix';
+import { Slider } from '../../../../src/components/slider';
 import { SyncStatus, InstallAppButton, type SyncState } from '../../../../src/components/sync-status';
 import { Tabs } from '../../../../src/components/tabs';
 import { TargetActual } from '../../../../src/components/target-actual';
@@ -492,10 +493,7 @@ export function KurzbezeichnungSeite() {
         <BausteinSeite
             beispiele={
                 <Example label="Breite ändern" className="space-y-3">
-                    <label className="grid max-w-sm gap-1 text-sm">
-                        <span>Breite der Spalte: {breite} px</span>
-                        <input type="range" min={24} max={240} value={breite} onChange={(e) => setBreite(Number(e.target.value))} />
-                    </label>
+                    <Slider label="Breite der Spalte" unit="px" min={24} max={240} value={breite} onValueChange={setBreite} className="max-w-sm" />
                     <div className="grid gap-1 text-sm">
                         {[
                             ['Schulleitung', 'SL'],
