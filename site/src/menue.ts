@@ -28,7 +28,7 @@ export const MENUE: MenueGruppe[] = [
         unter: [
             { titel: 'Kopf und Fuss', seiten: ['app-header', 'app-footer', 'module-switcher', 'neue-version'] },
             { titel: 'Einstellungen', seiten: ['farbschema', 'ansicht', 'erscheinungsbild'] },
-            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung', 'rechteuebersicht', 'rollenvergabe', 'zugehoerigkeiten', 'antraege', 'ueberpruefung'] },
+            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung', 'rechteuebersicht', 'rollenvergabe', 'zugehoerigkeiten', 'rollenzuordnung', 'antraege', 'ueberpruefung'] },
         ],
     },
     {

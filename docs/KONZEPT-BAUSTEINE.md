@@ -976,11 +976,11 @@ heute bereitsteht. Stand 25.12.2026.
 | --- | --- | --- | --- |
 | Rollen je Person: vergeben, entziehen, aussetzen | VS8 | `RoleAssignments` (§2.74, experimentell). Texte gehen vom Modul aus («Weiter zu Ident») und lassen sich über `labels` ersetzen | Erledigt |
 | Eigene Rollen und Rechte der Person | VS15 | `RightsOverview` (§2.73, experimentell) | Erledigt |
-| Stand einer Freigabe mit zweiter Person | VS8 | `AccessRequests` (Etappe 2, freigegeben 25.12.2026, experimentell); `ApprovalFlow` zeigt weiterhin nur Stufen | Im Test |
-| Überprüfung der Zuweisungen (bestätigen, nicht bestätigen, Frist) | VS9 | `AccessReview` (Etappe 2, freigegeben 25.12.2026, experimentell). Die Sichtung nach VM13 ist nicht enthalten | Im Test |
-| Rollen und Zuordnung (welche Rolle woraus folgt) | VS2 | fehlt; `ResponsibilityMatrix` ist ein Funktionendiagramm, keine Rollenverwaltung | Offen |
-| Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | `Memberships` (Etappe 1, freigegeben 24.12.2026, experimentell) | Im Test |
-| Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | `Memberships`, Teil «Personen der Schule», ohne Export | Im Test |
+| Stand einer Freigabe mit zweiter Person | VS8 | `AccessRequests` (Etappe 2, freigegeben 25.12.2026, experimentell); `ApprovalFlow` zeigt weiterhin nur Stufen | Erledigt |
+| Überprüfung der Zuweisungen (bestätigen, nicht bestätigen, Frist) | VS9 | `AccessReview` (Etappe 2, freigegeben 25.12.2026, experimentell). Die Sichtung nach VM13 ist nicht enthalten | Erledigt |
+| Rollen und Zuordnung (welche Rolle woraus folgt) | VS2 | `RoleMapping` (Etappe 3, freigegeben 25.12.2026, experimentell); `ResponsibilityMatrix` bleibt ein Funktionendiagramm, keine Rollenverwaltung | Im Test |
+| Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | `Memberships` (Etappe 1, freigegeben 24.12.2026, experimentell) | Erledigt |
+| Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | `Memberships`, Teil «Personen der Schule», ohne Export | Erledigt |
 | Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | fehlt | Offen |
 
 Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Konzept eine eigene Freigabe.
@@ -998,7 +998,8 @@ Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Ko
 
 `AccessRequests` (Kennung `EDX-UI:antraege`), Anträge mit zweiter Person (VS8, KONZEPT-ROLLEN VM5, VM10, HI4):
 
-- **Arten:** Rolle geben, Rolle «Admin» in der Schule, längere oder wiederholte Aussetzung.
+- **Arten:** Rolle geben, Rolle «Admin» in der Schule, längere oder wiederholte Aussetzung, weitreichende Zuordnung
+  einer Funktion (`mapping`, ohne Person und ohne Zeitraum).
 - **Nie selbst:** Wer den Antrag gestellt hat, kann ihn nur zurückziehen; wen er betrifft, hat keinen Knopf, auch wenn
   die Daten einen Schritt nennen. Ohne zweite Person (`second_person_available`) bleibt der Antrag offen, mit Hinweis.
 - **Wartefrist** (`approve_from`): Das Datum steht da, wo sonst «Bestätigen» ist.
@@ -1015,6 +1016,20 @@ Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Ko
 - **Fristen** stehen in den Daten (`due_at`, `blocked_from`, `extends_to`). Nicht Bestätigtes sperrt Ident nach der
   Frist, nie wird still verlängert. Für ein sofortiges Ende verweist der Text auf das Entziehen.
 - **Eigene Zuweisungen** überprüft eine andere Person. Die Auswahl gilt nur für die gezeigten Personen.
+
+`RoleMapping` (Kennung `EDX-UI:rollenzuordnung`), Rollen und Zuordnung (VS2, KONZEPT-ROLLEN GR2, GR3, GR6–GR8, FS4, EA1):
+
+- **Darstellung wählt das Modul** (`variant`, Entscheid 25.12.2026): `detailed` (Vorgabe) zeigt Rechte und Folgen gleich.
+  `compact` zeigt eine Zeile je Funktion, alle Einzelheiten zugeklappt, auch bei neuen Rechten; das Abzeichen «neue
+  Rechte» weist darauf hin. Regeln, Auswahl und Dialog sind in beiden gleich.
+- **Je Funktion** «Zuordnen» oder «Weglassen». Vorschläge und neue Rechte sind nie vorgewählt, es gibt kein «Alle
+  zuordnen».
+- **Vor der Freigabe** nennt der Dialog zuerst, was wegfällt, dann die Zuordnungen mit ihren Rechten, die Aufgabe und die
+  Angaben an das Modul. Pflicht ist die Bestätigung, dass die Mitarbeitenden informiert sind; bei Zugangsrollen auch, dass
+  Lernende die Funktion nicht haben.
+- **Ohne Datenschutzhinweis** (`notice_ready`) lässt sich nur weglassen.
+- **Weitreichendes** (`needs_approval`) wird ein Antrag und erscheint in `AccessRequests`.
+- **Speichern je Modul:** Es gelten alle Entscheide oder keiner; bei einer Ablehnung bleibt die Auswahl.
 
 | Offener Punkt | Status |
 | --- | --- |

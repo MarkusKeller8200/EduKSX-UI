@@ -9,6 +9,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Rollen und Zuordnung (#255, KONZEPT-BAUSTEINE §2.76):** Baustein `RoleMapping` in `@eduksx/ui/experimental` für das
+  Portal von EduKSX-Ident: je Modul festlegen, welche Funktion an der Schule welche Rolle ergibt. Das Modul wählt die
+  Darstellung mit `variant`: `detailed` (Vorgabe) oder `compact`. `EDX-UI:rollenzuordnung`
+- **Anträge (#255):** `AccessRequests` kennt die Art `mapping` für weitreichende Zuordnungen. `EDX-UI:antraege`
+
 ## [0.15.0] – 2026-12-25
 
 **In Kürze:** Das Orange ist näher am CI, und Kopfzeile, Fusszeile, Tabelle und Diagramme können mehr. Ein

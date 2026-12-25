@@ -5,6 +5,15 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 25.12.2026 – Version 0.16.0, Ident Etappe 3
+
+- Version 0.15.0 veröffentlicht am 25.12.2026 (PR #291), auf npm öffentlich. Status: Erledigt.
+- #255 Etappe 3 (Entscheid 25.12.2026): `RoleMapping` mit zwei Darstellungen, ausführlich und kompakt mit zugeklappten
+  Einzelheiten; das Modul wählt (`variant`). Weitreichende Zuordnungen in `AccessRequests`.
+  PR #292. Nicht geprüft: Screenreader, Einbau in EduKSX-Ident. Status: Im Test nach dem Merge.
+- Danach offen in 0.16.0: Einladungen (#255), «Stil» (#287), Bildvergleich (#289), je mit eigener Freigabe; dazu #260.
+  Status: Offen.
+
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
 
 - Auf Anweisung vom 25.12.2026 abgehakt, 0.15.0 zugeordnet und geschlossen: #231, #236, #266, #267, #268, #271, #273 bis
@@ -12,9 +21,8 @@ nachführen.
 - Version 0.14.0 ist seit 25.12.2026 auf npm öffentlich. Status: Erledigt.
 - #255 Etappe 2 (Kachel 25.12.2026): `AccessRequests` und `AccessReview`, KONZEPT-BAUSTEINE §2.76. Status: Erledigt
   (PR #285). Danach offen: Rollenzuordnung und Einladungen, je mit eigener Freigabe. Status: Offen.
-- 0.15.0 enthält nur noch #286 und #254 (Kachel 25.12.2026); der Rest von #255 und #260 sind in 0.16.0. Pull
-  Request «Version 0.15.0» vorbereitet; veröffentlicht wird, wenn #286 und #254 abgehakt sind und der Merge freigegeben
-  ist. Danach die Version auf npmjs.com freigeben («Staged Packages»). Status: In Arbeit.
+- 0.15.0 enthält nur noch #286 und #254 (Kachel 25.12.2026); der Rest von #255 und #260 sind in 0.16.0. Beide
+  sind abgehakt und geschlossen, die Version ist veröffentlicht. Status: Erledigt.
 - #289 (triage, 0.16.0): Der Bildvergleich übersieht kleinere Farbänderungen, die Referenzbilder zeigen noch das alte
   Orange. Status: Offen.
 - Entscheid 25.12.2026 (Kachel): Theme «EduKSX - Orange» hell mit CI-Orange #FF8A00 auf Flächen; #D97400 nur noch für

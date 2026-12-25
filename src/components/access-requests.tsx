@@ -20,8 +20,11 @@ import { ClockSymbol } from './symbols';
  * - Kein Export, kein Speichern im Browser. Meldungen nennen den Ausweg, nie den technischen Grund.
  */
 
-/** Rolle vergeben, Rolle «Admin» in der Organisation, längere oder wiederholte Aussetzung */
-export type AccessRequestKind = 'assign' | 'admin' | 'suspend';
+/**
+ * Rolle vergeben, Rolle «Admin» in der Organisation, längere oder wiederholte Aussetzung, Zuordnung einer Funktion zu
+ * einer Rolle im Modul (`RoleMapping`); bei `mapping` steht in `person` die Funktion statt einer Person
+ */
+export type AccessRequestKind = 'assign' | 'admin' | 'suspend' | 'mapping';
 export type AccessRequestAction = 'approve' | 'reject' | 'withdraw';
 export type AccessRequestProblem = 'not_possible' | 'same_person' | 'changed' | 'unavailable';
 export type AccessRequestResult = 'approved' | 'rejected' | 'withdrawn' | 'cancelled' | AccessRequestProblem;
@@ -79,6 +82,8 @@ export const ACCESS_REQUESTS_LABELS = {
     kindAssign: 'Rolle geben',
     kindAdmin: 'Rolle in der Schule',
     kindSuspend: 'Rolle aussetzen',
+    kindMapping: 'Rolle im Modul',
+    functionRole: 'Funktion an der Schule',
     admin: 'Admin',
     adminDescription: 'Verwaltet Zugehörigkeiten und Rollen der Schule.',
     unknownRole: 'Rolle ohne Bezeichnung',
@@ -94,6 +99,8 @@ export const ACCESS_REQUESTS_LABELS = {
     ownAccount: 'eigenes Konto',
     ownRequestHint: 'Den eigenen Antrag bestätigt eine andere Person.',
     ownAccountHint: 'Über Rollen für das eigene Konto entscheidet eine andere Person.',
+    ownMappingHint: 'Wer die Funktion selbst hat, kann die Zuordnung nicht bestätigen.',
+    rejectMapping: 'Es ändert sich nichts. Die Zuordnung bleibt ohne Wirkung.',
     waiting: 'Bestätigen möglich ab',
     approve: 'Bestätigen',
     reject: 'Ablehnen',
@@ -103,6 +110,7 @@ export const ACCESS_REQUESTS_LABELS = {
     rejectTitle: 'Antrag ablehnen?',
     withdrawTitle: 'Antrag zurückziehen?',
     approveAssign: 'Die Rolle gilt danach für diese Person.',
+    approveMapping: 'Alle Personen mit dieser Funktion erhalten danach die Rolle im Modul.',
     approveSuspend: 'Die Rolle gibt der Person im genannten Zeitraum keine Rechte.',
     rejectText: 'Es ändert sich nichts. Die Person erfährt, dass der Antrag abgelehnt ist, ohne Begründung.',
     withdrawText: 'Es ändert sich nichts. Ein neuer Antrag ist jederzeit möglich.',
@@ -183,7 +191,7 @@ function offered(r: AccessRequest): AccessRequestAction[] {
     return (['approve', 'reject', 'withdraw'] as const).filter((a) => r.actions.includes(a) && (a === 'withdraw' ? r.requested_self : !r.requested_self && !r.person_self));
 }
 
-const kindText = (r: AccessRequest, t: AccessRequestsLabels) => ({ assign: t.kindAssign, admin: t.kindAdmin, suspend: t.kindSuspend })[r.kind] ?? t.role;
+const kindText = (r: AccessRequest, t: AccessRequestsLabels) => ({ assign: t.kindAssign, admin: t.kindAdmin, suspend: t.kindSuspend, mapping: t.kindMapping })[r.kind] ?? t.role;
 const roleName = (r: AccessRequest, t: AccessRequestsLabels) => r.role ?? (r.kind === 'admin' ? t.admin : t.unknownRole);
 
 /** Formular eines Schritts; wird mit jedem Öffnen neu angelegt, darum bleibt kein Haken stehen. */
@@ -204,7 +212,7 @@ function StepForm({ step, t, formId, onSubmit }: { step: Step; t: AccessRequests
     return (
         <form id={formId} noValidate onSubmit={submit} className="grid gap-4 text-sm">
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-                <dt className="text-muted-foreground">{t.person}</dt>
+                <dt className="text-muted-foreground">{entry.kind === 'mapping' ? t.functionRole : t.person}</dt>
                 <dd className="min-w-0 break-words font-medium" translate="no">
                     {entry.person}
                 </dd>
@@ -216,14 +224,18 @@ function StepForm({ step, t, formId, onSubmit }: { step: Step; t: AccessRequests
                         <dd className="min-w-0 break-words">{entry.scope}</dd>
                     </>
                 )}
-                <dt className="text-muted-foreground">{t.period}</dt>
-                <dd>{validity(entry.valid_from, entry.valid_until)}</dd>
+                {entry.kind !== 'mapping' && (
+                    <>
+                        <dt className="text-muted-foreground">{t.period}</dt>
+                        <dd>{validity(entry.valid_from, entry.valid_until)}</dd>
+                    </>
+                )}
                 <dt className="text-muted-foreground">{t.requestedBy}</dt>
                 <dd className="min-w-0 break-words" translate="no">
                     {entry.requested_by}
                 </dd>
             </dl>
-            <p>{action === 'approve' ? (entry.kind === 'suspend' ? t.approveSuspend : t.approveAssign) : action === 'reject' ? t.rejectText : t.withdrawText}</p>
+            <p>{action === 'approve' ? { suspend: t.approveSuspend, mapping: t.approveMapping, assign: t.approveAssign, admin: t.approveAssign }[entry.kind] : action === 'reject' ? (entry.kind === 'mapping' ? t.rejectMapping : t.rejectText) : t.withdrawText}</p>
             {asks && (
                 <div className="grid gap-3 rounded-lg border border-border p-3">
                     {entry.holders!.length > 0 ? (
@@ -274,7 +286,7 @@ export function AccessRequests({ data, loadProblem, onRetry, onAction, result, o
                     <HRequest className="min-w-0 break-words font-semibold" translate="no">
                         {r.person}
                     </HRequest>
-                    {r.person_self && <Badge variant="outline">{t.ownAccount}</Badge>}
+                    {r.person_self && r.kind !== 'mapping' && <Badge variant="outline">{t.ownAccount}</Badge>}
                     {r.requested_self && <Badge variant="outline">{t.ownRequest}</Badge>}
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -293,7 +305,7 @@ export function AccessRequests({ data, loadProblem, onRetry, onAction, result, o
                 </p>
                 {(r.description ?? (r.kind === 'admin' ? t.adminDescription : null)) && <p className="text-muted-foreground">{r.description ?? t.adminDescription}</p>}
             </div>
-            {(r.person_self || r.requested_self) && <p className="text-muted-foreground">{r.person_self ? t.ownAccountHint : t.ownRequestHint}</p>}
+            {(r.person_self || r.requested_self) && <p className="text-muted-foreground">{r.person_self ? (r.kind === 'mapping' ? t.ownMappingHint : t.ownAccountHint) : t.ownRequestHint}</p>}
             {day(r.approve_from) && (
                 <p className="flex items-center gap-1.5">
                     <ClockSymbol /> {t.waiting} {day(r.approve_from)}
@@ -302,7 +314,7 @@ export function AccessRequests({ data, loadProblem, onRetry, onAction, result, o
             <Facts
                 items={[
                     ...(r.scope ? [[t.scope, r.scope] as [string, ReactNode]] : []),
-                    [t.period, validity(r.valid_from, r.valid_until)],
+                    ...(r.kind === 'mapping' ? [] : [[t.period, validity(r.valid_from, r.valid_until)] as [string, ReactNode]]),
                     [t.requestedBy, `${r.requested_by}, ${t.requestedOn} ${day(r.requested_at) ?? t.unknown}`],
                     ...(day(r.expires_at) ? [[t.expires, day(r.expires_at)] as [string, ReactNode]] : []),
                 ]}

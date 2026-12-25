@@ -17,6 +17,7 @@ const DATEN: AccessRequestsData = {
         antrag({ id: 'a1', person: 'Person Muster C', role: 'Schulverwaltung', description: 'Bearbeitet Personalien der Lernenden.', scope: 'Schulhaus Muster', valid_from: '2027-01-05', valid_until: '2027-07-31' }),
         antrag({ id: 'a2', person: 'Person Muster D', role: 'Datenschutz', description: 'Liest das Sicherheitsprotokoll und setzt einen Halt.', valid_until: '2027-07-31', holders: ['Person Muster E', 'Person Muster F'] }),
         antrag({ id: 'a3', person: 'Person Muster G', kind: 'admin', approve_from: '2026-12-29', actions: ['reject'] }),
+        antrag({ id: 'a5', person: 'Fachbereich Lernende', kind: 'mapping', role: 'EduKSX-Registry: Personalien bearbeiten', description: 'Personalien lesen und ändern.' }),
         antrag({ id: 'a4', person: 'Person Muster H', kind: 'suspend', role: 'Redaktion', valid_from: '2027-01-05', valid_until: '2027-04-30', requested_by: 'Person Muster A', requested_self: true, actions: ['withdraw'] }),
     ],
 };
