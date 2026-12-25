@@ -7,11 +7,20 @@ import { Sheet } from './sheet';
 import type { SitemapLinkComponent } from './sitemap';
 import { MenuSymbol } from './symbols';
 
+/** Schliesst das Menü auf dem Handy; mit `danach` läuft ein Schritt nach dem Schliessen, z. B. die Suche öffnen. */
+export type CloseMobileMenu = (danach?: () => void) => void;
+/** Inhalt im Menü auf dem Handy; als Funktion bekommt er `close` für Knöpfe wie «Suchen» */
+export type MobileMenuContent = ReactNode | ((close: CloseMobileMenu) => ReactNode);
+
 export type AppHeaderProps = {
     /** Produktzusatz der Wortmarke, z. B. «Glossary». */
     product?: string;
     brand?: BrandKey;
     homeUrl?: string;
+    /** Symbol der Anwendung vor dem Schriftzug, auch im Menü auf dem Handy, z. B. `<EduksxIcon name="glossary" />` */
+    icon?: ReactNode;
+    /** Bereich neben dem Schriftzug, z. B. «Administration»; auf dem Handy ausgeblendet */
+    area?: string;
     /** Logo der Organisation (zusätzlich zur Wortmarke, KONZEPT-DESIGN 5). */
     organizationLogo?: { src: string; alt: string };
     modules?: ModuleLink[];
@@ -21,7 +30,10 @@ export type AppHeaderProps = {
     /** Bleibt beim Scrollen oben stehen und setzt ihre Höhe als `--kopf-hoehe` am Dokument, damit Leisten darunter kleben */
     sticky?: boolean;
     /** Inhalt des Menüs auf dem Handy (Navigation, Farbschema, Bereichswechsel); der Knopf dazu steht links. Ein Klick auf einen Link schliesst es. */
-    mobileMenu?: ReactNode;
+    mobileMenu?: MobileMenuContent;
+    /** Fester Bereich am unteren Rand des Menüs, z. B. Farbschema und Kontrast; die Einträge scrollen darüber */
+    mobileMenuFooter?: MobileMenuContent;
+    /** Name des Menüs für Bildschirmleser und Knopf */
     mobileMenuTitle?: string;
     /** Auf dem Handy rechts in derselben Zeile, nur Symbole: Hilfe, Person, An- und Abmelden */
     mobileActions?: ReactNode;
@@ -41,12 +53,15 @@ export function AppHeader({
     product,
     brand = 'education',
     homeUrl = '/',
+    icon,
+    area,
     organizationLogo,
     modules = [],
     currentModule,
     children,
     sticky = false,
     mobileMenu,
+    mobileMenuFooter,
     mobileMenuTitle = 'Menü',
     mobileActions,
     secondRow,
@@ -74,8 +89,31 @@ export function AppHeader({
     }, [sticky]);
 
     const inhalt = cn('flex w-full items-center px-4', alignClassName, widthClassName);
-    const marke = <BrandWordmark brand={brand} suffix={product} className="text-lg" />;
-    const markeKlassen = 'flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-ring';
+    /** `eng`: in der Kopfzeile unter 360 px weglassen, damit der Schriftzug neben den Symbolen Platz hat */
+    const symbol = (eng: boolean) => icon !== undefined && (
+        <span data-edx="app-header" data-slot="app-header-icon" aria-hidden="true" className={cn('flex shrink-0 [&>*]:size-6', eng && 'max-[359px]:hidden')}>
+            {icon}
+        </span>
+    );
+    const schriftzug = <BrandWordmark brand={brand} suffix={product} className="text-lg" />;
+    const marke = (
+        <>
+            {symbol(handy)}
+            {schriftzug}{' '}
+            {area && (
+                <span data-edx="app-header" data-slot="app-header-area" className="ml-1 hidden text-sm font-normal text-muted-foreground desk:inline">
+                    {area}
+                </span>
+            )}
+        </>
+    );
+    const schliessen: CloseMobileMenu = (danach) => {
+        setOffen(false);
+        // erst nach dem Schliessen, sonst holt das Menü den Fokus zurück
+        if (typeof danach === 'function') window.setTimeout(danach);
+    };
+    const imMenue = (x: MobileMenuContent) => (typeof x === 'function' ? x(schliessen) : x);
+    const markeKlassen = 'flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-ring';
     const beiLink = (e: MouseEvent) => {
         if (e.target instanceof Element && e.target.closest('a')) setOffen(false);
     };
@@ -112,9 +150,25 @@ export function AppHeader({
                 )}
             </header>
             {mobileMenu !== undefined && (
-                <Sheet open={offen} onOpenChange={setOffen} side="left" size="sm" title={mobileMenuTitle}>
+                <Sheet
+                    open={offen}
+                    onOpenChange={setOffen}
+                    side="left"
+                    variant="menu"
+                    closeLabel={`${mobileMenuTitle} schliessen`}
+                    title={
+                        <>
+                            <span className="sr-only">{mobileMenuTitle}</span>
+                            <span aria-hidden="true" className="flex min-w-0 items-center gap-2">
+                                {symbol(false)}
+                                {schriftzug}
+                            </span>
+                        </>
+                    }
+                    footer={mobileMenuFooter === undefined ? undefined : imMenue(mobileMenuFooter)}
+                >
                     <div className="grid gap-6" onClick={beiLink}>
-                        {mobileMenu}
+                        {imMenue(mobileMenu)}
                         {modules.length > 0 && (
                             <nav aria-label="Module" className="grid gap-1">
                                 <p className="text-xs font-medium text-muted-foreground">Module</p>

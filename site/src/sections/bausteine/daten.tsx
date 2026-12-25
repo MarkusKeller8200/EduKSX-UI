@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
+import { Pencil } from 'lucide-react';
 import { Accordion } from '../../../../src/components/accordion';
 import { Avatar, AvatarGroup, Badge, CountBadge, ValueBadge } from '../../../../src/components/badge';
-import { Button } from '../../../../src/components/button';
+import { Button, IconButton } from '../../../../src/components/button';
 import { Card, CardContent, CardFooter, CardHeader, EmptyState, Metric, PageHeader } from '../../../../src/components/card';
 import { BarChart, DonutChart, LineChart } from '../../../../src/components/charts';
 import { CodeBlock } from '../../../../src/components/code-block';
-import { DataTable, type DataColumn, type DataRow } from '../../../../src/components/data-table';
+import { DataTable, type DataColumn, type DataRow, type DataTableLayout, type SortRule } from '../../../../src/components/data-table';
 import { Item, ItemList } from '../../../../src/components/item';
 import { MeterBar, Progress } from '../../../../src/components/progress';
 import { ScrollArea } from '../../../../src/components/scroll-area';
@@ -79,6 +80,83 @@ const GERAETE_SPALTEN: DataColumn<Geraet>[] = [
     },
 ];
 
+type Konto = DataRow & { name: string; mail: string; organisation: string; rolle: string; status: string; anmeldung: string; angelegt: string };
+
+const KONTO_ROLLEN = ['Redaktion', 'Admin', 'Leserecht'];
+const KONTEN: Konto[] = PERSONEN.concat(PERSONEN).map((p, i) => ({
+    id: `k${i}`,
+    name: `${p.vorname} ${p.name}`,
+    mail: `konto${i + 1}@schule.example`,
+    organisation: ['Schule Nord', 'Schule Süd', 'Verwaltung'][i % 3]!,
+    rolle: KONTO_ROLLEN[i % 3]!,
+    status: i % 7 === 3 ? 'gesperrt' : 'aktiv',
+    anmeldung: `${String((i % 27) + 1).padStart(2, '0')}.11.2026`,
+    angelegt: `${String((i % 27) + 1).padStart(2, '0')}.08.2025`,
+}));
+
+/** «TT.MM.JJJJ» sortierbar */
+const datumswert = (d: string) => Number(d.split('.').reverse().join(''));
+
+const KONTO_SPALTEN: DataColumn<Konto>[] = [
+    { key: 'name', label: 'Name', pin: 'left', width: 180 },
+    { key: 'mail', label: 'E-Mail', width: 220 },
+    { key: 'organisation', label: 'Organisation', width: 150 },
+    { key: 'rolle', label: 'Rolle', type: 'select', options: KONTO_ROLLEN, colors: { Admin: 'ci-violet', Redaktion: 'ci-blue' }, width: 130 },
+    { key: 'anmeldung', label: 'Letzte Anmeldung', sortValue: (k) => datumswert(k.anmeldung), width: 160 },
+    { key: 'angelegt', label: 'Angelegt', sortValue: (k) => datumswert(k.angelegt), width: 120, card: 'hidden' },
+    { key: 'aktionen', label: 'Aktionen', action: true, pin: 'right', cell: (k) => <IconButton label={`Bearbeiten: ${k.name}`} icon={<Pencil />} size="icon-sm" /> },
+];
+
+const KONTO_FILTER = ['Aktive', 'Alle', 'Gesperrte', 'Neue'] as const;
+
+function Benutzerliste() {
+    const [filter, setFilter] = useState<(typeof KONTO_FILTER)[number]>('Aktive');
+    const zeilen = KONTEN.filter((k) => filter === 'Alle' || (filter === 'Aktive' ? k.status === 'aktiv' : filter === 'Gesperrte' ? k.status === 'gesperrt' : k.id.length > 2));
+    return (
+        <DataTable
+            caption="Benutzer (erfundene Beispieldaten)"
+            columns={KONTO_SPALTEN}
+            rows={zeilen}
+            exportable={false}
+            groupKeys={['organisation', 'rolle']}
+            groupsCollapsed
+            storageKey="testseite-benutzer"
+            scroll="page"
+            toolbarStart={KONTO_FILTER.map((f) => (
+                <Button key={f} variant="outline" size="sm" aria-pressed={filter === f} onClick={() => setFilter(f)}>
+                    {f}
+                </Button>
+            ))}
+        />
+    );
+}
+
+const DARSTELLUNGEN = [
+    { value: 'table', label: 'Tabelle' },
+    { value: 'list', label: 'Liste' },
+    { value: 'cards', label: 'Karten' },
+] as const;
+
+function Darstellungen() {
+    const [layout, setLayout] = useState<DataTableLayout>('cards');
+    const [sort, setSort] = useState<SortRule[]>([{ key: 'preis', dir: 'desc' }]);
+    return (
+        <div className="grid gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+                {DARSTELLUNGEN.map((d) => (
+                    <Button key={d.value} variant="outline" size="sm" aria-pressed={layout === d.value} onClick={() => setLayout(d.value)}>
+                        {d.label}
+                    </Button>
+                ))}
+                <Button variant="ghost" size="sm" onClick={() => setSort([{ key: 'nr', dir: 'asc' }])}>
+                    Nach Gerät sortieren
+                </Button>
+            </div>
+            <DataTable caption="Geräte in drei Darstellungen (erfundene Beispieldaten)" columns={GERAETE_SPALTEN} rows={GERAETE.slice(0, 12)} layout={layout} sort={sort} onSortChange={setSort} exportName="geraete" />
+        </div>
+    );
+}
+
 export function TabellenSeite() {
     const [rows, setRows] = useState(PERSONEN);
     return (
@@ -112,6 +190,15 @@ export function TabellenSeite() {
                         exportName="geraete"
                     />
                 </Example>
+                <Example label="Benutzerliste mit eigenen Filtern, ohne Export">
+                    {/* auf der Testseite kleben auch die Breadcrumbs (44 px) unter der Kopfzeile */}
+                    <div style={{ '--tabelle-oben': 'calc(var(--kopf-hoehe, 0px) + 44px)' } as CSSProperties}>
+                        <Benutzerliste />
+                    </div>
+                </Example>
+                <Example label="Tabelle, Liste oder Karten">
+                    <Darstellungen />
+                </Example>
                 </>
             }
             code={`
@@ -130,6 +217,12 @@ const geraete: DataColumn<Geraet>[] = [
   { key: 'aktionen', label: 'Aktionen', action: true, pin: 'right', cell: (g) => <Ausleihen geraet={g} /> },
 ];
 <DataTable caption="Geräte" columns={geraete} rows={rows} resizable storageKey="geraete" groupKeys={['art', 'standort']} />
+
+// Eigene Filter in derselben Zeile, ohne Export, wächst mit der Seite, Gruppen anfangs zu
+<DataTable caption="Benutzer" columns={konten} rows={rows} toolbarStart={<Filter />} exportable={false} scroll="page" groupKeys={['organisation']} groupsCollapsed storageKey="benutzer" />
+
+// Karten oder Liste, Sortierung von aussen; auf dem Handy erscheinen Karten von selbst (Felder je Spalte: card)
+<DataTable caption="Geräte" columns={geraete} rows={rows} layout={layout} sort={sort} onSortChange={setSort} />
 `}
             pruefen={[
                 'Suche und Filter je Spalte (Zahl auch «>50»), Anzahl Zeilen wird angesagt',
@@ -139,6 +232,11 @@ const geraete: DataColumn<Geraet>[] = [
                 'Spalte mit Maus und Pfeiltasten breiter ziehen, neu laden: Breite und Sortierung bleiben; Doppelklick passt an den Inhalt an',
                 'Schmales Fenster, seitlich scrollen: erste und letzte Spalte bleiben sichtbar (Handy: nur die erste)',
                 'Gruppieren: Zwischenzeilen mit Anzahl, auf- und zuklappen, Sortieren wirkt in der Gruppe',
+                'Handy: Benutzerliste zeigt Karten; Person suchen und über den Stift bearbeiten, ohne seitlich zu scrollen',
+                'Handy: «Anzeige» öffnet Sortieren, Gruppieren, Filter und Felder; Suche ohne Treffer zeigt den Hinweis ganz',
+                'PC: Benutzerliste mit Suche, vier Filtern, Gruppieren und Spalten in einer Zeile; schmaler ziehen: zuerst nur Symbole, dann Umbruch',
+                'Benutzerliste: kein Knopf «Export», nur der Scrollbalken der Seite; Gruppierung wählen, neu laden: noch gewählt, Gruppen anfangs zu',
+                'Tabelle, Liste und Karten zeigen dieselben Geräte in derselben Reihenfolge; «Nach Gerät sortieren» ausserhalb wirkt in allen',
                 'Kopfzeile bleibt beim Scrollen stehen; einfache Tabelle für kurze Listen: Baustein «Tabelle»',
             ]}
         />
@@ -283,9 +381,23 @@ export function BadgesSeite() {
                         <ValueBadge color="sky">Prüfung</ValueBadge>
                         <ValueBadge color="emerald">Freigegeben</ValueBadge>
                         <ValueBadge color="violet">Schulleitung</ValueBadge>
+                        <ValueBadge color="ci-violet">CI Violett</ValueBadge>
+                        <ValueBadge color="ci-orange">CI Orange</ValueBadge>
+                        <ValueBadge color="ci-blue">CI Blau</ValueBadge>
                         <ValueBadge color="teal" dot>
                             Standort Nord
                         </ValueBadge>
+                    </Example>
+                    <Example label="Status in Farbe" className="flex flex-wrap items-center gap-2">
+                        <Badge variant="success" colored>aktuell</Badge>
+                        <Badge variant="warning" colored>zu prüfen</Badge>
+                        <Badge variant="info" colored>Hinweis</Badge>
+                        <Badge variant="destructive" colored>Fehler</Badge>
+                    </Example>
+                    <Example label="Kennzeichen mit Erklärung" className="flex flex-wrap items-center gap-2">
+                        <ValueBadge color="sky" hint="Datenschutzbeauftragte Person der Schule">DSB</ValueBadge>
+                        <Badge variant="warning" colored hint="Die Redaktion hat den Eintrag noch nicht geprüft.">zu prüfen</Badge>
+                        <Badge variant="outline">ohne Erklärung</Badge>
                     </Example>
                     <Example label="Avatar mit Initialen" className="flex flex-wrap items-center gap-3">
                         <Avatar name="Anna Muster" size="sm" />
@@ -299,11 +411,13 @@ export function BadgesSeite() {
 import { Badge, ValueBadge, CountBadge, Avatar, AvatarGroup } from '@eduksx/ui';
 
 <Badge variant="success">Freigegeben</Badge>
+<Badge variant="success" colored>aktuell</Badge>        {/* Status in Rand, Fläche und Schrift farbig */}
+<ValueBadge color="ci-blue" hint="Datenschutzbeauftragte Person">DSB</ValueBadge>
 <ValueBadge color={farben[wert]}>{wert}</ValueBadge>   {/* Farbe aus den Einstellungen des Moduls */}
 <CountBadge count={3} label="ungelesen" />
 <Avatar name="Anna Muster" />
 `}
-            pruefen={['Status immer mit Text, Farbe nur zusätzlich', 'Farbe der Auswahlwerte aus den Einstellungen, nie fest im Code', 'Zähler ab 100 als «99+», Bildschirmleser hört die Zahl mit Bezeichnung', 'Avatar: Initialen statt Fotos von Schülerinnen und Schülern']}
+            pruefen={['CI-Farben und Status in Farbe hell, dunkel und mit erhöhtem Kontrast lesbar', 'Kennzeichen mit Erklärung: Darüberfahren, Tab oder Antippen zeigt sie, Esc schliesst', 'Status immer mit Text, Farbe nur zusätzlich', 'Farbe der Auswahlwerte aus den Einstellungen, nie fest im Code', 'Zähler ab 100 als «99+», Bildschirmleser hört die Zahl mit Bezeichnung', 'Avatar: Initialen statt Fotos von Schülerinnen und Schülern']}
         />
     );
 }

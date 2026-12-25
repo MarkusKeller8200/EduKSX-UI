@@ -5,6 +5,16 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 25.12.2026 – Wünsche aus dem Glossary (#304 bis #306, #311 bis #314)
+
+- Auftrag vom 25.12.2026, herausgekommen beim Umstieg des Glossary (EduKSX-Glossary#866, PR 904 und 905). Umgesetzt:
+  Tabelle auf dem Handy als Karten, Werkzeugleiste in einer Zeile, Liste und Karten, Kopfzeile mit Symbol, Bereich und
+  Handy-Menü wie im Glossary, CI-Farben und Status in Farbe. Status: Im Test nach dem Merge.
+- Gewählt: Bearbeitbare Tabellen bleiben auf dem Handy Tabelle; zugeklappte Gruppen werden nicht gemerkt (mögliche
+  Personendaten); Status bleibt bei `Badge` (`colored`), `ValueBadge` ist für Auswahlwerte. Status: Im Test.
+- Nicht geprüft: Screenreader, Einbau im Glossary. Das Glossary stellt nach dem Release 0.16.0 um (dort #866). Status: Offen.
+- Für die Abnahme (#295): Kopfzeile (Gruppe 1), Tabelle und Kennzeichen (Gruppe 6) erst nach dem Merge prüfen. Status: Offen.
+
 ## Nachtrag 25.12.2026 – Wählbare Stile (#287) und Designlabor (#260)
 
 - #287 mit Kachel vom 25.12.2026 ganz freigegeben, umgesetzt mit PR #296 («Alles auf einmal»): Stile Klassisch, Campus, Bühne; Modul-Symbole

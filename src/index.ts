@@ -12,7 +12,7 @@ export type { EduksxIconBundle, EduksxIconBundleName } from './components/eduksx
 export { ModuleSwitcher, moduleLinks, MODULE_SWITCHER_LABELS } from './components/module-switcher';
 export type { ModuleLink, ModuleSwitcherProps, MeModulesResponse } from './components/module-switcher';
 export { AppHeader } from './components/app-header';
-export type { AppHeaderProps } from './components/app-header';
+export type { AppHeaderProps, CloseMobileMenu, MobileMenuContent } from './components/app-header';
 export { AppFooter, footerLinks, FOOTER_LABELS } from './components/app-footer';
 export type { AppFooterProps, FooterLink, FooterLinksInput } from './components/app-footer';
 export { HistoryList, ACTION_LABELS } from './components/history-list';
@@ -197,7 +197,7 @@ export type { MetricProps } from './components/card';
 export { StageBadge, versionWithStage } from './components/badge';
 export type { ReleaseStage } from './components/badge';
 export { Badge, PendingBadge, ValueBadge, CountBadge, Avatar, AvatarGroup, initials, countText, VALUE_COLORS, VALUE_COLOR_CLASSES } from './components/badge';
-export type { BadgeVariant, ValueColor } from './components/badge';
+export type { BadgeProps, BadgeVariant, ValueBadgeProps, ValueColor } from './components/badge';
 export { Accordion, toggleOpen } from './components/accordion';
 export type { AccordionItem, AccordionProps } from './components/accordion';
 export { Progress, MeterBar, percentOf } from './components/progress';

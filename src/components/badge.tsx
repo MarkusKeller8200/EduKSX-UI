@@ -1,6 +1,7 @@
-import { useState, type HTMLAttributes, type ReactNode } from 'react';
+import { cloneElement, useState, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { ClockSymbol } from './symbols';
+import { Tooltip } from './tooltip';
 
 /*
  * Baustein «Badges, Status & Avatar» (Daten anzeigen, KONZEPT-BAUSTEINE 2.39).
@@ -23,16 +24,39 @@ const BADGE: Record<BadgeVariant, string> = {
     info: 'border-transparent bg-info-soft text-foreground',
 };
 
-export function Badge({ variant = 'default', className, ...rest }: HTMLAttributes<HTMLSpanElement> & { variant?: BadgeVariant }) {
-    return (
+/** Status in Farbe (`colored`, #314): Rand, Fläche und Schrift; ohne Status bleibt die Form der Variante. */
+const FARBIG: Partial<Record<BadgeVariant, string>> = {
+    destructive: 'border-destructive-foreground/30 bg-destructive-soft text-destructive-foreground',
+    success: 'border-success/30 bg-success-soft text-success',
+    warning: 'border-warning/30 bg-warning-soft text-warning',
+    info: 'border-info/30 bg-info-soft text-info',
+};
+
+/** Erklärung zu einem Kennzeichen als Tooltip, mit Maus, Tastatur und Antippen erreichbar (statt `title`). */
+function mitErklaerung(hint: ReactNode, label: ReactElement<HTMLAttributes<HTMLElement>>) {
+    if (!hint) return label;
+    return <Tooltip content={hint}>{cloneElement(label, { tabIndex: 0, className: cn(label.props.className, 'relative cursor-help before:absolute before:-inset-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring') })}</Tooltip>;
+}
+
+export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
+    variant?: BadgeVariant;
+    /** Status auch in Rand und Schrift farbig (Erfolg, Warnung, Hinweis, Fehler) */
+    colored?: boolean;
+    /** Kurze Erklärung als Tooltip; das Kennzeichen ist dann mit der Tastatur erreichbar */
+    hint?: ReactNode;
+};
+
+export function Badge({ variant = 'default', colored = false, hint, className, ...rest }: BadgeProps) {
+    return mitErklaerung(
+        hint,
         <span
             data-edx="badges"
             data-slot="badge"
             data-variant={variant}
             data-status={variant === 'success' || variant === 'warning' ? variant : undefined}
-            className={cn('inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium [&_svg]:size-3', BADGE[variant], className)}
+            className={cn('inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium [&_svg]:size-3', (colored && FARBIG[variant]) || BADGE[variant], className)}
             {...rest}
-        />
+        />,
     );
 }
 
@@ -68,7 +92,7 @@ export function StageBadge({ stage = 'beta', build, className }: { stage?: Relea
 }
 
 /** Farben des Farbkonzepts für Auswahlwerte (hell/dunkel mit Kontrast AA). */
-export const VALUE_COLORS = ['brand', 'slate', 'sky', 'cyan', 'teal', 'emerald', 'amber', 'orange', 'rose', 'violet', 'indigo'] as const;
+export const VALUE_COLORS = ['brand', 'slate', 'sky', 'cyan', 'teal', 'emerald', 'amber', 'orange', 'rose', 'violet', 'indigo', 'ci-violet', 'ci-orange', 'ci-blue'] as const;
 export type ValueColor = (typeof VALUE_COLORS)[number];
 
 /* Klassen ausgeschrieben, damit Tailwind sie findet. Farben nur über Tokens value-* (#193): hell, dunkel, Themes und
@@ -85,11 +109,22 @@ export const VALUE_COLOR_CLASSES: Record<ValueColor, { badge: string; dot: strin
     rose: { badge: 'border-value-rose-border bg-value-rose-soft text-value-rose-foreground', dot: 'bg-value-rose' },
     violet: { badge: 'border-value-violet-border bg-value-violet-soft text-value-violet-foreground', dot: 'bg-value-violet' },
     indigo: { badge: 'border-value-indigo-border bg-value-indigo-soft text-value-indigo-foreground', dot: 'bg-value-indigo' },
+    'ci-violet': { badge: 'border-value-ci-violet-border bg-value-ci-violet-soft text-value-ci-violet-foreground', dot: 'bg-value-ci-violet' },
+    'ci-orange': { badge: 'border-value-ci-orange-border bg-value-ci-orange-soft text-value-ci-orange-foreground', dot: 'bg-value-ci-orange' },
+    'ci-blue': { badge: 'border-value-ci-blue-border bg-value-ci-blue-soft text-value-ci-blue-foreground', dot: 'bg-value-ci-blue' },
 };
 
-export function ValueBadge({ color = 'slate', dot = false, children, className }: { color?: ValueColor; dot?: boolean; children: ReactNode; className?: string }) {
+export type ValueBadgeProps = Omit<HTMLAttributes<HTMLSpanElement>, 'color'> & {
+    color?: ValueColor;
+    dot?: boolean;
+    /** Kurze Erklärung als Tooltip; das Kennzeichen ist dann mit der Tastatur erreichbar */
+    hint?: ReactNode;
+};
+
+export function ValueBadge({ color = 'slate', dot = false, hint, children, className, ...rest }: ValueBadgeProps) {
     const c = VALUE_COLOR_CLASSES[color] ?? VALUE_COLOR_CLASSES.slate;
-    return (
+    return mitErklaerung(
+        hint,
         <span
             data-edx="badges"
             data-slot="value-badge"
@@ -99,10 +134,11 @@ export function ValueBadge({ color = 'slate', dot = false, children, className }
                 dot ? 'border-border bg-transparent text-foreground' : c.badge,
                 className,
             )}
+            {...rest}
         >
             {dot && <span className={cn('size-2 rounded-full', c.dot)} aria-hidden="true" />}
             {children}
-        </span>
+        </span>,
     );
 }
 

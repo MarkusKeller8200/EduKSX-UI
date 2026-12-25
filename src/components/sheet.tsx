@@ -26,6 +26,8 @@ export type SheetProps = {
     /** Breite rechts/links: `sm` 320 px, `md` 400 px (Vorgabe), `lg` 560 px */
     size?: 'sm' | 'md' | 'lg';
     closeLabel?: string;
+    /** `menu`: Menü auf dem Handy (#306) – schmal, ohne runde Ecken; Kopf und Fuss bleiben stehen, nur der Inhalt scrollt */
+    variant?: 'panel' | 'menu';
     className?: string;
 };
 
@@ -34,9 +36,16 @@ const SIDE: Record<SheetSide, string> = {
     left: 'mr-auto ml-0 h-full max-h-full w-[calc(100%-3rem)] rounded-r-lg border-r',
     bottom: 'mt-auto mb-0 w-full max-w-full max-h-[85%] rounded-t-lg border-t',
 };
+/** Schmales Menü wie im Glossary: 288 px, höchstens 85 % des Fensters */
+const MENU: Record<SheetSide, string> = {
+    right: 'ml-auto mr-0 h-full max-h-full w-72 max-w-[85%] border-l',
+    left: 'mr-auto ml-0 h-full max-h-full w-72 max-w-[85%] border-r',
+    bottom: SIDE.bottom,
+};
 const SIZE = { sm: 'sm:max-w-xs', md: 'sm:max-w-sm', lg: 'sm:max-w-xl' } as const;
 
-export function Sheet({ open, onOpenChange, title, description, side = 'right', children, footer, size = 'md', closeLabel = 'Schliessen', className }: SheetProps) {
+export function Sheet({ open, onOpenChange, title, description, side = 'right', children, footer, size = 'md', closeLabel = 'Schliessen', variant = 'panel', className }: SheetProps) {
+    const menu = variant === 'menu';
     const ref = useModal(open);
     const titleId = useId();
     const descId = useId();
@@ -59,18 +68,19 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
             onClose={() => open && onOpenChange(false)}
             onClick={onClick}
             className={cn(
-                'fixed inset-0 overflow-y-auto border-border bg-popover p-0 text-popover-foreground shadow-lg',
+                'fixed inset-0 border-border p-0 shadow-lg',
+                menu ? 'overflow-hidden bg-background text-foreground' : 'overflow-y-auto bg-popover text-popover-foreground',
                 'backdrop:bg-[color-mix(in_srgb,black_50%,transparent)]',
-                SIDE[side],
-                side !== 'bottom' && SIZE[size],
+                menu ? MENU[side] : SIDE[side],
+                !menu && side !== 'bottom' && SIZE[size],
                 className,
             )}
         >
             {open && (
-                <div className="flex min-h-full flex-col">
+                <div className={cn('flex flex-col', menu ? 'h-full' : 'min-h-full')}>
                     {side === 'bottom' && <div aria-hidden="true" className="mx-auto mt-2 h-1.5 w-12 rounded-full bg-muted" />}
-                    <header className="grid gap-1.5 p-6 pr-14 pb-4">
-                        <h2 id={titleId} className="typo-h3 text-foreground">
+                    <header className={menu ? 'shrink-0 border-b border-border py-3 pr-14 pl-4' : 'grid gap-1.5 p-6 pr-14 pb-4'}>
+                        <h2 id={titleId} className={menu ? 'flex min-h-8 items-center gap-2 text-lg font-medium' : 'typo-h3 text-foreground'}>
                             {title}
                         </h2>
                         {description && (
@@ -79,8 +89,10 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
                             </p>
                         )}
                     </header>
-                    <div className="flex-1 px-6 pb-6">{children}</div>
-                    {footer && <footer className="sticky bottom-0 flex flex-col-reverse gap-2 border-t border-border bg-popover p-4 sm:flex-row sm:justify-end">{footer}</footer>}
+                    <div className={menu ? 'min-h-0 flex-1 overflow-y-auto px-4 py-3' : 'flex-1 px-6 pb-6'}>{children}</div>
+                    {footer && (
+                        <footer className={menu ? 'flex shrink-0 flex-wrap items-center gap-2 border-t border-border px-4 py-3' : 'sticky bottom-0 flex flex-col-reverse gap-2 border-t border-border bg-popover p-4 sm:flex-row sm:justify-end'}>{footer}</footer>
+                    )}
                     <div className={cn('absolute right-3', side === 'bottom' ? 'top-5' : 'top-3')}>
                         <IconButton label={closeLabel} icon={<XSymbol />} size="icon-sm" tooltipSide="bottom" onClick={() => onOpenChange(false)} />
                     </div>

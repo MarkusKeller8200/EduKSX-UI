@@ -116,18 +116,35 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
   macht die letzten 50 Änderungen rückgängig. Spalten mit `editable: false` sind gesperrt.
 - **Auswahl** (`selectable`): Kästchen je Zeile mit Namen, Kopf-Kästchen «alle sichtbaren» (teilweise = gemischt).
 - **Farbige Werte** (`colors` je Spalte) als `ValueBadge` (2.39). Kopfzeile bleibt beim Scrollen stehen, der Bereich
-  scrollt in sich (höchstens 32 rem hoch).
+  scrollt in sich (höchstens 32 rem hoch). Mit `scroll="page"` (#311) wächst die Tabelle mit der Seite; ihr Kopf klebt
+  unter `--kopf-hoehe`, solange nichts seitlich scrollen muss. Kleben darunter weitere Leisten (Breadcrumbs), setzt
+  das Modul `--tabelle-oben`.
 - **Gruppen** (`groupKeys`, #274): Auswahl «Gruppieren»; Zwischenzeilen mit Name und Anzahl, als Knopf auf- und
   zuklappbar (`aria-expanded`). Sortieren wirkt in der Gruppe; ist nach der Gruppenspalte sortiert, dreht das die Gruppen.
+  Mit `groupsCollapsed` (#311) sind sie anfangs zu.
 - **Spaltenbreiten** (`resizable`): Splitter am Kopf (`role="separator"`): ziehen, Pfeiltasten 16 px, mit Umschalt 64 px;
-  Doppelklick oder Enter passt an den Inhalt an. «Spalten» › «Breiten zurücksetzen». Vorgabe je Spalte mit `width`.
-- **Merken** (`storageKey`): Breiten und Sortierung im Browser unter `eduksx:tabelle:<name>`, ohne Personenbezug.
+  Doppelklick oder Enter passt an den Inhalt an. «Spalten» › «Breiten zurücksetzen». `width` je Spalte ist
+  ein Richtwert (#305): Bei wenig Platz wird die Spalte schmaler, höchstens bis zu ihrem Inhalt.
+- **Merken** (`storageKey`): Breiten, Sortierung und die Spalte der Gruppierung im Browser unter
+  `eduksx:tabelle:<name>`, ohne Personenbezug. Auf- und zugeklappte Gruppen werden nicht gemerkt, weil ihre Namen
+  Personendaten sein können.
+- **Werkzeugleiste in einer Zeile** (#305): eigene Filter mit `toolbarStart` direkt nach der Suche, eigene Knöpfe mit
+  `toolbar` am Ende. Reicht die Breite nicht, bleiben von «Gruppieren», «Spalten» und «Export» nur die Symbole; erst
+  danach bricht die Leiste um. `exportable={false}` blendet den Export aus, Pflicht bei Listen, die niemand als Datei
+  mitnehmen soll. Das ersetzt keine Prüfung der Rechte.
+- **Liste und Karten** (`layout="list" | "cards"`, #312): gleiche Einträge, gleiche Suche, Sortierung und Gruppen.
+  Titel, Felder und Knöpfe kommen aus den sichtbaren Spalten; je Spalte legt `card` (`title`, `field`, `hidden`) den Platz
+  fest, eigener Inhalt mit `renderCard` und `renderItem`. Sortieren und Filter stehen hinter «Anzeige».
+- **Sortierung von aussen** (`sort`, `onSortChange`, #312): z. B. für ein Ansichtsmenü; sie wird dann nicht gemerkt.
+- **Handy** (#304): Jede Zeile erscheint als Karte; sichtbar sind nur die Suche und «Anzeige» (Sortieren, Gruppieren,
+  Filter, Felder, Export, eigene Knöpfe). Bearbeitbare Tabellen bleiben Tabelle, `mobileLayout` ändert die Vorgabe.
+  Lange Listen zeigen 25 Einträge und den Knopf «Weitere anzeigen», damit das Seitenende erreichbar bleibt.
 - **Stehende Spalten** (`pin: 'left' | 'right'`): Schlüsselspalte links, Aktionen rechts; auf dem Handy nur links.
 - **Freier Inhalt** (`cell`), eigener Wert zum Sortieren (`sortValue`), Knopfspalte (`action`: ohne Sortieren, Filter,
   Suche und Export). **Viele Zeilen:** die ersten 80 sofort, der Rest in Schritten.
 - **Aus dem INTRANET noch offen** (nach Bedarf, je eigene Version): Kopieren/Einfügen von Bereichen (auch aus Excel),
   Bereiche mit Umschalt wählen, Ctrl+Y, Gruppieren nach Mehrfachwerten, Spalten verschieben (Einrastpunkt),
-  Kachelansicht, Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
+  Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
   Zeile, Tabelle und Kopf mit eigenen Zeilen-Einträgen, «Neue Zeile», eigene Exporte, Editoren für Mehrfachauswahl
   (Häkchen-Liste) und Datum (Kalender, Leeren, Heute), Sortieren-Dialog mit drei Stufen.
 
@@ -333,6 +350,12 @@ dem Handy (höchstens 85 % hoch, Griff oben). Technik wie der Dialog (2.5, nativ
 Fokus bleibt im Panel, **Esc, Klick daneben und «Schliessen»** schliessen, Fokus zurück an den Auslöser. Knöpfe unten
 fest (Hauptaktion zuletzt). Ungespeicherte Änderungen fragen vor dem Schliessen nach.
 
+**Menü der Kopfzeile auf dem Handy (#306):** `variant="menu"` ist schmal (288 px, höchstens 85 %), ohne runde Ecken; Kopf
+und Fuss bleiben stehen, nur die Einträge scrollen. `AppHeader` nutzt es für `mobileMenu`: oben Symbol (`icon`) und
+Schriftzug der Anwendung («Menü» nur für Bildschirmleser), unten `mobileMenuFooter` für Farbschema und Kontrast. Als
+Funktion bekommt der Inhalt `close`; `close(sucheOeffnen)` öffnet die Suche erst nach dem Schliessen. Den Bereich neben dem
+Schriftzug, z. B. «Administration», setzt `area` (#313), auf dem Handy ausgeblendet.
+
 ### 2.19 Reiter (#136) – `Tabs`
 
 Teilt eine Seite in Bereiche, von denen immer einer sichtbar ist (ARIA «Tabs»). Pfeiltasten links/rechts wechseln
@@ -485,9 +508,11 @@ nächsten Schritt. Kacheln der Startseite bleiben `Tile` (K2, 2.11).
 
 Badge: ein bis zwei Wörter, Varianten Haupt, Neben, Umriss, Erfolg, Warnung, Hinweis, Fehler – Status immer mit
 Text (WCAG 1.4.1). **Auswahlwerte im Farbkonzept:** `ValueBadge` mit den Farben brand, slate, sky, cyan, teal,
-emerald, amber, orange, rose, violet, indigo (hell/dunkel mit Kontrast AA, Tokens `value-<farbe>`, `-soft`, `-border`,
+emerald, amber, orange, rose, violet, indigo sowie den CI-Farben ci-violet, ci-orange und ci-blue (#314; hell/dunkel mit Kontrast AA, Tokens `value-<farbe>`, `-soft`, `-border`,
 `-foreground`, #193); welcher Wert welche Farbe hat, steht in
-den Einstellungen des Moduls, nie fest im Code; `dot` für ruhige Listen. **Zähler:** ab 100 «99+», Name mit Zahl und
+den Einstellungen des Moduls, nie fest im Code; `dot` für ruhige Listen. **Status** bleibt bei `Badge`; mit `colored`
+sind auch Rand und Schrift farbig (Erfolg, Warnung, Hinweis, Fehler). **Erklärung:** `hint` an beiden zeigt einen
+Tooltip mit Maus, Tastatur und Antippen, statt `title`, das auf dem Handy fehlt. **Zähler:** ab 100 «99+», Name mit Zahl und
 Bezeichnung («3 ungelesen»). **Avatar:** Bild oder Initialen (erster und letzter Namensteil); nie Fotos von
 Schülerinnen und Schülern. Gruppe überlappend mit «+n».
 

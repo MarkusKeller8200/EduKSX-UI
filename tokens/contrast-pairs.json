@@ -207,6 +207,21 @@
       "min": 4.5
     },
     {
+      "foreground": "value-ci-violet-foreground",
+      "background": "value-ci-violet-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-ci-orange-foreground",
+      "background": "value-ci-orange-soft",
+      "min": 4.5
+    },
+    {
+      "foreground": "value-ci-blue-foreground",
+      "background": "value-ci-blue-soft",
+      "min": 4.5
+    },
+    {
       "foreground": "console-foreground",
       "background": "console",
       "min": 4.5
