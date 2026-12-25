@@ -159,7 +159,7 @@ describe('Soll/Ist und Funktionendiagramm (#185)', () => {
         expect(formatHours(8.4)).toBe('8:24');
         expect(formatHours(-0.5)).toBe('−0:30');
         const { container } = render(<TargetActual label="Heute" target={8.4} actual={9} unit="h" hours />);
-        expect(screen.getByText('+0:36 h')).toBeInTheDocument();
+        expect(screen.getByText('+0:36').closest('dd')).toHaveTextContent('+0:36 h');
         expect(screen.getByText('Überschuss')).toBeInTheDocument();
         render(<TargetActual label="Budget" target={10} actual={10.05} unit="VZE" tolerance={0.1} higherIs="bad" />);
         expect(screen.getByText('im Rahmen')).toBeInTheDocument();

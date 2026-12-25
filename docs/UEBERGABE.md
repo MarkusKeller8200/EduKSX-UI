@@ -71,11 +71,11 @@ nachführen.
     bearbeitbare Tabelle und Diagramme, diese nach #329 bis #332; Testseite #333 (Kachel 25.12.2026), umgesetzt,
     PR #334 am 25.12.2026 gemergt; 19 neue Referenzbilder. Status: Im Test.
   - Gruppe 7 vorgeprüft (10 Seiten, dazu offene Fenster und die Kopfzeile nach PR #318): abnehmen alle ausser Startseite
-    (#335) und Einladungen (#337); Testseite #336. Kachel 25.12.2026, umgesetzt, PR #338; 8 neue
-    Referenzbilder. Status: Im Test.
-  - Gruppe 8 vorgeprüft (16 Seiten, dazu offene Fenster): sechs Befunde als Issues, Umsetzung erst nach Freigabe:
+    (#335) und Einladungen (#337); Testseite #336. Kachel 25.12.2026, umgesetzt, PR #338 am
+    25.12.2026 gemergt; 8 neue Referenzbilder. Status: Im Test.
+  - Gruppe 8 vorgeprüft (16 Seiten, dazu offene Fenster): sechs Befunde, umgesetzt (Kachel 25.12.2026):
     orange Schrift (#339), Knopf im Kontrastmodus (#340), Ablage und Funktionendiagramm (#341), Aufgabeneingang
-    (#342), Umbrüche auf dem Handy (#343), Testseite Abgleich (#344). Status: Offen.
+    (#342), Umbrüche auf dem Handy (#343), Testseite Abgleich (#344). Status: Im Test nach dem Merge.
   - «Freigeben» setzt Projektverantwortliche:r auf der DEV-Seite; Gruppe 9 (Seitenmuster) hat dort noch keinen
     Reiter «Status & Verlauf». Status: Offen.
 - Version 0.16.0: Version-PR erst nach der Abnahme. Status: Offen.

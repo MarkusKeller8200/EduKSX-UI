@@ -82,6 +82,16 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   zusammen. `EDX-UI:diagramme`
 - **Startseite (#335):** Titel der Kacheln stehen auf gleicher Höhe, mit und ohne Link. `EDX-UI:startseite`
 - **Einladungen (#337):** «Widerrufen» in der Rückfrage ist rot. `EDX-UI:einladungen`
+- **Hauptknopf (#340):** Beim Darüberfahren und Drücken bleibt die Schrift gut lesbar, auch im Kontrastmodus und in den
+  Themes Blau und Violett. Neues Token `primary-shade`, Module müssen nichts anpassen. `EDX-UI:button`
+- **Orange Schrift (#339):** Quellen der KI stehen in der Linkfarbe, «ist dran», «In Freigabe» und der heutige Tag in der
+  Schriftfarbe; das Symbol bleibt orange. `EDX-UI:ki-nachvollziehbarkeit`, `EDX-UI:freigabeweg`, `EDX-UI:zeitstrahl`
+- **Ablage und Funktionendiagramm (#341):** Auf dem Handy scrollt nur die Tabelle, nicht die Seite. In der Ablage brechen
+  lange Dateinamen um, Grösse und Datum bleiben ganz. `EDX-UI:ablage`, `EDX-UI:funktionendiagramm`
+- **Aufgabeneingang (#342):** Bei wenig Platz stehen Frist und Knopf unter dem Titel. `EDX-UI:aufgabeneingang`
+- **Handy (#343):** «Abbrechen» und «Speichern» bleiben beim Termin zusammen, die Belegung zeigt nur ganze Beschriftungen,
+  der Saldo steht wie Soll und Ist mit kleiner Einheit, der Titel eines Erlasses bricht um. `EDX-UI:termine`,
+  `EDX-UI:soll-ist`, `EDX-UI:recht`
 
 ## [0.15.0] – 2026-12-25
 

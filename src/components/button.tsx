@@ -12,7 +12,8 @@ export type ButtonSize = 'sm' | 'default' | 'lg' | 'icon' | 'icon-sm' | 'icon-xs
 
 /**
  * Zustände Normal, Hover, Fokus, Gedrückt, Deaktiviert (KONZEPT-MARKE 5.4) – nur über Tokens.
- * Hover/Gedrückt mischen die Fläche so, dass der Schriftkontrast steigt oder gleich bleibt (Test `buttons.test`).
+ * Hover/Gedrückt mischen die Fläche so, dass der Schriftkontrast mind. 4,5 : 1 bleibt; `--primary-shade` (hell oder dunkel) legt `build-tokens.mjs` je Theme und
+ * Kontrastmodus fest (Test `zustaende-kontrast.test`).
  */
 const BASE =
     'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-button text-sm font-medium ' +
@@ -24,7 +25,7 @@ const BASE =
 
 export const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     default:
-        'bg-primary text-primary-foreground shadow-xs hover:bg-[color-mix(in_srgb,var(--primary)_85%,white)] active:bg-[color-mix(in_srgb,var(--primary)_75%,white)]',
+        'bg-primary text-primary-foreground shadow-xs hover:bg-[color-mix(in_srgb,var(--primary)_85%,var(--primary-shade))] active:bg-[color-mix(in_srgb,var(--primary)_75%,var(--primary-shade))]',
     secondary:
         'bg-secondary text-secondary-foreground shadow-xs hover:bg-[color-mix(in_srgb,var(--secondary)_92%,var(--secondary-foreground))] active:bg-[color-mix(in_srgb,var(--secondary)_85%,var(--secondary-foreground))]',
     outline:

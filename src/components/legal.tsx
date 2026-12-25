@@ -116,8 +116,10 @@ export function LawViewer({ law, title, meta, sections, kind = 'para', numbered 
         <section data-edx="recht" data-slot="law-viewer" aria-label={title} className={cn('grid gap-4', className)}>
             <header className="grid gap-1">
                 <h2 className="flex items-center gap-2 text-lg font-semibold">
-                    <ScaleSymbol className="size-5 text-muted-foreground" />
-                    {title} <span className="font-normal text-muted-foreground">({law})</span>
+                    <ScaleSymbol className="size-5 shrink-0 text-muted-foreground" />
+                    <span className="min-w-0 wrap-break-word">
+                        {title} <span className="font-normal text-muted-foreground">({law})</span>
+                    </span>
                 </h2>
                 {meta && <p className="text-sm text-muted-foreground">{meta}</p>}
             </header>

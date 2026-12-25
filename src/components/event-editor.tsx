@@ -286,14 +286,16 @@ export function EventEditor({ value, onChange, onSave, onCancel, onDelete, child
             )}
             <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
                 {onDelete && (
-                    <Button variant="destructive" onClick={onDelete} className="mr-auto">
+                    <Button variant="destructive" onClick={onDelete}>
                         Löschen
                     </Button>
                 )}
-                <Button variant="outline" onClick={onCancel} className={cn(!onDelete && 'ml-auto')}>
-                    Abbrechen
-                </Button>
-                <Button type="submit">Speichern</Button>
+                <div className="ml-auto flex gap-2">
+                    <Button variant="outline" onClick={onCancel}>
+                        Abbrechen
+                    </Button>
+                    <Button type="submit">Speichern</Button>
+                </div>
             </div>
         </form>
     );
@@ -408,10 +410,12 @@ export function Availability({ rows, from, to, highlight, caption, className }: 
                                 <span
                                     key={x.start}
                                     title={`${x.start}–${x.end}${x.label ? ` ${x.label}` : ''}`}
-                                    className="absolute inset-y-0.5 overflow-hidden rounded-sm border border-border bg-muted px-1 text-2xs leading-6 text-muted-foreground"
+                                    className="absolute inset-y-0.5 flex flex-wrap content-start overflow-hidden rounded-sm border border-border bg-muted px-1 text-2xs leading-6 text-muted-foreground"
                                     style={{ left: pos(x.start), width: breite(x.start, x.end), backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--foreground) 12%, transparent) 4px 6px)' }}
                                 >
-                                    {x.label ?? 'besetzt'}
+                                    {/* Passt die Beschriftung nicht ganz, rutscht sie in die abgeschnittene zweite Zeile (#343). */}
+                                    <span className="h-6 w-0" />
+                                    <span className="whitespace-nowrap">{x.label ?? 'besetzt'}</span>
                                 </span>
                             ))}
                         </div>

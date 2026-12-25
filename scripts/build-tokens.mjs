@@ -46,6 +46,25 @@ for (const mode of ['light', 'dark']) {
         if (!HEX.test(value)) throw new Error(`Kontrastmodus: ${name} muss #rrggbb sein`);
     }
 }
+// Hover und Gedrückt des Hauptknopfs (#340): Die Fläche wird mit Weiss gemischt; bliebe die Schrift dabei unter 4,5 : 1
+// (weisse Schrift auf mittlerer Hauptfarbe), mit Schwarz. Je Block berechnet, darum für jedes Theme und jeden Modus richtig.
+const kanaele = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const leuchtdichte = (rgb) => {
+    const [r, g, b] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const primaryShade = (primary, schrift) => {
+    const gedrueckt = leuchtdichte(kanaele(primary).map((v) => v * 0.75 + 255 * 0.25));
+    const text = leuchtdichte(kanaele(schrift));
+    return (Math.max(gedrueckt, text) + 0.05) / (Math.min(gedrueckt, text) + 0.05) >= 4.5 ? 'white' : 'black';
+};
+const mitPrimaryShade = (css) =>
+    css.replace(/\{[^{}]*\}/g, (block) => {
+        const wert = (name) => block.match(new RegExp(`\\n( *)--${name}: (#[0-9a-f]{6});`));
+        const [flaeche, schrift] = [wert('primary'), wert('primary-foreground')];
+        if (!flaeche || !schrift) return block;
+        return block.replace(schrift[0], `${schrift[0]}\n${schrift[1]}--primary-shade: ${primaryShade(flaeche[2], schrift[2])};`);
+    });
 const fontStack = (font) => font.$value.map((f) => (/\s/.test(f) ? `"${f}"` : f)).join(', ');
 const fontSans = fontStack(tokens.font.sans);
 const fontMono = fontStack(tokens.font.mono);
@@ -181,7 +200,7 @@ const printCss =
     '/* Nur im Druck sichtbar: Kopf mit Wortmarke und Titel, Druckdatum (PrintHeader). */\n' +
     '@media screen {\n    [data-print="only"] {\n        display: none !important;\n    }\n}\n';
 
-const tokensCss =
+const tokensCss = mitPrimaryShade(
     header +
     `:root {\n${decl('light')}\n${lines(baseVars.map(([n, v]) => `    --${n}: ${v};`))}\n}\n\n` +
     `.dark {\n${decl('dark')}\n${lines(shadows.map((s) => `    --shadow-${s.name}: ${s.dark};`))}\n}\n\n` +
@@ -276,7 +295,8 @@ const tokensCss =
     ':root[data-kontrast="an"] a {\n    text-decoration-line: underline;\n}\n\n' +
     ':root[data-kontrast="an"] [data-slot="toggle-group"] {\n    outline: 1px solid var(--border);\n}\n\n' +
     ':root[data-kontrast="an"] [data-slot="toggle-group"] [aria-pressed="true"] {\n    box-shadow: 0 0 0 2px var(--foreground) !important;\n}\n\n' +
-    printCss;
+    printCss,
+);
 
 // Tailwind 4: Farben als Theme (bg-primary, text-muted-foreground …). Basis-Tokens als «reference»: Tailwind
 // erzeugt die Klassen (text-sm, rounded-md, shadow-sm, max-w-page-optimized, ease-out …), die Werte kommen aus

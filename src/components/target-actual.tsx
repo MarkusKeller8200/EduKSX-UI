@@ -48,7 +48,7 @@ export function TargetActual({ label, target, actual, unit, hours = false, decim
     const ton = imRahmen ? 'ok' : higherIs === 'neutral' ? 'warn' : (plus && higherIs === 'bad') || (!plus && higherIs === 'good') ? 'bad' : 'good';
     const tonCls = { ok: 'text-success', good: 'text-success', warn: 'text-warning', bad: 'text-destructive-foreground' }[ton];
     const wort = imRahmen ? 'im Rahmen' : plus ? 'Überschuss' : 'fehlt';
-    const saldoText = `${saldo > 0 ? '+' : saldo < 0 ? '−' : '±'}${fmt(Math.abs(saldo))} ${unit}`;
+    const saldoZahl = `${saldo > 0 ? '+' : saldo < 0 ? '−' : '±'}${fmt(Math.abs(saldo))}`;
     const l = { target: 'Soll', actual: 'Ist', balance: 'Saldo', ...labels };
     const ratio = target > 0 ? Math.min(actual / target, 1.5) : 0;
     const symbol = imRahmen ? <CheckSymbol className="size-3.5" /> : plus ? <ArrowUpSymbol className="size-3.5" /> : <ArrowDownSymbol className="size-3.5" />;
@@ -60,9 +60,9 @@ export function TargetActual({ label, target, actual, unit, hours = false, decim
                 <span>
                     {fmt(actual)} / {fmt(target)} {unit}
                 </span>
-                <span className={cn('inline-flex items-center gap-0.5 font-semibold', tonCls)}>
+                <span className={cn('inline-flex items-center gap-0.5 font-semibold whitespace-nowrap', tonCls)}>
                     {symbol}
-                    {saldoText}
+                    {`${saldoZahl} ${unit}`}
                     <span className="sr-only"> ({wort})</span>
                 </span>
             </span>
@@ -86,9 +86,12 @@ export function TargetActual({ label, target, actual, unit, hours = false, decim
                 </div>
                 <div>
                     <dt className="text-xs text-muted-foreground">{l.balance}</dt>
-                    <dd className={cn('inline-flex items-center gap-1 font-semibold', tonCls)}>
-                        {symbol}
-                        {saldoText}
+                    <dd className="font-semibold">
+                        <span className={cn('inline-flex items-center gap-1 whitespace-nowrap', tonCls)}>
+                            {symbol}
+                            {saldoZahl}
+                        </span>{' '}
+                        <span className="text-xs font-normal text-muted-foreground">{unit}</span>
                     </dd>
                     <dd className="text-xs text-muted-foreground">{wort}</dd>
                 </div>
