@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ENTRIES, GROUPS } from '../site/src/registry';
+import { ENTRIES, GROUPS, hatLebenszyklus } from '../site/src/registry';
 import { alleSeiten, MENUE } from '../site/src/menue';
 import { setSetting } from '../site/src/settings';
 import { App } from '../site/src/app';
@@ -58,6 +58,7 @@ describe('Testseite', () => {
         window.location.hash = `/${entry.id}`;
         render(<App />);
         expect(screen.getByRole('heading', { level: 1, name: entry.title })).toBeInTheDocument();
+        expect(screen.queryAllByRole('tab', { name: 'Status & Verlauf' })).toHaveLength(hatLebenszyklus(entry) ? 1 : 0);
     });
 
     it('zeigt die Übersicht mit allen Seiten und die Vorschau-Leiste', () => {
@@ -99,10 +100,14 @@ describe('Testseite', () => {
             const user = userEvent.setup();
             window.location.hash = '/button';
             render(<App />);
+            const kopf = () => within(screen.getByRole('heading', { level: 1 }).closest('header')!);
+            expect(await kopf().findByText('Prüfung')).toBeInTheDocument();
             await user.click(screen.getByRole('tab', { name: 'Status & Verlauf' }));
             await user.type(await screen.findByRole('textbox', { name: 'Bemerkung' }), 'passt');
             await user.click(screen.getByRole('button', { name: 'Freigeben' }));
             expect(await screen.findByText('Ausgangslage ist freigegeben und verbindlich.')).toBeInTheDocument();
+            expect(kopf().getByText('Freigegeben')).toBeInTheDocument(); // Schild im Seitenkopf (#302)
+            expect(kopf().queryByText('Prüfung')).toBeNull();
             expect(aufrufe.find((a) => a.url === '/api/prototypen/button/status')?.body).toBe(JSON.stringify({ aktion: 'freigeben', bemerkung: 'passt' }));
             expect(screen.getByRole('heading', { name: 'Neuer Stand' })).toBeInTheDocument();
             await user.click(screen.getByRole('tab', { name: 'Wünsche' }));

@@ -25,7 +25,8 @@ import { useAnmeldung } from './anmeldung';
 import { PasswortAendernDialog } from './passwort-aendern';
 import { EMBEDDED, setSetting, useApplyScheme, useRoute, useSettings, type Ansicht, type Ausrichtung, type Menue, type Schema, type Theme } from './settings';
 import { BUILTIN_THEMES } from '../../src/generated/tokens';
-import { docUrl, IssueLinks, REPO, StatusBadge } from './ui';
+import { SeitenStatus } from './seiten-status';
+import { docUrl, IssueLinks, REPO } from './ui';
 import { Uebersicht } from './sections/uebersicht';
 import { EntryContext } from './entry-context';
 import { KiCodeContext } from './ki';
@@ -323,7 +324,7 @@ function PageHead({ entry }: { entry: Entry }) {
                 <div className="flex items-center gap-2">
                     <dt className="sr-only">Status</dt>
                     <dd>
-                        <StatusBadge status={entry.status} />
+                        <SeitenStatus entry={entry} />
                     </dd>
                 </div>
                 <div className="flex items-center gap-2">

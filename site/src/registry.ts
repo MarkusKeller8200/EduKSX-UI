@@ -62,6 +62,10 @@ import { MusterEinstellungenSeite, MusterImportExportSeite, MusterSuchtrefferSei
 export type Group = 'Grundlagen' | 'Marke' | 'Bausteine' | 'Planner' | 'KI' | 'Verwaltung' | 'Seitenmuster' | 'Core' | 'Werkzeuge' | 'Prüfseiten';
 export const GROUPS: Group[] = ['Grundlagen', 'Marke', 'Bausteine', 'Planner', 'KI', 'Verwaltung', 'Seitenmuster', 'Core', 'Werkzeuge', 'Prüfseiten'];
 
+/** Gruppen mit Lebenszyklus («Status & Verlauf», Freigabe): alle Seiten mit `BausteinSeite`. */
+const MIT_LEBENSZYKLUS: Group[] = ['Bausteine', 'Planner', 'KI', 'Verwaltung', 'Core'];
+export const hatLebenszyklus = (e: Pick<Entry, 'group'>) => MIT_LEBENSZYKLUS.includes(e.group);
+
 /**
  * Inhaltsverzeichnis der Testseite. Eine Zeile je Seite; neue Bausteine (#27) bekommen eine Datei unter
  * site/src/sections/bausteine/ und hier einen Eintrag in der Gruppe «Bausteine» (Anleitung: docs/TESTSEITE.md).

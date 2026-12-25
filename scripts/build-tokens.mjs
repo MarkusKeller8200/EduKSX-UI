@@ -213,13 +213,15 @@ const tokensCss =
     stile
         .map((s) => {
             const sel = `[data-stil="${s.key}"]`;
+            /* Ein Bereich mit anderem Stil behält seine eigene Titelgrösse (#303) */
+            const titel = `${sel} [data-slot="page-header"] h1:not(${sel} [data-stil]:not(${sel}) *)`;
             const vars = (list) => lines(list.map(([n, v]) => `    --${n}: ${v};`));
             return (
                 `/* Stil «${s.name}» */\n${sel} {\n${vars(s.light)}\n}\n\n` +
                 `.dark${sel},\n.dark ${sel},\n${sel} .dark {\n${vars(s.dark)}\n}\n\n` +
                 (s.titleSize
-                    ? `${sel} [data-slot="page-header"] h1 {\n    font-size: ${s.titleSize.mobile};\n    line-height: ${tokens.font.leading.tight.$value};\n}\n\n` +
-                      `@media (min-width: ${mdBreakpoint}) {\n    ${sel} [data-slot="page-header"] h1 {\n        font-size: ${s.titleSize.desk};\n    }\n}\n\n`
+                    ? `${titel} {\n    font-size: ${s.titleSize.mobile};\n    line-height: ${tokens.font.leading.tight.$value};\n}\n\n` +
+                      `@media (min-width: ${mdBreakpoint}) {\n    ${titel} {\n        font-size: ${s.titleSize.desk};\n    }\n}\n\n`
                     : '')
             );
         })

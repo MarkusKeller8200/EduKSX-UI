@@ -45,7 +45,7 @@ export function Banner({ variant = 'info', title, action, onDismiss, dismissLabe
             {...rest}
         >
             <v.Symbol className={cn('size-5 shrink-0', v.icon)} />
-            <p className="min-w-0 flex-1 leading-normal">
+            <p className="min-w-0 flex-1 basis-48 leading-normal">
                 <span className="sr-only">{v.label}: </span>
                 {title && <strong className="font-semibold">{title} </strong>}
                 {children}

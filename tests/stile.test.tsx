@@ -129,7 +129,7 @@ describe('Modul-Symbole', () => {
         await waitFor(() => expect(screen.getByRole('link', { name: 'Glossary' }).querySelector('[data-slot="module-symbol"]')).not.toBeNull());
         root.setAttribute('data-kontrast', 'an');
         await waitFor(() => expect(screen.getByRole('img', { name: 'Codex' }).tagName.toLowerCase()).toBe('svg'));
-        expect(screen.getByRole('link', { name: 'Glossary' }).querySelector('img')).toHaveAttribute('src', 'https://g.example/i.svg');
+        expect(screen.getByRole('link', { name: 'Glossary' }).querySelector('svg[data-edx="stil"]')).not.toBeNull();
     });
 });
 

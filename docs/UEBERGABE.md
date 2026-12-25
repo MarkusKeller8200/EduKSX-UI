@@ -8,26 +8,34 @@ nachführen.
 ## Nachtrag 25.12.2026 – Wählbare Stile (#287) und Designlabor (#260)
 
 - #287 mit Kachel vom 25.12.2026 ganz freigegeben, umgesetzt mit PR #296 («Alles auf einmal»): Stile Klassisch, Campus, Bühne; Modul-Symbole
-  Klar, Campus 2D, Campus 3D; Startbild `PublicHero`. Werte in `tokens/stile.json`. Status: Im Test nach dem Merge.
+  Klar, Campus 2D, Campus 3D; Startbild `PublicHero`. Werte in `tokens/stile.json`. Status: Erledigt.
 - Nicht geprüft: Screenreader, Einbau in einem Modul (Schrift, CSP `img-src data:`, eigene Seitenfläche). Status: Offen.
 - Architektur DS20: Technik, Modul-Symbole und Vorgabe dort noch als «OFFEN» geführt, nachführen (Issue EduKSX-Architektur#450). Status: Offen.
 - Clay und Glas: später, je mit eigener Freigabe. Status: Offen.
 - #260 (PR #261, Registry im Designlabor): Testliste im Browser durchgegangen, 20 Kombinationen hell und dunkel, Handy
-  und Desktop, ohne Befund. Merge braucht eine Freigabe. Status: Im Test.
+  und Desktop, ohne Befund. Gemergt am 25.12.2026. Status: Erledigt.
 
 ## Nachtrag 25.12.2026 – Version 0.16.0, Ident Etappen 3 und 4
 
 - Version 0.15.0 veröffentlicht am 25.12.2026 (PR #291), auf npm öffentlich. Status: Erledigt.
 - #255 Etappe 3 (Entscheid 25.12.2026): `RoleMapping` mit zwei Darstellungen, ausführlich und kompakt mit zugeklappten
   Einzelheiten; das Modul wählt (`variant`). Weitreichende Zuordnungen in `AccessRequests`.
-  PR #292. Nicht geprüft: Screenreader, Einbau in EduKSX-Ident. Status: Im Test nach dem Merge.
+  PR #292. Nicht geprüft: Screenreader, Einbau in EduKSX-Ident. Status: Erledigt.
 - #255 Etappe 4 (Kachel 25.12.2026): `Invitations` für einzelne Personen (PR #294). Nicht geprüft: Screenreader, Einbau in
-  EduKSX-Ident. Status: Im Test nach dem Merge. Damit sind alle Bausteine aus #255 gebaut; das Einladen einer Liste ist #293 (triage). Status: Offen.
+  EduKSX-Ident. Status: Erledigt. Damit sind alle Bausteine aus #255 gebaut; das Einladen einer Liste ist #293 (triage). Status: Offen.
 - #289 (Kachel 25.12.2026): Der Bildvergleich meldet Farbänderungen auf Flächen schon ab mehr als 3 je Kanal (TESTSEITE
   §5d), 47 Referenzbilder neu (PR #297): 39 wegen des CI-Orange, 8 wegen der weissen Auswahlfelder aus
-  #276, die er damals ebenfalls übersah. Status: Im Test nach dem Merge.
+  #276, die er damals ebenfalls übersah. Status: Erledigt.
 - Liste einladen (#293): in die nächste Version verschoben, braucht eine Freigabe. Status: Offen.
-- #260 (Designlabor): PR #261 gemergt. Status: Im Test.
+- #255, #260, #287 und #289 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
+- #295 (Kachel 25.12.2026): Alle 9 Gruppen werden vor dem Release 0.16.0 abgenommen. Status: In Arbeit.
+  - Gruppe 1 vorgeprüft (8 Seiten, 3 Stile, hell, dunkel, Kontrast, Handy; ohne Screenreader): abnehmen Farbschema,
+    Erscheinungsbild, Ansicht, Stil; Modulwechsel, Kopfzeile, Neue Version und Fusszeile nach #299 bis #301. Status: Im Test.
+  - #299 bis #303 (Kachel 25.12.2026) umgesetzt, PR #298, 27 Referenzbilder neu (Pfeil im Modulwechsel, Banner und
+    Fusszeile auf dem Handy, Beispiel «Ausrichtung»). Status: Im Test nach dem Merge.
+  - «Freigeben» setzt Projektverantwortliche:r auf der DEV-Seite; Gruppe 9 (Seitenmuster) hat dort noch keinen
+    Reiter «Status & Verlauf». Status: Offen.
+- Version 0.16.0: Version-PR erst nach der Abnahme. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
 

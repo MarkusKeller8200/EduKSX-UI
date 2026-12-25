@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Alert } from '../../../src/components/alert';
 import { Button } from '../../../src/components/button';
-import { ENTRIES } from '../registry';
+import { ENTRIES, hatLebenszyklus } from '../registry';
 import { alleSeiten, MENUE, ortVon } from '../menue';
 import { berichtUrl, useLokal } from '../lokal';
-import { Block, Code, docUrl, IssueLinks, StatusBadge, Table } from '../ui';
+import { SeitenStatus } from '../seiten-status';
+import { Block, Code, docUrl, IssueLinks, Table } from '../ui';
 import { GITHUB_TEXTE, stand, standName, standNachGithub, usePrototypen, VERSION_STATUS_LABELS } from '../versionen';
 
 export function Uebersicht() {
@@ -44,7 +45,7 @@ export function Uebersicht() {
                                         {e.title}
                                     </a>
                                 </td>
-                                <td><StatusBadge status={e.status} /></td>
+                                <td><SeitenStatus entry={e} /></td>
                                 <td className="min-w-56">{e.summary}</td>
                                 <td><IssueLinks issues={e.issues} /></td>
                             </tr>
@@ -109,7 +110,7 @@ function FreigabenStatus() {
                 </Alert>
             )}
             <Table head={['Baustein', 'Verbindlich', 'In Arbeit', 'Überarbeitung', 'Wünsche']} caption="Freigaben und Status der Bausteine">
-                {ENTRIES.filter((e) => e.group === 'Bausteine').map((e) => {
+                {ENTRIES.filter(hatLebenszyklus).map((e) => {
                     const s = stand(e.id, daten);
                     const offen = s.ueberarbeiten.filter((u) => !u.erledigt).length;
                     const wuensche = s.wuensche.filter((w) => !w.version).length;
