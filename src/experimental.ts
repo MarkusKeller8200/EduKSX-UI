@@ -53,6 +53,18 @@ export type {
     AccessRequestProblem,
     AccessRequestResult,
 } from './components/access-requests';
+export { RoleMapping, ROLE_MAPPING_LABELS } from './components/role-mapping';
+export type {
+    RoleMappingData,
+    RoleMappingProps,
+    RoleMappingLabels,
+    RoleMappingModule,
+    RoleMappingEntry,
+    RoleMappingRequest,
+    RoleMappingProblem,
+    RoleMappingResult,
+    MappingDecision,
+} from './components/role-mapping';
 export { AccessReview, ACCESS_REVIEW_LABELS } from './components/access-review';
 export type {
     AccessReviewData,
