@@ -33,6 +33,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Zugehörigkeiten der Schule (#255, KONZEPT-BAUSTEINE §2.76):** Baustein `Memberships` in `@eduksx/ui/experimental`
   für das Portal von EduKSX-Ident: Vorschläge bestätigen oder ablehnen, Zugehörigkeiten entziehen, Übersicht der Personen
   mit Rollen. `EDX-UI:zugehoerigkeiten`
+- **Anträge mit zweiter Person (#255, KONZEPT-BAUSTEINE §2.76):** Baustein `AccessRequests` in
+  `@eduksx/ui/experimental`: offene Anträge bestätigen, ablehnen oder zurückziehen, nie über den eigenen. `EDX-UI:antraege`
+- **Überprüfung der Zuweisungen (#255, KONZEPT-BAUSTEINE §2.76):** Baustein `AccessReview` in
+  `@eduksx/ui/experimental`: je Person und Rolle entscheiden, ob sie weiterhin nötig ist, mit Frist und ohne Vorauswahl.
+  `EDX-UI:ueberpruefung`
 - **Tabelle (#274):** `DataTable` mit Gruppen (`groupKeys`), einstellbaren Spaltenbreiten (`resizable`), Merken im Browser
   (`storageKey`), stehenden Spalten (`pin`), freiem Zellinhalt (`cell`, `sortValue`, `action`); lange Listen erscheinen
   in Schritten. Bisherige Aufrufe bleiben gleich. `EDX-UI:tabellen`

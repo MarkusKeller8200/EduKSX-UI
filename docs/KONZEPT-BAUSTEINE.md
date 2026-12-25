@@ -970,14 +970,14 @@ import { DeveloperMode, developerModeCommands } from '@eduksx/ui/experimental';
 ### 2.76 Rechteverwaltung für EduKSX-Ident (#255) – `Memberships` und Bestand
 
 Welche Komponenten das Portal der Schule braucht (EduKSX-Architektur KONZEPT-IDENT §3b, VS2, VS7–VS9, EL1–EL13) und was
-heute bereitsteht. Stand 24.12.2026.
+heute bereitsteht. Stand 25.12.2026.
 
 | Komponente | Regel | Bestand | Status |
 | --- | --- | --- | --- |
 | Rollen je Person: vergeben, entziehen, aussetzen | VS8 | `RoleAssignments` (§2.74, experimentell). Texte gehen vom Modul aus («Weiter zu Ident») und lassen sich über `labels` ersetzen | Erledigt |
 | Eigene Rollen und Rechte der Person | VS15 | `RightsOverview` (§2.73, experimentell) | Erledigt |
-| Stand einer Freigabe mit zweiter Person | VS8 | `ApprovalFlow` zeigt die Stufen; Liste offener Anträge mit Bestätigen und Ablehnen fehlt | Offen |
-| Überprüfung der Zuweisungen (bestätigen, nicht bestätigen, Frist) | VS9 | fehlt; `RoleAssignments` zeigt nur den Hinweis «Sichtung ausstehend» | Offen |
+| Stand einer Freigabe mit zweiter Person | VS8 | `AccessRequests` (Etappe 2, freigegeben 25.12.2026, experimentell); `ApprovalFlow` zeigt weiterhin nur Stufen | Im Test |
+| Überprüfung der Zuweisungen (bestätigen, nicht bestätigen, Frist) | VS9 | `AccessReview` (Etappe 2, freigegeben 25.12.2026, experimentell). Die Sichtung nach VM13 ist nicht enthalten | Im Test |
 | Rollen und Zuordnung (welche Rolle woraus folgt) | VS2 | fehlt; `ResponsibilityMatrix` ist ein Funktionendiagramm, keine Rollenverwaltung | Offen |
 | Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | `Memberships` (Etappe 1, freigegeben 24.12.2026, experimentell) | Im Test |
 | Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | `Memberships`, Teil «Personen der Schule», ohne Export | Im Test |
@@ -996,9 +996,30 @@ Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Ko
   E-Mail nur, wenn sie gleichnamige Personen unterscheidet. Kein Export, nichts wird im Browser gespeichert.
 - **Abgewiesen, Ladefehler, Ausgang** wie bei `RoleAssignments` (§2.74).
 
+`AccessRequests` (Kennung `EDX-UI:antraege`), Anträge mit zweiter Person (VS8, KONZEPT-ROLLEN VM5, VM10, HI4):
+
+- **Arten:** Rolle geben, Rolle «Admin» in der Schule, längere oder wiederholte Aussetzung.
+- **Nie selbst:** Wer den Antrag gestellt hat, kann ihn nur zurückziehen; wen er betrifft, hat keinen Knopf, auch wenn
+  die Daten einen Schritt nennen. Ohne zweite Person (`second_person_available`) bleibt der Antrag offen, mit Hinweis.
+- **Wartefrist** (`approve_from`): Das Datum steht da, wo sonst «Bestätigen» ist.
+- **Zwei Konten derselben Person** (HI4): Nennen die Daten `holders`, zeigt der Dialog, wer das Recht schon hat, und
+  verlangt die ausdrückliche Bestätigung (`different_person`).
+- **Ohne Begründung:** kein Freitext; die Person erfährt nur den Ausgang (VS11).
+
+`AccessReview` (Kennung `EDX-UI:ueberpruefung`), Überprüfung der Zuweisungen (VS9, KONZEPT-ROLLEN §8):
+
+- **Je Zuweisung** «Bestätigen» oder «Nicht bestätigen». Nichts ist vorgewählt, und es gibt bewusst kein «Alle
+  bestätigen», damit die Überprüfung nicht zum Durchwinken wird.
+- **Gemeinsam speichern:** Ein Dialog nennt jede Person und Zuweisung, nicht bestätigte zuerst. So genügt eine frische
+  Anmeldung. Es gelten alle Entscheide oder keiner; bei einer Ablehnung bleibt die Auswahl.
+- **Fristen** stehen in den Daten (`due_at`, `blocked_from`, `extends_to`). Nicht Bestätigtes sperrt Ident nach der
+  Frist, nie wird still verlängert. Für ein sofortiges Ende verweist der Text auf das Entziehen.
+- **Eigene Zuweisungen** überprüft eine andere Person. Die Auswahl gilt nur für die gezeigten Personen.
+
 | Offener Punkt | Status |
 | --- | --- |
 | Form der Daten ist ein Vorschlag; mit EduKSX-Ident abgleichen, sobald dort gebaut wird | Offen |
+| Regeln des Core-Konzepts zu Freigabe und Überprüfung (E26, E28, E43, E55) liegen in EduKSX-Core und sind hier nur über das Architektur-Repository belegt; vor dem Einbau abgleichen | Offen |
 | Frist bis zur Löschung eines Kontos ohne Zugehörigkeit (VS7, 30 Tage ZU PRÜFEN): Text nennt darum keine Zahl | Offen |
 | Prüfung mit einem echten Screenreader | Offen |
 

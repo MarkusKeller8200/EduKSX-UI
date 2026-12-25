@@ -1,11 +1,11 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { Facts, PortalHead, useResultFocus, useStep, type Outcome } from '../lib/portal';
 import { Alert } from './alert';
 import { Badge } from './badge';
 import { Button } from './button';
 import { EmptyState } from './card';
 import { Dialog } from './dialog';
-import { SkeletonText } from './loading';
 import { RadioGroup } from './radio-group';
 import { day, validity } from './rights-overview';
 import { CheckSymbol, ClockSymbol, MinusSymbol } from './symbols';
@@ -193,7 +193,7 @@ function problemText(problem: string, t: MembershipsLabels): string {
     }
 }
 
-function outcomeOf(result: MembershipResult, t: MembershipsLabels): { variant: 'success' | 'info' | 'warning'; title?: string; text: string } {
+function outcomeOf(result: MembershipResult, t: MembershipsLabels): Outcome {
     switch (result) {
         case 'confirmed':
             return { variant: 'success', text: t.resultConfirmed };
@@ -214,19 +214,6 @@ function outcomeOf(result: MembershipResult, t: MembershipsLabels): { variant: '
 const loginText = (v: MembershipLogin, t: MembershipsLabels) => ({ edulog: t.loginEdulog, school_account: t.loginSchoolAccount, passkey: t.loginPasskey })[v] ?? t.unknown;
 const sourceText = (v: MembershipSource, t: MembershipsLabels) => ({ edulog: t.sourceEdulog, directory: t.sourceDirectory, invitation: t.sourceInvitation, request: t.sourceRequest })[v] ?? t.unknown;
 const roleText = (v: MembershipRole, t: MembershipsLabels) => (v === 'admin' ? t.roleAdmin : t.roleMember);
-
-function Facts({ items }: { items: [string, ReactNode][] }) {
-    return (
-        <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
-            {items.map(([label, value]) => (
-                <div key={label} className="flex min-w-0 flex-wrap gap-x-2">
-                    <dt className="text-muted-foreground">{label}</dt>
-                    <dd className="min-w-0 break-words">{value}</dd>
-                </div>
-            ))}
-        </dl>
-    );
-}
 
 function RoleState({ state, t }: { state: MemberFunctionRole['state']; t: MembershipsLabels }) {
     if (state === 'active') {
@@ -299,42 +286,15 @@ function StepForm({ step, t, formId, onSubmit }: { step: Step; t: MembershipsLab
 
 export function Memberships({ data, loadProblem, onRetry, onAction, result, onDismissResult, sections = ['proposals', 'members'], toolbar, footer, level = 2, labels, className }: MembershipsProps) {
     const t = { ...MEMBERSHIPS_LABELS, ...labels };
-    const H = `h${level}` as 'h2';
     const HList = `h${level + 1}` as 'h3';
     const HPerson = `h${level + 2}` as 'h4';
     const formId = useId();
     const proposalsId = useId();
     const membersId = useId();
-    const resultRef = useRef<HTMLDivElement>(null);
-    const [step, setStep] = useState<Step | null>(null);
-    const [sending, setSending] = useState(false);
-    const [problem, setProblem] = useState<string | null>(null);
-
-    useEffect(() => {
-        if (result) resultRef.current?.focus();
-    }, [result]);
-
-    const open = (next: Step) => {
-        setProblem(null);
-        setStep(next);
-    };
-    const submit = async (request: MembershipRequest) => {
-        if (sending) return;
-        setProblem(null);
-        setSending(true);
-        try {
-            const rejected = await onAction(request);
-            if (rejected) setProblem(rejected);
-            else setStep(null);
-        } catch {
-            setProblem('unavailable');
-        } finally {
-            setSending(false);
-        }
-    };
+    const resultRef = useResultFocus(result);
+    const { step, sending, problem, open, close, submit } = useStep<Step, MembershipRequest>(onAction);
 
     const shown = loadProblem ? null : data;
-    const outcome = result ? outcomeOf(result, t) : null;
     const titles = { confirm: t.confirmTitle, reject: t.rejectTitle, revoke: t.revokeTitle };
     const actionLabels = { confirm: t.confirm, reject: t.reject, revoke: t.revoke };
     const card = 'grid gap-3 rounded-lg border border-border bg-card p-4 text-sm';
@@ -342,47 +302,17 @@ export function Memberships({ data, loadProblem, onRetry, onAction, result, onDi
 
     return (
         <div data-edx="zugehoerigkeiten" data-slot="memberships" className={cn('grid gap-6', className)}>
-            <div className="grid gap-1">
-                <H className="text-lg font-semibold">{t.title}</H>
-                {shown && (
-                    <p className="text-sm text-muted-foreground">
-                        {t.school}: <span translate="no">{shown.organization.name}</span>
-                    </p>
-                )}
-                <p className="max-w-prose text-sm text-muted-foreground">{t.intro}</p>
-            </div>
-
-            {outcome && (
-                <div ref={resultRef} tabIndex={-1} className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                    <Alert variant={outcome.variant} title={outcome.title} onDismiss={onDismissResult}>
-                        {outcome.text}
-                    </Alert>
-                </div>
-            )}
-
-            {loadProblem && (
-                <Alert
-                    variant="destructive"
-                    announce
-                    title={t.loadTitle}
-                    action={
-                        onRetry && (
-                            <Button variant="outline" size="sm" onClick={onRetry}>
-                                {t.retry}
-                            </Button>
-                        )
-                    }
-                >
-                    {problemText(loadProblem, t)}
-                </Alert>
-            )}
-
-            {!shown && !loadProblem && (
-                <div role="status">
-                    <span className="sr-only">{t.loading}</span>
-                    <SkeletonText lines={4} />
-                </div>
-            )}
+            <PortalHead
+                level={level}
+                organization={shown?.organization.name ?? null}
+                outcome={result ? outcomeOf(result, t) : null}
+                outcomeRef={resultRef}
+                onDismissResult={onDismissResult}
+                loadProblem={loadProblem ? problemText(loadProblem, t) : null}
+                onRetry={onRetry}
+                loading={!shown && !loadProblem}
+                text={t}
+            />
 
             {shown && sections.includes('proposals') && (
                 <section aria-labelledby={proposalsId} className="grid gap-3">
@@ -500,12 +430,12 @@ export function Memberships({ data, loadProblem, onRetry, onAction, result, onDi
             <Dialog
                 open={step !== null && shown !== null}
                 onOpenChange={(next) => {
-                    if (!next && !sending) setStep(null);
+                    if (!next) close();
                 }}
                 title={step ? titles[step.action] : ''}
                 footer={
                     <>
-                        <Button variant="outline" disabled={sending} onClick={() => setStep(null)}>
+                        <Button variant="outline" disabled={sending} onClick={close}>
                             {t.cancel}
                         </Button>
                         <Button type="submit" form={formId} variant={step && step.action !== 'confirm' ? 'destructive' : undefined} loading={sending}>

@@ -5,10 +5,20 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
+
+- Auf Anweisung vom 25.12.2026 abgehakt, 0.15.0 zugeordnet und geschlossen: #231, #236, #266, #267, #268, #271, #273 bis
+  #278, #280, #281. Nicht durch Claude geprüft: lokales Modul im GUI-Tester (#271), Screenreader. Status: Erledigt.
+- Version 0.14.0 ist seit 25.12.2026 auf npm öffentlich. Status: Erledigt.
+- #255 Etappe 2 (Kachel 25.12.2026): `AccessRequests` und `AccessReview`, KONZEPT-BAUSTEINE §2.76. Status: Im Test nach
+  dem Merge. Danach offen: Rollenzuordnung und Einladungen, je mit eigener Freigabe. Status: Offen.
+- 0.15.0 wird erst nach weiteren Etappen für Ident vorbereitet (Kachel 25.12.2026). Offen darin: #254, #255, #260.
+  Status: Offen.
+
 ## Nachtrag 24.12.2026 – Version 0.15.0, erster Teil
 
 - Umgesetzt, nach dem Merge zum Testen: #231, #236, #266, #267, #268, #271, #273, #274, #275, #276, #277, #278.
-  Status: Im Test (PR #283 gemergt).
+  Status: Erledigt (PR #283, geschlossen 25.12.2026).
 - Entscheide 24.12.2026 (Kacheln): Fusszeile im Glossary-Stil, kompakt, für alle Module (#277); GUI-Tester im
   Docker-Container prüft lokale Module nur mit `docker-lokal.ps1 -LokaleModule` (#271). Status: Erledigt.
 - Nicht geprüft: `-LokaleModule` mit echtem Docker Desktop auf Windows; die Umleitung ist nur mit Chromium auf Linux
