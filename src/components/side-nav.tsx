@@ -16,6 +16,7 @@ import {
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { DropdownMenu, type MenuItem } from './menu';
+import { ModuleSymbol, moduleSymbolName } from './module-symbol';
 import { Sheet } from './sheet';
 import {
     ChevronDownSymbol,
@@ -463,7 +464,9 @@ function EintragLink({ link, farbe, aktiv, nurSymbol, onSelect }: { link: NavLin
 export type SideNavHeaderProps = {
     /** Wortmarke des Moduls oder Logo der Instanz (z. B. `<BrandWordmark …/>`) */
     brand: ReactNode;
-    /** Signet für die eingeklappte Leiste */
+    /** Modulschlüssel (Modulregister), z. B. «intranet»: Modul-Icon vor der Wortmarke in der gewählten Fassung (#361) */
+    module?: string;
+    /** Signet für die eingeklappte Leiste; Vorgabe mit `module` das Modul-Icon */
     mark?: ReactNode;
     /** Name der Organisation unter der Wortmarke */
     organization?: string;
@@ -474,15 +477,17 @@ export type SideNavHeaderProps = {
 };
 
 /** Kopf der Seitenleiste: Wortmarke (Link zur Startseite), Organisation, optional Signatur. */
-export function SideNavHeader({ brand, mark, organization, homeHref = '/', aside, className }: SideNavHeaderProps) {
+export function SideNavHeader({ brand, module, mark, organization, homeHref = '/', aside, className }: SideNavHeaderProps) {
     const rahmen = useSidebar();
     const eingeklappt = rahmen ? rahmen.collapsed && !rahmen.sheet : false;
+    const symbol = module !== undefined && <ModuleSymbol name={moduleSymbolName(module) ?? 'eduksx'} />;
+    const signet = mark ?? symbol;
     if (eingeklappt)
         return (
             <div data-edx="menue" data-slot="side-nav-header" className={cn('flex justify-center p-2', className)}>
-                {mark && (
+                {signet && (
                     <a href={homeHref} aria-label="Zur Startseite" className={cn('rounded-md', ZIEL)}>
-                        {mark}
+                        {signet}
                     </a>
                 )}
             </div>
@@ -490,7 +495,14 @@ export function SideNavHeader({ brand, mark, organization, homeHref = '/', aside
     return (
         <div data-edx="menue" data-slot="side-nav-header" className={cn('grid gap-1 px-3 pt-3 pb-2', className)}>
             <a href={homeHref} title="Zur Startseite" className={cn('block rounded-md p-1', ZIEL)}>
-                {brand}
+                {symbol ? (
+                    <span className="flex items-center gap-2">
+                        {symbol}
+                        {brand}
+                    </span>
+                ) : (
+                    brand
+                )}
                 <span className="sr-only"> – zur Startseite</span>
             </a>
             {(organization || aside) && (

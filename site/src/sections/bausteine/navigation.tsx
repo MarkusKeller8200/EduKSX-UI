@@ -150,7 +150,7 @@ function Rahmen({ variant, modus, melden }: { variant: SideNavVariant; modus: 'd
             <SidebarLayout
                 forceMode={modus}
                 height="36rem"
-                header={<SideNavHeader brand={<BrandWordmark suffix="Intranet" className="text-lg" />} mark={<BrandWordmark className="text-xs" />} organization="Schule Musterdorf" homeHref="#/menue" />}
+                header={<SideNavHeader brand={<BrandWordmark suffix="Intranet" className="text-lg" />} module="intranet" organization="Schule Musterdorf" homeHref="#/menue" />}
                 nav={<SideNav groups={LEISTE} current="u-plan" variant={variant} storageKey="beispiel" />}
                 footer={
                     <>
@@ -254,7 +254,7 @@ export function MenueSeite() {
 import { SidebarLayout, SideNav, SideNavHeader, SideNavVersion, SideNavLanguage, SideNavUser, Breadcrumbs } from '@eduksx/ui';
 
 <SidebarLayout
-  header={<SideNavHeader brand={<BrandWordmark suffix="Intranet" />} organization="Schule Musterdorf" />}
+  header={<SideNavHeader brand={<BrandWordmark suffix="Intranet" />} module="intranet" organization="Schule Musterdorf" />}
   nav={<SideNav groups={menue} current="u-plan" variant="flaeche" storageKey="intranet" />}
   footer={<>
     <SideNavVersion version="0.9.0" build="4a20da5" stage="Developer Release" href="/versionen" />
