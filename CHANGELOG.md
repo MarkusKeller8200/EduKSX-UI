@@ -9,6 +9,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.16.0] – 2026-12-25
+
+**In Kürze:** Neben dem Theme gibt es neu Stile: Klassisch, Campus und Bühne. Dazu kommen neue Symbole für die Module und
+ein Startbild für öffentliche Seiten. EduKSX-Ident erhält Bausteine für Rollen und Einladungen zum Ausprobieren.
+
 ### Hinzugefügt
 
 - **Stil neben dem Theme (#287, DS20, KONZEPT-OBERFLAECHE §2.1a):** Im Fenster «Erscheinungsbild» wählt die Person

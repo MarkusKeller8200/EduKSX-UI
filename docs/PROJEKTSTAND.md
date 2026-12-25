@@ -1,10 +1,10 @@
 # EduKSX-UI – Projektstand
 
 > Stand 25.12.2026 (0.16.0): Wählbare Stile Klassisch, Campus und Bühne, Modul-Symbole Campus 2D und 3D, Startbild
-> `PublicHero` (#287, KONZEPT-OBERFLAECHE §2.1a), Testseite `EDX-UI:stil`. Status: Im Test nach dem Merge.
+> `PublicHero` (#287, KONZEPT-OBERFLAECHE §2.1a), Testseite `EDX-UI:stil`. Status: Erledigt.
 >
 > Stand 25.12.2026 (0.16.0): Rollen und Zuordnung für Ident (`RoleMapping`, #255 Etappe 3), ausführlich oder kompakt;
-> Einladungen (`Invitations`, Etappe 4). Status: Im Test nach dem Merge.
+> Einladungen (`Invitations`, Etappe 4). Status: Erledigt.
 > Liste einladen: #293. Status: Offen.
 >
 > Stand 25.12.2026: Version 0.15.0 veröffentlicht, auf npm öffentlich. Status: Erledigt. Ident Etappe 2
