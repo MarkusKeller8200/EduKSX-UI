@@ -37,6 +37,7 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   mit `collapsedText={false}` an `SidebarLayout`. **Übernahme nötig:** je Hauptmenü ein eigenes `icon` und ein Kurzwort
   `short` setzen, sonst wird der Name gekürzt. `EDX-UI:menue`
 - **Seitenleiste im Druck (#362):** `SidebarLayout` blendet Seitenleiste und Pfad-Leiste beim Drucken aus. `EDX-UI:menue`
+- **Seitenleiste beim Scrollen (#362):** Über den Klapp-Symbolen blitzt kein Menütext mehr durch. `EDX-UI:menue`
 - **Seitenleiste bei «Kontrast erhöht» (#362):** Die aktuelle Seite ist wieder mit einem Balken links markiert.
   `EDX-UI:menue`
 - **Testseite (#362):** Die lange Menüliste ist durch die Seitenleiste «Schlicht» ersetzt. `EDX-UI:allgemein`

@@ -5,7 +5,7 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
-## Nachtrag 25.12.2026 – Seitenleiste «Schlicht» (#362)
+## Nachtrag 25.12.2026 – Seitenleiste «Schlicht» (#362, PR #364)
 
 - Auftrag vom 25.12.2026 (Kachel, anhand von Bildern): `SideNav` mit `variant="schlicht"` ersetzt die Menüliste der
   Testseite. Fläche und Balken bleiben wählbar, die Vorgabe der Module bleibt Balken. Status: Im Test nach dem Merge.

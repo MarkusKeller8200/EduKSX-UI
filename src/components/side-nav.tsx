@@ -281,7 +281,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
     return (
         <nav data-edx="menue" aria-label={label} data-slot="side-nav" data-variant={variant} className={cn('w-full text-sidebar-foreground', !rahmen && 'rounded-lg bg-sidebar p-2', className)}>
             {zeigeSteuerung && (
-                <div data-edx="menue" data-slot="side-nav-controls" className="sticky top-0 z-(--layer-raised) flex items-center gap-1 bg-sidebar px-1 pb-1">
+                <div data-edx="menue" data-slot="side-nav-controls" className="sticky -top-1 z-(--layer-raised) -mt-1 flex items-center gap-1 bg-sidebar px-1 py-1">
                     <IconButton
                         label={steuerTitel}
                         icon={zuklappen ? <ChevronsDownUpSymbol /> : <ChevronsUpDownSymbol />}
