@@ -160,4 +160,46 @@ describe('Eingabe aus dem INTRANET (#137)', () => {
         await user.click(screen.getByRole('button', { name: 'Absenden' }));
         expect(fn).toHaveBeenCalledWith({ a: 'j', b: undefined });
     });
+
+    it('Liste und Kalender öffnen nach oben, wenn unten der Platz fehlt und oben reicht (#320)', async () => {
+        const user = userEvent.setup();
+        const lage = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect');
+        const setzen = (feldOben: number) =>
+            lage.mockImplementation(function (this: HTMLElement) {
+                const flaeche = this.matches('[role="listbox"], [role="dialog"], [role="group"]');
+                const top = flaeche ? feldOben + 40 : feldOben;
+                const height = flaeche ? 250 : 36;
+                return { top, bottom: top + height, height, left: 0, right: 200, width: 200 } as DOMRect;
+            });
+        try {
+            for (const [oben, seite] of [[700, 'top'], [100, undefined]] as const) {
+                setzen(oben);
+                const { unmount } = render(
+                    <>
+                        <Combobox aria-label="Person" options={[{ value: 'a', label: 'Anna' }]} value={null} onChange={() => undefined} />
+                        <MultiSelect label="Klassen" options={[{ value: '1a', label: '1a' }]} value={[]} onChange={() => undefined} />
+                        <DatePicker aria-label="Frist" value="2027-03-15" onChange={() => undefined} />
+                    </>,
+                );
+                await user.click(screen.getByRole('combobox'));
+                expect(screen.getByRole('listbox').dataset.side).toBe(seite);
+                await user.click(screen.getByRole('button', { name: 'Auswählen …' }));
+                expect(screen.getByRole('group', { name: 'Klassen' }).dataset.side).toBe(seite);
+                expect(screen.getByRole('searchbox', { name: 'Klassen durchsuchen' })).toHaveFocus();
+                await user.click(screen.getByRole('button', { name: 'Kalender öffnen' }));
+                expect(screen.getByRole('dialog').dataset.side).toBe(seite);
+                unmount();
+            }
+        } finally {
+            lage.mockRestore();
+        }
+    });
+
+    it('Fragebogen: Pflichtfrage zeigt sichtbar nur einen Stern (#322)', () => {
+        const { container } = render(<Questionnaire title="Umfrage" questions={[{ id: 'a', type: 'single', title: 'Zufrieden?', required: true, options: [{ value: 'j', label: 'Ja' }] }]} onSubmit={() => undefined} />);
+        const sterne = [...container.querySelectorAll('[aria-hidden="true"]')].filter((e) => e.textContent === '*' && !e.closest('.sr-only'));
+        expect(sterne).toHaveLength(1);
+        expect(screen.getByRole('group', { name: 'Zufrieden?' })).toBeInTheDocument();
+        expect(screen.getByRole('radio', { name: 'Ja' })).toBeRequired();
+    });
 });

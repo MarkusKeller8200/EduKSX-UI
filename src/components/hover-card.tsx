@@ -1,5 +1,6 @@
 import { cloneElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { SIDE_CLASSES, useKeepInView } from '../lib/placement';
 
 /*
  * Baustein «Vorschaukarte» (Rückmeldung, KONZEPT-BAUSTEINE 2.15, Hover Card): kleine Vorschau beim Darüberfahren oder
@@ -14,12 +15,15 @@ export type HoverCardProps = {
     content: ReactNode;
     /** Verzögerung beim Darüberfahren in ms */
     delay?: number;
+    /** Bevorzugte Seite; ohne Platz dort öffnet die Karte gegenüber */
     side?: 'bottom' | 'top';
     className?: string;
 };
 
 export function HoverCard({ children, content, delay = 500, side = 'bottom', className }: HoverCardProps) {
     const [open, setOpen] = useState(false);
+    const karte = useRef<HTMLSpanElement>(null);
+    useKeepInView(karte, open, side);
     const id = useId();
     const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const clear = () => {
@@ -54,13 +58,15 @@ export function HoverCard({ children, content, delay = 500, side = 'bottom', cla
             {cloneElement(children, { 'aria-describedby': describedBy || undefined })}
             {open && (
                 <span
+                    ref={karte}
                     id={id}
                     role="tooltip"
                     data-edx="vorschaukarte"
                     data-slot="hover-card-content"
+                    data-side={side}
                     className={cn(
                         'absolute left-0 z-(--layer-dropdown) block w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-4 text-sm font-normal text-popover-foreground shadow-lg',
-                        side === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2',
+                        SIDE_CLASSES,
                         className,
                     )}
                 >

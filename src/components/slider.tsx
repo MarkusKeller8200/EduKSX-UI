@@ -1,5 +1,6 @@
-import { useId, type ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { RANGE_CLASSES } from '../lib/native-bars';
 import { FieldHint } from './field';
 
 /*
@@ -28,6 +29,7 @@ export type SliderProps = {
 export function Slider({ label, value, onValueChange, min = 0, max = 100, step = 1, unit, hint, disabled, format, className }: SliderProps) {
     const id = useId();
     const text = format ? format(value) : `${value}${unit ? (unit === '%' ? ' %' : ` ${unit}`) : ''}`;
+    const anteil = max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
     return (
         <div data-edx="schieberegler" data-slot="slider" className={cn('grid gap-1.5', className)}>
             <div className="flex items-baseline justify-between gap-4">
@@ -50,7 +52,8 @@ export function Slider({ label, value, onValueChange, min = 0, max = 100, step =
                 aria-valuetext={text}
                 aria-describedby={hint ? `${id}-hint` : undefined}
                 onChange={(e) => onValueChange(Number(e.target.value))}
-                className="h-5 w-full cursor-pointer accent-primary-mark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+                style={{ '--anteil': anteil } as CSSProperties}
+                className={cn('h-5 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50', RANGE_CLASSES)}
             />
             <div aria-hidden="true" className="flex justify-between text-xs text-muted-foreground">
                 <span>{format ? format(min) : min}</span>

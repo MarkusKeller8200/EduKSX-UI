@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { PROGRESS_CLASSES } from '../lib/native-bars';
 import { IconButton } from './button';
 import { ErrorSymbol, FileSymbol, UploadSymbol, XSymbol } from './symbols';
 
@@ -180,7 +181,7 @@ export function Attachment({ file, progress, error, onRemove, className }: Attac
                     </p>
                 ) : progress !== undefined && progress < 100 ? (
                     <div className="mt-1 flex items-center gap-2">
-                        <progress max={100} value={progress} aria-label={`${file.name} wird hochgeladen`} className="h-1.5 flex-1 overflow-hidden rounded-full accent-primary-mark" />
+                        <progress max={100} value={progress} aria-label={`${file.name} wird hochgeladen`} className={cn('h-1.5 flex-1', PROGRESS_CLASSES)} />
                         <span className="text-xs tabular-nums text-muted-foreground">{progress} %</span>
                     </div>
                 ) : (
