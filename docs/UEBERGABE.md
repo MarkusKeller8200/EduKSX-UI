@@ -23,7 +23,10 @@ nachführen.
 
 - Auftrag vom 25.12.2026: Vorschau direkt neben den Modulnamen, für Entwickler auch in den Modulen, «Mobil» entfällt.
   `DevicePreview`, `AppHeader` mit `brandActions`, `ViewWidthToggle` mit drei Stufen. Status: Im Test nach dem Merge.
-- Übernahme in Glossary und Registry nach dem Release 0.17.0, je eigenes Issue; DS15 in EduKSX-Architektur nachführen. Status: Offen.
+- PR #366, 16 Referenzbilder neu (Ansicht, Arbeitsfläche, Suche, Gerätevorschau). PR #364 ändert dieselben Dateien der
+  Testseite: Wer später gemergt wird, führt `main` nach. Status: In Arbeit.
+- Übernahme nach dem Release 0.17.0 (alle `triage`): EduKSX-Glossary#922, EduKSX-Registry#550; DS15 nachführen:
+  EduKSX-Architektur#458. Status: Offen.
 - Nicht geprüft: Einbau in einem Modul, Screenreader. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Modul-Icon links oben (#361)
