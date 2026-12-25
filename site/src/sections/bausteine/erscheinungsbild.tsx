@@ -38,7 +38,7 @@ function Ausschnitt({ dichte }: { dichte: Density }) {
 }
 
 export function ErscheinungsbildSeite() {
-    // Nur Anzeige: Das Fenster im Beispiel ändert die Testseite nicht (dafür ist der Knopf in der Vorschau-Leiste da).
+    // Nur Anzeige: Das Fenster im Beispiel ändert die Testseite nicht (dafür ist der Knopf in der Kopfzeile da).
     const [open, setOpen] = useState(false);
     const [wert, setWert] = useState<Appearance>(APPEARANCE_DEFAULTS);
     return (

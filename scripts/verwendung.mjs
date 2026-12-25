@@ -90,6 +90,7 @@ export const DATEI_ZU_BAUSTEIN = {
     'column-mapping': 'muster-import-export',
     'contrast-toggle': 'farbschema',
     'developer-mode': 'entwicklermodus',
+    'device-preview': 'geraetevorschau',
     'delete-button': 'loeschen',
     'event-editor': 'termine',
     'file-browser': 'ablage',

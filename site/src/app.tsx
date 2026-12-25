@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AppWindow, Blocks, Columns2, Compass, House, Layers, LayoutTemplate, List, Menu, MessageSquareWarning, Monitor, Palette, PanelLeft, PanelLeftDashed, RectangleHorizontal, RectangleVertical, Smartphone, Sun, Table2, Tablet, TextCursorInput, Wrench, X } from 'lucide-react';
+import { AppWindow, Blocks, Columns2, Compass, House, Layers, LayoutTemplate, List, Menu, MessageSquareWarning, Palette, PanelLeft, PanelLeftDashed, Sun, Table2, TextCursorInput, Wrench, X } from 'lucide-react';
 import { Breadcrumbs } from '../../src/components/menu';
 import { SideNav, SideNavVersion, SidebarLayout, type NavGroup } from '../../src/components/side-nav';
 import pkg from '../../package.json';
@@ -10,6 +10,7 @@ import { Button, IconButton, TOGGLE_GROUP_CLASSES } from '../../src/components/b
 import { ColorSchemeToggle, type ColorScheme } from '../../src/components/color-scheme-toggle';
 import { APPEARANCE_COMMAND, CommandPaletteButton, type CommandItem } from '../../src/components/command-palette';
 import { DeveloperMode, developerModeCommands } from '../../src/components/developer-mode';
+import { DevicePreview } from '../../src/components/device-preview';
 import { ContrastToggle, useContrast } from '../../src/components/contrast-toggle';
 import { FullscreenButton, ViewAlignToggle, ViewWidthToggle, useViewAlign, viewAlignClass, type ViewWidth } from '../../src/components/view-width-toggle';
 import { cn } from '../../src/lib/cn';
@@ -19,12 +20,11 @@ const STUFE = typeof __EDUKSX_STUFE__ === 'string' ? __EDUKSX_STUFE__ : 'beta';
 const BUILD = typeof __EDUKSX_BUILD__ === 'string' ? __EDUKSX_BUILD__ : '';
 import { NewVersionNotice } from '../../src/components/new-version';
 import { PrintHeader } from '../../src/components/print';
-import { deviceFrame } from './devices';
 import { ENTRIES, type Entry } from './registry';
 import { alleSeiten, MENUE, ortVon, seitenVon } from './menue';
 import { useAnmeldung } from './anmeldung';
 import { PasswortAendernDialog } from './passwort-aendern';
-import { EMBEDDED, setSetting, useApplyScheme, useRoute, useSettings, type Ansicht, type Ausrichtung, type Menue, type Schema, type Theme } from './settings';
+import { EMBEDDED, setSetting, useApplyScheme, useRoute, useSettings, type Ansicht, type Menue, type Schema, type Theme } from './settings';
 import { BUILTIN_THEMES } from '../../src/generated/tokens';
 import { SeitenStatus } from './seiten-status';
 import { docUrl, IssueLinks, REPO } from './ui';
@@ -100,20 +100,10 @@ function useTestseiteBefehle(): CommandItem[] {
 }
 
 /** Desktop-Ansichten der Testseite ↔ Baustein `ViewWidthToggle` (gleicher Speicher `eduksx:ansicht` wie jedes Modul). */
-const ZU_BREITE: Partial<Record<Ansicht, ViewWidth>> = { optimiert: 'optimized', breit: 'wide', voll: 'full' };
-const VON_BREITE: Record<ViewWidth, Ansicht> = { mobile: 'handy', optimized: 'optimiert', wide: 'breit', full: 'voll' };
+const ZU_BREITE: Record<Ansicht, ViewWidth> = { optimiert: 'optimized', breit: 'wide', voll: 'full' };
+const VON_BREITE: Record<ViewWidth, Ansicht> = { mobile: 'optimiert', optimized: 'optimiert', wide: 'breit', full: 'voll' };
 const ZU_SCHEMA: Record<Schema, ColorScheme> = { hell: 'light', dunkel: 'dark', system: 'system' };
 const VON_SCHEMA: Record<ColorScheme, Schema> = { light: 'hell', dark: 'dunkel', system: 'system' };
-
-/** Zuletzt gewählte Desktop-Ansicht (für «Desktop» in der Vorschau-Leiste). */
-function letzteDesktopAnsicht(): Ansicht {
-    try {
-        const m = window.localStorage.getItem('eduksx:ansicht');
-        return m === 'wide' ? 'breit' : m === 'full' ? 'voll' : 'optimiert';
-    } catch {
-        return 'optimiert';
-    }
-}
 
 /** Höhe der Kopfzeile als CSS-Variable --kopf-hoehe, damit die Seitenleiste darunter klebt (wie EduKSX-Glossary). */
 function useKopfHoehe() {
@@ -133,7 +123,7 @@ function useKopfHoehe() {
 
 /**
  * Kopfzeile wie in jedem Modul (GUIDELINE §4): `AppHeader` mit Wortmarke «EduKSX-UI», rechts Suche, Ansicht und
- * Vollbild, Farbschema, Kontrast, Erscheinungsbild. Darunter (nur Testseite) die Vorschau-Leiste.
+ * Vollbild, Farbschema, Kontrast, Erscheinungsbild. Neben dem Modulnamen die Vorschau (#365).
  */
 function Kopf() {
     const s = useSettings();
@@ -141,19 +131,13 @@ function Kopf() {
     const ref = useKopfHoehe();
     const anmeldung = useAnmeldung();
     const [passwortOffen, setPasswortOffen] = useState(false);
-    const breite = ZU_BREITE[s.ansicht];
     return (
         <div ref={ref} data-print="hide" data-slot="testseite-kopf" className="sticky top-0 z-(--layer-header)">
-            <AppHeader product="UI" homeUrl="#/uebersicht">
+            <AppHeader product="UI" homeUrl="#/uebersicht" brandActions={EMBEDDED ? undefined : <Vorschau />}>
                 <CommandPaletteButton items={befehle} />
                 <DeveloperMode allowed />
                 <div className="hidden items-center gap-2 desk:inline-flex">
-                    <ViewWidthToggle
-                        // In der Geräte-Vorschau ist keine Desktop-Ansicht gewählt.
-                        value={breite ?? 'mobile'}
-                        options={['optimized', 'wide', 'full']}
-                        onChange={(v) => setSetting('ansicht', VON_BREITE[v])}
-                    />
+                    <ViewWidthToggle value={ZU_BREITE[s.ansicht]} onChange={(v) => setSetting('ansicht', VON_BREITE[v])} />
                     <ViewAlignToggle sideNav={SEITENNAVIGATION} />
                     <FullscreenButton />
                 </div>
@@ -173,43 +157,20 @@ function Kopf() {
                     </>
                 )}
             </AppHeader>
-            {!EMBEDDED && <VorschauLeiste />}
         </div>
     );
 }
 
 /**
- * Werkzeuge nur der Testseite (#17, #19, #21): Gerät (Desktop, Handy, Tablet), Ausrichtung und Vergleich hell/dunkel.
- * Steht unter der Kopfzeile, damit diese genau wie in den Modulen aussieht.
+ * Neben dem Modulnamen (#365): die Gerätevorschau wie in den Modulen, dazu die Werkzeuge nur der Testseite: Menü und
+ * Vergleich hell/dunkel (#15).
  */
-function VorschauLeiste() {
+function Vorschau() {
     const s = useSettings();
-    const device = s.ansicht === 'handy' || s.ansicht === 'tablet';
     return (
-        <section aria-label="Vorschau der Testseite">
-        <div role="toolbar" aria-label="Vorschau" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-sidebar px-4 py-1.5 text-sidebar-foreground">
-            <span className="text-sm text-muted-foreground">Vorschau</span>
-            <ToggleGroupBar
-                label="Gerät"
-                value={device ? s.ansicht : 'desktop'}
-                onChange={(v) => setSetting('ansicht', v === 'desktop' ? letzteDesktopAnsicht() : (v as Ansicht))}
-                options={[
-                    { value: 'desktop', label: 'Desktop', icon: Monitor },
-                    { value: 'handy', label: 'Handy', icon: Smartphone },
-                    { value: 'tablet', label: 'Tablet', icon: Tablet },
-                ]}
-            />
-            {device && (
-                <ToggleGroupBar
-                    label="Ausrichtung"
-                    value={s.ausrichtung}
-                    onChange={(v) => setSetting('ausrichtung', v as Ausrichtung)}
-                    options={[
-                        { value: 'hoch', label: 'Hochformat', icon: RectangleVertical },
-                        { value: 'quer', label: 'Querformat', icon: RectangleHorizontal },
-                    ]}
-                />
-            )}
+        <>
+            {/* Testseite ohne Personendaten und ohne Anmeldung: immer freigegeben */}
+            <DevicePreview allowed />
             <ToggleGroupBar
                 label="Menü"
                 value={s.menue}
@@ -229,14 +190,12 @@ function VorschauLeiste() {
                 tooltipSide="bottom"
                 onClick={() => setSetting('vergleich', !s.vergleich)}
             />
-            {s.vergleich && <span className="text-xs text-muted-foreground">Vergleich: Die Seite bleibt hell, jedes Beispiel erscheint hell und dunkel nebeneinander.</span>}
-        </div>
-        </section>
+        </>
     );
 }
 
 type Opt = { value: string; label: string; icon: typeof Sun };
-/** Umschalter der Vorschau-Leiste im Aussehen von `ViewWidthToggle` (Variante B, DS16). */
+/** Umschalter der Vorschau im Aussehen von `ViewWidthToggle` (Variante B, DS16). */
 function ToggleGroupBar({ label, value, options, onChange }: { label: string; value: string; options: Opt[]; onChange: (v: string) => void }) {
     return (
         <div role="group" aria-label={label} data-slot="toggle-group" className={TOGGLE_GROUP_CLASSES}>
@@ -398,13 +357,6 @@ function Content() {
     useEffect(() => {
         window.scrollTo(0, 0);
         document.title = `${entry?.title ?? 'Hauptmenü'} – EduKSX-UI Testseite`;
-        if (EMBEDDED && window.parent !== window) {
-            try {
-                window.parent.history.replaceState(null, '', `#/${route}`);
-            } catch {
-                /* anderer Ursprung */
-            }
-        }
     }, [route, entry]);
 
     // Höhe der klebenden Fusszeile als --fuss-hoehe, damit die Seitenleiste nicht darunter verschwindet (#179)
@@ -489,54 +441,6 @@ function Content() {
     );
 }
 
-/** Geräte-Ansicht: dieselbe Seite im iframe in Gerätegrösse, verkleinert, wenn der Platz nicht reicht. */
-function DeviceFrame({ w, h }: { w: number; h: number }) {
-    const s = useSettings();
-    const box = useRef<HTMLDivElement>(null);
-    const frame = useRef<HTMLIFrameElement>(null);
-    const [scale, setScale] = useState(1);
-    const [route] = useRoute(START);
-    const [src] = useState(() => `${window.location.pathname}?embed=1#/${route}`);
-
-    useLayoutEffect(() => {
-        const el = box.current;
-        if (!el) return;
-        const fit = () => setScale(Math.min(1, (el.clientWidth - 32) / (w + 16), (window.innerHeight - el.getBoundingClientRect().top - 48) / (h + 16)));
-        fit();
-        const ro = new ResizeObserver(fit);
-        ro.observe(el);
-        window.addEventListener('resize', fit);
-        return () => {
-            ro.disconnect();
-            window.removeEventListener('resize', fit);
-        };
-    }, [w, h]);
-
-    // Navigation in der Vorschau-Leiste (Hash) an die eingebettete Seite weitergeben.
-    useEffect(() => {
-        const win = frame.current?.contentWindow;
-        if (win && win.location.hash !== `#/${route}`) win.location.hash = `/${route}`;
-    }, [route]);
-
-    const label = `${s.ansicht === 'handy' ? 'Handy' : 'Tablet'} ${s.ausrichtung === 'hoch' ? 'hoch' : 'quer'} · ${w} × ${h} px${scale < 1 ? ` · verkleinert auf ${Math.round(scale * 100)} %` : ''}`;
-    return (
-        <div ref={box} className="flex flex-col items-center gap-2 px-4 py-4">
-            <p className="text-sm text-muted-foreground">{label}</p>
-            <div style={{ width: (w + 16) * scale, height: (h + 16) * scale }}>
-                <iframe
-                    ref={frame}
-                    src={src}
-                    title={`Vorschau ${label}`}
-                    width={w}
-                    height={h}
-                    className="origin-top-left rounded-[1.25rem] border-8 border-foreground bg-background shadow-lg"
-                    style={{ transform: `scale(${scale})`, width: w + 16, height: h + 16 }}
-                />
-            </div>
-        </div>
-    );
-}
-
 /** Kontrastmodus (DS19): gleicher Speicher wie in jedem Modul (`eduksx:kontrast`). */
 function KontrastSchalter() {
     const [kontrast, setKontrast] = useContrast();
@@ -547,8 +451,6 @@ export function App() {
     useApplyScheme();
     useContrast();
     useAppearance();
-    const s = useSettings();
-    const size = EMBEDDED ? null : deviceFrame(s.ansicht, s.ausrichtung);
     return (
         <div className="flex min-h-screen flex-col">
             <button
@@ -561,9 +463,8 @@ export function App() {
             {/* Neue Version (#162): nur im gebauten Stand (Pages, DEV, start.ps1), nicht im Entwicklungsserver und nicht in der eingebetteten Vorschau */}
             {!EMBEDDED && <NewVersionNotice current={{ version: pkg.version, stage: STUFE, build: BUILD }} enabled={!import.meta.env.DEV} />}
             <Kopf />
-            <div className="flex-1">{size ? <DeviceFrame w={size.w} h={size.h} /> : <Content />}</div>
-            {/* In der Geräte-Vorschau zeigt die eingebettete Seite ihre eigene Fusszeile. */}
-            {!size && <Fuss />}
+            <div className="flex-1"><Content /></div>
+            <Fuss />
         </div>
     );
 }

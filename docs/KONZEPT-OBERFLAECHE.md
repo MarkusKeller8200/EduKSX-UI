@@ -27,7 +27,7 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 | Ebene | Werte | Speicher (`localStorage`) | Attribut | Ort | Wer legt fest |
 | --- | --- | --- | --- | --- | --- |
 | Farbschema (DS16) | Hell / Dunkel / Wie System | `eduksx:farbschema` | Klasse `dark` | Kopfzeile | Person |
-| Ansicht (DS15) | Mobil / Darstellungsoptimiert / Breit / Voll | `eduksx:ansicht` | – | Kopfzeile | Person |
+| Ansicht (DS15) | Darstellungsoptimiert / Breit / Voll | `eduksx:ansicht` | – | Kopfzeile | Person |
 | Kontrast (DS19) | aus / an | `eduksx:kontrast` | `data-kontrast="an"` | Kopfzeile | Person |
 | Theme = Akzent (DS11, DS20) | EduKSX - Orange (Vorgabe), - Blau, - Violett, - Neutral, Themes der Organisation | `eduksx:theme` (neu, #107) | `data-theme` | Fenster «Erscheinungsbild» | Organisation gibt frei, Person wählt daraus |
 | Stil (DS20, #287) | Klassisch (Vorgabe) / Campus / Bühne | `eduksx:stil` (`klassisch`/`campus`/`buehne`) | `data-stil` | Fenster «Erscheinungsbild» | Modul oder Organisation gibt vor und frei, Person wählt daraus |
@@ -99,7 +99,7 @@ Rangfolge: **Kontrast vor Stil und Theme vor Dichte.** Stil und Theme sind unabh
 | Kontrastmodus + Dichte Kompakt | sinnvoll | Zeilenhöhe Kompakt mindestens 32 px |
 | Dichte Kompakt + Touch (Handy, Tablet) | nicht sinnvoll | Kompakt wirkt nur ab `desk` |
 | Dichte Kompakt + öffentliche Leseseite | nicht sinnvoll | Seite bleibt Normal |
-| Dichte Komfortabel + Ansicht Mobil | sinnvoll | weniger Spalten, Lesebreite bleibt |
+| Dichte Komfortabel auf dem Handy | sinnvoll | weniger Spalten, Lesebreite bleibt |
 | Ansicht Voll + Dichte Komfortabel + Tabelle | sinnvoll | Tabelle nutzt die Breite, Fliesstext bleibt `max-w-prose` |
 | Theme der Organisation + andere Wahl der Person | sinnvoll | nur aus den freigegebenen Themes |
 | Animationen reduzieren + Systemeinstellung | sinnvoll | eines genügt |

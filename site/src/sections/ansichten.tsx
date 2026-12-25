@@ -21,7 +21,7 @@ export function Ansichten() {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     return (
         <div className="space-y-8">
-            <Block title="Diese Ansicht jetzt" note="Die Werte gelten für das Fenster bzw. das Gerät, das in der Vorschau-Leiste gewählt ist.">
+            <Block title="Diese Ansicht jetzt" note="Die Werte gelten für das Fenster bzw. das Gerät, das in der Kopfzeile gewählt ist.">
                 <Example label="Aktuelle Ansicht" className="space-y-3">
                     <p className="text-lg font-semibold tabular-nums">
                         {w} × {h} px
@@ -42,7 +42,7 @@ export function Ansichten() {
                     </p>
                 </Example>
             </Block>
-            <Block title="Pflicht-Ansichten (Idee #19)" note="Jede Oberfläche wird in allen Ansichten geprüft. In der Vorschau-Leiste oben umschalten; Handy und Tablet erscheinen in einem Rahmen in Gerätegrösse, damit die Breakpoints wirklich greifen.">
+            <Block title="Pflicht-Ansichten (Idee #19)" note="Jede Oberfläche wird in allen Ansichten geprüft. Oben in der Kopfzeile umschalten; Handy und Tablet erscheinen in einem Rahmen in Gerätegrösse, damit die Breakpoints wirklich greifen.">
                 <Table head={['Ansicht', 'Grösse', 'Prüfen']} caption="Pflicht-Ansichten">
                     {DEVICES.map((d) => (
                         <tr key={d.label}>

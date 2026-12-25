@@ -20,9 +20,18 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `EDX-UI:listenvergleich`
 - **Anträge für ganze Listen (#293):** `AccessRequests` kennt die Arten `invite_list` und `revoke_list` und zeigt der zweiten
   Person vor dem Entscheid, wen es betrifft. `EDX-UI:antraege`
+- **Gerätevorschau (#365, KONZEPT-BAUSTEINE §2.79):** `DevicePreview` in `@eduksx/ui/experimental` zeigt Entwicklern die aktuelle
+  Seite eines Moduls als Handy oder Tablet, hoch und quer. Nur DEV und TEST, nur mit dem Recht `system.develop`.
+  `EDX-UI:geraetevorschau`
+- **Platz neben dem Modulnamen (#365):** `AppHeader` kennt `brandActions`. `EDX-UI:app-header`
 
 ### Geändert
 
+- **Ansicht ohne «Mobil» (#365, KONZEPT-TOKENS §4.3):** `ViewWidthToggle` bietet Darstellungsoptimiert, Breit und Voll an; ein
+  gespeichertes «Mobil» gilt als Darstellungsoptimiert. **Übernahme nötig:** Module mit eigenem Hook lesen `mobile` ebenso als
+  Darstellungsoptimiert; Tests, die «Mobil» anklicken, anpassen. `EDX-UI:ansicht`
+- **Testseite (#365):** Die Vorschau steht in der Kopfzeile direkt neben dem Modulnamen, die eigene Leiste entfällt.
+  `EDX-UI:allgemein`
 - **Modul-Icon links oben (#361, GUIDELINE §4):** `AppHeader` zeigt das Icon des Moduls von selbst, in der gewählten Fassung
   (Klar, Campus 2D, Campus 3D). **Übernahme nötig:** ein eigenes `icon` am `AppHeader` entfernen, sonst bleibt es bei
   «Klar»; `currentModule` setzen, wenn `product` nicht dem Modulschlüssel entspricht. `EDX-UI:app-header`

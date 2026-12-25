@@ -108,6 +108,10 @@ export type {
 export { DeveloperMode, developerModeCommands, DEVELOPER_MODE_EVENT } from './components/developer-mode';
 export type { DeveloperModeProps } from './components/developer-mode';
 
+// Gerätevorschau: aktuelle Seite als Handy oder Tablet (#365, KONZEPT-BAUSTEINE 2.79)
+export { DevicePreview, isDevicePreview, PREVIEW_DEVICE_SIZES } from './components/device-preview';
+export type { DevicePreviewProps, PreviewDevice } from './components/device-preview';
+
 // Stile: Modul-Symbole und Startbild für öffentliche Seiten (#287, DS20, KONZEPT-OBERFLAECHE 2.1a)
 export { ModuleSymbol, moduleSymbolName } from './components/module-symbol';
 export type { ModuleSymbolProps } from './components/module-symbol';

@@ -11,7 +11,7 @@ function Demo() {
 describe('ViewWidthToggle (#19)', () => {
     afterEach(() => window.localStorage.clear());
 
-    it('hat vier benannte Ansichten, Vorgabe darstellungsoptimiert', async () => {
+    it('hat drei benannte Ansichten ohne «Mobil» (#365), Vorgabe darstellungsoptimiert', async () => {
         const user = userEvent.setup();
         render(<Demo />);
         expect(screen.getByRole('group', { name: 'Ansicht' })).toBeInTheDocument();
@@ -20,7 +20,7 @@ describe('ViewWidthToggle (#19)', () => {
         await user.click(breit);
         expect(breit).toHaveAttribute('aria-pressed', 'true');
         expect(screen.getAllByRole('button', { pressed: true })).toHaveLength(1);
-        for (const name of ['Mobil', 'Voll (ganze Breite)']) expect(screen.getByRole('button', { name })).toBeInTheDocument();
+        expect(screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Darstellungsoptimiert', 'Breit', 'Voll (ganze Breite)']);
     });
 
     it('useViewWidth speichert die Wahl und ignoriert ungültige Werte', () => {
@@ -36,6 +36,11 @@ describe('ViewWidthToggle (#19)', () => {
         window.localStorage.setItem(VIEW_WIDTH_STORAGE_KEY, 'narrow');
         const { result } = renderHook(() => useViewWidth());
         expect(result.current[0]).toBe('optimized');
+    });
+
+    it('ein gespeichertes «Mobil» gilt als darstellungsoptimiert (#365)', () => {
+        window.localStorage.setItem(VIEW_WIDTH_STORAGE_KEY, 'mobile');
+        expect(renderHook(() => useViewWidth()).result.current[0]).toBe('optimized');
     });
 
     it('viewWidthClass: Seitenart begrenzt die Breite (#215)', () => {

@@ -1,17 +1,4 @@
-import type { Ansicht, Ausrichtung } from './settings';
-
-/** Gerätegrössen der Pflicht-Ansichten (Idee #19), CSS-Pixel. Handy: gängige Mittelklasse, Tablet: 10-Zoll-Tablet. */
-export const DEVICE_SIZE: Record<'handy' | 'tablet', { w: number; h: number }> = {
-    handy: { w: 390, h: 844 },
-    tablet: { w: 820, h: 1180 },
-};
-
-export function deviceFrame(ansicht: Ansicht, ausrichtung: Ausrichtung): { w: number; h: number } | null {
-    if (ansicht !== 'handy' && ansicht !== 'tablet') return null;
-    const s = DEVICE_SIZE[ansicht];
-    return ausrichtung === 'hoch' ? s : { w: s.h, h: s.w };
-}
-
+/** Pflicht-Ansichten (Idee #19). Die Gerätegrössen stehen im Baustein `DevicePreview`. */
 export const DEVICES = [
     { label: 'Handy hoch', size: '390 × 844', check: 'Navigation als Menü, nichts läuft waagrecht über, Touch-Ziele mind. 24 × 24 px' },
     { label: 'Handy quer', size: '844 × 390', check: 'Bleibt Handy-Bedienung (desk nicht aktiv), Kopfzeile frisst nicht die Höhe' },

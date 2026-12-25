@@ -1131,6 +1131,31 @@ kommt darum als **fertige HTML-Datei** statt als React-Baustein. Aussehen: Entsc
 - **Ausliefern** mit Status 503, `Retry-After` und `Cache-Control: no-store`, damit Suchmaschinen und Zwischenspeicher sie
   nicht als Inhalt übernehmen. Das macht der Proxy bzw. das Modul.
 
+### 2.79 Gerätevorschau (#365) – `DevicePreview`
+
+Kennung `EDX-UI:geraetevorschau`. Zeigt Entwicklern die aktuelle Seite eines Moduls als Handy oder Tablet, direkt im
+Browser. Experimenteller Einstieg `@eduksx/ui/experimental`. Status: Im Test.
+
+- **Ort:** Kopfzeile, direkt neben dem Modulnamen (`brandActions` von `AppHeader`): Desktop, Handy, Tablet, dazu
+  «Querformat». Auf dem Handy selbst fehlt der Umschalter.
+- **Freigabe** wie beim Entwicklermodus (§2.75): Der Server entscheidet, nur DEV und TEST, nur mit `system.develop`.
+- **Echte Umbrüche:** Die Seite läuft ein zweites Mal in einem `iframe` in Gerätegrösse (Handy 390 × 844, Tablet
+  820 × 1180), mit derselben Sitzung. Passt das Gerät nicht ins Fenster, wird es verkleinert (Angabe in Prozent).
+- **Seite wechseln:** Wechselt das Modul über Kopfzeile oder Suche die Seite, folgt die Vorschau. «Desktop» öffnet die
+  Seite, die in der Vorschau zuletzt offen war.
+- **Nicht übernommen** werden ungespeicherte Eingaben; die Vorschau lädt die Seite neu.
+- **Grenzen:** kein Ersatz für ein echtes Gerät. Maus statt Touch, darum gilt «Handy quer» hier als Desktop-Bedienung
+  (`desk:`). Anmeldeseiten anderer Dienste lassen sich nicht einbetten: zuerst auf dem Desktop anmelden.
+- **Voraussetzung:** Das Modul darf sich selbst einbetten (`frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`,
+  `frame-src 'self'`); das setzt EduKSX-Core so.
+
+```tsx
+// EDX-UI:geraetevorschau
+import { DevicePreview } from '@eduksx/ui/experimental';
+
+<AppHeader product="Glossary" brandActions={darfEntwickeln && <DevicePreview allowed />} />
+```
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -1357,4 +1382,5 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-24: 2.75 Entwicklermodus und §6.9 Kennung im HTML (#280, #281, DS39).
 - 2026-12-25: 2.77 Modul-Symbol und Startbild (#287, DS20).
 - 2026-12-25: 2.78 Wartungsseite als HTML-Datei (#324).
+- 2026-12-25: 2.79 Gerätevorschau (#365).
 - 2026-12-25: 2.76 ganze Liste einladen und mit einer Liste vergleichen (#293).

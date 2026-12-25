@@ -58,7 +58,7 @@ export function SucheSeite() {
                         </AppHeader>
                     </Example>
                     <p className="max-w-prose text-sm text-muted-foreground">
-                        Die Testseite selbst hat die Suche in der Vorschau-Leiste: Ctrl/⌘ K oder / öffnet sie auf jeder Seite (Seiten, Farbschema,
+                        Die Testseite selbst hat die Suche in der Kopfzeile: Ctrl/⌘ K oder / öffnet sie auf jeder Seite (Seiten, Farbschema,
                         Themes, Erscheinungsbild).
                     </p>
                 </div>
