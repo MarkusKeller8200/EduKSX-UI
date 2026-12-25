@@ -44,6 +44,23 @@ beforeEach(() => window.localStorage.clear());
 afterEach(() => window.localStorage.clear());
 
 describe('Seitenleiste (#174)', () => {
+    it('Variante Schlicht (#362): Untergruppen als Zwischentitel, Hauptmenüs klappen, keine Farbe je Gruppe', async () => {
+        const user = userEvent.setup();
+        const { container } = render(<SideNav groups={GRUPPEN} current="b2a" variant="schlicht" />);
+        expect(container.querySelector('[data-slot="side-nav"]')).toHaveAttribute('data-variant', 'schlicht');
+        expect(screen.getByRole('button', { name: 'Personen' })).toHaveAttribute('aria-expanded', 'false');
+        const kopf = screen.getByRole('button', { name: 'Unterricht' });
+        expect(kopf).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.queryByRole('button', { name: 'Fachanwendungen' })).not.toBeInTheDocument();
+        const unter = screen.getByRole('list', { name: 'Fachanwendungen' });
+        const aktiv = within(unter).getByRole('link', { name: 'Lernplattform' });
+        expect(aktiv).toHaveAttribute('aria-current', 'page');
+        expect(aktiv.getAttribute('style')).not.toContain('--chart');
+        await user.click(kopf);
+        expect(screen.queryByRole('link', { name: 'Lernplattform' })).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /enthält die aktuelle Seite/ })).toBeInTheDocument();
+    });
+
     it('Varianten: Balken als Vorgabe, Fläche auf Wunsch; Farbe aus dem Token', () => {
         const { container, rerender } = render(<SideNav groups={GRUPPEN} />);
         expect(container.querySelector('[data-slot="side-nav"]')).toHaveAttribute('data-variant', 'balken');

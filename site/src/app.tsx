@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AppWindow, Blocks, Columns2, Compass, House, Layers, LayoutTemplate, List, Menu, MessageSquareWarning, Monitor, Palette, PanelLeft, PanelLeftDashed, RectangleHorizontal, RectangleVertical, Smartphone, Sun, Table2, Tablet, TextCursorInput, Wrench, X } from 'lucide-react';
+import { AppWindow, Blocks, Columns2, Compass, House, Layers, LayoutTemplate, List, MessageSquareWarning, Monitor, Palette, PanelLeft, PanelLeftDashed, RectangleHorizontal, RectangleVertical, Smartphone, Sun, Table2, Tablet, TextCursorInput, Wrench } from 'lucide-react';
 import { Breadcrumbs } from '../../src/components/menu';
 import { SideNav, SideNavVersion, SidebarLayout, type NavGroup } from '../../src/components/side-nav';
 import pkg from '../../package.json';
@@ -215,7 +215,7 @@ function VorschauLeiste() {
                 value={s.menue}
                 onChange={(v) => setSetting('menue', v as Menue)}
                 options={[
-                    { value: 'liste', label: 'Menü: heutige Liste', icon: List },
+                    { value: 'schlicht', label: 'Menü: Seitenleiste, Variante Schlicht', icon: List },
                     { value: 'flaeche', label: 'Menü: Seitenleiste, Variante Fläche', icon: PanelLeft },
                     { value: 'balken', label: 'Menü: Seitenleiste, Variante Balken', icon: PanelLeftDashed },
                 ]}
@@ -260,58 +260,6 @@ function ToggleGroupBar({ label, value, options, onChange }: { label: string; va
     );
 }
 
-function NavEintrag({ e, route, onPick }: { e: Entry; route: string; onPick?: () => void }) {
-    return (
-        <a
-            href={`#/${e.id}`}
-            onClick={onPick}
-            aria-current={route === e.id ? 'page' : undefined}
-            className={cn('block rounded-md px-2 py-1.5 hover:bg-sidebar-accent', route === e.id && 'bg-sidebar-accent font-semibold')}
-        >
-            {e.title}
-        </a>
-    );
-}
-
-function Nav({ route, onPick }: { route: string; onPick?: () => void }) {
-    return (
-        <nav aria-label="Inhalt" className="space-y-5 text-sm">
-            <a
-                href="#/uebersicht"
-                onClick={onPick}
-                aria-current={route === START ? 'page' : undefined}
-                className={cn('block rounded-md px-2 py-1.5 hover:bg-sidebar-accent', route === START && 'bg-sidebar-accent font-semibold')}
-            >
-                Hauptmenü
-            </a>
-            {MENUE.map((g) => (
-                <div key={g.id} className="space-y-1">
-                    <p className="px-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{g.titel}</p>
-                    <ul className="space-y-0.5">
-                        {seitenVon(g.seiten ?? []).map((e) => (
-                            <li key={e.id}>
-                                <NavEintrag e={e} route={route} onPick={onPick} />
-                            </li>
-                        ))}
-                        {(g.unter ?? []).map((u) => (
-                            <li key={u.titel} className="pt-1">
-                                <p className="px-2 pb-0.5 text-xs text-muted-foreground">{u.titel}</p>
-                                <ul className="space-y-0.5 border-l border-sidebar-border ml-2 pl-1">
-                                    {seitenVon(u.seiten).map((e) => (
-                                        <li key={e.id}>
-                                            <NavEintrag e={e} route={route} onPick={onPick} />
-                                        </li>
-                                    ))}
-                                </ul>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            ))}
-        </nav>
-    );
-}
-
 function conceptHref(path: string) {
     return path.startsWith('http') ? path : docUrl(path);
 }
@@ -352,7 +300,7 @@ function PageHead({ entry }: { entry: Entry }) {
     );
 }
 
-/** Die Testseite hat immer eine Navigation links (Seitenleiste bzw. Liste) → «Automatisch» richtet links aus (#212). */
+/** Die Testseite hat immer eine Navigation links (Seitenleiste) → «Automatisch» richtet links aus (#212). */
 const SEITENNAVIGATION = true;
 
 /** Breite von Inhalt und Fusszeile je Ansicht (wie `viewWidthClass` in den Modulen). */
@@ -387,7 +335,6 @@ function Fuss() {
 function Content() {
     const [route] = useRoute(START);
     const { ansicht, menue } = useSettings();
-    const [menuOpen, setMenuOpen] = useState(false);
     const entry = ENTRIES.find((e) => e.id === route);
     const main = useRef<HTMLElement>(null);
     const kiCode = useRef<string | undefined>(undefined);
@@ -434,57 +381,21 @@ function Content() {
         <Uebersicht />
     );
 
-    if (menue !== 'liste')
-        return (
-            <div className={cn('w-full', rand, width)}>
-                <SidebarLayout
-                    height="calc(100dvh - var(--kopf-hoehe, 4rem) - var(--fuss-hoehe, 0px))"
-                    top="var(--kopf-hoehe, 4rem)"
-                    nav={<SideNav groups={SEITENLEISTE} current={entry?.id ?? START} variant={menue} storageKey="testseite" label="Inhalt" />}
-                    footer={<SideNavVersion version={pkg.version} build={BUILD || undefined} stage={STUFE && STUFE !== 'stabil' ? STUFE.charAt(0).toUpperCase() + STUFE.slice(1) : undefined} note="Testseite" href={`${REPO}/releases`} />}
-                    topbar={<Breadcrumbs label="Pfad" items={pfadVon(entry)} />}
-                    sheetTitle="Inhalt"
-                    className="print:block"
-                >
-                    <main ref={main} id="inhalt" tabIndex={-1} className="min-w-0 space-y-8 p-4 outline-none sm:p-6 lg:p-8">
-                        {seite}
-                    </main>
-                </SidebarLayout>
-            </div>
-        );
-
     return (
-        <div className={cn('w-full', rand, width)}>
-            {/* Breadcrumbs bleiben immer stehen (§2.17): Leiste klebt unter der Kopfzeile, auch auf dem Handy. */}
-            <div data-slot="testseite-pfad" className="sticky top-[var(--kopf-hoehe,4rem)] z-(--layer-raised) flex min-h-11 items-center gap-2 border-b border-border bg-(--stil-page) bg-(image:--stil-page-bild) bg-fixed px-4 py-1.5 print:static">
-                <button
-                    type="button"
-                    data-print="hide"
-                    aria-expanded={menuOpen}
-                    aria-controls="testseite-nav"
-                    onClick={() => setMenuOpen((o) => !o)}
-                    className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-md border border-border px-3 text-sm hover:bg-accent lg:hidden"
-                >
-                    {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
-                    Inhalt
-                </button>
-                <Breadcrumbs label="Pfad" items={pfadVon(entry)} className="min-w-0 flex-1" />
-            </div>
-            {menuOpen && (
-                <div id="testseite-nav" className="border-b border-border bg-sidebar p-4 lg:hidden">
-                    <Nav route={route} onPick={() => setMenuOpen(false)} />
-                </div>
-            )}
-            <div data-slot="testseite-raster" className="lg:grid lg:grid-cols-[15rem_1fr] print:block">
-                <aside data-print="hide" className="hidden border-r border-border bg-sidebar p-4 lg:block">
-                    <div className="sticky top-[calc(var(--kopf-hoehe,4rem)+2.75rem+1rem)] max-h-[calc(100dvh_-_var(--kopf-hoehe,4rem)_-_2.75rem_-_2rem_-_var(--fuss-hoehe,0px))] overflow-y-auto">
-                        <Nav route={route} />
-                    </div>
-                </aside>
-                <main ref={main} id="inhalt" tabIndex={-1} className="min-w-0 outline-none space-y-8 p-4 sm:p-6 lg:p-8">
+        <div data-slot="testseite-rahmen" className={cn('w-full', rand, width)}>
+            <SidebarLayout
+                height="calc(100dvh - var(--kopf-hoehe, 4rem) - var(--fuss-hoehe, 0px))"
+                top="var(--kopf-hoehe, 4rem)"
+                nav={<SideNav groups={SEITENLEISTE} current={entry?.id ?? START} variant={menue} storageKey="testseite" label="Inhalt" />}
+                footer={<SideNavVersion version={pkg.version} build={BUILD || undefined} stage={STUFE && STUFE !== 'stabil' ? STUFE.charAt(0).toUpperCase() + STUFE.slice(1) : undefined} note="Testseite" href={`${REPO}/releases`} />}
+                topbar={<Breadcrumbs label="Pfad" items={pfadVon(entry)} />}
+                sheetTitle="Inhalt"
+                className="print:block"
+            >
+                <main ref={main} id="inhalt" tabIndex={-1} className="min-w-0 space-y-8 p-4 outline-none sm:p-6 lg:p-8">
                     {seite}
                 </main>
-            </div>
+            </SidebarLayout>
         </div>
     );
 }

@@ -137,8 +137,10 @@ const SPRACHEN = [
     { code: 'en-GB', label: 'English' },
 ];
 
+const VARIANTEN: Record<SideNavVariant, string> = { schlicht: 'Schlicht', flaeche: 'Fläche', balken: 'Balken' };
+
 function Leiste({ variant }: { variant: SideNavVariant }) {
-    return <SideNav groups={LEISTE} current="u-plan" variant={variant} label={`Hauptmenü, Variante ${variant === 'flaeche' ? 'Fläche' : 'Balken'}`} />;
+    return <SideNav groups={LEISTE} current="u-plan" variant={variant} label={`Hauptmenü, Variante ${VARIANTEN[variant]}`} />;
 }
 
 function Rahmen({ variant, modus, melden }: { variant: SideNavVariant; modus: 'desk' | 'mobile'; melden: (t: string) => void }) {
@@ -149,7 +151,7 @@ function Rahmen({ variant, modus, melden }: { variant: SideNavVariant; modus: 'd
                 forceMode={modus}
                 height="36rem"
                 header={<SideNavHeader brand={<BrandWordmark suffix="Intranet" className="text-lg" />} mark={<BrandWordmark className="text-xs" />} organization="Schule Musterdorf" homeHref="#/menue" />}
-                nav={<SideNav groups={LEISTE} current="u-plan" variant={variant} storageKey="testseite" />}
+                nav={<SideNav groups={LEISTE} current="u-plan" variant={variant} storageKey="beispiel" />}
                 footer={
                     <>
                         <SideNavVersion version="0.9.0" build="4a20da5" stage="Developer Release" stageTitle="7 Änderungen seit 0.8.0 – Ziel 0.10.0" note="Prototyp" href="#/menue" />
@@ -188,7 +190,11 @@ export function MenueSeite() {
         <BausteinSeite
             beispiele={
                 <div className="space-y-4">
-                    <Example label="Seitenleiste in zwei Varianten" className="grid gap-6 md:grid-cols-2">
+                    <Example label="Seitenleiste in drei Varianten" className="grid gap-6 md:grid-cols-3">
+                        <div className="space-y-1">
+                            <p className="text-xs font-medium text-muted-foreground">Variante «Schlicht»</p>
+                            <Leiste variant="schlicht" />
+                        </div>
                         <div className="space-y-1">
                             <p className="text-xs font-medium text-muted-foreground">Variante «Fläche»</p>
                             <Leiste variant="flaeche" />
@@ -204,6 +210,7 @@ export function MenueSeite() {
                             value={variant}
                             onChange={setVariant}
                             options={[
+                                { value: 'schlicht', label: 'Schlicht' },
                                 { value: 'flaeche', label: 'Fläche' },
                                 { value: 'balken', label: 'Balken' },
                             ]}

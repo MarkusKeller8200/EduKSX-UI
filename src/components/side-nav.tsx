@@ -30,7 +30,7 @@ import { useDesk } from './workspace';
 
 /*
  * Baustein «Seitenleiste» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.17 und 2.17a, DS31, #174).
- * - SideNav: Hauptmenüs (Variante «Balken» oder «Fläche»), Steuerung «Alle auf/zu» und «Nur ein Menü offen»,
+ * - SideNav: Hauptmenüs (Variante «Balken», «Fläche» oder «Schlicht»), Steuerung «Alle auf/zu» und «Nur ein Menü offen»,
  *   höchstens drei Ebenen, Punkt an zugeklappter Gruppe mit der aktuellen Seite, Einträge «geplant» und extern.
  * - SidebarLayout: Rahmen mit Kopf und Fuss (fest), Menüs (scrollen), Einklappen auf Symbole (Ctrl/⌘ B), Breite
  *   ziehen (200–480 px), «überlagernd» und auf dem Handy Seitenpanel von links mit Wischen.
@@ -67,7 +67,7 @@ export type NavGroup = {
     items?: NavLink[];
 };
 
-export type SideNavVariant = 'balken' | 'flaeche';
+export type SideNavVariant = 'balken' | 'flaeche' | 'schlicht';
 
 /* ---------- Speicher ---------- */
 
@@ -183,7 +183,7 @@ export type SideNavProps = {
     groups: NavGroup[];
     /** id des aktiven Eintrags (Haupt-, Unter- oder Untereintrag) */
     current?: string;
-    /** `balken` (Vorgabe): Farbbalken links; `flaeche`: getönte Fläche mit farbigem Symbol */
+    /** `balken` (Vorgabe): Farbbalken links; `flaeche`: getönte Fläche mit farbigem Symbol; `schlicht`: ohne Farben je Gruppe, Untergruppen als Zwischentitel (#362) */
     variant?: SideNavVariant;
     /** Schlüssel des Moduls: merkt offen/zu und «Nur ein Menü offen» unter `eduksx:nav:<storageKey>` */
     storageKey?: string;
@@ -214,6 +214,7 @@ const ZIEL = 'focus-visible:outline-2 focus-visible:outline-ring';
 
 export function SideNav({ groups, current, variant = 'balken', storageKey, controls, iconOnly: iconOnlyProp, mobile: mobileProp, onNavigate, label = 'Hauptmenü', className }: SideNavProps) {
     const rahmen = useSidebar();
+    const schlicht = variant === 'schlicht';
     const mobile = mobileProp ?? rahmen?.mobile ?? false;
     const iconOnly = iconOnlyProp ?? (rahmen ? rahmen.collapsed && !rahmen.sheet : false);
     const merken = Boolean(storageKey) && !mobile;
@@ -276,7 +277,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                         const g = groups.find((x) => x.id === l.id || (x.items && flach(x.items).some((i) => i.id === l.id)));
                         return (
                             <li key={l.id}>
-                                <EintragLink link={l} farbe={g?.color} aktiv={l.id === current} nurSymbol onSelect={() => gewaehlt(l)} />
+                                <EintragLink link={l} farbe={schlicht ? undefined : g?.color} aktiv={l.id === current} nurSymbol onSelect={() => gewaehlt(l)} />
                             </li>
                         );
                     })}
@@ -303,7 +304,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                 {groups.map((g) => {
                     const auf = istOffen(g);
                     const mitAktuell = gruppeEnthaelt(g, current);
-                    const stil = { '--nav-farbe': g.color ?? 'var(--sidebar-border)', '--nav-symbol': g.color ?? 'currentColor' } as CSSProperties;
+                    const stil = { '--nav-farbe': g.color ?? 'var(--sidebar-border)', '--nav-symbol': schlicht ? 'var(--muted-foreground)' : (g.color ?? 'currentColor'), '--nav-punkt': schlicht ? 'var(--sidebar-primary)' : (g.color ?? 'currentColor') } as CSSProperties;
                     const kopf = cn(
                         'flex w-full items-center gap-2 text-left text-sm',
                         ZIEL,
@@ -326,7 +327,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                                     <span className="flex-1 truncate">{g.label}</span>
                                     {!auf && mitAktuell && (
                                         <span data-edx="menue" data-slot="side-nav-dot" className="inline-flex shrink-0 items-center">
-                                            <span aria-hidden="true" className="size-2 rounded-full bg-(--nav-symbol) [:root[data-kontrast=an]_&]:bg-sidebar-foreground" />
+                                            <span aria-hidden="true" className="size-2 rounded-full bg-(--nav-punkt) [:root[data-kontrast=an]_&]:bg-sidebar-foreground" />
                                             <span className="sr-only">(enthält die aktuelle Seite)</span>
                                         </span>
                                     )}
@@ -345,9 +346,20 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                                 </a>
                             )}
                             {g.items?.length && auf ? (
-                                <ul className={cn('mt-1 space-y-0.5', variant === 'balken' ? 'ml-4 border-l border-sidebar-border pl-2' : 'ml-1')}>
+                                <ul className={cn('mt-1 space-y-0.5', variant === 'flaeche' ? 'ml-1' : schlicht ? 'mb-3 pl-6' : 'ml-4 border-l border-sidebar-border pl-2')}>
                                     {g.items.map((it) =>
-                                        it.items?.length ? (
+                                        schlicht && it.items?.length ? (
+                                            <li key={it.id} className="pt-2">
+                                                <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">{it.label}</p>
+                                                <ul aria-label={it.label} className="space-y-0.5">
+                                                    {it.items.map((u) => (
+                                                        <li key={u.id}>
+                                                            <EintragLink link={u} aktiv={u.id === current} onSelect={() => gewaehlt(u)} />
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </li>
+                                        ) : it.items?.length ? (
                                             <li key={it.id}>
                                                 <button
                                                     type="button"
@@ -375,7 +387,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                                             </li>
                                         ) : (
                                             <li key={it.id}>
-                                                <EintragLink link={it} farbe={g.color} aktiv={it.id === current} onSelect={() => gewaehlt(it)} />
+                                                <EintragLink link={it} farbe={schlicht ? undefined : g.color} aktiv={it.id === current} onSelect={() => gewaehlt(it)} />
                                             </li>
                                         ),
                                     )}

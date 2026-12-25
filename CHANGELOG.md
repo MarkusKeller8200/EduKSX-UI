@@ -20,11 +20,14 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `EDX-UI:listenvergleich`
 - **Anträge für ganze Listen (#293):** `AccessRequests` kennt die Arten `invite_list` und `revoke_list` und zeigt der zweiten
   Person vor dem Entscheid, wen es betrifft. `EDX-UI:antraege`
+- **Seitenleiste «Schlicht» (#362, KONZEPT-BAUSTEINE §2.17a):** `SideNav` kennt neu `variant="schlicht"`, ohne Farben je
+  Hauptmenü und mit Untergruppen als Zwischentiteln. Die Vorgabe `balken` bleibt. `EDX-UI:menue`
 
 ### Geändert
 
 - **Bildvergleich (#349):** Fachbausteine und Seitenmuster sind dabei, 25 Seiten mehr. Fehlt der Browser, endet der Lauf mit
   einer Meldung, statt stehen zu bleiben. `EDX-UI:allgemein`
+- **Testseite (#362):** Die lange Menüliste ist durch die Seitenleiste «Schlicht» ersetzt. `EDX-UI:allgemein`
 
 ## [0.16.0] – 2026-12-25
 
