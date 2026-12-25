@@ -20,8 +20,10 @@ nachführen.
 ## Nachtrag 25.12.2026 – Modul-Icon links oben (#361)
 
 - Auftrag vom 25.12.2026: Jedes Modul zeigt links oben sein Icon in der gewählten Fassung. `AppHeader` und
-  `SideNavHeader` (`module`) angepasst. Status: Im Test nach dem Merge.
-- Übernahme nach dem Release 0.17.0: Glossary entfernt sein eigenes `icon`, Registry prüfen. Status: Offen.
+  `SideNavHeader` (`module`) angepasst. PR #363, 24 Referenzbilder neu (6 Seiten). Status: Im Test nach dem Merge.
+- Übernahme nach dem Release 0.17.0: Glossary entfernt sein eigenes `icon` (EduKSX-Glossary#919), Registry erhält das Icon
+  mit dem Update von selbst, im Browser prüfen. Status: Offen.
+- Nicht geprüft: Screenreader, Einbau in einem Modul. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Wartungsseite (#324)
 
