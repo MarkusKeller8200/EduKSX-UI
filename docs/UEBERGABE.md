@@ -31,7 +31,8 @@ nachführen.
 - #295 (Kachel 25.12.2026): Alle 9 Gruppen werden vor dem Release 0.16.0 abgenommen. Status: In Arbeit.
   - Gruppe 1 vorgeprüft (8 Seiten, 3 Stile, hell, dunkel, Kontrast, Handy; ohne Screenreader): abnehmen Farbschema,
     Erscheinungsbild, Ansicht, Stil; Modulwechsel, Kopfzeile, Neue Version und Fusszeile nach #299 bis #301. Status: Im Test.
-  - #299 bis #303 (Kachel 25.12.2026) umgesetzt, PR #298. Status: Im Test nach dem Merge.
+  - #299 bis #303 (Kachel 25.12.2026) umgesetzt, PR #298, 27 Referenzbilder neu (Pfeil im Modulwechsel, Banner und
+    Fusszeile auf dem Handy, Beispiel «Ausrichtung»). Status: Im Test nach dem Merge.
   - «Freigeben» setzt Projektverantwortliche:r auf der DEV-Seite; Gruppe 9 (Seitenmuster) hat dort noch keinen
     Reiter «Status & Verlauf». Status: Offen.
 - Version 0.16.0: Version-PR erst nach der Abnahme. Status: Offen.
