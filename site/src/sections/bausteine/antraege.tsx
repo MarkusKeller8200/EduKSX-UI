@@ -18,6 +18,8 @@ const DATEN: AccessRequestsData = {
         antrag({ id: 'a2', person: 'Person Muster D', role: 'Datenschutz', description: 'Liest das Sicherheitsprotokoll und setzt einen Halt.', valid_until: '2027-07-31', holders: ['Person Muster E', 'Person Muster F'] }),
         antrag({ id: 'a3', person: 'Person Muster G', kind: 'admin', approve_from: '2026-12-29', actions: ['reject'] }),
         antrag({ id: 'a5', person: 'Fachbereich Lernende', kind: 'mapping', role: 'EduKSX-Registry: Personalien bearbeiten', description: 'Personalien lesen und ändern.' }),
+        antrag({ id: 'a6', person: '', kind: 'invite_list', scope: 'Lehrperson', people: Array.from({ length: 62 }, (_, i) => `person-${i + 1}@schule.example`) }),
+        antrag({ id: 'a7', person: '', kind: 'revoke_list', people: ['Person Muster I', 'Person Muster J', 'Person Muster K', 'Person Muster L', 'Person Muster M', 'Person Muster N'] }),
         antrag({ id: 'a4', person: 'Person Muster H', kind: 'suspend', role: 'Redaktion', valid_from: '2027-01-05', valid_until: '2027-04-30', requested_by: 'Person Muster A', requested_self: true, actions: ['withdraw'] }),
     ],
 };
@@ -77,6 +79,7 @@ import { AccessRequests } from '@eduksx/ui/experimental';
             pruefen={[
                 'Eigener Antrag und Antrag zum eigenen Konto: kein «Bestätigen» und kein «Ablehnen»',
                 '«Datenschutz»: Der Dialog nennt, wer das Recht schon hat, und verlangt den Haken',
+                'Ganze Listen («62 Einladungen», «6 Personen»): Der Dialog zeigt, wen es betrifft',
                 'Wartefrist: Datum statt «Bestätigen»',
                 'Ohne zweite Person bleibt der Antrag offen, mit Hinweis',
                 'Alles mit Tastatur; jeder Knopf nennt für Bildschirmleser Person und Rolle',

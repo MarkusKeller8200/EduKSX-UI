@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
+import { ADDRESS_LIST_LABELS, looksLikeEmail } from '../lib/address-list';
 import { cn } from '../lib/cn';
 import { PortalHead, useResultFocus, useStep, type Outcome } from '../lib/portal';
 import { Alert } from './alert';
@@ -7,6 +8,7 @@ import { Button } from './button';
 import { EmptyState } from './card';
 import { Dialog } from './dialog';
 import { Checkbox, Field, Input, NativeSelect } from './field';
+import { InvitationListDialog } from './invitation-list';
 import { day } from './rights-overview';
 import { CheckSymbol, ClockSymbol, MinusSymbol } from './symbols';
 
@@ -18,12 +20,13 @@ import { CheckSymbol, ClockSymbol, MinusSymbol } from './symbols';
  * - Einladen ergibt immer «Mitglied». Vormerken lässt sich nur, was Ident in `roles` anbietet (EL2).
  * - Lernende und Erziehungsberechtigte stehen nie zur Wahl, auch wenn die Daten sie nennen (EL7).
  * - Ob eine Adresse schon ein Konto in Ident hat, sagt der Baustein nie; nur, ob die Person zur eigenen Schule gehört.
+ * - Ganze Liste einladen (#293, SL1–SL3, SL5): siehe `invitation-list.tsx`. Die Grenzen liefert Ident in `list`.
  * - Der Baustein entscheidet nichts: Ident prüft jeden Schritt. Kein Export, nichts wird im Browser gespeichert.
  */
 
 export type InvitationOutcome = 'accepted' | 'awaiting_confirmation' | 'declined' | 'revoked' | 'expired';
 export type InvitationProblem = 'not_possible' | 'address_invalid' | 'already_member' | 'already_invited' | 'limit' | 'changed' | 'unavailable';
-export type InvitationResult = 'invited' | 'revoked' | 'cancelled' | InvitationProblem;
+export type InvitationResult = 'invited' | 'list_invited' | 'list_requested' | 'revoked' | 'cancelled' | InvitationProblem;
 
 export type OpenInvitation = {
     id: string;
@@ -58,11 +61,31 @@ export type InvitationsData = {
     roles: { id: string; name: string; module: string }[];
     open: OpenInvitation[];
     closed: ClosedInvitation[];
+    /** Grenzen für das Einladen einer Liste; ohne Angabe fehlt «Liste einladen» */
+    list?: InvitationListLimits;
 };
 
-export type InvitationRequest = { action: 'invite'; email: string; group: string; roles: string[]; no_pupil: true } | { action: 'revoke'; id: string };
+/** Grenzen aus Ident (SL3); der Baustein kennt keine eigenen Zahlen */
+export type InvitationListLimits = {
+    /** Höchstzahl Adressen je Liste */
+    max_addresses: number;
+    /** Ab so vielen Adressen der Schule in 24 Stunden wird der Versand ein Antrag mit zweiter Person */
+    approval_from: number;
+    /** Adressen, die in den letzten 24 Stunden schon eingeladen wurden */
+    sent_last_24h: number;
+    second_person_available: boolean;
+};
+
+/** Antwort auf die Prüfung einer Liste: Adressen daraus, die Ident nicht einlädt; nur zur eigenen Schule (RG9) */
+export type InvitationListCheck = { already_member: string[]; already_invited: string[] };
+
+export type InvitationRequest =
+    | { action: 'invite'; email: string; group: string; roles: string[]; no_pupil: true }
+    | { action: 'invite_list'; emails: string[]; group: string; no_pupil: true }
+    | { action: 'revoke'; id: string };
 
 export const INVITATIONS_LABELS = {
+    ...ADDRESS_LIST_LABELS,
     title: 'Einladungen',
     school: 'Schule',
     intro: 'Für Personen, die nicht über Edulog kommen. Der Link gilt einmal und 14 Tage.',
@@ -117,6 +140,27 @@ export const INVITATIONS_LABELS = {
     problemChanged: 'Die Einladung hat sich inzwischen geändert. Die Seite neu laden.',
     problemUnavailable: 'Ident ist zurzeit nicht erreichbar. Bitte später nochmals versuchen.',
     resultInvited: 'Einladung erstellt. Die Mail wird jetzt versendet.',
+    inviteList: 'Liste einladen',
+    listGroupHint: 'Gilt für alle Adressen. Für eine andere Gruppe eine eigene Liste einladen.',
+    listNoPupil: 'Die Liste enthält keine Lernenden und keine Erziehungsberechtigten.',
+    listConfirmMissing: 'Zum Prüfen dieses Feld ankreuzen.',
+    listCheck: 'Liste prüfen',
+    listReviewTitle: 'Einladungen senden?',
+    listBack: 'Zurück',
+    listWillInvite: 'Werden eingeladen',
+    listAlreadyMember: 'Gehören schon zur Schule, erhalten keine Einladung',
+    listAlreadyInvited: 'Haben schon eine offene Einladung',
+    listNothing: 'Alle Adressen gehören schon zur Schule oder sind schon eingeladen. Es gibt nichts zu senden.',
+    listMailHint: 'Alle werden Mitglied. Die Mails gehen nach und nach raus, das kann etwas dauern.',
+    listApprovalTitle: 'Zweite Person nötig',
+    listApproval: 'Ab {n} Adressen in 24 Stunden bestätigt eine zweite Person den Versand. Bis dahin geht keine Mail raus.',
+    listNoSecond: 'An dieser Schule kann das zurzeit niemand. Der Antrag bleibt offen, bis eine weitere Admin-Person bestimmt ist.',
+    listSendOne: '1 Einladung senden',
+    listSend: '{n} Einladungen senden',
+    listRequest: 'Antrag stellen',
+    problemListChanged: 'Seit der Prüfung hat sich etwas geändert. Zurückgehen und die Liste nochmals prüfen.',
+    resultListInvited: 'Einladungen erstellt. Die Mails werden nach und nach versendet.',
+    resultListRequested: 'Antrag gestellt. Die Mails gehen raus, sobald eine zweite Person bestätigt.',
     resultRevoked: 'Einladung widerrufen. Der Link gilt nicht mehr.',
     resultCancelled: 'Abgebrochen. Es wurde nichts geändert.',
 };
@@ -133,6 +177,11 @@ export type InvitationsProps = {
      * erscheint im Dialog, die Eingaben bleiben.
      */
     onAction: (request: InvitationRequest) => Promise<InvitationProblem | void>;
+    /**
+     * Liste prüfen, bevor etwas gesendet wird. Erhält nur Adressen, und erst nach der Bestätigung «keine Lernenden». Ohne
+     * diese Funktion fehlt «Liste einladen».
+     */
+    onCheckList?: (emails: string[]) => Promise<InvitationListCheck | InvitationProblem>;
     /** Ausgang des letzten Schritts; erhält den Fokus, damit er vorgelesen wird */
     result?: InvitationResult | null;
     onDismissResult?: () => void;
@@ -142,7 +191,7 @@ export type InvitationsProps = {
     className?: string;
 };
 
-type Step = { action: 'invite' } | { action: 'revoke'; entry: OpenInvitation };
+type Step = { action: 'invite' | 'invite_list' } | { action: 'revoke'; entry: OpenInvitation };
 
 function problemText(problem: string, t: InvitationsLabels): string {
     switch (problem) {
@@ -165,16 +214,12 @@ function problemText(problem: string, t: InvitationsLabels): string {
 
 function outcomeOf(result: InvitationResult, t: InvitationsLabels): Outcome {
     if (result === 'invited') return { variant: 'success', text: t.resultInvited };
+    if (result === 'list_invited') return { variant: 'success', text: t.resultListInvited };
+    if (result === 'list_requested') return { variant: 'info', text: t.resultListRequested };
     if (result === 'revoked') return { variant: 'success', text: t.resultRevoked };
     if (result === 'cancelled') return { variant: 'info', text: t.resultCancelled };
     return { variant: 'warning', title: t.problemTitle, text: problemText(result, t) };
 }
-
-/** Grobe Prüfung gegen Tippfehler; ob die Adresse gültig ist, entscheidet Ident */
-const looksLikeEmail = (value: string) => {
-    const at = value.indexOf('@');
-    return at > 0 && at === value.lastIndexOf('@') && value.indexOf('.', at + 2) > 0 && !value.endsWith('.') && !/\s/.test(value);
-};
 
 function OutcomeBadge({ outcome, t }: { outcome: InvitationOutcome; t: InvitationsLabels }) {
     if (outcome === 'accepted' || outcome === 'awaiting_confirmation') {
@@ -278,7 +323,7 @@ function Cell({ label, children }: { label: string; children: string }) {
     );
 }
 
-export function Invitations({ data, loadProblem, onRetry, onAction, result, onDismissResult, level = 2, labels, className }: InvitationsProps) {
+export function Invitations({ data, loadProblem, onRetry, onAction, onCheckList, result, onDismissResult, level = 2, labels, className }: InvitationsProps) {
     const t = { ...INVITATIONS_LABELS, ...labels };
     const HList = `h${level + 1}` as 'h3';
     const formId = useId();
@@ -295,7 +340,18 @@ export function Invitations({ data, loadProblem, onRetry, onAction, result, onDi
             <PortalHead
                 level={level}
                 organization={shown?.organization.name ?? null}
-                action={shown?.can_invite && <Button onClick={() => open({ action: 'invite' })}>{t.invite}</Button>}
+                action={
+                    shown?.can_invite && (
+                        <div className="flex flex-wrap gap-2">
+                            {shown.list && onCheckList && (
+                                <Button variant="outline" onClick={() => open({ action: 'invite_list' })}>
+                                    {t.inviteList}
+                                </Button>
+                            )}
+                            <Button onClick={() => open({ action: 'invite' })}>{t.invite}</Button>
+                        </div>
+                    )
+                }
                 outcome={result ? outcomeOf(result, t) : null}
                 outcomeRef={resultRef}
                 onDismissResult={onDismissResult}
@@ -373,8 +429,22 @@ export function Invitations({ data, loadProblem, onRetry, onAction, result, onDi
                 </section>
             )}
 
+            {step?.action === 'invite_list' && shown?.list && onCheckList && (
+                <InvitationListDialog
+                    groups={shown.groups}
+                    limits={shown.list}
+                    t={t}
+                    sending={sending}
+                    problem={problem && (problem === 'changed' ? t.problemListChanged : problemText(problem, t))}
+                    problemText={(p) => problemText(p, t)}
+                    onCheck={onCheckList}
+                    onSubmit={submit}
+                    onClose={close}
+                />
+            )}
+
             <Dialog
-                open={step !== null}
+                open={step !== null && step.action !== 'invite_list'}
                 onOpenChange={(next) => {
                     if (!next) close();
                 }}

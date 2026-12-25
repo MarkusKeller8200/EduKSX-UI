@@ -1013,7 +1013,8 @@ heute bereitsteht. Stand 25.12.2026.
 | Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | `Memberships` (Etappe 1, freigegeben 24.12.2026, experimentell) | Erledigt |
 | Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | `Memberships`, Teil «Personen der Schule», ohne Export | Erledigt |
 | Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | `Invitations` (Etappe 4, freigegeben 25.12.2026, experimentell) | Im Test |
-| Ganze Liste einladen | SL1–SL5 | fehlt, #293; Grenzen und Gruppe sind im Konzept noch zu klären | Offen |
+| Ganze Liste einladen | SL1–SL3, SL5 | `Invitations` mit `data.list` und `onCheckList` (#293, freigegeben 25.12.2026, experimentell); die Grenzen liefert Ident | Im Test |
+| Mit einer neuen Liste vergleichen | SL4 | `MembershipComparison` (#293, experimentell) | Im Test |
 
 Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Konzept eine eigene Freigabe.
 
@@ -1072,7 +1073,27 @@ Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Ko
   Ausgang, Daten und einladende Person.
 - **Keine Aufzählung** (EL10): Der Baustein meldet nur, ob jemand zur eigenen Schule gehört oder schon eingeladen ist, nie
   ob die Adresse ein Konto in Ident hat. Es gibt keine Erinnerung und kein Verlängern.
-- **Nicht enthalten:** die Seite, auf der die eingeladene Person annimmt (EL4), und das Einladen einer Liste (#293).
+- **Ganze Liste** (SL1–SL3, #293), zwei Schritte im Dialog:
+  1. CSV- oder Textdatei wählen, eine Gruppe für alle (Entscheid 25.12.2026), einmal bestätigen, dass keine Lernenden darin
+     stehen. Eine neue Datei verlangt eine neue Bestätigung. Vorher verlässt keine Adresse das Gerät.
+  2. Ident prüft die Adressen (`onCheckList`). Die Übersicht nennt, wie viele eingeladen werden, wer schon zur Schule gehört
+     und wer schon eine offene Einladung hat. Erst dann wird gesendet.
+- **Datei im Browser:** Heraus kommen nur Adressen; andere Spalten und die Datei werden nie übertragen oder gespeichert.
+  Doppelte und ungültige Zeilen stehen mit ihrer Zeilennummer wie in Excel da. Enthalten mehrere Spalten Adressen, wählt die
+  Person die richtige. Excel-Dateien (XLSX) liest der Baustein nicht, er nennt den Weg über CSV.
+- **Grenzen aus Ident** (`data.list`): Höchstzahl je Liste und die Zahl, ab der eine zweite Person nötig ist. Der Baustein
+  kennt keine eigenen Zahlen, weil SL3 sie noch als ZU PRÜFEN führt. Der Antrag erscheint in `AccessRequests`.
+- **Keine Rollen für Listen:** Vormerken geht nur bei einzelnen Personen.
+- **Nicht enthalten:** die Seite, auf der die eingeladene Person annimmt (EL4).
+
+`MembershipComparison` (Kennung `EDX-UI:listenvergleich`), Vergleich mit einer neuen Liste (SL4):
+
+- **Nur ein Vorschlag:** Niemand ist vorgewählt, es gibt kein «Alle wählen». Entzogen wird nach der Auswahl und einer
+  Bestätigung, die alle Betroffenen nennt.
+- **Nicht wählbar:** das eigene Konto und die letzte Admin-Person (`blocked`, E48), mit Grund.
+- **Nicht vergleichbar:** Personen ohne bestätigte Adresse, über Edulog oder aus der Personalgruppe stehen getrennt.
+- **Zweite Person:** über der Grenze `approval_above` aus Ident wird der Entzug ein Antrag.
+- **Nach dem Entzug** sind Datei und Ergebnis weg.
 
 | Offener Punkt | Status |
 | --- | --- |
@@ -1331,3 +1352,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-24: 2.75 Entwicklermodus und §6.9 Kennung im HTML (#280, #281, DS39).
 - 2026-12-25: 2.77 Modul-Symbol und Startbild (#287, DS20).
 - 2026-12-25: 2.78 Wartungsseite als HTML-Datei (#324).
+- 2026-12-25: 2.76 ganze Liste einladen und mit einer Liste vergleichen (#293).

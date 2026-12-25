@@ -5,6 +5,17 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 25.12.2026 – Version 0.17.0
+
+- Auftrag vom 25.12.2026 («mit 0.17.0 weiter machen»): #293 und #349 umgesetzt. Status: Im Test nach dem Merge.
+- #293: eine Gruppe für die ganze Liste (Kachel 25.12.2026). Die Grenzen aus SL3 liefert Ident, der Baustein kennt keine
+  eigenen Zahlen. Status: Im Test.
+- #293 nicht geprüft: Screenreader, Einbau in EduKSX-Ident, echte Excel-Dateien von Windows. Status: Offen.
+- #349: 25 Seiten mehr im Bildvergleich. Beispiele mit dem heutigen Datum brauchen keine Änderung, der Lauf stellt die Uhr
+  fest. Status: Im Test.
+- #356 (triage): axe meldet auf Funktionendiagramm, Stundenplan und Zeitstrahl Namen ohne den sichtbaren Kurztext; bis zur
+  Behebung in `gui-tester/bildvergleich/axe-bekannt.json`. Status: Offen.
+
 ## Nachtrag 25.12.2026 – Wartungsseite (#324)
 
 - `dist/wartungsseite.html` wird aus den Tokens erzeugt (KONZEPT-BAUSTEINE §2.78). Status: Erledigt.

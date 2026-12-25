@@ -152,14 +152,14 @@ DEV: Hostinger-VPS der DEV-Umgebungen per Docker hinter Traefik mit Anmeldung, `
 
 ## 5d. Bildvergleichstests (BESCHLOSSEN 07.12.2026, DS27, #144)
 
-Jede Baustein-Seite wird bei jedem PR mit Referenzbildern verglichen (Playwright `toHaveScreenshot`): hell, dunkel und
-Kontrast, Desktop und Handy. Weicht ein Bild ab, scheitert die CI; die Differenzbilder liegen als Artefakt am Lauf.
+Jede Seite der Bausteine, der Fachbausteine (Core, Planner, KI, Verwaltung) und der Seitenmuster (#349) wird bei jedem PR
+mit Referenzbildern verglichen (Playwright `toHaveScreenshot`): hell, dunkel und Kontrast, Desktop und Handy. Weicht ein Bild ab, scheitert die CI; die Differenzbilder liegen als Artefakt am Lauf.
 Referenzbilder liegen im Repo und werden **nur bewusst** aktualisiert (eigener Befehl, Änderung im PR sichtbar und vom
 Verantwortlichen abgenommen).
 
 **Umsetzung (#144).** `gui-tester/bildvergleich.mjs` baut auf dem Playwright des GUI-Testers auf (keine neue
-Abhängigkeit, B1; PNG lesen und schreiben mit `node:zlib`) und nimmt von jeder Seite der Gruppe «Bausteine» den Bereich
-«Beispiele» auf (`data-slot="baustein-beispiele"` in der Vorlage) – in vier Varianten:
+Abhängigkeit, B1; PNG lesen und schreiben mit `node:zlib`) und nimmt von jeder
+dieser Seiten (Gruppen in `gui-tester/lib/vergleich-seiten.mjs`) den Bereich «Beispiele» auf (`data-slot="baustein-beispiele"` in der Vorlage) – in vier Varianten:
 
 | Variante | Fenster | Einstellung |
 | --- | --- | --- |

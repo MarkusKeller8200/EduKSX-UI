@@ -107,6 +107,8 @@ export const DATEI_ZU_BAUSTEIN = {
     'access-requests': 'antraege',
     'access-review': 'ueberpruefung',
     invitations: 'einladungen',
+    'invitation-list': 'einladungen',
+    'membership-comparison': 'listenvergleich',
     'role-mapping': 'rollenzuordnung',
     'side-nav': 'menue',
     sitemap: 'sitemap',
