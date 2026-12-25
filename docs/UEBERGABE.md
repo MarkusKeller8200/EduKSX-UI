@@ -89,7 +89,10 @@ nachführen.
     25.12.2026 sind die 88 Freigaben in `site/src/stand.json` nachgetragen. Status: Erledigt.
   - GitHub-Token auf dem DEV-Server eintragen, damit Freigaben selbst einen Pull Request öffnen. Status: Offen.
   - #299 bis #344 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
-- Version 0.16.0 «Stile und geprüfte Bausteine» (Titel per Kachel 25.12.2026): Version-PR vorbereitet, Merge nur nach Freigabe. Status: In Arbeit.
+- Version 0.16.0 «Stile und geprüfte Bausteine» (Titel per Kachel 25.12.2026): am 25.12.2026 veröffentlicht (PR #353).
+  Status: Erledigt. Paket auf npm freigeben (Projektverantwortliche:r). Status: Offen.
+- DEV-Abbild brach nach 0.16.0 ab, weil die Probe die längere Antwort mit `head` kürzte (#354, Kachel 25.12.2026). Status: Im Test
+  nach dem Merge.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
 
