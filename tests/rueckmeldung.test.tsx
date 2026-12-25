@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Banner, Button, HoverCard, Popover, Skeleton, Spinner, ToastProvider, useToast } from '../src';
+import { Banner, Button, HoverCard, MoreMenu, Popover, Skeleton, Spinner, ToastProvider, useToast } from '../src';
 
 describe('Rückmeldung aus dem INTRANET (#139)', () => {
     it('Banner: benannter Bereich, Art für Bildschirmleser, Schliessen', async () => {
@@ -44,6 +44,20 @@ describe('Rückmeldung aus dem INTRANET (#139)', () => {
                 expect(screen.getByRole('tooltip').style.translate).toBe('-126px');
                 unmount();
             }
+        } finally {
+            lage.mockRestore();
+            breite.mockRestore();
+        }
+    });
+
+    it('Menü verschiebt sich seitlich ins Bild (#346)', async () => {
+        const user = userEvent.setup();
+        const breite = vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(360);
+        const lage = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => ({ top: 100, bottom: 200, height: 100, left: -14, right: 178, width: 192 }) as DOMRect);
+        try {
+            render(<MoreMenu items={[{ id: 'a', label: 'Ausleihen', onSelect: () => undefined }]} />);
+            await user.click(screen.getByRole('button', { name: 'Weitere Aktionen' }));
+            expect(screen.getByRole('menu').parentElement?.style.translate).toBe('22px');
         } finally {
             lage.mockRestore();
             breite.mockRestore();

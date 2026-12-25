@@ -326,20 +326,20 @@ function ImportBeispiel() {
                                     <TableHeader>
                                         <TableRow>
                                             <TableHead>Zeile</TableHead>
+                                            <TableHead>Prüfung</TableHead>
                                             {ZIELE.map((t) => (
                                                 <TableHead key={t.key}>{t.label}</TableHead>
                                             ))}
-                                            <TableHead>Prüfung</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                         {zeilen.map((z) => (
                                             <TableRow key={z.nr} data-state={z.fehler.length ? 'invalid' : undefined}>
                                                 <TableCell className="tabular-nums">{z.nr}</TableCell>
+                                                <TableCell className="min-w-48">{z.fehler.length ? <span className="font-medium text-destructive-foreground">Fehler: {z.fehler.join(', ')}</span> : 'in Ordnung'}</TableCell>
                                                 {ZIELE.map((t) => (
                                                     <TableCell key={t.key}>{z.werte[t.key] || '–'}</TableCell>
                                                 ))}
-                                                <TableCell className="min-w-48">{z.fehler.length ? <span className="font-medium text-destructive-foreground">Fehler: {z.fehler.join(', ')}</span> : 'in Ordnung'}</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>

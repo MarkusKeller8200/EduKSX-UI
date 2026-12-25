@@ -82,32 +82,33 @@ export type ColumnMappingProps = {
 export function ColumnMapping({ headers, targets, mapping, onMappingChange, sample, caption = 'Spalten zuordnen', className }: ColumnMappingProps) {
     const base = useId();
     return (
-        <div data-edx="muster-import-export" data-slot="column-mapping" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
-            <table className="w-full border-collapse text-sm">
+        <div data-edx="muster-import-export" data-slot="column-mapping" className={cn('relative overflow-x-auto rounded-lg border border-border', className)}>
+            {/* Handy (#348): Feld, Auswahl und Beispiel untereinander. Die Rollen halten die Tabelle für Bildschirmleser zusammen. */}
+            <table role="table" className="w-full border-collapse text-sm max-sm:block">
                 <caption className="sr-only">{caption}</caption>
-                <thead className="bg-muted text-left">
-                    <tr>
-                        <th scope="col" className="px-3 py-2 font-medium">
+                <thead role="rowgroup" className="bg-muted text-left max-sm:sr-only">
+                    <tr role="row">
+                        <th scope="col" role="columnheader" className="px-3 py-2 font-medium">
                             Feld
                         </th>
-                        <th scope="col" className="px-3 py-2 font-medium">
+                        <th scope="col" role="columnheader" className="px-3 py-2 font-medium">
                             Spalte der Datei
                         </th>
                         {sample && (
-                            <th scope="col" className="px-3 py-2 font-medium">
+                            <th scope="col" role="columnheader" className="px-3 py-2 font-medium">
                                 Beispiel
                             </th>
                         )}
                     </tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup" className="max-sm:block">
                     {targets.map((t) => {
                         const id = `${base}-${t.key}`;
                         const wert = mapping[t.key];
                         const fehlt = t.required && (wert === null || wert === undefined);
                         return (
-                            <tr key={t.key} className="border-t border-border align-top" data-missing={fehlt || undefined}>
-                                <th scope="row" className="px-3 py-2 text-left font-normal">
+                            <tr key={t.key} role="row" className="border-t border-border align-top max-sm:block max-sm:py-2 max-sm:first:border-t-0" data-missing={fehlt || undefined}>
+                                <th scope="row" role="rowheader" className="px-3 py-2 text-left font-normal max-sm:block max-sm:py-1">
                                     <label htmlFor={id} className="font-medium">
                                         {t.label}
                                         {t.required && (
@@ -118,7 +119,7 @@ export function ColumnMapping({ headers, targets, mapping, onMappingChange, samp
                                     </label>
                                     {t.hint && <p className="text-xs text-muted-foreground">{t.hint}</p>}
                                 </th>
-                                <td className="min-w-44 px-3 py-2">
+                                <td role="cell" className="px-3 py-2 max-sm:block max-sm:py-1 sm:min-w-44">
                                     <NativeSelect
                                         id={id}
                                         required={t.required}
@@ -140,7 +141,12 @@ export function ColumnMapping({ headers, targets, mapping, onMappingChange, samp
                                         </p>
                                     )}
                                 </td>
-                                {sample && <td className="px-3 py-2 break-all text-muted-foreground">{wert === null || wert === undefined ? '–' : sample[wert] || '(leer)'}</td>}
+                                {sample && (
+                                    <td role="cell" className="px-3 py-2 wrap-anywhere text-muted-foreground max-sm:block max-sm:pt-0 max-sm:pb-1 max-sm:text-xs">
+                                        <span className="sm:hidden">Beispiel: </span>
+                                        {wert === null || wert === undefined ? '–' : sample[wert] || '(leer)'}
+                                    </td>
+                                )}
                             </tr>
                         );
                     })}
