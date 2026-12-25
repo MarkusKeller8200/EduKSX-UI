@@ -1151,8 +1151,9 @@ ist kein Entwicklungsauftrag.
 ### 6.7 Betrieb auf DEV
 
 - Ein Docker-Abbild mit App und Server, auf dem **Hostinger-VPS der DEV-Umgebungen** hinter dem vorhandenen Traefik
-  (`ui-dev.markussx.ch`, neben Intranet, Glossary und Registry; kein eigener Server). Ausrollen nach jedem Merge auf
-  `main` per SSH mit erzwungenem Befehl, wie Glossary und Registry (#135, gui-tester/README.md). Nie auf PROD oder TEST; der Server startet nur lokal oder mit einem Host, der «dev» im Namen trägt.
+  (`ui-dev.markussx.ch`, neben Intranet, Glossary und Registry; kein eigener Server). Nach jedem Merge
+  auf `main` baut GitHub das Abbild mit Herkunftsnachweis, Komodo holt es selbst (alle 10 Minuten, #135, #254,
+  gui-tester/README.md). Aus dem Repository gibt es keinen Zugang zum Server. Nie auf PROD oder TEST; der Server startet nur lokal oder mit einem Host, der «dev» im Namen trägt.
 - Die ganze App liegt auf DEV hinter der Anmeldung der App (Login-Seite `/anmelden`, §2.47, statt Basic Auth). Schreiben
   (Knöpfe) nur mit Anfragen derselben Herkunft.
 - Datenbank und Berichte liegen im Volume und werden täglich gesichert.

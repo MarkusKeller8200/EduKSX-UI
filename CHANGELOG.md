@@ -72,6 +72,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Kennung im HTML (#280, DS39, KONZEPT-BAUSTEINE §6.9):** Jeder sichtbare Baustein trägt `data-edx="<seite>"`. Am
   Aussehen ändert sich nichts; Momentaufnahmen von HTML in Modul-Tests können abweichen. «Verwendet in» erfasst dazu 30
   weitere Dateien. `EDX-UI:allgemein`
+- **DEV-Abbild mit Herkunftsnachweis (#254):** Jedes veröffentlichte Abbild des DEV-Servers trägt eine Attestation.
+  `EDX-UI:allgemein`
+
+### Entfernt
+
+- **Ausrollen auf dev per SSH (#254):** Job im Workflow «DEV-Abbild», `ui-deploy.sh` und die Einrichtung des Schlüssels.
+  Komodo holt neue Stände selbst. `EDX-UI:allgemein`
 
 ## [0.14.0] – 2026-12-24
 

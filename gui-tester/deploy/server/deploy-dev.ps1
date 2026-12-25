@@ -1,6 +1,6 @@
 ﻿<#
-  EduKSX-UI von Hand auf den DEV-Server ausrollen (#135). Nie PROD oder TEST. Normalfall ist der Workflow
-  «DEV-Abbild», der nach jedem Merge auf main selbst ausrollt; dieses Skript nur als Ausweg mit eigenem SSH-Zugang.
+  EduKSX-UI von Hand auf den DEV-Server ausrollen (#135). Nie PROD oder TEST. Normalfall ist
+  Komodo, das jeden neuen Stand von main selbst holt (#254); dieses Skript nur als Notausgang mit eigenem SSH-Zugang.
   Kopiert compose.yaml und sichern.sh per SSH in den Ordner auf dem Server, holt das neueste Abbild aus der
   GitHub Container Registry und startet es neu. Die Daten (SQLite, Berichte) bleiben im Volume erhalten.
 

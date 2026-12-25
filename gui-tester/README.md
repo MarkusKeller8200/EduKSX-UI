@@ -103,17 +103,21 @@ wird automatisch angelegt.
 
 Die App läuft als Docker-Abbild auf dem **Hostinger-VPS der DEV-Umgebungen** (`76.13.156.138`, neben Intranet,
 Glossary-dev und Registry-dev) hinter dem vorhandenen Traefik, mit Anmeldung. Gleiches Muster wie Glossary und Registry:
-GitHub baut das Abbild, ein Workflow meldet sich per SSH als `deploy` an und darf dort nur `/usr/local/bin/ui-deploy`
-ausführen. Kein neuer Server und kein neuer Traefik nötig, nur ein eigener Ordner. Nie auf PROD oder TEST: Der Server
-startet nur mit `GUI_TESTER_ENV=dev` und einem Host mit «dev» im Namen.
+GitHub baut das Abbild, Komodo prüft alle 10 Minuten auf einen neuen Stand und holt ihn selbst, mit Prüfung und
+Rücksprung (#254). Aus diesem Repository gibt es keinen Zugang zum Server. Nie auf PROD oder TEST: Der Server startet nur
+mit `GUI_TESTER_ENV=dev` und einem Host mit «dev» im Namen.
 
 | Umgebung | Server | Adresse | Wann | Daten |
 |---|---|---|---|---|
-| dev | Hostinger-VPS (Traefik) | `ui-dev.markussx.ch` | jeder Merge auf `main` (Workflow «DEV-Abbild») | GUI-Prototypen (SQLite), nur erfundene Beispiele |
+| dev | Hostinger-VPS (Traefik) | `ui-dev.markussx.ch` | jeder Merge auf `main`, spätestens 10 Minuten nach dem Bau (Komodo) | GUI-Prototypen (SQLite), nur erfundene Beispiele |
 
-- **Abbild:** `ghcr.io/markuskeller8200/eduksx-ui-dev:latest` und `:<commit>`; bei PRs nur Probelauf.
+- **Abbild:** `ghcr.io/markuskeller8200/eduksx-ui-dev:latest` und `:<commit>`; bei PRs nur Probelauf. Dev zeigt immer
+  `main`; einen Branch schaut man lokal im Docker an (`docker-lokal.ps1`).
+- **Herkunftsnachweis:** Jedes veröffentlichte Abbild trägt eine Attestation. Prüfen:
+  `gh attestation verify oci://ghcr.io/markuskeller8200/eduksx-ui-dev:latest --repo MarkusKeller8200/EduKSX-UI`
 - **Dateien:** `deploy/server/` – `compose.yaml` (Traefik-Labels, Volume `/data`), `.env.beispiel`, `passwort.sh`,
-  `ui-deploy.sh` (erzwungener Befehl), `sichern.sh` (tägliche Sicherung), `deploy-dev.ps1` (Ausweg von Hand).
+  `einrichten.sh`, `sichern.sh` (tägliche Sicherung), `deploy-dev.ps1` (Notausgang von Hand). Änderungen an diesen
+  Dateien kommen nicht mit dem Abbild auf den Server; sie sind dort bzw. im Stack der Betriebsplattform nachzuführen.
 - **Daten:** Volume `daten` → `/data/prototypen.sqlite` (GUI-Prototypen), `/data/berichte`, `/data/sicherungen`.
 - **Traefik** läuft dort mit `network_mode: host` (aus dem Intranet-Setup); er findet den Container über die Labels,
   ein gemeinsames Netz braucht es nicht. Einstiegspunkt `websecure`, Zertifikat `letsencrypt`.
@@ -142,18 +146,13 @@ curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui
 less /tmp/passwort.sh && bash /tmp/passwort.sh
 ```
 
-**Umstieg von Basic Auth:** einmal `passwort.sh` ausführen, **bevor** der PR mit der Anmeldung gemergt wird (vom
-PR-Branch: `…/EduKSX-UI/<branch>/gui-tester/deploy/server/passwort.sh`). Danach rollt der Merge `compose.yaml` ohne
-Basic Auth und das neue Abbild zusammen aus. Fehlt der Hash, bricht das Ausrollen ab und der bisherige Stand (mit Basic
-Auth) läuft weiter.
-
 Lokal ist die Anmeldung aus; zum Ausprobieren `DEV_PASSWORT_HASH` setzen (Hash: `node lib/anmeldung.mjs hash`, Passwort
 über die Eingabe).
 
 ### Einmalig auf dem Server (hPanel → VPS → Browser-Terminal, als root)
 
 Der Benutzer `deploy` besteht bereits (Glossary, Registry). Am einfachsten alles mit `einrichten.sh` (fragt nur das
-Passwort für die Anmeldung, zeigt am Schluss die beiden Werte für GitHub):
+Passwort für die Anmeldung):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/einrichten.sh -o /tmp/einrichten.sh
@@ -172,18 +171,7 @@ chown deploy:deploy .env && chmod 600 .env
 curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/passwort.sh -o /tmp/passwort.sh
 bash /tmp/passwort.sh                              # Passwort für die Anmeldung → DEV_PASSWORT_HASH in .env
 
-# 2. Erzwungener Befehl
-curl -fsSL https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/gui-tester/deploy/server/ui-deploy.sh -o /tmp/ui-deploy.sh
-less /tmp/ui-deploy.sh                             # kurz ansehen
-install -m 755 -o root -g root /tmp/ui-deploy.sh /usr/local/bin/ui-deploy
-
-# 3. Schlüssel nur für EduKSX-UI, darf nur ui-deploy ausführen
-ssh-keygen -t ed25519 -N "" -C "github-deploy-eduksx-ui" -f /root/ui-deploy-neu
-printf 'command="/usr/local/bin/ui-deploy",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty %s\n' \
-  "$(cat /root/ui-deploy-neu.pub)" >> /home/deploy/.ssh/authorized_keys
-cat /root/ui-deploy-neu                            # → Secret VPS_SSH_KEY (ganzer Inhalt)
-
-# 4. Sicherung (nach dem ersten Ausrollen)
+# 2. Sicherung (nach dem ersten Ausrollen)
 ( crontab -l 2>/dev/null; echo '30 2 * * * /docker/eduksx-ui/sichern.sh >> /docker/eduksx-ui/sichern.log 2>&1' ) | crontab -
 ```
 
@@ -193,26 +181,21 @@ cat /root/ui-deploy-neu                            # → Secret VPS_SSH_KEY (gan
 
 ### GitHub (EduKSX-UI)
 
-| Wo | Eintrag |
-|---|---|
-| Settings → Environments → **New environment** `dev` → Secrets | `VPS_SSH_KEY` = Inhalt von `/root/ui-deploy-neu`; `VPS_KNOWN_HOSTS` = gleicher Wert wie im Glossary |
-| Environment **dev** → Variables | `VPS_HOST=76.13.156.138`, `VPS_USER=deploy`, `DEV_HOST=ui-dev.markussx.ch` |
-| Settings → Secrets and variables → Actions → **Variables** (Repository) | `DEPLOY_ENABLED=true` |
+Zum Ausrollen braucht es in GitHub keine Variablen und keine Secrets.
 
 Optional für den Abgleich der Freigaben (#133): fein eingeschränktes Token nur für EduKSX-UI (Contents und Pull
 requests lesen/schreiben) **auf dem Server** in `.env` als `GUI_PROTOTYP_GITHUB_TOKEN` – nie in GitHub oder im Chat.
 
 ### Erstes Ausrollen
 
-1. Actions → **DEV-Abbild** → Run workflow (`main`). Baut, prüft, veröffentlicht und rollt aus.
+1. Actions → **DEV-Abbild** → Run workflow (`main`). Baut, prüft und veröffentlicht.
 2. Nach dem ersten Lauf ist das Paket privat: GitHub → Profil → Packages → `eduksx-ui-dev` → Package settings →
-   Change visibility → **Public** (der Server holt ohne Anmeldung; im Abbild stehen keine Geheimnisse). Danach den
-   Workflow nochmals starten.
+   Change visibility → **Public** (der Server holt ohne Anmeldung; im Abbild stehen keine Geheimnisse). Danach holt
+   Komodo das Abbild spätestens nach 10 Minuten.
 3. Prüfen: `https://ui-dev.markussx.ch/` zeigt die Anmeldeseite, nach der Anmeldung das Hauptmenü.
-4. Aufräumen: `shred -u /root/ui-deploy-neu` (privater Schlüssel nur noch in GitHub).
 
-Danach rollt jeder Merge auf `main` selbst aus; bei einem Fehler startet wieder das vorherige Abbild. Die Daten bleiben
-im Volume erhalten. Von Hand (Ausweg): `.\gui-tester\deploy\server\deploy-dev.ps1 -Server root@76.13.156.138`.
+Danach kommt jeder Merge auf `main` von selbst auf dev; bei einem Fehler startet wieder das vorherige Abbild. Die Daten
+bleiben im Volume erhalten. Notausgang von Hand: `.\gui-tester\deploy\server\deploy-dev.ps1 -Server root@76.13.156.138`.
 
 ## Sicherheit
 
