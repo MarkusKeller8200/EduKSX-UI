@@ -32,14 +32,15 @@ export function Tile({ title, icon, children, href, action, span = 1, className 
                 className,
             )}
         >
-            <h3 className="flex items-center gap-2 text-sm font-semibold">
+            <h3 className="flex min-h-8 items-center gap-2 text-sm font-semibold">
                 {icon && (
                     <span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground [&_svg]:size-4">
                         {icon}
                     </span>
                 )}
                 {href ? (
-                    <a href={href} className="inline-flex min-h-11 items-center outline-none after:absolute after:inset-0 after:content-['']">
+                    // -my-1.5: 44 px Ziel, ohne den Titel gegenüber Kacheln ohne Link zu verschieben (#335)
+                    <a href={href} className="-my-1.5 inline-flex min-h-11 items-center outline-none after:absolute after:inset-0 after:content-['']">
                         {title}
                     </a>
                 ) : (

@@ -93,6 +93,7 @@ describe('Invitations (#255)', () => {
         await user.click(screen.getByRole('button', { name: /^Widerrufen\s?, Einladung für person-a@schule\.example/ }));
         const dialog = screen.getByRole('dialog', { name: 'Einladung widerrufen?' });
         expect(onAction).not.toHaveBeenCalled();
+        expect(within(dialog).getByRole('button', { name: 'Widerrufen' })).toHaveClass('bg-destructive');
         await user.click(within(dialog).getByRole('button', { name: 'Widerrufen' }));
         await waitFor(() => expect(onAction).toHaveBeenCalledWith({ action: 'revoke', id: 'e1' }));
     });

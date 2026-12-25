@@ -384,7 +384,7 @@ export function Invitations({ data, loadProblem, onRetry, onAction, result, onDi
                         <Button variant="outline" onClick={close} disabled={sending}>
                             {t.cancel}
                         </Button>
-                        <Button type="submit" form={formId} loading={sending}>
+                        <Button type="submit" form={formId} variant={step?.action === 'revoke' ? 'destructive' : undefined} loading={sending}>
                             {step?.action === 'revoke' ? t.revoke : t.send}
                         </Button>
                     </>
