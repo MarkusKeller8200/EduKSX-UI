@@ -30,6 +30,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   EduKSX-Ident: einzelne Personen einladen, offene Einladungen widerrufen, Ausgang sehen. `EDX-UI:einladungen`
 - **Anträge (#255):** `AccessRequests` kennt die Art `mapping` für weitreichende Zuordnungen. `EDX-UI:antraege`
 
+### Behoben
+
+- **Bildvergleich (#289):** meldet Farbänderungen auf Flächen, die unter der Schwelle für Kantenglättung liegen, etwa von
+  #D97400 auf #FF8A00. Die Referenzbilder zeigen neu das CI-Orange. Module müssen nichts anpassen. `EDX-UI:allgemein`
+
 ## [0.15.0] – 2026-12-25
 
 **In Kürze:** Das Orange ist näher am CI, und Kopfzeile, Fusszeile, Tabelle und Diagramme können mehr. Ein

@@ -23,8 +23,10 @@ nachführen.
   PR #292. Nicht geprüft: Screenreader, Einbau in EduKSX-Ident. Status: Im Test nach dem Merge.
 - #255 Etappe 4 (Kachel 25.12.2026): `Invitations` für einzelne Personen (PR #294). Nicht geprüft: Screenreader, Einbau in
   EduKSX-Ident. Status: Im Test nach dem Merge. Damit sind alle Bausteine aus #255 gebaut; das Einladen einer Liste ist #293 (triage). Status: Offen.
-- Danach offen in 0.16.0: Bildvergleich (#289) und Liste einladen (#293), je mit eigener Freigabe; dazu #260.
-  Status: Offen.
+- #289 (Kachel 25.12.2026): Der Bildvergleich meldet Farbänderungen auf Flächen schon ab mehr als 3 je Kanal (TESTSEITE
+  §5d), Referenzbilder neu mit CI-Orange. Status: Im Test nach dem Merge.
+- Liste einladen (#293): in die nächste Version verschoben, braucht eine Freigabe. Status: Offen.
+- #260 (Designlabor) läuft in einem anderen Thread. Status: In Arbeit.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
 
@@ -35,8 +37,8 @@ nachführen.
   (PR #285). Danach offen: Rollenzuordnung und Einladungen, je mit eigener Freigabe. Status: Offen.
 - 0.15.0 enthält nur noch #286 und #254 (Kachel 25.12.2026); der Rest von #255 und #260 sind in 0.16.0. Beide
   sind abgehakt und geschlossen, die Version ist veröffentlicht. Status: Erledigt.
-- #289 (triage, 0.16.0): Der Bildvergleich übersieht kleinere Farbänderungen, die Referenzbilder zeigen noch das alte
-  Orange. Status: Offen.
+- #289: Der Bildvergleich übersah kleinere Farbänderungen, die Referenzbilder zeigten noch das alte Orange. Behoben, siehe
+  Nachtrag zu 0.16.0. Status: Erledigt.
 - Entscheid 25.12.2026 (Kachel): Theme «EduKSX - Orange» hell mit CI-Orange #FF8A00 auf Flächen; #D97400 nur noch für
   dünne Markierungen (Striche, Schalter, Balken, Auswahl), neues Token `primary-mark` (#286). Status: Im Test
   (PR #288). DS19 in EduKSX-Architektur nachgeführt (dort PR 447). Status: Erledigt.
