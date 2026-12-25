@@ -25,7 +25,7 @@ export type ProgressProps = {
     className?: string;
 };
 
-const TONE = { default: 'bg-primary', success: 'bg-success', warning: 'bg-warning', destructive: 'bg-destructive' } as const;
+const TONE = { default: 'bg-primary-mark', success: 'bg-success', warning: 'bg-warning', destructive: 'bg-destructive' } as const;
 
 export function Progress({ label, value, max = 100, showValue = true, hint, tone = 'default', className }: ProgressProps) {
     const known = typeof value === 'number';

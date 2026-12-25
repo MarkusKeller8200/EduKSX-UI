@@ -94,7 +94,7 @@ export function TargetActual({ label, target, actual, unit, hours = false, decim
                 </div>
             </dl>
             <div aria-hidden="true" className="relative h-2 rounded-full bg-muted">
-                <div className={cn('h-2 rounded-full', ton === 'bad' ? 'bg-destructive' : ton === 'warn' ? 'bg-warning' : 'bg-primary')} style={{ width: `${(ratio / 1.5) * 100}%` }} />
+                <div className={cn('h-2 rounded-full', ton === 'bad' ? 'bg-destructive' : ton === 'warn' ? 'bg-warning' : 'bg-primary-mark')} style={{ width: `${(ratio / 1.5) * 100}%` }} />
                 <div className="absolute -top-1 h-4 w-0.5 bg-foreground" style={{ left: `${(1 / 1.5) * 100}%` }} title={l.target} />
             </div>
         </div>

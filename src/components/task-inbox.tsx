@@ -176,7 +176,7 @@ export function NotificationBell({ notifications, onMarkAllRead, onShowAll, clas
                                             {n.text && <span className="block text-xs text-muted-foreground">{n.text}</span>}
                                             <span className="block text-xs text-muted-foreground">{n.time}</span>
                                         </span>
-                                        {!n.read && <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" />}
+                                        {!n.read && <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-primary-mark" />}
                                     </button>
                                 </li>
                             ))}

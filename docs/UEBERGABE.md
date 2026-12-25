@@ -15,7 +15,8 @@ nachführen.
 - 0.15.0 wird erst nach weiteren Etappen für Ident vorbereitet (Kachel 25.12.2026). Offen darin: #254, #255, #260.
   Status: Offen.
 - Entscheid 25.12.2026 (Kachel): Theme «EduKSX - Orange» hell mit CI-Orange #FF8A00 auf Flächen; #D97400 nur noch für
-  dünne Markierungen (Striche, Schalter, Balken, Auswahl). Ändert DS19. Status: Offen.
+  dünne Markierungen (Striche, Schalter, Balken, Auswahl), neues Token `primary-mark` (#286). Status: Im Test nach dem
+  Merge. DS19 in EduKSX-Architektur ist noch nachzuführen. Status: Offen.
 - Vorschlag 25.12.2026: Umschaltung der Formensprache neben dem Theme (Arbeitsname «Stil»), Skizzen im Chat. Nichts
   gebaut; DS20 und M6 stehen noch dagegen. Status: Offen.
 

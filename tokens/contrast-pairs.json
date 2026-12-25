@@ -127,17 +127,17 @@
       "min": 4.5
     },
     {
-      "foreground": "primary",
+      "foreground": "primary-mark",
       "background": "background",
       "min": 3
     },
     {
-      "foreground": "primary",
+      "foreground": "primary-mark",
       "background": "muted",
       "min": 3
     },
     {
-      "foreground": "primary",
+      "foreground": "primary-mark",
       "background": "card",
       "min": 3
     },

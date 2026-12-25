@@ -102,7 +102,7 @@ export function FolderTree({ label, folders, selected, onSelect, defaultExpanded
                         className={cn(
                             'flex cursor-pointer items-center gap-1.5 rounded-md py-1 pr-2 outline-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring',
                             gewaehlt && 'bg-accent font-medium text-accent-foreground',
-                            ziel === f.node.id && 'ring-2 ring-primary',
+                            ziel === f.node.id && 'ring-2 ring-primary-mark',
                         )}
                         style={{ paddingLeft: `${(f.level - 1) * 1 + 0.25}rem` }}
                     >

@@ -21,6 +21,10 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   sichtbaren Text. Tests, die Termine über den Namen suchen, sind anzupassen. `EDX-UI:kalender`
 - **Wortmarke (#266):** Segmente erscheinen über `::before`, axe-core meldet den Kontrast des Logos nicht mehr. Tests, die
   den Text der Wortmarke lesen, prüfen neu den Namen (`aria-label`). `EDX-UI:brand-wordmark`
+- **CI-Orange im Theme «EduKSX - Orange» (#286):** Knöpfe, Abzeichen, Zähler und gewählte Tage sind hell neu #FF8A00
+  statt #D97400. Dünne Markierungen (Striche, Schalter, Balken, Auswahl) behalten #D97400 über das neue Token
+  `primary-mark`. Eigene Themes setzen `primary-mark` zusätzlich, in der Regel gleich wie `primary`; eigene Bausteine
+  nutzen es für Markierungen ohne Schrift. `EDX-UI:button`
 - **Fusszeile (#277):** Darstellung in allen Modulen im ruhigen Glossary-Stil: Links in Linkfarbe, unterstrichen beim
   Zeigen, ganze Linktexte ohne Trennung, «Developed by» rechts. Auf dem Handy öffnen die Links über der Zeile mit dem
   Knopf. Neu `linkComponent` für Links des Frameworks. Tests, die «Version x» als einen Text suchen, prüfen neu den Namen

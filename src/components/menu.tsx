@@ -352,7 +352,7 @@ export function NavMenu({ groups, current, label = 'Navigation', className }: Na
                     const aktiv = g.id === current || g.items?.some((i) => i.id === current);
                     const knopf = cn(
                         'inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4',
-                        aktiv && 'text-foreground shadow-[inset_0_-2px_0_var(--primary)]',
+                        aktiv && 'text-foreground shadow-[inset_0_-2px_0_var(--primary-mark)]',
                     );
                     return (
                         <li key={g.id} className="relative">

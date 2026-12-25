@@ -91,7 +91,7 @@ export function Dock({ actions, label = 'Hauptaktionen', preview = false, classN
                     const cls = cn(
                         'relative flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-md px-1 text-foreground focus-visible:outline-2 focus-visible:outline-ring',
                         // aktuelle Seite: fett und Balken oben (nicht nur Farbe); Orange nie als kleine Schrift
-                        a.current && 'font-semibold before:absolute before:inset-x-3 before:top-0 before:h-1 before:rounded-b before:bg-primary',
+                        a.current && 'font-semibold before:absolute before:inset-x-3 before:top-0 before:h-1 before:rounded-b before:bg-primary-mark',
                     );
                     return (
                         <li key={a.label} className="min-w-0 flex-1">

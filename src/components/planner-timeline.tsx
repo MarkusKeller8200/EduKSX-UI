@@ -138,7 +138,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                     </div>
                     <div className="grid border-b border-border" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} aria-hidden="true">
                         {tage.map((d) => (
-                            <div key={d} className={cn('border-l border-border py-1 text-center text-2xs leading-tight', isWeekend(d) && 'text-muted-foreground', d === today && 'font-semibold text-primary')}>
+                            <div key={d} className={cn('border-l border-border py-1 text-center text-2xs leading-tight', isWeekend(d) && 'text-muted-foreground', d === today && 'font-semibold text-primary-mark')}>
                                 {n <= 14 && <span className="block">{WEEKDAYS_SHORT_DE[weekday(d)]}</span>}
                                 <span className="tabular-nums">{dateParts(d).d}</span>
                             </div>
@@ -195,7 +195,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                                         return (
                                             <li key={i.id} className="absolute z-(--layer-raised) -translate-x-1/2 -translate-y-1/2" style={{ left: `${(l.x0 + l.x1) / 2}%`, top: l.y }}>
                                                 <button type="button" aria-label={name(i)} title={name(i)} onClick={() => onItemSelect?.(i)} className="flex cursor-pointer items-center gap-1 rounded focus-visible:outline-2 focus-visible:outline-ring">
-                                                    <DiamondSymbol className={cn('size-5 fill-current', warn ? 'text-warning' : 'text-primary')} />
+                                                    <DiamondSymbol className={cn('size-5 fill-current', warn ? 'text-warning' : 'text-primary-mark')} />
                                                     <span className="whitespace-nowrap rounded bg-card/90 px-1 text-xs font-medium">{i.title}</span>
                                                 </button>
                                             </li>
@@ -238,7 +238,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                             <li key={i.id}>
                                 <button type="button" onClick={() => onItemSelect?.(i)} className="grid w-full cursor-pointer gap-1 rounded-lg border border-border bg-card p-3 text-left text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
                                     <span className="flex items-center gap-2 font-medium">
-                                        {i.kind === 'meilenstein' ? <DiamondSymbol className="size-4 fill-current text-primary" /> : <span aria-hidden="true" className={cn('size-2 rounded-full', VALUE_COLOR_CLASSES[lane?.color ?? 'brand'].dot)} />}
+                                        {i.kind === 'meilenstein' ? <DiamondSymbol className="size-4 fill-current text-primary-mark" /> : <span aria-hidden="true" className={cn('size-2 rounded-full', VALUE_COLOR_CLASSES[lane?.color ?? 'brand'].dot)} />}
                                         {i.title}
                                         {istKaputt(i.id) && <span className="ml-auto text-xs font-normal text-foreground">⚠ Abhängigkeit</span>}
                                     </span>
@@ -249,7 +249,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                                     {i.progress !== undefined && i.kind !== 'meilenstein' && (
                                         <span className="flex items-center gap-2 text-xs">
                                             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                                                <span className="block h-full bg-primary" style={{ width: `${i.progress}%` }} />
+                                                <span className="block h-full bg-primary-mark" style={{ width: `${i.progress}%` }} />
                                             </span>
                                             <span className="tabular-nums">{i.progress} %</span>
                                         </span>
@@ -329,7 +329,7 @@ export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect
                                             {last}/{r.capacity}
                                         </span>
                                         <span aria-hidden="true" className="mt-1 block h-1.5 overflow-hidden rounded-full bg-muted">
-                                            <span className={cn('block h-full', ueber ? 'bg-destructive' : voll ? 'bg-warning' : 'bg-primary')} style={{ width: `${Math.min(100, anteil * 100)}%` }} />
+                                            <span className={cn('block h-full', ueber ? 'bg-destructive' : voll ? 'bg-warning' : 'bg-primary-mark')} style={{ width: `${Math.min(100, anteil * 100)}%` }} />
                                         </span>
                                         {ueber && <span className="mt-0.5 block text-2xs font-medium text-destructive-foreground">überbucht</span>}
                                         {voll && <span className="mt-0.5 block text-2xs text-muted-foreground">fast voll</span>}

@@ -18,7 +18,7 @@ const pages = [
     ['codex', 'Codex'], ['prinzipien', 'Prinzipien'], ['mitmachen', 'Mitmachen'],
 ] as const;
 const link = 'text-link underline underline-offset-4';
-const tile = 'rounded-xl border border-border bg-card p-4 text-card-foreground hover:border-primary';
+const tile = 'rounded-xl border border-border bg-card p-4 text-card-foreground hover:border-primary-mark';
 
 export function Designlabor() {
     return (

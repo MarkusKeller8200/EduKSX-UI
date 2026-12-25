@@ -213,7 +213,7 @@ export function MiniCalendar({ value, onChange, eventDays = [], marks = [], show
                                             )}
                                         >
                                             {t.d}
-                                            {mitTermin.has(d) && <span aria-hidden="true" className={cn('absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full', gewaehlt ? 'bg-primary-foreground' : 'bg-primary')} />}
+                                            {mitTermin.has(d) && <span aria-hidden="true" className={cn('absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full', gewaehlt ? 'bg-primary-foreground' : 'bg-primary-mark')} />}
                                         </button>
                                     </td>
                                 );

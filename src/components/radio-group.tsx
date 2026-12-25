@@ -63,7 +63,7 @@ export function RadioGroup({ legend, options, value, onChange, name, hint, error
                                 required={required}
                                 aria-describedby={oHint}
                                 onChange={() => onChange(o.value)}
-                                className="peer mt-0.5 size-4 cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60"
+                                className="peer mt-0.5 size-4 cursor-pointer accent-primary-mark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60"
                             />
                             <label htmlFor={id} className="cursor-pointer text-sm leading-normal text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
                                 {o.label}

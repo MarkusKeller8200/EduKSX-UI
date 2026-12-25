@@ -44,7 +44,7 @@ export type ApprovalStage = {
 
 const ZUSTAND: Record<ApprovalState, { text: string; icon: ReactNode; cls: string }> = {
     open: { text: 'offen', icon: <ClockSymbol className="size-3.5" />, cls: 'text-muted-foreground' },
-    current: { text: 'ist dran', icon: <UserSymbol className="size-3.5" />, cls: 'text-primary' },
+    current: { text: 'ist dran', icon: <UserSymbol className="size-3.5" />, cls: 'text-primary-mark' },
     approved: { text: 'freigegeben', icon: <CheckSymbol className="size-3.5" />, cls: 'text-success' },
     rejected: { text: 'abgelehnt', icon: <ErrorSymbol className="size-3.5" />, cls: 'text-destructive-foreground' },
     skipped: { text: 'übersprungen', icon: <RepeatSymbol className="size-3.5" />, cls: 'text-muted-foreground' },
@@ -105,7 +105,7 @@ export function ApprovalFlow({ title = 'Freigabeweg', stages, mode = 'sequential
                     const st = stageState(s);
                     const need = s.required ?? s.people.length;
                     return (
-                        <li key={s.id} data-state={st} className={cn('relative grid gap-2 border-l-2 pl-4', st === 'approved' ? 'border-success' : st === 'rejected' ? 'border-destructive' : st === 'current' ? 'border-primary' : 'border-border')}>
+                        <li key={s.id} data-state={st} className={cn('relative grid gap-2 border-l-2 pl-4', st === 'approved' ? 'border-success' : st === 'rejected' ? 'border-destructive' : st === 'current' ? 'border-primary-mark' : 'border-border')}>
                             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                                 <span className="font-medium">
                                     {mode === 'sequential' && <span className="mr-1 tabular-nums text-muted-foreground">{i + 1}.</span>}

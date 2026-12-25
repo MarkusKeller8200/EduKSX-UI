@@ -72,7 +72,7 @@ export function SortableList({ items, onReorder, label, className }: SortableLis
                             data-dragging={ziehen === it.id || oben || undefined}
                             className={cn(
                                 'flex items-center gap-2 rounded-md border border-border bg-card p-1.5 pr-2 text-sm',
-                                (ziehen === it.id || oben) && 'border-primary shadow-md ring-2 ring-[color-mix(in_srgb,var(--primary)_30%,transparent)]',
+                                (ziehen === it.id || oben) && 'border-primary-mark shadow-md ring-2 ring-[color-mix(in_srgb,var(--primary-mark)_30%,transparent)]',
                             )}
                         >
                             <button
