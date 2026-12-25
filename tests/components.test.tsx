@@ -33,6 +33,18 @@ describe('Modulwechsel nach S7 (#231)', () => {
     });
 });
 
+describe('Symbole im Modulwechsel (#299)', () => {
+    it('zeigt bekannte Module mit dem eigenen Symbol, unbekannte mit dem Bild aus S7', async () => {
+        const user = userEvent.setup();
+        const icon = 'https://x.example/i.svg';
+        render(<ModuleSwitcher modules={[{ key: 'codex', name: 'Codex', url: 'https://codex.example', icon }, { key: 'fremd', name: 'Fremd', url: 'https://fremd.example', icon }]} />);
+        await user.click(screen.getByRole('button', { name: 'Module' }));
+        expect(screen.getByRole('link', { name: 'Codex' }).querySelector('svg')).not.toBeNull();
+        expect(screen.getByRole('link', { name: 'Codex' }).querySelector('img')).toBeNull();
+        expect(screen.getByRole('link', { name: 'Fremd' }).querySelector('img')).toHaveAttribute('src', icon);
+    });
+});
+
 describe('AppHeader: stehend, Handy, zweite Zeile (#275)', () => {
     it('setzt --kopf-hoehe nur, wenn sie stehen bleibt', () => {
         const { rerender, unmount } = render(<AppHeader product="X" />);

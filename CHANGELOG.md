@@ -9,11 +9,6 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
-## [0.16.0] – 2026-12-25
-
-**In Kürze:** Neben dem Theme gibt es neu Stile: Klassisch, Campus und Bühne. Dazu kommen neue Symbole für die Module und
-ein Startbild für öffentliche Seiten. EduKSX-Ident erhält Bausteine für Rollen und Einladungen zum Ausprobieren.
-
 ### Hinzugefügt
 
 - **Stil neben dem Theme (#287, DS20, KONZEPT-OBERFLAECHE §2.1a):** Im Fenster «Erscheinungsbild» wählt die Person
@@ -39,6 +34,13 @@ ein Startbild für öffentliche Seiten. EduKSX-Ident erhält Bausteine für Roll
 
 - **Bildvergleich (#289):** meldet Farbänderungen auf Flächen, die unter der Schwelle für Kantenglättung liegen, etwa von
   #D97400 auf #FF8A00. Die Referenzbilder zeigen neu das CI-Orange. Module müssen nichts anpassen. `EDX-UI:allgemein`
+- **Modulwechsel (#299):** Die Symbole bekannter Module sind auch im Dunkelmodus sichtbar, sie kommen aus dem Paket statt
+  aus der Schnittstelle. Der Knopf «Module» hat einen Pfeil und die Knopfform des Stils. Tests, die das Bild aus S7 bei
+  bekannten Modulen suchen, sind anzupassen. `EDX-UI:module-switcher`, `EDX-UI:app-header`
+- **Banner und «Neue Version» (#300):** Auf dem Handy stehen die Knöpfe unter dem Text. `EDX-UI:banner`,
+  `EDX-UI:neue-version`
+- **Fusszeile (#301):** Eingeklappt passt sie bei 360 px Breite mit Stempel in eine Zeile (Version bis vier Ziffern). `EDX-UI:app-footer`
+- **Titelgrösse im Stil Bühne (#303):** gilt nicht mehr in einem Bereich mit anderem Stil. `EDX-UI:stil`
 
 ## [0.15.0] – 2026-12-25
 

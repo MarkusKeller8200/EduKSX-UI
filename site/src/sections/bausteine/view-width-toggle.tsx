@@ -69,9 +69,9 @@ export function ViewWidthToggleSeite() {
                         </div>
                         {/* Fenster im Kleinen: Seitenbereich 60 % breit, damit die Ausrichtung sichtbar wird */}
                         <div className="rounded-md border border-dashed border-border p-2">
-                            <div className={cn('flex w-3/5 gap-2 rounded-sm bg-muted p-2 text-sm', viewAlignClass(align, mitLeiste))} aria-live="polite">
-                                {mitLeiste && <div className="w-1/4 shrink-0 rounded-sm bg-sidebar p-2 text-xs text-sidebar-foreground">Seitenleiste</div>}
-                                <div className="min-w-0 flex-1 p-1">
+                            <div className={cn('flex w-3/5 flex-wrap gap-2 rounded-sm bg-muted p-2 text-sm', viewAlignClass(align, mitLeiste))} aria-live="polite">
+                                {mitLeiste && <div className="min-w-fit basis-1/4 rounded-sm bg-sidebar p-2 text-xs text-sidebar-foreground">Seitenleiste</div>}
+                                <div className="min-w-24 flex-1 p-1">
                                     Seitenbereich: {wirkt === 'start' ? 'links' : 'zentriert'}
                                     {align === 'auto' && ' (automatisch)'}
                                 </div>

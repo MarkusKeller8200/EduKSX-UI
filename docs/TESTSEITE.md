@@ -94,7 +94,7 @@ Anschauung; alle Personen erfunden.
 1. Seite `site/src/sections/bausteine/<name>.tsx` mit dem Gerüst `BausteinSeite` (Beispiele, Verwendung, Zum Prüfen).
    Beispiele immer in `<Example>`, damit Farbschema und Vergleich greifen; nur erfundene Beispieldaten.
 2. Eintrag in `ENTRIES` (`site/src/registry.ts`), Gruppe `Bausteine`, Status (`entwicklung` → `beta` →
-   `freigegeben`), Konzept und Issues; dazu die id an der passenden Stelle in `site/src/menue.ts` (Hauptmenü bzw.
+   `freigegeben`; bei Bausteinen zeigt das Schild den Stand aus «Status & Verlauf», #302), Konzept und Issues; dazu die id an der passenden Stelle in `site/src/menue.ts` (Hauptmenü bzw.
    Untergruppe), sonst schlägt der Test der Menüstruktur fehl.
 3. Kennung im HTML: `data-edx="<id>"` am äussersten Element und an jedem Teil mit `data-slot`, dazu die Zuordnung in
    `scripts/verwendung.mjs` und der Name in `src/inspector-titel.ts` (#280; Test `tests/entwicklermodus.test.tsx`).

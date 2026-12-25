@@ -28,8 +28,13 @@ nachführen.
   #276, die er damals ebenfalls übersah. Status: Erledigt.
 - Liste einladen (#293): in die nächste Version verschoben, braucht eine Freigabe. Status: Offen.
 - #255, #260, #287 und #289 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
-- Version 0.16.0 mit diesem Stand vorbereitet; Merge des Version-PRs nur nach Freigabe. Status: In Arbeit.
-- #295 (alle Bausteine gruppenweise abnehmen, triage): startet erst nach Freigabe. Status: Offen.
+- #295 (Kachel 25.12.2026): Alle 9 Gruppen werden vor dem Release 0.16.0 abgenommen. Status: In Arbeit.
+  - Gruppe 1 vorgeprüft (8 Seiten, 3 Stile, hell, dunkel, Kontrast, Handy; ohne Screenreader): abnehmen Farbschema,
+    Erscheinungsbild, Ansicht, Stil; Modulwechsel, Kopfzeile, Neue Version und Fusszeile nach #299 bis #301. Status: Im Test.
+  - #299 bis #303 (Kachel 25.12.2026) umgesetzt, PR #298. Status: Im Test nach dem Merge.
+  - «Freigeben» setzt Projektverantwortliche:r auf der DEV-Seite; Gruppe 9 (Seitenmuster) hat dort noch keinen
+    Reiter «Status & Verlauf». Status: Offen.
+- Version 0.16.0: Version-PR erst nach der Abnahme. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
 

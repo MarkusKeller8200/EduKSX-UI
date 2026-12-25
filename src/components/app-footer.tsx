@@ -198,7 +198,7 @@ export function AppFooter({
                         </Fragment>
                     ))}
                 </div>
-                <div className="flex w-full flex-wrap items-center gap-x-2 desk:w-auto desk:shrink-0">
+                <div className="flex w-full flex-wrap items-center gap-x-1.5 desk:w-auto desk:shrink-0">
                     {signature && (
                         <a
                             href={signatureHref}
@@ -207,7 +207,7 @@ export function AppFooter({
                             <span>Developed by</span> <BrandWordmark brand="developer" />
                         </a>
                     )}
-                    <div className="ml-auto flex min-w-0 items-center gap-2 desk:hidden">
+                    <div className="-mr-2 ml-auto flex min-w-0 items-center gap-1.5 desk:hidden">
                         {versionLink(true)}
                         <StageBadge stage={stage} build={build} />
                         <IconButton

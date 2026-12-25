@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '../lib/cn';
-import { useModuleSymbols } from '../lib/stil';
 import { ModuleSymbol, moduleSymbolName } from './module-symbol';
+import { ChevronDownSymbol } from './symbols';
 
 /** Eintrag aus GET /api/v1/me/modules (Plattform S7). */
 export type ModuleLink = { key: string; name: string; url: string; icon?: string };
@@ -22,12 +22,11 @@ export const MODULE_SWITCHER_LABELS = {
     single: 'Keine weiteren Module verfügbar.',
 };
 
-/** Symbol eines Eintrags: Campus-Symbol, wenn die Person es gewählt hat und das Modul eines hat (#287), sonst das Bild aus S7. */
+/** Symbol eines Eintrags: Module aus dem Icon-Set im gewählten Set, hell und dunkel (#287, #299), sonst das Bild aus S7. */
 export function ModuleLinkIcon({ module }: { module: ModuleLink }) {
-    const set = useModuleSymbols();
     const name = moduleSymbolName(module.key);
     if (!module.icon) return null;
-    return set !== 'klar' && name ? <ModuleSymbol name={name} size={20} set={set} /> : <img data-edx="module-switcher" src={module.icon} alt="" width={20} height={20} />;
+    return name ? <ModuleSymbol name={name} size={20} /> : <img data-edx="module-switcher" src={module.icon} alt="" width={20} height={20} />;
 }
 
 export type ModuleSwitcherProps = {
@@ -95,9 +94,10 @@ export function ModuleSwitcher({ modules, current, label = 'Module', loading = f
                 data-state={open ? 'open' : 'closed'}
                 aria-controls={listId}
                 onClick={() => setOpen((o) => !o)}
-                className="rounded-md px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+                className="inline-flex items-center gap-1 rounded-button px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
             >
                 {label}
+                <ChevronDownSymbol className={cn('size-4 transition-transform', open && 'rotate-180')} />
             </button>
             {open && (
                 <div

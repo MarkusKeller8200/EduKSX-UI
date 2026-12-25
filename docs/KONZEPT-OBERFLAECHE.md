@@ -62,7 +62,7 @@ Theme = Farbe. Stil = Formen, Flächen, Schatten, Titelschrift und Bildsprache. 
 | Bühne | Space Grotesk für Titel, grössere Seitentitel, runde Knöpfe, ruhige graue Seite | Im Test |
 | Seitenfläche | Der Stil färbt `body`. Module mit einer eigenen deckenden Fläche über der ganzen Seite entfernen sie, sonst ist der Verlauf nicht sichtbar | Im Test |
 | Schrift | Module liefern Space Grotesk selbst aus (M6). Fehlt sie, erscheint Inter | Im Test |
-| Modul-Symbole | `ModuleSymbol` folgt der Wahl der Person. «Wie Stil» heisst im Stil Campus Campus 2D, sonst Klar. Der Modulwechsel zeigt Campus-Symbole für Module aus dem Icon-Set. Die Sets werden erst geladen, wenn sie gebraucht werden; als `data:`-Bild, die CSP des Moduls muss `img-src data:` erlauben | Im Test |
+| Modul-Symbole | `ModuleSymbol` folgt der Wahl der Person. «Wie Stil» heisst im Stil Campus Campus 2D, sonst Klar. Der Modulwechsel zeigt für Module aus dem Icon-Set das Symbol im gewählten Set, hell und dunkel (#299); für andere das Bild aus S7. Die Sets werden erst geladen, wenn sie gebraucht werden; als `data:`-Bild, die CSP des Moduls muss `img-src data:` erlauben | Im Test |
 | Startbild | `PublicHero`: Text und Knöpfe in jedem Stil gleich; Bild Klassisch = Liste der Module, Campus = vier Kacheln mit Symbolen, Bühne = Bausteine in den Markenfarben | Im Test |
 | Vorgabe | `defaults.stil` (Modul oder Organisation), `styles` = freigegebene Stile; die Person darf wechseln. Mit nur einem Stil entfällt die Auswahl | Im Test |
 | Kontrast vor Stil | Im Kontrastmodus keine Verläufe und Schatten; «Wie Stil» zeigt Klar, eine ausdrückliche Wahl der Symbole bleibt | Im Test |

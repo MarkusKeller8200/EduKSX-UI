@@ -18,13 +18,13 @@ const STATUS: Record<Status, { label: string; icon: ComponentType<{ className?: 
 };
 
 /** Status immer mit Symbol und Text, nie nur mit Farbe (KONZEPT-MARKE 6.2). */
-export function StatusBadge({ status }: { status: Status }) {
+export function StatusBadge({ status, label }: { status: Status; label?: string }) {
     const s = STATUS[status];
     const Icon = s.icon;
     return (
         <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap', s.className)}>
             <Icon className="size-3.5" aria-hidden="true" />
-            {s.label}
+            {label ?? s.label}
         </span>
     );
 }
