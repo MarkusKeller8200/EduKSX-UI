@@ -412,7 +412,7 @@ Zustand ist ohne Farbe erkennbar (Lage, optional «Ein»/«Aus»). Einstellungen
 
 Wert in einem Bereich (Anzahl Geräte, Prozent). Der Wert steht **immer daneben** mit Einheit und wird mit Einheit
 vorgelesen. Natives `input type="range"`: Pfeile im Schritt, Bild auf/ab, Pos1/Ende. Für genaue Werte zusätzlich ein
-Zahlenfeld. Gefüllter Teil in `primary-mark`, Rest in `input` (#323); im Modus «Hoher Kontrast» des Betriebssystems zeichnet der Browser.
+Zahlenfeld. Gefüllter Teil in `primary-mark`, Rest in `input`, im Kontrastmodus leer mit Rand (#323); im Modus «Hoher Kontrast» des Betriebssystems zeichnet der Browser.
 
 ### 2.30 Auswahl mit Suche (#137) – `Combobox`
 
