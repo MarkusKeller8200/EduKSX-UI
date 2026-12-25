@@ -138,7 +138,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                     </div>
                     <div className="grid border-b border-border" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} aria-hidden="true">
                         {tage.map((d) => (
-                            <div key={d} className={cn('border-l border-border py-1 text-center text-2xs leading-tight', isWeekend(d) && 'text-muted-foreground', d === today && 'font-semibold text-primary-mark')}>
+                            <div key={d} className={cn('border-l border-border py-1 text-center text-2xs leading-tight', d === today ? 'font-bold text-foreground' : isWeekend(d) && 'text-muted-foreground')}>
                                 {n <= 14 && <span className="block">{WEEKDAYS_SHORT_DE[weekday(d)]}</span>}
                                 <span className="tabular-nums">{dateParts(d).d}</span>
                             </div>

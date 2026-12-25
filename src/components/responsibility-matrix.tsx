@@ -57,7 +57,7 @@ export function ResponsibilityMatrix({ caption, roles, tasks, values, codes = DE
                     </span>
                 ))}
             </p>
-            <div className="max-h-[32rem] overflow-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label="Funktionendiagramm, scrollbar">
+            <div className="relative max-h-[32rem] overflow-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label="Funktionendiagramm, scrollbar">
                 <table className="w-full border-collapse text-sm">
                     <caption className="sr-only">{caption}</caption>
                     <thead className="sticky top-0 z-(--layer-raised) bg-card">

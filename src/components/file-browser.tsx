@@ -170,7 +170,7 @@ export function FileList({ caption, files, onOpen, actions, empty, className }: 
             </div>
         );
     return (
-        <div data-edx="ablage" data-slot="file-list" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
+        <div data-edx="ablage" data-slot="file-list" className={cn('relative overflow-x-auto rounded-lg border border-border', className)}>
             <table className="w-full text-sm">
                 <caption className="sr-only">{caption}</caption>
                 <thead className="bg-muted text-left text-xs text-muted-foreground">
@@ -192,19 +192,21 @@ export function FileList({ caption, files, onOpen, actions, empty, className }: 
                             <td className="p-2">
                                 <span className="flex items-center gap-2">
                                     <FileSymbol className="size-4 shrink-0 text-muted-foreground" />
-                                    {onOpen ? (
-                                        <button type="button" className="truncate text-left text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring" onClick={() => onOpen(f.id)}>
-                                            {f.name}
-                                        </button>
-                                    ) : (
-                                        <span className="truncate">{f.name}</span>
-                                    )}
-                                    {f.badge}
+                                    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                                        {onOpen ? (
+                                            <button type="button" className="text-left wrap-anywhere text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring" onClick={() => onOpen(f.id)}>
+                                                {f.name}
+                                            </button>
+                                        ) : (
+                                            <span className="wrap-anywhere">{f.name}</span>
+                                        )}
+                                        {f.badge}
+                                    </span>
                                 </span>
                             </td>
                             <td className="hidden p-2 text-muted-foreground sm:table-cell">{f.type}</td>
-                            <td className="p-2 text-right tabular-nums text-muted-foreground">{formatFileSize(f.size)}</td>
-                            <td className="hidden p-2 tabular-nums text-muted-foreground sm:table-cell">{f.modified}</td>
+                            <td className="p-2 text-right whitespace-nowrap tabular-nums text-muted-foreground">{formatFileSize(f.size)}</td>
+                            <td className="hidden p-2 whitespace-nowrap tabular-nums text-muted-foreground sm:table-cell">{f.modified}</td>
                             {actions && <td className="p-1 text-right">{actions(f)}</td>}
                         </tr>
                     ))}

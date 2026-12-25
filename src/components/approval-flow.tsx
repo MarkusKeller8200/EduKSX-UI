@@ -44,7 +44,7 @@ export type ApprovalStage = {
 
 const ZUSTAND: Record<ApprovalState, { text: string; icon: ReactNode; cls: string }> = {
     open: { text: 'offen', icon: <ClockSymbol className="size-3.5" />, cls: 'text-muted-foreground' },
-    current: { text: 'ist dran', icon: <UserSymbol className="size-3.5" />, cls: 'text-primary-mark' },
+    current: { text: 'ist dran', icon: <UserSymbol className="size-3.5 text-primary-mark" />, cls: 'font-medium text-foreground' },
     approved: { text: 'freigegeben', icon: <CheckSymbol className="size-3.5" />, cls: 'text-success' },
     rejected: { text: 'abgelehnt', icon: <ErrorSymbol className="size-3.5" />, cls: 'text-destructive-foreground' },
     skipped: { text: 'übersprungen', icon: <RepeatSymbol className="size-3.5" />, cls: 'text-muted-foreground' },

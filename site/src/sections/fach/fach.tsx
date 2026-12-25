@@ -381,7 +381,7 @@ import { FolderTree, FileList, MoreMenu } from '@eduksx/ui';
 
 export function AbgleichSeite() {
     const [zustand, setZustand] = useState<SyncState>('saved');
-    const zustaende: SyncState[] = ['saved', 'saving', 'offline', 'conflict', 'error'];
+    const zustaende: Record<SyncState, string> = { saved: 'Gespeichert', saving: 'Speichert', offline: 'Offline', conflict: 'Konflikt', error: 'Fehler' };
     return (
         <BausteinSeite
             beispiele={
@@ -398,9 +398,9 @@ export function AbgleichSeite() {
                     </Example>
                     <Example label="Zustand wechseln (wird angesagt)" className="space-y-3">
                         <div className="flex flex-wrap gap-2">
-                            {zustaende.map((z) => (
+                            {(Object.keys(zustaende) as SyncState[]).map((z) => (
                                 <Button key={z} size="sm" variant={z === zustand ? 'default' : 'outline'} aria-pressed={z === zustand} onClick={() => setZustand(z)}>
-                                    {z}
+                                    {zustaende[z]}
                                 </Button>
                             ))}
                         </div>

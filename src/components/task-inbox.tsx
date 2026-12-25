@@ -69,27 +69,33 @@ export function TaskInbox({ tasks, title = 'Für Sie', className }: TaskInboxPro
                 <ul className="grid divide-y divide-border rounded-lg border border-border bg-card">
                     {liste.map((t) => (
                         <li key={t.id} data-kind={t.kind} data-overdue={t.overdue || undefined} className="flex flex-wrap items-center gap-3 p-3 text-sm">
-                            <EduksxIcon name={t.module} size={28} title={t.moduleLabel} />
-                            <div className="min-w-0 flex-1">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <Badge variant="outline">{ART[t.kind]}</Badge>
-                                    <span className="font-medium">{t.title}</span>
-                                </div>
-                                <div className="text-xs text-muted-foreground">
-                                    {t.moduleLabel}
-                                    {t.from && ` · ${t.from}`}
+                            <div className="flex min-w-0 flex-1 basis-64 items-center gap-3">
+                                <EduksxIcon name={t.module} size={28} title={t.moduleLabel} />
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <Badge variant="outline">{ART[t.kind]}</Badge>
+                                        <span className="font-medium">{t.title}</span>
+                                    </div>
+                                    <div className="text-xs text-muted-foreground">
+                                        {t.moduleLabel}
+                                        {t.from && ` · ${t.from}`}
+                                    </div>
                                 </div>
                             </div>
-                            {t.dueLabel && (
-                                <span className={cn('inline-flex items-center gap-1 text-xs', t.overdue ? 'font-semibold text-destructive-foreground' : 'text-muted-foreground')}>
-                                    {t.overdue && <WarningSymbol className="size-3.5" />}
-                                    {t.overdue ? `überfällig · ${t.dueLabel}` : t.dueLabel}
-                                </span>
-                            )}
-                            {t.onOpen && (
-                                <Button size="sm" variant="outline" onClick={t.onOpen}>
-                                    Öffnen
-                                </Button>
+                            {(t.dueLabel || t.onOpen) && (
+                                <div className="ml-auto flex items-center gap-3">
+                                    {t.dueLabel && (
+                                        <span className={cn('inline-flex items-center gap-1 text-xs', t.overdue ? 'font-semibold text-destructive-foreground' : 'text-muted-foreground')}>
+                                            {t.overdue && <WarningSymbol className="size-3.5" />}
+                                            {t.overdue ? `überfällig · ${t.dueLabel}` : t.dueLabel}
+                                        </span>
+                                    )}
+                                    {t.onOpen && (
+                                        <Button size="sm" variant="outline" onClick={t.onOpen}>
+                                            Öffnen
+                                        </Button>
+                                    )}
+                                </div>
                             )}
                         </li>
                     ))}

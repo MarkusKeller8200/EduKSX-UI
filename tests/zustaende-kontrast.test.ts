@@ -1,4 +1,5 @@
 import { contrastRatio, defaultColors, type Mode } from '../src/contrast';
+import { TOKENS_CSS } from '../src/generated/css';
 import { BUTTON_VARIANTS } from '../src/components/button';
 import alertSrc from '../src/components/alert.tsx?raw';
 import buttonSrc from '../src/components/button.tsx?raw';
@@ -14,7 +15,7 @@ const mix = (a: string, b: string, p: number) =>
     '#' + hex(a).map((v, i) => Math.round(v * p + hex(b)[i] * (1 - p)).toString(16).padStart(2, '0')).join('');
 
 const MODES: Mode[] = ['light', 'dark'];
-const color = (c: Record<string, string>, v: string) => (v === 'white' ? '#ffffff' : v === 'black' ? '#000000' : c[v.replace(/^var\(--|\)$/g, '')]);
+const color = (c: Record<string, string>, v: string) => (v === 'white' || v === 'var(--primary-shade)' ? '#ffffff' : v === 'black' ? '#000000' : c[v.replace(/^var\(--|\)$/g, '')]);
 
 /** liest `hover:bg-[color-mix(in_srgb,var(--x)_85%,white)]` aus den Klassen des Knopfs */
 function states(variant: keyof typeof BUTTON_VARIANTS) {
@@ -43,6 +44,22 @@ describe('Kontrast der Knopf-Zustände', () => {
             }
         });
     }
+
+    it('Hauptknopf: in jedem Theme, auch mit Kontrastmodus, mind. 4,5 : 1 in Hover und Gedrückt (#340)', () => {
+        const wert = (block: string, name: string) => block.match(new RegExp(`\\n *--${name}: ([^;]+);`))?.[1] as string;
+        // ohne den Druck (!important): dort gibt es kein Darüberfahren
+        const bloecke = [...TOKENS_CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /^#\w+$/.test(wert(m[2], 'primary-foreground') ?? ''));
+        expect(bloecke.length).toBeGreaterThan(8);
+        const zuSchwach: string[] = [];
+        for (const [, auswahl, block] of bloecke) {
+            const c = Object.fromEntries(['primary', 'primary-foreground', 'primary-shade'].map((n) => [n, wert(block, n)]));
+            for (const s of states('default')) {
+                const bg = mix(c.primary, color(c, c['primary-shade']), s.percent);
+                if (contrastRatio(c['primary-foreground'], bg) < 4.5) zuSchwach.push(`${auswahl.trim()} ${s.state}`);
+            }
+        }
+        expect(zuSchwach).toEqual([]);
+    });
 
     it('Hauptknopf: Orange als Fläche mit dunkler Schrift, nie weiss', () => {
         for (const mode of MODES) expect(defaultColors(mode)['primary-foreground']).not.toBe('#ffffff');

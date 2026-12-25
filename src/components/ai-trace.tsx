@@ -36,7 +36,7 @@ export function SourceList({ sources, idPrefix, className }: SourceListProps) {
                         <span className="grid size-5 shrink-0 place-items-center rounded bg-secondary text-2xs font-semibold tabular-nums text-secondary-foreground">{i + 1}</span>
                         <span className="min-w-0">
                             {s.href ? (
-                                <a href={s.href} className="font-medium text-primary-mark underline-offset-4 hover:underline">
+                                <a href={s.href} className="font-medium text-link underline-offset-4 hover:underline">
                                     {s.title}
                                 </a>
                             ) : (
@@ -73,7 +73,7 @@ export function Citation({ n, idPrefix, title }: { n: number; idPrefix: string; 
                         ziel.scrollIntoView?.({ block: 'nearest' });
                     }
                 }}
-                className="ml-0.5 rounded px-0.5 text-2xs font-semibold text-primary-mark no-underline hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                className="ml-0.5 rounded px-0.5 text-2xs font-semibold text-link no-underline hover:underline focus-visible:outline-2 focus-visible:outline-ring"
             >
                 [{n}]
             </a>
