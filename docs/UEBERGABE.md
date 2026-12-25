@@ -10,6 +10,8 @@ nachführen.
 - `dist/wartungsseite.html` wird aus den Tokens erzeugt (KONZEPT-BAUSTEINE §2.78). Status: Im Test nach dem Merge.
 - Übernahme nach dem nächsten Release: Glossary (503-Seite, EduKSX-Glossary#908) und die gemeinsame Seite im
   Betriebs-Repo (heute eigene Datei). Status: Offen.
+- Testseite: keine `iframe` mit `srcDoc` in Beispielen, der Bildvergleich bleibt in der CI beim Wechsel zur nächsten Seite
+  hängen (lokal nicht nachstellbar). Die Vorschau liegt darum in einem Shadow DOM. Status: Erledigt.
 - Nicht geprüft: Screenreader. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Wünsche aus dem Glossary (#304 bis #306, #311 bis #314)
