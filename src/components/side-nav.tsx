@@ -471,7 +471,7 @@ function EingeklapptesMenu({ groups, current, variant, text, label, onSelect, cl
                     );
                     const inhalt = (
                         <>
-                            {variant === 'balken' && !aktiv && <span aria-hidden="true" style={{ backgroundColor: g.color ?? 'var(--sidebar-border)' }} className="absolute left-0 h-6 w-1 rounded-full" />}
+                            {variant === 'balken' && !aktiv && <span aria-hidden="true" style={{ backgroundColor: g.color ?? 'var(--sidebar-border)' }} className={cn('absolute h-6 w-1 rounded-full', text ? '-left-1' : 'left-0')} />}
                             <span aria-hidden="true" className="inline-flex text-(--nav-symbol) [:root[data-kontrast=an]_&]:text-current">
                                 {g.icon ?? (text ? null : <span className="font-semibold">{g.label.slice(0, 2)}</span>)}
                             </span>
