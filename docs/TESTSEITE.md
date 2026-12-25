@@ -22,7 +22,7 @@ abnahmebereit, wenn er dort hell und dunkel und in allen Pflicht-Ansichten (§3)
 | Einstellungen | `site/src/settings.ts` | je Browser in `localStorage`, nur Anzeige, ändert nichts für andere |
 | Hilfsbausteine | `site/src/ui.tsx` | `Example`, `Block`, `Table`, `StatusBadge`, `Swatch` |
 | Seiten | `site/src/sections/` | Grundlagen, Marke; Bausteine unter `sections/bausteine/` |
-| Schriften | `site/public/fonts/` | Inter und JetBrains Mono, selbst gehostet (M6), OFL-Lizenztexte daneben |
+| Schriften | `site/public/fonts/` | Inter, JetBrains Mono und Space Grotesk (nur Titel, #287), selbst gehostet (M6), OFL-Lizenztexte daneben |
 | Prüfseiten und Werkzeuge | `site/src/sections/` (z. B. `schriftgewichte.tsx`, `gui-tester.tsx`) | Seiten der App wie alle anderen; keine eigenen HTML-Seiten mehr (#97) |
 | Lokaler Server | `gui-tester/server.mjs` | liefert die gebaute Testseite unter `/` (mit Hauptmenü und GUI-Tester) und `/testseite/` (Prüfziel), dazu `/api/…` und `/berichte/` |
 | Prüfung | `scripts/check-site.mjs`, `tests/testseite.test.tsx` | keine fremden Schriftabrufe; jede Seite zeichnet sich |
@@ -45,7 +45,7 @@ Signatur. Die Werkzeuge nur der Testseite stehen in einer schmalen **Vorschau-Le
 | Kopfzeile | Ansicht (Desktop) | `ViewWidthToggle` Darstellungsoptimiert, Breit, Voll, dazu `FullscreenButton` | Idee #19, DS15 |
 | Kopfzeile | Farbschema | `ColorSchemeToggle` Hell, Dunkel, Wie System | Idee #17, DS16 |
 | Kopfzeile | Kontrast | `ContrastToggle`, `data-kontrast="an"`, gespeichert unter `eduksx:kontrast` | DS19 |
-| Kopfzeile | Erscheinungsbild | `AppearanceButton`: Theme (EduKSX - Orange, Blau, Violett, Neutral), Dichte, Animationen, Transparenz | DS11, DS20 |
+| Kopfzeile | Erscheinungsbild | `AppearanceButton`: Stil (Klassisch, Campus, Bühne), Modul-Symbole, Theme (EduKSX - Orange, Blau, Violett, Neutral), Dichte, Animationen, Transparenz | DS11, DS20 |
 | Vorschau-Leiste | Gerät | Desktop (`Monitor`), Handy (`Smartphone`), Tablet (`Tablet`) | Idee #19 |
 | Vorschau-Leiste | Ausrichtung (Handy, Tablet) | Hochformat (`RectangleVertical`), Querformat (`RectangleHorizontal`) | Idee #19 |
 | Vorschau-Leiste | Vergleich | Beispiele hell und dunkel nebeneinander (`Columns2`); die Seite bleibt dabei hell | #15 |

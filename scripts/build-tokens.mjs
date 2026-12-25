@@ -1,6 +1,6 @@
 // Erzeugt aus tokens/tokens.json (DTCG) die CSS-Dateien und die Liste der bekannten Tokens (KONZEPT-DESIGN 3).
 // Ohne Fremdpaket, damit der Build schlank bleibt und die Zuordnung nachvollziehbar ist.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tokens = JSON.parse(readFileSync(join(root, 'tokens/tokens.json'), 'utf8'));
 const pairs = JSON.parse(readFileSync(join(root, 'tokens/contrast-pairs.json'), 'utf8')).pairs;
 const themeFile = JSON.parse(readFileSync(join(root, 'tokens/themes.json'), 'utf8')).themes;
+const stilFile = JSON.parse(readFileSync(join(root, 'tokens/stile.json'), 'utf8')).stile;
 const kontrastFile = JSON.parse(readFileSync(join(root, 'tokens/kontrast.json'), 'utf8'));
 
 const HEX = /^#[0-9a-f]{6}$/;
@@ -48,6 +49,7 @@ for (const mode of ['light', 'dark']) {
 const fontStack = (font) => font.$value.map((f) => (/\s/.test(f) ? `"${f}"` : f)).join(', ');
 const fontSans = fontStack(tokens.font.sans);
 const fontMono = fontStack(tokens.font.mono);
+const fontTitle = fontStack(tokens.font.title);
 
 // Verweise wie {font.size.sm} auflösen (DTCG-Alias).
 const resolve = (v) => {
@@ -95,6 +97,34 @@ const roles = entries(tokens.typography).map(([name, t]) => ({
     tracking: t.$value.letterSpacing ? resolve(t.$value.letterSpacing) : 'normal',
     deskSize: t.$extensions?.['ch.eduksx']?.desk ? resolve(t.$extensions['ch.eduksx'].desk.fontSize) : undefined,
 }));
+// Stile (DS20, #287): nur bekannte Rundungen, Schatten und die Titelschrift, dazu Seitenfläche und Startbild. Keine Farb-Tokens.
+const flaeche = (stops) => {
+    for (const s of stops) if (!HEX.test(s)) throw new Error(`Stil: Fläche ${s} muss #rrggbb sein`);
+    return { farbe: stops[0], bild: stops.length > 1 ? `linear-gradient(135deg, ${stops.join(', ')})` : 'none' };
+};
+const stile = Object.entries(stilFile).map(([key, s]) => {
+    if (!/^[a-z0-9-]+$/.test(key)) throw new Error(`Stil ${key}: Schlüssel nur a-z, 0-9, -`);
+    for (const k of Object.keys(s)) if (!['name', 'description', 'font', 'radius', 'shadow', 'page', 'hero', 'titleSize'].includes(k)) throw new Error(`Stil ${key}: unbekannter Abschnitt ${k}`);
+    for (const k of Object.keys(s.radius ?? {})) if (!radii.some((r) => r.name === k)) throw new Error(`Stil ${key}: unbekannte Rundung ${k}`);
+    for (const k of Object.keys(s.shadow ?? {})) if (!shadows.some((x) => x.name === k)) throw new Error(`Stil ${key}: unbekannter Schatten ${k}`);
+    const flaechen = (mode) =>
+        ['page', 'hero'].flatMap((n) => {
+            const f = s[n] ? flaeche(s[n][mode]) : { farbe: 'var(--background)', bild: 'none' };
+            return [[`stil-${n}`, f.farbe], [`stil-${n}-bild`, f.bild]];
+        });
+    const schatten = (mode) => shadows.map((x) => [`shadow-${x.name}`, s.shadow?.[x.name] ? shadowCss(s.shadow[x.name][mode]) : x[mode]]);
+    return {
+        key,
+        name: s.name,
+        description: s.description,
+        page: s.page ?? null,
+        hero: s.hero ?? null,
+        titleSize: s.titleSize ?? null,
+        // Volles Set, damit ein Bereich nie Werte eines äusseren Stils erbt.
+        light: [['font-title', s.font?.title ? fontStack({ $value: s.font.title }) : fontTitle], ...radii.map((r) => [`radius-${r.name}`, s.radius?.[r.name] ?? r.value]), ...schatten('light'), ...flaechen('light')],
+        dark: [...schatten('dark'), ...flaechen('dark')],
+    };
+});
 const spacing = tokens.size.spacing.$value;
 const mdBreakpoint = tokens.breakpoint.md.$value;
 
@@ -107,6 +137,7 @@ const baseVars = [
     ['radius', tokens.size.radius.$value],
     ['spacing', spacing],
     ['font-sans', fontSans],
+    ['font-title', fontTitle],
     ['font-mono', fontMono],
     ...fontSizes.flatMap((f) => [[`text-${f.name}`, f.value], [`text-${f.name}--line-height`, String(f.lineHeight)]]),
     ...weights.map((w) => [`font-weight-${w.name}`, String(w.value)]),
@@ -177,6 +208,32 @@ const tokensCss =
     '/* Transparenz deaktivieren (DS22): kein Weichzeichnen, deckender Hintergrund hinter Dialogen (data-transparenz="aus"). */\n' +
     ':root[data-transparenz="aus"] *,\n:root[data-transparenz="aus"] *::backdrop {\n    backdrop-filter: none !important;\n}\n\n' +
     ':root[data-transparenz="aus"] dialog::backdrop {\n    background-color: color-mix(in srgb, black 70%, var(--background)) !important;\n}\n' +
+    '\n/* Stile (DS20, #287): data-stil am Wurzelelement oder an einem Bereich. Formen, Schatten, Titelschrift, Seitenfläche. */\n' +
+    ':root {\n    --stil-page: var(--background);\n    --stil-page-bild: none;\n    --stil-hero: var(--background);\n    --stil-hero-bild: none;\n}\n\n' +
+    stile
+        .map((s) => {
+            const sel = `[data-stil="${s.key}"]`;
+            const vars = (list) => lines(list.map(([n, v]) => `    --${n}: ${v};`));
+            return (
+                `/* Stil «${s.name}» */\n${sel} {\n${vars(s.light)}\n}\n\n` +
+                `.dark${sel},\n.dark ${sel},\n${sel} .dark {\n${vars(s.dark)}\n}\n\n` +
+                (s.titleSize
+                    ? `${sel} [data-slot="page-header"] h1 {\n    font-size: ${s.titleSize.mobile};\n    line-height: ${tokens.font.leading.tight.$value};\n}\n\n` +
+                      `@media (min-width: ${mdBreakpoint}) {\n    ${sel} [data-slot="page-header"] h1 {\n        font-size: ${s.titleSize.desk};\n    }\n}\n\n`
+                    : '')
+            );
+        })
+        .join('') +
+    ':root[data-stil] body,\n[data-stil]:not(:root) {\n    background-color: var(--stil-page);\n    background-image: var(--stil-page-bild);\n}\n\n' +
+    ':root[data-stil] body {\n    background-attachment: fixed;\n}\n\n' +
+    '/* Titelschrift des Stils; die Wortmarke bleibt in jedem Stil Inter (M6). */\n' +
+    '[data-stil] :is(h1, h2, h3, h4) {\n    font-family: var(--font-title);\n}\n\n' +
+    '[data-stil] [data-wortmarke] {\n    font-family: var(--font-sans);\n}\n\n' +
+    '/* Kontrast vor Stil: keine Verläufe, Seite in der Hintergrundfarbe. */\n' +
+    ':root[data-kontrast="an"],\n:root[data-kontrast="an"] [data-stil],\n:root[data-kontrast="an"] [data-stil] .dark {\n    --stil-page: var(--background);\n    --stil-page-bild: none;\n    --stil-hero: var(--background);\n    --stil-hero-bild: none;\n}\n\n' +
+    '/* Modul-Symbole Campus: helle oder dunkle Fassung je Farbschema (ModuleSymbol, #287). */\n' +
+    '[data-symbol-schema="dunkel"] {\n    display: none;\n}\n\n' +
+    '@media screen {\n    .dark [data-symbol-schema="hell"] {\n        display: none;\n    }\n\n    .dark [data-symbol-schema="dunkel"] {\n        display: inline;\n    }\n}\n' +
     '\n/* Standard «EduKSX - Orange» ausdrücklich, z. B. für einen Bereich in einer Seite mit anderem Theme. */\n' +
     `[data-theme="eduksx"] {\n${decl('light')}\n}\n\n` +
     `.dark[data-theme="eduksx"],\n.dark [data-theme="eduksx"],\n[data-theme="eduksx"] .dark {\n${decl('dark')}\n}\n` +
@@ -231,6 +288,7 @@ const themeCss =
     lines(
         [
             '--font-sans',
+            '--font-title',
             '--font-mono',
             '--spacing',
             ...fontSizes.flatMap((f) => [`--text-${f.name}`, `--text-${f.name}--line-height`]),
@@ -255,7 +313,7 @@ const themeCss =
     roles
         .map(
             (r) =>
-                `@utility typo-${r.name} {\n    font-family: var(--font-sans);\n    font-size: var(--typo-${r.name}-size);\n` +
+                `@utility typo-${r.name} {\n    font-family: var(--font-${/^h\d$/.test(r.name) ? 'title' : 'sans'});\n    font-size: var(--typo-${r.name}-size);\n` +
                 `    font-weight: var(--typo-${r.name}-weight);\n    line-height: var(--typo-${r.name}-leading);\n` +
                 `    letter-spacing: var(--typo-${r.name}-tracking);\n}\n`,
         )
@@ -276,7 +334,25 @@ const generated =
     `export const CONTRAST_PAIRS = ${JSON.stringify(pairs, null, 4)} as const;\n\n` +
     `export const BUILTIN_THEMES = ${JSON.stringify(themes, null, 4)} as const;\n\n` +
     `/** Kontrastmodus «Kontrast erhöht» (DS19): Abweichungen hell und dunkel, wirkt über jedem Theme. */\n` +
-    `export const CONTRAST_MODE = ${JSON.stringify(kontrast, null, 4)} as const;\n`;
+    `export const CONTRAST_MODE = ${JSON.stringify(kontrast, null, 4)} as const;\n\n` +
+    `/** Wählbare Stile (DS20, #287) mit den Flächen für die Kontrastprüfung */\n` +
+    `export const STYLES = ${JSON.stringify(stile.map(({ key, name, description, page, hero }) => ({ key, name, description, page, hero })), null, 4)} as const;\n`;
+
+// Modul-Symbole Campus (#287): SVG-Text je Variante, im Paket eigene Dateien, die erst bei Bedarf geladen werden.
+const symbole = (variante) => {
+    const lesen = (ordner) =>
+        Object.fromEntries(
+            readdirSync(join(root, 'icons/campus', ordner))
+                .filter((f) => f.endsWith('-color.svg'))
+                .sort()
+                .map((f) => [f.replace(/^eduksx-/, '').replace(/-?color\.svg$/, '') || 'eduksx', readFileSync(join(root, 'icons/campus', ordner, f), 'utf8').trim()]),
+        );
+    return (
+        '// Erzeugt aus icons/campus/ – nicht von Hand ändern (npm run tokens).\n' +
+        `export const hell: Record<string, string> = ${JSON.stringify(lesen(variante))};\n` +
+        `export const dunkel: Record<string, string> = ${JSON.stringify(lesen(`${variante}-dark`))};\n`
+    );
+};
 
 mkdirSync(join(root, 'dist'), { recursive: true });
 mkdirSync(join(root, 'src/generated'), { recursive: true });
@@ -284,6 +360,7 @@ writeFileSync(join(root, 'dist/tokens.css'), tokensCss);
 writeFileSync(join(root, 'dist/theme.css'), themeCss);
 writeFileSync(join(root, 'dist/eduksx.css'), eduksxCss);
 writeFileSync(join(root, 'src/generated/tokens.ts'), generated);
+for (const v of ['2d', '3d']) writeFileSync(join(root, `src/generated/campus-${v}.ts`), symbole(v));
 // Nur für die Tests: erzeugte CSS als Text (wird nicht aus src/index.ts exportiert).
 writeFileSync(
     join(root, 'src/generated/css.ts'),

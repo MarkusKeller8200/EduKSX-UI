@@ -1,0 +1,157 @@
+{
+  "$description": "Wählbare Stile (DS20, #287): Formensprache neben dem Theme, data-stil am Wurzelelement oder an einem Bereich. Nur Abweichungen von tokens.json (Klassisch). Ein Stil setzt keine Farb-Tokens: Theme, Farbschema und Kontrast bleiben unabhängig. page = Seitenfläche hinter dem Inhalt (Verlauf aus page.stops), hero = Fläche des Startbilds; jeder Wert muss mit jedem Theme die Kontrastprüfung bestehen (tests/stile.test.tsx). Im Kontrastmodus und im Druck entfallen Verläufe und Schatten.",
+  "stile": {
+    "klassisch": {
+      "name": "Klassisch",
+      "description": "wie heute, sachlich"
+    },
+    "campus": {
+      "name": "Campus",
+      "description": "hell, weich, 2D-Symbole",
+      "font": {
+        "title": [
+          "Space Grotesk",
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "radius": {
+        "sm": "0.5rem",
+        "md": "0.625rem",
+        "lg": "0.875rem",
+        "xl": "1.125rem",
+        "button": "0.625rem"
+      },
+      "shadow": {
+        "card": {
+          "light": [
+            {
+              "color": "#2a1a660a",
+              "offsetX": "0",
+              "offsetY": "1px",
+              "blur": "2px",
+              "spread": "0"
+            },
+            {
+              "color": "#2a1a661a",
+              "offsetX": "0",
+              "offsetY": "8px",
+              "blur": "24px",
+              "spread": "-6px"
+            }
+          ],
+          "dark": [
+            {
+              "color": "#00000066",
+              "offsetX": "0",
+              "offsetY": "1px",
+              "blur": "2px",
+              "spread": "0"
+            },
+            {
+              "color": "#00000080",
+              "offsetX": "0",
+              "offsetY": "8px",
+              "blur": "24px",
+              "spread": "-6px"
+            }
+          ]
+        },
+        "flat": {
+          "light": [
+            {
+              "color": "#2a1a660a",
+              "offsetX": "0",
+              "offsetY": "1px",
+              "blur": "2px",
+              "spread": "0"
+            },
+            {
+              "color": "#2a1a661a",
+              "offsetX": "0",
+              "offsetY": "8px",
+              "blur": "24px",
+              "spread": "-6px"
+            }
+          ],
+          "dark": [
+            {
+              "color": "#00000066",
+              "offsetX": "0",
+              "offsetY": "1px",
+              "blur": "2px",
+              "spread": "0"
+            },
+            {
+              "color": "#00000080",
+              "offsetX": "0",
+              "offsetY": "8px",
+              "blur": "24px",
+              "spread": "-6px"
+            }
+          ]
+        }
+      },
+      "page": {
+        "light": [
+          "#faf7ff",
+          "#f6f7ff",
+          "#f2f7ff"
+        ],
+        "dark": [
+          "#17162b",
+          "#151b2b",
+          "#13202f"
+        ]
+      },
+      "hero": {
+        "light": [
+          "#f7f2ff",
+          "#eef3ff",
+          "#e6f4ff"
+        ],
+        "dark": [
+          "#1e1a3a",
+          "#17203a",
+          "#12293d"
+        ]
+      }
+    },
+    "buehne": {
+      "name": "Bühne",
+      "description": "grosse Schrift, viel Raum",
+      "font": {
+        "title": [
+          "Space Grotesk",
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "radius": {
+        "button": "9999px"
+      },
+      "titleSize": {
+        "mobile": "1.75rem",
+        "desk": "2.25rem"
+      },
+      "page": {
+        "light": [
+          "#f7f8fa"
+        ],
+        "dark": [
+          "#0f141b"
+        ]
+      },
+      "hero": {
+        "light": [
+          "#f1f3f6"
+        ],
+        "dark": [
+          "#0b0f15"
+        ]
+      }
+    }
+  }
+}

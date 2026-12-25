@@ -76,6 +76,7 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     sitemap: 'Sitemap',
     'soll-ist': 'Soll, Ist, Saldo',
     startseite: 'Startseite: Kacheln und Cockpit',
+    stil: 'Stil, Modul-Symbole und Startbild',
     stundenplan: 'Stundenplan',
     suche: 'CommandPalette (Suche)',
     tabelle: 'Tabelle',

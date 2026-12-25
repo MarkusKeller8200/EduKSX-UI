@@ -93,3 +93,11 @@ export type {
 // Entwicklermodus: UI-Bausteine in den Modulen anzeigen (#281, DS39, KONZEPT-BAUSTEINE 2.75)
 export { DeveloperMode, developerModeCommands, DEVELOPER_MODE_EVENT } from './components/developer-mode';
 export type { DeveloperModeProps } from './components/developer-mode';
+
+// Stile: Modul-Symbole und Startbild für öffentliche Seiten (#287, DS20, KONZEPT-OBERFLAECHE 2.1a)
+export { ModuleSymbol, moduleSymbolName } from './components/module-symbol';
+export type { ModuleSymbolProps } from './components/module-symbol';
+export { PublicHero } from './components/public-hero';
+export type { PublicHeroProps, PublicHeroModule } from './components/public-hero';
+export { useModuleSymbols, useStil, resolveModuleSymbols } from './lib/stil';
+export type { ModuleSymbolSet } from './lib/stil';

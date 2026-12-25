@@ -5,7 +5,17 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
-## Nachtrag 25.12.2026 – Version 0.16.0, Ident Etappe 3
+## Nachtrag 25.12.2026 – Wählbare Stile (#287) und Designlabor (#260)
+
+- #287 mit Kachel vom 25.12.2026 ganz freigegeben, umgesetzt mit PR #296 («Alles auf einmal»): Stile Klassisch, Campus, Bühne; Modul-Symbole
+  Klar, Campus 2D, Campus 3D; Startbild `PublicHero`. Werte in `tokens/stile.json`. Status: Im Test nach dem Merge.
+- Nicht geprüft: Screenreader, Einbau in einem Modul (Schrift, CSP `img-src data:`, eigene Seitenfläche). Status: Offen.
+- Architektur DS20: Technik, Modul-Symbole und Vorgabe dort noch als «OFFEN» geführt, nachführen (Issue EduKSX-Architektur#450). Status: Offen.
+- Clay und Glas: später, je mit eigener Freigabe. Status: Offen.
+- #260 (PR #261, Registry im Designlabor): Testliste im Browser durchgegangen, 20 Kombinationen hell und dunkel, Handy
+  und Desktop, ohne Befund. Merge braucht eine Freigabe. Status: Im Test.
+
+## Nachtrag 25.12.2026 – Version 0.16.0, Ident Etappen 3 und 4
 
 - Version 0.15.0 veröffentlicht am 25.12.2026 (PR #291), auf npm öffentlich. Status: Erledigt.
 - #255 Etappe 3 (Entscheid 25.12.2026): `RoleMapping` mit zwei Darstellungen, ausführlich und kompakt mit zugeklappten
@@ -13,7 +23,7 @@ nachführen.
   PR #292. Nicht geprüft: Screenreader, Einbau in EduKSX-Ident. Status: Im Test nach dem Merge.
 - #255 Etappe 4 (Kachel 25.12.2026): `Invitations` für einzelne Personen (PR #294). Nicht geprüft: Screenreader, Einbau in
   EduKSX-Ident. Status: Im Test nach dem Merge. Damit sind alle Bausteine aus #255 gebaut; das Einladen einer Liste ist #293 (triage). Status: Offen.
-- Danach offen in 0.16.0: «Stil» (#287), Bildvergleich (#289), je mit eigener Freigabe; dazu #260.
+- Danach offen in 0.16.0: Bildvergleich (#289) und Liste einladen (#293), je mit eigener Freigabe; dazu #260.
   Status: Offen.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2

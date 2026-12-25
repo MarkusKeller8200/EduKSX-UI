@@ -453,7 +453,7 @@ function Content() {
     return (
         <div className={cn('w-full', rand, width)}>
             {/* Breadcrumbs bleiben immer stehen (§2.17): Leiste klebt unter der Kopfzeile, auch auf dem Handy. */}
-            <div data-slot="testseite-pfad" className="sticky top-[var(--kopf-hoehe,4rem)] z-(--layer-raised) flex min-h-11 items-center gap-2 border-b border-border bg-background px-4 py-1.5 print:static">
+            <div data-slot="testseite-pfad" className="sticky top-[var(--kopf-hoehe,4rem)] z-(--layer-raised) flex min-h-11 items-center gap-2 border-b border-border bg-(--stil-page) bg-(image:--stil-page-bild) bg-fixed px-4 py-1.5 print:static">
                 <button
                     type="button"
                     data-print="hide"
