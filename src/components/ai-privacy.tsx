@@ -199,9 +199,9 @@ export function AiApproval({ title, changes, affects, state, onApprove, onReject
     const [fehler, setFehler] = useState(false);
     const id = useId();
     return (
-        <section data-edx="ki-datenschutz" data-slot="ai-approval" data-state={state} aria-labelledby={`${id}-t`} className={cn('rounded-lg border bg-card', state === 'offen' ? 'border-primary' : 'border-border', className)}>
+        <section data-edx="ki-datenschutz" data-slot="ai-approval" data-state={state} aria-labelledby={`${id}-t`} className={cn('rounded-lg border bg-card', state === 'offen' ? 'border-primary-mark' : 'border-border', className)}>
             <header className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2.5">
-                <SparklesSymbol className="size-4 text-primary" />
+                <SparklesSymbol className="size-4 text-primary-mark" />
                 <p className="text-xs font-medium text-muted-foreground">Vorschlag der KI · braucht Freigabe</p>
                 {state !== 'offen' && (
                     <Badge variant={state === 'freigegeben' ? 'success' : 'secondary'} className="ml-auto">
@@ -282,9 +282,9 @@ export function AiLabel({ reviewedBy, reviewedAt, model, className }: AiLabelPro
             data-slot="ai-label"
             data-reviewed={reviewedBy ? 'true' : 'false'}
             tabIndex={model ? 0 : undefined}
-            className={cn('inline-flex w-fit items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium', reviewedBy ? 'border-border bg-muted text-foreground' : 'border-dashed border-primary/60 bg-info-soft text-foreground', className)}
+            className={cn('inline-flex w-fit items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium', reviewedBy ? 'border-border bg-muted text-foreground' : 'border-dashed border-primary-mark/60 bg-info-soft text-foreground', className)}
         >
-            <SparklesSymbol className="size-3 text-primary" />
+            <SparklesSymbol className="size-3 text-primary-mark" />
             {text}
             {model && <span className="sr-only">, Modell: {model}</span>}
         </span>

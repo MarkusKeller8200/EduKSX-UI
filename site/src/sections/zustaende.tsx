@@ -142,7 +142,7 @@ export function Zustaende() {
                     <Zustand name="Wird gezogen" merkmal={<Code>data-dragging</Code>}>
                         <ul className="grid gap-1.5 text-sm" aria-label="Beispiel wird gezogen">
                             <li className="rounded-md border border-dashed border-border p-1.5 text-muted-foreground">Platzhalter an alter Stelle</li>
-                            <li data-dragging="" className="rounded-md border border-primary bg-card p-1.5 shadow-lg">Mathematik 2b (angehoben)</li>
+                            <li data-dragging="" className="rounded-md border border-primary-mark bg-card p-1.5 shadow-lg">Mathematik 2b (angehoben)</li>
                         </ul>
                     </Zustand>
                     <Zustand name="Ablageziel" merkmal={<Code>data-drop-target</Code>}>

@@ -157,7 +157,7 @@ function Hauptmenue() {
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {KACHELN.map((k) => (
                     <li key={k.id}>
-                        <a href={`#/${k.id}`} className="grid h-full gap-1 rounded-lg border border-border bg-card p-4 text-card-foreground hover:border-primary hover:bg-accent">
+                        <a href={`#/${k.id}`} className="grid h-full gap-1 rounded-lg border border-border bg-card p-4 text-card-foreground hover:border-primary-mark hover:bg-accent">
                             <span className="font-semibold text-link">{k.titel}</span>
                             <span className="text-sm text-muted-foreground">{k.text}</span>
                         </a>

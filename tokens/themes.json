@@ -6,6 +6,7 @@
       "description": "Hauptfarbe Blau der Wortmarke. Hell #007BB6 statt Markenblau #007EBB (4,47 : 1), damit weisse Schrift 4,5 : 1 erreicht; dunkel Markenblau #32B8F2.",
       "light": {
         "primary": "#007bb6",
+        "primary-mark": "#007bb6",
         "primary-foreground": "#ffffff",
         "secondary": "#e6f3fa",
         "secondary-foreground": "#08415f",
@@ -17,6 +18,7 @@
       },
       "dark": {
         "primary": "#32b8f2",
+        "primary-mark": "#32b8f2",
         "primary-foreground": "#151b24",
         "secondary": "#12324a",
         "secondary-foreground": "#d6eefb",
@@ -29,11 +31,13 @@
       "kontrast": {
         "light": {
           "primary": "#005a87",
+          "primary-mark": "#005a87",
           "secondary": "#cce6f4",
           "sidebar-primary": "#005a87"
         },
         "dark": {
           "primary": "#32b8f2",
+          "primary-mark": "#32b8f2",
           "secondary": "#00304a",
           "sidebar-primary": "#32b8f2"
         }
@@ -44,6 +48,7 @@
       "description": "Hauptfarbe Violett der Wortmarke (#7952B3 hell, #B59AFF dunkel, angeglichen 06.12.2026).",
       "light": {
         "primary": "#7952b3",
+        "primary-mark": "#7952b3",
         "primary-foreground": "#ffffff",
         "ring": "#7952b3",
         "secondary": "#f3eefa",
@@ -59,6 +64,7 @@
       },
       "dark": {
         "primary": "#b59aff",
+        "primary-mark": "#b59aff",
         "primary-foreground": "#151b24",
         "ring": "#b59aff",
         "secondary": "#261c42",
@@ -75,11 +81,13 @@
       "kontrast": {
         "light": {
           "primary": "#5b3a91",
+          "primary-mark": "#5b3a91",
           "secondary": "#e4d9f5",
           "sidebar-primary": "#5b3a91"
         },
         "dark": {
           "primary": "#b59aff",
+          "primary-mark": "#b59aff",
           "secondary": "#2e1f4d",
           "sidebar-primary": "#b59aff"
         }
@@ -90,6 +98,7 @@
       "description": "Ohne Buntfarbe: Hauptfarbe Neutral der Wortmarke (#222222 hell, #F2F5F8 dunkel); Status und Links bleiben farbig.",
       "light": {
         "primary": "#222222",
+        "primary-mark": "#222222",
         "primary-foreground": "#ffffff",
         "secondary": "#eceff3",
         "secondary-foreground": "#222222",
@@ -103,6 +112,7 @@
       },
       "dark": {
         "primary": "#f2f5f8",
+        "primary-mark": "#f2f5f8",
         "primary-foreground": "#151b24",
         "secondary": "#2a3441",
         "secondary-foreground": "#f2f5f8",
@@ -117,11 +127,13 @@
       "kontrast": {
         "light": {
           "primary": "#000000",
+          "primary-mark": "#000000",
           "secondary": "#e0e0e0",
           "sidebar-primary": "#000000"
         },
         "dark": {
           "primary": "#ffffff",
+          "primary-mark": "#ffffff",
           "secondary": "#333333",
           "sidebar-primary": "#ffffff"
         }

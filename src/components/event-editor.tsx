@@ -151,7 +151,7 @@ export function RecurrenceEditor({ value, onChange, start, className }: Recurren
                                         const tage = an ? (value.byDay ?? []).filter((d) => d !== i) : [...(value.byDay ?? []), i];
                                         onChange({ ...value, byDay: tage.length ? tage.sort() : [weekday(start)] });
                                     }}
-                                    className={cn('size-9 cursor-pointer rounded-full border text-sm focus-visible:outline-2 focus-visible:outline-ring', an ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-accent')}
+                                    className={cn('size-9 cursor-pointer rounded-full border text-sm focus-visible:outline-2 focus-visible:outline-ring', an ? 'border-primary-mark bg-primary text-primary-foreground' : 'border-border hover:bg-accent')}
                                 >
                                     {w}
                                 </button>
@@ -329,7 +329,7 @@ export function SlotPicker({ slots, value, onChange, label, className }: SlotPic
                             key={s.start}
                             className={cn(
                                 'flex cursor-pointer flex-col rounded-md border px-3 py-2 text-sm has-focus-visible:outline-2 has-focus-visible:outline-ring',
-                                gewaehlt ? 'border-primary bg-primary text-primary-foreground' : besetzt ? 'cursor-not-allowed border-border bg-muted text-muted-foreground line-through decoration-1' : 'border-border hover:bg-accent',
+                                gewaehlt ? 'border-primary-mark bg-primary text-primary-foreground' : besetzt ? 'cursor-not-allowed border-border bg-muted text-muted-foreground line-through decoration-1' : 'border-border hover:bg-accent',
                                 s.status === 'teilweise' && !gewaehlt && 'border-dashed',
                             )}
                         >
@@ -403,7 +403,7 @@ export function Availability({ rows, from, to, highlight, caption, className }: 
                             {r.hint && <span className="block text-xs text-muted-foreground">{r.hint}</span>}
                         </span>
                         <div className="relative h-7 rounded bg-success-soft" role="img" aria-label={`${r.name}: ${r.busy.length ? `besetzt ${r.busy.map((x) => `${x.start}–${x.end}${x.label ? ` (${x.label})` : ''}`).join(', ')}, sonst frei` : 'ganz frei'}`}>
-                            {highlight && <span className="absolute inset-y-0 border-x-2 border-primary bg-primary/15" style={{ left: pos(highlight.start), width: breite(highlight.start, highlight.end) }} />}
+                            {highlight && <span className="absolute inset-y-0 border-x-2 border-primary-mark bg-primary-mark/15" style={{ left: pos(highlight.start), width: breite(highlight.start, highlight.end) }} />}
                             {r.busy.map((x) => (
                                 <span
                                     key={x.start}

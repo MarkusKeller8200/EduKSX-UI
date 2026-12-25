@@ -57,7 +57,7 @@ export function Schriftgewichte() {
             </p>
             <label className="flex max-w-sm items-center gap-3 text-sm">
                 Schriftgrösse
-                <input type="range" min={13} max={20} step={1} value={groesse} onChange={(e) => setGroesse(Number(e.target.value))} className="flex-1 accent-primary" />
+                <input type="range" min={13} max={20} step={1} value={groesse} onChange={(e) => setGroesse(Number(e.target.value))} className="flex-1 accent-primary-mark" />
                 <output className="w-12 tabular-nums">{groesse} px</output>
             </label>
             <Block title="1 · Fliesstext" note="Wirkt 450 am Bildschirm ruhiger und satter, ohne fett zu werden? Achte auf Sekundärtext und dunkle Fläche.">

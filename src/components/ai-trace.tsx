@@ -36,7 +36,7 @@ export function SourceList({ sources, idPrefix, className }: SourceListProps) {
                         <span className="grid size-5 shrink-0 place-items-center rounded bg-secondary text-2xs font-semibold tabular-nums text-secondary-foreground">{i + 1}</span>
                         <span className="min-w-0">
                             {s.href ? (
-                                <a href={s.href} className="font-medium text-primary underline-offset-4 hover:underline">
+                                <a href={s.href} className="font-medium text-primary-mark underline-offset-4 hover:underline">
                                     {s.title}
                                 </a>
                             ) : (
@@ -73,7 +73,7 @@ export function Citation({ n, idPrefix, title }: { n: number; idPrefix: string; 
                         ziel.scrollIntoView?.({ block: 'nearest' });
                     }
                 }}
-                className="ml-0.5 rounded px-0.5 text-2xs font-semibold text-primary no-underline hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                className="ml-0.5 rounded px-0.5 text-2xs font-semibold text-primary-mark no-underline hover:underline focus-visible:outline-2 focus-visible:outline-ring"
             >
                 [{n}]
             </a>
@@ -103,7 +103,7 @@ const ART: Record<AiTraceStep['kind'], { label: string; icon: ReactNode }> = {
 };
 const STATUS: Record<AiTraceStep['status'], { label: string; icon: ReactNode; cls: string }> = {
     ok: { label: 'erledigt', icon: <SuccessSymbol className="size-4" />, cls: 'text-success' },
-    laeuft: { label: 'läuft', icon: <SpinnerSymbol className="size-4 animate-spin motion-reduce:animate-none" />, cls: 'text-primary' },
+    laeuft: { label: 'läuft', icon: <SpinnerSymbol className="size-4 animate-spin motion-reduce:animate-none" />, cls: 'text-primary-mark' },
     fehler: { label: 'Fehler', icon: <ErrorSymbol className="size-4" />, cls: 'text-destructive-foreground' },
     wartet: { label: 'wartet', icon: <ClockSymbol className="size-4" />, cls: 'text-muted-foreground' },
 };
@@ -244,7 +244,7 @@ export function AiDiff({ before, after, title, onAccept, onReject, className }: 
     return (
         <section data-edx="ki-nachvollziehbarkeit" data-slot="ai-diff" className={cn('rounded-lg border border-border bg-card', className)} aria-label={typeof title === 'string' ? title : 'Änderungen der KI'}>
             <header className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
-                <SparklesSymbol className="size-4 text-primary" />
+                <SparklesSymbol className="size-4 text-primary-mark" />
                 <h4 className="mr-auto text-sm font-semibold">{title}</h4>
                 <span className="text-xs text-muted-foreground">
                     {neu} eingefügt, {weg} entfernt

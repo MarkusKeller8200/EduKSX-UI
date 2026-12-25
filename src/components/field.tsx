@@ -228,7 +228,7 @@ export function Checkbox({ label, hint, error, indeterminate = false, id, classN
                 aria-describedby={[describedBy, hintId, errorId].filter(Boolean).join(' ') || undefined}
                 aria-invalid={error ? true : ariaInvalid}
                 data-state={indeterminate ? 'indeterminate' : rest.checked === undefined ? undefined : rest.checked ? 'checked' : 'unchecked'}
-                className="peer mt-0.5 size-4 cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60"
+                className="peer mt-0.5 size-4 cursor-pointer accent-primary-mark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60"
                 {...rest}
             />
             <label htmlFor={boxId} className="cursor-pointer text-sm leading-normal text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-60">

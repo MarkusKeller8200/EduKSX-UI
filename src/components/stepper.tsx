@@ -41,14 +41,14 @@ export function Stepper({ steps, current, label = 'Schritte', orientation = 'hor
                                 aria-hidden="true"
                                 className={cn(
                                     'grid size-8 shrink-0 place-items-center rounded-full border-2 text-sm font-semibold',
-                                    z === 'erledigt' && 'border-primary bg-primary text-primary-foreground',
-                                    z === 'aktuell' && 'border-primary bg-background text-foreground',
+                                    z === 'erledigt' && 'border-primary-mark bg-primary text-primary-foreground',
+                                    z === 'aktuell' && 'border-primary-mark bg-background text-foreground',
                                     z === 'offen' && 'border-border bg-background text-muted-foreground',
                                 )}
                             >
                                 {z === 'erledigt' ? <CheckSymbol /> : i + 1}
                             </span>
-                            {quer && i < steps.length - 1 && <span aria-hidden="true" className={cn('hidden h-0.5 flex-1 rounded sm:block', z === 'erledigt' ? 'bg-primary' : 'bg-border')} />}
+                            {quer && i < steps.length - 1 && <span aria-hidden="true" className={cn('hidden h-0.5 flex-1 rounded sm:block', z === 'erledigt' ? 'bg-primary-mark' : 'bg-border')} />}
                         </div>
                         <div className="min-w-0">
                             <p className={cn('text-sm', z === 'aktuell' ? 'font-semibold text-foreground' : z === 'erledigt' ? 'text-foreground' : 'text-muted-foreground')}>

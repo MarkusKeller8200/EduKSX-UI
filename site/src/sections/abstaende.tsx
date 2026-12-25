@@ -13,7 +13,7 @@ export function Abstaende() {
                     {STEPS.map((n) => (
                         <div key={n} className="flex items-center gap-3 text-sm">
                             <span className="w-24 font-mono text-xs">p-{n}</span>
-                            <span className="h-4 rounded-sm bg-primary" style={{ width: `calc(var(--spacing) * ${n})` }} aria-hidden="true" />
+                            <span className="h-4 rounded-sm bg-primary-mark" style={{ width: `calc(var(--spacing) * ${n})` }} aria-hidden="true" />
                             <span className="text-muted-foreground tabular-nums">{n * 4} px</span>
                         </div>
                     ))}
@@ -24,7 +24,7 @@ export function Abstaende() {
                     <div className="flex flex-wrap gap-4">
                         {RADII.map(([name, r]) => (
                             <figure key={name} className="w-32 space-y-2">
-                                <div className="h-20 border-2 border-primary bg-secondary" style={{ borderRadius: `var(--radius-${name})` }} />
+                                <div className="h-20 border-2 border-primary-mark bg-secondary" style={{ borderRadius: `var(--radius-${name})` }} />
                                 <figcaption className="text-xs">
                                     <span className="font-mono">rounded-{name}</span> · {r.$value}
                                     <br />

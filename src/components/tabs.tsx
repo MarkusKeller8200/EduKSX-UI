@@ -74,7 +74,7 @@ export function Tabs({ label, tabs, value, defaultValue, onValueChange, classNam
                             onKeyDown={(e) => onKey(e, i)}
                             className={cn(
                                 '-mb-px inline-flex items-center gap-2 rounded-t-md border-b-2 px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0',
-                                on ? 'border-primary font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
+                                on ? 'border-primary-mark font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
                                 t.disabled && 'cursor-not-allowed opacity-50 hover:text-muted-foreground',
                             )}
                         >

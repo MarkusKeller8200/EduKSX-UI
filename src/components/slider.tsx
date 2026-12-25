@@ -50,7 +50,7 @@ export function Slider({ label, value, onValueChange, min = 0, max = 100, step =
                 aria-valuetext={text}
                 aria-describedby={hint ? `${id}-hint` : undefined}
                 onChange={(e) => onValueChange(Number(e.target.value))}
-                className="h-5 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-5 w-full cursor-pointer accent-primary-mark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
             />
             <div aria-hidden="true" className="flex justify-between text-xs text-muted-foreground">
                 <span>{format ? format(min) : min}</span>

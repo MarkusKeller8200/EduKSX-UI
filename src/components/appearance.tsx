@@ -198,7 +198,7 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                                         value={t.key}
                                         checked={value.theme === t.key}
                                         onChange={() => onChange({ theme: t.key })}
-                                        className="size-4 accent-primary focus-visible:outline-none"
+                                        className="size-4 accent-primary-mark focus-visible:outline-none"
                                     />
                                     <span aria-hidden="true" className="size-4 shrink-0 rounded-sm border border-border" style={{ background: t.swatch }} />
                                     <span>{t.name}</span>
@@ -219,7 +219,7 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                                     value={d}
                                     checked={value.density === d}
                                     onChange={() => onChange({ density: d })}
-                                    className="size-4 accent-primary focus-visible:outline-none"
+                                    className="size-4 accent-primary-mark focus-visible:outline-none"
                                 />
                                 <span>{DENSITY_LABELS[d]}</span>
                             </label>
@@ -239,7 +239,7 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                                         value={a}
                                         checked={align === a}
                                         onChange={() => onAlignChange(a)}
-                                        className="size-4 accent-primary focus-visible:outline-none"
+                                        className="size-4 accent-primary-mark focus-visible:outline-none"
                                     />
                                     <span>{VIEW_ALIGN_LABELS[a]}</span>
                                 </label>

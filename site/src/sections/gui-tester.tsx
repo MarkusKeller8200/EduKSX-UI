@@ -155,7 +155,7 @@ function Tester() {
                 {laeuft && (
                     <div className="max-w-2xl space-y-1" role="status" aria-live="polite">
                         <p className="text-sm">Prüfe: {stand.schritt} …</p>
-                        <progress max={1} value={stand.anteil ?? 0} className="h-2 w-full accent-primary" aria-label="Fortschritt" />
+                        <progress max={1} value={stand.anteil ?? 0} className="h-2 w-full accent-primary-mark" aria-label="Fortschritt" />
                     </div>
                 )}
                 {meldung && (
@@ -243,7 +243,7 @@ function Tester() {
                                                         <div className="mt-1 flex gap-4" role="radiogroup" aria-label={`Handprüfung: ${r.titel}`}>
                                                             {([true, false] as const).map((wert) => (
                                                                 <label key={String(wert)} className="inline-flex min-h-6 items-center gap-1.5 text-sm">
-                                                                    <input type="radio" name={`hand-${r.id}`} checked={hand[r.id] === wert} onChange={() => setHand((h) => ({ ...h, [r.id]: wert }))} className="accent-primary" />
+                                                                    <input type="radio" name={`hand-${r.id}`} checked={hand[r.id] === wert} onChange={() => setHand((h) => ({ ...h, [r.id]: wert }))} className="accent-primary-mark" />
                                                                     {wert ? 'erfüllt' : 'nicht erfüllt'}
                                                                 </label>
                                                             ))}

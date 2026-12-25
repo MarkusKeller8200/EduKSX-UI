@@ -82,7 +82,7 @@ export function Ansichten() {
                     ))}
                 </Table>
                 <Example label="Lesebreite">
-                    <p className="max-w-prose border-r-2 border-dashed border-primary pr-2">
+                    <p className="max-w-prose border-r-2 border-dashed border-primary-mark pr-2">
                         Dieser Absatz ist auf die Lesebreite (65 Zeichen) begrenzt. Die gestrichelte Linie zeigt das Ende. Listen,
                         Tabellen und kurze Hinweise dürfen die volle Breite nutzen.
                     </p>

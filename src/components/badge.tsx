@@ -74,7 +74,7 @@ export type ValueColor = (typeof VALUE_COLORS)[number];
 /* Klassen ausgeschrieben, damit Tailwind sie findet. Farben nur über Tokens value-* (#193): hell, dunkel, Themes und
    Kontrastmodus greifen zentral aus tokens.css. */
 export const VALUE_COLOR_CLASSES: Record<ValueColor, { badge: string; dot: string }> = {
-    brand: { badge: 'border-primary/30 bg-info-soft text-foreground', dot: 'bg-primary' },
+    brand: { badge: 'border-primary-mark/30 bg-info-soft text-foreground', dot: 'bg-primary-mark' },
     slate: { badge: 'border-value-slate-border bg-value-slate-soft text-value-slate-foreground', dot: 'bg-value-slate' },
     sky: { badge: 'border-value-sky-border bg-value-sky-soft text-value-sky-foreground', dot: 'bg-value-sky' },
     cyan: { badge: 'border-value-cyan-border bg-value-cyan-soft text-value-cyan-foreground', dot: 'bg-value-cyan' },

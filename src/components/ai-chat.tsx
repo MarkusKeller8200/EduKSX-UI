@@ -182,7 +182,7 @@ export function ChatResponseActions({ streaming, onStop, copyText, onRegenerate,
                     </p>
                     <div className="flex flex-wrap gap-1.5" role="group" aria-label="Grund">
                         {RATING_REASONS.map((r) => (
-                            <button key={r} type="button" aria-pressed={grund === r} onClick={() => setGrund(grund === r ? '' : r)} className={cn('cursor-pointer rounded-full border px-2.5 py-1 text-xs focus-visible:outline-2 focus-visible:outline-ring', grund === r ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-accent')}>
+                            <button key={r} type="button" aria-pressed={grund === r} onClick={() => setGrund(grund === r ? '' : r)} className={cn('cursor-pointer rounded-full border px-2.5 py-1 text-xs focus-visible:outline-2 focus-visible:outline-ring', grund === r ? 'border-primary-mark bg-primary text-primary-foreground' : 'border-border hover:bg-accent')}>
                                 {r}
                             </button>
                         ))}
@@ -252,7 +252,7 @@ export function ChatComposer({ value, onChange, onSend, busy = false, onStop, su
                             }}
                             className="flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
                         >
-                            <SparklesSymbol className="size-3 text-primary" />
+                            <SparklesSymbol className="size-3 text-primary-mark" />
                             {s}
                         </button>
                     ))}

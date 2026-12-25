@@ -23,7 +23,7 @@ function Quellenwahl({ quelle, setQuelle }: { quelle: Quelle; setQuelle: (q: Que
                 ] as const
             ).map(([wert, text]) => (
                 <label key={wert} className="inline-flex min-h-6 items-center gap-2">
-                    <input type="radio" name="mail-quelle" value={wert} checked={quelle === wert} onChange={() => setQuelle(wert)} className="size-4 accent-primary" />
+                    <input type="radio" name="mail-quelle" value={wert} checked={quelle === wert} onChange={() => setQuelle(wert)} className="size-4 accent-primary-mark" />
                     {text}
                 </label>
             ))}

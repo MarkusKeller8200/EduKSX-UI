@@ -242,7 +242,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
                         {treffer.map((o) => (
                             <li key={o.value}>
                                 <label className={cn('flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent', o.disabled && 'cursor-not-allowed opacity-50')}>
-                                    <input type="checkbox" className="size-4 accent-primary" checked={value.includes(o.value)} disabled={o.disabled} onChange={() => umschalten(o.value)} />
+                                    <input type="checkbox" className="size-4 accent-primary-mark" checked={value.includes(o.value)} disabled={o.disabled} onChange={() => umschalten(o.value)} />
                                     <span className="flex-1">{o.label}</span>
                                     {o.hint && <span className="text-xs text-muted-foreground">{o.hint}</span>}
                                 </label>
