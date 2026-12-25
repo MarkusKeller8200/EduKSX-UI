@@ -172,9 +172,14 @@ Ruhig gestellt: Animationen aus, feste Uhrzeit (07.12.2026 10:00, Europe/Zurich)
 anders, wenn ein Farbkanal um mehr als 40 abweicht; erlaubt sind 0,01 % abweichende Pixel je Bild, andere Grösse ist
 immer eine Abweichung.
 
+**Farbflächen (#289):** Wo ein Pixel in beiden Bildern mit seinen acht Nachbarn übereinstimmt, gibt es keine
+Kantenglättung. Dort zählt schon eine Abweichung von mehr als 3, erlaubt sind 16 solche Pixel je Bild. Farbige Schrift
+und Striche unter 3 Pixeln haben keine Fläche; für sie gilt weiter die Schwelle 40.
+
 - **Referenzbilder:** `gui-tester/bildvergleich/referenz/<variante>/<seite>.png`, im Repo.
 - **CI:** Workflow `bildvergleich` bei jedem PR. Abweichung → Lauf rot, Artefakt «bildvergleich» mit
-  `<seite>-ist.png`, `-referenz.png` und `-diff.png` (rot = anders) je Variante.
+  `<seite>-ist.png`, `-referenz.png` und `-diff.png` (rot = anders) je Variante. Die Liste im Lauf nennt je Bild auch die
+  Zahl der Pixel mit anderer Flächenfarbe.
 - **Bewusst aktualisieren:** am PR das Label `bildvergleich-aktualisieren` setzen oder auf dem PR-Branch «Run workflow»
   mit «aktualisieren» (nie auf `main`); der Lauf schreibt die neuen Bilder als Commit auf den Branch (Änderung im PR
   sichtbar) und entfernt das Label wieder. Aus PowerShell:
