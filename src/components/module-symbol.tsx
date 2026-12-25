@@ -17,7 +17,11 @@ const geladen: Partial<Record<Campus, Fassungen>> = {};
 function useCampus(set: ModuleSymbolSet): Fassungen | undefined {
     const [, neu] = useState(0);
     useEffect(() => {
-        if (set === 'klar' || geladen[set]) return;
+        if (set === 'klar') return;
+        if (geladen[set]) {
+            neu((n) => n + 1); // zwischen Rendern und Effekt von einem anderen Symbol geladen
+            return;
+        }
         let da = true;
         LADEN[set]()
             .then((f) => {

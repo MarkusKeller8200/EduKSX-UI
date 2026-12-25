@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } fr
 import { cn } from '../lib/cn';
 import { BrandWordmark, type BrandKey } from './brand-wordmark';
 import { IconButton } from './button';
+import { ModuleSymbol, moduleSymbolName } from './module-symbol';
 import { ModuleLinkIcon, ModuleSwitcher, type ModuleLink } from './module-switcher';
 import { Sheet } from './sheet';
 import type { SitemapLinkComponent } from './sitemap';
@@ -17,7 +18,11 @@ export type AppHeaderProps = {
     product?: string;
     brand?: BrandKey;
     homeUrl?: string;
-    /** Symbol der Anwendung vor dem Schriftzug, auch im Menü auf dem Handy, z. B. `<EduksxIcon name="glossary" />` */
+    /**
+     * Symbol vor dem Schriftzug, auch im Menü auf dem Handy. Vorgabe (#361): das Modul-Icon zu `currentModule` bzw. `product`
+     * in der gewählten Fassung (Klar, Campus 2D, Campus 3D), ohne eigenes Icon «EduKSX». Nur setzen, wenn das Set kein
+     * passendes Icon hat; ein übergebenes `EduksxIcon` folgt der Wahl der Person nicht.
+     */
     icon?: ReactNode;
     /** Bereich neben dem Schriftzug, z. B. «Administration»; auf dem Handy ausgeblendet */
     area?: string;
@@ -90,9 +95,11 @@ export function AppHeader({
 
     const inhalt = cn('flex w-full items-center px-4', alignClassName, widthClassName);
     /** `eng`: in der Kopfzeile unter 360 px weglassen, damit der Schriftzug neben den Symbolen Platz hat */
-    const symbol = (eng: boolean) => icon !== undefined && (
+    const vorgabe = brand === 'education' && <ModuleSymbol name={moduleSymbolName(currentModule ?? '') ?? moduleSymbolName(product?.toLowerCase() ?? '') ?? 'eduksx'} />;
+    const bild = icon === undefined ? vorgabe : icon;
+    const symbol = (eng: boolean) => bild && (
         <span data-edx="app-header" data-slot="app-header-icon" aria-hidden="true" className={cn('flex shrink-0 [&>*]:size-6', eng && 'max-[359px]:hidden')}>
-            {icon}
+            {bild}
         </span>
     );
     const schriftzug = <BrandWordmark brand={brand} suffix={product} className="text-lg" />;

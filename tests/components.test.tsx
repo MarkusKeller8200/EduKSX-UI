@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AppHeader, BrandWordmark, HistoryList, ModuleSwitcher, formatDateTime, moduleLinks } from '../src';
+import { AppHeader, BrandWordmark, EduksxIcon, HistoryList, ModuleSwitcher, SideNavHeader, formatDateTime, moduleLinks, type EduksxIconName } from '../src';
 
 describe('BrandWordmark', () => {
     it('schreibt EduKSX-Glossary exakt mit den Segmentfarben', () => {
@@ -93,6 +94,43 @@ describe('AppHeader: Symbol, Bereich und Menü wie im Glossary (#306, #313)', ()
         await user.click(menue.getByRole('button', { name: 'Suchen' }));
         expect(screen.queryByRole('dialog')).toBeNull();
         await waitFor(() => expect(suche).toHaveBeenCalledOnce());
+    });
+});
+
+describe('Modul-Icon links oben (#361)', () => {
+    const wurzel = document.documentElement;
+    afterEach(() => wurzel.removeAttribute('data-symbole'));
+    const symbol = () => document.querySelector('[data-slot="app-header-icon"]');
+
+    it('kommt aus currentModule oder product, sonst EduKSX; die Marke MarKusSXCH hat keines', () => {
+        const bild = (ui: ReactElement) => {
+            const { unmount } = render(ui);
+            const html = symbol()?.querySelector('svg')?.innerHTML;
+            unmount();
+            return html;
+        };
+        const soll = (name: EduksxIconName) => bild(<AppHeader icon={<EduksxIcon name={name} />} />);
+        expect(bild(<AppHeader product="Glossary" />)).toBe(soll('glossary'));
+        expect(bild(<AppHeader product="Stundenplan" currentModule="timetable" />)).toBe(soll('timetable'));
+        expect(bild(<AppHeader product="UI" />)).toBe(soll('eduksx'));
+        expect(bild(<AppHeader brand="developer" />)).toBeUndefined();
+    });
+
+    it('folgt der Wahl der Person sofort', async () => {
+        render(<AppHeader product="Glossary" />);
+        expect(symbol()?.querySelector('svg')).not.toBeNull();
+        for (const set of ['campus-2d', 'campus-3d']) {
+            act(() => wurzel.setAttribute('data-symbole', set));
+            await waitFor(() => expect(symbol()?.querySelector(`[data-set="${set}"]`)).not.toBeNull());
+        }
+        act(() => wurzel.setAttribute('data-symbole', 'klar'));
+        await waitFor(() => expect(symbol()?.querySelector('svg')).not.toBeNull());
+        expect(screen.getByRole('link', { name: 'EduKSX-Glossary' })).toBeInTheDocument();
+    });
+
+    it('steht in der Seitenleiste vor der Wortmarke', () => {
+        render(<SideNavHeader module="intranet" brand={<BrandWordmark suffix="Intranet" />} />);
+        expect(screen.getByRole('link', { name: /EduKSX-Intranet/ }).querySelector('svg')).not.toBeNull();
     });
 });
 

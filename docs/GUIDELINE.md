@@ -85,10 +85,14 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 
 ## 4. Seitenaufbau und Layout (BESCHLOSSEN, KONZEPT-DESIGN 6, KONZEPT-TOKENS §3–4)
 
-- **Kopfzeile** auf allen Seiten gleich, von links: Wortmarke des Moduls (oder Logo der Instanz, M3), danach rechts
+- **Kopfzeile** auf allen Seiten gleich, von links: Modul-Icon und Wortmarke des Moduls (oder Logo der Instanz, M3), danach rechts
   Suche, Ansicht, Farbschema, Kontrast, Modulwechsel, Person. Auf dem Handy bricht sie um; die Ansicht entfällt dort.
   Zugänge für Externe haben dieselben Umschalter für Ansicht und Farbschema (#71). PDFs bleiben immer hell.
   Module mit Seitenleiste: schlankere Kopfzeile nach §4.2.
+- **Modul-Icon links oben (Pflicht, #361):** Jedes Modul zeigt sein Icon vor der Wortmarke, immer in der Fassung, die
+  unter «Erscheinungsbild» gilt (Klar, Campus 2D, Campus 3D; «Wie Stil» nach KONZEPT-OBERFLAECHE §2.1a). `AppHeader` macht
+  das von selbst aus `currentModule` bzw. `product`; kein eigenes `icon` übergeben. Ohne eigenes Icon im Set steht das
+  Icon «EduKSX». Unter 360 px Breite entfällt es in der Kopfzeile mit Handy-Menü und steht oben im Menü.
   Module ohne Seitenleiste (#275): `sticky`, auf dem Handy eine Zeile mit Menü links (`mobileMenu`) und Symbolen rechts
   (`mobileActions`); das Menü des Bereichs steht in der zweiten Zeile (`secondRow`).
 - **Seitenbreite (verbindlich, DS15, #70):** vier Stufen wie in EduKSX-Glossary – Mobil 384 px, Darstellungsoptimiert
@@ -166,12 +170,12 @@ Fusszeile von EduKSX-Glossary.
 
 Module mit Hauptmenü in der Seitenleiste (`SideNav`, KONZEPT-BAUSTEINE 2.17a) dürfen die Kopfzeile verschlanken:
 
-- **Seitenleiste oben:** Wortmarke des Moduls bzw. Logo der Instanz (M3) und darunter der Name der Organisation.
+- **Seitenleiste oben:** Modul-Icon (`SideNavHeader` mit `module`, Pflicht, #361), Wortmarke des Moduls bzw. Logo der Instanz (M3) und darunter der Name der Organisation.
 - **Seitenleiste unten:** Sprachwahl und Person (Benutzermenü mit Profil, Einstellungen, Abmelden).
 - **Kopfzeile** bleibt auf allen Seiten, aber ohne Wortmarke, Sprache und Person. Von links: Knopf «Menü ein-/
   ausblenden», Breadcrumbs (2.17); rechts Suche (DS23, Pflicht), Ansicht, Farbschema, Kontrast, Modulwechsel.
 - **Handy:** Die Seitenleiste ist im Seitenpanel; damit Wortmarke und Person ohne Öffnen erkennbar bleiben, zeigt die
-  Kopfzeile dort zusätzlich das Signet links (Link zur Startseite).
+  Kopfzeile dort zusätzlich das Modul-Icon links (`ModuleSymbol`, Link zur Startseite).
 - Module **ohne** Seitenleiste (z. B. öffentliche Leseseiten) behalten die volle Kopfzeile nach §4.
 
 ## 5. GUI-Profile nach Modul- und Ansichtsart (DS12, Idee #23)

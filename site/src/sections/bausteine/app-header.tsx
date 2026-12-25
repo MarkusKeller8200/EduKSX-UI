@@ -3,7 +3,6 @@ import { AppHeader } from '../../../../src/components/app-header';
 import { IconButton } from '../../../../src/components/button';
 import { ColorSchemeToggle, type ColorScheme } from '../../../../src/components/color-scheme-toggle';
 import { NavMenu } from '../../../../src/components/menu';
-import { EduksxIcon } from '../../../../src/components/eduksx-icon';
 import { CircleHelp, Search, UserRound } from 'lucide-react';
 import { Dialog } from '../../../../src/components/dialog';
 import { Example } from '../../ui';
@@ -23,7 +22,6 @@ function KopfMitMenue() {
         <div className="h-72 overflow-y-auto" tabIndex={0} role="region" aria-label="Lange Beispielseite">
             <AppHeader
                 product="Glossary"
-                icon={<EduksxIcon name="glossary" />}
                 area="Administration"
                 homeUrl="#/app-header"
                 className="sticky top-0"
@@ -76,7 +74,7 @@ export function AppHeaderSeite() {
                         <AppHeader product="Glossary" homeUrl="#/app-header" modules={MODULES} currentModule="glossary" />
                     </Example>
                     <Example label="Mit Symbol und Bereich" className="p-0">
-                        <AppHeader product="Glossary" icon={<EduksxIcon name="glossary" />} area="Administration" homeUrl="#/app-header" modules={MODULES} currentModule="glossary" />
+                        <AppHeader product="Glossary" area="Administration" homeUrl="#/app-header" modules={MODULES} currentModule="glossary" />
                     </Example>
                     <Example label="AppHeader ohne Modulwechsel" className="p-0">
                         <AppHeader homeUrl="#/app-header" />
@@ -95,7 +93,7 @@ import { AppHeader } from '@eduksx/ui';
 
 <AppHeader
     product="Glossary"
-    icon={<EduksxIcon name="glossary" />}    // Symbol vor dem Schriftzug
+    currentModule="glossary"                 // Modul-Icon vor dem Schriftzug, folgt «Erscheinungsbild»
     area="Administration"                    // Bereich, nur auf dem PC
     sticky                                   // bleibt oben, setzt --kopf-hoehe
     linkComponent={InertiaLink}
@@ -107,7 +105,7 @@ import { AppHeader } from '@eduksx/ui';
     secondRow={<NavMenu groups={gruppen} />}
 />
 `}
-            pruefen={['Bereich «Administration»: neben dem Schriftzug auf dem PC, auf dem Handy ausgeblendet', 'Handy: Menü oben mit Symbol und Schriftzug, unten das Farbschema; Handy quer: Einträge scrollen, der untere Bereich bleibt', 'Handy: «Suchen» im Menü schliesst das Menü und öffnet die Suche', 'Lange Seite scrollen: Kopfzeile bleibt sichtbar', 'Handy: Menü öffnen, Seite wählen, Menü schliesst; Esc schliesst, der Fokus kehrt zurück', '320 px Breite: kein seitliches Scrollen', 'Wortmarke ist Link zur Startseite, Fokus sichtbar', 'Module öffnen, mit Tab hinter das letzte Modul oder Shift+Tab vor den Knopf: Liste schliesst (#12)', 'Handy hoch: Wortmarke bleibt ganz sichtbar (EduKSX-Glossary nicht abgeschnitten)']}
+            pruefen={['Modul-Icon links oben: im Fenster «Erscheinungsbild» Klar, Campus 2D und Campus 3D wählen, das Icon wechselt sofort (#361)', 'Bereich «Administration»: neben dem Schriftzug auf dem PC, auf dem Handy ausgeblendet', 'Handy: Menü oben mit Symbol und Schriftzug, unten das Farbschema; Handy quer: Einträge scrollen, der untere Bereich bleibt', 'Handy: «Suchen» im Menü schliesst das Menü und öffnet die Suche', 'Lange Seite scrollen: Kopfzeile bleibt sichtbar', 'Handy: Menü öffnen, Seite wählen, Menü schliesst; Esc schliesst, der Fokus kehrt zurück', '320 px Breite: kein seitliches Scrollen', 'Wortmarke ist Link zur Startseite, Fokus sichtbar', 'Module öffnen, mit Tab hinter das letzte Modul oder Shift+Tab vor den Knopf: Liste schliesst (#12)', 'Handy hoch: Wortmarke bleibt ganz sichtbar (EduKSX-Glossary nicht abgeschnitten)']}
         />
     );
 }

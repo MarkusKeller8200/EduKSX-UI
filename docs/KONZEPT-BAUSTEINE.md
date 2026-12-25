@@ -291,9 +291,9 @@ Bausteine: `SideNav` (Menüs, `variant`, `storageKey`), `SidebarLayout` (Rahmen 
 **Aufbau von oben nach unten.** Kopf (fest) – Steuerung – Hauptmenüs (scrollen) – Fuss (fest). Nur der Bereich der
 Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
 
-- **Kopf** (optional, GUIDELINE §4.2): Wortmarke des Moduls bzw. Logo der Instanz über die ganze Breite, darunter der
+- **Kopf** (optional, GUIDELINE §4.2): Modul-Icon (`module`, #361) und Wortmarke des Moduls bzw. Logo der Instanz über die ganze Breite, darunter der
   Name der Organisation (z. B. Schule) in `text-muted-foreground`. Ein Klick führt zur Startseite des Moduls
-  («Zur Startseite»). In der eingeklappten Leiste nur das Signet.
+  («Zur Startseite»). In der eingeklappten Leiste nur das Modul-Icon bzw. `mark`.
 - **Steuerung** unter dem Kopf, zwei Symbol-Knöpfe (16 px, Tooltip):
   - «Alle Menüs aufklappen» / «Alle Menüs zuklappen» (Symbol wechselt; gesperrt, wenn nichts mehr zu tun ist).
   - Schalter «Nur ein Menü offen» (`aria-pressed`): Wer ein Hauptmenü aufklappt, klappt alle anderen zu. Ist der
@@ -352,7 +352,7 @@ Fokus bleibt im Panel, **Esc, Klick daneben und «Schliessen»** schliessen, Fok
 fest (Hauptaktion zuletzt). Ungespeicherte Änderungen fragen vor dem Schliessen nach.
 
 **Menü der Kopfzeile auf dem Handy (#306):** `variant="menu"` ist schmal (288 px, höchstens 85 %), ohne runde Ecken; Kopf
-und Fuss bleiben stehen, nur die Einträge scrollen. `AppHeader` nutzt es für `mobileMenu`: oben Symbol (`icon`) und
+und Fuss bleiben stehen, nur die Einträge scrollen. `AppHeader` nutzt es für `mobileMenu`: oben Modul-Icon (#361) und
 Schriftzug der Anwendung («Menü» nur für Bildschirmleser), unten `mobileMenuFooter` für Farbschema und Kontrast. Als
 Funktion bekommt der Inhalt `close`; `close(sucheOeffnen)` öffnet die Suche erst nach dem Schliessen. Den Bereich neben dem
 Schriftzug, z. B. «Administration», setzt `area` (#313), auf dem Handy ausgeblendet.
@@ -1108,6 +1108,7 @@ Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Experimenteller Einstieg `@eduksx/ui/
 
 - `ModuleSymbol` (`name`, `size`, `set`, `title`): Symbol eines Moduls im gewählten Set. Bis das Campus-Set geladen ist
   oder wenn es nicht geladen werden kann, steht das klare Symbol in derselben Grösse da. Ohne `title` dekorativ.
+  `AppHeader`, `SideNavHeader` (`module`) und der Modulwechsel nutzen es von selbst (#361).
 - `PublicHero` (`eyebrow`, `title`, `highlight`, `description`, `actions`, `modules`, `level`, `stil`): Kopfbereich einer
   öffentlichen Seite. Das Bild ist in Campus und Bühne reiner Schmuck; Inhalte stehen immer auch als Text auf der Seite.
 
