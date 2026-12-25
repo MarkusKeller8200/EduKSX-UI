@@ -1,27 +1,37 @@
+import { useEffect, useRef } from 'react';
 import { WARTUNGSSEITE_HTML } from '../../../../src/generated/wartungsseite';
 import { Example } from '../../ui';
 import { BausteinSeite } from './vorlage';
 
 type Ansicht = 'hell' | 'dunkel' | 'kontrast';
 
-/** Die Datei folgt dem Gerät. Für die Vorschau werden die Medienabfragen fest gesetzt und das Neuladen entfernt. */
+/**
+ * Die Datei folgt dem Gerät. Für die Vorschau werden die Medienabfragen fest gesetzt und Stil und Inhalt in ein Shadow
+ * DOM gelegt. Kein iframe: axe sieht dort nicht hinein, und der Bildvergleich (#144) blieb in der CI daran hängen.
+ */
 function vorschau(ansicht: Ansicht) {
-    return WARTUNGSSEITE_HTML.replace(/<meta http-equiv="refresh"[^>]*>\n/, '')
+    const stil = /<style>([\s\S]*)<\/style>/.exec(WARTUNGSSEITE_HTML)![1]
         .replaceAll('(prefers-color-scheme: dark)', ansicht === 'dunkel' ? 'all' : 'not all')
         .replaceAll('(prefers-contrast: more) and', 'not all and')
-        .replaceAll('(prefers-contrast: more)', ansicht === 'kontrast' ? 'all' : 'not all');
+        .replaceAll('(prefers-contrast: more)', ansicht === 'kontrast' ? 'all' : 'not all')
+        .replaceAll(':root {', ':host {')
+        .replaceAll('body {', '.body {')
+        .replaceAll('main {', '.main {')
+        .replace('100vh', '100%');
+    const inhalt = /<main>([\s\S]*)<\/main>/.exec(WARTUNGSSEITE_HTML)![1];
+    return `<style>${stil}</style><div class="body"><div class="main">${inhalt}</div></div>`;
 }
 
 function Rahmen({ ansicht, titel, schmal }: { ansicht: Ansicht; titel: string; schmal?: boolean }) {
+    const flaeche = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const host = flaeche.current;
+        if (host) (host.shadowRoot ?? host.attachShadow({ mode: 'open' })).innerHTML = vorschau(ansicht);
+    }, [ansicht]);
     return (
         <figure className="space-y-2">
             <figcaption className="text-sm font-medium">{titel}</figcaption>
-            <iframe
-                title={`Wartungsseite, ${titel}`}
-                sandbox=""
-                srcDoc={vorschau(ansicht)}
-                className={`h-[36rem] w-full rounded-lg border border-border ${schmal ? 'max-w-[22.5rem]' : ''}`}
-            />
+            <div ref={flaeche} className={`grid min-h-[36rem] overflow-hidden rounded-lg border border-border ${schmal ? 'max-w-[22.5rem]' : ''}`} />
         </figure>
     );
 }

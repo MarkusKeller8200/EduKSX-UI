@@ -40,6 +40,8 @@ const html = `<!DOCTYPE html>
   main { width: 100%; max-width: 34rem; padding: 2rem; background: var(--card);
          border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: ${tokens.radius.lg.$value}; }
   .wortmarke { margin: 0 0 1.5rem; font-size: ${size.xl.$value}; font-weight: ${weight.semibold.$value}; color: var(--brand-neutral); }
+  /* wie BrandWordmark: ein Name für Bildschirmleser, Farben sind Teil der Marke */
+  .wortmarke [data-text]::before { content: attr(data-text); }
   .violett { color: var(--brand-violet); } .orange { color: var(--brand-orange); } .blau { color: var(--brand-blue); }
   .kennzeichen { display: inline-flex; align-items: center; gap: 0.375rem; margin: 0 0 1rem; padding: 0.125rem 0.625rem;
                  border: 1px solid var(--info); border-radius: ${tokens.radius.sm.$value}; background: var(--info-soft); color: var(--info);
@@ -53,7 +55,7 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 <main>
-  <p class="wortmarke" translate="no"><span class="violett">E</span>du<span class="orange">K</span><span class="blau">SX</span></p>
+  <p class="wortmarke" role="img" aria-label="EduKSX" translate="no"><span class="violett" data-text="E"></span><span data-text="du"></span><span class="orange" data-text="K"></span><span class="blau" data-text="SX"></span></p>
   <p class="kennzeichen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>Unterbruch</p>
   <h1>Im Moment nicht erreichbar</h1>
   <p>Dieser Dienst wird gewartet oder hat eine Störung. Wir arbeiten daran. Die Seite lädt jede Minute von selbst neu.</p>
