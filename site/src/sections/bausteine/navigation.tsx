@@ -1,3 +1,4 @@
+import { cn } from '../../../../src/lib/cn';
 import { useState } from 'react';
 import { Button } from '../../../../src/components/button';
 import { BookOpen, Building2, CalendarDays, FlaskConical, Landmark, ListChecks, MonitorSmartphone, Settings, ShoppingCart, Users } from 'lucide-react';
@@ -75,6 +76,7 @@ const LEISTE: NavGroup[] = [
     {
         id: 'personen',
         label: 'Personen & Organisation',
+        short: 'Personen',
         icon: <Users />,
         color: 'var(--chart-2)',
         items: [
@@ -121,7 +123,7 @@ const LEISTE: NavGroup[] = [
             { id: 'v-anlaesse', label: 'Anlässe', href: '#/menue', icon: <CalendarDays /> },
         ],
     },
-    { id: 'einstellungen', label: 'Einstellungen', icon: <Settings />, href: '#/menue' },
+    { id: 'einstellungen', label: 'Einstellungen', short: 'Optionen', icon: <Settings />, href: '#/menue' },
     {
         id: 'prototyp',
         label: 'Prototyp',
@@ -137,19 +139,23 @@ const SPRACHEN = [
     { code: 'en-GB', label: 'English' },
 ];
 
+const VARIANTEN: Record<SideNavVariant, string> = { schlicht: 'Schlicht', flaeche: 'Fläche', balken: 'Balken' };
+
 function Leiste({ variant }: { variant: SideNavVariant }) {
-    return <SideNav groups={LEISTE} current="u-plan" variant={variant} label={`Hauptmenü, Variante ${variant === 'flaeche' ? 'Fläche' : 'Balken'}`} />;
+    // Eigenständig: folgt nicht der Seitenleiste der Testseite (eingeklappt), Fläche wie ausserhalb von `SidebarLayout`
+    return <SideNav groups={LEISTE} current="u-plan" variant={variant} iconOnly={false} className="rounded-lg bg-sidebar p-2" label={`Hauptmenü, Variante ${VARIANTEN[variant]}`} />;
 }
 
-function Rahmen({ variant, modus, melden }: { variant: SideNavVariant; modus: 'desk' | 'mobile'; melden: (t: string) => void }) {
+function Rahmen({ variant, modus, mitText, melden }: { variant: SideNavVariant; mitText: boolean; modus: 'desk' | 'mobile'; melden: (t: string) => void }) {
     const [sprache, setSprache] = useState('de-CH');
     return (
         <div className="overflow-hidden rounded-lg border border-border" style={{ height: '36rem' }}>
             <SidebarLayout
                 forceMode={modus}
+                collapsedText={mitText}
                 height="36rem"
                 header={<SideNavHeader brand={<BrandWordmark suffix="Intranet" className="text-lg" />} module="intranet" organization="Schule Musterdorf" homeHref="#/menue" />}
-                nav={<SideNav groups={LEISTE} current="u-plan" variant={variant} storageKey="testseite" />}
+                nav={<SideNav groups={LEISTE} current="u-plan" variant={variant} storageKey="beispiel" />}
                 footer={
                     <>
                         <SideNavVersion version="0.9.0" build="4a20da5" stage="Developer Release" stageTitle="7 Änderungen seit 0.8.0 – Ziel 0.10.0" note="Prototyp" href="#/menue" />
@@ -171,7 +177,7 @@ function Rahmen({ variant, modus, melden }: { variant: SideNavVariant; modus: 'd
             >
                 <div className="space-y-2 p-4 text-sm">
                     <p className="font-medium">Inhalt der Seite</p>
-                    <p className="text-muted-foreground">Ctrl/⌘ B oder der Knopf links oben klappt die Seitenleiste auf Symbole ein. Die Trennlinie am rechten Rand ändert die Breite (Ziehen, Pfeiltasten, Doppelklick).</p>
+                    <p className="text-muted-foreground">Ctrl/⌘ B oder der Knopf links oben klappt die Seitenleiste auf die Hauptmenüs ein; ein Klick auf ein Hauptmenü öffnet seine Seiten daneben. Die Trennlinie am rechten Rand ändert die Breite (Ziehen, Pfeiltasten, Doppelklick).</p>
                 </div>
             </SidebarLayout>
         </div>
@@ -183,12 +189,17 @@ export function MenueSeite() {
     const [menueOffen, setMenueOffen] = useState(false);
     const [variant, setVariant] = useState<SideNavVariant>('flaeche');
     const [modus, setModus] = useState<'desk' | 'mobile'>('desk');
+    const [mitText, setMitText] = useState(true);
     const ueberlagernd = useSidebarOverlaySetting();
     return (
         <BausteinSeite
             beispiele={
                 <div className="space-y-4">
-                    <Example label="Seitenleiste in zwei Varianten" className="grid gap-6 md:grid-cols-2">
+                    <Example label="Seitenleiste in drei Varianten" className="grid gap-6 md:grid-cols-3">
+                        <div className="space-y-1">
+                            <p className="text-xs font-medium text-muted-foreground">Variante «Schlicht»</p>
+                            <Leiste variant="schlicht" />
+                        </div>
                         <div className="space-y-1">
                             <p className="text-xs font-medium text-muted-foreground">Variante «Fläche»</p>
                             <Leiste variant="flaeche" />
@@ -198,12 +209,26 @@ export function MenueSeite() {
                             <Leiste variant="balken" />
                         </div>
                     </Example>
+                    <Example label="Eingeklappt mit Text und nur Symbole" className="flex flex-wrap gap-6">
+                        {(['schlicht', 'flaeche', 'balken'] as const).flatMap((v) =>
+                            [true, false].map((text) => (
+                                <div key={`${v}-${text}`} className="space-y-1">
+                                    <p className="text-xs font-medium text-muted-foreground">
+                                        {VARIANTEN[v]}
+                                        {text ? '' : ', Symbole'}
+                                    </p>
+                                    <SideNav groups={LEISTE} current="u-plan" variant={v} iconOnly iconText={text} label={`Hauptmenü eingeklappt, ${VARIANTEN[v]}, ${text ? 'mit Text' : 'nur Symbole'}`} className={cn('rounded-lg bg-sidebar p-1.5', text ? 'w-24' : 'w-14')} />
+                                </div>
+                            )),
+                        )}
+                    </Example>
                     <div className="flex flex-wrap items-center gap-3">
                         <ToggleGroup
                             label="Variante"
                             value={variant}
                             onChange={setVariant}
                             options={[
+                                { value: 'schlicht', label: 'Schlicht' },
                                 { value: 'flaeche', label: 'Fläche' },
                                 { value: 'balken', label: 'Balken' },
                             ]}
@@ -218,6 +243,15 @@ export function MenueSeite() {
                             ]}
                         />
                         <ToggleGroup
+                            label="Eingeklappt"
+                            value={mitText ? 'text' : 'symbole'}
+                            onChange={(v: string) => setMitText(v === 'text')}
+                            options={[
+                                { value: 'text', label: 'Eingeklappt: mit Text' },
+                                { value: 'symbole', label: 'Eingeklappt: nur Symbole' },
+                            ]}
+                        />
+                        <ToggleGroup
                             label="Menü überlagernd"
                             value={ueberlagernd}
                             onChange={(v: SidebarOverlay) => setSidebarOverlay(v)}
@@ -225,7 +259,7 @@ export function MenueSeite() {
                         />
                     </div>
                     <Example label="Seitenleiste mit Kopf und Fuss">
-                        <Rahmen variant={variant} modus={modus} melden={melden} />
+                        <Rahmen variant={variant} modus={modus} mitText={mitText} melden={melden} />
                     </Example>
                     {meldung}
                     <Example label="Aktionsmenü und Breadcrumbs" className="space-y-4">
@@ -239,7 +273,7 @@ export function MenueSeite() {
                         <NavMenu groups={MENUE} current="konten" />
                     </Example>
                     <Sheet open={menueOffen} onOpenChange={setMenueOffen} side="left" size="sm" title="Menü">
-                        <SideNav groups={MENUE} current="begriffe-neu" label="Hauptmenü im Seitenpanel" className="bg-transparent p-0" />
+                        <SideNav groups={MENUE} current="begriffe-neu" iconOnly={false} label="Hauptmenü im Seitenpanel" className="bg-transparent p-0" />
                     </Sheet>
                 </div>
             }
@@ -264,7 +298,7 @@ import { SidebarLayout, SideNav, SideNavHeader, SideNavVersion, SideNavLanguage,
                 'Steuerung: «Alle Menüs auf-/zuklappen» und «Nur ein Menü offen»; Zustand bleibt nach Neuladen (am Bildschirm)',
                 'Zugeklappte Gruppe mit der aktuellen Seite zeigt einen Punkt (Bildschirmleser: «enthält die aktuelle Seite»)',
                 'Höchstens drei Ebenen; «geplant» gedämpft; externe Links mit Symbol, neuer Tab bzw. neues Fenster',
-                'Ctrl/⌘ B klappt auf Symbole ein (Tooltips), Trennlinie: Ziehen, Pfeiltasten 16 px, Doppelklick = 256 px',
+                'Ctrl/⌘ B klappt ein: ein Eintrag je Hauptmenü, Klick öffnet die Seiten daneben, Esc schliesst', 'Trennlinie: Ziehen, Pfeiltasten 16 px, Doppelklick = 256 px',
                 'Überlagernd und Handy: Seitenleiste im Seitenpanel von links; auf dem Handy Wischen öffnet und schliesst',
                 'Kopf und Fuss stehen fest, nur die Menüs scrollen; Person öffnet ihr Menü nach oben',
                 'Aktionsmenü: Pfeiltasten, Pos1/Ende, Anfangsbuchstabe, Enter, Esc; Gefährliches zuletzt',
@@ -306,7 +340,7 @@ export function SeitenpanelSeite() {
                         }
                     >
                         {seite === 'left' ? (
-                            <SideNav groups={MENUE} current="start" className="bg-transparent p-0" />
+                            <SideNav groups={MENUE} current="start" iconOnly={false} className="bg-transparent p-0" />
                         ) : seite === 'bottom' ? (
                             <div className="grid gap-2">
                                 {['Teilen', 'Kopieren', 'Archivieren'].map((a) => (

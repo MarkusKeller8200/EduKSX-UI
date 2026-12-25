@@ -30,10 +30,10 @@ describe('Testseite', () => {
         }
     });
 
-    it('Umschalter (#179): Seitenleiste statt Liste, Wahl gemerkt', async () => {
+    it('Umschalter (#179, #362): Schlicht als Vorgabe, Wahl gemerkt', async () => {
         window.location.hash = '/tabelle';
         const { unmount } = render(<App />);
-        expect(screen.queryByRole('navigation', { name: 'Hauptmenü' })).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Menü: Seitenleiste, Variante Schlicht' })).toHaveAttribute('aria-pressed', 'true');
         await userEvent.click(screen.getByRole('button', { name: 'Menü: Seitenleiste, Variante Fläche' }));
         // jsdom ohne matchMedia = Handy: Seitenleiste im Seitenpanel
         await userEvent.click(screen.getByRole('button', { name: 'Menü öffnen' }));
@@ -42,13 +42,13 @@ describe('Testseite', () => {
         expect(screen.getAllByRole('link', { name: 'Tabelle' }).some((a) => a.getAttribute('aria-current') === 'page')).toBe(true);
         expect(window.localStorage.getItem('eduksx-testseite:menue')).toBe('flaeche');
         unmount();
-        setSetting('menue', 'liste');
+        setSetting('menue', 'schlicht');
     });
 
-    it('Breadcrumbs bleiben stehen (#181): klebende Pfad-Leiste auch im Menü «Liste»', () => {
+    it('Breadcrumbs bleiben stehen (#181): klebende Pfad-Leiste', () => {
         window.location.hash = '/tabelle';
         const { container } = render(<App />);
-        const leiste = container.querySelector<HTMLElement>('[data-slot="testseite-pfad"]')!;
+        const leiste = container.querySelector<HTMLElement>('[data-slot="testseite-rahmen"] [data-slot="sidebar-topbar"]')!;
         expect(leiste).toHaveClass('sticky');
         const pfad = within(leiste).getByRole('navigation', { name: 'Pfad' });
         expect(within(pfad).getByText('Tabelle')).toHaveAttribute('aria-current', 'page');

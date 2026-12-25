@@ -10,18 +10,18 @@ export type Schema = 'hell' | 'dunkel' | 'system';
 export type Ansicht = 'optimiert' | 'breit' | 'voll';
 /** Theme der Vorschau (DS11, #105): Standard «EduKSX - Orange» oder ein mitgeliefertes Theme. */
 export type Theme = 'eduksx' | 'blau' | 'violett' | 'neutral';
-/** Menü der Testseite (#179): heutige Liste oder Seitenleiste `SideNav` in der Variante Fläche bzw. Balken. */
-export type Menue = 'liste' | 'flaeche' | 'balken';
+/** Menü der Testseite (#179): Seitenleiste `SideNav` in der Variante Schlicht (Vorgabe, #362), Fläche oder Balken. */
+export type Menue = 'schlicht' | 'flaeche' | 'balken';
 
 type Settings = { schema: Schema; theme: Theme; vergleich: boolean; ansicht: Ansicht; menue: Menue };
 
 const PREFIX = 'eduksx-testseite:';
-const DEFAULTS: Settings = { schema: 'system', theme: 'eduksx', vergleich: false, ansicht: 'optimiert', menue: 'liste' };
+const DEFAULTS: Settings = { schema: 'system', theme: 'eduksx', vergleich: false, ansicht: 'optimiert', menue: 'schlicht' };
 const ALLOWED = {
     schema: ['hell', 'dunkel', 'system'],
     theme: ['eduksx', 'blau', 'violett', 'neutral'],
     ansicht: ['optimiert', 'breit', 'voll'],
-    menue: ['liste', 'flaeche', 'balken'],
+    menue: ['schlicht', 'flaeche', 'balken'],
 } as const;
 
 /** In der eingebetteten Seite (iframe der Gerätevorschau) fehlen die Werkzeuge der Vorschau. */

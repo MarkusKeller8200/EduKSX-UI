@@ -8,7 +8,8 @@ import { ENTRIES, type Entry } from './registry';
  */
 
 export type MenueUntergruppe = { titel: string; seiten: string[] };
-export type MenueGruppe = { id: string; titel: string; seiten?: string[]; unter?: MenueUntergruppe[] };
+/** `kurz`: Kurzwort für die eingeklappte Seitenleiste (#362) */
+export type MenueGruppe = { id: string; titel: string; kurz?: string; seiten?: string[]; unter?: MenueUntergruppe[] };
 
 export const MENUE: MenueGruppe[] = [
     {
@@ -25,6 +26,7 @@ export const MENUE: MenueGruppe[] = [
     {
         id: 'app-rahmen',
         titel: 'App-Rahmen',
+        kurz: 'Rahmen',
         unter: [
             { titel: 'Kopf und Fuss', seiten: ['app-header', 'app-footer', 'module-switcher', 'neue-version'] },
             { titel: 'Einstellungen', seiten: ['farbschema', 'ansicht', 'erscheinungsbild', 'stil'] },
@@ -34,6 +36,7 @@ export const MENUE: MenueGruppe[] = [
     {
         id: 'navigation',
         titel: 'Navigation & Aufbau',
+        kurz: 'Navigation',
         seiten: ['menue', 'sitemap', 'seitenpanel', 'reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht'],
     },
     {
@@ -49,6 +52,7 @@ export const MENUE: MenueGruppe[] = [
     {
         id: 'daten',
         titel: 'Daten anzeigen',
+        kurz: 'Daten',
         unter: [
             { titel: 'Tabellen', seiten: ['tabelle', 'tabellen'] },
             { titel: 'Text und Einträge', seiten: ['text', 'eintrag', 'karten', 'begriff', 'codeblock', 'markdown', 'kurzbezeichnung'] },
@@ -56,10 +60,11 @@ export const MENUE: MenueGruppe[] = [
             { titel: 'Verlauf und Gliederung', seiten: ['zeitleiste', 'history-list', 'akkordeon', 'scrollbereich'] },
         ],
     },
-    { id: 'rueckmeldung', titel: 'Rückmeldung', seiten: ['tooltip', 'popover', 'vorschaukarte', 'hinweisbox', 'banner', 'meldungen', 'dialog', 'ladezustaende', 'wartungsseite'] },
+    { id: 'rueckmeldung', titel: 'Rückmeldung', kurz: 'Meldungen', seiten: ['tooltip', 'popover', 'vorschaukarte', 'hinweisbox', 'banner', 'meldungen', 'dialog', 'ladezustaende', 'wartungsseite'] },
     {
         id: 'fach',
         titel: 'Fachbausteine',
+        kurz: 'Fach',
         unter: [
             { titel: 'Planner', seiten: ['kalender', 'termine', 'zeitstrahl', 'stundenplan'] },
             { titel: 'KI', seiten: ['ki-unterhaltung', 'ki-nachvollziehbarkeit', 'ki-datenschutz'] },
@@ -71,9 +76,10 @@ export const MENUE: MenueGruppe[] = [
     {
         id: 'seitenmuster',
         titel: 'Seitenmuster',
+        kurz: 'Muster',
         seiten: ['muster-liste', 'muster-detail', 'muster-liste-detail', 'muster-formular', 'muster-assistent', 'muster-einstellungen', 'muster-suchtreffer', 'muster-import-export', 'muster-entwickler'],
     },
-    { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', seiten: ['entwicklermodus', 'geraetevorschau', 'gui-tester', 'aenderungen', 'schriftgewichte'] },
+    { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', kurz: 'Werkzeuge', seiten: ['entwicklermodus', 'geraetevorschau', 'gui-tester', 'aenderungen', 'schriftgewichte'] },
 ];
 
 const NACH_ID = new Map(ENTRIES.map((e) => [e.id, e]));
