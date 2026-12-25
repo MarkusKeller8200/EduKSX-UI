@@ -32,7 +32,14 @@ nachführen.
   - Gruppe 1 vorgeprüft (8 Seiten, 3 Stile, hell, dunkel, Kontrast, Handy; ohne Screenreader): abnehmen Farbschema,
     Erscheinungsbild, Ansicht, Stil; Modulwechsel, Kopfzeile, Neue Version und Fusszeile nach #299 bis #301. Status: Im Test.
   - #299 bis #303 (Kachel 25.12.2026) umgesetzt, PR #298, 27 Referenzbilder neu (Pfeil im Modulwechsel, Banner und
-    Fusszeile auf dem Handy, Beispiel «Ausrichtung»). Status: Im Test nach dem Merge.
+    Fusszeile auf dem Handy, Beispiel «Ausrichtung»), gemergt am 25.12.2026. Status: Im Test.
+  - Gruppe 2 vorgeprüft (9 Seiten, gleiche Ansichten): abnehmen Sitemap, Seitenpanel, Reiter, Schrittanzeige, Geteilte
+    Ansicht; Menü, Kontextmenü, Umschalter und Seitenweise Anzeige nach #307 bis #310 (Kachel 25.12.2026), umgesetzt; 17 neue
+    Referenzbilder.
+  - Gruppe 3 vorgeprüft (16 Seiten, gleiche Ansichten): keine Mängel an den Grundlagen selbst; offen sind #316 (Hinweisbox)
+    und #317 (Texte und Beispiele der Testseite), beide `triage`. Diese Seiten haben keinen Reiter «Status & Verlauf»; ihr
+    Schild steht fest in `site/src/registry.ts` und wechselt per Pull Request.
+    Status: Im Test nach dem Merge.
   - «Freigeben» setzt Projektverantwortliche:r auf der DEV-Seite; Gruppe 9 (Seitenmuster) hat dort noch keinen
     Reiter «Status & Verlauf». Status: Offen.
 - Version 0.16.0: Version-PR erst nach der Abnahme. Status: Offen.

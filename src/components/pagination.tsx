@@ -69,7 +69,7 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, label 
                     ),
                 )}
             </ul>
-            <p className="px-2 text-sm text-muted-foreground sm:hidden" aria-live="polite">
+            <p className="text-sm whitespace-nowrap text-muted-foreground sm:hidden" aria-live="polite">
                 Seite {page} von {pageCount}
             </p>
             <button type="button" className={buttonClasses({ variant: 'ghost' })} onClick={() => onPageChange(page + 1)} disabled={page >= pageCount}>
