@@ -14,6 +14,10 @@ nachführen.
   dem Merge. Danach offen: Rollenzuordnung und Einladungen, je mit eigener Freigabe. Status: Offen.
 - 0.15.0 wird erst nach weiteren Etappen für Ident vorbereitet (Kachel 25.12.2026). Offen darin: #254, #255, #260.
   Status: Offen.
+- Entscheid 25.12.2026 (Kachel): Theme «EduKSX - Orange» hell mit CI-Orange #FF8A00 auf Flächen; #D97400 nur noch für
+  dünne Markierungen (Striche, Schalter, Balken, Auswahl). Ändert DS19. Status: Offen.
+- Vorschlag 25.12.2026: Umschaltung der Formensprache neben dem Theme (Arbeitsname «Stil»), Skizzen im Chat. Nichts
+  gebaut; DS20 und M6 stehen noch dagegen. Status: Offen.
 
 ## Nachtrag 24.12.2026 – Version 0.15.0, erster Teil
 
