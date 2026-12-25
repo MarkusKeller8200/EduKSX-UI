@@ -1200,6 +1200,10 @@ Die Übersicht «Freigaben & Status» im Hauptmenü zeigt je Baustein verbindlic
   Freigabe des offenen.
 - Die Prüfung kann **zurück an die Entwicklung** gehen; die Bemerkung ist dann Pflicht.
 - Jeder Schritt hält Datum, Person und Bemerkung im Verlauf fest.
+- **Sammelfreigabe (#351):** In «Freigaben & Status» lassen sich mehrere Bausteine mit offenem Stand wählen und nach einer
+  Rückfrage gemeinsam freigeben. Es gelten dieselben Schritte: Wer noch in Entwicklung ist, geht zuerst zur Prüfung, beides
+  steht mit derselben Bemerkung im Verlauf. Der Stand geht danach einmal nach GitHub (§6.6). Die Prüfung der Bausteine
+  selbst ersetzt sie nicht.
 - Bis zur nächsten Freigabe bleibt der zuletzt freigegebene Stand verbindlich; bei einer Freigabe wird der vorherige
   «abgelöst».
 - Ausgangslage eines Bausteins ohne Eintrag: ein Stand in Entwicklung (der bestehende Baustein).

@@ -80,10 +80,12 @@ nachführen.
     Am 25.12.2026 gemergt. Status: Erledigt.
   - Gruppe 9 vorgeprüft (9 Seitenmuster, dazu Fehler, spätere Schritte und Menüs): per Kachel vom
     25.12.2026 abgenommen: Alle Seitenmuster stehen auf «Beschlossen» (`site/src/registry.ts`). Menü auf dem Handy
-    (#346), Liste mit Detail (#347) und Import auf dem Handy (#348) umgesetzt, PR #350; 1 neues Referenzbild. Status: Im Test nach dem Merge.
-  - «Freigeben» der Bausteine und Fachbausteine setzt Projektverantwortliche:r auf der DEV-Seite. Status: Offen.
+    (#346), Liste mit Detail (#347) und Import auf dem Handy (#348) umgesetzt, PR #350 am
+    25.12.2026 gemergt; 1 neues Referenzbild. Status: Erledigt.
+  - Sammelfreigabe in «Freigaben & Status» (#351, Kachel 25.12.2026): mehrere Bausteine auf einmal freigeben. Status: Im Test nach dem Merge.
+  - «Freigeben» der Bausteine und Fachbausteine setzt Projektverantwortliche:r damit auf der DEV-Seite. Status: Offen.
   - #299 bis #344 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
-- Version 0.16.0: Version-PR erst nach der Abnahme. Status: Offen.
+- Version 0.16.0 «Stile und geprüfte Bausteine» (Titel per Kachel 25.12.2026): Version-PR erst nach der Abnahme. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
 

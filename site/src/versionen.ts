@@ -100,6 +100,8 @@ export const GITHUB_TEXTE: Record<GithubErgebnis['status'], string> = {
     unveraendert: 'GitHub hat schon diesen Stand.',
 };
 
+export type Sammelfreigabe = { stand: Record<string, BausteinStand>; fehler: { key: string; text: string }[] } & GithubAntwort;
+
 export type Schrittart = 'version' | 'status' | 'wunsch' | 'ueberarbeitung';
 
 /** Stand der GUI-Prototypen und Schritte (nur mit Server). Fehler wirft `ausfuehren` mit deutscher Meldung. */
@@ -113,7 +115,13 @@ export function usePrototypen() {
         setzen({ ...aktuell, stand: { ...aktuell.stand, [r.key]: r.stand } });
         return { github: r.github, githubFehler: r.githubFehler };
     }, []);
-    return { daten, ausfuehren };
+    /** Sammelfreigabe (#351): mehrere Bausteine in einer Anfrage, der Stand geht einmal nach GitHub. */
+    const freigeben = useCallback(async (bausteine: string[], bemerkung: string) => {
+        const r = await api<Sammelfreigabe>('/api/prototypen/freigeben', { method: 'POST', body: JSON.stringify({ bausteine, bemerkung }) });
+        setzen({ ...aktuell, stand: { ...aktuell.stand, ...r.stand } });
+        return r;
+    }, []);
+    return { daten, ausfuehren, freigeben };
 }
 
 /** Nur für Tests: Stand zurücksetzen. */

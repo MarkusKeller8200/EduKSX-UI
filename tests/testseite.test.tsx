@@ -118,6 +118,52 @@ describe('Testseite', () => {
         }
     });
 
+    it('gibt in der Übersicht mehrere Bausteine auf einmal frei (#351)', async () => {
+        _zuruecksetzen();
+        const frei = { versionen: [{ version: 'stand-1', status: 'freigegeben', issues: [], verlauf: [{ datum: '25.12.2026', person: 'Test', status: 'freigegeben', bemerkung: '' }] }] };
+        const gesendet: { bausteine: string[]; bemerkung: string }[] = [];
+        let kaputt = true;
+        const original = globalThis.fetch;
+        globalThis.fetch = vi.fn(async (url: RequestInfo | URL, opt?: RequestInit) => {
+            const json = (d: unknown, status = 200) => new Response(JSON.stringify(d), { status, headers: { 'Content-Type': 'application/json' } });
+            if (String(url) === '/api/prototypen') return json({ schreiben: true, person: 'Test', stand: { tooltip: frei }, verwendung: {} });
+            if (String(url) !== '/api/prototypen/freigeben') return json({}, 404);
+            if (kaputt) return json({ fehler: 'Speicher voll.' }, 400);
+            const body = JSON.parse(String(opt?.body)) as { bausteine: string[]; bemerkung: string };
+            gesendet.push(body);
+            return json({ stand: Object.fromEntries(body.bausteine.map((k) => [k, frei])), fehler: [] });
+        }) as typeof fetch;
+        try {
+            const user = userEvent.setup();
+            window.location.hash = '/uebersicht';
+            render(<App />);
+            const alle = await screen.findByRole('checkbox', { name: /^Alle auswählen/ });
+            const knopf = screen.getByRole('button', { name: 'Auswahl freigeben' });
+            expect(knopf).toBeDisabled();
+            expect(screen.queryByRole('checkbox', { name: 'Tooltip auswählen' })).toBeNull(); // schon freigegeben
+            await user.click(alle);
+            await user.click(screen.getByRole('checkbox', { name: 'Button auswählen' }));
+            expect(alle).toHaveProperty('indeterminate', true);
+            await user.click(knopf);
+            const dialog = screen.getByRole('alertdialog');
+            await user.type(within(dialog).getByRole('textbox', { name: 'Bemerkung' }), 'Abnahme');
+            await user.click(within(dialog).getByRole('button', { name: 'Freigeben' }));
+            expect(await within(dialog).findByText('Speicher voll.')).toBeInTheDocument(); // Rückfrage bleibt offen
+            kaputt = false;
+            await user.click(within(dialog).getByRole('button', { name: 'Freigeben' }));
+            expect(await screen.findByText(/^\d+ Bausteine freigegeben\.$/)).toBeInTheDocument();
+            expect(gesendet).toHaveLength(1);
+            expect(gesendet[0]!.bemerkung).toBe('Abnahme');
+            expect(gesendet[0]!.bausteine).not.toContain('button');
+            expect(gesendet[0]!.bausteine).not.toContain('tooltip');
+            expect(gesendet[0]!.bausteine.length).toBeGreaterThan(50);
+            expect(screen.getByRole('checkbox', { name: 'Alle auswählen (1 offen)' })).not.toBeChecked();
+        } finally {
+            globalThis.fetch = original;
+            _zuruecksetzen();
+        }
+    });
+
     it('verlinkt die beiden statischen Studien mit relativen Pfaden (#245)', () => {
         window.location.hash = '/designlabor';
         render(<App />);
