@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Badge } from '../../../src/components/badge';
 import { Button } from '../../../src/components/button';
 import { Card, CardContent, CardHeader } from '../../../src/components/card';
-import { PrintHeader, printDate } from '../../../src/components/print';
+import { printDate } from '../../../src/components/print';
 import { Switch } from '../../../src/components/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../src/components/table';
 import { Block, Code, Example } from '../ui';
@@ -33,7 +33,6 @@ export function Druck() {
                     <span className="text-sm text-muted-foreground">Auch im dunklen Farbschema, im Kontrastmodus und mit jedem Theme: die Vorschau ist hell.</span>
                 </div>
             </Example>
-            <PrintHeader title="Klassenliste (Beispiel)" date={new Date()} />
             <Block title="Was auf dem Papier erscheint" note={`Oben Wortmarke und Seitentitel (PrintHeader, nur im Druck sichtbar), unten links das Druckdatum (${printDate()}), unten rechts die Seitenzahl.`}>
                 <div className="grid gap-4 sm:grid-cols-2">
                     <Card>

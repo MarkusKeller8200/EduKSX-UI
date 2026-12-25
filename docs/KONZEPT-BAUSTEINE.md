@@ -155,6 +155,7 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
 - `announce` nur für Hinweise, die nach einer Aktion erscheinen: Fehler und Warnung als `alert` (sofort), Erfolg und
   Info als `status` (höflich). Mit der Seite geladene Hinweise werden nicht angesagt.
 - Optional `action` (Knopf zur Behebung) und `onDismiss` (Symbol-Knopf «Hinweis schliessen»).
+- Ein Wort, das nicht in die Spalte passt, wird umgebrochen und ragt nicht über den Rahmen (#316).
 
 ### 2.8 Kleinzahl in Statistiken (#73, DS17) – `StatCount`, `StatCountLegend`
 

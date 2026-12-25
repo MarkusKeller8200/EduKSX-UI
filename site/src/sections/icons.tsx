@@ -23,7 +23,12 @@ export function Icons() {
             <p className="max-w-prose">
                 {EDUKSX_ICON_NAMES.length} freigegebene Icons, 24er-Raster, Strich 1,75. Orange ist der Hauptakzent, Blau und
                 Violett für Details. Neue Motive oder Farben brauchen eine eigene Freigabe. Module erstellen keine eigenen
-                Icons: alles kommt aus diesem Set, je Modul als Bundle (KONZEPT-MARKE §6.3).
+                Icons: alles kommt aus diesem Set, je Modul als Bundle (KONZEPT-MARKE §6.3). Die Campus-Symbole in 2D und 3D,
+                Vorgabe im Stil Campus, stehen unter{' '}
+                <a href="#/stil" className="text-link underline">
+                    Stil, Modul-Symbole und Startbild
+                </a>
+                .
             </p>
             <Block
                 title="Logo 240 × 56"

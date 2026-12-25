@@ -36,9 +36,11 @@ nachführen.
   - Gruppe 2 vorgeprüft (9 Seiten, gleiche Ansichten): abnehmen Sitemap, Seitenpanel, Reiter, Schrittanzeige, Geteilte
     Ansicht; Menü, Kontextmenü, Umschalter und Seitenweise Anzeige nach #307 bis #310 (Kachel 25.12.2026), umgesetzt; 17 neue
     Referenzbilder.
-  - Gruppe 3 vorgeprüft (16 Seiten, gleiche Ansichten): keine Mängel an den Grundlagen selbst; offen sind #316 (Hinweisbox)
-    und #317 (Texte und Beispiele der Testseite), beide `triage`. Diese Seiten haben keinen Reiter «Status & Verlauf»; ihr
-    Schild steht fest in `site/src/registry.ts` und wechselt per Pull Request.
+  - PR #315 (Gruppe 2) am 25.12.2026 gemergt. Status: Im Test.
+  - Gruppe 3 vorgeprüft (16 Seiten, gleiche Ansichten), per Kachel vom 25.12.2026 abgenommen: Guideline, Themes, Breakpoints und
+    Ansichten, Ebenen, Zustände und Druck stehen neu auf «Beschlossen» (`site/src/registry.ts`, ohne Reiter «Status &
+    Verlauf»). BrandWordmark und EduksxIcon haben den Reiter, dort setzt Projektverantwortliche:r «Freigegeben» auf der
+    DEV-Seite. Das Designlabor bleibt «In Entwicklung». #316 und #317 umgesetzt.
     Status: Im Test nach dem Merge.
   - «Freigeben» setzt Projektverantwortliche:r auf der DEV-Seite; Gruppe 9 (Seitenmuster) hat dort noch keinen
     Reiter «Status & Verlauf». Status: Offen.

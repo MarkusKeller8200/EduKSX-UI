@@ -19,7 +19,7 @@ export function Farben() {
             <p className="max-w-prose">
                 Farben stehen nur in <Code>tokens/tokens.json</Code> und werden in Seiten nur über ihre Namen verwendet
                 (<Code>bg-primary</Code>, <Code>text-muted-foreground</Code>), nie als fester Wert. Die Spalte «Aktuell» zeigt
-                die Farbe im gewählten Farbschema der Vorschau-Leiste.
+                die Farbe im Farbschema, das oben in der Kopfzeile gewählt ist.
             </p>
             <Example label="Farbflächen">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
