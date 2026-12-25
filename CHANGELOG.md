@@ -11,6 +11,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Wartungsseite (#324, KONZEPT-BAUSTEINE §2.78):** fertige Datei `@eduksx/ui/wartungsseite.html` für Proxy und
+  503-Seite, aus den Tokens erzeugt, hell, dunkel und Kontrast erhöht, ohne JavaScript und ohne fremde Quellen.
+  `EDX-UI:wartungsseite`
 - **Stil neben dem Theme (#287, DS20, KONZEPT-OBERFLAECHE §2.1a):** Im Fenster «Erscheinungsbild» wählt die Person
   Klassisch (wie bisher), Campus oder Bühne. Das Modul gibt mit `defaults.stil` vor und mit `styles` frei.
   **Übernahme nötig:** Space Grotesk selbst ausliefern (sonst erscheint Inter) und eine deckende Fläche über der ganzen

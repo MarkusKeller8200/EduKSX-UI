@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 25.12.2026 (unveröffentlicht): Wartungsseite als fertige HTML-Datei `@eduksx/ui/wartungsseite.html` (#324,
+> KONZEPT-BAUSTEINE §2.78), Testseite `EDX-UI:wartungsseite`. Status: Im Test.
+>
 > Stand 25.12.2026 (0.16.0): Wählbare Stile Klassisch, Campus und Bühne, Modul-Symbole Campus 2D und 3D, Startbild
 > `PublicHero` (#287, KONZEPT-OBERFLAECHE §2.1a), Testseite `EDX-UI:stil`. Status: Erledigt.
 >

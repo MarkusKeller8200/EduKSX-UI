@@ -1090,6 +1090,21 @@ Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Experimenteller Einstieg `@eduksx/ui/
 - `PublicHero` (`eyebrow`, `title`, `highlight`, `description`, `actions`, `modules`, `level`, `stil`): Kopfbereich einer
   öffentlichen Seite. Das Bild ist in Campus und Bühne reiner Schmuck; Inhalte stehen immer auch als Text auf der Seite.
 
+### 2.78 Wartungsseite (#324) – `@eduksx/ui/wartungsseite.html`
+
+Seite «Im Moment nicht erreichbar» für alle Module. Sie erscheint, wenn ein Modul gewartet wird oder nicht antwortet, und
+kommt darum als **fertige HTML-Datei** statt als React-Baustein. Aussehen: Entscheid Markus 25.12.2026. Status: Im Test.
+
+- **Erzeugt aus den Tokens:** `scripts/build-wartungsseite.mjs` (Teil von `npm run tokens`) schreibt `dist/wartungsseite.html`
+  aus `tokens/tokens.json` und `tokens/kontrast.json`. Die Datei wird nie von Hand geändert.
+- **Ohne JavaScript, Bilder, Schriftdateien und fremde Quellen.** Sie läuft unter
+  `default-src 'none'; style-src 'unsafe-inline'`. Ist Inter nicht installiert, erscheint die Systemschrift.
+- **Hell, dunkel und Kontrast erhöht** folgen dem Gerät, die Einstellung im Modul ist hier nicht bekannt.
+- **Text** auf Deutsch, kurz auf Englisch. Keine Angaben zu Modul, Server oder Fehlerursache, keine Personendaten.
+- **Neu laden:** jede Minute (WCAG 2.2.1: keine Eingaben, nichts geht verloren).
+- **Ausliefern** mit Status 503, `Retry-After` und `Cache-Control: no-store`, damit Suchmaschinen und Zwischenspeicher sie
+  nicht als Inhalt übernehmen. Das macht der Proxy bzw. das Modul.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -1311,3 +1326,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-23: 2.74 Rollen im Modul vergeben, Ergänzung in 2.73 (#264, EduKSX-Architektur RO30).
 - 2026-12-24: 2.75 Entwicklermodus und §6.9 Kennung im HTML (#280, #281, DS39).
 - 2026-12-25: 2.77 Modul-Symbol und Startbild (#287, DS20).
+- 2026-12-25: 2.78 Wartungsseite als HTML-Datei (#324).
