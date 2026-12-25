@@ -76,7 +76,7 @@ export function Metric({ label, value, change, changeUnit = '%', changeText, hig
             </div>
             <div className="text-2xl font-semibold tabular-nums text-foreground">{value}</div>
             {change !== undefined && (
-                <div className={cn('text-xs tabular-nums', good === undefined ? 'text-muted-foreground' : good ? 'text-success' : 'text-destructive')}>
+                <div className={cn('text-xs tabular-nums', good === undefined ? 'text-muted-foreground' : good ? 'text-success' : 'text-destructive-foreground')}>
                     {formatChange(change, changeUnit)}
                     {changeText && <span className="text-muted-foreground"> {changeText}</span>}
                 </div>

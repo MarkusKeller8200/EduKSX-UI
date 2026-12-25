@@ -41,6 +41,12 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `EDX-UI:neue-version`
 - **Fusszeile (#301):** Eingeklappt passt sie bei 360 px Breite mit Stempel in eine Zeile (Version bis vier Ziffern). `EDX-UI:app-footer`
 - **Titelgrösse im Stil Bühne (#303):** gilt nicht mehr in einem Bereich mit anderem Stil. `EDX-UI:stil`
+- **«Löschen» im Menü (#307):** auch im Dunkelmodus gut lesbar, ebenso ungünstige Veränderungen in der Kennzahl-Karte;
+  der Knopf des Aktionsmenüs folgt der Knopfform des Stils. `EDX-UI:menue`, `EDX-UI:kontextmenue`, `EDX-UI:karten`
+- **Navigationsmenü oben (#308):** Die aufgeklappte Liste bleibt auf dem Handy im Fenster. `EDX-UI:menue`
+- **Umschalter (#309):** Eine lange Auswahl bricht auf dem Handy um, statt aus dem Fenster zu ragen.
+  `EDX-UI:umschalter`
+- **Seitenweise Anzeige (#310):** «Seite x von y» steht auf dem Handy in einer Zeile. `EDX-UI:seitenweise`
 
 ## [0.15.0] – 2026-12-25
 

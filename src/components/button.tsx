@@ -51,7 +51,7 @@ export const BUTTON_SIZES: Record<ButtonSize, string> = {
  * Bedienelemente einer Kopfzeile gleich hoch sind; die gewählte Option sitzt mit 4 px Abstand als Fläche in der Leiste
  * (Knöpfe `icon-xs`).
  */
-export const TOGGLE_GROUP_CLASSES = 'inline-flex h-9 items-center gap-0.5 rounded-md bg-muted p-1';
+export const TOGGLE_GROUP_CLASSES = 'inline-flex min-h-9 max-w-full flex-wrap items-center gap-0.5 rounded-md bg-muted p-1';
 
 /** Klassen eines Knopfs, z. B. für einen Link, der wie ein Knopf aussieht (`<a className={buttonClasses()}>`). */
 export function buttonClasses({ variant = 'default', size = 'default', className }: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {

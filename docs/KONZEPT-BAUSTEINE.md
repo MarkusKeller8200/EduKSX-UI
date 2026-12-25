@@ -248,7 +248,7 @@ Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nic
   offen. Auf dem Handy liegt die Seitenleiste im Seitenpanel von links. Ausführlich in 2.17a.
 - **Aktionsmenü** (`DropdownMenu`, ARIA «Menu Button»): Aktionen zu einer Zeile oder Seite. Enter, Leertaste oder Pfeil
   runter öffnen (Pfeil hoch: letzter Eintrag), im Menü Pfeil hoch/runter, Pos1/Ende und Anfangsbuchstabe, Enter wählt,
-  Esc schliesst; der Fokus geht zurück an den Knopf. **Gefährliches zuletzt:** rot und mit Trennlinie, der Baustein
+  Esc schliesst; der Fokus geht zurück an den Knopf. **Gefährliches zuletzt:** rot (`destructive-foreground`, #307) und mit Trennlinie, der Baustein
   sortiert selbst (`orderMenuItems`); Löschen fragt danach mit der Rückfrage (2.6) nach. Gesperrte Einträge bleiben
   sichtbar. `MoreMenu` ist derselbe Baustein mit dem Symbol-Knopf «…» («Weitere Aktionen»).
 - **Breadcrumbs:** zeigen, wo man ist (`nav` «Pfad», letzter Eintrag `aria-current="page"`). Der **erste Eintrag öffnet
@@ -357,7 +357,8 @@ untereinander**. «Zurück»/«Weiter» stehen darunter (Hauptaktion rechts, im 
 
 - **Umschaltgruppe:** genau eine von wenigen Optionen (Ansicht Liste/Karten, Zeitraum). Leiste wie Farbschema und
   Ansicht (36 px, `bg-muted`, gewählte Option als Fläche), Knöpfe mit `aria-pressed`; nur Symbole nur mit Tooltip und
-  `aria-label`. `ColorSchemeToggle` und `ViewWidthToggle` sind feste Fälle davon.
+  `aria-label`. `ColorSchemeToggle` und `ViewWidthToggle` sind feste Fälle davon. Reicht die Breite nicht (Handy),
+  bricht die Leiste um (#309).
 - **Ein/Aus-Knopf** (`Toggle`): eine Einstellung, die sofort gilt («Nur meine»), `aria-pressed`; der Zustand ist auch
   ohne Farbe erkennbar (Rahmen, Haken). In Formularen mit «Speichern» stattdessen Checkbox oder Schalter.
 - **Aufklappbarer Bereich** (`Collapsible`): Knopf mit `aria-expanded` und Pfeil, Inhalt bleibt im Fluss der Seite
