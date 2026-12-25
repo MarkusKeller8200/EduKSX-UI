@@ -24,9 +24,10 @@ nachführen.
 - #255 Etappe 4 (Kachel 25.12.2026): `Invitations` für einzelne Personen (PR #294). Nicht geprüft: Screenreader, Einbau in
   EduKSX-Ident. Status: Im Test nach dem Merge. Damit sind alle Bausteine aus #255 gebaut; das Einladen einer Liste ist #293 (triage). Status: Offen.
 - #289 (Kachel 25.12.2026): Der Bildvergleich meldet Farbänderungen auf Flächen schon ab mehr als 3 je Kanal (TESTSEITE
-  §5d), Referenzbilder neu mit CI-Orange. Status: Im Test nach dem Merge.
+  §5d), 47 Referenzbilder neu (PR #297): 39 wegen des CI-Orange, 8 wegen der weissen Auswahlfelder aus
+  #276, die er damals ebenfalls übersah. Status: Im Test nach dem Merge.
 - Liste einladen (#293): in die nächste Version verschoben, braucht eine Freigabe. Status: Offen.
-- #260 (Designlabor) läuft in einem anderen Thread. Status: In Arbeit.
+- #260 (Designlabor): PR #261 gemergt. Status: Im Test.
 
 ## Nachtrag 25.12.2026 – Issues abgeschlossen, Ident Etappe 2
 
