@@ -56,7 +56,7 @@ export const MENUE: MenueGruppe[] = [
             { titel: 'Verlauf und Gliederung', seiten: ['zeitleiste', 'history-list', 'akkordeon', 'scrollbereich'] },
         ],
     },
-    { id: 'rueckmeldung', titel: 'Rückmeldung', seiten: ['tooltip', 'popover', 'vorschaukarte', 'hinweisbox', 'banner', 'meldungen', 'dialog', 'ladezustaende'] },
+    { id: 'rueckmeldung', titel: 'Rückmeldung', seiten: ['tooltip', 'popover', 'vorschaukarte', 'hinweisbox', 'banner', 'meldungen', 'dialog', 'ladezustaende', 'wartungsseite'] },
     {
         id: 'fach',
         titel: 'Fachbausteine',

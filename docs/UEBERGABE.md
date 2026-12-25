@@ -5,6 +5,13 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 25.12.2026 – Wartungsseite (#324)
+
+- `dist/wartungsseite.html` wird aus den Tokens erzeugt (KONZEPT-BAUSTEINE §2.78). Status: Im Test nach dem Merge.
+- Übernahme nach dem nächsten Release: Glossary (503-Seite, EduKSX-Glossary#908) und die gemeinsame Seite im
+  Betriebs-Repo (heute eigene Datei). Status: Offen.
+- Nicht geprüft: Screenreader. Status: Offen.
+
 ## Nachtrag 25.12.2026 – Wünsche aus dem Glossary (#304 bis #306, #311 bis #314)
 
 - Auftrag vom 25.12.2026, herausgekommen beim Umstieg des Glossary (EduKSX-Glossary#866, PR 904 und 905). Umgesetzt:

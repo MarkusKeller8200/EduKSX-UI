@@ -43,11 +43,12 @@
     "./tokens.css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
     "./eduksx.css": "./dist/eduksx.css",
+    "./wartungsseite.html": "./dist/wartungsseite.html",
     "./tokens.json": "./tokens/tokens.json",
     "./icons/*": "./icons/*"
   },
   "scripts": {
-    "tokens": "node scripts/build-tokens.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-wartungsseite.mjs",
     "build": "npm run tokens && vite build && tsc -p tsconfig.build.json",
     "site": "npm run tokens && vite --config site/vite.config.ts",
     "site:build": "npm run tokens && vite build --config site/vite.config.ts && node scripts/check-site.mjs",
