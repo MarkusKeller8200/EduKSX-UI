@@ -3,6 +3,8 @@ import {
     useCallback,
     useContext,
     useEffect,
+    useId,
+    useLayoutEffect,
     useMemo,
     useRef,
     useState,
@@ -33,7 +35,7 @@ import { useDesk } from './workspace';
  * Baustein «Seitenleiste» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.17 und 2.17a, DS31, #174).
  * - SideNav: Hauptmenüs (Variante «Balken», «Fläche» oder «Schlicht»), Steuerung «Alle auf/zu» und «Nur ein Menü offen»,
  *   höchstens drei Ebenen, Punkt an zugeklappter Gruppe mit der aktuellen Seite, Einträge «geplant» und extern.
- * - SidebarLayout: Rahmen mit Kopf und Fuss (fest), Menüs (scrollen), Einklappen auf Symbole (Ctrl/⌘ B), Breite
+ * - SidebarLayout: Rahmen mit Kopf und Fuss (fest), Menüs (scrollen), Einklappen auf die Hauptmenüs (Ctrl/⌘ B), Breite
  *   ziehen (200–480 px), «überlagernd» und auf dem Handy Seitenpanel von links mit Wischen.
  * - SideNavHeader, SideNavVersion, SideNavLanguage, SideNavUser: Teile für Kopf und Fuss (GUIDELINE §4.1, §4.2).
  * Speicher nur im Browser (`localStorage`, Schlüssel `eduksx:nav:*`), ohne Personenbezug.
@@ -54,13 +56,15 @@ export type NavLink = {
     external?: 'tab' | 'window';
     /** Grösse des neuen Fensters in Prozent des Bildschirms (Vorgabe 80 × 80) */
     windowSize?: { width: number; height: number };
-    /** Fachanwendung: klappt die Seitenleiste nach der Wahl am Bildschirm auf Symbole ein */
+    /** Fachanwendung: klappt die Seitenleiste nach der Wahl am Bildschirm auf die Hauptmenüs ein */
     collapse?: boolean;
 };
 
 export type NavGroup = {
     id: string;
     label: string;
+    /** Kurzwort für die eingeklappte Leiste (höchstens etwa 11 Zeichen); ohne Angabe wird `label` gekürzt (#362) */
+    short?: string;
     icon?: ReactNode;
     /** Farbe des Hauptmenüs als CSS-Wert eines Tokens, z. B. `var(--chart-2)` – nie ein fester Farbwert */
     color?: string;
@@ -76,6 +80,8 @@ export const NAV_STORAGE_PREFIX = 'eduksx:nav:';
 export const NAV_WIDTH_KEY = 'eduksx:nav:breite';
 export const NAV_COLLAPSED_KEY = 'eduksx:nav:eingeklappt';
 export const NAV_OVERLAY_KEY = 'eduksx:nav:ueberlagernd';
+/** Breite der eingeklappten Leiste (px): mit Kurzwort bzw. nur Symbole (#362) */
+const NAV_COLLAPSED_WIDTH = { text: 96, icons: 56 } as const;
 export const NAV_WIDTH = { min: 200, max: 480, default: 256, step: 16 } as const;
 /** «Bei schmalem Fenster»: unter dieser Breite (px) überlagernd */
 export const NAV_OVERLAY_BREAKPOINT = 1280;
@@ -156,9 +162,11 @@ export function clampNavWidth(px: number): number {
 /* ---------- Rahmen (Kontext) ---------- */
 
 export type SidebarContextValue = {
-    /** Am Bildschirm auf Symbole eingeklappt */
+    /** Am Bildschirm eingeklappt (ein Eintrag je Hauptmenü) */
     collapsed: boolean;
     setCollapsed: (v: boolean) => void;
+    /** Eingeklappt: Kurzwort unter dem Symbol */
+    collapsedText: boolean;
     /** Seitenleiste liegt im Seitenpanel (Handy oder «überlagernd») */
     sheet: boolean;
     /** Handy (ohne `desk`) */
@@ -190,8 +198,10 @@ export type SideNavProps = {
     storageKey?: string;
     /** Steuerung «Alle auf-/zuklappen» und «Nur ein Menü offen» (Vorgabe: bei mehr als einer aufklappbaren Gruppe) */
     controls?: boolean;
-    /** Nur Symbole (eingeklappt); Vorgabe aus `SidebarLayout` */
+    /** Eingeklappt: ein Eintrag je Hauptmenü, die Seiten öffnen sich daneben; Vorgabe aus `SidebarLayout` */
     iconOnly?: boolean;
+    /** Eingeklappt: Kurzwort unter dem Symbol (Vorgabe) oder nur Symbole; Vorgabe aus `SidebarLayout` */
+    iconText?: boolean;
     /** Handy: nichts merken, beim Öffnen alles zu ausser der Gruppe der aktuellen Seite; Vorgabe aus `SidebarLayout` */
     mobile?: boolean;
     /** Nach der Wahl eines Eintrags (zusätzlich zum Rahmen) */
@@ -206,14 +216,9 @@ function enthaelt(link: NavLink, current?: string): boolean {
 function gruppeEnthaelt(g: NavGroup, current?: string): boolean {
     return g.id === current || (g.items ?? []).some((i) => enthaelt(i, current));
 }
-/** Alle Einträge flach (für die Symbolleiste) */
-function flach(items: NavLink[], ersatz?: ReactNode): NavLink[] {
-    return items.flatMap((i) => (i.items?.length ? flach(i.items, i.icon ?? ersatz) : [{ ...i, icon: i.icon ?? ersatz }]));
-}
-
 const ZIEL = 'focus-visible:outline-2 focus-visible:outline-ring';
 
-export function SideNav({ groups, current, variant = 'balken', storageKey, controls, iconOnly: iconOnlyProp, mobile: mobileProp, onNavigate, label = 'Hauptmenü', className }: SideNavProps) {
+export function SideNav({ groups, current, variant = 'balken', storageKey, controls, iconOnly: iconOnlyProp, iconText, mobile: mobileProp, onNavigate, label = 'Hauptmenü', className }: SideNavProps) {
     const rahmen = useSidebar();
     const schlicht = variant === 'schlicht';
     const mobile = mobileProp ?? rahmen?.mobile ?? false;
@@ -270,22 +275,8 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
     const zuklappen = offeneGruppen.length > 0 || state.einzeln;
     const steuerTitel = zuklappen ? 'Alle Menüs zuklappen' : 'Alle Menüs aufklappen';
 
-    if (iconOnly) {
-        return (
-            <nav data-edx="menue" aria-label={label} data-slot="side-nav" data-variant={variant} data-icon-only="" className={cn('w-full text-sidebar-foreground', className)}>
-                <ul className="grid gap-1 p-1">
-                    {groups.flatMap((g) => (g.items?.length ? flach(g.items, g.icon) : [{ id: g.id, label: g.label, href: g.href, icon: g.icon } as NavLink])).map((l) => {
-                        const g = groups.find((x) => x.id === l.id || (x.items && flach(x.items).some((i) => i.id === l.id)));
-                        return (
-                            <li key={l.id}>
-                                <EintragLink link={l} farbe={schlicht ? undefined : g?.color} aktiv={l.id === current} nurSymbol onSelect={() => gewaehlt(l)} />
-                            </li>
-                        );
-                    })}
-                </ul>
-            </nav>
-        );
-    }
+    if (iconOnly)
+        return <EingeklapptesMenu groups={groups} current={current} variant={variant} text={iconText ?? rahmen?.collapsedText ?? true} label={label} onSelect={gewaehlt} className={className} />;
 
     return (
         <nav data-edx="menue" aria-label={label} data-slot="side-nav" data-variant={variant} className={cn('w-full text-sidebar-foreground', !rahmen && 'rounded-lg bg-sidebar p-2', className)}>
@@ -346,21 +337,12 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                                     <span className="flex-1 truncate">{g.label}</span>
                                 </a>
                             )}
-                            {g.items?.length && auf ? (
-                                <ul className={cn('mt-1 space-y-0.5', variant === 'flaeche' ? 'ml-1' : schlicht ? 'mb-3 pl-6' : 'ml-4 border-l border-sidebar-border pl-2')}>
+                            {g.items?.length && auf && schlicht ? (
+                                <Seitenliste items={g.items} current={current} onSelect={gewaehlt} className="mt-1 mb-3 pl-6" />
+                            ) : g.items?.length && auf ? (
+                                <ul className={cn('mt-1 space-y-0.5', variant === 'flaeche' ? 'ml-1' : 'ml-4 border-l border-sidebar-border pl-2')}>
                                     {g.items.map((it) =>
-                                        schlicht && it.items?.length ? (
-                                            <li key={it.id} className="pt-2">
-                                                <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">{it.label}</p>
-                                                <ul aria-label={it.label} className="space-y-0.5">
-                                                    {it.items.map((u) => (
-                                                        <li key={u.id}>
-                                                            <EintragLink link={u} aktiv={u.id === current} onSelect={() => gewaehlt(u)} />
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </li>
-                                        ) : it.items?.length ? (
+                                        it.items?.length ? (
                                             <li key={it.id}>
                                                 <button
                                                     type="button"
@@ -388,7 +370,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                                             </li>
                                         ) : (
                                             <li key={it.id}>
-                                                <EintragLink link={it} farbe={schlicht ? undefined : g.color} aktiv={it.id === current} onSelect={() => gewaehlt(it)} />
+                                                <EintragLink link={it} farbe={g.color} aktiv={it.id === current} onSelect={() => gewaehlt(it)} />
                                             </li>
                                         ),
                                     )}
@@ -402,6 +384,175 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
     );
 }
 
+/**
+ * Eingeklappte Seitenleiste (#362): ein Eintrag je Hauptmenü mit Symbol und Kurzwort. Ein Klick öffnet die Seiten des
+ * Hauptmenüs daneben; Esc, Klick daneben, Verlassen mit Tab und die Wahl einer Seite schliessen.
+ */
+function EingeklapptesMenu({ groups, current, variant, text, label, onSelect, className }: { groups: NavGroup[]; current?: string; variant: SideNavVariant; text: boolean; label: string; onSelect: (link: NavLink | NavGroup) => void; className?: string }) {
+    const [offen, setOffen] = useState<string | null>(null);
+    const id = useId();
+    const nav = useRef<HTMLElement>(null);
+    const fenster = useRef<HTMLDivElement>(null);
+    const [ort, setOrt] = useState<{ left: number; top: number } | null>(null);
+    const knopf = useCallback((g: string) => [...(nav.current?.querySelectorAll<HTMLElement>('button[data-hauptmenue]') ?? [])].find((b) => b.dataset.hauptmenue === g), []);
+
+    // Neben dem Eintrag, ganz im Fenster; fest positioniert, weil die Leiste selbst scrollt
+    useLayoutEffect(() => {
+        if (!offen) return;
+        const setzen = () => {
+            const b = knopf(offen)?.getBoundingClientRect();
+            const h = fenster.current?.offsetHeight ?? 0;
+            if (b) setOrt({ left: b.right + 10, top: Math.max(8, Math.min(b.top, window.innerHeight - h - 8)) });
+        };
+        setzen();
+        window.addEventListener('resize', setzen);
+        window.addEventListener('scroll', setzen, true);
+        return () => {
+            window.removeEventListener('resize', setzen);
+            window.removeEventListener('scroll', setzen, true);
+        };
+    }, [offen, knopf]);
+
+    useEffect(() => {
+        if (!offen) return;
+        const ziel = fenster.current?.querySelector<HTMLElement>('a[aria-current="page"]') ?? fenster.current?.querySelector<HTMLElement>('a[href]');
+        ziel?.focus({ preventScroll: true });
+        const taste = (e: globalThis.KeyboardEvent) => {
+            if (e.key !== 'Escape') return;
+            e.stopPropagation();
+            knopf(offen)?.focus();
+            setOffen(null);
+        };
+        const klick = (e: globalThis.MouseEvent) => {
+            if (!nav.current?.contains(e.target as Node)) setOffen(null);
+        };
+        document.addEventListener('keydown', taste);
+        document.addEventListener('mousedown', klick);
+        return () => {
+            document.removeEventListener('keydown', taste);
+            document.removeEventListener('mousedown', klick);
+        };
+    }, [offen, knopf]);
+
+    const schlicht = variant === 'schlicht';
+    const flaeche = variant === 'flaeche';
+    return (
+        <nav
+            ref={nav}
+            data-edx="menue"
+            aria-label={label}
+            data-slot="side-nav"
+            data-variant={variant}
+            data-icon-only=""
+            data-icon-text={text ? '' : undefined}
+            onBlur={(e) => {
+                if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOffen(null);
+            }}
+            className={cn('w-full text-sidebar-foreground', className)}
+        >
+            <ul className={cn('grid', flaeche ? 'gap-1.5' : 'gap-0.5')}>
+                {groups.map((g) => {
+                    const aktiv = gruppeEnthaelt(g, current);
+                    const auf = offen === g.id;
+                    const farbe = schlicht ? undefined : g.color;
+                    const stil = { '--nav-farbe': farbe ?? (flaeche ? 'var(--sidebar-border)' : 'var(--sidebar-primary)'), '--nav-symbol': farbe ?? (aktiv ? 'currentColor' : 'var(--muted-foreground)') } as CSSProperties;
+                    const kurz = g.short ?? g.label;
+                    const klassen = cn(
+                        'relative flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg text-xs [&_svg]:size-5 [&_svg]:shrink-0',
+                        ZIEL,
+                        text ? 'min-h-14 px-1' : 'h-11',
+                        flaeche
+                            ? 'bg-[color-mix(in_oklab,var(--nav-farbe)_14%,var(--sidebar))] hover:bg-[color-mix(in_oklab,var(--nav-farbe)_24%,var(--sidebar))] [:root[data-kontrast=an]_&]:border [:root[data-kontrast=an]_&]:border-sidebar-border [:root[data-kontrast=an]_&]:bg-sidebar'
+                            : 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+                        !flaeche && !aktiv && 'text-muted-foreground',
+                        !flaeche && auf && 'bg-sidebar-accent text-sidebar-accent-foreground',
+                        aktiv && 'font-semibold shadow-[inset_3px_0_0_var(--nav-farbe)] [:root[data-kontrast=an]_&]:border-l-4 [:root[data-kontrast=an]_&]:border-l-sidebar-foreground',
+                        aktiv && (flaeche ? 'bg-[color-mix(in_oklab,var(--nav-farbe)_30%,var(--sidebar))]' : 'bg-sidebar-accent text-sidebar-accent-foreground'),
+                    );
+                    const inhalt = (
+                        <>
+                            {variant === 'balken' && !aktiv && <span aria-hidden="true" style={{ backgroundColor: g.color ?? 'var(--sidebar-border)' }} className="absolute left-0 h-6 w-1 rounded-full" />}
+                            <span aria-hidden="true" className="inline-flex text-(--nav-symbol) [:root[data-kontrast=an]_&]:text-current">
+                                {g.icon ?? (text ? null : <span className="font-semibold">{g.label.slice(0, 2)}</span>)}
+                            </span>
+                            {text && <span className="max-w-full truncate">{kurz}</span>}
+                            {/* Sichtbares Kurzwort bleibt Teil des Namens (WCAG 2.5.3) */}
+                            {(!text || kurz !== g.label) && <span className="sr-only">{text ? ` – ${g.label}` : g.label}</span>}
+                        </>
+                    );
+                    return (
+                        <li key={g.id} style={stil} data-gruppe={g.id}>
+                            {g.items?.length ? (
+                                <>
+                                    <button type="button" data-hauptmenue={g.id} data-aktiv={aktiv ? '' : undefined} title={g.label} aria-expanded={auf} aria-controls={auf ? id : undefined} onClick={() => setOffen(auf ? null : g.id)} className={klassen}>
+                                        {inhalt}
+                                        {aktiv && <span className="sr-only"> (enthält die aktuelle Seite)</span>}
+                                    </button>
+                                    {auf && (
+                                        <div
+                                            ref={fenster}
+                                            id={id}
+                                            data-edx="menue"
+                                            data-slot="side-nav-flyout"
+                                            style={{ left: ort?.left ?? 0, top: ort?.top ?? 0 }}
+                                            className="fixed z-(--layer-dropdown) max-h-[calc(100dvh-1rem)] w-64 max-w-[calc(100vw-8rem)] overflow-y-auto rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg"
+                                        >
+                                            <p className="px-2 pb-1.5 text-sm font-semibold">{g.label}</p>
+                                            <Seitenliste
+                                                items={g.items}
+                                                current={current}
+                                                farbe={farbe}
+                                                label={g.label}
+                                                onSelect={(l) => {
+                                                    setOffen(null);
+                                                    onSelect(l);
+                                                }}
+                                            />
+                                        </div>
+                                    )}
+                                </>
+                            ) : (
+                                <a
+                                    href={g.href}
+                                    title={g.label}
+                                    aria-current={g.id === current ? 'page' : undefined}
+                                    onClick={() => {
+                                        setOffen(null);
+                                        onSelect(g);
+                                    }}
+                                    className={klassen}
+                                >
+                                    {inhalt}
+                                </a>
+                            )}
+                        </li>
+                    );
+                })}
+            </ul>
+        </nav>
+    );
+}
+
+/** Seiten eines Hauptmenüs, Untergruppen als Zwischentitel (Variante «Schlicht» und eingeklappte Leiste). */
+function Seitenliste({ items, current, farbe, label, onSelect, className }: { items: NavLink[]; current?: string; farbe?: string; label?: string; onSelect: (link: NavLink) => void; className?: string }) {
+    return (
+        <ul aria-label={label} className={cn('space-y-0.5', className)}>
+            {items.map((it) =>
+                it.items?.length ? (
+                    <li key={it.id} className="pt-2">
+                        <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">{it.label}</p>
+                        <Seitenliste items={it.items} current={current} farbe={farbe} label={it.label} onSelect={onSelect} />
+                    </li>
+                ) : (
+                    <li key={it.id}>
+                        <EintragLink link={it} farbe={farbe} aktiv={it.id === current} onSelect={() => onSelect(it)} />
+                    </li>
+                ),
+            )}
+        </ul>
+    );
+}
+
 /** Fenster für «neues Fenster» öffnen (Grösse in % des Bildschirms). */
 function fensterOeffnen(e: MouseEvent<HTMLAnchorElement>, link: NavLink) {
     if (link.external !== 'window' || !link.href) return;
@@ -411,17 +562,14 @@ function fensterOeffnen(e: MouseEvent<HTMLAnchorElement>, link: NavLink) {
     window.open(link.href, '_blank', `popup,noopener,noreferrer,width=${w},height=${h}`);
 }
 
-function EintragLink({ link, farbe, aktiv, nurSymbol, onSelect }: { link: NavLink; farbe?: string; aktiv: boolean; nurSymbol?: boolean; onSelect: () => void }) {
+function EintragLink({ link, farbe, aktiv, onSelect }: { link: NavLink; farbe?: string; aktiv: boolean; onSelect: () => void }) {
     const extern = link.external && link.href;
     const hinweis = link.external === 'window' ? '(öffnet in neuem Fenster)' : '(öffnet in neuem Tab)';
-    const symbol = link.icon ?? (nurSymbol ? <span className="text-xs font-semibold">{link.label.slice(0, 2)}</span> : null);
-    const titel = link.planned ? `${link.label} (geplant)` : link.label;
+    const symbol = link.icon;
     return (
         <a
             href={link.href}
             aria-current={aktiv ? 'page' : undefined}
-            aria-label={nurSymbol ? `${titel}${extern ? ` ${hinweis}` : ''}` : undefined}
-            title={nurSymbol ? titel : undefined}
             target={extern ? '_blank' : undefined}
             rel={extern ? 'noopener noreferrer' : undefined}
             data-planned={link.planned ? '' : undefined}
@@ -433,8 +581,8 @@ function EintragLink({ link, farbe, aktiv, nurSymbol, onSelect }: { link: NavLin
             className={cn(
                 'flex w-full items-center gap-2 rounded-md text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0',
                 ZIEL,
-                nurSymbol ? 'size-10 justify-center' : 'px-2 py-1.5',
-                aktiv && 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground shadow-[inset_3px_0_0_var(--nav-farbe)] [:root[data-kontrast=an]_&]:shadow-[inset_3px_0_0_var(--sidebar-foreground)]',
+                'px-2 py-1.5',
+                aktiv && 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground shadow-[inset_3px_0_0_var(--nav-farbe)] [:root[data-kontrast=an]_&]:border-l-4 [:root[data-kontrast=an]_&]:border-l-sidebar-foreground',
                 link.planned && 'text-sidebar-foreground/70',
             )}
         >
@@ -443,16 +591,12 @@ function EintragLink({ link, farbe, aktiv, nurSymbol, onSelect }: { link: NavLin
                     {symbol}
                 </span>
             )}
-            {!nurSymbol && (
+            <span className="flex-1 truncate">{link.label}</span>
+            {link.planned && <span className="shrink-0 text-xs font-normal text-sidebar-foreground/70">geplant</span>}
+            {extern && (
                 <>
-                    <span className="flex-1 truncate">{link.label}</span>
-                    {link.planned && <span className="shrink-0 text-xs font-normal text-sidebar-foreground/70">geplant</span>}
-                    {extern && (
-                        <>
-                            <ExternalLinkSymbol className="size-3 shrink-0 opacity-60" />
-                            <span className="sr-only">{hinweis}</span>
-                        </>
-                    )}
+                    <ExternalLinkSymbol className="size-3 shrink-0 opacity-60" />
+                    <span className="sr-only">{hinweis}</span>
                 </>
             )}
         </a>
@@ -660,8 +804,10 @@ export type SidebarLayoutProps = {
     /** Kopfzeile über dem Inhalt (ohne Wortmarke, Sprache, Person; GUIDELINE §4.2). Der Knopf «Menü» steht davor. */
     topbar?: ReactNode;
     children: ReactNode;
-    /** Zustand der Symbolleiste gesteuert statt gemerkt */
+    /** Zustand «eingeklappt» gesteuert statt gemerkt */
     collapsed?: boolean;
+    /** Eingeklappt: Kurzwort unter dem Symbol (Vorgabe) oder mit `false` nur Symbole (#362) */
+    collapsedText?: boolean;
     onCollapsedChange?: (v: boolean) => void;
     /** Für Tests und Testseite: Handy bzw. Desktop erzwingen */
     forceMode?: 'desk' | 'mobile';
@@ -701,7 +847,7 @@ function blocktWischen(target: EventTarget | null): boolean {
     return false;
 }
 
-export function SidebarLayout({ header, nav, footer, topbar, children, collapsed: collapsedProp, onCollapsedChange, forceMode, sheetTitle = 'Menü', height = '100dvh', top = '0', className }: SidebarLayoutProps) {
+export function SidebarLayout({ header, nav, footer, topbar, children, collapsed: collapsedProp, onCollapsedChange, collapsedText = true, forceMode, sheetTitle = 'Menü', height = '100dvh', top = '0', className }: SidebarLayoutProps) {
     const deskMedia = useDesk();
     const desk = forceMode ? forceMode === 'desk' : deskMedia;
     const overlay = useSidebarOverlay();
@@ -779,13 +925,13 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
         [sheet, setCollapsed],
     );
 
-    const ctx = useMemo<SidebarContextValue>(() => ({ collapsed, setCollapsed, sheet, mobile: !desk, openSheet, setOpenSheet, toggle, afterSelect }), [collapsed, setCollapsed, sheet, desk, openSheet, toggle, afterSelect]);
+    const ctx = useMemo<SidebarContextValue>(() => ({ collapsed, setCollapsed, collapsedText, sheet, mobile: !desk, openSheet, setOpenSheet, toggle, afterSelect }), [collapsed, setCollapsed, collapsedText, sheet, desk, openSheet, toggle, afterSelect]);
 
     // Aktuelle Seite in der Seitenleiste sichtbar machen (nur die Leiste scrollt, nicht die Seite)
     const navRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
         const box = navRef.current;
-        const el = box?.querySelector<HTMLElement>('[aria-current="page"]');
+        const el = box?.querySelector<HTMLElement>('[aria-current="page"], [data-aktiv]');
         if (!box || !el) return;
         const a = el.getBoundingClientRect();
         const b = box.getBoundingClientRect();
@@ -795,20 +941,20 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
     const inhalt = (
         <div className="flex h-full min-h-0 flex-col">
             {header && <div className="shrink-0">{header}</div>}
-            <div ref={navRef} data-edx="menue" data-slot="sidebar-nav" className="min-h-0 flex-1 overflow-y-auto px-2 py-1">
+            <div ref={navRef} data-edx="menue" data-slot="sidebar-nav" className={cn('min-h-0 flex-1 overflow-y-auto', collapsed && !sheet ? 'px-1.5 py-1.5' : 'px-2 py-1')}>
                 {nav}
             </div>
             {footer && <div className="grid shrink-0 gap-1 border-t border-sidebar-border p-2">{footer}</div>}
         </div>
     );
 
-    const breitePx = collapsed ? 56 : breite;
+    const breitePx = collapsed ? (collapsedText ? NAV_COLLAPSED_WIDTH.text : NAV_COLLAPSED_WIDTH.icons) : breite;
 
     return (
         <SidebarContext.Provider value={ctx}>
             <div data-edx="menue" data-slot="sidebar-layout" data-mode={sheet ? 'sheet' : collapsed ? 'icons' : 'docked'} className={cn('flex min-h-0 w-full', className)}>
                 {!sheet && (
-                    <aside data-edx="menue" data-slot="sidebar" data-print="hide" aria-label="Seitenleiste" style={{ width: breitePx, height, top }} className="sticky top-0 flex shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
+                    <aside data-edx="menue" data-slot="sidebar" data-print="hide" aria-label="Seitenleiste" style={{ width: breitePx, height, top }} className="sticky top-0 flex shrink-0 flex-col has-data-[slot=side-nav-flyout]:z-(--layer-dropdown) border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
                         {inhalt}
                         {!collapsed && <Splitter breite={breite} onChange={breiteSetzen} />}
                     </aside>

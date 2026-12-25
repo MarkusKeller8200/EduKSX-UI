@@ -324,7 +324,7 @@ Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
   - **Extern:** öffnet in neuem Tab oder in neuem Fenster (Grösse in % des Bildschirms), rechts das Symbol
     `ExternalLink` (12 px); Bildschirmleser hören «öffnet in neuem Tab».
   - **Fachanwendung** (eingebettete Anwendung, die Platz braucht): klappt die Seitenleiste nach der Auswahl am
-    Bildschirm auf die Symbolleiste ein.
+    Bildschirm auf die Hauptmenüs ein (eingeklappt).
 - **Nach der Auswahl** schliesst sich das Menü auf dem Handy.
 - **Fuss** (fest, von oben): optional «App installieren» (PWA), **Version-Box** (`SideNavVersion`, GUIDELINE §4.1),
   Sprachwahl (kompakt, Flagge und Sprachname in der eigenen Sprache), **Person** (Avatar mit Initialen, Name,
@@ -333,9 +333,14 @@ Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
 
 **Einklappen und Breite (nur Tablet und Desktop, `desk:`).**
 
-- **Symbolleiste:** Die Seitenleiste lässt sich auf Symbole einklappen (Knopf und `Ctrl/⌘ B`). Dort gibt es keine
-  Gruppentitel: alle Einträge flach mit Symbol und Tooltip mit dem Namen. Kopf zeigt nur das Signet; Version-Box und
-  Sprache entfallen, die Person bleibt als Avatar.
+- **Eingeklappt** (Knopf und `Ctrl/⌘ B`, Entscheid Markus 25.12.2026, #362): **ein Eintrag je Hauptmenü**, nie alle
+  Seiten einzeln, in allen drei Varianten. Ein Klick öffnet die Seiten daneben, Untergruppen als Zwischentitel; der Fokus
+  geht auf die aktuelle bzw. erste Seite. Esc, Klick daneben, Verlassen mit Tab und die Wahl einer Seite schliessen.
+  - **Mit Kurzwort** (Vorgabe, 96 px): Symbol und darunter `short` des Hauptmenüs, höchstens etwa 11 Zeichen. Ohne
+    `short` wird der Name gekürzt. Der volle Name steht im Tooltip und für Bildschirmleser.
+  - **Nur Symbole** (56 px): `collapsedText={false}` an `SidebarLayout`, wenn ein Modul den Platz braucht.
+  - Jedes Hauptmenü braucht ein eigenes Symbol. Das Hauptmenü der aktuellen Seite ist markiert.
+  - Kopf zeigt nur das Signet; Version-Box und Sprache entfallen, die Person bleibt als Avatar.
 - **Breite ziehen:** Trennlinie am rechten Rand (`role="separator"`, `aria-valuemin`/`-max`), 200–480 px, Pfeiltasten
   in Schritten von 16 px, Doppelklick stellt die Standardbreite (256 px) wieder her. Die Breite merkt sich der
   Browser (`eduksx:nav:breite`). Wie Geteilte Ansicht (2.24).
@@ -1359,4 +1364,5 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-25: 2.77 Modul-Symbol und Startbild (#287, DS20).
 - 2026-12-25: 2.78 Wartungsseite als HTML-Datei (#324).
 - 2026-12-25: 2.76 ganze Liste einladen und mit einer Liste vergleichen (#293).
-- 2026-12-25: 2.17a dritte Variante «Schlicht» der Seitenleiste, Vorgabe der Testseite statt der Liste (#362).
+- 2026-12-25: 2.17a dritte Variante «Schlicht» der Seitenleiste, Vorgabe der Testseite statt der Liste; eingeklappt ein
+  Eintrag je Hauptmenü, mit Kurzwort oder nur Symbole (#362).

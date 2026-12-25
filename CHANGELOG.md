@@ -32,7 +32,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   eingeklappten Leiste. **Übernahme nötig:** `module` mit dem Modulschlüssel setzen. `EDX-UI:menue`
 - **Bildvergleich (#349):** Fachbausteine und Seitenmuster sind dabei, 25 Seiten mehr. Fehlt der Browser, endet der Lauf mit
   einer Meldung, statt stehen zu bleiben. `EDX-UI:allgemein`
+- **Seitenleiste eingeklappt (#362, KONZEPT-BAUSTEINE §2.17a):** `SideNav` zeigt nur noch einen Eintrag je Hauptmenü statt
+  aller Seiten mit demselben Symbol; die Seiten öffnen sich daneben. Vorgabe ist Symbol mit Kurzwort (96 px), nur Symbole
+  mit `collapsedText={false}` an `SidebarLayout`. **Übernahme nötig:** je Hauptmenü ein eigenes `icon` und ein Kurzwort
+  `short` setzen, sonst wird der Name gekürzt. `EDX-UI:menue`
 - **Seitenleiste im Druck (#362):** `SidebarLayout` blendet Seitenleiste und Pfad-Leiste beim Drucken aus. `EDX-UI:menue`
+- **Seitenleiste bei «Kontrast erhöht» (#362):** Die aktuelle Seite ist wieder mit einem Balken links markiert.
+  `EDX-UI:menue`
 - **Testseite (#362):** Die lange Menüliste ist durch die Seitenleiste «Schlicht» ersetzt. `EDX-UI:allgemein`
 
 ## [0.16.0] – 2026-12-25

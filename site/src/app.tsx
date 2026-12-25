@@ -50,13 +50,14 @@ const MENUE_SYMBOL: Record<string, typeof Layers> = {
     werkzeuge: Wrench,
 };
 const SEITENLEISTE: NavGroup[] = [
-    { id: START, label: 'Hauptmenü', href: `#/${START}`, icon: <House /> },
+    { id: START, label: 'Hauptmenü', short: 'Start', href: `#/${START}`, icon: <House /> },
     ...MENUE.map((g, i) => {
         const Symbol = MENUE_SYMBOL[g.id] ?? Layers;
         const link = (e: Entry) => ({ id: e.id, label: e.title, href: `#/${e.id}` });
         return {
             id: `menue-${g.id}`,
             label: g.titel,
+            short: g.kurz,
             icon: <Symbol />,
             color: g.id === 'werkzeuge' ? undefined : `var(--chart-${(i % 5) + 1})`,
             items: [...seitenVon(g.seiten ?? []).map(link), ...(g.unter ?? []).map((u) => ({ id: `menue-${g.id}-${u.titel}`, label: u.titel, items: seitenVon(u.seiten).map(link) }))],
