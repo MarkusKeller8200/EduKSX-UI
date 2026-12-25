@@ -1,6 +1,6 @@
 # EduKSX-UI – Projektstand
 
-> Stand 25.12.2026: 14 Issues von 0.15.0 abgeschlossen, 0.14.0 auf npm öffentlich. Status: Erledigt. Ident Etappe 2
+> Stand 25.12.2026: Version 0.15.0 vorbereitet. Status: In Arbeit. 14 Issues von 0.15.0 abgeschlossen, 0.14.0 auf npm öffentlich. Status: Erledigt. Ident Etappe 2
 > (#255): `AccessRequests` und `AccessReview`. Status: Erledigt. CI-Orange auf Flächen (#286), Ausrollen auf dev ohne
 > SSH und DEV-Abbild mit Herkunftsnachweis (#254). Status: Im Test nach dem Merge.
 >

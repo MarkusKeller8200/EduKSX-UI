@@ -9,6 +9,12 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.15.0] – 2026-12-25
+
+**In Kürze:** Das Orange ist näher am CI, und Kopfzeile, Fusszeile, Tabelle und Diagramme können mehr. Ein
+Entwicklermodus zeigt in den Modulen, welche Bausteine sie verwenden. Für EduKSX-Ident gibt es erste Bausteine zum
+Ausprobieren: Zugehörigkeiten, Anträge und Überprüfung.
+
 ### Behoben
 
 - **Auswahl- und Dateifelder sind nicht mehr grau (#276):** nur noch gesperrte und schreibgeschützte Felder. Wer
@@ -23,8 +29,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   den Text der Wortmarke lesen, prüfen neu den Namen (`aria-label`). `EDX-UI:brand-wordmark`
 - **CI-Orange im Theme «EduKSX - Orange» (#286):** Knöpfe, Abzeichen, Zähler und gewählte Tage sind hell neu #FF8A00
   statt #D97400. Dünne Markierungen (Striche, Schalter, Balken, Auswahl) behalten #D97400 über das neue Token
-  `primary-mark`. Eigene Themes setzen `primary-mark` zusätzlich, in der Regel gleich wie `primary`; eigene Bausteine
-  nutzen es für Markierungen ohne Schrift. `EDX-UI:button`
+  `primary-mark`. **Übernahme nötig:** Eigene Themes setzen `primary-mark` zusätzlich, in der Regel gleich wie
+  `primary`; eigene Bausteine nutzen es für Markierungen ohne Schrift. `EDX-UI:button`
 - **Fusszeile (#277):** Darstellung in allen Modulen im ruhigen Glossary-Stil: Links in Linkfarbe, unterstrichen beim
   Zeigen, ganze Linktexte ohne Trennung, «Developed by» rechts. Auf dem Handy öffnen die Links über der Zeile mit dem
   Knopf. Neu `linkComponent` für Links des Frameworks. Tests, die «Version x» als einen Text suchen, prüfen neu den Namen

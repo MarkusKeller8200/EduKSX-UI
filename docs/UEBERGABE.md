@@ -12,15 +12,16 @@ nachführen.
 - Version 0.14.0 ist seit 25.12.2026 auf npm öffentlich. Status: Erledigt.
 - #255 Etappe 2 (Kachel 25.12.2026): `AccessRequests` und `AccessReview`, KONZEPT-BAUSTEINE §2.76. Status: Erledigt
   (PR #285). Danach offen: Rollenzuordnung und Einladungen, je mit eigener Freigabe. Status: Offen.
-- 0.15.0 enthält nur noch #286 und #254 (Kachel 25.12.2026); der Rest von #255 und #260 sind in 0.16.0. Danach
-  Versions-PR vorbereiten. Status: Offen.
+- 0.15.0 enthält nur noch #286 und #254 (Kachel 25.12.2026); der Rest von #255 und #260 sind in 0.16.0. Pull
+  Request «Version 0.15.0» vorbereitet; veröffentlicht wird, wenn #286 und #254 abgehakt sind und der Merge freigegeben
+  ist. Danach die Version auf npmjs.com freigeben («Staged Packages»). Status: In Arbeit.
 - #289 (triage, 0.16.0): Der Bildvergleich übersieht kleinere Farbänderungen, die Referenzbilder zeigen noch das alte
   Orange. Status: Offen.
 - Entscheid 25.12.2026 (Kachel): Theme «EduKSX - Orange» hell mit CI-Orange #FF8A00 auf Flächen; #D97400 nur noch für
-  dünne Markierungen (Striche, Schalter, Balken, Auswahl), neues Token `primary-mark` (#286). Status: Im Test nach dem
-  Merge. DS19 in EduKSX-Architektur ist noch nachzuführen. Status: Offen.
+  dünne Markierungen (Striche, Schalter, Balken, Auswahl), neues Token `primary-mark` (#286). Status: Im Test
+  (PR #288). DS19 in EduKSX-Architektur nachgeführt (dort PR 447). Status: Erledigt.
 - Entscheid 25.12.2026 (Kacheln, #287): Umschaltung «Stil» neben dem Theme, Start mit Klassisch, Campus und Bühne;
-  später Clay und Glas. M6 ergänzt (Space Grotesk für Titel), DS20 wird in EduKSX-Architektur nachgeführt. Nichts gebaut,
+  später Clay und Glas. M6 ergänzt (Space Grotesk für Titel), DS20 ist in EduKSX-Architektur nachgeführt. Nichts gebaut,
   Umsetzung braucht eine Freigabe. Status: Offen.
 
 ## Nachtrag 24.12.2026 – Version 0.15.0, erster Teil
@@ -39,7 +40,7 @@ nachführen.
   Vergleich ab, und der Lauf ohne Label meldet neue Seiten als Abweichung. Der Commit mit den Bildern startet keine
   Prüfungen, darum danach noch einen eigenen Commit pushen. Status: Erledigt.
 - #254 alten SSH-Weg entfernt: Workflow «DEV-Abbild» baut nur noch (mit Herkunftsnachweis), Komodo holt das Abbild. Dev
-  zeigt immer `main`, ein eigenes Tag `:dev` gibt es nicht. Status: Im Test nach dem Merge. Schlüssel, Secrets und
+  zeigt immer `main`, ein eigenes Tag `:dev` gibt es nicht. Status: Im Test (PR #290). Schlüssel, Secrets und
   Variablen für den SSH-Weg entfernt die Betriebsplattform nach eigener Freigabe. Status: Offen.
 
 ## Nachtrag 24.12.2026 – Entwicklermodus (#280, #281)
