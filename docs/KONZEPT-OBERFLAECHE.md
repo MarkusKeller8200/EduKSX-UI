@@ -41,7 +41,7 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 - **Fenster «Erscheinungsbild»** (Baustein `AppearanceDialog`): Theme, Dichte, Ausrichtung der Seite, Animationen, Transparenz und der Knopf
   «Auf Vorgabe zurücksetzen». Alles wirkt sofort. Öffnet über einen Knopf in der Kopfzeile und über die Suche (§3.1).
 - **Stil** (Formensprache neben dem Theme, Entscheid 25.12.2026, ändert DS20): Start mit **Klassisch** (heute),
-  **Campus** und **Bühne**; später Clay und Glas; Papier ist nicht vorgesehen. Status: Offen, nichts gebaut. Technik,
+  **Campus** (Vorgabe Modul-Symbole Campus 2D) und **Bühne**; später Clay und Glas; Papier ist nicht vorgesehen. Status: Offen, nichts gebaut. Technik,
   Modul-Symbole und Vorgabe sind in #287 vorgeschlagen und brauchen eine eigene Freigabe. Bausteine verwenden nur Tokens
   (Flächen, Schatten, Rundung, Abstände). Ein Stil darf nie den Farbschema-Schalter sperren («immer dunkel»), die Schrift
   nur bei Titeln ändern (M6) und muss die Kontrastprüfung bestehen.
