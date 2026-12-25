@@ -298,16 +298,21 @@ Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
   - «Alle Menüs aufklappen» / «Alle Menüs zuklappen» (Symbol wechselt; gesperrt, wenn nichts mehr zu tun ist).
   - Schalter «Nur ein Menü offen» (`aria-pressed`): Wer ein Hauptmenü aufklappt, klappt alle anderen zu. Ist der
     Schalter an, gibt es nur noch «Alle zuklappen».
-- **Hauptmenüs** in einer von zwei **Varianten** (Entscheid Markus 08.12.2026, das Modul wählt eine für alle Gruppen):
+- **Hauptmenüs** in einer von drei **Varianten** (Entscheide Markus 08.12.2026 und 25.12.2026, das Modul wählt eine für alle Gruppen):
   - `variant="flaeche"`: jede Gruppe als getönte Fläche (Höhe 40 px, `radius.lg`) mit farbigem Symbol (20 px) und
     fetter Beschriftung. Fläche aus dem Token der Gruppe gemischt mit dem Hintergrund (z. B.
     `color-mix(in oklab, var(--chart-2) 14%, var(--sidebar))`), **Schrift in `sidebar-foreground`**, damit der Kontrast
     in jedem Theme und im Kontrastmodus hält (dort Fläche ohne Tönung, mit Rahmen).
   - `variant="balken"` (Vorgabe): schmaler Farbbalken aus dem Token links, Fläche neutral.
+  - `variant="schlicht"` (#362): ohne Farbe je Gruppe, Symbole in `muted-foreground`. Einträge mit Untereinträgen sind
+    **Zwischentitel** und klappen nicht selbst; so bleibt ein Hauptmenü mit vielen Seiten in einem Schritt lesbar.
+    Aktuelle Seite und Punkt in `sidebar-primary`. Für Menüs, in denen Farben je Gruppe nichts aussagen, z. B. die
+    Testseite.
   - Farben **nur aus Tokens** (`var(--chart-1)` … `var(--chart-n)`, `--sidebar-border` für neutrale Gruppen wie
     Einstellungen), nie feste Farbnamen. Die Farbe trägt keine Bedeutung allein (Name und Symbol bleiben).
 - **Ebenen:** höchstens drei – Hauptmenü › Eintrag › Untereinträge. Ein Eintrag mit Untereinträgen klappt selbst auf
   (Pfeil rechts, eingerückt). Mehr Tiefe gehört auf die Seite (Reiter, Abschnittsmenü).
+  In der Variante Schlicht steht die mittlere Ebene als Zwischentitel.
 - **Aktuelle Seite:** Eintrag mit `aria-current="page"`, Fläche `sidebar-accent` und Balken links in der Farbe der
   Gruppe. Ist eine Gruppe mit der aktuellen Seite zugeklappt, zeigt sie rechts einen **Punkt** in ihrer Farbe mit
   Text für Bildschirmleser («enthält die aktuelle Seite»).
@@ -319,7 +324,7 @@ Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
   - **Extern:** öffnet in neuem Tab oder in neuem Fenster (Grösse in % des Bildschirms), rechts das Symbol
     `ExternalLink` (12 px); Bildschirmleser hören «öffnet in neuem Tab».
   - **Fachanwendung** (eingebettete Anwendung, die Platz braucht): klappt die Seitenleiste nach der Auswahl am
-    Bildschirm auf die Symbolleiste ein.
+    Bildschirm auf die Hauptmenüs ein (eingeklappt).
 - **Nach der Auswahl** schliesst sich das Menü auf dem Handy.
 - **Fuss** (fest, von oben): optional «App installieren» (PWA), **Version-Box** (`SideNavVersion`, GUIDELINE §4.1),
   Sprachwahl (kompakt, Flagge und Sprachname in der eigenen Sprache), **Person** (Avatar mit Initialen, Name,
@@ -328,9 +333,14 @@ Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
 
 **Einklappen und Breite (nur Tablet und Desktop, `desk:`).**
 
-- **Symbolleiste:** Die Seitenleiste lässt sich auf Symbole einklappen (Knopf und `Ctrl/⌘ B`). Dort gibt es keine
-  Gruppentitel: alle Einträge flach mit Symbol und Tooltip mit dem Namen. Kopf zeigt nur das Signet; Version-Box und
-  Sprache entfallen, die Person bleibt als Avatar.
+- **Eingeklappt** (Knopf und `Ctrl/⌘ B`, Entscheid Markus 25.12.2026, #362): **ein Eintrag je Hauptmenü**, nie alle
+  Seiten einzeln, in allen drei Varianten. Ein Klick öffnet die Seiten daneben, Untergruppen als Zwischentitel; der Fokus
+  geht auf die aktuelle bzw. erste Seite. Esc, Klick daneben, Verlassen mit Tab und die Wahl einer Seite schliessen.
+  - **Mit Kurzwort** (Vorgabe, 96 px): Symbol und darunter `short` des Hauptmenüs, höchstens etwa 11 Zeichen. Ohne
+    `short` wird der Name gekürzt. Der volle Name steht im Tooltip und für Bildschirmleser.
+  - **Nur Symbole** (56 px): `collapsedText={false}` an `SidebarLayout`, wenn ein Modul den Platz braucht.
+  - Jedes Hauptmenü braucht ein eigenes Symbol. Das Hauptmenü der aktuellen Seite ist markiert.
+  - Kopf zeigt nur das Signet; Version-Box und Sprache entfallen, die Person bleibt als Avatar.
 - **Breite ziehen:** Trennlinie am rechten Rand (`role="separator"`, `aria-valuemin`/`-max`), 200–480 px, Pfeiltasten
   in Schritten von 16 px, Doppelklick stellt die Standardbreite (256 px) wieder her. Die Breite merkt sich der
   Browser (`eduksx:nav:breite`). Wie Geteilte Ansicht (2.24).
@@ -1358,3 +1368,5 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-25: 2.77 Modul-Symbol und Startbild (#287, DS20).
 - 2026-12-25: 2.78 Wartungsseite als HTML-Datei (#324).
 - 2026-12-25: 2.76 ganze Liste einladen und mit einer Liste vergleichen (#293).
+- 2026-12-25: 2.17a dritte Variante «Schlicht» der Seitenleiste, Vorgabe der Testseite statt der Liste; eingeklappt ein
+  Eintrag je Hauptmenü, mit Kurzwort oder nur Symbole (#362).

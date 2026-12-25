@@ -5,6 +5,17 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 25.12.2026 – Seitenleiste «Schlicht» (#362, PR #364)
+
+- Auftrag vom 25.12.2026 (Kachel, anhand von Bildern): `SideNav` mit `variant="schlicht"` ersetzt die Menüliste der
+  Testseite. Fläche und Balken bleiben wählbar, die Vorgabe der Module bleibt Balken. Status: Im Test nach dem Merge.
+- Vertikalmenü als eigenes Menü nicht gewählt, sein Ansatz gilt aber eingeklappt in allen Varianten: ein Eintrag je
+  Hauptmenü, Vorgabe mit Kurzwort, nur Symbole mit `collapsedText={false}` (Kachel vom 25.12.2026). Status: Im Test nach dem Merge.
+- Übernahme nach dem Release 0.17.0: Module mit Seitenleiste setzen je Hauptmenü ein eigenes `icon` und ein Kurzwort
+  `short`. Referenzbilder der Seite «Menü» neu (4 Bilder), alle anderen Seiten unverändert. Status: Offen.
+- Architektur DS31 nennt noch zwei Varianten, nachführen (EduKSX-Architektur#453). Status: Offen.
+- Nicht geprüft: Screenreader. Status: Offen.
+
 ## Nachtrag 25.12.2026 – Version 0.17.0
 
 - Auftrag vom 25.12.2026 («mit 0.17.0 weiter machen»): #293 und #349 umgesetzt, PR #357

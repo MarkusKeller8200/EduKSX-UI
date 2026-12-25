@@ -17,7 +17,7 @@ abnahmebereit, wenn er dort hell und dunkel und in allen Pflicht-Ansichten (§3)
 | --- | --- | --- |
 | Inhaltsverzeichnis | `site/src/registry.ts` | eine Zeile je Seite: Gruppe, Status, Konzept, Issues, Komponente |
 | Menüstruktur | `site/src/menue.ts` | 11 Hauptmenüs mit Untergruppen (#179); jede Seite genau einmal (Test) |
-| Menü umschalten | Vorschau-Leiste «Menü» | heutige Liste oder Seitenleiste (`SidebarLayout` + `SideNav`) in der Variante Fläche oder Balken, gemerkt je Browser |
+| Menü umschalten | Vorschau-Leiste «Menü» | Seitenleiste (`SidebarLayout` + `SideNav`) in der Variante Schlicht (Vorgabe, #362), Fläche oder Balken, gemerkt je Browser |
 | Kopfzeile, Vorschau-Leiste, Fusszeile, Rahmen | `site/src/app.tsx` | `AppHeader`/`AppFooter` wie in den Modulen; Gerät, Ausrichtung, Vergleich; Navigation |
 | Einstellungen | `site/src/settings.ts` | je Browser in `localStorage`, nur Anzeige, ändert nichts für andere |
 | Hilfsbausteine | `site/src/ui.tsx` | `Example`, `Block`, `Table`, `StatusBadge`, `Swatch` |

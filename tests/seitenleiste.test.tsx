@@ -44,6 +44,32 @@ beforeEach(() => window.localStorage.clear());
 afterEach(() => window.localStorage.clear());
 
 describe('Seitenleiste (#174)', () => {
+    it('Druck (#362): Seitenleiste und Pfad-Leiste erscheinen nicht auf dem Papier', () => {
+        const { container } = render(
+            <SidebarLayout forceMode="desk" nav={<SideNav groups={GRUPPEN} />}>
+                Inhalt
+            </SidebarLayout>,
+        );
+        for (const teil of ['sidebar', 'sidebar-topbar']) expect(container.querySelector(`[data-slot="${teil}"]`)).toHaveAttribute('data-print', 'hide');
+    });
+
+    it('Variante Schlicht (#362): Untergruppen als Zwischentitel, Hauptmenüs klappen, keine Farbe je Gruppe', async () => {
+        const user = userEvent.setup();
+        const { container } = render(<SideNav groups={GRUPPEN} current="b2a" variant="schlicht" />);
+        expect(container.querySelector('[data-slot="side-nav"]')).toHaveAttribute('data-variant', 'schlicht');
+        expect(screen.getByRole('button', { name: 'Personen' })).toHaveAttribute('aria-expanded', 'false');
+        const kopf = screen.getByRole('button', { name: 'Unterricht' });
+        expect(kopf).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.queryByRole('button', { name: 'Fachanwendungen' })).not.toBeInTheDocument();
+        const unter = screen.getByRole('list', { name: 'Fachanwendungen' });
+        const aktiv = within(unter).getByRole('link', { name: 'Lernplattform' });
+        expect(aktiv).toHaveAttribute('aria-current', 'page');
+        expect(aktiv.getAttribute('style')).not.toContain('--chart');
+        await user.click(kopf);
+        expect(screen.queryByRole('link', { name: 'Lernplattform' })).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /enthält die aktuelle Seite/ })).toBeInTheDocument();
+    });
+
     it('Varianten: Balken als Vorgabe, Fläche auf Wunsch; Farbe aus dem Token', () => {
         const { container, rerender } = render(<SideNav groups={GRUPPEN} />);
         expect(container.querySelector('[data-slot="side-nav"]')).toHaveAttribute('data-variant', 'balken');
@@ -103,12 +129,48 @@ describe('Seitenleiste (#174)', () => {
         expect(extern).toHaveAttribute('rel', 'noopener noreferrer');
     });
 
-    it('Symbolleiste: alle Einträge flach mit Namen', () => {
-        render(<SideNav groups={GRUPPEN} iconOnly current="b1" />);
-        expect(screen.queryByRole('button', { name: 'Personen' })).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Stundenplan' })).toHaveAttribute('aria-current', 'page');
-        expect(screen.getByRole('link', { name: 'Lernplattform' })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Einstellungen' })).toBeInTheDocument();
+    it('Eingeklappt (#362): ein Eintrag je Hauptmenü, Seiten öffnen sich daneben', async () => {
+        const user = userEvent.setup();
+        const gewaehlt: string[] = [];
+        const gruppen = GRUPPEN.map((g) => (g.id === 'b' ? { ...g, short: 'Schule' } : g));
+        render(<SideNav groups={gruppen} iconOnly current="b1" onNavigate={(l) => gewaehlt.push(l.id)} />);
+        const nav = screen.getByRole('navigation', { name: 'Hauptmenü' });
+        expect(within(nav).getAllByRole('listitem')).toHaveLength(3);
+        expect(screen.queryByRole('link', { name: 'Stundenplan' })).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Einstellungen' })).toHaveAttribute('href', '#c');
+        // Sichtbares Kurzwort und voller Name stehen beide im Namen
+        const knopf = screen.getByRole('button', { name: /Schule.*Unterricht.*enthält die aktuelle Seite/ });
+        expect(screen.getByText('Schule')).toBeVisible();
+        await user.click(knopf);
+        expect(knopf).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getByRole('link', { name: 'Stundenplan' })).toHaveFocus();
+        expect(within(screen.getByRole('list', { name: 'Fachanwendungen' })).getByRole('link', { name: 'Lernplattform' })).toBeInTheDocument();
+        await user.keyboard('{Escape}');
+        expect(knopf).toHaveFocus();
+        expect(knopf).toHaveAttribute('aria-expanded', 'false');
+        await user.click(knopf);
+        await user.click(screen.getByRole('link', { name: 'Lernplattform' }));
+        expect(gewaehlt).toEqual(['b2a']);
+        expect(screen.queryByRole('link', { name: 'Lernplattform' })).not.toBeInTheDocument();
+        await user.click(knopf);
+        await user.click(document.body);
+        expect(knopf).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('Eingeklappt (#362): mit Kurzwort als Vorgabe, nur Symbole mit collapsedText={false}', () => {
+        const rahmen = (text?: boolean) => (
+            <SidebarLayout forceMode="desk" collapsed collapsedText={text} nav={<SideNav groups={GRUPPEN} />}>
+                Inhalt
+            </SidebarLayout>
+        );
+        const { container, rerender } = render(rahmen());
+        const leiste = () => container.querySelector<HTMLElement>('[data-slot="sidebar"]')!;
+        expect(leiste().style.width).toBe('96px');
+        expect(container.querySelector('[data-slot="side-nav"]')).toHaveAttribute('data-icon-text');
+        rerender(rahmen(false));
+        expect(leiste().style.width).toBe('56px');
+        expect(container.querySelector('[data-slot="side-nav"]')).not.toHaveAttribute('data-icon-text');
+        expect(screen.getByRole('button', { name: 'Personen' })).toHaveAttribute('title', 'Personen');
     });
 
     it('Version-Box: Version, Commit, Stufe, Link', () => {
