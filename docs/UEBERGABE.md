@@ -43,7 +43,10 @@ nachführen.
     DEV-Seite. Das Designlabor bleibt «In Entwicklung». #316 und #317 umgesetzt, PR #319 am 25.12.2026 gemergt. Status: Im Test.
   - Gruppe 4 vorgeprüft (15 Seiten, gleiche Ansichten, dazu offene Listen): abnehmen Button, Knopfgruppe, Löschen,
     Formularfelder, Eingabegruppe, Optionsfelder, Schalter, Drag & Drop; Dropdown, Auswahl mit Suche, Mehrfachauswahl,
-    Datumsauswahl, Fragebogen, Schieberegler und Datei hochladen nach #320 bis #323 (Kachel 25.12.2026), umgesetzt.
+    Datumsauswahl, Fragebogen, Schieberegler und Datei hochladen nach #320 bis #323 (Kachel 25.12.2026), umgesetzt in PR #325; 12 neue
+    Referenzbilder.
+  - Gruppe 5 vorgeprüft (8 Seiten, dazu offene Fenster): abnehmen Tooltip, Hinweisbox, Banner, Toast, Dialog und Rückfrage,
+    Ladezustände; Popover und Vorschaukarte nach #326 (`triage`).
     Status: Im Test nach dem Merge.
   - «Freigeben» setzt Projektverantwortliche:r auf der DEV-Seite; Gruppe 9 (Seitenmuster) hat dort noch keinen
     Reiter «Status & Verlauf». Status: Offen.
