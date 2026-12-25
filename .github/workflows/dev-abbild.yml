@@ -1,8 +1,6 @@
-# DEV-Abbild (#135, KONZEPT-BAUSTEINE §6.7): baut die App mit Server (gui-tester/Dockerfile) und stellt sie bei jedem
-# Merge auf main in die GitHub Container Registry und rollt es auf den Hostinger-VPS der DEV-Umgebungen aus (Traefik,
-# ui-dev.markussx.ch; Muster wie EduKSX-Glossary/Registry, Anleitung gui-tester/README.md › DEV-Server). Auf dem Server
-# führt der Schlüssel nur /usr/local/bin/ui-deploy aus (gui-tester/deploy/server/ui-deploy.sh). Ausrollen erst, wenn die
-# Repository-Variable DEPLOY_ENABLED=true gesetzt ist. Nie PROD oder TEST.
+# DEV-Abbild (#135, #254, KONZEPT-BAUSTEINE §6.7): baut die App mit Server (gui-tester/Dockerfile) und stellt sie bei
+# jedem Merge auf main mit Herkunftsnachweis in die GitHub Container Registry. Ausgerollt wird hier nichts: Auf dev holt
+# Komodo das Abbild selbst (alle 10 Minuten, mit Prüfung und Rücksprung). Nie PROD oder TEST.
 # Bei Pull Requests, die das Abbild betreffen, wird nur gebaut (keine Veröffentlichung). Keine Pflichtprüfung.
 name: DEV-Abbild
 
@@ -30,14 +28,13 @@ jobs:
     permissions:
       contents: read
       packages: write
-    outputs:
-      kurz: ${{ steps.bauen.outputs.kurz }}
+      id-token: write # Herkunftsnachweis signieren (GitHub OIDC)
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Bauen
-        id: bauen
         run: |
           set -euo pipefail
           name="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/eduksx-ui-dev"
@@ -45,7 +42,6 @@ jobs:
           docker build -f gui-tester/Dockerfile --build-arg COMMIT="$kurz" -t "$name:latest" -t "$name:$kurz" .
           echo "NAME=$name" >> "$GITHUB_ENV"
           echo "KURZ=$kurz" >> "$GITHUB_ENV"
-          echo "kurz=$kurz" >> "$GITHUB_OUTPUT"
       - name: Startet nur auf DEV
         run: |
           set -euo pipefail
@@ -66,6 +62,7 @@ jobs:
           curl -fsS -H "Cookie: $sitzung" http://127.0.0.1:4180/api/prototypen | head -c 200; echo
           docker rm -f probe
       - name: Veröffentlichen
+        id: veroeffentlichen
         if: ${{ github.event_name != 'pull_request' }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,49 +71,14 @@ jobs:
           echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker push "$NAME:$KURZ"
           docker push "$NAME:latest"
-
-  ausrollen:
-    needs: abbild
-    if: ${{ github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency:
-      group: deploy-eduksx-ui
-      cancel-in-progress: false
-    environment:
-      name: dev
-      url: https://${{ vars.DEV_HOST || 'ui-dev.markussx.ch' }}
-    env:
-      HOST: ${{ vars.VPS_HOST }}
-      VPS_USER: ${{ vars.VPS_USER || 'deploy' }}
-      DEV_HOST: ${{ vars.DEV_HOST || 'ui-dev.markussx.ch' }}
-      IMAGE: ghcr.io/markuskeller8200/eduksx-ui-dev:${{ needs.abbild.outputs.kurz }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          digest="$(docker buildx imagetools inspect "$NAME:$KURZ" --format '{{json .Manifest}}' | jq -r .digest)"
+          case "$digest" in sha256:*) ;; *) echo "Prüfsumme des Abbilds nicht gefunden"; exit 1 ;; esac
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Herkunftsnachweis
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          persist-credentials: false
-      - name: SSH vorbereiten
-        env:
-          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
-        run: |
-          test -n "$HOST" || { echo "Variable VPS_HOST fehlt"; exit 1; }
-          test -n "$SSH_KEY" || { echo "Secret VPS_SSH_KEY fehlt"; exit 1; }
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_KEY" | tr -d '\r' | sed 's/[[:space:]]*$//' > ~/.ssh/id_deploy
-          chmod 600 ~/.ssh/id_deploy
-          ssh-keygen -y -f ~/.ssh/id_deploy > /dev/null || { echo "::error title=VPS_SSH_KEY unlesbar::Secret neu kopieren: ganzer Inhalt inkl. BEGIN- und END-Zeile"; exit 1; }
-          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' | sed '/^[[:space:]]*$/d' > ~/.ssh/known_hosts
-          printf 'Host vps\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n' "$HOST" "$VPS_USER" > ~/.ssh/config
-      - name: Dateien übertragen
-        run: tar -C gui-tester/deploy/server -cf - compose.yaml .env.beispiel sichern.sh | ssh vps "ui-deploy dateien"
-      - name: Ausrollen
-        run: |
-          ssh vps "ui-deploy ausrollen $IMAGE"
-          # #207: Portfreigabe ins Protokoll, erwartet 127.0.0.1:4180->4180/tcp (nie 0.0.0.0)
-          ssh vps "ui-deploy status" | tee status.txt
-          if grep -Eq '(0\.0\.0\.0|\[::\]|:::):[0-9]+->4180' status.txt; then
-            echo "::error title=Port offen (#207)::GUI-Tester ist an alle Adressen gebunden statt an 127.0.0.1 – compose.yaml auf dem Server prüfen"
-            exit 1
-          fi
-          echo "### dev: \`$IMAGE\` → https://$DEV_HOST" >> "$GITHUB_STEP_SUMMARY"
+          subject-name: ${{ steps.veroeffentlichen.outputs.name }}
+          subject-digest: ${{ steps.veroeffentlichen.outputs.digest }}
+          push-to-registry: true

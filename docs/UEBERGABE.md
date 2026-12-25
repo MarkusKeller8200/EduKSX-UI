@@ -10,10 +10,12 @@ nachführen.
 - Auf Anweisung vom 25.12.2026 abgehakt, 0.15.0 zugeordnet und geschlossen: #231, #236, #266, #267, #268, #271, #273 bis
   #278, #280, #281. Nicht durch Claude geprüft: lokales Modul im GUI-Tester (#271), Screenreader. Status: Erledigt.
 - Version 0.14.0 ist seit 25.12.2026 auf npm öffentlich. Status: Erledigt.
-- #255 Etappe 2 (Kachel 25.12.2026): `AccessRequests` und `AccessReview`, KONZEPT-BAUSTEINE §2.76. Status: Im Test nach
-  dem Merge. Danach offen: Rollenzuordnung und Einladungen, je mit eigener Freigabe. Status: Offen.
-- 0.15.0 wird erst nach weiteren Etappen für Ident vorbereitet (Kachel 25.12.2026). Offen darin: #254, #255, #260.
-  Status: Offen.
+- #255 Etappe 2 (Kachel 25.12.2026): `AccessRequests` und `AccessReview`, KONZEPT-BAUSTEINE §2.76. Status: Erledigt
+  (PR #285). Danach offen: Rollenzuordnung und Einladungen, je mit eigener Freigabe. Status: Offen.
+- 0.15.0 enthält nur noch #286 und #254 (Kachel 25.12.2026); der Rest von #255 und #260 sind in 0.16.0. Danach
+  Versions-PR vorbereiten. Status: Offen.
+- #289 (triage, 0.16.0): Der Bildvergleich übersieht kleinere Farbänderungen, die Referenzbilder zeigen noch das alte
+  Orange. Status: Offen.
 - Entscheid 25.12.2026 (Kachel): Theme «EduKSX - Orange» hell mit CI-Orange #FF8A00 auf Flächen; #D97400 nur noch für
   dünne Markierungen (Striche, Schalter, Balken, Auswahl), neues Token `primary-mark` (#286). Status: Im Test nach dem
   Merge. DS19 in EduKSX-Architektur ist noch nachzuführen. Status: Offen.
@@ -36,7 +38,9 @@ nachführen.
 - Bildvergleich: Das Label `bildvergleich-aktualisieren` vor dem Push setzen. Danach gesetzt, bricht es den laufenden
   Vergleich ab, und der Lauf ohne Label meldet neue Seiten als Abweichung. Der Commit mit den Bildern startet keine
   Prüfungen, darum danach noch einen eigenen Commit pushen. Status: Erledigt.
-- #254 alten SSH-Weg entfernen: erst, wenn dev einige Tage ohne Rückweg gelaufen ist (seit 22.12.2026). Status: Offen.
+- #254 alten SSH-Weg entfernt: Workflow «DEV-Abbild» baut nur noch (mit Herkunftsnachweis), Komodo holt das Abbild. Dev
+  zeigt immer `main`, ein eigenes Tag `:dev` gibt es nicht. Status: Im Test nach dem Merge. Schlüssel, Secrets und
+  Variablen für den SSH-Weg entfernt die Betriebsplattform nach eigener Freigabe. Status: Offen.
 
 ## Nachtrag 24.12.2026 – Entwicklermodus (#280, #281)
 

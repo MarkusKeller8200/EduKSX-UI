@@ -3,7 +3,7 @@
 #
 # Server: Hostinger-VPS der DEV-Umgebungen (neben Intranet, Glossary und Registry), Ordner /docker/eduksx-ui, hinter dem
 # vorhandenen Traefik (läuft mit network_mode: host und findet den Container über die Labels; kein eigenes Netz nötig).
-# Ausrollen: Workflow «DEV-Abbild» nach jedem Merge auf main per SSH (ui-deploy.sh), Anleitung gui-tester/README.md.
+# Ausrollen: Komodo holt das neue Abbild von main selbst (alle 10 Minuten, #254), Anleitung gui-tester/README.md.
 # Einstellungen in .env neben dieser Datei (Vorlage .env.beispiel).
 services:
   eduksx-ui:
@@ -20,7 +20,7 @@ services:
       DEV_BENUTZER: ${DEV_BENUTZER:-markus}
       DEV_PASSWORT_HASH: ${DEV_PASSWORT_HASH:?DEV_PASSWORT_HASH setzen (passwort.sh)}
       DEV_SITZUNG_TAGE: ${DEV_SITZUNG_TAGE:-7}
-    # Nur auf dem Server selbst erreichbar (Prüfung beim Ausrollen, SSH-Tunnel); von aussen nur über Traefik, die App
+    # Nur auf dem Server selbst erreichbar (Prüfung beim Ausrollen); von aussen nur über Traefik, die App
     # verlangt die Anmeldung selbst (/anmelden).
     ports:
       - "127.0.0.1:${DEV_PORT:-4180}:4180"
