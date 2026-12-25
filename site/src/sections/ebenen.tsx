@@ -66,13 +66,13 @@ export function Ebenen() {
             </p>
             <Block title="Alle Ebenen übereinander" note="Jede Fläche liegt mit ihrem Token über der vorherigen; die höhere Ebene verdeckt die tiefere.">
                 <Example label="Ebenen">
-                    <div className="relative isolate h-[22rem] overflow-hidden" data-slot="ebenen-stapel">
+                    <div className="relative isolate h-[22rem] overflow-hidden [--versatz:1rem] sm:[--versatz:1.6rem]" data-slot="ebenen-stapel">
                         {LAYERS.map(([name, t], i) => (
                             <div
                                 key={name}
                                 data-layer={name}
-                                className="absolute flex w-56 flex-col justify-between rounded-md border border-border bg-card p-2 text-xs shadow-md"
-                                style={{ zIndex: `var(--layer-${name})`, top: `${i * 2.4}rem`, left: `${i * 1.6}rem`, height: '4.5rem' }}
+                                className="absolute flex w-44 flex-col justify-between sm:w-56 rounded-md border border-border bg-card p-2 text-xs shadow-md"
+                                style={{ zIndex: `var(--layer-${name})`, top: `${i * 2.4}rem`, left: `calc(var(--versatz) * ${i})`, height: '4.5rem' }}
                             >
                                 <span className="font-mono font-semibold">
                                     layer.{name} · {t.$value}

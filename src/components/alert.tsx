@@ -54,7 +54,7 @@ export function Alert({ variant = 'info', title, announce = false, action, onDis
             {...rest}
         >
             <v.Symbol className={cn('mt-0.5 size-5 shrink-0', v.title)} />
-            <div className="grid min-w-0 flex-1 gap-1">
+            <div className="grid min-w-0 flex-1 grid-cols-1 gap-1 break-words">
                 {title ? (
                     <p className={cn('font-semibold', v.title)}>
                         <span className="sr-only">{v.label}:</span> {title}

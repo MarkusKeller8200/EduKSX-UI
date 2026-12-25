@@ -22,7 +22,8 @@ export function Typografie() {
         <div className="space-y-8">
             <p className="max-w-prose">
                 Alle Module nutzen <strong className="font-semibold">Inter</strong> und für Code und IDs{' '}
-                <strong className="font-semibold">JetBrains Mono</strong>, beide selbst gehostet (M6). Diese Seite lädt die
+                <strong className="font-semibold">JetBrains Mono</strong>, beide selbst gehostet (M6). In den Stilen Campus und Bühne
+                stehen Titel in <strong className="font-semibold">Space Grotesk</strong> (DS20). Diese Seite lädt die
                 Schriften aus <Code>fonts/</Code>, nicht von Google Fonts. Grössen in rem, damit Browser-Schriftgrösse und
                 200 % Zoom greifen.
             </p>

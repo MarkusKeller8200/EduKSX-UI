@@ -47,6 +47,7 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Umschalter (#309):** Eine lange Auswahl bricht auf dem Handy um, statt aus dem Fenster zu ragen.
   `EDX-UI:umschalter`
 - **Seitenweise Anzeige (#310):** «Seite x von y» steht auf dem Handy in einer Zeile. `EDX-UI:seitenweise`
+- **Hinweisbox (#316):** Ein langes Wort bleibt auch in einer schmalen Spalte im Rahmen. `EDX-UI:hinweisbox`
 
 ## [0.15.0] – 2026-12-25
 

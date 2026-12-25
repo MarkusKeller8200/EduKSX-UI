@@ -36,10 +36,11 @@ export function Themes() {
                 <strong>Kontrastmodus</strong> (DS19); er wirkt in jedem Theme und behält dessen Farbton. Ein Theme enthält nur
                 Abweichungen vom Standard und gilt über <Code>data-theme</Code> am Wurzelelement oder an einem Bereich. Weitere
                 Themes legt eine Organisation an; die Person wählt aus den Themes, die der Admin der Organisation freigegeben hat. In
-                der Vorschau-Leiste oben lässt sich die ganze Testseite in einem Theme und mit Kontrastmodus anschauen.
+                der Kopfzeile oben lässt sich die ganze Testseite in einem Theme (Fenster «Erscheinungsbild») und mit Kontrastmodus
+                anschauen.
             </p>
-            <Block title="Nebeneinander" note="Jede Fläche setzt ihr Theme selbst; hell oder dunkel kommt aus der Vorschau-Leiste.">
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <Block title="Nebeneinander" note="Jede Fläche setzt ihr Theme selbst; hell oder dunkel kommt aus der Kopfzeile.">
+                <div className="grid gap-4 md:grid-cols-2">
                     <Example label="EduKSX - Orange (Standard)">
                         <Muster theme="eduksx" />
                     </Example>

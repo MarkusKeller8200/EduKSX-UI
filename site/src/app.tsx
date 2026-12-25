@@ -18,6 +18,7 @@ import { cn } from '../../src/lib/cn';
 const STUFE = typeof __EDUKSX_STUFE__ === 'string' ? __EDUKSX_STUFE__ : 'beta';
 const BUILD = typeof __EDUKSX_BUILD__ === 'string' ? __EDUKSX_BUILD__ : '';
 import { NewVersionNotice } from '../../src/components/new-version';
+import { PrintHeader } from '../../src/components/print';
 import { deviceFrame } from './devices';
 import { ENTRIES, type Entry } from './registry';
 import { alleSeiten, MENUE, ortVon, seitenVon } from './menue';
@@ -422,6 +423,7 @@ function Content() {
     const seite = entry ? (
         <>
             <KiCodeContext.Provider value={kiCode}>
+                {entry.id === 'druck' && <PrintHeader title="Klassenliste (Beispiel)" date={new Date()} />}
                 <PageHead entry={entry} />
                 <EntryContext.Provider value={entry}>
                     <entry.Page />
