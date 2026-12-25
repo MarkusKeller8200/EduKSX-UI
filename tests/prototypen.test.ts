@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 // @ts-expect-error – ohne @types/node
 import { join } from 'node:path';
 // @ts-expect-error – .mjs ohne Typen
-import { ablageOeffnen, artPruefen, ausgangslage, standName, statusWechseln, ueberarbeitungAbhaken, versionAnlegen, wunschErfassen } from '../gui-tester/lib/prototypen.mjs';
+import { ablageOeffnen, artPruefen, ausgangslage, mehrereFreigeben, standName, statusWechseln, ueberarbeitungAbhaken, versionAnlegen, wunschErfassen } from '../gui-tester/lib/prototypen.mjs';
 import START from '../site/src/stand.json';
 
 type Rec = {
@@ -81,6 +81,31 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
             expect(b.holen('button').wuensche.map((w: { id: string }) => w.id)).toEqual(['w9']);
             b.schliessen();
         } finally {
+            rmSync(ordner, { recursive: true, force: true });
+        }
+    });
+
+    it('Sammelfreigabe (#351): beide Schritte im Verlauf, ein Fehler hält die anderen nicht auf', async () => {
+        const ordner = mkdtempSync(join(tmpdir(), 'gui-sammel-'));
+        const ablage = await ablageOeffnen(join(ordner, 'p.sqlite'));
+        try {
+            ablage.speichern('button', statusWechseln(ausgangslage(), { ...P, aktion: 'pruefen' }));
+            ablage.speichern('fertig', statusWechseln(statusWechseln(ausgangslage(), { ...P, aktion: 'pruefen' }), { ...P, aktion: 'freigeben' }));
+            const r: { stand: Record<string, Rec>; fehler: { key: string; text: string }[] } = mehrereFreigeben(ablage, {
+                ...P, bausteine: ['button', 'neu', 'fertig', 'neu'], bemerkung: 'Abnahme', verwendung: { button: [{ modul: 'Glossary', seite: 'a.tsx' }] },
+            });
+            expect(Object.keys(r.stand)).toEqual(['button', 'neu']);
+            expect(r.fehler).toEqual([{ key: 'fertig', text: 'Keine offene Version.' }]);
+            const neu: Rec = ablage.holen('neu');
+            expect(neu.versionen[0].status).toBe('freigegeben');
+            expect(neu.versionen[0].verlauf).toEqual(['pruefung', 'freigegeben'].map((status) => ({ ...P, status, bemerkung: 'Abnahme' })));
+            expect(ablage.holen('button').ueberarbeiten).toHaveLength(1);
+            expect(ablage.holen('button').versionen[0].verlauf).toHaveLength(2);
+            expect(() => mehrereFreigeben(ablage, { ...P, bausteine: [] })).toThrow(/Kein Baustein/);
+            expect(() => mehrereFreigeben(ablage, { ...P, bausteine: ['ok', '../x'] })).toThrow(/Ungültig/);
+            expect(ablage.alle()).not.toHaveProperty('ok');
+        } finally {
+            ablage.schliessen();
             rmSync(ordner, { recursive: true, force: true });
         }
     });

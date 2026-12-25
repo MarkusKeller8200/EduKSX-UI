@@ -23,7 +23,7 @@ import { coreWeiterleiten, coreZiel } from './lib/core-proxy.mjs';
 import { bindAdresse, browserAngaben, eigenerRechner, umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
 import { githubEinstellungen, standNachGithub } from './lib/github-abgleich.mjs';
 import { anmeldungEinstellungen, cookieLesen, cookieSetzen, passwortAendern, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from './lib/anmeldung.mjs';
-import { ablageOeffnen, schluesselPruefen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
+import { ablageOeffnen, mehrereFreigeben, schluesselPruefen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HIER, '..');
@@ -203,6 +203,16 @@ function schreibenErlaubt(req) {
     }
 }
 
+/** Nach einer Freigabe geht der Stand gleich nach GitHub (#133); ein Fehler dort macht die Freigabe nicht rückgängig. */
+async function freigabeNachGithub() {
+    if (!GITHUB) return {};
+    try {
+        return { github: await standNachGithub(ablage.alle(), GITHUB, { person: PERSON }) };
+    } catch (e) {
+        return { githubFehler: fuerOberflaeche(e) };
+    }
+}
+
 async function prototypen(req, res, pfad) {
     if (!ablage) return senden(res, 503, { fehler: ablageFehler ?? 'Speicher der GUI-Prototypen fehlt.' });
     if (req.method === 'GET' && pfad === '/api/prototypen') return senden(res, 200, { schreiben: true, person: PERSON, github: Boolean(GITHUB), stand: ablage.alle(), verwendung: verwendungLaden(VERWENDUNG_DATEI) });
@@ -210,6 +220,14 @@ async function prototypen(req, res, pfad) {
         if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
         if (!GITHUB) return senden(res, 400, { fehler: 'Kein GitHub-Token auf diesem Server (GUI_PROTOTYP_GITHUB_TOKEN). Stand lokal bleibt erhalten.' });
         return senden(res, 200, { github: await standNachGithub(ablage.alle(), GITHUB, { person: PERSON }) });
+    }
+    if (req.method === 'POST' && pfad === '/api/prototypen/freigeben') {
+        if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
+        const { bausteine, bemerkung } = await lesenJson(req);
+        const ergebnis = mehrereFreigeben(ablage, { bausteine, bemerkung, person: PERSON, verwendung: verwendungLaden(VERWENDUNG_DATEI) });
+        // Der Stand geht einmal nach GitHub, nicht je Baustein (#351).
+        const github = Object.keys(ergebnis.stand).length > 0 ? await freigabeNachGithub() : {};
+        return senden(res, 200, { ...ergebnis, ...github });
     }
     const m = pfad.match(/^\/api\/prototypen\/([^/]+)\/(version|status|wunsch|ueberarbeitung)$/);
     if (!m || req.method !== 'POST') return senden(res, 404, { fehler: 'Nicht gefunden.' });
@@ -224,15 +242,8 @@ async function prototypen(req, res, pfad) {
         : m[2] === 'wunsch' ? wunschErfassen(alt, { ...basis, text: daten.text })
         : ueberarbeitungAbhaken(alt, { ...basis, modul: String(daten.modul ?? ''), seite: String(daten.seite ?? ''), erledigt: daten.erledigt !== false });
     const stand = ablage.speichern(key, neu);
-    // Bei einer Freigabe geht der Stand gleich nach GitHub (#133); ein Fehler dort macht die Freigabe nicht rückgängig.
-    if (m[2] === 'status' && daten.aktion === 'freigeben' && GITHUB) {
-        try {
-            return senden(res, 200, { key, stand, github: await standNachGithub(ablage.alle(), GITHUB, { person: PERSON }) });
-        } catch (e) {
-            return senden(res, 200, { key, stand, githubFehler: fuerOberflaeche(e) });
-        }
-    }
-    return senden(res, 200, { key, stand });
+    const github = m[2] === 'status' && daten.aktion === 'freigeben' ? await freigabeNachGithub() : {};
+    return senden(res, 200, { key, stand, ...github });
 }
 
 /** Ohne Anmeldung erreichbar: Anmeldeseite und ihre Dateien; die eigene Prüfung des Testers (nur von innen, 127.0.0.1). */

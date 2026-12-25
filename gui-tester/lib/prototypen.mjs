@@ -107,6 +107,31 @@ export function statusWechseln(record, { aktion, bemerkung, person, datum = heut
     return r;
 }
 
+/**
+ * Sammelfreigabe (#351): gibt den offenen Stand mehrerer Bausteine frei. Wer noch in «Entwicklung» ist, geht zuerst zur
+ * Prüfung; beide Schritte stehen im Verlauf. Ein Baustein, der nicht freigegeben werden kann, hält die anderen nicht auf.
+ */
+export function mehrereFreigeben(ablage, { bausteine, bemerkung, person, datum = heute(), verwendung = {} }) {
+    if (!Array.isArray(bausteine) || bausteine.length === 0) throw new Hinweis('Kein Baustein gewählt.');
+    if (bausteine.length > MAX_DATENSAETZE) throw new Hinweis('Zu viele Bausteine.');
+    const keys = [...new Set(bausteine.map(schluesselPruefen))];
+    const b = text(bemerkung, 'Bemerkung');
+    const stand = {};
+    const fehler = [];
+    for (const key of keys) {
+        try {
+            let r = ablage.holen(key);
+            if (offeneVersion(r)?.status === 'entwicklung') r = statusWechseln(r, { aktion: 'pruefen', bemerkung: b, person, datum });
+            r = statusWechseln(r, { aktion: 'freigeben', bemerkung: b, person, datum, verwendung: verwendung[key] ?? [] });
+            stand[key] = ablage.speichern(key, r);
+        } catch (e) {
+            if (!(e instanceof Hinweis)) throw e;
+            fehler.push({ key, text: e.message });
+        }
+    }
+    return { stand, fehler };
+}
+
 export function wunschErfassen(record, { text: wunsch, person, datum = heute(), id }) {
     const r = vollstaendig(record);
     r.wuensche.push({ id: id ?? `w${Date.now().toString(36)}`, text: text(wunsch, 'Wunsch', { pflicht: true, max: 2000 }), person, datum });
