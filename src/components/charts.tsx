@@ -57,8 +57,8 @@ function DataTable({ head, rows }: { head: string[]; rows: (string | number)[][]
                 <thead>
                     <tr className="border-b border-border text-left">
                         {head.map((h, i) => (
-                            <th key={i} scope="col" className={cn('py-1.5 font-medium', i > 0 && 'text-right')}>
-                                {h}
+                            <th key={i} scope="col" className={cn('py-1.5 font-medium', i > 0 && 'pl-3 text-right')}>
+                                {h || <span className="sr-only">Bezeichnung</span>}
                             </th>
                         ))}
                     </tr>
@@ -72,7 +72,7 @@ function DataTable({ head, rows }: { head: string[]; rows: (string | number)[][]
                                         {c}
                                     </th>
                                 ) : (
-                                    <td key={ci} className="py-1.5 text-right tabular-nums">
+                                    <td key={ci} className="py-1.5 pl-3 text-right whitespace-nowrap tabular-nums">
                                         {c}
                                     </td>
                                 ),

@@ -349,6 +349,7 @@ describe('Daten anzeigen aus dem INTRANET (#138)', () => {
         render(<BarChart title="Lizenzen" valueLabel="zugewiesen" secondaryLabel="gekauft" data={[{ label: 'Office', value: 412, secondary: 450 }]} />);
         await user.click(screen.getByRole('button', { name: 'Als Tabelle' }));
         expect(screen.getByRole('table')).toHaveTextContent('Office450412');
+        expect(screen.getByRole('columnheader', { name: 'Bezeichnung' })).toBeInTheDocument();
         render(<DonutChart title="Zustand" data={[{ label: 'in Betrieb', value: 3 }, { label: 'defekt', value: 1 }]} />);
         expect(screen.getByRole('table', { name: 'Zustand' })).toHaveTextContent('75 %');
     });

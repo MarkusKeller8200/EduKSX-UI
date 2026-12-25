@@ -428,6 +428,11 @@ export function AkkordeonSeite() {
         { id: 'b', title: 'Wer sieht meine Telefonnummer?', content: 'Nur Personen der eigenen Schule, und nur die Schul-Nummer.' },
         { id: 'c', title: 'Wie melde ich ein defektes Gerät?', content: 'Im Modul Tickets ein neues Ticket erfassen und die Inventarnummer angeben.' },
     ];
+    const ausleihe = [
+        { id: 'a', title: 'Wie lange kann ich ein Gerät ausleihen?', content: 'Höchstens vier Wochen, eine Verlängerung ist im Modul möglich.' },
+        { id: 'b', title: 'Wer darf ausleihen?', content: 'Alle Lehrpersonen und Mitarbeitenden der Schule.' },
+        { id: 'c', title: 'Was mache ich bei einem Verlust?', content: 'Den Verlust sofort im Modul Tickets melden.' },
+    ];
     return (
         <BausteinSeite
             beispiele={
@@ -436,7 +441,7 @@ export function AkkordeonSeite() {
                         <Accordion items={fragen} defaultOpen={['a']} />
                     </Example>
                     <Example label="Mehrere offen">
-                        <Accordion items={fragen} multiple defaultOpen={['a', 'c']} />
+                        <Accordion items={ausleihe} multiple defaultOpen={['a', 'c']} />
                     </Example>
                 </div>
             }

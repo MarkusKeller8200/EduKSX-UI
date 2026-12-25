@@ -61,13 +61,15 @@ export function MeterBar({ label, value, max, unit = '', warnAt = 0.9, className
     const tone = ratio >= 1 ? 'destructive' : ratio >= warnAt ? 'warning' : 'default';
     const fmt = (n: number) => n.toLocaleString('de-CH');
     return (
-        <div data-edx="fortschritt" data-slot="meter-bar" className={cn('grid gap-1.5', className)}>
-            <div className="flex items-baseline justify-between gap-2 text-sm">
+        <div data-edx="fortschritt" data-slot="meter-bar" className={cn('grid content-between gap-1.5', className)}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
                 <span className="text-foreground">{label}</span>
                 <span className="tabular-nums text-muted-foreground">
-                    <span className="font-semibold text-foreground">{fmt(value)}</span> von {fmt(max)}
-                    {unit && ` ${unit}`}
-                    {tone === 'destructive' && <span className="ml-1 text-destructive-foreground">(voll)</span>}
+                    <span className="whitespace-nowrap">
+                        <span className="font-semibold text-foreground">{fmt(value)}</span> von {fmt(max)}
+                        {unit && ` ${unit}`}
+                    </span>
+                    {tone === 'destructive' && <span className="text-destructive-foreground"> (voll)</span>}
                 </span>
             </div>
             <div role="meter" aria-label={typeof label === 'string' ? label : undefined} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} className="h-2 overflow-hidden rounded-full bg-muted">

@@ -560,7 +560,7 @@ export function DataTable<T extends DataRow>({
                             aria-label={`Zeile ${cellText(wert(row, cols[0]!))} auswählen`}
                             checked={isSel}
                             onChange={() => setSelected(isSel ? selected.filter((id) => id !== row.id) : [...selected, row.id])}
-                            className="size-4 accent-[var(--color-primary)]"
+                            className="block size-4 accent-[var(--color-primary)]"
                         />
                     </td>
                 )}
@@ -667,7 +667,7 @@ export function DataTable<T extends DataRow>({
                 if (el) el.indeterminate = someSelected && !allShownSelected;
             }}
             onChange={alleWaehlen}
-            className="size-4 accent-[var(--color-primary)]"
+            className="block size-4 accent-[var(--color-primary)]"
         />
     );
 

@@ -72,6 +72,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `EDX-UI:schieberegler`, `EDX-UI:datei-hochladen`, `EDX-UI:fragebogen`
 - **Popover und Vorschaukarte (#326):** bleiben auf dem Handy ganz im Fenster und öffnen auf der anderen Seite, wenn der
   Platz fehlt. Das gilt auch für Filter der Tabelle und Mitteilungen. `EDX-UI:popover`, `EDX-UI:vorschaukarte`
+- **Avatar-Gruppe (#329):** Alle Initialen sind ganz lesbar. `EDX-UI:badges`
+- **Kennzahl mit Balken (#330):** Der Wert bleibt in einer Zeile. `EDX-UI:fortschritt`
+- **Tabelle (#331):** Kästchen zur Auswahl stehen auf der Höhe des Textes. `EDX-UI:tabellen`
+- **Diagramme als Tabelle (#332):** Die erste Spalte hat einen Titel für Bildschirmleser, Wert und Einheit bleiben
+  zusammen. `EDX-UI:diagramme`
 
 ## [0.15.0] – 2026-12-25
 

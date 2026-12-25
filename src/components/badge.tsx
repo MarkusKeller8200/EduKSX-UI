@@ -197,12 +197,12 @@ export function Avatar({ name, src, size = 'default', className }: { name: strin
     );
 }
 
-/** Mehrere Avatare überlappend, Rest als «+3». */
+/** Mehrere Avatare überlappend, Rest als «+3». Nur so weit, dass alle Initialen lesbar bleiben (#329). */
 export function AvatarGroup({ names, max = 4, className }: { names: string[]; max?: number; className?: string }) {
     const shown = names.slice(0, max);
     const rest = names.length - shown.length;
     return (
-        <span data-edx="badges" data-slot="avatar-group" className={cn('flex -space-x-2 [&>*]:ring-2 [&>*]:ring-background', className)}>
+        <span data-edx="badges" data-slot="avatar-group" className={cn('flex -space-x-1 [&>*]:ring-2 [&>*]:ring-background', className)}>
             {shown.map((n) => (
                 <Avatar key={n} name={n} />
             ))}
