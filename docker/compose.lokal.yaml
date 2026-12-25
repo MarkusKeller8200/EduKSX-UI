@@ -1,0 +1,48 @@
+# EduKSX-UI auf dem eigenen Rechner in Docker (#367): Container «eduksx-ui», http://localhost:4180, Umgebung «local».
+# Gestartet mit docker/lokal.sh bzw. unter Windows mit docker-lokal.ps1; der DEV-Server verwendet diese Datei nicht.
+# Port und lokale Module setzt docker/lokal.sh.
+name: eduksx-ui
+
+services:
+  ui:
+    container_name: eduksx-ui
+    image: eduksx-ui:lokal
+    build:
+      context: ..
+      dockerfile: gui-tester/Dockerfile
+      args:
+        COMMIT: ${LOKAL_COMMIT:-}
+      labels:
+        ch.eduksx.abbild: ui
+    restart: unless-stopped
+    init: true
+    shm_size: 1g
+    security_opt:
+      - no-new-privileges:true
+    # Aussen und im Container derselbe Port: Der GUI-Tester ruft die Testseite unter dieser Adresse auf
+    ports:
+      - "127.0.0.1:${EDUKSX_UI_PORT:-4180}:${EDUKSX_UI_PORT:-4180}"
+    environment:
+      GUI_TESTER_ENV: local
+      GUI_TESTER_PORT: ${EDUKSX_UI_PORT:-4180}
+      GUI_TESTER_LOKALE_MODULE: ${EDUKSX_UI_LOKALE_MODULE:-nein}
+      EDUKSX_UI_BRANCH: ${EDUKSX_UI_BRANCH:-main}
+    volumes:
+      - daten:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + process.env.GUI_TESTER_PORT + '/api/info').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+      start_interval: 1s
+
+# Prototypen und Berichte: Das Volume stammt aus der Zeit vor Compose (#269). «external», damit Compose es nie entfernt.
+volumes:
+  daten:
+    external: true
+    name: eduksx-ui-daten

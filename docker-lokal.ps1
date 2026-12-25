@@ -12,6 +12,7 @@
   Der Checkout liegt in einer eigenen Kopie (%LOCALAPPDATA%\eduksx-ui-docker); der Arbeitsordner bleibt unberührt,
   nicht gepushte Änderungen sind darum nicht dabei (dafür .\start.ps1). Prototypen und Berichte bleiben im Volume
   «eduksx-ui-daten» erhalten. Nur auf diesem Rechner erreichbar (127.0.0.1), nie auf PROD oder TEST.
+  Bauen und starten übernimmt docker/lokal.sh aus dem geholten Stand (#367), in der Git Bash (kommt mit Git für Windows).
 #>
 param(
     [string]$Branch = 'main',
@@ -21,8 +22,6 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Name = 'eduksx-ui'
-$Abbild = 'eduksx-ui:lokal'
-$Volume = 'eduksx-ui-daten'
 $Quelle = 'https://github.com/MarkusKeller8200/EduKSX-UI.git'
 $Kopie = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'eduksx-ui-docker'
 
@@ -51,34 +50,25 @@ Ausfuehren 'git' @('-C', $Kopie, 'clean', '-fdxq')
 $commit = "$(& git -C $Kopie rev-parse --short=7 HEAD)".Trim()
 if (-not $commit) { throw 'Der geholte Stand liess sich nicht lesen.' }
 
-# Zuerst bauen: schlägt der Bau fehl, läuft der bisherige Container weiter.
-Schritt "Abbild bauen (Commit $commit; beim ersten Mal einige Minuten)"
-Ausfuehren 'docker' @('build', '--file', (Join-Path $Kopie 'gui-tester/Dockerfile'), '--build-arg', "COMMIT=$commit", '--label', 'ch.eduksx.abbild=ui', '--tag', $Abbild, $Kopie)
+if (-not (Test-Path (Join-Path $Kopie 'docker/lokal.sh'))) { throw "Der Branch «$Branch» enthält docker/lokal.sh noch nicht. Bitte zuerst main in den Branch übernehmen." }
 
-Schritt "Container «$Name» neu erzeugen"
-$alt = & docker ps --all --quiet --filter "name=^/$Name$"
-if ($alt) { Ausfuehren 'docker' @('rm', '--force', $Name) }
+# Git Bash über den Ordner von Git suchen: «bash» allein wäre unter Windows oft WSL
+$bash = [IO.Path]::GetFullPath((Join-Path "$(& git --exec-path)".Trim() '../../../bin/bash.exe'))
+if (-not (Test-Path $bash)) { throw 'Git Bash fehlt. Bitte Git für Windows installieren: https://git-scm.com/download/win' }
+
+Schritt "Abbild bauen und Container «$Name» ersetzen (Commit $commit; beim ersten Mal einige Minuten)"
 # Ohne -LokaleModule bleibt der Container für sich (#271)
-$module = if ($LokaleModule) { 'ja' } else { 'nein' }
-& docker run --detach --name $Name --restart unless-stopped --init --shm-size 1g `
-    --security-opt no-new-privileges:true `
-    --publish "127.0.0.1:${Port}:${Port}" --volume "${Volume}:/data" `
-    --env GUI_TESTER_ENV=local --env "GUI_TESTER_PORT=$Port" --env "EDUKSX_UI_BRANCH=$Branch" --env "GUI_TESTER_LOKALE_MODULE=$module" $Abbild
-if ($LASTEXITCODE -ne 0) { throw "Der Container startet nicht. Ist Port $Port belegt (z. B. durch start.ps1)? Dann beenden oder -Port 4181 verwenden." }
+$werte = @{ EDUKSX_UI_PORT = "$Port"; EDUKSX_UI_BRANCH = $Branch; EDUKSX_UI_LOKALE_MODULE = $(if ($LokaleModule) { 'ja' } else { 'nein' }) }
+try {
+    foreach ($w in $werte.GetEnumerator()) { [Environment]::SetEnvironmentVariable($w.Key, $w.Value, 'Process') }
+    Ausfuehren $bash @("$Kopie/docker/lokal.sh".Replace('\', '/'), '--ohne-pull')
+}
+finally {
+    foreach ($w in $werte.Keys) { [Environment]::SetEnvironmentVariable($w, $null, 'Process') }
+}
 
-Schritt 'Läuft die App?'
 $adresse = "http://127.0.0.1:$Port/"
-$info = $null
-for ($i = 0; $i -lt 30 -and -not $info; $i++) {
-    Start-Sleep -Seconds 1
-    try { $info = Invoke-RestMethod -Uri "${adresse}api/info" -TimeoutSec 5 } catch { $info = $null }
-}
-if (-not $info) {
-    & docker logs --tail 40 $Name
-    throw "Die App antwortet nicht auf $adresse. Protokoll oben."
-}
-# Abbild des vorherigen Stands wegräumen (nur Abbilder dieses Skripts)
-& docker image prune --force --filter 'label=ch.eduksx.abbild=ui' | Out-Null
+$info = Invoke-RestMethod -Uri "${adresse}api/info" -TimeoutSec 10
 
 Write-Host ''
 Write-Host "Läuft: @eduksx/ui $($info.version), Branch $($info.branch), Commit $($info.commit)" -ForegroundColor Green

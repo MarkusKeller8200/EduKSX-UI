@@ -26,6 +26,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Platz neben dem Modulnamen (#365):** `AppHeader` kennt `brandActions`. `EDX-UI:app-header`
 - **Seitenleiste «Schlicht» (#362, KONZEPT-BAUSTEINE §2.17a):** `SideNav` kennt neu `variant="schlicht"`, ohne Farben je
   Hauptmenü und mit Untergruppen als Zwischentiteln. Die Vorgabe `balken` bleibt. `EDX-UI:menue`
+- **Einheitlicher Einstieg für lokales Docker (#367):** `docker/lokal.sh` baut und startet den Container `eduksx-ui` über
+  Compose, `--nur-bauen` baut nur das Abbild. `docker-lokal.ps1` und `aktualisieren.ps1` rufen ihn auf. Prototypen und
+  Berichte bleiben erhalten. `EDX-UI:allgemein`
 
 ### Geändert
 

@@ -5,6 +5,13 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Einheitlicher Einstieg für lokales Docker (#367)
+
+- `docker/lokal.sh` und `docker/compose.lokal.yaml` nach dem Vertrag des Blueprints (§6 «Lokal in Docker»), damit neue Stände
+  auf dem Entwicklungsrechner von selbst laufen. Das Volume `eduksx-ui-daten` bleibt (`external`), der Container von vor
+  Compose wird beim ersten Lauf abgelöst; Port und «lokale Module» übernimmt das Skript von ihm. Status: Im Test nach dem Merge.
+- Nicht geprüft: `docker-lokal.ps1` und `aktualisieren.ps1` unter Windows. Status: Offen, von Hand nach dem Merge.
+
 ## Nachtrag 25.12.2026 – Seitenleiste «Schlicht» (#362, PR #364)
 
 - Auftrag vom 25.12.2026 (Kachel, anhand von Bildern): `SideNav` mit `variant="schlicht"` ersetzt die Menüliste der

@@ -1,7 +1,7 @@
 # EduKSX-UI für das DEV-System (#82, #135): App (Testseite, GUI-Tester, Prüfseiten) und Server mit SQLite für die
 # GUI-Prototypen. Nie für PROD oder TEST. Gebaut vom Workflow «DEV-Abbild» (ghcr.io/markuskeller8200/eduksx-ui-dev).
 # Bauen im Repo-Ordner:  docker build -f gui-tester/Dockerfile -t eduksx-gui-tester:dev .
-# Lokal im Docker testen (Container «eduksx-ui», Umgebung local): docker-lokal.ps1 (#269).
+# Lokal im Docker testen (Container «eduksx-ui», Umgebung local): docker/lokal.sh (#269, #367).
 # Ausrollen: Komodo holt das Abbild von main selbst (gui-tester/README.md › DEV-Server).
 FROM mcr.microsoft.com/playwright:v1.65.2-noble
 

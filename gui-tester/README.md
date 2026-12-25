@@ -53,10 +53,23 @@ Prototypen und Berichte liegen im Volume `eduksx-ui-daten` und bleiben bei der A
 von den Daten von `start.ps1`. Der Container startet mit Docker Desktop wieder, bis `docker stop eduksx-ui`.
 Ganz entfernen: `docker rm -f eduksx-ui`, mit Daten zusätzlich `docker volume rm eduksx-ui-daten`.
 
+**Einheitlicher Einstieg (#367):** Bauen und starten übernimmt `docker/lokal.sh` mit `docker/compose.lokal.yaml`, nach dem Vertrag
+«Lokal in Docker» des GitHub-Blueprints (`docs/GITHUB-ABLAUF.md` §6, ab 0.17.0). Damit rollt auch ein Werkzeug neue Stände
+von selbst aus. Direkt aufrufen (Windows: Git Bash):
+
+| Aufruf | Was |
+|---|---|
+| `bash docker/lokal.sh --ohne-pull` | ausgecheckten Stand bauen, danach den Container ersetzen; letzte Zeile `Bereit: <Adresse> (Stand <Commit>)` |
+| `bash docker/lokal.sh --nur-bauen` | nur das Abbild bauen, der laufende Container bleibt |
+
+Keine Rückfrage, keine Tests, Rückgabewert 0 nur bei Erfolg. Port und «lokale Module» bleiben, wie sie beim bisherigen
+Container waren; ändern mit `EDUKSX_UI_PORT=4181` bzw. `EDUKSX_UI_LOKALE_MODULE=ja` vor dem Aufruf. Ein Container von vor #367
+wird beim ersten Aufruf abgelöst, die Daten im Volume bleiben.
+
 Lokale Module (#271): `localhost` ist im Container der Container selbst. Erst mit `-LokaleModule` führen `localhost`,
 `*.localhost` und `*.test` zum eigenen Rechner, für den GUI-Tester und für den Testhost von EduKSX-Core
 (`http://127.0.0.1:8000`). Die Adresse bleibt die gewohnte, z. B. `http://localhost:8080`. Die Einstellung gilt bis zum
-nächsten Aufruf ohne `-LokaleModule`, wirkt nur in der Umgebung `local`, und fremde Adressen bleiben gesperrt. Branches von vor #269 sind im Container nicht erreichbar.
+nächsten Aufruf von `docker-lokal.ps1` ohne `-LokaleModule`, wirkt nur in der Umgebung `local`, und fremde Adressen bleiben gesperrt. Branches von vor #269 sind im Container nicht erreichbar.
 
 ## GUI-Prototypen (#132)
 
