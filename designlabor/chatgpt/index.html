@@ -45,4 +45,12 @@ section a>img{width:72px}
 <a href="prototypes/landingpage/index.html"><img alt="" src="icons/campus/v4/2d-dark/eduksx-intranet-color.svg"><h2>Landingpage ↗</h2><p>Sieh dir die erste Version des Schultags mit den ursprünglichen Symbolen an.</p></a>
 </section>
 <footer>Designstudien zur Beurteilung · Keine Produktfreigabe<a href="../claude/index.html">Claude-Studien</a></footer>
-</main></body></html>
+</main><script>
+if(location.protocol==='file:'){
+ const link=document.createElement('a')
+ link.href=new URL('index.html',new URL('prototypes/experience/',location.href)).href
+ link.style.gridColumn='1 / -1'
+ link.innerHTML='<img alt="" src="icons/campus/v4/3d-dark/eduksx-registry-color.svg"><h2>Registry · Experience Switcher ↗</h2><p>Vier Designs und fünf Bedienkonzepte mit denselben fiktiven Schuldaten vergleichen.</p>'
+ document.querySelector('section').append(link)
+}
+</script></body></html>
