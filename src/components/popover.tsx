@@ -1,5 +1,6 @@
 import { cloneElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { SIDE_CLASSES, useKeepInView } from '../lib/placement';
 
 /*
  * Baustein «Popover» (Rückmeldung, KONZEPT-BAUSTEINE 2.14): kleines Fenster an einem Knopf für Hilfe, einen Filter
@@ -17,6 +18,7 @@ export type PopoverProps = {
     children: ReactNode | ((close: () => void) => ReactNode);
     /** Name des Fensters für Bildschirmleser (Vorgabe: Text des Knopfs reicht nicht immer) */
     label: string;
+    /** Bevorzugte Seite; ohne Platz dort öffnet das Fenster gegenüber */
     side?: 'bottom' | 'top';
     align?: 'start' | 'end';
     open?: boolean;
@@ -37,6 +39,7 @@ export function Popover({ trigger, children, label, side = 'bottom', align = 'st
     const rahmen = useRef<HTMLSpanElement>(null);
     const fenster = useRef<HTMLDivElement>(null);
     const zurueck = useRef(false);
+    useKeepInView(fenster, open, side);
 
     const close = () => {
         zurueck.current = true;
@@ -100,7 +103,7 @@ export function Popover({ trigger, children, label, side = 'bottom', align = 'st
                     }}
                     className={cn(
                         'absolute z-(--layer-dropdown) w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-4 text-sm text-popover-foreground shadow-lg outline-none',
-                        side === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2',
+                        SIDE_CLASSES,
                         align === 'start' ? 'left-0' : 'right-0',
                         className,
                     )}

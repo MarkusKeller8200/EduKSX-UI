@@ -241,13 +241,14 @@ Platzhalter in der Form des Inhalts für Listen, Karten und Tabellen; stumm (`ar
 Kleines Fenster an einem Knopf für Hilfe, Filter oder eine kurze Auswahl, nicht modal. Öffnen per Klick, Enter oder
 Leertaste; der Fokus springt ins Fenster (`role="dialog"` mit Namen), der Knopf meldet `aria-expanded`. Schliessen mit
 Esc, Klick daneben oder einem Knopf darin («Übernehmen»); danach Fokus zurück zum Knopf. Längere Inhalte: Dialog oder
-Seitenpanel.
+Seitenpanel. Am Rand rückt das Fenster in den sichtbaren Bereich; fehlt auf der gewünschten Seite der Platz, öffnet es
+gegenüber (#326).
 
 ### 2.15 Vorschaukarte (#139) – `HoverCard`
 
 Kleine Vorschau beim Darüberfahren (500 ms Verzögerung) oder Fokussieren eines Links, z. B. einer Person. Nur
 Zusatzinformation ohne Bedienelemente; der Link führt immer zur ganzen Seite. Bleibt, solange die Maus darauf liegt,
-schliesst mit Esc (WCAG 1.4.13). Für Bildschirmleser Beschreibung des Links.
+schliesst mit Esc (WCAG 1.4.13). Für Bildschirmleser Beschreibung des Links. Am Rand wie das Popover (#326).
 
 ### 2.16 Kurze Meldungen (#139, ergänzt B3) – `ToastProvider`, `useToast`
 

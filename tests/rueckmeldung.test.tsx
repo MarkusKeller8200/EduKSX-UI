@@ -18,6 +18,38 @@ describe('Rückmeldung aus dem INTRANET (#139)', () => {
         expect(screen.getByTestId('s')).toHaveAttribute('aria-hidden', 'true');
     });
 
+    it('Popover und Vorschaukarte bleiben im Fenster und wechseln bei Platzmangel die Seite (#326)', async () => {
+        const user = userEvent.setup();
+        const breite = vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(360);
+        const lage = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect');
+        try {
+            for (const [oben, seite] of [[700, 'top'], [100, 'bottom']] as const) {
+                lage.mockImplementation(function (this: HTMLElement) {
+                    const fenster = this.matches('[role="dialog"], [role="tooltip"]');
+                    const height = fenster ? 200 : 36;
+                    const width = fenster ? 288 : 80;
+                    return { top: oben, bottom: oben + height, height, left: 190, right: 190 + width, width } as DOMRect;
+                });
+                const { unmount } = render(
+                    <>
+                        <Popover label="Filter" trigger={<Button>Filter</Button>}>Inhalt</Popover>
+                        <HoverCard content="Mia Muster, Fachstelle ICT"><a href="/p/1">Mia Muster</a></HoverCard>
+                    </>,
+                );
+                await user.click(screen.getByRole('button', { name: 'Filter' }));
+                expect(screen.getByRole('dialog').dataset.side).toBe(seite);
+                expect(screen.getByRole('dialog').style.translate).toBe('-126px');
+                await user.tab();
+                expect(screen.getByRole('tooltip').dataset.side).toBe(seite);
+                expect(screen.getByRole('tooltip').style.translate).toBe('-126px');
+                unmount();
+            }
+        } finally {
+            lage.mockRestore();
+            breite.mockRestore();
+        }
+    });
+
     it('Popover: öffnet per Tastatur, Fokus hinein, Esc schliesst und gibt Fokus zurück', async () => {
         const user = userEvent.setup();
         render(<Popover label="Filter" trigger={<Button>Filter</Button>}>{(close) => <Button onClick={close}>Übernehmen</Button>}</Popover>);

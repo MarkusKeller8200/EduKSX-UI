@@ -27,7 +27,7 @@ import {
     buttonClasses,
     type SortDirection,
 } from '../src';
-import { tooltipShift } from '../src/components/tooltip';
+import { shiftIntoView } from '../src/lib/placement';
 
 describe('Button', () => {
     it('ist ein Knopf vom Typ «button» mit Variante und Tastaturbedienung', async () => {
@@ -434,10 +434,10 @@ describe('Darstellung (#276, #266)', () => {
     });
 
     it('schiebt den Tooltip in den sichtbaren Bereich', () => {
-        expect(tooltipShift(-20, 60, 8, 312)).toBe(28);
-        expect(tooltipShift(280, 360, 8, 312)).toBe(-48);
-        expect(tooltipShift(100, 200, 8, 312)).toBe(0);
-        expect(tooltipShift(20, 400, 8, 312)).toBe(-12);
+        expect(shiftIntoView(-20, 60, 8, 312)).toBe(28);
+        expect(shiftIntoView(280, 360, 8, 312)).toBe(-48);
+        expect(shiftIntoView(100, 200, 8, 312)).toBe(0);
+        expect(shiftIntoView(20, 400, 8, 312)).toBe(-12);
     });
 
     it('Wortmarke ist ein Bild mit Namen, ohne Fliesstext', () => {
