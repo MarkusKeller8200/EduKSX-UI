@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { cn } from '../lib/cn';
+import { OPEN_UP_CLASSES, useOpenUpwards } from '../lib/placement';
 import { IconButton } from './button';
 import { FIELD_CONTROL_CLASSES, useFieldControl } from './field';
 import { CalendarSymbol, ChevronLeftSymbol, ChevronRightSymbol } from './symbols';
@@ -93,6 +94,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
     const [fokus, setFokus] = useState(value ?? heute());
     const rahmen = useRef<HTMLDivElement>(null);
     const raster = useRef<HTMLTableElement>(null);
+    const fenster = useRef<HTMLDivElement>(null);
     const titelId = useId();
     const fehlerId = useId();
 
@@ -109,7 +111,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [value]);
     useEffect(() => {
-        if (offen) raster.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
+        if (offen) raster.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus({ preventScroll: fenster.current?.dataset.side === 'top' });
     }, [offen, fokus]);
     useEffect(() => {
         if (!offen) return;
@@ -163,6 +165,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
         if (w > 3 && ausIso(reihe[0]).m !== m) break;
         wochen.push(reihe);
     }
+    useOpenUpwards(fenster, offen, wochen.length);
     const describedBy = [p['aria-describedby'], fehler ? fehlerId : undefined].filter(Boolean).join(' ') || undefined;
 
     return (
@@ -207,6 +210,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
             )}
             {offen && (
                 <div
+                    ref={fenster}
                     role="dialog"
                     aria-modal="false"
                     aria-labelledby={titelId}
@@ -217,7 +221,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
                             knopfFokus();
                         }
                     }}
-                    className="absolute top-11 left-0 z-(--layer-dropdown) w-72 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg"
+                    className={cn('absolute top-11 left-0 z-(--layer-dropdown) w-72 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg', OPEN_UP_CLASSES)}
                 >
                     <div className="mb-2 flex items-center justify-between">
                         <IconButton label="Vorheriger Monat" icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => setFokus(begrenzen(plusMonate(fokus, -1)))} />
@@ -226,7 +230,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
                         </h2>
                         <IconButton label="Nächster Monat" icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => setFokus(begrenzen(plusMonate(fokus, 1)))} />
                     </div>
-                    <table ref={raster} role="grid" aria-labelledby={titelId} className="w-full border-collapse text-center text-sm">
+                    <table ref={raster} role="grid" aria-labelledby={titelId} className="w-full table-fixed border-collapse text-center text-sm">
                         <thead>
                             <tr>
                                 {WOCHENTAGE.map((w, i) => (
@@ -270,7 +274,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
                                                         }
                                                     }}
                                                     className={cn(
-                                                        'size-9 cursor-pointer rounded-md tabular-nums hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring',
+                                                        'h-9 w-full cursor-pointer rounded-md tabular-nums hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring',
                                                         fremd && 'text-muted-foreground',
                                                         d === heute() && 'font-semibold underline underline-offset-4',
                                                         gewaehlt && 'bg-primary text-primary-foreground hover:bg-primary',

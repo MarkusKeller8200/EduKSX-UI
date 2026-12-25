@@ -1,23 +1,6 @@
 import { cloneElement, useEffect, useId, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
-
-/** Abstand zum Rand des sichtbaren Bereichs in px */
-const RAND = 8;
-
-/** Sichtbarer Bereich: Fenster, eingeschränkt durch Vorfahren, die abschneiden oder scrollen (z. B. Seitenleiste). */
-function sichtbarerBereich(el: HTMLElement) {
-    const b = { left: 0, right: document.documentElement.clientWidth, top: 0, bottom: window.innerHeight };
-    for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
-        const s = getComputedStyle(p);
-        if (!/(auto|scroll|hidden|clip)/.test(`${s.overflowX} ${s.overflowY}`)) continue;
-        const r = p.getBoundingClientRect();
-        b.left = Math.max(b.left, r.left);
-        b.right = Math.min(b.right, r.right);
-        b.top = Math.max(b.top, r.top);
-        b.bottom = Math.min(b.bottom, r.bottom);
-    }
-    return b;
-}
+import { RAND, sichtbarerBereich } from '../lib/placement';
 
 /** Verschiebung in px, damit `left`–`right` zwischen `min` und `max` liegt; passt es nicht, zählt der linke Rand. */
 export function tooltipShift(left: number, right: number, min: number, max: number): number {

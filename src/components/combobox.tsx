@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { OPEN_UP_CLASSES, useOpenUpwards } from '../lib/placement';
 import { Button, IconButton } from './button';
 import { FIELD_CONTROL_CLASSES, useFieldControl } from './field';
 import { CheckSymbol, ChevronDownSymbol, SearchSymbol, XSymbol } from './symbols';
@@ -55,7 +56,9 @@ export function Combobox({ options, value, onChange, placeholder = 'Suchen …',
     const [aktiv, setAktiv] = useState(0);
     const rahmen = useRef<HTMLDivElement>(null);
     const feld = useRef<HTMLInputElement>(null);
+    const liste = useRef<HTMLUListElement>(null);
     const treffer = useMemo(() => filterOptions(options, offen && text !== gewaehlt?.label ? text : '').slice(0, limit), [options, text, offen, gewaehlt, limit]);
+    useOpenUpwards(liste, offen, treffer.length);
 
     useEffect(() => {
         if (!offen) setText(gewaehlt?.label ?? '');
@@ -126,7 +129,12 @@ export function Combobox({ options, value, onChange, placeholder = 'Suchen …',
             />
             <ChevronDownSymbol className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
             {offen && (
-                <ul id={listId} role="listbox" className="absolute top-full right-0 left-0 z-(--layer-dropdown) mt-1 max-h-64 overflow-auto rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
+                <ul
+                    ref={liste}
+                    id={listId}
+                    role="listbox"
+                    className={cn('absolute top-full right-0 left-0 z-(--layer-dropdown) mt-1 max-h-64 overflow-auto rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg', OPEN_UP_CLASSES)}
+                >
                     {treffer.length === 0 && (
                         <li role="presentation" className="px-2 py-3 text-center text-muted-foreground">
                             {emptyText}
@@ -177,7 +185,14 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
     const [suche, setSuche] = useState('');
     const panelId = useId();
     const rahmen = useRef<HTMLDivElement>(null);
+    const flaeche = useRef<HTMLDivElement>(null);
+    const suchfeld = useRef<HTMLInputElement>(null);
     const treffer = filterOptions(options, suche);
+    useOpenUpwards(flaeche, offen, treffer.length);
+    // Erst nach dem Platzieren fokussieren; nach oben geöffnet ist die Liste schon ganz sichtbar, Scrollen würde das Feld verschieben
+    useEffect(() => {
+        if (offen) suchfeld.current?.focus({ preventScroll: flaeche.current?.dataset.side === 'top' });
+    }, [offen]);
     const gewaehlt = options.filter((o) => value.includes(o.value));
     const umschalten = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : options.filter((o) => o.value === v || value.includes(o.value)).map((o) => o.value));
     useEffect(() => {
@@ -205,6 +220,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
             </button>
             {offen && (
                 <div
+                    ref={flaeche}
                     id={panelId}
                     role="group"
                     aria-label={label}
@@ -215,13 +231,13 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
                             rahmen.current?.querySelector<HTMLElement>('button[aria-expanded]')?.focus();
                         }
                     }}
-                    className="absolute top-11 right-0 left-0 z-(--layer-dropdown) grid gap-2 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow-lg"
+                    className={cn('absolute top-11 right-0 left-0 z-(--layer-dropdown) grid gap-2 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow-lg', OPEN_UP_CLASSES)}
                 >
                     <div className="relative">
                         <SearchSymbol className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
                         <input
+                            ref={suchfeld}
                             type="search"
-                            autoFocus
                             aria-label={`${label} durchsuchen`}
                             placeholder="Suchen …"
                             value={suche}

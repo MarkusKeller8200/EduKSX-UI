@@ -13,6 +13,8 @@ export type RadioOption = { value: string; label: ReactNode; hint?: ReactNode; d
 
 export type RadioGroupProps = {
     legend: ReactNode;
+    /** Legende samt Pflichtstern nur für Bildschirmleser, wenn die Frage schon als Titel darüber steht */
+    hideLegend?: boolean;
     options: RadioOption[];
     value: string | null;
     onChange: (value: string) => void;
@@ -25,7 +27,7 @@ export type RadioGroupProps = {
     className?: string;
 };
 
-export function RadioGroup({ legend, options, value, onChange, name, hint, error, required, orientation = 'vertical', className }: RadioGroupProps) {
+export function RadioGroup({ legend, hideLegend, options, value, onChange, name, hint, error, required, orientation = 'vertical', className }: RadioGroupProps) {
     const auto = useId();
     const gruppe = name ?? auto;
     const hintId = hint ? `${auto}-hint` : undefined;
@@ -38,7 +40,7 @@ export function RadioGroup({ legend, options, value, onChange, name, hint, error
             data-invalid={error ? true : undefined}
             className={cn('grid gap-2', className)}
         >
-            <legend className="mb-1 text-sm font-medium text-foreground">
+            <legend className={hideLegend ? 'sr-only' : 'mb-1 text-sm font-medium text-foreground'}>
                 {legend}
                 {required && (
                     <span aria-hidden="true" className="ml-0.5 text-destructive-foreground">

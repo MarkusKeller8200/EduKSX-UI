@@ -48,6 +48,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `EDX-UI:umschalter`
 - **Seitenweise Anzeige (#310):** «Seite x von y» steht auf dem Handy in einer Zeile. `EDX-UI:seitenweise`
 - **Hinweisbox (#316):** Ein langes Wort bleibt auch in einer schmalen Spalte im Rahmen. `EDX-UI:hinweisbox`
+- **Auswahllisten und Kalender (#320):** öffnen nach oben, wenn unten im Fenster kein Platz ist. `EDX-UI:auswahl-suche`,
+  `EDX-UI:mehrfachauswahl`, `EDX-UI:datumsauswahl`
+- **Datumsauswahl (#321):** Der Kalender passt in seinen Rahmen. `EDX-UI:datumsauswahl`
+- **Fragebogen (#322):** Eine Pflichtfrage zeigt nur noch einen Stern. Neu blendet `hideLegend` bei `RadioGroup` die
+  Legende für das Auge aus. `EDX-UI:fragebogen`, `EDX-UI:optionsfelder`
+- **Schieberegler und Fortschrittsbalken (#323):** in den Farben des Themes statt des Browsers.
+  `EDX-UI:schieberegler`, `EDX-UI:datei-hochladen`, `EDX-UI:fragebogen`
 
 ## [0.15.0] – 2026-12-25
 

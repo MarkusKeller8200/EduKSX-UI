@@ -40,7 +40,10 @@ nachführen.
   - Gruppe 3 vorgeprüft (16 Seiten, gleiche Ansichten), per Kachel vom 25.12.2026 abgenommen: Guideline, Themes, Breakpoints und
     Ansichten, Ebenen, Zustände und Druck stehen neu auf «Beschlossen» (`site/src/registry.ts`, ohne Reiter «Status &
     Verlauf»). BrandWordmark und EduksxIcon haben den Reiter, dort setzt Projektverantwortliche:r «Freigegeben» auf der
-    DEV-Seite. Das Designlabor bleibt «In Entwicklung». #316 und #317 umgesetzt.
+    DEV-Seite. Das Designlabor bleibt «In Entwicklung». #316 und #317 umgesetzt, PR #319 am 25.12.2026 gemergt. Status: Im Test.
+  - Gruppe 4 vorgeprüft (15 Seiten, gleiche Ansichten, dazu offene Listen): abnehmen Button, Knopfgruppe, Löschen,
+    Formularfelder, Eingabegruppe, Optionsfelder, Schalter, Drag & Drop; Dropdown, Auswahl mit Suche, Mehrfachauswahl,
+    Datumsauswahl, Fragebogen, Schieberegler und Datei hochladen nach #320 bis #323 (Kachel 25.12.2026), umgesetzt.
     Status: Im Test nach dem Merge.
   - «Freigeben» setzt Projektverantwortliche:r auf der DEV-Seite; Gruppe 9 (Seitenmuster) hat dort noch keinen
     Reiter «Status & Verlauf». Status: Offen.
