@@ -10,7 +10,7 @@ nachführen.
 - Auftrag vom 26.12.2026: Vor dem Ausbau der alten Prototypen-Übersicht im INTRANET Soll und Ist verglichen, alle 40
   Bausteine sind da, acht Lücken ergänzen (Kachel «Alles jetzt, auch die Tabelle»).
 - #379 Benutzermenü mit Kopf und Profilbild, #380 Seitenmuster «Versionen», #381 Seitenkopf, Anhang, Datumsauswahl und
-  Knopfgruppe. Status: Im Test nach dem Merge.
+  Knopfgruppe: PR #383, Referenzbilder der betroffenen Seiten neu. Status: Im Test nach dem Merge.
 - #382 Tabelle bearbeiten wie in Excel. Status: In Arbeit.
 - Ausbau im INTRANET als eigenes Issue dort, erst wenn #382 fertig ist. Vorher offene Wünsche auf dem Server des INTRANET
   durchsehen. Status: Offen.
