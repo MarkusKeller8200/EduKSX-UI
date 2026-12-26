@@ -325,6 +325,7 @@
   "PAGE_KIND_LABELS": "wert",
   "PAGE_KIND_MAX_WIDTH": "wert",
   "PageHeader": "wert",
+  "PageHeaderProps": "typ",
   "PageKind": "typ",
   "Pagination": "wert",
   "PaginationProps": "typ",

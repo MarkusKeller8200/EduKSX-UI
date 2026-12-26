@@ -1,7 +1,7 @@
 import { cn } from '../../../../src/lib/cn';
 import { useState } from 'react';
 import { Button } from '../../../../src/components/button';
-import { BookOpen, Building2, CalendarDays, FlaskConical, Landmark, ListChecks, MonitorSmartphone, Settings, ShoppingCart, Users } from 'lucide-react';
+import { BookOpen, Building2, CalendarDays, CircleQuestionMark, FlaskConical, Landmark, ListChecks, LogOut, MonitorSmartphone, Network, Settings, ShoppingCart, SunMoon, User, Users } from 'lucide-react';
 import { BrandWordmark } from '../../../../src/components/brand-wordmark';
 import { Breadcrumbs, ContextMenu, DropdownMenu, MoreMenu, NavMenu, type MenuItem } from '../../../../src/components/menu';
 import {
@@ -26,6 +26,7 @@ import { CheckSymbol, InfoSymbol, LayoutGridSymbol, MenuSymbol } from '../../../
 import { Tabs } from '../../../../src/components/tabs';
 import { Collapsible, Toggle, ToggleGroup } from '../../../../src/components/toggle';
 import { Example } from '../../ui';
+import { PROFILBILD } from './profilbild';
 import { BausteinSeite } from './vorlage';
 
 /* Seiten der Bausteine «Navigation & Aufbau» aus dem INTRANET (#136). Beispiele mit erfundenen Daten. */
@@ -146,7 +147,7 @@ function Leiste({ variant }: { variant: SideNavVariant }) {
     return <SideNav groups={LEISTE} current="u-plan" variant={variant} iconOnly={false} className="rounded-lg bg-sidebar p-2" label={`Hauptmenü, Variante ${VARIANTEN[variant]}`} />;
 }
 
-function Rahmen({ variant, modus, mitText, melden }: { variant: SideNavVariant; mitText: boolean; modus: 'desk' | 'mobile'; melden: (t: string) => void }) {
+function Rahmen({ variant, modus, mitText, mitBild, melden }: { variant: SideNavVariant; mitText: boolean; mitBild: boolean; modus: 'desk' | 'mobile'; melden: (t: string) => void }) {
     const [sprache, setSprache] = useState('de-CH');
     return (
         <div className="overflow-hidden rounded-lg border border-border" style={{ height: '36rem' }}>
@@ -163,12 +164,15 @@ function Rahmen({ variant, modus, mitText, melden }: { variant: SideNavVariant; 
                         <SideNavUser
                             name="Alex Muster"
                             detail="alex@schule.example"
+                            image={mitBild ? PROFILBILD : undefined}
+                            role="Lehrperson"
                             items={[
-                                { id: 'profil', label: 'Profil', onSelect: () => melden('«Profil» gewählt') },
-                                { id: 'einstellungen', label: 'Einstellungen', onSelect: () => melden('«Einstellungen» gewählt') },
-                                { id: 'hilfe', label: 'Hilfe', onSelect: () => melden('«Hilfe» gewählt') },
-                                { id: 'sitemap', label: 'Sitemap', onSelect: () => melden('«Sitemap» gewählt') },
-                                { id: 'abmelden', label: 'Abmelden', separatorBefore: true, onSelect: () => melden('«Abmelden» gewählt') },
+                                { id: 'profil', label: 'Profil', icon: <User />, onSelect: () => melden('«Profil» gewählt') },
+                                { id: 'einstellungen', label: 'Einstellungen', icon: <Settings />, onSelect: () => melden('«Einstellungen» gewählt') },
+                                { id: 'darstellung', label: 'Darstellung', icon: <SunMoon />, onSelect: () => melden('«Darstellung» gewählt') },
+                                { id: 'hilfe', label: 'Hilfe', icon: <CircleQuestionMark />, onSelect: () => melden('«Hilfe» gewählt') },
+                                { id: 'sitemap', label: 'Sitemap', icon: <Network />, onSelect: () => melden('«Sitemap» gewählt') },
+                                { id: 'abmelden', label: 'Abmelden', icon: <LogOut />, separatorBefore: true, onSelect: () => melden('«Abmelden» gewählt') },
                             ]}
                         />
                     </>
@@ -190,6 +194,7 @@ export function MenueSeite() {
     const [variant, setVariant] = useState<SideNavVariant>('flaeche');
     const [modus, setModus] = useState<'desk' | 'mobile'>('desk');
     const [mitText, setMitText] = useState(true);
+    const [mitBild, setMitBild] = useState(true);
     const ueberlagernd = useSidebarOverlaySetting();
     return (
         <BausteinSeite
@@ -252,6 +257,15 @@ export function MenueSeite() {
                             ]}
                         />
                         <ToggleGroup
+                            label="Person"
+                            value={mitBild ? 'bild' : 'initialen'}
+                            onChange={(v: string) => setMitBild(v === 'bild')}
+                            options={[
+                                { value: 'bild', label: 'Person: mit Bild' },
+                                { value: 'initialen', label: 'Person: Initialen' },
+                            ]}
+                        />
+                        <ToggleGroup
                             label="Menü überlagernd"
                             value={ueberlagernd}
                             onChange={(v: SidebarOverlay) => setSidebarOverlay(v)}
@@ -259,7 +273,7 @@ export function MenueSeite() {
                         />
                     </div>
                     <Example label="Seitenleiste mit Kopf und Fuss">
-                        <Rahmen variant={variant} modus={modus} mitText={mitText} melden={melden} />
+                        <Rahmen variant={variant} modus={modus} mitText={mitText} mitBild={mitBild} melden={melden} />
                     </Example>
                     {meldung}
                     <Example label="Aktionsmenü und Breadcrumbs" className="space-y-4">
@@ -286,7 +300,7 @@ import { SidebarLayout, SideNav, SideNavHeader, SideNavVersion, SideNavLanguage,
   footer={<>
     <SideNavVersion version="0.9.0" build="4a20da5" stage="Developer Release" href="/versionen" />
     <SideNavLanguage languages={sprachen} value={sprache} onChange={setSprache} />
-    <SideNavUser name="Alex Muster" items={personMenue} />
+    <SideNavUser name="Alex Muster" image={person.bild} email="alex@schule.example" role="Lehrperson" items={personMenue} />
   </>}
   topbar={<Breadcrumbs items={pfad} />}
 >

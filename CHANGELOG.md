@@ -29,6 +29,15 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Einheitlicher Einstieg für lokales Docker (#367):** `docker/lokal.sh` baut und startet den Container `eduksx-ui` über
   Compose, `--nur-bauen` baut nur das Abbild. `docker-lokal.ps1` und `aktualisieren.ps1` rufen ihn auf. Prototypen und
   Berichte bleiben erhalten. `EDX-UI:allgemein`
+- **Seitenmuster «Versionen» (#380, KONZEPT-OBERFLAECHE §3.17):** installierte Version mit Stufe und Build, Fehler melden, Idee
+  vorschlagen und die Neuerungen je Version. `EDX-UI:muster-versionen`
+- **Benutzermenü (#379, KONZEPT-BAUSTEINE §2.17a):** `SideNavUser` zeigt mit `image` das Profilbild und beginnt das Menü mit
+  Bild, Name, E-Mail und Rolle (`email`, `role`); `DropdownMenu` kennt dafür `header`. `EDX-UI:menue`
+- **Avatar (#379):** `initials` ersetzt die Initialen aus dem Namen. `EDX-UI:badges`
+- **Datumsauswahl (#381):** Monat und Jahr lassen sich direkt wählen. `EDX-UI:datumsauswahl`
+- **Anhang (#381):** `Attachment` zeigt mit `onRetry` bei einem Fehler «Nochmals versuchen». `EDX-UI:datei-hochladen`
+- **Seitenkopf (#381):** `PageHeader` mit `inline` stellt die Knöpfe auf die Titelzeile. `EDX-UI:karten`
+- **Knopfgruppe (#381):** `ButtonGroup` mit `orientation="vertical"`. `EDX-UI:knopfgruppe`
 
 ### Geändert
 

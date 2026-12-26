@@ -16,6 +16,7 @@ import { GlossaryProvider, Term, TermText, useTermHighlight, type TermEntry } fr
 import { Timeline } from '../../../../src/components/timeline';
 import { Blockquote, Heading, InlineCode, KbdGroup, Lead, Separator, Text } from '../../../../src/components/typography';
 import { Example } from '../../ui';
+import { PROFILBILD } from './profilbild';
 import { BausteinSeite } from './vorlage';
 
 /* Seiten der Bausteine «Daten anzeigen» aus dem INTRANET (#138). Alle Namen und Werte erfunden. */
@@ -325,6 +326,9 @@ export function KartenSeite() {
                     <Example label="Seitenkopf mit Aktion">
                         <PageHeader title="Geräte" description="Alle Geräte der Schule mit Ausleihe und Zustand." actions={<Button>Gerät erfassen</Button>} />
                     </Example>
+                    <Example label="Knöpfe auf der Titelzeile">
+                        <PageHeader inline title="Ausleihen" description="Alle Ausleihen dieses Schuljahres. Überfällige stehen zuoberst, zurückgegebene Geräte verschwinden nach dreissig Tagen aus der Liste." actions={<Button size="sm">Erfassen</Button>} />
+                    </Example>
                     <Example label="Karte und Kennzahlen" className="grid gap-4 md:grid-cols-[2fr_1fr]">
                         <Card>
                             <CardHeader title="Offene Tickets" description="Stand heute, 08:00" action={<Button variant="ghost" size="sm">Alle</Button>} />
@@ -349,6 +353,7 @@ export function KartenSeite() {
 import { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptyState } from '@eduksx/ui';
 
 <PageHeader title="Geräte" description="…" actions={<Button>Gerät erfassen</Button>} />
+<PageHeader inline title="Ausleihen" description="…" actions={<Button size="sm">Erfassen</Button>} />
 <Card><CardHeader title="Offene Tickets" /><CardContent>…</CardContent></Card>
 <Metric label="Lizenzen" value="412" change={12} changeText="seit Vormonat" />
 <EmptyState title="Noch keine Geräte" description="…" action={…} />
@@ -403,6 +408,7 @@ export function BadgesSeite() {
                         <Avatar name="Anna Muster" size="sm" />
                         <Avatar name="Ben Beispiel" />
                         <Avatar name="Chiara Rossi" size="lg" />
+                        <Avatar name="Dario Keller" size="lg" src={PROFILBILD} />
                         <AvatarGroup names={['Anna Muster', 'Ben Beispiel', 'Chiara Rossi', 'Dario Keller', 'Elif Yilmaz', 'Fabienne Müller']} />
                     </Example>
                 </div>
@@ -415,7 +421,7 @@ import { Badge, ValueBadge, CountBadge, Avatar, AvatarGroup } from '@eduksx/ui';
 <ValueBadge color="ci-blue" hint="Datenschutzbeauftragte Person">DSB</ValueBadge>
 <ValueBadge color={farben[wert]}>{wert}</ValueBadge>   {/* Farbe aus den Einstellungen des Moduls */}
 <CountBadge count={3} label="ungelesen" />
-<Avatar name="Anna Muster" />
+<Avatar name="Anna Muster" src={person.bild} />
 `}
             pruefen={['CI-Farben und Status in Farbe hell, dunkel und mit erhöhtem Kontrast lesbar', 'Kennzeichen mit Erklärung: Darüberfahren, Tab oder Antippen zeigt sie, Esc schliesst', 'Status immer mit Text, Farbe nur zusätzlich', 'Farbe der Auswahlwerte aus den Einstellungen, nie fest im Code', 'Zähler ab 100 als «99+», Bildschirmleser hört die Zahl mit Bezeichnung', 'Avatar: Initialen statt Fotos von Schülerinnen und Schülern']}
         />

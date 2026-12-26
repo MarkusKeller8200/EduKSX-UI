@@ -193,6 +193,7 @@ export { Heading, Lead, Text, Blockquote, InlineCode, Kbd, KbdGroup, Separator, 
 export { Item, ItemList, ItemGroup } from './components/item';
 export type { ItemProps } from './components/item';
 export { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptyState, formatChange } from './components/card';
+export type { PageHeaderProps } from './components/card';
 export type { MetricProps } from './components/card';
 export { StageBadge, versionWithStage } from './components/badge';
 export type { ReleaseStage } from './components/badge';

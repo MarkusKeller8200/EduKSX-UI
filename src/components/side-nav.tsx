@@ -16,6 +16,7 @@ import {
     type ReactNode,
 } from 'react';
 import { cn } from '../lib/cn';
+import { Avatar } from './badge';
 import { IconButton } from './button';
 import { DropdownMenu, type MenuItem } from './menu';
 import { ModuleSymbol, moduleSymbolName } from './module-symbol';
@@ -741,25 +742,42 @@ export function SideNavLanguage({ languages, value, onChange, label = 'Sprache',
     );
 }
 
-export type SideNavUserProps = { name: string; detail?: string; initials?: string; items: MenuItem[]; className?: string };
+export type SideNavUserProps = {
+    name: string;
+    /** Zweite Zeile im Knopf, z. B. E-Mail oder Rolle */
+    detail?: string;
+    /** Adresse des Profilbilds; fehlt es oder lädt es nicht, erscheinen die Initialen */
+    image?: string;
+    /** Vorgabe: aus dem Namen */
+    initials?: string;
+    /** Kopf des Menüs: E-Mail (Vorgabe `detail`) */
+    email?: string;
+    /** Kopf des Menüs: Rolle, z. B. «Lehrperson» */
+    role?: string;
+    items: MenuItem[];
+    className?: string;
+};
 
-function initialen(name: string) {
-    return name
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((t) => t[0]?.toUpperCase())
-        .join('');
-}
-
-/** Person im Fuss der Seitenleiste: Avatar mit Initialen, Name und Menü (Profil, Einstellungen, Abmelden). */
-export function SideNavUser({ name, detail, initials, items, className }: SideNavUserProps) {
+/** Person im Fuss der Seitenleiste: Profilbild oder Initialen, Name und Menü mit Kopf (Profil, Einstellungen, Abmelden). */
+export function SideNavUser({ name, detail, image, initials, email = detail, role, items, className }: SideNavUserProps) {
     const rahmen = useSidebar();
     const eingeklappt = rahmen ? rahmen.collapsed && !rahmen.sheet : false;
     const avatar = (
-        <span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-accent text-sm font-medium text-sidebar-accent-foreground">
-            {initials ?? initialen(name)}
+        <span aria-hidden="true" className="inline-flex shrink-0 [&>span]:bg-sidebar-accent [&>span]:text-sm [&>span]:font-medium [&>span]:text-sidebar-accent-foreground">
+            <Avatar name={name} src={image} initials={initials} />
         </span>
+    );
+    const kopf = (
+        <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="inline-flex shrink-0">
+                <Avatar name={name} src={image} initials={initials} size="lg" />
+            </span>
+            <span className="grid min-w-0">
+                <span className="truncate font-medium">{name}</span>
+                {email && <span className="truncate text-xs text-muted-foreground">{email}</span>}
+                {role && <span className="truncate text-xs text-muted-foreground">Rolle: {role}</span>}
+            </span>
+        </div>
     );
     return (
         <div data-edx="menue" data-slot="side-nav-user" className={cn('[&_[data-slot=dropdown-menu]]:w-full [&_[data-slot=dropdown-menu]>div]:top-auto [&_[data-slot=dropdown-menu]>div]:bottom-full [&_[data-slot=dropdown-menu]>div]:mb-1', className)}>
@@ -767,6 +785,7 @@ export function SideNavUser({ name, detail, initials, items, className }: SideNa
                 trigger={null}
                 label={`Menü für ${name}`}
                 items={items}
+                header={kopf}
                 renderTrigger={(p) => (
                     <button
                         type="button"

@@ -10,6 +10,7 @@ import { CalendarSymbol, ChevronLeftSymbol, ChevronRightSymbol } from './symbols
  * Die Woche beginnt am Montag, der Bereich lässt sich einschränken (frühestes/spätestes Datum). Werte als ISO-Text
  * `JJJJ-MM-TT` (ohne Zeitzone). Kalender als Raster (ARIA «Date Picker Dialog»): Pfeile ±1 Tag/Woche, Bild auf/ab
  * ±1 Monat (mit Shift ±1 Jahr), Pos1/Ende Wochenanfang/-ende, Enter wählt, Esc schliesst; Fokus zurück an den Knopf.
+ * Monat und Jahr sind Auswahlfelder, damit z. B. ein Geburtsjahr mit einer Wahl erreicht ist.
  */
 
 export const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -67,6 +68,8 @@ const heute = () => {
     return iso({ j: d.getFullYear(), m: d.getMonth() + 1, t: d.getDate() });
 };
 
+const KOPFWAHL = 'h-8 cursor-pointer rounded-md border border-input bg-popover px-1 text-popover-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring';
+
 export type DatePickerProps = {
     value: string | null;
     onChange: (value: string | null) => void;
@@ -97,6 +100,8 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
     const fenster = useRef<HTMLDivElement>(null);
     const titelId = useId();
     const fehlerId = useId();
+    // Monat/Jahr gewählt oder geblättert: Der Fokus bleibt dort, statt ins Raster zu springen
+    const fokusBehalten = useRef(false);
 
     const setFehler = (f: string | null) => {
         setFehlerZustand(f);
@@ -111,7 +116,8 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [value]);
     useEffect(() => {
-        if (offen) raster.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus({ preventScroll: fenster.current?.dataset.side === 'top' });
+        if (fokusBehalten.current) fokusBehalten.current = false;
+        else if (offen) raster.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus({ preventScroll: fenster.current?.dataset.side === 'top' });
     }, [offen, fokus]);
     useEffect(() => {
         if (!offen) return;
@@ -157,6 +163,16 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
     const begrenzen = (d: string) => (min && d < min ? min : max && d > max ? max : d);
 
     const { j, m } = ausIso(fokus);
+    const springen = (monate: number) => {
+        const ziel = begrenzen(plusMonate(fokus, monate));
+        if (ziel === fokus) return;
+        fokusBehalten.current = true;
+        setFokus(ziel);
+    };
+    const jahrHeute = ausIso(heute()).j;
+    const vonJahr = min ? ausIso(min).j : Math.min(j, jahrHeute - 100);
+    const bisJahr = max ? ausIso(max).j : Math.max(j, jahrHeute + 20);
+    const monatErlaubt = (n: number) => (!min || iso({ j, m: n, t: 31 }) >= min) && (!max || iso({ j, m: n, t: 1 }) <= max);
     const erster = iso({ j, m, t: 1 });
     const start = plusTage(erster, -wochentag(erster));
     const wochen: string[][] = [];
@@ -224,11 +240,27 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
                     className={cn('absolute top-11 left-0 z-(--layer-dropdown) w-72 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg', OPEN_UP_CLASSES)}
                 >
                     <div className="mb-2 flex items-center justify-between">
-                        <IconButton label="Vorheriger Monat" icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => setFokus(begrenzen(plusMonate(fokus, -1)))} />
-                        <h2 id={titelId} aria-live="polite" className="text-sm font-semibold">
+                        <IconButton label="Vorheriger Monat" icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => springen(-1)} />
+                        <h2 id={titelId} aria-live="polite" className="sr-only">
                             {MONATE[m - 1]} {j}
                         </h2>
-                        <IconButton label="Nächster Monat" icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => setFokus(begrenzen(plusMonate(fokus, 1)))} />
+                        <span className="flex items-center gap-1 text-sm font-semibold">
+                            <select aria-label="Monat" value={m} onChange={(e) => springen(Number(e.target.value) - m)} className={KOPFWAHL}>
+                                {MONATE.map((name, i) => (
+                                    <option key={name} value={i + 1} disabled={!monatErlaubt(i + 1)}>
+                                        {name}
+                                    </option>
+                                ))}
+                            </select>
+                            <select aria-label="Jahr" value={j} onChange={(e) => springen((Number(e.target.value) - j) * 12)} className={cn(KOPFWAHL, 'tabular-nums')}>
+                                {Array.from({ length: bisJahr - vonJahr + 1 }, (_, i) => vonJahr + i).map((jahr) => (
+                                    <option key={jahr} value={jahr}>
+                                        {jahr}
+                                    </option>
+                                ))}
+                            </select>
+                        </span>
+                        <IconButton label="Nächster Monat" icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => springen(1)} />
                     </div>
                     <table ref={raster} role="grid" aria-labelledby={titelId} className="w-full table-fixed border-collapse text-center text-sm">
                         <thead>

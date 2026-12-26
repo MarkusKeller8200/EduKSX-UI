@@ -186,6 +186,20 @@ describe('Seitenleiste (#174)', () => {
         expect(within(screen.getByRole('menu')).getByRole('menuitem', { name: 'Abmelden' })).toBeInTheDocument();
     });
 
+    it('Person: Profilbild mit Rückfall auf Initialen, Kopf des Menüs mit E-Mail und Rolle (#379)', async () => {
+        const { container } = render(<SideNavUser name="Alex Muster" image="/bild.png" email="alex@schule.example" role="Lehrperson" items={[{ id: 'ab', label: 'Abmelden', onSelect: () => undefined }]} />);
+        const bild = container.querySelector('img')!;
+        expect(bild).toHaveAttribute('src', '/bild.png');
+        fireEvent.error(bild);
+        expect(screen.getByText('AM')).toBeInTheDocument();
+        await userEvent.click(screen.getByRole('button', { name: /Alex Muster/ }));
+        const menue = screen.getByRole('menu', { name: 'Menü für Alex Muster' });
+        expect(menue).toHaveAccessibleDescription(/Alex Muster.*alex@schule\.example.*Rolle: Lehrperson/);
+        // Der Kopf ist kein Menüeintrag
+        expect(within(menue).queryByText('alex@schule.example')).toBeNull();
+        expect(within(menue).getAllByRole('menuitem')).toHaveLength(1);
+    });
+
     it('Rahmen Desktop: Ctrl+B klappt ein, Breite mit Pfeiltasten und Doppelklick', async () => {
         render(
             <SidebarLayout forceMode="desk" nav={<SideNav groups={GRUPPEN} current="b1" />}>
