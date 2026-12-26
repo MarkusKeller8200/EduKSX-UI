@@ -1,13 +1,13 @@
 # EduKSX-UI – Projektstand
 
 > Stand 26.12.2026 (0.17.0 in Arbeit): Punkte aus dem externen UI-Review umgesetzt (#386–#388, #390–#396): neun neue Seiten
-> auf der Testseite (KONZEPT-BAUSTEINE §2.82–2.88, KONZEPT-OBERFLAECHE §3.18–3.19), Campus nachgeschärft. Status: Im Test nach dem Merge.
+> auf der Testseite (KONZEPT-BAUSTEINE §2.82–2.88, KONZEPT-OBERFLAECHE §3.18–3.19), Campus nachgeschärft. Status: Erledigt.
 >
 > Stand 26.12.2026 (0.17.0 in Arbeit): Übersicht der Testseite als nummeriertes Inhaltsverzeichnis, deutsche Namen,
-> «Freigaben & Status» als eigene Seite (#372). Status: Im Test nach dem Merge.
+> «Freigaben & Status» als eigene Seite (#372). Status: Erledigt.
 >
 > Stand 25.12.2026 (0.17.0 in Arbeit): Ganze Liste einladen und mit einer neuen Liste vergleichen (#293, `Invitations`,
-> `MembershipComparison`), Bildvergleich auch für Fachbausteine und Seitenmuster (#349). Status: Im Test nach dem Merge.
+> `MembershipComparison`), Bildvergleich auch für Fachbausteine und Seitenmuster (#349). Status: Erledigt.
 >
 > Stand 25.12.2026 (0.16.0): Alle 88 Bausteine und die 9 Seitenmuster geprüft und freigegeben (#295), Sammelfreigabe auf der
 > Testseite (#351). Status: Erledigt.

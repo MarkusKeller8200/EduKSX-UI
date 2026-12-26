@@ -7,24 +7,26 @@ nachführen.
 
 ## Nachtrag 26.12.2026 – Externes UI-Review umgesetzt (#386–#388, #390–#396)
 
-- Auftrag vom 26.12.2026: das Review-Papier vollständig umsetzen, Rückfragen gesammelt stellen. Status: Im Test nach dem Merge.
-- Fehler: doppelte Diagrammfarben in Blau und Violett, Überbelegung bei `MeterBar`, Springen im `ChatThread` (#386). Status: Im Test.
-- Campus: weichere Schatten für Menüs und Dialoge, kräftigerer Seitenverlauf, Kennzahlen mit Ton und Ziel (#387). Status: Im Test.
+- Auftrag vom 26.12.2026: das Review-Papier vollständig umsetzen, Rückfragen gesammelt stellen.
+  PR #397 gemergt (c32f858), Issues am 26.12.2026 abgehakt und geschlossen. Status: Erledigt.
+- Fehler: doppelte Diagrammfarben in Blau und Violett, Überbelegung bei `MeterBar`, Springen im `ChatThread` (#386). Status: Erledigt.
+- Campus: weichere Schatten für Menüs und Dialoge, kräftigerer Seitenverlauf, Kennzahlen mit Ton und Ziel (#387). Status: Erledigt.
 - Neu: `FilterChips`, `SelectionBar`, `ExportMenu`, `RecordTabs`, `ProtectedValue`, `AlphabetBar`, `ErrorPage` und die
-  Seitenmuster Cockpit und Öffentliche Startseite. Erweitert: `Combobox`, `MultiSelect`, `AssignBoard`. Status: Im Test.
-- Tabelle mit Daten vom Server (#389) kam mit PR #383. Status: Im Test.
+  Seitenmuster Cockpit und Öffentliche Startseite. Erweitert: `Combobox`, `MultiSelect`, `AssignBoard`. Status: Erledigt.
+- Tabelle mit Daten vom Server (#389) kam mit PR #383. Status: Erledigt.
 - Campus in einem echten Modul erproben: EduKSX-Glossary#915. Status: Offen.
 - Rollen und Protokollfrist zu `ProtectedValue` legt jedes Modul mit dem Datenschutz fest. Status: Offen.
-- Nicht geprüft: Screenreader, echtes Handy (Fahren über die A–Z-Leiste), Einbau in einem Modul. Status: Offen.
+- Nicht geprüft: Screenreader, echtes Handy (Fahren über die A–Z-Leiste), Einbau in einem Modul (#399, `triage`).
+  Status: Offen.
 
 ## Nachtrag 26.12.2026 – Lücken aus dem Vergleich mit dem INTRANET (#379–#382)
 
 - Auftrag vom 26.12.2026: Vor dem Ausbau der alten Prototypen-Übersicht im INTRANET Soll und Ist verglichen, alle 40
   Bausteine sind da, acht Lücken ergänzen (Kachel «Alles jetzt, auch die Tabelle»).
 - #379 Benutzermenü mit Kopf und Profilbild, #380 Seitenmuster «Versionen», #381 Seitenkopf, Anhang, Datumsauswahl und
-  Knopfgruppe: PR #383 gemergt (079d879), Referenzbilder der betroffenen Seiten neu. Status: Im Test.
+  Knopfgruppe: PR #383 gemergt (079d879), Referenzbilder der betroffenen Seiten neu. Status: Erledigt.
 - #382 Tabelle bearbeiten wie in Excel und #389 Laden, Fehler, Seite für Seite (Review-Punkt A17), ebenfalls PR #383.
-  Status: Im Test.
+  Status: Erledigt.
 - Nicht geprüft: Screenreader, Einfügen aus einem echten Excel unter Windows, Safari und Firefox (#398,
   `triage`). Status: Offen.
 - Wünsche auf dem Server des INTRANET am 26.12.2026 durchgesehen: keine offen. Status: Erledigt.
@@ -34,23 +36,24 @@ nachführen.
 
 - Auftrag vom 26.12.2026 (Kachel «Ganzer Vorschlag», anhand von Bildern): nummeriertes Inhaltsverzeichnis, deutsche Namen
   mit Code-Name daneben, «Freigaben & Status» als eigene Seite, Untergruppe «Personen & Rechte» in den Fachbausteinen.
-  PR #373 gemergt. Status: Im Test.
+  PR #373 gemergt. Status: Erledigt.
 - #375 (Auftrag vom 26.12.2026): «Freigaben & Status» gruppiert, nummeriert und sortierbar mit `DataTable`.
-  PR #376 gemergt (04eb3d1). Status: Im Test.
+  PR #376 gemergt (04eb3d1). Status: Erledigt.
 - #378 (Kachel vom 26.12.2026): Icon je Seite im Menü und im Inhaltsverzeichnis (`site/src/seiten-icons.ts`),
-  ebenfalls PR #376. Status: Im Test.
+  ebenfalls PR #376. Status: Erledigt.
 - Nicht geprüft: Screenreader (#398, `triage`). Status: Offen.
 
 ## Nachtrag 26.12.2026 – Anmeldung, Einmalcode und zweiter Faktor (#374)
 
 - Auftrag vom 26.12.2026: eine Anmeldung für alle Module. `LoginForm` erweitert, neu `OneTimeCodeForm`,
   `OneTimeCodeInput`, `TwoFactorSetup`, `RecoveryCodes`, `QrCode` (experimenteller Einstieg). PR #377, 12 Referenzbilder
-  neu (Anmeldung, Einmalcode, zweiter Faktor). Status: Im Test nach dem Merge.
-- Logos (Kachel vom 26.12.2026): Microsoft und Google sind dabei. Status: Im Test. Edulog erst mit Teilnahmevertrag und
+  neu (Anmeldung, Einmalcode, zweiter Faktor). Status: Erledigt.
+- Logos (Kachel vom 26.12.2026): Microsoft und Google sind dabei. Status: Erledigt. Edulog erst mit Teilnahmevertrag und
   Logodatei der Geschäftsstelle. Status: Offen.
 - Übernahme in die Module nach dem Release 0.17.0, je Modul ein Issue. Status: Offen.
 - `CopyField` meldet «Kopiert» auch, wenn das Kopieren scheitert; `src/lib/copy.ts` macht es richtig. Status: Offen.
-- Nicht geprüft: Screenreader, echte Authenticator-App, echter Passwort-Tresor, Einbau in einem Modul. Status: Offen.
+- Nicht geprüft: Screenreader, echte Authenticator-App, echter Passwort-Tresor, Einbau in einem Modul (#399, `triage`).
+  Status: Offen.
 
 ## Nachtrag 26.12.2026 – Einheitlicher Einstieg für lokales Docker (#367)
 
@@ -63,9 +66,9 @@ nachführen.
 ## Nachtrag 25.12.2026 – Seitenleiste «Schlicht» (#362, PR #364)
 
 - Auftrag vom 25.12.2026 (Kachel, anhand von Bildern): `SideNav` mit `variant="schlicht"` ersetzt die Menüliste der
-  Testseite. Fläche und Balken bleiben wählbar, die Vorgabe der Module bleibt Balken. Status: Im Test nach dem Merge.
+  Testseite. Fläche und Balken bleiben wählbar, die Vorgabe der Module bleibt Balken. Status: Erledigt.
 - Vertikalmenü als eigenes Menü nicht gewählt, sein Ansatz gilt aber eingeklappt in allen Varianten: ein Eintrag je
-  Hauptmenü, Vorgabe mit Kurzwort, nur Symbole mit `collapsedText={false}` (Kachel vom 25.12.2026). Status: Im Test nach dem Merge.
+  Hauptmenü, Vorgabe mit Kurzwort, nur Symbole mit `collapsedText={false}` (Kachel vom 25.12.2026). Status: Erledigt.
 - Übernahme nach dem Release 0.17.0: Module mit Seitenleiste setzen je Hauptmenü ein eigenes `icon` und ein Kurzwort
   `short`. Referenzbilder der Seite «Menü» neu (4 Bilder), alle anderen Seiten unverändert. Status: Offen.
 - #362 am 26.12.2026 abgenommen und geschlossen. Status: Erledigt.
@@ -75,21 +78,21 @@ nachführen.
 ## Nachtrag 25.12.2026 – Version 0.17.0
 
 - Auftrag vom 25.12.2026 («mit 0.17.0 weiter machen»): #293 und #349 umgesetzt, PR #357
-  am 25.12.2026 gemergt, auf ui-dev. Status: Im Test.
+  am 25.12.2026 gemergt, auf ui-dev. Status: Erledigt.
 - #293: eine Gruppe für die ganze Liste (Kachel 25.12.2026). Die Grenzen aus SL3 liefert Ident, der Baustein kennt keine
   eigenen Zahlen (Kachel 25.12.2026: «Ident liefert die Grenzen»). Status: Erledigt.
 - #293 nicht geprüft: Screenreader, Einbau in EduKSX-Ident, echte Excel-Dateien von Windows. Status: Offen.
 - #349: 25 Seiten mehr im Bildvergleich, dazu «Mit Liste vergleichen»; die neuen Referenzbilder stammen aus
-  der CI. Beispiele mit dem heutigen Datum brauchen keine Änderung, der Lauf stellt die Uhr fest. Status: Im Test.
+  der CI. Beispiele mit dem heutigen Datum brauchen keine Änderung, der Lauf stellt die Uhr fest. Status: Erledigt.
 - #356 (Kachel 25.12.2026): Namen in Funktionendiagramm, Stundenplan und Zeitstrahl enthalten den sichtbaren Text;
-  `gui-tester/bildvergleich/axe-bekannt.json` ist leer. Status: Im Test nach dem Merge.
+  `gui-tester/bildvergleich/axe-bekannt.json` ist leer. Status: Erledigt.
 - #358 (triage): GitHub-Token auf dem DEV-Server, damit Freigaben auf ui-dev als Pull Request ankommen. Umsetzung erst nach
   Freigabe, das Token trägt Projektverantwortliche:r selbst ein. Status: Offen.
 
 ## Nachtrag 25.12.2026 – Gerätevorschau in der Kopfzeile und in den Modulen (#365)
 
 - Auftrag vom 25.12.2026: Vorschau direkt neben den Modulnamen, für Entwickler auch in den Modulen, «Mobil» entfällt.
-  `DevicePreview`, `AppHeader` mit `brandActions`, `ViewWidthToggle` mit drei Stufen. Status: Im Test nach dem Merge.
+  `DevicePreview`, `AppHeader` mit `brandActions`, `ViewWidthToggle` mit drei Stufen. Status: Erledigt.
 - PR #366, 16 Referenzbilder neu (Ansicht, Arbeitsfläche, Suche, Gerätevorschau). PR #364 (Seitenleiste) ist
   eingearbeitet. Status: In Arbeit.
 - Übernahme nach dem Release 0.17.0 (alle `triage`): EduKSX-Glossary#922, EduKSX-Registry#550; DS15 nachführen:
