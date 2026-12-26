@@ -51,7 +51,7 @@ nachführen.
 - Logos (Kachel vom 26.12.2026): Microsoft und Google sind dabei. Status: Erledigt. Edulog erst mit Teilnahmevertrag und
   Logodatei der Geschäftsstelle. Status: Offen.
 - Übernahme in die Module nach dem Release 0.17.0, je Modul ein Issue. Status: Offen.
-- `CopyField` meldet «Kopiert» auch, wenn das Kopieren scheitert; `src/lib/copy.ts` macht es richtig. Status: Offen.
+- `CopyField` meldet «Kopiert» nur noch, wenn das Kopieren gelungen ist. Status: Im Test.
 - Nicht geprüft: Screenreader, echte Authenticator-App, echter Passwort-Tresor, Einbau in einem Modul (#399, `triage`).
   Status: Offen.
 

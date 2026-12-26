@@ -164,8 +164,14 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
   Seite (Datenminimierung); Suche, Filter, Sortierung und Seite gehen als Anfrage (`DataTableQuery`) an das Modul, beim
   Tippen nach 0,3 Sekunden. Ohne Gruppen und Export, weil beides alle Zeilen braucht; einen Export macht dann der Server.
   «Alle auswählen» gilt für die sichtbare Seite. Der Server prüft die Rechte bei jeder Anfrage selbst.
-- **Aus dem INTRANET noch offen** (nach Bedarf): Gruppieren nach Mehrfachwerten (#359), eigene Exporte, Sortieren-Dialog mit
-  drei Stufen (Umschalt+Klick kann dasselbe).
+- **Seite steuert, Tabelle zeigt** (#359): `searchable`, `filterable` und `columnPicker` auf `false` blenden Suche, Filterzeile und
+  «Spalten» einzeln aus; mit `search` kommt der Suchtext von aussen, damit nie zwei Suchfelder dastehen.
+  `onVisibleRowsChange` meldet die gefilterten Zeilen in der angezeigten Reihenfolge, z. B. für einen eigenen Export.
+- **Gruppen von aussen** (`groups`, #359): Titel, Reihenfolge und Zeilen bestimmt das Modul, z. B. «Heute» vor «Diese Woche».
+  Eine Zeile darf in mehreren Gruppen stehen; was in keiner steht, folgt unter «Ohne Gruppe». Ausgewählt und gemeldet wird
+  jede Zeile einmal.
+- **Umbruch** (`wrap` je Spalte, #359): Lange Texte brechen in der Zelle um, statt mit «…» zu enden.
+- **Aus dem INTRANET noch offen** (nach Bedarf): Sortieren-Dialog mit drei Stufen (Umschalt+Klick kann dasselbe).
 
 ### 2.5 Dialog (4.1) – `Dialog`
 
@@ -449,7 +455,8 @@ Knöpfe untereinander, z. B. Vergrössern und Verkleinern am Rand einer Zeichenf
 ### 2.26 Eingabegruppe (#137) – `InputGroup`, `SearchField`, `CopyField`
 
 Feld mit Symbol, Text davor/danach oder Knopf in einem Rahmen: Suche mit Symbol und «Leeren» (auch Esc), Text davor
-und danach («CHF», «@schule.example»; Bildschirmleser hören ihn mit), Knopf im Feld (Kopieren, meldet «Kopiert»). Der
+und danach («CHF», «@schule.example»; Bildschirmleser hören ihn mit), Knopf im Feld (Kopieren). «Kopiert»
+erscheint nur, wenn es gelungen ist; sonst ist der Text markiert und ein Satz nennt Strg+C oder Cmd+C. Der
 Rahmen zeigt Fokus und Fehler des Felds. Funktioniert in `Field` wie jedes Feld (2.3).
 
 ### 2.27 Dropdown und Optionsfelder (#137) – `NativeSelect`, `RadioGroup`

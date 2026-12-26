@@ -1,5 +1,6 @@
-import { useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
+import { useRef, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { cn } from '../lib/cn';
+import { COPY_FAILED, useCopy } from '../lib/copy';
 import { IconButton } from './button';
 import { useFieldControl } from './field';
 import { CheckSymbol, CopySymbol, SearchSymbol, XSymbol } from './symbols';
@@ -96,35 +97,27 @@ export function SearchField({ value, onValueChange, clearLabel = 'Suche leeren',
     );
 }
 
-/** Feld nur zum Lesen mit Knopf «Kopieren»; meldet «Kopiert» für Bildschirmleser. */
-export function CopyField({ value, label = 'Kopieren', ...rest }: Omit<InputGroupProps, 'value' | 'readOnly' | 'action'> & { value: string; label?: string }) {
-    const [kopiert, setKopiert] = useState(false);
+/** Feld nur zum Lesen mit Knopf «Kopieren»; meldet «Kopiert» nur, wenn es gelungen ist, sonst ist der Text markiert. */
+export function CopyField({ value, label = 'Kopieren', ref, ...rest }: Omit<InputGroupProps, 'value' | 'readOnly' | 'action'> & { value: string; label?: string }) {
+    const feld = useRef<HTMLInputElement>(null);
+    const [state, copy] = useCopy(feld);
+    const kopiert = state === 'copied';
     return (
         <>
             <InputGroup
                 {...rest}
+                ref={(el) => {
+                    feld.current = el;
+                    if (typeof ref === 'function') ref(el);
+                    else if (ref) ref.current = el;
+                }}
                 value={value}
                 readOnly
-                action={
-                    <IconButton
-                        label={kopiert ? 'Kopiert' : label}
-                        icon={kopiert ? <CheckSymbol /> : <CopySymbol />}
-                        size="icon-xs"
-                        onClick={async () => {
-                            try {
-                                await navigator.clipboard?.writeText(value);
-                            } catch {
-                                /* ohne Zugriff: Text bleibt markierbar */
-                            }
-                            setKopiert(true);
-                            window.setTimeout(() => setKopiert(false), 2000);
-                        }}
-                    />
-                }
+                action={<IconButton label={kopiert ? 'Kopiert' : label} icon={kopiert ? <CheckSymbol /> : <CopySymbol />} size="icon-xs" onClick={() => void copy(value)} />}
             />
-            <span data-edx="eingabegruppe" className="sr-only" aria-live="polite">
-                {kopiert ? 'In die Zwischenablage kopiert' : ''}
-            </span>
+            <p data-edx="eingabegruppe" role="status" className={state === 'failed' ? 'mt-1 text-xs text-muted-foreground' : 'sr-only'}>
+                {kopiert ? 'In die Zwischenablage kopiert' : state === 'failed' ? COPY_FAILED : ''}
+            </p>
         </>
     );
 }

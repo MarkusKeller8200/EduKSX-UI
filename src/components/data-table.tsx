@@ -60,6 +60,8 @@ export type DataColumn<T> = {
     pin?: 'left' | 'right';
     /** Breite in px als Richtwert: Bei wenig Platz wird die Spalte schmaler, höchstens bis zu ihrem Inhalt; ohne Angabe nach Inhalt */
     width?: number;
+    /** Lange Texte brechen in der Zelle um, statt die Spalte zu verbreitern oder mit «…» zu enden; am besten mit `width` */
+    wrap?: boolean;
     /** Auf der Karte und in der Liste: Titel, Feld (Vorgabe) oder weglassen. Ohne Angabe ist die linke stehende bzw. erste Spalte der Titel. */
     card?: 'title' | 'field' | 'hidden';
 };
@@ -187,6 +189,19 @@ export function groupRows<T extends DataRow>(rows: T[], column: DataColumn<T>, d
         .map(([key, liste]) => ({ key, label: key || `Ohne ${column.label}`, rows: liste }));
 }
 
+/** Gruppe von aussen: Titel, Zeilen (`id`) und Reihenfolge bestimmt das Modul; eine Zeile darf in mehreren Gruppen stehen. */
+export type DataTableGroup = { key: string; label: string; rowIds: string[] };
+
+/** Ordnet sichtbare Zeilen den Gruppen von aussen zu; leere Gruppen fallen weg, Zeilen ohne Gruppe stehen am Schluss. */
+export function assignGroups<T extends DataRow>(rows: T[], groups: DataTableGroup[]): RowGroup<T>[] {
+    const zugeteilt = new Set(groups.flatMap((g) => g.rowIds));
+    const alle = groups.map((g) => {
+        const ids = new Set(g.rowIds);
+        return { key: g.key, label: g.label, rows: rows.filter((x) => ids.has(x.id)) };
+    });
+    return [...alle, { key: '', label: 'Ohne Gruppe', rows: rows.filter((x) => !zugeteilt.has(x.id)) }].filter((g) => g.rows.length > 0);
+}
+
 export const COLUMN_WIDTH = { min: 56, max: 800, step: 16 } as const;
 const breite = (px: number) => Math.round(Math.min(COLUMN_WIDTH.max, Math.max(COLUMN_WIDTH.min, px)));
 /** So viele Zeilen erscheinen sofort, der Rest folgt in Schritten. */
@@ -284,6 +299,17 @@ export type DataTableProps<T extends DataRow> = {
     exportName?: string;
     /** `false` blendet den Export aus, z. B. bei Listen mit Personendaten */
     exportable?: boolean;
+    /** `false` blendet das Suchfeld aus, z. B. wenn die Seite ein eigenes hat (`search`) */
+    searchable?: boolean;
+    /** Suchtext von aussen; ohne Angabe verwaltet die Tabelle ihn selbst */
+    search?: string;
+    onSearchChange?: (search: string) => void;
+    /** `false` blendet die Filter je Spalte aus */
+    filterable?: boolean;
+    /** `false` blendet «Spalten» aus */
+    columnPicker?: boolean;
+    /** Meldet alle Zeilen nach Suche und Filter in der angezeigten Reihenfolge, je Zeile einmal, auch aus zugeklappten Gruppen; z. B. für einen eigenen Export */
+    onVisibleRowsChange?: (rows: T[]) => void;
     /** Eigene Filter direkt nach der Suche; auf dem Handy hinter «Anzeige» */
     toolbarStart?: ReactNode;
     /** Eigene Knöpfe am Ende der Werkzeugleiste; auf dem Handy hinter «Anzeige» */
@@ -304,6 +330,8 @@ export type DataTableProps<T extends DataRow> = {
     /** Spalten, nach denen sich gruppieren lässt (Auswahl «Gruppieren» in der Werkzeugleiste) */
     groupKeys?: string[];
     defaultGroupBy?: string;
+    /** Fertige Gruppen von aussen, statt `groupKeys`: eigene Reihenfolge, eine Zeile darf in mehreren Gruppen stehen */
+    groups?: DataTableGroup[];
     /** Gruppen sind anfangs eingeklappt */
     groupsCollapsed?: boolean;
     /** Spaltenbreite einstellen: am Kopf ziehen, Pfeiltasten, Doppelklick passt an den Inhalt an */
@@ -328,7 +356,7 @@ export type DataTableProps<T extends DataRow> = {
     onRetry?: () => void;
     /**
      * Seite für Seite vom Server: `rows` ist nur die sichtbare Seite, Suche, Filter und Sortierung laufen auf dem Server.
-     * Ohne Gruppen und Export, weil beides alle Zeilen braucht.
+     * Ohne Gruppen (auch ohne `groups`) und Export, weil beides alle Zeilen braucht.
      */
     server?: DataTableServer;
     className?: string;
@@ -345,6 +373,12 @@ export function DataTable<T extends DataRow>({
     onSelectedChange,
     exportName = 'tabelle',
     exportable: exportableProp = true,
+    searchable = true,
+    search: searchProp,
+    onSearchChange,
+    filterable = true,
+    columnPicker = true,
+    onVisibleRowsChange,
     toolbarStart,
     toolbar,
     layout = 'table',
@@ -356,6 +390,7 @@ export function DataTable<T extends DataRow>({
     scroll = 'area',
     groupKeys: groupKeysProp = [],
     defaultGroupBy = '',
+    groups: groupsProp,
     groupsCollapsed = false,
     resizable = false,
     storageKey,
@@ -371,8 +406,14 @@ export function DataTable<T extends DataRow>({
     className,
 }: DataTableProps<T>) {
     const exportable = exportableProp && !server;
-    const groupKeys = server ? [] : groupKeysProp;
-    const [search, setSearch] = useState('');
+    const groups = server ? undefined : groupsProp;
+    const groupKeys = server || groups ? [] : groupKeysProp;
+    const [searchOwn, setSearchOwn] = useState('');
+    const search = searchProp ?? searchOwn;
+    const setSearch = (neu: string) => {
+        if (searchProp === undefined) setSearchOwn(neu);
+        if (neu !== search) onSearchChange?.(neu);
+    };
     const [filters, setFilters] = useState<Record<string, string>>({});
     const [sortOwn, setSortOwn] = useState<SortRule[]>(() => gemerktLesen(storageKey).sort.filter((x) => columns.some((c) => c.key === x.key)));
     const sort = sortProp ?? sortOwn;
@@ -482,8 +523,21 @@ export function DataTable<T extends DataRow>({
         </Alert>
     ) : null;
     const ersteLadung = loading && rows.length === 0;
-    const gruppenSpalte = server ? undefined : columns.find((c) => c.key === groupBy);
-    const gruppen = useMemo(() => (gruppenSpalte ? groupRows(gefiltert, gruppenSpalte, sort.find((x) => x.key === gruppenSpalte.key)?.dir) : null), [gefiltert, gruppenSpalte, sort]);
+    const gruppenSpalte = server || groups ? undefined : columns.find((c) => c.key === groupBy);
+    const gruppen = useMemo(
+        () => (groups ? assignGroups(gefiltert, groups) : gruppenSpalte ? groupRows(gefiltert, gruppenSpalte, sort.find((x) => x.key === gruppenSpalte.key)?.dir) : null),
+        [gefiltert, groups, gruppenSpalte, sort],
+    );
+    // Nur melden, wenn sich Zeilen oder Reihenfolge ändern, sonst dreht sich ein Modul im Kreis, das den Wert speichert
+    const gemeldet = useRef<T[] | null>(null);
+    useEffect(() => {
+        if (!onVisibleRowsChange) return;
+        const neu = gruppen ? [...new Set(gruppen.flatMap((g) => g.rows))] : gefiltert;
+        const alt = gemeldet.current;
+        if (alt && alt.length === neu.length && alt.every((x, i) => x === neu[i])) return;
+        gemeldet.current = neu;
+        onVisibleRowsChange(neu);
+    });
     // Sichtbare Zeilen in der Reihenfolge der Anzeige, ohne zugeklappte Gruppen
     const shown = useMemo(() => (gruppen ? gruppen.flatMap((g) => (istZu(g.key) ? [] : g.rows)) : gefiltert), [gruppen, gefiltert, umgeklappt, groupsCollapsed]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -1022,9 +1076,9 @@ export function DataTable<T extends DataRow>({
                                 }
                             }}
                             onKeyDown={editable && !isEditing ? (e) => onCellKey(e, r, c) : undefined}
-                            className={cn('h-9 px-2 whitespace-nowrap', col.type === 'number' && 'text-right tabular-nums', editable && 'select-none focus:outline-2 focus:-outline-offset-2 focus:outline-ring', isEditing && 'p-0', fest.className, imBereich(r, c) ? AUSGEWAEHLT : col.pin && (isSel ? AUSGEWAEHLT : 'bg-background'))}
+                            className={cn('h-9 px-2', col.wrap ? 'min-w-40 py-1.5 wrap-anywhere whitespace-normal' : 'whitespace-nowrap', col.type === 'number' && 'text-right tabular-nums', editable && 'select-none focus:outline-2 focus:-outline-offset-2 focus:outline-ring', isEditing && 'p-0', fest.className, imBereich(r, c) ? AUSGEWAEHLT : col.pin && (isSel ? AUSGEWAEHLT : 'bg-background'))}
                             style={fest.style}
-                            title={!col.cell && eigeneBreite(col) > 0 ? cellText(v, col.type) || undefined : undefined}
+                            title={!col.cell && !col.wrap && eigeneBreite(col) > 0 ? cellText(v, col.type) || undefined : undefined}
                         >
                             {isEditing ? (
                                 col.type === 'select' ? (
@@ -1280,7 +1334,7 @@ export function DataTable<T extends DataRow>({
         </div>
     );
 
-    const suche = (
+    const suche = searchable && (
         <label className={cn('relative flex-1', handy ? 'min-w-0' : 'min-w-40 max-w-xs')}>
             <span className="sr-only">In der Tabelle suchen</span>
             <SearchSymbol className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -1441,7 +1495,7 @@ export function DataTable<T extends DataRow>({
                 </span>,
             )}
             {handy && groupKeys.length > 0 && beschriftet('Gruppieren', gruppenWahl)}
-            <fieldset className="grid gap-3">
+            {filterable && <fieldset className="grid gap-3">
                 <legend className="mb-1 text-sm font-medium">Filter</legend>
                 {cols
                     .filter((c) => !c.action)
@@ -1456,9 +1510,9 @@ export function DataTable<T extends DataRow>({
                 <Button variant="ghost" size="sm" className="w-fit" disabled={aktiveFilter === 0} onClick={() => setFilters({})}>
                     Filter leeren
                 </Button>
-            </fieldset>
+            </fieldset>}
             {handy && bedingungen}
-            {handy && spaltenWahl}
+            {handy && columnPicker && spaltenWahl}
             {handy && (exportable || editable || toolbar !== undefined) && (
                 <div className="flex flex-wrap items-center gap-2">
                     {exportKnopf}
@@ -1547,7 +1601,7 @@ export function DataTable<T extends DataRow>({
                         </span>
                     )}
                     {anzeigeKnopf}
-                    <Popover
+                    {columnPicker && <Popover
                         label="Spalten"
                         align="end"
                         trigger={
@@ -1557,7 +1611,7 @@ export function DataTable<T extends DataRow>({
                         }
                     >
                         {spaltenWahl}
-                    </Popover>
+                    </Popover>}
                     {exportKnopf}
                     {rueckgaengigKnopf}
                     {wiederholenKnopf}
@@ -1591,7 +1645,7 @@ export function DataTable<T extends DataRow>({
                         setMenueZiel(ziel);
                     }}
                 >
-                <table ref={tableRef} aria-busy={loading || undefined} role={editable ? 'grid' : undefined} aria-multiselectable={editable || undefined} onCopy={kopieren} onPaste={eingefuegt} aria-rowcount={(server?.total ?? rows.length) + (handy ? 1 : 2)} className={cn('border-collapse text-sm', festeBreiten ? 'w-max' : 'w-full')}>
+                <table ref={tableRef} aria-busy={loading || undefined} role={editable ? 'grid' : undefined} aria-multiselectable={editable || undefined} onCopy={kopieren} onPaste={eingefuegt} aria-rowcount={(server?.total ?? Math.max(rows.length, shown.length)) + (handy || !filterable ? 1 : 2)} className={cn('border-collapse text-sm', festeBreiten ? 'w-max' : 'w-full')}>
                     <caption className="sr-only">
                         {caption}
                         {editable && '. Zelle mit Pfeiltasten wählen, mit Umschalt einen Bereich; Enter bearbeitet, Esc bricht ab.'}
@@ -1684,7 +1738,7 @@ export function DataTable<T extends DataRow>({
                                 );
                             })}
                         </tr>
-                        {!handy && (
+                        {!handy && filterable && (
                             <tr>
                                 {selectable && <td className={linksFest ? 'sticky left-0 bg-background' : undefined} />}
                                 {cols.map((c, i) => (

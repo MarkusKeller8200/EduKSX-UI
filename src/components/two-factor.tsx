@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { cn } from '../lib/cn';
-import { useCopy, type CopyState } from '../lib/copy';
+import { COPY_FAILED, useCopy, type CopyState } from '../lib/copy';
 import { Alert } from './alert';
 import { OrDivider, runCheck, runPasskey, usePasskeySupport } from './auth';
 import { Button, buttonClasses } from './button';
@@ -19,7 +19,7 @@ import { CheckSymbol, CopySymbol, ExternalLinkSymbol, KeySymbol } from './symbol
 function CopyStatus({ state }: { state: CopyState }) {
     return (
         <p role="status" className={cn('text-sm', state === 'failed' ? 'text-destructive' : 'sr-only')}>
-            {state === 'copied' ? 'In die Zwischenablage kopiert' : state === 'failed' ? 'Kopieren ist nicht möglich. Der Text ist markiert: mit Strg+C oder Cmd+C kopieren.' : ''}
+            {state === 'copied' ? 'In die Zwischenablage kopiert' : state === 'failed' ? COPY_FAILED : ''}
         </p>
     );
 }
