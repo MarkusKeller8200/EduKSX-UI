@@ -7,6 +7,7 @@
 #
 # Vertrag für Werkzeuge, die alle Module gleich bedienen (GitHub-Blueprint, docs/GITHUB-ABLAUF.md §6 «Lokal in Docker»):
 #   - keine Rückfrage, keine Tests und Prüfungen, nichts von GitHub holen
+#   - Freigaben, Wünsche und Bemerkungen kommen aus dem ausgecheckten Stand (site/src/stand.json), ohne Datenbank (#406)
 #   - schlägt das Bauen fehl, läuft der bisherige Container weiter; die Daten im Volume «eduksx-ui-daten» bleiben immer
 #   - Rückgabewert 0 nur, wenn der Container gesund läuft (bei --nur-bauen: wenn das Image gebaut ist)
 #   - letzte Zeile bei Erfolg: «Bereit: <Adresse> (Stand <Commit>)» bzw. «Gebaut: Stand <Commit>»

@@ -5,6 +5,14 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Lokaler Docker ohne Datenbank (#406)
+
+- Auftrag vom 26.12.2026: Der lokale Docker zeigt Freigaben, Wünsche und Bemerkungen bei jeder Aktualisierung aus
+  `site/src/stand.json`, nur zum Ansehen (`GUI_PROTOTYP_NUR_LESEN=ja`, KONZEPT-BAUSTEINE §6.6). Der DEV-Server behält seine
+  Datenbank und ist der einzige Ort zum Freigeben. Status: Im Test.
+- `start.ps1` (ohne Docker) führt weiterhin eine eigene Datenbank; ob es gleich behandelt wird, entscheidet die
+  Projektverantwortung. Status: Offen.
+
 ## Nachtrag 26.12.2026 – Restliche Punkte (#359, #385, #398, #400)
 
 - Auftrag vom 26.12.2026: alles Offene in EduKSX-UI erledigen, Punkte anderer Repositorys nur als Issue festhalten (PR #402).

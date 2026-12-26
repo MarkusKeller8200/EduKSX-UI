@@ -2,13 +2,13 @@
 // @ts-expect-error – ohne @types/node
 import { Buffer } from "node:buffer";
 // @ts-expect-error – ohne @types/node (wie die .mjs-Importe)
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 // @ts-expect-error – ohne @types/node
 import { tmpdir } from 'node:os';
 // @ts-expect-error – ohne @types/node
 import { join } from 'node:path';
 // @ts-expect-error – .mjs ohne Typen
-import { ablageOeffnen, artPruefen, ausgangslage, mehrereFreigeben, standName, statusWechseln, ueberarbeitungAbhaken, versionAnlegen, wunschErfassen } from '../gui-tester/lib/prototypen.mjs';
+import { ablageOeffnen, artPruefen, ausgangslage, mehrereFreigeben, nurLesen, standLesen, standName, statusWechseln, ueberarbeitungAbhaken, versionAnlegen, wunschErfassen } from '../gui-tester/lib/prototypen.mjs';
 import START from '../site/src/stand.json';
 
 type Rec = {
@@ -83,6 +83,24 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
         } finally {
             rmSync(ordner, { recursive: true, force: true });
         }
+    });
+
+    it('Nur Lesen (#406): Stand immer aus stand.json, ohne Datenbank', () => {
+        const ordner = mkdtempSync(join(tmpdir(), 'proto-'));
+        const start = join(ordner, 'stand.json');
+        try {
+            writeFileSync(start, JSON.stringify({ button: ausgangslage(), '../x': ausgangslage() }));
+            expect(Object.keys(standLesen(start).alle())).toEqual(['button']);
+            const neu = wunschErfassen(ausgangslage(), { ...P, text: 'neu', id: 'w1' });
+            writeFileSync(start, JSON.stringify({ button: neu }));
+            expect(standLesen(start).alle()).toEqual({ button: neu });
+            expect(standLesen(start)).not.toHaveProperty('speichern');
+            expect(readdirSync(ordner)).toEqual(['stand.json']);
+        } finally {
+            rmSync(ordner, { recursive: true, force: true });
+        }
+        expect(nurLesen({ GUI_PROTOTYP_NUR_LESEN: 'ja' })).toBe(true);
+        expect(nurLesen({})).toBe(false);
     });
 
     it('Sammelfreigabe (#351): beide Schritte im Verlauf, ein Fehler hält die anderen nicht auf', async () => {

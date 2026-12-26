@@ -49,7 +49,12 @@ unberührt, nicht gepushte Änderungen sind nicht dabei (dafür `.\start.ps1`). 
 (fehlt er, wird er ausgecheckt) und ruft danach `docker-lokal.ps1 -LokaleModule` auf. Bei nicht eingecheckten Änderungen
 oder eigenen Commits auf `main` bricht es ab, ohne etwas zu ändern. `-OhneLokaleModule` lässt den Container für sich.
 
-Prototypen und Berichte liegen im Volume `eduksx-ui-daten` und bleiben bei der Aktualisierung erhalten; sie sind getrennt
+**Freigaben nur zum Ansehen (#406):** Freigaben, Wünsche und Bemerkungen kommen bei jeder Aktualisierung aus
+`site/src/stand.json` des geholten Stands, ohne eigene Datenbank (`GUI_PROTOTYP_NUR_LESEN=ja`). Freigegeben wird auf dem
+DEV-Server; lokal erscheint es, sobald der Pull Request mit dem Stand gemergt und der Container aktualisiert ist. Eine
+ältere Datei `prototypen.sqlite` im Volume wird nicht mehr gelesen und nicht gelöscht.
+
+Berichte des GUI-Testers liegen im Volume `eduksx-ui-daten` und bleiben bei der Aktualisierung erhalten; sie sind getrennt
 von den Daten von `start.ps1`. Der Container startet mit Docker Desktop wieder, bis `docker stop eduksx-ui`.
 Ganz entfernen: `docker rm -f eduksx-ui`, mit Daten zusätzlich `docker volume rm eduksx-ui-daten`.
 
@@ -75,7 +80,8 @@ nächsten Aufruf von `docker-lokal.ps1` ohne `-LokaleModule`, wirkt nur in der U
 
 Der Server speichert Versionen, Status, Wünsche und Überarbeitungen der Bausteine in SQLite (`node:sqlite`, daher
 **Node 22.13 oder neuer**). Datei: `GUI_PROTOTYP_DB` (Vorgabe `gui-tester/daten/prototypen.sqlite`, nicht im Repo;
-im Docker-Abbild `/data/prototypen.sqlite`). Ein leerer Speicher übernimmt `site/src/stand.json`. Person im Verlauf:
+im Docker-Abbild `/data/prototypen.sqlite`). Ein leerer Speicher übernimmt `site/src/stand.json`. Mit
+`GUI_PROTOTYP_NUR_LESEN=ja` (lokaler Docker, #406) gibt es keine Datenbank, nur den Stand aus dieser Datei. Person im Verlauf:
 `GUI_PROTOTYP_PERSON` (Vorgabe «Markus Keller»). Schreiben nur per JSON von derselben Herkunft. Regeln:
 `docs/KONZEPT-BAUSTEINE.md` §6.
 

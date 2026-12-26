@@ -27,6 +27,8 @@ services:
       GUI_TESTER_PORT: ${EDUKSX_UI_PORT:-4180}
       GUI_TESTER_LOKALE_MODULE: ${EDUKSX_UI_LOKALE_MODULE:-nein}
       EDUKSX_UI_BRANCH: ${EDUKSX_UI_BRANCH:-main}
+      # Freigaben und Wünsche aus site/src/stand.json, nur zum Ansehen und ohne Datenbank (#406); freigegeben wird auf DEV
+      GUI_PROTOTYP_NUR_LESEN: ja
     volumes:
       - daten:/data
     healthcheck:
@@ -41,7 +43,7 @@ services:
       start_period: 60s
       start_interval: 1s
 
-# Prototypen und Berichte: Das Volume stammt aus der Zeit vor Compose (#269). «external», damit Compose es nie entfernt.
+# Berichte des GUI-Testers: Das Volume stammt aus der Zeit vor Compose (#269). «external», damit Compose es nie entfernt.
 volumes:
   daten:
     external: true
