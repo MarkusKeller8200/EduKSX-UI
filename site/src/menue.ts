@@ -35,7 +35,7 @@ export const MENUE: MenueGruppe[] = [
         unter: [
             { titel: 'Kopf und Fuss', seiten: ['app-header', 'app-footer', 'module-switcher', 'neue-version'] },
             { titel: 'Einstellungen', seiten: ['farbschema', 'ansicht', 'erscheinungsbild', 'stil'] },
-            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung'] },
+            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung', 'zweiter-faktor'] },
         ],
     },
     {
@@ -53,7 +53,7 @@ export const MENUE: MenueGruppe[] = [
         text: 'Wie Angaben erfasst, gewählt und Dateien übergeben werden.',
         unter: [
             { titel: 'Knöpfe', seiten: ['button', 'knopfgruppe', 'loeschen'] },
-            { titel: 'Felder', seiten: ['formularfelder', 'eingabegruppe', 'dropdown', 'optionsfelder', 'schalter', 'schieberegler'] },
+            { titel: 'Felder', seiten: ['formularfelder', 'eingabegruppe', 'einmalcode', 'dropdown', 'optionsfelder', 'schalter', 'schieberegler'] },
             { titel: 'Auswahl', seiten: ['auswahl-suche', 'mehrfachauswahl', 'datumsauswahl'] },
             { titel: 'Weitere', seiten: ['datei-hochladen', 'drag-drop', 'fragebogen'] },
         ],

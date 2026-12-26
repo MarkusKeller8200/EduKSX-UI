@@ -261,6 +261,7 @@
   "LineSeries": "typ",
   "LoginForm": "wert",
   "LoginFormProps": "typ",
+  "LoginProvider": "typ",
   "LoginValues": "typ",
   "MAIL_ENCRYPTION_LABELS": "wert",
   "MAIL_PROVIDER_LABELS": "wert",

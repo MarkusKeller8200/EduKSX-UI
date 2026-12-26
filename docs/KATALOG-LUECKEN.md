@@ -42,7 +42,7 @@ Seitenmuster (#146–#149) · **0.9.0** = Planner und KI (#150–#156) · **0.10
 | 9 Dashboards & Diagramme | Cockpit, ProgressRing, TrendLine (da); Diagramme (0.7.0) | weitere Diagrammarten (Heatmap, Sankey, Karte …) nur mit Bedarf und geprüfter Bibliothek | |
 | 10 Kalender & Planung | Zeitstrahl-Regeln (DS24); Kalenderansichten, Termine, Zeitstrahl/Ressourcen, Stundenplan (0.9.0) | Buchungskalender, Schichtplan, Gantt | EduKSX-Planner |
 | 11 Editoren | – | Rich-Text/Markdown-Editor, Code-Editor, Versionsverlauf, Kommentare, Whiteboard | |
-| 12 Dateien & Medien | Datei hochladen (0.7.0) | Dateivorschau/PDF-Ansicht (im Modul), Galerie, Karussell (INTRANET «Später»), Bildzuschnitt, QR-Code; gebaut 0.10.0: Ordnerbaum und Dateiliste `FolderTree`/`FileList` | Sign |
+| 12 Dateien & Medien | Datei hochladen (0.7.0) | Dateivorschau/PDF-Ansicht (im Modul), Galerie, Karussell (INTRANET «Später»), Bildzuschnitt; gebaut 0.17.0: QR-Code `QrCode` (#374); gebaut 0.10.0: Ordnerbaum und Dateiliste `FolderTree`/`FileList` | Sign |
 | 13 Prozesse & Workflows | Schrittanzeige, Fragebogen (0.7.0); Assistent (0.8.0) | Checkliste, Aktivitäts-/Audit-Log, Workflow- und Regel-Editor; gebaut 0.10.0: Freigabeweg `ApprovalFlow`, Prüfergebnis `CheckResults`, Eingang `TaskInbox`, Funktionendiagramm `ResponsibilityMatrix` | EduKSX-Flow, Staffing, Sign, Time |
 | 14 Benutzer & Berechtigungen | – (Anmeldung über EduKSX-Ident) | Benutzermenü, Profil, Zugriff verweigert, Sitzung abgelaufen, Rollen- und Rechtematrix, Teilen-Dialog, Einladen | EduKSX-Ident |
 | 15 Kommunikation | KI-Unterhaltung (0.9.0, gemeinsame Teile mit Chat) | Kommentar-Verlauf, Posteingang, Anwesenheit, Reaktionen, Kontaktkarte | |
