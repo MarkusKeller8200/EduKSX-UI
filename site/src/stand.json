@@ -74,6 +74,58 @@
     ],
     "wuensche": []
   },
+  "aktive-filter": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          },
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
+  "alphabet-leiste": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          },
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
   "anmeldung": {
     "versionen": [
       {
@@ -281,6 +333,32 @@
       }
     ],
     "wuensche": []
+  },
+  "auswahlleiste": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          },
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
   },
   "badges": {
     "versionen": [
@@ -497,6 +575,32 @@
       }
     ],
     "wuensche": []
+  },
+  "datensatz-reiter": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          },
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
   },
   "datumsauswahl": {
     "versionen": [
@@ -815,6 +919,32 @@
     ],
     "wuensche": []
   },
+  "export-menue": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          },
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
+  },
   "farbschema": {
     "versionen": [
       {
@@ -839,6 +969,32 @@
       }
     ],
     "wuensche": []
+  },
+  "fehlerseiten": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          },
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
   },
   "formularfelder": {
     "versionen": [
@@ -997,6 +1153,32 @@
       }
     ],
     "wuensche": []
+  },
+  "geschuetzter-wert": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          },
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
   },
   "geteilte-ansicht": {
     "versionen": [
@@ -1949,6 +2131,32 @@
       }
     ],
     "wuensche": []
+  },
+  "sprache": {
+    "versionen": [
+      {
+        "version": "stand-1",
+        "status": "freigegeben",
+        "aenderungen": "Ausgangslage: bestehender Baustein.",
+        "issues": [],
+        "verlauf": [
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "pruefung",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          },
+          {
+            "datum": "26.12.2026",
+            "person": "Markus Keller",
+            "status": "freigegeben",
+            "bemerkung": "Durch Markus am - 26.12.2026 freigegeben"
+          }
+        ]
+      }
+    ],
+    "wuensche": [],
+    "ueberarbeiten": []
   },
   "startseite": {
     "versionen": [
