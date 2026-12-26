@@ -1,24 +1,27 @@
 # EduKSX-UI – Projektstand
 
-> Stand 26.12.2026 (0.17.0 in Arbeit): Überarbeitung nur bei «Übernahme nötig», ein Punkt je Modul und Änderung, je Modul
-> gesammelt abhakbar (#420, KONZEPT-BAUSTEINE §6.4). Status: Im Test.
+> Stand 26.12.2026 (0.17.0): Version 0.17.0 «Tabelle, Anmeldung und Sprachen» vorbereitet, alle Issues geschlossen. Prüfungen mit
+> echten Geräten (#368, #398, #399) sind in 0.18.0. Status: In Arbeit.
 >
-> Stand 26.12.2026 (0.17.0 in Arbeit): 14 Punkte aus dem Registry-Cockpit (#413–#416): vier Fehler, Eintrag, Kennzahl, Avatar,
+> Stand 26.12.2026 (0.17.0): Überarbeitung nur bei «Übernahme nötig», ein Punkt je Modul und Änderung, je Modul
+> gesammelt abhakbar (#420, KONZEPT-BAUSTEINE §6.4). Status: Erledigt.
+>
+> Stand 26.12.2026 (0.17.0): 14 Punkte aus dem Registry-Cockpit (#413–#416): vier Fehler, Eintrag, Kennzahl, Avatar,
 > Diagramme und Menü oben erweitert (KONZEPT-BAUSTEINE §2.17b, §2.37–2.42). Status: Erledigt.
 >
-> Stand 26.12.2026 (0.17.0 in Arbeit): Lokaler Docker ohne Datenbank, Freigaben aus dem Repo nur zum Ansehen (#406).
+> Stand 26.12.2026 (0.17.0): Lokaler Docker ohne Datenbank, Freigaben aus dem Repo nur zum Ansehen (#406).
 > Status: Erledigt.
 >
-> Stand 26.12.2026 (0.17.0 in Arbeit): Bausteine auf Deutsch, Englisch und Züritüütsch (#400), Tabelle von aussen steuerbar (#359),
+> Stand 26.12.2026 (0.17.0): Bausteine auf Deutsch, Englisch und Züritüütsch (#400), Tabelle von aussen steuerbar (#359),
 > Kopieren und Einfügen in der Tabelle auch in Firefox (#398). Status: Erledigt.
 >
-> Stand 26.12.2026 (0.17.0 in Arbeit): Punkte aus dem externen UI-Review umgesetzt (#386–#388, #390–#396): neun neue Seiten
+> Stand 26.12.2026 (0.17.0): Punkte aus dem externen UI-Review umgesetzt (#386–#388, #390–#396): neun neue Seiten
 > auf der Testseite (KONZEPT-BAUSTEINE §2.82–2.88, KONZEPT-OBERFLAECHE §3.18–3.19), Campus nachgeschärft. Status: Erledigt.
 >
-> Stand 26.12.2026 (0.17.0 in Arbeit): Übersicht der Testseite als nummeriertes Inhaltsverzeichnis, deutsche Namen,
+> Stand 26.12.2026 (0.17.0): Übersicht der Testseite als nummeriertes Inhaltsverzeichnis, deutsche Namen,
 > «Freigaben & Status» als eigene Seite (#372). Status: Erledigt.
 >
-> Stand 25.12.2026 (0.17.0 in Arbeit): Ganze Liste einladen und mit einer neuen Liste vergleichen (#293, `Invitations`,
+> Stand 25.12.2026 (0.17.0): Ganze Liste einladen und mit einer neuen Liste vergleichen (#293, `Invitations`,
 > `MembershipComparison`), Bildvergleich auch für Fachbausteine und Seitenmuster (#349). Status: Erledigt.
 >
 > Stand 25.12.2026 (0.16.0): Alle 88 Bausteine und die 9 Seitenmuster geprüft und freigegeben (#295), Sammelfreigabe auf der

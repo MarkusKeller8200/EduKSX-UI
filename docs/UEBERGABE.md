@@ -5,11 +5,20 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Version 0.17.0 «Tabelle, Anmeldung und Sprachen»
+
+- Auftrag vom 26.12.2026: Release 0.17.0, restliche Issues in die nächste Version. Die Nummer bleibt (neue Funktionen, vor 1.0
+  auch mit «Übernahme nötig» eine Minor-Version), der Meilenstein hiess vorher «Einladungen per Liste». Status: Erledigt.
+- #368, #398 und #399 (`triage`) sind im Meilenstein «0.18.0 – Prüfung mit echten Geräten». Status: Offen.
+- Version-PR gemergt nur nach Freigabe, danach legt `release.yml` Tag und Release an. Status: In Arbeit.
+- Paket auf npm freigeben («Staged Packages», Projektverantwortliche:r). Status: Offen.
+- Danach Übernahme in die Module, siehe «Übernahme nach dem Release 0.17.0» in den Abschnitten unten. Status: Offen.
+
 ## Nachtrag 26.12.2026 – Überarbeitung nur bei «Übernahme nötig» (#420)
 
 - Auftrag vom 26.12.2026 (Kachel «Nur bei Übernahme nötig»): Ein Punkt entsteht nur noch bei einem veröffentlichten
-  CHANGELOG-Eintrag mit «Übernahme nötig», je Modul und Änderung (KONZEPT-BAUSTEINE §6.4). Status: Im Test.
-- Beim ersten Start entfernt der DEV-Server die 461 alten Punkte aus seiner Datenbank. Status: Im Test.
+  CHANGELOG-Eintrag mit «Übernahme nötig», je Modul und Änderung (KONZEPT-BAUSTEINE §6.4). Status: Erledigt.
+- Beim ersten Start entfernt der DEV-Server die 461 alten Punkte aus seiner Datenbank. Status: Erledigt.
 - Nach dem Merge den Workflow «Verwendet in» einmal starten: Er trägt die Paketversion von Registry in
   `site/src/modul-stand.json` ein und aktualisiert Glossary. Status: Offen.
 
@@ -77,7 +86,7 @@ nachführen.
 - Nicht geprüft: Screenreader, Einfügen aus einem echten Excel unter Windows, Safari (#398,
   `triage`). Status: Offen. Firefox am 26.12.2026 geprüft. Status: Erledigt.
 - Wünsche auf dem Server des INTRANET am 26.12.2026 durchgesehen: keine offen. Status: Erledigt.
-- Ausbau im INTRANET als Issue 251 im dortigen Repository. Status: In Arbeit.
+- Ausbau im INTRANET als Issue 251 im dortigen Repository. Status: Erledigt.
 
 ## Nachtrag 26.12.2026 – Übersicht als Inhaltsverzeichnis (#372)
 
@@ -141,7 +150,7 @@ nachführen.
 - Auftrag vom 25.12.2026: Vorschau direkt neben den Modulnamen, für Entwickler auch in den Modulen, «Mobil» entfällt.
   `DevicePreview`, `AppHeader` mit `brandActions`, `ViewWidthToggle` mit drei Stufen. Status: Erledigt.
 - PR #366, 16 Referenzbilder neu (Ansicht, Arbeitsfläche, Suche, Gerätevorschau). PR #364 (Seitenleiste) ist
-  eingearbeitet. Status: In Arbeit.
+  eingearbeitet. Status: Erledigt.
 - Übernahme nach dem Release 0.17.0 (alle `triage`): EduKSX-Glossary#922, EduKSX-Registry#550; DS15 nachführen:
   EduKSX-Architektur#458. Status: Offen.
 - Nicht geprüft: Einbau in einem Modul, Screenreader. Status: Offen.

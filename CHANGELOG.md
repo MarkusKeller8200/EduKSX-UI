@@ -9,6 +9,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.17.0] – 2026-12-26
+
+**In Kürze:** Tabellen lassen sich jetzt bearbeiten wie in Excel und laden grosse Listen vom Server. Für die Anmeldung gibt es
+Passkey, Einmalcode und zweiten Faktor. Alle Bausteine sprechen neu auch Englisch und Züritüütsch. Dazu kommen viele neue
+Bausteine, zum Beispiel aktive Filter, Datensatz-Reiter und Fehlerseiten, sowie eine ruhigere Seitenleiste. Oben links steht
+das Icon des Moduls. In einigen Modulen ist beim Umstieg etwas anzupassen, das steht bei «Übernahme nötig».
+
 ### Hinzugefügt
 
 - **Ganze Liste einladen (#293, KONZEPT-BAUSTEINE §2.76):** `Invitations` liest eine CSV- oder Textdatei im Browser, zeigt
@@ -46,7 +53,6 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `multi`. Nach Bedarf: `createRow`, `filterBuilder`, `reorderable`, `onViewsChange`, `rowMenu`. `EDX-UI:tabellen`
 - **Tabelle lädt vom Server (#389, KONZEPT-BAUSTEINE §2.4a):** `DataTable` zeigt «Lädt» (`loading`) und Fehler (`error`,
   `onRetry`) und holt grosse Listen Seite für Seite (`server`). `EDX-UI:tabellen`
-
 - **Anmeldung für alle Module (#374, KONZEPT-BAUSTEINE §2.47):** `LoginForm` kennt neu Passkey (`onPasskey`), eingeschaltete
   Anbieter (`providers`: Ident, Microsoft, Google, Edulog, weitere), `identifier` (Benutzername, E-Mail oder beides),
   «Passwort vergessen?» und «Konto erstellen». Ident, Microsoft und Google mit Logo; für Google muss die CSP des
@@ -56,7 +62,6 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   Vorschlag aus dem Passwort-Tresor. `EDX-UI:einmalcode`
 - **Zweiten Faktor einrichten (#374, §2.81):** `TwoFactorSetup` mit QR-Code, Schlüssel zum Kopieren, Link in den
   Passwort-Tresor und Passkey, dazu `RecoveryCodes` und `QrCode`, alle in `@eduksx/ui/experimental`. `EDX-UI:zweiter-faktor`
-
 - **Aktive Filter, Leiste für die Auswahl, Export-Menü (#390, KONZEPT-BAUSTEINE §2.82–2.84):** `FilterChips`, `SelectionBar` und
   `ExportMenu` in `@eduksx/ui/experimental`. `EDX-UI:aktive-filter` `EDX-UI:auswahlleiste` `EDX-UI:export-menue`
 - **Datensatz-Reiter (#391, §2.85):** `RecordTabs` hält bis zu acht Datensätze offen, mit Anheften und «Zuletzt geöffnet»;
@@ -74,14 +79,12 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Zuordnen mit Regeln (#392, §2.34):** `AssignBoard` kennt Plätze (`capacity`, `overbook`), Sperren mit Grund (`locked`),
   Bestätigung durch den Server und `readOnly`. `EDX-UI:drag-drop`
 - **Kennzahl mit Ton und Ziel (#387, §2.38):** `Metric` kennt `tone` und `href`. `EDX-UI:karten`
-
 - **Bausteine auf Englisch und Züritüütsch (#400, KONZEPT-BAUSTEINE §2.89):** `setUiLanguage` in `@eduksx/ui/experimental` schaltet
   alle Bausteintexte um, auch Tooltips, Platzhalter und Texte für Screenreader. Kataloge in `@eduksx/ui/languages/en` und
   `@eduksx/ui/languages/gsw`; ohne Aufruf bleibt alles deutsch. `EDX-UI:sprache` `EDX-UI:allgemein`
 - **Tabelle von aussen steuern (#359, KONZEPT-BAUSTEINE §2.4a):** `DataTable` übernimmt Suche (`search`, `onSearchChange`) und Gruppen
   (`groups`) vom Modul, meldet die sichtbaren Zeilen (`onVisibleRowsChange`), blendet Suche, Filterzeile und Spaltenwahl aus
   (`searchable`, `filterable`, `columnPicker`) und bricht Text in der Zelle um (`wrap`). `EDX-UI:tabellen`
-
 - **Menü oben (#416, KONZEPT-BAUSTEINE §2.17b):** `NavMenu` kennt Symbole (`icons`), den aktiven Punkt als Fläche
   (`variant="flaeche"`) und «Mehr» für alles, was nicht in eine Zeile passt (`overflow="more"`). Regel: höchstens sechs Hauptpunkte
   und eine Unterebene, sonst Seitenleiste. `EDX-UI:menue`
