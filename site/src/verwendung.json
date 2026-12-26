@@ -53,11 +53,19 @@
   ],
   "app-footer": [
     {
+      "modul": "Glossary",
+      "seite": "resources/js/components/site-footer.tsx"
+    },
+    {
       "modul": "Registry",
       "seite": "resources/js/components/registry-footer.tsx"
     }
   ],
   "app-header": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/site-header.tsx"
+    },
     {
       "modul": "Registry",
       "seite": "resources/js/layouts/info-layout.tsx"
@@ -78,7 +86,91 @@
   "badges": [
     {
       "modul": "Glossary",
+      "seite": "resources/js/components/mail-log-panel.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/update-panel.tsx"
+    },
+    {
+      "modul": "Glossary",
       "seite": "resources/js/components/version-label.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/candidates.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/import-preview.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/master-sync.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/organization-show.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/organizations.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/proposals-bulk.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/role-requests.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/roles.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/service-accesses.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/service-account-show.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/service-accounts.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/sync.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/system.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/term-compare.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/user-show.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/users.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/organization/show.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/term.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/versions.tsx"
     },
     {
       "modul": "Registry",
@@ -87,6 +179,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/components/parent-info-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-checklist.tsx"
     },
     {
       "modul": "Registry",
@@ -111,6 +207,14 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/einstellungen/umgebung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/mail/dokument.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/mail/dokumente.tsx"
     },
     {
       "modul": "Registry",
@@ -178,6 +282,22 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/ablauf.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/dashboard.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/statistik.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/terminplan.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/code.tsx"
     },
     {
@@ -207,6 +327,14 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/abschluss.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/briefe.tsx"
     },
     {
       "modul": "Registry",
@@ -325,19 +453,13 @@
       "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx"
     }
   ],
+  "banner": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/announcement-banner.tsx"
+    }
+  ],
   "brand-wordmark": [
-    {
-      "modul": "Glossary",
-      "seite": "resources/js/components/mobile-menu.tsx"
-    },
-    {
-      "modul": "Glossary",
-      "seite": "resources/js/components/site-footer.tsx"
-    },
-    {
-      "modul": "Glossary",
-      "seite": "resources/js/components/site-header.tsx"
-    },
     {
       "modul": "Registry",
       "seite": "resources/js/layouts/auth-layout.tsx"
@@ -352,6 +474,34 @@
     }
   ],
   "button": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/erscheinungsbild.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/site-search.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/ui/button.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-deletion-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-disclosure-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-reopening-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/agreement-actions.tsx"
+    },
     {
       "modul": "Registry",
       "seite": "resources/js/components/board-hearing.tsx"
@@ -370,7 +520,15 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/deletion-request-table.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/demo-tour.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/direct-primary-account.tsx"
     },
     {
       "modul": "Registry",
@@ -378,7 +536,19 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/mail-routes.tsx"
+      "seite": "resources/js/components/form-actions.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/ident-link-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/ident-replacement.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/initial-password-field.tsx"
     },
     {
       "modul": "Registry",
@@ -386,7 +556,19 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/month-calendar.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-classes.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/municipality-deliveries.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-people.tsx"
     },
     {
       "modul": "Registry",
@@ -398,10 +580,6 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/parent-info-section.tsx"
-    },
-    {
-      "modul": "Registry",
       "seite": "resources/js/components/parent-wishes.tsx"
     },
     {
@@ -410,15 +588,31 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/planning-checklist.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/role-request-table.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/second-talk-appointment.tsx"
+      "seite": "resources/js/components/round-form.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/second-talk-request.tsx"
+      "seite": "resources/js/components/row-actions.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/save-button.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-print.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/school-logo-field.tsx"
     },
     {
       "modul": "Registry",
@@ -431,6 +625,14 @@
     {
       "modul": "Registry",
       "seite": "resources/js/components/step-nav.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/step-up-dialog.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/template-tools.tsx"
     },
     {
       "modul": "Registry",
@@ -450,6 +652,14 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/auskunft.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/ident-zuordnung.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/admin/benutzer/index.tsx"
     },
     {
@@ -462,15 +672,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/admin/einstellungen/index.tsx"
-    },
-    {
-      "modul": "Registry",
       "seite": "resources/js/pages/admin/einstellungen/system.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/admin/mail/verbindungen.tsx"
+      "seite": "resources/js/pages/admin/mail/dokument.tsx"
     },
     {
       "modul": "Registry",
@@ -479,6 +685,18 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/mail/vorlagen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/ident-abgemeldet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/ident-noetig.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/konto-bestaetigen.tsx"
     },
     {
       "modul": "Registry",
@@ -530,7 +748,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/eltern/rueckmeldung.tsx"
+      "seite": "resources/js/pages/eltern/einmalcode.tsx"
     },
     {
       "modul": "Registry",
@@ -551,6 +769,14 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/info/schritte.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/konto/ident.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/notfall.tsx"
     },
     {
       "modul": "Registry",
@@ -603,6 +829,14 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/abschluss.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/briefe.tsx"
     },
     {
       "modul": "Registry",
@@ -694,10 +928,6 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/schulen/importprofil.tsx"
-    },
-    {
-      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/schulen/index.tsx"
     },
     {
@@ -749,6 +979,30 @@
   ],
   "dialog": [
     {
+      "modul": "Glossary",
+      "seite": "resources/js/components/confirm-dialog.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/glossary-pdf-dialog.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/tags.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-deletion-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-reopening-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/agreement-actions.tsx"
+    },
+    {
       "modul": "Registry",
       "seite": "resources/js/components/board-hearing.tsx"
     },
@@ -762,7 +1016,31 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/deletion-request-table.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/direct-primary-account.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/ident-link-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/ident-replacement.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-classes.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/municipality-deliveries.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-people.tsx"
     },
     {
       "modul": "Registry",
@@ -782,7 +1060,15 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/planning-checklist.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/slot-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/step-up-dialog.tsx"
     },
     {
       "modul": "Registry",
@@ -803,6 +1089,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/eltern/termin.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/konto/ident.tsx"
     },
     {
       "modul": "Registry",
@@ -917,6 +1207,24 @@
       "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx"
     }
   ],
+  "druck": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/auskunft.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/gespraeche.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/sek-klassen/liste.tsx"
+    }
+  ],
   "eduksx-icon": [
     {
       "modul": "Glossary",
@@ -939,6 +1247,10 @@
   ],
   "erscheinungsbild": [
     {
+      "modul": "Glossary",
+      "seite": "resources/js/components/erscheinungsbild.tsx"
+    },
+    {
       "modul": "Registry",
       "seite": "resources/js/components/header-tools.tsx"
     }
@@ -958,6 +1270,26 @@
     }
   ],
   "formularfelder": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/ui/checkbox.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/ui/native-select.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/ui/textarea.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-deletion-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-disclosure-section.tsx"
+    },
     {
       "modul": "Registry",
       "seite": "resources/js/components/board-hearing.tsx"
@@ -984,7 +1316,23 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/direct-primary-account.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/escola-login.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/ident-replacement.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/initial-password-field.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/mail-placeholders.tsx"
     },
     {
       "modul": "Registry",
@@ -992,11 +1340,23 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/municipality-classes.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/municipality-deliveries.tsx"
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/municipality-people.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/onsite-signature.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/overview-layout.tsx"
     },
     {
       "modul": "Registry",
@@ -1012,7 +1372,15 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/planning-checklist.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/round-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/school-logo-field.tsx"
     },
     {
       "modul": "Registry",
@@ -1036,7 +1404,15 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/step-up-dialog.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/test-mode-bar.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/ident-zuordnung.tsx"
     },
     {
       "modul": "Registry",
@@ -1060,6 +1436,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/admin/mail/dokument.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/admin/mail/verbindungen.tsx"
     },
     {
@@ -1073,6 +1453,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/statistik.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/konto-bestaetigen.tsx"
     },
     {
       "modul": "Registry",
@@ -1105,6 +1489,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/eltern/code.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/eltern/einmalcode.tsx"
     },
     {
       "modul": "Registry",
@@ -1253,6 +1641,94 @@
   ],
   "hinweisbox": [
     {
+      "modul": "Glossary",
+      "seite": "resources/js/components/core-rights-notice.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/ident-notice.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/layouts/admin-layout.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/layouts/public-layout.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/account/two-factor.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/dashboard.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/import-preview.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/merge.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/organization-show.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/proposals-bulk.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/service-account-show.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/term-form.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/term-show.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/user-show.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/auth/forgot-password.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/auth/login.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/auth/register.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/auth/second-factor-done.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/privacy.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-deletion-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-reopening-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/agreement-actions.tsx"
+    },
+    {
       "modul": "Registry",
       "seite": "resources/js/components/board-hearing.tsx"
     },
@@ -1270,7 +1746,19 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/direct-primary-account.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/escola-login.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/ident-link-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/ident-replacement.tsx"
     },
     {
       "modul": "Registry",
@@ -1283,6 +1771,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/components/mail-step-up.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-classes.tsx"
     },
     {
       "modul": "Registry",
@@ -1306,6 +1798,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/planning-checklist.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/second-talk-appointment.tsx"
     },
     {
@@ -1315,6 +1811,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/components/slot-calendar.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/step-up-dialog.tsx"
     },
     {
       "modul": "Registry",
@@ -1338,6 +1838,14 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/auskunft.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/ident-zuordnung.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/admin/benutzer/index.tsx"
     },
     {
@@ -1351,6 +1859,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/einstellungen/system.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/mail/dokument.tsx"
     },
     {
       "modul": "Registry",
@@ -1378,11 +1890,27 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/auth/ident-abgemeldet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/ident-noetig.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/login.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/auth/recovery-codes.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/auth/two-factor-setup.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/bestaetigt.tsx"
     },
     {
       "modul": "Registry",
@@ -1410,6 +1938,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/eltern/einmalcode.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/eltern/termin.tsx"
     },
     {
@@ -1427,6 +1959,18 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/info/verwaltung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/konto/ident.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/konto/rechte.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/notfall.tsx"
     },
     {
       "modul": "Registry",
@@ -1451,6 +1995,22 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/start.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/ablauf.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/dashboard.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/statistik.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/terminplan.tsx"
     },
     {
       "modul": "Registry",
@@ -1483,6 +2043,14 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/abschluss.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/briefe.tsx"
     },
     {
       "modul": "Registry",
@@ -1527,6 +2095,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
     },
     {
       "modul": "Registry",
@@ -1607,6 +2179,22 @@
   ],
   "karten": [
     {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/dashboard.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/duplicates.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/import.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/roles.tsx"
+    },
+    {
       "modul": "Registry",
       "seite": "resources/js/components/transition-timeline.tsx"
     },
@@ -1622,14 +2210,36 @@
   "kleinzahl": [
     {
       "modul": "Registry",
+      "seite": "resources/js/components/stat-bars.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/admin/statistik.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/dashboard.tsx"
+    }
+  ],
+  "meldungen": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/step-up-dialog.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/step-up.tsx"
     }
   ],
   "menue": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/export-menu.tsx"
+    },
     {
       "modul": "Registry",
       "seite": "resources/js/components/page-trail.tsx"
@@ -1639,7 +2249,31 @@
       "seite": "resources/js/layouts/sidebar-shell.tsx"
     }
   ],
+  "muster-formular": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/primar/kind.tsx"
+    }
+  ],
+  "neue-version": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/new-version.tsx"
+    }
+  ],
   "optionsfelder": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-deletion-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/account-reopening-section.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/index.tsx"
+    },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/eltern/rueckmeldung.tsx"
@@ -1650,13 +2284,29 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/show.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/schullaufbahn/auskunft.tsx"
+    }
+  ],
+  "popover": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/view-menu.tsx"
     }
   ],
   "schrittanzeige": [
     {
       "modul": "Registry",
       "seite": "resources/js/pages/info/schritte.tsx"
+    }
+  ],
+  "sitemap": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/sitemap.tsx"
     }
   ],
   "startseite": [
@@ -1671,6 +2321,14 @@
   ],
   "suche": [
     {
+      "modul": "Glossary",
+      "seite": "resources/js/components/erscheinungsbild.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/site-search.tsx"
+    },
+    {
       "modul": "Registry",
       "seite": "resources/js/components/header-tools.tsx"
     }
@@ -1682,11 +2340,27 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/deletion-request-table.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/import-runs.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/legal-basis.tsx"
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/municipality-classes.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/municipality-deliveries.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-people.tsx"
     },
     {
       "modul": "Registry",
@@ -1702,6 +2376,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/admin/benutzer/ident-zuordnung.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/admin/benutzer/index.tsx"
     },
     {
@@ -1711,6 +2389,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/einstellungen/umgebung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/mail/dokumente.tsx"
     },
     {
       "modul": "Registry",
@@ -1755,6 +2437,14 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/primar/start.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/statistik.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/terminplan.tsx"
     },
     {
       "modul": "Registry",
@@ -1878,7 +2568,41 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx"
+    }
+  ],
+  "tabellen": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/lists.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/organizations.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/proposals.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/service-accesses.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/service-accounts.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/source-check.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/users.tsx"
     }
   ],
   "text": [
@@ -1887,7 +2611,25 @@
       "seite": "resources/js/pages/start.tsx"
     }
   ],
+  "tooltip": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/icon-action.tsx"
+    }
+  ],
   "umschalter": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/glossary-pdf-dialog.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/components/view-menu.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/home.tsx"
+    },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/sitemap.tsx"
