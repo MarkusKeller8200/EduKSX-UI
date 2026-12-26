@@ -55,6 +55,7 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Testseite (#372):** Die Übersicht ist ein nummeriertes Inhaltsverzeichnis mit Sprungleiste und Erklärung je Bereich.
   Bausteine heissen deutsch, der Code-Name steht daneben, auch im Entwicklermodus. «Freigaben & Status» ist eine eigene
   Seite, Rollen und Rechte stehen unter Fachbausteine › Personen & Rechte. Kennungen bleiben. `EDX-UI:allgemein`
+- **Testseite (#378):** Jede Seite hat ein eigenes Icon, im Menü links und im Inhaltsverzeichnis. `EDX-UI:allgemein`
 - **Testseite (#375):** «Freigaben & Status» ist nach Bereich gruppiert, trägt die Nummern des Inhaltsverzeichnisses und lässt
   sich sortieren, filtern und durchsuchen (`DataTable`). `EDX-UI:allgemein`
 - **Testseite (#362):** Die lange Menüliste ist durch die Seitenleiste «Schlicht» ersetzt. `EDX-UI:allgemein`

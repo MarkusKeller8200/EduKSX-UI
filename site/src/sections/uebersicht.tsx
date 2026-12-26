@@ -3,6 +3,7 @@ import { buttonClasses } from '../../../src/components/button';
 import { berichtUrl, useLokal } from '../lokal';
 import { alleSeiten, MENUE, type MenueGruppe } from '../menue';
 import type { Entry } from '../registry';
+import { SEITEN_ICONS } from '../seiten-icons';
 import { SeitenStatus } from '../seiten-status';
 import { Block, Code, docUrl } from '../ui';
 
@@ -125,13 +126,15 @@ function Bereich({ gruppe, nummer }: { gruppe: MenueGruppe; nummer: number }) {
 }
 
 function SeitenKarte({ entry, nummer }: { entry: Entry; nummer: string }) {
+    const Icon = SEITEN_ICONS[entry.id];
     return (
         <li className="space-y-1 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground">
             <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-baseline gap-2">
                     <span className="text-sm text-muted-foreground tabular-nums">{nummer}</span>
+                    {Icon && <Icon className="size-4 shrink-0 self-start translate-y-1 text-muted-foreground" aria-hidden="true" />}
                     <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-                        <a href={`#/${entry.id}`} className="font-semibold text-link underline-offset-2 hover:underline">
+                        <a href={`#/${entry.id}`} className="min-w-0 font-semibold break-words hyphens-auto text-link underline-offset-2 hover:underline">
                             {entry.title}
                         </a>
                         {entry.code && <code className="font-mono text-xs break-all text-muted-foreground">{entry.code}</code>}

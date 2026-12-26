@@ -12,6 +12,8 @@ nachführen.
   PR #373 gemergt. Status: Im Test.
 - #375 (Auftrag vom 26.12.2026): «Freigaben & Status» gruppiert, nummeriert und sortierbar mit `DataTable`. Status: Im Test
   nach dem Merge.
+- #378 (Kachel vom 26.12.2026): Icon je Seite im Menü und im Inhaltsverzeichnis (`site/src/seiten-icons.ts`). Status: Im
+  Test nach dem Merge.
 - Nicht geprüft: Screenreader. Status: Offen.
 
 ## Nachtrag 26.12.2026 – Einheitlicher Einstieg für lokales Docker (#367)
@@ -61,7 +63,8 @@ nachführen.
 ## Nachtrag 25.12.2026 – Modul-Icon links oben (#361)
 
 - Auftrag vom 25.12.2026: Jedes Modul zeigt links oben sein Icon in der gewählten Fassung. `AppHeader` und
-  `SideNavHeader` (`module`) angepasst. PR #363, 24 Referenzbilder neu (6 Seiten). Status: Im Test nach dem Merge.
+  `SideNavHeader` (`module`) angepasst. PR #363, 24 Referenzbilder neu (6 Seiten), #361 am
+  26.12.2026 abgenommen und geschlossen. Status: Erledigt.
 - Übernahme nach dem Release 0.17.0: Glossary entfernt sein eigenes `icon` (EduKSX-Glossary#919), Registry erhält das Icon
   mit dem Update von selbst, im Browser prüfen. Status: Offen.
 - Nicht geprüft: Screenreader, Einbau in einem Modul. Status: Offen.

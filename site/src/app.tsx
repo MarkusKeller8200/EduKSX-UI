@@ -21,6 +21,7 @@ const BUILD = typeof __EDUKSX_BUILD__ === 'string' ? __EDUKSX_BUILD__ : '';
 import { NewVersionNotice } from '../../src/components/new-version';
 import { PrintHeader } from '../../src/components/print';
 import { ENTRIES, type Entry } from './registry';
+import { SEITEN_ICONS } from './seiten-icons';
 import { alleSeiten, MENUE, ortVon, seitenVon } from './menue';
 import { useAnmeldung } from './anmeldung';
 import { PasswortAendernDialog } from './passwort-aendern';
@@ -41,7 +42,10 @@ const SEITENLEISTE: NavGroup[] = [
     { id: START, label: 'Inhaltsverzeichnis', short: 'Start', href: `#/${START}`, icon: <House /> },
     ...MENUE.map((g, i) => {
         const Symbol = g.symbol;
-        const link = (e: Entry) => ({ id: e.id, label: e.title, href: `#/${e.id}` });
+        const link = (e: Entry) => {
+            const Icon = SEITEN_ICONS[e.id];
+            return { id: e.id, label: e.title, href: `#/${e.id}`, icon: Icon && <Icon /> };
+        };
         return {
             id: `menue-${g.id}`,
             label: g.titel,

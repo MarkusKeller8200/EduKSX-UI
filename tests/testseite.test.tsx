@@ -1,7 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ENTRIES, GROUPS, hatLebenszyklus } from '../site/src/registry';
 import { alleSeiten, MENUE, verzeichnis } from '../site/src/menue';
+import { SEITEN_ICONS } from '../site/src/seiten-icons';
 import { setSetting } from '../site/src/settings';
 import { App } from '../site/src/app';
 import { _zuruecksetzen } from '../site/src/versionen';
@@ -19,6 +20,21 @@ describe('Testseite', () => {
             expect(GROUPS).toContain(e.group);
             expect(e.id).toMatch(/^[a-z0-9-]+$/);
         }
+    });
+
+    it('Icon je Seite (#378): jede Seite hat genau eines, keines doppelt, im Menü und im Inhaltsverzeichnis', async () => {
+        expect(Object.keys(SEITEN_ICONS).sort()).toEqual(ENTRIES.map((e) => e.id).sort());
+        expect(new Set(Object.values(SEITEN_ICONS)).size).toBe(ENTRIES.length);
+        window.location.hash = '';
+        const { container } = render(<App />);
+        const karten = [...container.querySelectorAll('main li')].filter((li) => li.querySelector('a.font-semibold'));
+        expect(karten).toHaveLength(ENTRIES.length);
+        karten.forEach((k) => expect(k.querySelector('svg.lucide')).not.toBeNull());
+        window.location.hash = '/tooltip';
+        act(() => void window.dispatchEvent(new HashChangeEvent('hashchange')));
+        await userEvent.click(screen.getByRole('button', { name: 'Menü öffnen' }));
+        const eintrag = within(screen.getByRole('navigation', { name: 'Inhalt' })).getByRole('link', { name: 'Tooltip' });
+        expect(eintrag.querySelector('svg.lucide-message-square')).not.toBeNull();
     });
 
     it('Menüstruktur (#179): jede Seite genau einmal, höchstens 15 Einträge je Liste', () => {
