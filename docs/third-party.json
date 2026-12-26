@@ -44,6 +44,14 @@
       "url": "https://lucide.dev"
     },
     {
+      "id": "qr-nayuki",
+      "group": "laufzeit",
+      "name": "QR Code generator library (Project Nayuki)",
+      "use": "Aufbau und Tabellen der QR-Code-Erzeugung in src/lib/qr.ts (#374), übertragen, ohne Paket",
+      "license": "MIT",
+      "url": "https://www.nayuki.io/page/qr-code-generator-library"
+    },
+    {
       "id": "lucide-react",
       "group": "laufzeit",
       "name": "Lucide (lucide-react)",

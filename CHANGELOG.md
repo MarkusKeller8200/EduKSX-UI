@@ -30,6 +30,15 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   Compose, `--nur-bauen` baut nur das Abbild. `docker-lokal.ps1` und `aktualisieren.ps1` rufen ihn auf. Prototypen und
   Berichte bleiben erhalten. `EDX-UI:allgemein`
 
+- **Anmeldung für alle Module (#374, KONZEPT-BAUSTEINE §2.47):** `LoginForm` kennt neu Passkey (`onPasskey`), eingeschaltete
+  Anbieter (`providers`: Ident, Microsoft, Google, Edulog, weitere), `identifier` (Benutzername, E-Mail oder beides),
+  «Passwort vergessen?» und «Konto erstellen». Ohne diese Angaben bleibt alles wie bisher. Der zweite Schritt
+  `OneTimeCodeForm` steht in `@eduksx/ui/experimental`. `EDX-UI:anmeldung`
+- **Einmalcode (#374, §2.80):** `OneTimeCodeInput` in `@eduksx/ui/experimental`, Feld mit sechs Stellen, Einfügen und
+  Vorschlag aus dem Passwort-Tresor. `EDX-UI:einmalcode`
+- **Zweiten Faktor einrichten (#374, §2.81):** `TwoFactorSetup` mit QR-Code, Schlüssel zum Kopieren, Link in den
+  Passwort-Tresor und Passkey, dazu `RecoveryCodes` und `QrCode`, alle in `@eduksx/ui/experimental`. `EDX-UI:zweiter-faktor`
+
 ### Geändert
 
 - **Ansicht ohne «Mobil» (#365, KONZEPT-TOKENS §4.3):** `ViewWidthToggle` bietet Darstellungsoptimiert, Breit und Voll an; ein

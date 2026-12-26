@@ -119,3 +119,13 @@ export { PublicHero } from './components/public-hero';
 export type { PublicHeroProps, PublicHeroModule } from './components/public-hero';
 export { useModuleSymbols, useStil, resolveModuleSymbols } from './lib/stil';
 export type { ModuleSymbolSet } from './lib/stil';
+
+// Einmalcode, zweiter Schritt der Anmeldung und zweiten Faktor einrichten (#374, KONZEPT-BAUSTEINE 2.47, 2.80, 2.81)
+export { LoginProviders, OneTimeCodeForm } from './components/auth';
+export type { OneTimeCodeFormProps, OneTimeCodeValues } from './components/auth';
+export { OneTimeCodeInput } from './components/one-time-code';
+export type { OneTimeCodeInputProps } from './components/one-time-code';
+export { RecoveryCodes, TwoFactorSetup } from './components/two-factor';
+export type { RecoveryCodesProps, TwoFactorResult, TwoFactorSetupProps } from './components/two-factor';
+export { QrCode } from './components/qr-code';
+export type { QrCodeProps } from './components/qr-code';
