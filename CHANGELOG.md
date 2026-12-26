@@ -40,8 +40,32 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Zweiten Faktor einrichten (#374, §2.81):** `TwoFactorSetup` mit QR-Code, Schlüssel zum Kopieren, Link in den
   Passwort-Tresor und Passkey, dazu `RecoveryCodes` und `QrCode`, alle in `@eduksx/ui/experimental`. `EDX-UI:zweiter-faktor`
 
+- **Aktive Filter, Leiste für die Auswahl, Export-Menü (#390, KONZEPT-BAUSTEINE §2.82–2.84):** `FilterChips`, `SelectionBar` und
+  `ExportMenu` in `@eduksx/ui/experimental`. `EDX-UI:aktive-filter` `EDX-UI:auswahlleiste` `EDX-UI:export-menue`
+- **Datensatz-Reiter (#391, §2.85):** `RecordTabs` hält bis zu acht Datensätze offen, mit Anheften und «Zuletzt geöffnet»;
+  `RecordSections` zeigt Abschnitte mit Zählern. Beide in `@eduksx/ui/experimental`. `EDX-UI:datensatz-reiter`
+- **Geschützter Wert (#391, §2.86):** `ProtectedValue` in `@eduksx/ui/experimental` holt eine heikle Angabe erst nach «Anzeigen»
+  vom Server und verbirgt sie nach 60 Sekunden wieder. `EDX-UI:geschuetzter-wert`
+- **A–Z-Leiste (#393, §2.87):** `AlphabetBar` in `@eduksx/ui/experimental`, als Zeile oder als Leiste am Rand.
+  `EDX-UI:alphabet-leiste`
+- **Fehlerseiten (#395, §2.88):** `ErrorPage` in `@eduksx/ui/experimental` und fertige Dateien `@eduksx/ui/fehlerseiten/403.html`,
+  `404.html`, `419.html`, `500.html`. `EDX-UI:fehlerseiten`
+- **Seitenmuster Cockpit und Öffentliche Startseite mit Suche (#394, KONZEPT-OBERFLAECHE §3.17, §3.18).**
+  `EDX-UI:muster-cockpit` `EDX-UI:muster-oeffentlich`
+- **Treffer vom Server (#388, §2.30, §2.31):** `Combobox` und `MultiSelect` kennen `onSearch`, mit «Wird gesucht …», Fehler und
+  neuem Versuch. `EDX-UI:auswahl-suche` `EDX-UI:mehrfachauswahl`
+- **Zuordnen mit Regeln (#392, §2.34):** `AssignBoard` kennt Plätze (`capacity`, `overbook`), Sperren mit Grund (`locked`),
+  Bestätigung durch den Server und `readOnly`. `EDX-UI:drag-drop`
+- **Kennzahl mit Ton und Ziel (#387, §2.38):** `Metric` kennt `tone` und `href`. `EDX-UI:karten`
+
 ### Geändert
 
+- **Mehrfachauswahl im Feld (#388):** `MultiSelect` übernimmt Pflicht, Fehler, Hinweis und «gesperrt» vom `Field`. **Übernahme
+  nötig:** Der Knopf hat neu die Rolle `combobox`; Tests, die ihn als `button` suchen, anpassen. `EDX-UI:mehrfachauswahl`
+- **Campus (#387):** weichere Schatten für Menüs und Dialoge, Seitenverlauf mit mehr Farbe, hell und dunkel. `EDX-UI:stil`
+- **Unterhaltung (#386):** `ChatThread` springt nicht mehr ans Ende, wenn jemand weiter oben liest; dafür erscheint «Zur neuesten
+  Nachricht». `EDX-UI:ki-unterhaltung`
+- **Fusszeile (#390):** Eine klebende `AppFooter` gibt ihre Höhe als `--app-footer-height` bekannt. `EDX-UI:app-footer`
 - **Ansicht ohne «Mobil» (#365, KONZEPT-TOKENS §4.3):** `ViewWidthToggle` bietet Darstellungsoptimiert, Breit und Voll an; ein
   gespeichertes «Mobil» gilt als Darstellungsoptimiert. **Übernahme nötig:** Module mit eigenem Hook lesen `mobile` ebenso als
   Darstellungsoptimiert; Tests, die «Mobil» anklicken, anpassen. `EDX-UI:ansicht`
@@ -72,6 +96,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Behoben
 
+- **Diagrammfarben (#386):** In den Themes Blau und Violett hatten zwei Datenreihen dieselbe Farbe. `EDX-UI:diagramme`
+- **Überbelegung (#386):** `MeterBar` zeigt über 100 % «(1 zu viel)» statt «(voll)». `EDX-UI:fortschritt`
 - **Sichtbarer Text im Namen (#356, WCAG 2.5.3):** Knöpfe in `Timetable`, `PlannerTimeline`, `ResourcePlan` und
   `ResponsibilityMatrix` enthalten im Namen den sichtbaren Text am Stück, damit die Sprachsteuerung sie trifft; Tag, Zeit und die ausgeschriebene
   Zuständigkeit bleiben. Wer in Tests nach dem alten Namen sucht, passt die Suche an.

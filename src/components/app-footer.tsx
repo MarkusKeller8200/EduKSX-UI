@@ -1,5 +1,5 @@
 import { StageBadge, type ReleaseStage } from './badge';
-import { Fragment, useId, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { BrandWordmark } from './brand-wordmark';
 import { IconButton } from './button';
@@ -163,6 +163,19 @@ export function AppFooter({
 }: AppFooterProps) {
     const [open, setOpen] = useState(false);
     const panelId = useId();
+    const fuss = useRef<HTMLElement>(null);
+    // Höhe der klebenden Fusszeile für Leisten, die darüber kleben (z. B. `SelectionBar`)
+    useEffect(() => {
+        const el = fuss.current;
+        if (!sticky || !el || typeof ResizeObserver === 'undefined') return;
+        const wurzel = document.documentElement.style;
+        const beobachter = new ResizeObserver(() => wurzel.setProperty('--app-footer-height', `${el.offsetHeight}px`));
+        beobachter.observe(el);
+        return () => {
+            beobachter.disconnect();
+            wurzel.removeProperty('--app-footer-height');
+        };
+    }, [sticky]);
     const items = footerLinks(linkProps);
     /** Sichtbar nur die Nummer, auf dem Handy ohne Zusatz (die Stufe zeigt der Stempel); der Name des Links sagt für Bildschirmleser auch «Version». */
     const versionLink = (short: boolean) => {
@@ -178,6 +191,7 @@ export function AppFooter({
 
     return (
         <footer
+            ref={fuss}
             data-edx="app-footer"
             data-slot="app-footer"
             className={cn(

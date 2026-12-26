@@ -102,7 +102,7 @@ import { SelectionBar } from '@eduksx/ui/experimental';
   <Button variant="destructive" size="sm">Löschen</Button>
 </SelectionBar>
 `}
-            pruefen={['Erscheint erst mit einer Auswahl, Anzahl wird angesagt', 'Löschen mit Rückfrage, die die Anzahl nennt', 'Bleibt beim Scrollen unten sichtbar', 'In Tabellen nicht nötig: DataTable hat die Leiste schon']}
+            pruefen={['Erscheint erst mit einer Auswahl, Anzahl wird angesagt', 'Löschen mit Rückfrage, die die Anzahl nennt', 'Bleibt beim Scrollen unten sichtbar', 'Liegt auf dem Handy über der Fusszeile, nicht dahinter']}
         />
     );
 }

@@ -252,10 +252,10 @@ export function AssignBoard({ columns, items, onMove, label, readOnly = false, c
                                                 setZieht(true);
                                             }}
                                             onDragEnd={() => setZieht(false)}
-                                            className={cn('flex items-center gap-2 rounded-md border border-border bg-card p-2 text-sm shadow-xs', !fest && 'cursor-grab')}
+                                            className={cn('flex flex-wrap items-center gap-2 rounded-md border border-border bg-card p-2 text-sm shadow-xs', !fest && 'cursor-grab')}
                                         >
                                             {!fest && <GripVerticalSymbol className="size-4 shrink-0 text-muted-foreground" />}
-                                            <span className="min-w-0 flex-1">
+                                            <span className="min-w-20 flex-1 break-words">
                                                 {it.label}
                                                 {it.locked && (
                                                     <span className="flex items-center gap-1 text-xs text-muted-foreground">

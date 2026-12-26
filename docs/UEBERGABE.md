@@ -5,6 +5,18 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Externes UI-Review umgesetzt (#386–#388, #390–#396)
+
+- Auftrag vom 26.12.2026: das Review-Papier vollständig umsetzen, Rückfragen gesammelt stellen. Status: Im Test nach dem Merge.
+- Fehler: doppelte Diagrammfarben in Blau und Violett, Überbelegung bei `MeterBar`, Springen im `ChatThread` (#386). Status: Im Test.
+- Campus: weichere Schatten für Menüs und Dialoge, kräftigerer Seitenverlauf, Kennzahlen mit Ton und Ziel (#387). Status: Im Test.
+- Neu: `FilterChips`, `SelectionBar`, `ExportMenu`, `RecordTabs`, `ProtectedValue`, `AlphabetBar`, `ErrorPage` und die
+  Seitenmuster Cockpit und Öffentliche Startseite. Erweitert: `Combobox`, `MultiSelect`, `AssignBoard`. Status: Im Test.
+- Tabelle mit Daten vom Server (#389) läuft im Pull Request zu #379–#382. Status: In Arbeit.
+- Campus in einem echten Modul erproben: EduKSX-Glossary#915. Status: Offen.
+- Rollen und Protokollfrist zu `ProtectedValue` legt jedes Modul mit dem Datenschutz fest. Status: Offen.
+- Nicht geprüft: Screenreader, echtes Handy (Fahren über die A–Z-Leiste), Einbau in einem Modul. Status: Offen.
+
 ## Nachtrag 26.12.2026 – Übersicht als Inhaltsverzeichnis (#372)
 
 - Auftrag vom 26.12.2026 (Kachel «Ganzer Vorschlag», anhand von Bildern): nummeriertes Inhaltsverzeichnis, deutsche Namen

@@ -55,18 +55,18 @@ Theme = Farbe. Stil = Formen, Flächen, Schatten, Titelschrift und Bildsprache. 
 
 | Punkt | Regel | Status |
 | --- | --- | --- |
-| Technik | Je Stil ein Satz Werte in `tokens/stile.json` über denselben Bausteinen, `data-stil` am Wurzelelement oder an einem Bereich. Ein Stil setzt **keine** Farb-Tokens. Kein Baustein braucht eine eigene Fassung je Stil, ausser Modul-Symbolen und Startbild | Im Test |
-| Neue Tokens | `font-title`, `radius-button`, `shadow-card`, `shadow-flat`; im Stil Klassisch gleich wie bisher | Im Test |
-| Klassisch | unverändert, ohne Attribut | Im Test |
-| Campus | Space Grotesk für Titel, rundere Ecken, weiche Schatten, heller Verlauf als Seite | Im Test |
-| Bühne | Space Grotesk für Titel, grössere Seitentitel, runde Knöpfe, ruhige graue Seite | Im Test |
-| Seitenfläche | Der Stil färbt `body`. Module mit einer eigenen deckenden Fläche über der ganzen Seite entfernen sie, sonst ist der Verlauf nicht sichtbar | Im Test |
-| Schrift | Module liefern Space Grotesk selbst aus (M6). Fehlt sie, erscheint Inter | Im Test |
-| Modul-Symbole | `ModuleSymbol` folgt der Wahl der Person. «Wie Stil» heisst im Stil Campus Campus 2D, sonst Klar. Der Modulwechsel zeigt für Module aus dem Icon-Set das Symbol im gewählten Set, hell und dunkel (#299); für andere das Bild aus S7. Die Sets werden erst geladen, wenn sie gebraucht werden; als `data:`-Bild, die CSP des Moduls muss `img-src data:` erlauben | Im Test |
-| Startbild | `PublicHero`: Text und Knöpfe in jedem Stil gleich; Bild Klassisch = Liste der Module, Campus = vier Kacheln mit Symbolen, Bühne = Bausteine in den Markenfarben | Im Test |
-| Vorgabe | `defaults.stil` (Modul oder Organisation), `styles` = freigegebene Stile; die Person darf wechseln. Mit nur einem Stil entfällt die Auswahl | Im Test |
-| Kontrast vor Stil | Im Kontrastmodus keine Verläufe und Schatten; «Wie Stil» zeigt Klar, eine ausdrückliche Wahl der Symbole bleibt | Im Test |
-| Prüfung | Jede Fläche mit jedem Theme hell und dunkel in der Kontrastprüfung (`tests/stile.test.tsx`), Testseite `EDX-UI:stil` im Bildvergleich hell, dunkel, Kontrast und Handy | Im Test |
+| Technik | Je Stil ein Satz Werte in `tokens/stile.json` über denselben Bausteinen, `data-stil` am Wurzelelement oder an einem Bereich. Ein Stil setzt **keine** Farb-Tokens. Kein Baustein braucht eine eigene Fassung je Stil, ausser Modul-Symbolen und Startbild | Erledigt (0.16.0) |
+| Neue Tokens | `font-title`, `radius-button`, `shadow-card`, `shadow-flat`; im Stil Klassisch gleich wie bisher | Erledigt (0.16.0) |
+| Klassisch | unverändert, ohne Attribut | Erledigt (0.16.0) |
+| Campus | Space Grotesk für Titel, rundere Ecken, weiche Schatten (auch Menüs und Dialoge), Verlauf Violett–Blau–Türkis als Seite, hell und dunkel (#387) | Im Test |
+| Bühne | Space Grotesk für Titel, grössere Seitentitel, runde Knöpfe, ruhige graue Seite | Erledigt (0.16.0) |
+| Seitenfläche | Der Stil färbt `body`. Module mit einer eigenen deckenden Fläche über der ganzen Seite entfernen sie, sonst ist der Verlauf nicht sichtbar | Erledigt (0.16.0) |
+| Schrift | Module liefern Space Grotesk selbst aus (M6). Fehlt sie, erscheint Inter | Erledigt (0.16.0) |
+| Modul-Symbole | `ModuleSymbol` folgt der Wahl der Person. «Wie Stil» heisst im Stil Campus Campus 2D, sonst Klar. Der Modulwechsel zeigt für Module aus dem Icon-Set das Symbol im gewählten Set, hell und dunkel (#299); für andere das Bild aus S7. Die Sets werden erst geladen, wenn sie gebraucht werden; als `data:`-Bild, die CSP des Moduls muss `img-src data:` erlauben | Erledigt (0.16.0) |
+| Startbild | `PublicHero`: Text und Knöpfe in jedem Stil gleich; Bild Klassisch = Liste der Module, Campus = vier Kacheln mit Symbolen, Bühne = Bausteine in den Markenfarben | Erledigt (0.16.0) |
+| Vorgabe | `defaults.stil` (Modul oder Organisation), `styles` = freigegebene Stile; die Person darf wechseln. Mit nur einem Stil entfällt die Auswahl | Erledigt (0.16.0) |
+| Kontrast vor Stil | Im Kontrastmodus keine Verläufe und Schatten; «Wie Stil» zeigt Klar, eine ausdrückliche Wahl der Symbole bleibt | Erledigt (0.16.0) |
+| Prüfung | Jede Fläche mit jedem Theme hell und dunkel in der Kontrastprüfung (`tests/stile.test.tsx`), Testseite `EDX-UI:stil` im Bildvergleich hell, dunkel, Kontrast und Handy | Erledigt (0.16.0) |
 | Clay und Glas | später, je mit eigener Freigabe | Offen |
 
 ### 2.2 Dichte (DS21)
@@ -121,8 +121,8 @@ Ein Modul bietet die Ansichten an, die zu seinen Daten passen (z. B. Staffing: T
 | Tagesüberblick, unterwegs | Startseite mit Kacheln (§3.2) | `Tile` | einspaltig, Dock unten | Baustein jetzt (#109) |
 | Kennzahlen auf einen Blick | Cockpit (§3.2) | `ProgressRing`, Verlaufskurve | Ringe untereinander | Baustein jetzt (#109) |
 | Planen mit Fristen und Abläufen | Zeitstrahl (§3.3) | – | senkrechte Liste | Regeln; Baustein mit Planner/Flow |
-| Massendaten erfassen und korrigieren | Tabelle/Raster (§3.4) | heute `Table`, später `DataGrid` | Liste mit Karten | Regeln; Baustein bei Bedarf |
-| An einzelnen Datensätzen arbeiten | Dossier mit Tabs (§3.5) | – | Auswahlliste statt Tabs | Regeln; Baustein bei Bedarf |
+| Massendaten erfassen und korrigieren | Tabelle/Raster (§3.4) | `DataTable` | Liste mit Karten | Baustein vorhanden (`DataTable`) |
+| An einzelnen Datensätzen arbeiten | Dossier mit Tabs (§3.5) | `RecordTabs`, `RecordSections`, `ProtectedValue` | Auswahlliste statt Tabs | Bausteine seit 0.17.0 (#391), Im Test |
 | Kurz ansehen oder ändern, ohne die Liste zu verlassen | Detailspalte (§3.6) | – | Blatt von unten | Regeln; Baustein bei Bedarf |
 | Vergleichen, mehrere Dinge parallel | Arbeitsfläche (§3.7) | `Workspace` | entfällt | optional ab grossem Bildschirm, Baustein jetzt (#111) |
 
@@ -141,7 +141,13 @@ Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, w
 | Ablauf in Schritten | Assistent (§3.12) | `Wizard` (mit `Stepper`) | Schritte untereinander |
 | Einstellungen | Einstellungen (§3.13) | `SettingRow`, `Switch`, `FieldGroup`, `FormActions`, `Toast` | Gruppen untereinander |
 | Suchen über alles | Suchtreffer (§3.14) | `SearchField`, `ToggleGroup`, `Item`, `Pagination` | Filter als Auswahl über der Liste |
+| Überblick für den Tag | Cockpit (§3.17) | `PageHeader`, `ItemList`, `Metric`, `TrendLine`, `MeterBar` | untereinander: Zu erledigen, Kennzahlen, Diagramme |
+| Ohne Anmeldung nachschlagen | Öffentliche Startseite mit Suche (§3.18) | `PublicHero`, `SearchField`, `AlphabetBar`, `Item`, `EmptyState` | Startbild kurz, Suche danach |
 | Daten hinein und hinaus | Import/Export (§3.15) | `Wizard`, `FileDrop`, `ColumnMapping`, `Table`, `AlertDialog` | Zuordnung als Liste, Vorschau scrollt |
+
+**Ansicht wechseln (Auftrag vom 26.12.2026, UI-Review A15, #396):** Beim Wechsel zwischen Ansichten derselben Daten (Liste,
+Karten, Kalender, Zeitstrahl, Dichte) bleiben **Auswahl, Suche, Filter, Sortierung und nicht gespeicherte Eingaben** erhalten.
+Lässt sich etwas in der neuen Ansicht nicht zeigen, sagt ein Hinweis, was fehlt. Status: Im Test.
 
 ### 3.1 Suche und Befehle (DS23, Pflicht in jedem Modul)
 
@@ -311,6 +317,24 @@ Betrieb, hinter der Anmeldung mit passender Rolle.
   Berechtigung, Parametern und Beispielen (nur erfundene Daten, kopierbar).
 - Eine interaktive Referenz (Scalar, Swagger UI) darf das Modul zusätzlich einbinden; sie gehört nicht in `@eduksx/ui`.
 
+### 3.17 Cockpit (#394)
+
+Übersicht für den Tag, ergänzt §3.2. Auftrag vom 26.12.2026 (UI-Review, A13). Status: Im Test.
+
+- Reihenfolge: **Zu erledigen** (mit Frist als Text), dann höchstens **vier Kennzahlen**, dann höchstens **zwei Diagramme**.
+- Jede Kennzahl führt zur gefilterten Liste dahinter. Töne gliedern nur, der Text sagt, was los ist.
+- Ein Filter für die ganze Seite oben rechts; der Stand der Daten steht im Seitenkopf.
+- Nichts offen: «Nichts offen» statt einer leeren Fläche. Personen-Statistiken nur mit `StatCount` (DS17).
+
+### 3.18 Öffentliche Startseite mit Suche (#394)
+
+Einstieg ohne Anmeldung, z. B. Glossary oder Codex. Auftrag vom 26.12.2026 (UI-Review, A13). Status: Im Test.
+
+- Startbild (`PublicHero`) mit einem Satz, was man hier findet; direkt darunter das Suchfeld.
+- Zweiter Weg für alle, die den Begriff nicht kennen: A–Z (`AlphabetBar`) oder Themen.
+- Treffer als Liste mit Kurztext; Anmelden ruhig am Schluss und in der Kopfzeile.
+- **Datenschutz:** nichts von fremden Servern laden, Suchbegriffe nicht mit Personenbezug speichern.
+
 ## 4. Entscheide
 
 | Nr. | Frage | Entscheid | Status |
@@ -345,9 +369,13 @@ Betrieb, hinter der Anmeldung mit passender Rolle.
 | #148 | Seitenmuster Formular und Assistent | 0.8.0 |
 | #149 | Seitenmuster Einstellungen, Suchtreffer, Import/Export | 0.8.0 |
 | #152 | Zeitstrahl als Baustein (§3.3) | 0.9.0 |
+| #391 | Dossier: Datensatz-Reiter und geschützter Wert (§3.5) | 0.17.0 |
+| #394 | Seitenmuster Cockpit und Öffentliche Startseite (§3.17, §3.18) | 0.17.0 |
+| #396 | Regel zum Wechsel der Ansicht, Status §2.1a | 0.17.0 |
 
 ## 6. Verlauf
 
+- 2026-12-26: §3.17 Cockpit, §3.18 Öffentliche Startseite, Regel zum Wechsel der Ansicht, §3.5 mit Bausteinen; §2.1a auf dem Stand von 0.16.0, Campus nachgeschärft (#387, #391, #394, #396).
 - 2026-12-25: §2.1a Stil, Modul-Symbole und Startbild umgesetzt (#287, DS20); Rangfolge §2.4 ergänzt.
 - 2026-12-07: Seitenmuster §3.8–§3.15 (DS28, #146–#149), Entscheide O11–O15; Bausteine `Wizard`, `ErrorSummary`, `FormActions`, `ColumnMapping`; Testseite Gruppe «Seitenmuster».
 - 2026-12-07: Baustein `Workspace` für die Arbeitsfläche (#111), Testseite «Workspace (Arbeitsfläche)».

@@ -4,8 +4,8 @@ import { Button } from './button';
 
 /*
  * Baustein «Leiste für ausgewählte Einträge» (Daten anzeigen, KONZEPT-BAUSTEINE 2.83): Sammelaktionen für Karten, Listen und
- * Dateien. Erscheint erst mit einer Auswahl und nennt immer, wie viele Einträge betroffen sind. Tabellen haben die Leiste
- * bereits in der `DataTable`.
+ * Dateien, auch unter einer `DataTable` (`onSelectedChange`). Erscheint erst mit einer Auswahl und nennt immer, wie viele
+ * Einträge betroffen sind.
  */
 
 export type SelectionBarProps = {
@@ -18,7 +18,7 @@ export type SelectionBarProps = {
     onClear: () => void;
     /** Knöpfe der Sammelaktionen; Gefährliches zuletzt und mit Rückfrage */
     children: ReactNode;
-    /** Bleibt beim Scrollen unten sichtbar */
+    /** Bleibt beim Scrollen unten sichtbar, über einer klebenden `AppFooter` */
     sticky?: boolean;
     label?: string;
     className?: string;
@@ -33,7 +33,7 @@ export function SelectionBar({ count, total, onSelectAll, onClear, children, sti
             aria-label={label}
             className={cn(
                 count > 0 && 'flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-card px-3 py-2 text-card-foreground shadow-card',
-                count > 0 && sticky && 'sticky bottom-3 z-(--layer-sticky)',
+                count > 0 && sticky && 'sticky bottom-[calc(var(--app-footer-height,0px)+0.75rem)] z-(--layer-sticky)',
                 className,
             )}
         >

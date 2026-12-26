@@ -41,7 +41,7 @@ export function MusterCockpitSeite() {
                         <h2 className="typo-h3">Zu erledigen</h2>
                         <ItemList label="Zu erledigen">
                             <Item variant="plain" href={ZIEL} title="Rückgabe überfällig: Laptop 03" description="Seit 5 Tagen, Schulhaus Süd" meta={<Badge variant="destructive">Überfällig</Badge>} />
-                            <Item variant="plain" href={ZIEL} title="Defekt melden: Beamer Zimmer 3" description="Lampe ersetzen" meta={<Badge variant="warning">Bis Freitag</Badge>} />
+                            <Item variant="plain" href={ZIEL} title="Defekt melden: Beamer Zimmer 3" description="Lampe ersetzen, bis Freitag" meta={<Badge variant="warning">Bald fällig</Badge>} />
                         </ItemList>
                     </section>
                     <section aria-label="Kennzahlen" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

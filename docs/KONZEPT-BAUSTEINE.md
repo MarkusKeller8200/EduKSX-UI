@@ -454,6 +454,11 @@ Auswahl aus langen Listen (eine Person aus 500, ein Gerät). Tippen filtert **oh
 (`normalizeSearch`: «zurcher» findet «Zürcher»), mehrere Wörter grenzen ein. Zusatzangabe je Eintrag rechts (Klasse).
 Pfeile, Enter wählt, Esc schliesst; die Anzahl Treffer wird angesagt. Höchstens 50 Treffer sichtbar.
 
+**Treffer vom Server (#388):** `onSearch(suche, signal)` statt `options`, ab zwei Zeichen (`minChars`), nach 250 ms Pause.
+Eine überholte Anfrage wird abgebrochen und ihre Antwort verworfen. Zustände mit Text: «Mindestens 2 Zeichen eingeben.»,
+«Wird gesucht …», nichts gefunden, Fehler mit «Nochmals versuchen». Für Personen ist das die Vorgabe: Die ganze Liste
+geht nie in den Browser (Datenminimierung). `selected` nennt den gespeicherten Eintrag, bevor gesucht wird. Status: Im Test.
+
 Listen und Kalender (2.30 bis 2.32) öffnen nach unten; fehlt dort der Platz und passen sie über das Feld, öffnen sie nach
 oben (#320).
 
@@ -461,6 +466,9 @@ oben (#320).
 
 Mehrere Werte (Klassen, Zielgruppen): Knopf mit Anzahl, Liste mit Suche und Kontrollkästchen, **«Alle» / «Keine»**
 (bei Suche nur für die Treffer), gewählte Werte als **Kennzeichen**, einzeln entfernbar (Knopf 24 px, WCAG 2.5.8).
+
+**Im `Field` (#388):** Pflicht, Fehler, Hinweis und «gesperrt» wie bei den anderen Feldern; der Knopf hat die Rolle `combobox`.
+`onSearch` lädt Treffer vom Server wie in 2.30; «Alle» entfällt dann, weil niemand sieht, was alles gewählt würde. Status: Im Test.
 
 ### 2.32 Datumsauswahl (#137) – `DatePicker`
 
@@ -483,6 +491,15 @@ Ziehen und Ablegen: Liste umsortieren, Zuordnen (Personen → Gruppen) und Kanba
 Eigenbau ohne Bibliothek (B1, statt dnd-kit im INTRANET). **Alles geht auch ohne Ziehen:** Griff fokussieren,
 Leertaste hebt an, Pfeile verschieben, Leertaste legt ab, Esc bricht ab; dazu Knöpfe «Nach oben/unten» bzw. «Nach …»
 mit der Zielspalte. Jede Änderung wird angesagt. Dateien: 2.33; Tabellen-Spalten im Spaltenmenü (2.4).
+
+**Zuordnen mit Regeln (#392), Status: Im Test:**
+
+- **Plätze:** `capacity` zeigt «2 von 12», «(voll)» oder «(1 zu viel)». Volle Spalten nehmen nichts an, ausser mit `overbook`.
+- **Gesperrt:** `locked` an Spalte oder Karte ist der Grund als Text («Anmeldung geschlossen»). Er steht sichtbar dabei und im
+  Menü «Nach …».
+- **Bestätigung:** Gibt `onMove` ein Promise zurück, bleibt die Karte bis zur Antwort gesperrt. `{ error }` lässt sie am alten Ort
+  und zeigt den Grund. Die Regeln prüft immer auch der Server.
+- **Nur ansehen:** `readOnly`, ohne Griff und ohne «Nach …».
 
 ### 2.35 Fragebogen (#137) – `Questionnaire`
 
@@ -516,7 +533,8 @@ Rahmen, ohne (in `ItemList` mit Trennlinien), gedämpft.
 Beschreibung und Aktion, Inhalt, Fuss mit Aktionen; Überschriftenebene passt zur Seite (`level`). **Kennzahl:**
 Bezeichnung, Wert gross, Veränderung mit Vorzeichen und Text («+12 % seit Vormonat»); Farbe (Erfolg/Fehler) nur
 zusätzlich, `higherIsBetter` legt fest, was gut ist. **Leerer Zustand:** sagt, warum nichts da ist, und bietet den
-nächsten Schritt. Kacheln der Startseite bleiben `Tile` (K2, 2.11).
+nächsten Schritt. **Kennzahl mit Ton und Ziel (#387, Status: Im Test):** `tone` (orange, violett, blau, türkis) gliedert nur, ein
+Status braucht Text; `href` macht die ganze Fläche zum Link auf die Liste dahinter. Kacheln der Startseite bleiben `Tile` (K2, 2.11).
 
 ### 2.39 Badges, Status & Avatar (#138) – `Badge`, `ValueBadge`, `CountBadge`, `Avatar`, `AvatarGroup`
 
@@ -541,7 +559,8 @@ den Überschriften. Ein einzelner Bereich: `Collapsible` (2.22).
 
 Balken für Import, Versand oder Abgabe: **bestimmt** mit Prozent als Text (und optional «120 von 240 Zeilen»),
 **unbestimmt** ohne Wert (Dauer unbekannt; ohne `aria-valuenow`, bei «Bewegung reduzieren» ruhig). **Kennzahl mit
-Balken** (`MeterBar`, z. B. Lizenzen): «38 von 50» als Text, ab 90 % Warnfarbe, voll mit Fehlerfarbe und «(voll)».
+Balken** (`MeterBar`, z. B. Lizenzen): «38 von 50» als Text, ab 90 % Warnfarbe, voll mit Fehlerfarbe und «(voll)»,
+darüber «(1 zu viel)» (#386).
 Ringe im Cockpit bleiben `ProgressRing`.
 
 ### 2.42 Diagramme (#138) – `BarChart`, `LineChart`, `DonutChart`
@@ -741,7 +760,8 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
 Gilt auch für Unterhaltungen zwischen Personen (Chat-Blase, Nachrichtenverlauf, UEBERNAHME-INTRANET-GUI «Später»).
 
 - **Verlauf** (`role="log"`): KI links mit Funken-Symbol und Name «KI» (bzw. Name des Assistenten), eigene Nachrichten
-  rechts in der Hauptfarbe; Zeit sichtbar; Systemhinweise klein in der Mitte. Scrollt zur neuesten Nachricht.
+  rechts in der Hauptfarbe; Zeit sichtbar; Systemhinweise klein in der Mitte. Folgt der neuesten Nachricht nur, wenn
+  man schon unten ist; wer weiter oben liest, bleibt dort und sieht «Zur neuesten Nachricht» (#386).
 - **Schrittweise Antwort:** Text erscheint fortlaufend mit Schreibmarke; der Verlauf ist währenddessen `aria-busy`,
   damit Bildschirmleser die fertige Antwort **einmal** vorlesen. «Abbrechen» als Knopf unter der Antwort, in der Eingabe
   und mit Esc; eine abgebrochene Antwort bleibt mit «Abgebrochen.» stehen.
@@ -1220,6 +1240,89 @@ import { TwoFactorSetup } from '@eduksx/ui/experimental';
 <TwoFactorSetup uri={uri} secret={schluessel} onConfirm={bestaetigen} onPasskey={passkeyEinrichten} onDone={weiter} />
 ```
 
+### 2.82 Aktive Filter (#390) – `FilterChips`
+
+Kennung `EDX-UI:aktive-filter`. Zeigt, was eine Liste gerade einschränkt («Standort: Schulhaus Nord»), auch wenn die
+Filterfelder zugeklappt sind. Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A10). Status: Im Test.
+
+- Jedes Kennzeichen nennt Feld und Wert und hat einen Knopf zum Entfernen; ab zwei zusätzlich «Alle Filter entfernen».
+- Beim Entfernen geht der Fokus zum Nachbarn; die Änderung wird angesagt.
+- Ersetzt die Filterfelder nicht. Die `DataTable` hat eigene Filter je Spalte.
+
+### 2.83 Leiste für die Auswahl (#390) – `SelectionBar`
+
+Kennung `EDX-UI:auswahlleiste`. Sammelaktionen für Karten, Listen und Dateien. Experimenteller Einstieg. Auftrag vom
+26.12.2026 (UI-Review, A11). Status: Im Test.
+
+- Erscheint mit der ersten Auswahl und nennt «3 von 12 ausgewählt»; mit `sticky` klebt sie über der Fusszeile.
+- «Alle 12 auswählen» meint alle Treffer, auch auf anderen Seiten. Gefährliches zuletzt, mit Rückfrage und Anzahl.
+- Passt auch zur `DataTable`: Auswahl über `selected` und `onSelectedChange` übergeben, die Leiste steht darunter.
+
+### 2.84 Export-Menü (#390) – `ExportMenu`
+
+Kennung `EDX-UI:export-menue`, aus EduKSX-Glossary. Ein Knopf «Export», jeder Eintrag nennt Format und Umfang («Excel – 24
+sichtbare Zeilen»). Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A20). Status: Im Test.
+
+- Während des Exports gesperrt mit «Export läuft …»; ein Fehler erscheint als Text ohne technische Angaben.
+- Ohne Recht bleibt der Knopf sichtbar und gesperrt, der Grund steht daneben (`unavailable`).
+- **Datenschutz:** Der Server prüft das Recht und protokolliert Exporte mit Personendaten. Vorgabe ist der kleinere Umfang
+  (sichtbare Zeilen und Spalten), «alle Daten» steht getrennt darunter.
+
+### 2.85 Datensatz-Reiter (#391) – `RecordTabs`, `RecordSections`
+
+Kennung `EDX-UI:datensatz-reiter`. Setzt KONZEPT-OBERFLAECHE §3.5 um. Experimenteller Einstieg. Auftrag vom 26.12.2026
+(UI-Review, A7). Status: Im Test.
+
+- **Links statt ARIA-Tabs:** Jeder Datensatz hat eine eigene Adresse; `aria-current="page"` zeigt den gewählten.
+- **Höchstens acht:** Der neunte schiebt den ältesten nach «Zuletzt geöffnet». Angeheftete und ungespeicherte bleiben; sind
+  alle geschützt, bleibt lieber einer zu viel offen, als dass Eingaben verloren gehen.
+- **Schliessen** mit ×, mittlerer Maustaste, «Delete» oder über «…»; `onBeforeClose` für die Rückfrage.
+- **Tasten:** Alt+1 (Start) bis Alt+9, nicht in Eingabefeldern; Pfeile, Pos1 und Ende in der Leiste.
+- **Schmal:** Auswahlliste «Geöffnet / Zuletzt geöffnet».
+- **Zustand beim Modul:** reine Funktionen (`openRecordTab`, `closeRecordTab`, `pinRecordTab`, `closeOtherRecordTabs`). Das Modul
+  führt die Adresse nach. In die Adresse gehören nur Kennungen, nie Namen.
+- **Abschnitte** (`RecordSections`): Menü mit Zählern, ab `lg` als Spalte.
+
+### 2.86 Geschützter Wert (#391) – `ProtectedValue`
+
+Kennung `EDX-UI:geschuetzter-wert`. Heikle Angaben erst nach «Anzeigen» (KONZEPT-OBERFLAECHE §3.5). Experimenteller Einstieg.
+Auftrag vom 26.12.2026 (UI-Review, A9). Status: Im Test.
+
+- **Der Wert ist vorher nicht in der Seite.** Er kommt erst mit `onReveal` vom Server, der das Recht prüft und protokolliert
+  (wer, was, wann). Ein nur optisch verdeckter Wert wäre kein Schutz.
+- Nach 60 Sekunden (`hideAfter`) wieder verborgen; erneutes Anzeigen fragt den Server neu.
+- Ohne Recht: «Keine Berechtigung» mit Grund, kein Knopf.
+- Bildschirmleser hören den Zustand, nicht den Wert.
+- Welche Angaben welche Rolle sieht und wie lange das Protokoll bleibt, legt das Modul mit dem Datenschutz fest. Status: Offen.
+
+### 2.87 A–Z-Leiste (#393) – `AlphabetBar`
+
+Kennung `EDX-UI:alphabet-leiste`, aus EduKSX-Glossary. Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A12).
+Status: Im Test.
+
+- `row` als Zeile über der Liste, `rail` als schmale Leiste am Rand (Handy), auch mit dem Finger zum Fahren.
+- Buchstaben ohne Einträge bleiben sichtbar und gesperrt. Umlaute stehen beim Grundbuchstaben (`letterOf`).
+- Springt mit `targetId` zum Abschnitt und markiert beim Scrollen den aktuellen, oder filtert mit `current` und `onSelect`.
+- `rail` ist unter 24 px je Buchstabe und darum nur zusätzlich: Suche oder Zeile bieten dasselbe (WCAG 2.5.8, gleichwertiges Ziel).
+
+### 2.88 Fehlerseiten (#395) – `ErrorPage`, `@eduksx/ui/fehlerseiten/*.html`
+
+Kennung `EDX-UI:fehlerseiten`. Kein Zugriff (403), nicht gefunden (404), Sitzung abgelaufen (419), Serverfehler (500).
+Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A19). Status: Im Test.
+
+- **Zwei Formen, dieselben Texte** (`src/lib/error-pages.json`): `ErrorPage` im Modul mit Kopf- und Fusszeile, fertige
+  HTML-Dateien ohne JavaScript für den Fall, dass das Modul nicht antwortet (gleiches Gerüst wie 2.78).
+- Titel sagt, was los ist, der Text, was man tun kann; ein Hauptknopf.
+- **Keine technischen Angaben**, höchstens eine Kennung für den Support. Fehlt das Recht auf einen Inhalt, dessen Existenz
+  schon heikel ist, antwortet das Modul mit 404 statt 403.
+
+```tsx
+// EDX-UI:fehlerseiten
+import { ErrorPage, errorPageKind } from '@eduksx/ui/experimental';
+
+<ErrorPage kind={errorPageKind(status)} reference={kennung} actions={<Button onClick={neuLaden}>Nochmals versuchen</Button>} />
+```
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -1451,4 +1554,5 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-25: 2.76 ganze Liste einladen und mit einer Liste vergleichen (#293).
 - 2026-12-25: 2.17a dritte Variante «Schlicht» der Seitenleiste, Vorgabe der Testseite statt der Liste; eingeklappt ein
   Eintrag je Hauptmenü, mit Kurzwort oder nur Symbole (#362).
+- 2026-12-26: 2.82–2.88 aus dem UI-Review (#390, #391, #393, #395); 2.30, 2.31, 2.34, 2.38, 2.41 und 2.57 ergänzt (#386–#388, #392).
 - 2026-12-26: §6.2 «Freigaben & Status» als eigene Seite der Testseite (#372), gruppiert und sortierbar (#375).
