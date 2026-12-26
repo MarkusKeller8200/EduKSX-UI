@@ -17,8 +17,9 @@ abnahmebereit, wenn er dort hell und dunkel und in allen Pflicht-Ansichten (§3)
 | --- | --- | --- |
 | Seiten | `site/src/registry.ts` | eine Zeile je Seite: deutscher Titel, Code-Name (`code`, #372), Gruppe, Status, Konzept, Issues, Komponente |
 | Menüstruktur | `site/src/menue.ts` | 11 Hauptmenüs mit Symbol, Erklärung und Untergruppen (#179, #372); jede Seite genau einmal (Test) |
+| Icon je Seite | `site/src/seiten-icons.ts` | ein Lucide-Icon je Seite für Seitenleiste und Inhaltsverzeichnis, keines doppelt (#378, Test) |
 | Inhaltsverzeichnis | `site/src/sections/uebersicht.tsx` | Startseite der App: Bereiche und Seiten nummeriert in der Reihenfolge des Menüs, Sprungleiste, je Seite Name, Code-Name, Stand und Zweck (#372) |
-| Freigaben & Status | `site/src/sections/freigaben.tsx` | eigene Seite `#/freigaben` mit Stand aller Bausteine und Sammelfreigabe (#351, #372) |
+| Freigaben & Status | `site/src/sections/freigaben.tsx` | eigene Seite `#/freigaben` mit Stand aller Bausteine und Sammelfreigabe (#351, #372); `DataTable` mit den Nummern des Inhaltsverzeichnisses, gruppiert nach Bereich, Untergruppe oder Status, sortierbar (#375) |
 | Menü umschalten | Kopfzeile «Menü» | Seitenleiste (`SidebarLayout` + `SideNav`) in der Variante Schlicht (Vorgabe, #362), Fläche oder Balken, gemerkt je Browser |
 | Kopfzeile mit Vorschau, Fusszeile, Rahmen | `site/src/app.tsx` | `AppHeader`/`AppFooter` wie in den Modulen; Gerätevorschau, Menü, Vergleich; Navigation |
 | Einstellungen | `site/src/settings.ts` | je Browser in `localStorage`, nur Anzeige, ändert nichts für andere |
@@ -95,7 +96,7 @@ Anschauung; alle Personen erfunden.
 1. Seite `site/src/sections/bausteine/<name>.tsx` mit dem Gerüst `BausteinSeite` (Beispiele, Verwendung, Zum Prüfen).
    Beispiele immer in `<Example>`, damit Farbschema und Vergleich greifen; nur erfundene Beispieldaten.
 2. Eintrag in `ENTRIES` (`site/src/registry.ts`), Titel auf Deutsch, der Name im Code als `code` (z. B. «Farbschema», `ColorSchemeToggle`), Gruppe `Bausteine`, Status (`entwicklung` → `beta` →
-   `freigegeben`; bei Bausteinen zeigt das Schild den Stand aus «Status & Verlauf», #302), Konzept und Issues; dazu die id an der passenden Stelle in `site/src/menue.ts` (Hauptmenü bzw.
+   `freigegeben`; bei Bausteinen zeigt das Schild den Stand aus «Status & Verlauf», #302), Konzept und Issues; dazu ein Icon in `site/src/seiten-icons.ts` und die id an der passenden Stelle in `site/src/menue.ts` (Hauptmenü bzw.
    Untergruppe), sonst schlägt der Test der Menüstruktur fehl.
 3. Kennung im HTML: `data-edx="<id>"` am äussersten Element und an jedem Teil mit `data-slot`, dazu die Zuordnung in
    `scripts/verwendung.mjs` und der Name in `src/inspector-titel.ts` (#280; Test `tests/entwicklermodus.test.tsx`).

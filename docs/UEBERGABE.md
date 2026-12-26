@@ -9,7 +9,11 @@ nachführen.
 
 - Auftrag vom 26.12.2026 (Kachel «Ganzer Vorschlag», anhand von Bildern): nummeriertes Inhaltsverzeichnis, deutsche Namen
   mit Code-Name daneben, «Freigaben & Status» als eigene Seite, Untergruppe «Personen & Rechte» in den Fachbausteinen.
-  Status: Im Test nach dem Merge.
+  PR #373 gemergt. Status: Im Test.
+- #375 (Auftrag vom 26.12.2026): «Freigaben & Status» gruppiert, nummeriert und sortierbar mit `DataTable`. Status: Im Test
+  nach dem Merge.
+- #378 (Kachel vom 26.12.2026): Icon je Seite im Menü und im Inhaltsverzeichnis (`site/src/seiten-icons.ts`). Status: Im
+  Test nach dem Merge.
 - Nicht geprüft: Screenreader. Status: Offen.
 
 ## Nachtrag 26.12.2026 – Anmeldung, Einmalcode und zweiter Faktor (#374)
@@ -70,7 +74,8 @@ nachführen.
 ## Nachtrag 25.12.2026 – Modul-Icon links oben (#361)
 
 - Auftrag vom 25.12.2026: Jedes Modul zeigt links oben sein Icon in der gewählten Fassung. `AppHeader` und
-  `SideNavHeader` (`module`) angepasst. PR #363, 24 Referenzbilder neu (6 Seiten). Status: Im Test nach dem Merge.
+  `SideNavHeader` (`module`) angepasst. PR #363, 24 Referenzbilder neu (6 Seiten), #361 am
+  26.12.2026 abgenommen und geschlossen. Status: Erledigt.
 - Übernahme nach dem Release 0.17.0: Glossary entfernt sein eigenes `icon` (EduKSX-Glossary#919), Registry erhält das Icon
   mit dem Update von selbst, im Browser prüfen. Status: Offen.
 - Nicht geprüft: Screenreader, Einbau in einem Modul. Status: Offen.
