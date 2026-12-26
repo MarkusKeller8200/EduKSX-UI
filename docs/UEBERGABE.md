@@ -39,8 +39,8 @@ nachführen.
   Status: Erledigt.
 - Nicht geprüft, braucht echte Geräte: Excel unter Windows, Safari, Screenreader, Handy, Authenticator-App (#368, #398, #399). Status: Offen.
 - Docker-Skripte unter Windows (#370): `aktualisieren.ps1` lief am 26.12.2026 auf dem Entwicklungsrechner und baute und startete den
-  Container über `docker-lokal.ps1 -LokaleModule`. Es fehlen: Testseite öffnet sich von selbst, GUI-Tester prüft ein lokales Modul.
-  Status: Offen.
+  Container über `docker-lokal.ps1 -LokaleModule`. Testseite öffnet sich von selbst, GUI-Tester prüft ein lokales Modul (Glossary).
+  Am 26.12.2026 abgehakt und geschlossen. Status: Erledigt.
 - Token auf dem DEV-Server eingetragen (#358), «Stand nach GitHub» getestet: PR #405 gemergt. Es gilt ein Jahr, bis
   26.12.2027; erneuern nach `gui-tester/README.md`. Status: Erledigt.
 
@@ -100,7 +100,7 @@ nachführen.
   auf dem Entwicklungsrechner von selbst laufen. Das Volume `eduksx-ui-daten` bleibt (`external`), der Container von vor
   Compose wird beim ersten Lauf abgelöst; Port und «lokale Module» übernimmt das Skript von ihm. PR #369
   gemergt, erster Build auf dem Entwicklungsrechner gelungen, Daten noch da, #367 geschlossen. Status: Erledigt.
-- `docker-lokal.ps1` und `aktualisieren.ps1` unter Windows (#370, `triage`): teilweise geprüft, siehe «Restliche Punkte». Status: Offen.
+- `docker-lokal.ps1` und `aktualisieren.ps1` unter Windows geprüft (#370), siehe «Restliche Punkte». Status: Erledigt.
 
 ## Nachtrag 25.12.2026 – Seitenleiste «Schlicht» (#362, PR #364)
 
