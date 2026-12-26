@@ -5,6 +5,14 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Überarbeitung nur bei «Übernahme nötig» (#420)
+
+- Auftrag vom 26.12.2026 (Kachel «Nur bei Übernahme nötig»): Ein Punkt entsteht nur noch bei einem veröffentlichten
+  CHANGELOG-Eintrag mit «Übernahme nötig», je Modul und Änderung (KONZEPT-BAUSTEINE §6.4). Status: Im Test.
+- Beim ersten Start entfernt der DEV-Server die 461 alten Punkte aus seiner Datenbank. Status: Im Test.
+- Nach dem Merge den Workflow «Verwendet in» einmal starten: Er trägt die Paketversion von Registry in
+  `site/src/modul-stand.json` ein und aktualisiert Glossary. Status: Offen.
+
 ## Nachtrag 26.12.2026 – Registry-Cockpit des externen Designers (#413–#416)
 
 - Auftrag vom 26.12.2026 (Kachel «Alle 14 wie empfohlen»): 14 Vorschläge aus der Beurteilung der Studie Registry-Cockpit umsetzen,

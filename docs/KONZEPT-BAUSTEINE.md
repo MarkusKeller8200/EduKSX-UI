@@ -1500,7 +1500,7 @@ Jede Baustein-Seite der App (Testseite, GUI-Tester, Prüfseiten) hat die Reiter:
 | --- | --- |
 | **Beispiele** | Beispiele in der Vorschau-Leiste (hell, dunkel, Kontrast, Theme, Ansichten, Geräte), Beispielcode, «Zum Prüfen» |
 | **Status & Verlauf** | verbindlicher und offener Stand («Stand vom …», Art der Änderung), «Geändert in» aus dem CHANGELOG, je Stand Änderungen, Issues und Verlauf (Datum, Person, Status, Bemerkung) |
-| **Überarbeitung** | nach einer Freigabe die Modulseiten, die angepasst werden müssen, mit Abhaken |
+| **Überarbeitung** | Änderungen mit «Übernahme nötig», die ein Modul betreffen, je Modul ein Punkt mit Abhaken (§6.4, #420) |
 | **Verwendet in** | Modulseiten, die den Baustein heute importieren, unabhängig von einer Freigabe; `site/src/verwendung.json`, wöchentlich per Workflow aus den Modul-Repos (#134) |
 | **Wünsche** | Verbesserungswünsche mit Text, Person, Datum und Version, in die sie eingeflossen sind |
 
@@ -1534,11 +1534,22 @@ lässt sich nach jeder Spalte sortieren (#375).
   «abgelöst».
 - Ausgangslage eines Bausteins ohne Eintrag: ein Stand in Entwicklung (der bestehende Baustein).
 
-### 6.4 Nach einer Freigabe
+### 6.4 Überarbeitung in den Modulen (#420)
 
-Alle Modulseiten aus «Verwendet in» werden als **«zu überarbeiten»** vorgemerkt. Jede Seite wird geprüft, an die
-Vorlage angepasst und abgehakt (Datum, Person). Eine neue Freigabe ersetzt die Liste der vorherigen. Die Anpassung im
-Modul läuft über ein Issue im Modul-Repo.
+Entscheid vom 26.12.2026 (Kachel «Nur bei Übernahme nötig»). Status: Im Test.
+
+- **Wann ein Punkt entsteht:** wenn ein veröffentlichter Eintrag im CHANGELOG **«Übernahme nötig»** sagt (§6.10) und einen
+  Baustein nennt, den das Modul laut «Verwendet in» importiert. Es gibt **einen Punkt je Modul und Änderung**, nicht je
+  Datei; die betroffenen Dateien klappen darunter auf. Die Freigabe eines Bausteins merkt nichts mehr vor.
+- **Korrekturen und Erweiterungen** ergeben keinen Punkt: Das Modul erhält sie mit der neuen Paketversion.
+- **Abhaken** einzeln oder unter «Freigaben & Status» für ein ganzes Modul, nach einer Rückfrage. Datum und Person werden
+  festgehalten; Abgehaktes lässt sich wieder öffnen.
+- **Nichts erledigt sich von selbst:** Die Seite zeigt, ob das Modul die nötige Paketversion schon hat. Das beweist aber
+  nicht, dass es angepasst ist.
+- **Später dazugekommene Bausteine:** `site/src/modul-stand.json` hält je Modul die Paketversion fest und, seit welcher
+  Version es einen neu verwendeten Baustein einsetzt. Ältere Änderungen betreffen das Modul dort nicht. Die Datei führt
+  derselbe wöchentliche Lauf wie «Verwendet in».
+- Die Anpassung im Modul läuft über ein Issue im Modul-Repo.
 
 ### 6.5 Wünsche
 
@@ -1550,7 +1561,7 @@ ist kein Entwicklungsauftrag.
 
 | Ort | Rolle |
 | --- | --- |
-| **SQLite-Datei** des Servers der App (auf DEV im Volume) | führender Arbeitsstand: Knöpfe für Version, Prüfung, Freigabe, Wünsche, Überarbeitung |
+| **SQLite-Datei** des Servers der App (auf DEV im Volume) | führender Arbeitsstand: Knöpfe für Version, Prüfung, Freigabe, Wünsche, abgehakte Übernahmen |
 | **`site/src/stand.json`** im Repo | Ausgangslage und freigegebener Stand; GitHub Pages und Module lesen nur diesen |
 
 - Ohne Server (GitHub Pages) zeigt die App den Stand aus `stand.json`, ohne Knöpfe.
@@ -1669,3 +1680,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-26: §6.2 «Freigaben & Status» als eigene Seite der Testseite (#372), gruppiert und sortierbar (#375).
 - 2026-12-26: §6.6 eigener Rechner ohne Datenbank, Stand nur zum Ansehen (#406).
 - 2026-12-26: 2.17b Menü oben oder Seitenleiste; 2.37, 2.38, 2.39 und 2.42 aus dem Registry-Cockpit ergänzt (#413–#416).
+- 2026-12-26: §6.4 Überarbeitung nur bei «Übernahme nötig», je Modul gesammelt abhaken (#420).

@@ -4,7 +4,7 @@ import START from './stand.json';
 import VERWENDUNG from './verwendung.json';
 
 /**
- * GUI-Prototypen (DS13, DS25, KONZEPT-BAUSTEINE §6): Versionen, Status, Überarbeitungen und Wünsche je Baustein.
+ * GUI-Prototypen (DS13, DS25, KONZEPT-BAUSTEINE §6): Versionen, Status, Übernahmen und Wünsche je Baustein.
  * Status Entwicklung → Prüfung → Freigegeben, keine Versionsnummer je Baustein (DS36: es zählt die Paketversion, «geändert
  * in» aus dem CHANGELOG), höchstens ein offener Stand; bis zur nächsten Freigabe bleibt die zuletzt freigegebene verbindlich, ältere
  * gelten als «abgelöst». Jeder Schritt mit Datum, Person und Bemerkung.
@@ -24,8 +24,9 @@ export const VERSION_STATUS_LABELS: Record<VersionStatus, string> = {
 export type Schritt = { datum: string; person: string; status: VersionStatus; bemerkung: string };
 export type Version = { /** Schlüssel des Stands (`stand-<n>`, ältere «1.0.0»), keine Versionsnummer */ version: string; art?: string; status: VersionStatus; aenderungen?: string; issues: number[]; verlauf: Schritt[] };
 export type Wunsch = { id: string; text: string; person: string; datum: string; /** Version, in die der Wunsch eingeflossen ist */ version?: string };
-export type Ueberarbeitung = { modul: string; seite: string; version?: string; erledigt: boolean; erledigtAm?: string; erledigtVon?: string };
-export type BausteinStand = { versionen: Version[]; wuensche?: Wunsch[]; ueberarbeiten?: Ueberarbeitung[] };
+/** Abgehakte Übernahme (#420); was offen ist, leitet `uebernahmen.ts` aus dem CHANGELOG ab. */
+export type Uebernahme = { modul: string; /** z. B. `0.15.0/button` */ aenderung: string; erledigtAm?: string; erledigtVon?: string };
+export type BausteinStand = { versionen: Version[]; wuensche?: Wunsch[]; uebernahmen?: Uebernahme[] };
 export type Verwendung = { modul: string; seite: string };
 
 export type ProtoDaten = {
@@ -57,7 +58,6 @@ export function stand(id: string, daten: ProtoDaten = STATISCH) {
         verbindlich: [...s.versionen].reverse().find((v) => v.status === 'freigegeben'),
         offen: s.versionen.find((v) => v.status === 'entwicklung' || v.status === 'pruefung'),
         versionen: s.versionen,
-        ueberarbeiten: s.ueberarbeiten ?? [],
         wuensche: s.wuensche ?? [],
         verwendung: daten.verwendung[id] ?? [],
     };
@@ -102,7 +102,7 @@ export const GITHUB_TEXTE: Record<GithubErgebnis['status'], string> = {
 
 export type Sammelfreigabe = { stand: Record<string, BausteinStand>; fehler: { key: string; text: string }[] } & GithubAntwort;
 
-export type Schrittart = 'version' | 'status' | 'wunsch' | 'ueberarbeitung';
+export type Schrittart = 'version' | 'status' | 'wunsch';
 
 /** Stand der GUI-Prototypen und Schritte (nur mit Server). Fehler wirft `ausfuehren` mit deutscher Meldung. */
 export function usePrototypen() {
@@ -121,7 +121,13 @@ export function usePrototypen() {
         setzen({ ...aktuell, stand: { ...aktuell.stand, ...r.stand } });
         return r;
     }, []);
-    return { daten, ausfuehren, freigeben };
+    /** Übernahmen abhaken oder wieder öffnen (#420), einzeln oder gesammelt in einer Anfrage. */
+    const abhaken = useCallback(async (punkte: { key: string; modul: string; aenderung: string }[], erledigt: boolean) => {
+        const body = { punkte: punkte.map(({ key, modul, aenderung }) => ({ key, modul, aenderung })), erledigt };
+        const r = await api<{ stand: Record<string, BausteinStand> }>('/api/prototypen/uebernahmen', { method: 'POST', body: JSON.stringify(body) });
+        setzen({ ...aktuell, stand: { ...aktuell.stand, ...r.stand } });
+    }, []);
+    return { daten, ausfuehren, freigeben, abhaken };
 }
 
 /** Nur für Tests: Stand zurücksetzen. */
@@ -130,7 +136,7 @@ export function _zuruecksetzen() {
     geladen = false;
 }
 
-/** Anzeige eines Stands über seinen Schlüssel (für Wünsche und Überarbeitungen); unbekannt: der Schlüssel selbst. */
+/** Anzeige eines Stands über seinen Schlüssel (für Wünsche); unbekannt: der Schlüssel selbst. */
 export function standNameVon(id: string, schluessel: string, daten: ProtoDaten = STATISCH): string {
     const v = stand(id, daten).versionen.find((x) => x.version === schluessel);
     return v ? standName(v) : schluessel;

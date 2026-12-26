@@ -93,6 +93,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Geändert
 
+- **Überarbeitung nur bei «Übernahme nötig» (#420, KONZEPT-BAUSTEINE §6.4):** Auf der Testseite gibt es einen Punkt je Modul
+  und Änderung statt je Datei, abhakbar einzeln oder für ein ganzes Modul. Eine Freigabe merkt nichts mehr vor, die alten
+  Listen entfallen. `EDX-UI:freigaben`
 - **Kennzahl und Diagrammtitel (#414, #415):** Der Wert der `Metric` ist grösser (30 statt 24 px), Diagrammtitel sehen aus wie
   Kartentitel. `EDX-UI:karten` `EDX-UI:diagramme`
 - **Mehrfachauswahl im Feld (#388):** `MultiSelect` übernimmt Pflicht, Fehler, Hinweis und «gesperrt» vom `Field`. **Übernahme
