@@ -32,7 +32,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 - **Anmeldung für alle Module (#374, KONZEPT-BAUSTEINE §2.47):** `LoginForm` kennt neu Passkey (`onPasskey`), eingeschaltete
   Anbieter (`providers`: Ident, Microsoft, Google, Edulog, weitere), `identifier` (Benutzername, E-Mail oder beides),
-  «Passwort vergessen?» und «Konto erstellen». Ohne diese Angaben bleibt alles wie bisher. Der zweite Schritt
+  «Passwort vergessen?» und «Konto erstellen». Ident, Microsoft und Google mit Logo; für Google muss die CSP des
+  Moduls `img-src data:` erlauben. Ohne diese Angaben bleibt alles wie bisher. Der zweite Schritt
   `OneTimeCodeForm` steht in `@eduksx/ui/experimental`. `EDX-UI:anmeldung`
 - **Einmalcode (#374, §2.80):** `OneTimeCodeInput` in `@eduksx/ui/experimental`, Feld mit sechs Stellen, Einfügen und
   Vorschlag aus dem Passwort-Tresor. `EDX-UI:einmalcode`

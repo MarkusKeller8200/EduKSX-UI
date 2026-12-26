@@ -6,6 +6,7 @@ import { Button, IconButton, buttonClasses } from './button';
 import { EduksxIcon } from './eduksx-icon';
 import { Field, Input } from './field';
 import { OneTimeCodeInput } from './one-time-code';
+import { GOOGLE_LOGO, MICROSOFT_LOGO } from './provider-logos.data';
 import { EyeOffSymbol, EyeSymbol, KeySymbol, LogInSymbol } from './symbols';
 
 /*
@@ -92,7 +93,7 @@ export type LoginProvider = {
     label?: string;
     /** Adresse im Modul, die zum Anbieter weiterleitet (volle Navigation, kein fetch) */
     href: string;
-    /** Logo des Anbieters nach dessen Vorgaben; Ident hat sein Icon schon */
+    /** Logo eines weiteren Anbieters nach dessen Vorgaben; Ident, Microsoft und Google bringen ihres mit */
     icon?: ReactNode;
 };
 
@@ -103,6 +104,18 @@ const ANBIETER: Record<string, string> = {
     edulog: 'Mit Edulog anmelden',
 };
 
+const LOGOS: Record<string, ReactNode> = {
+    ident: <EduksxIcon name="ident" className="size-5" />,
+    microsoft: (
+        <svg viewBox="0 0 21 21" aria-hidden="true" focusable="false" className="size-5">
+            {MICROSOFT_LOGO.map((q) => (
+                <rect key={q.fill} {...q} width={9} height={9} />
+            ))}
+        </svg>
+    ),
+    google: <img src={GOOGLE_LOGO} alt="" className="size-6 shrink-0" />,
+};
+
 /** Knöpfe der eingeschalteten Anbieter, in der übergebenen Reihenfolge. */
 export function LoginProviders({ providers, className }: { providers: LoginProvider[]; className?: string }) {
     if (providers.length === 0) return null;
@@ -110,8 +123,8 @@ export function LoginProviders({ providers, className }: { providers: LoginProvi
         <ul data-edx="anmeldung" data-slot="login-providers" className={cn('grid grid-cols-1 gap-2', className)}>
             {providers.map(({ id, label, href, icon }) => (
                 <li key={id}>
-                    <a href={href} className={buttonClasses({ variant: 'outline', className: 'h-auto! min-h-9 w-full py-1.5 whitespace-normal!' })}>
-                        {icon ?? (id === 'ident' ? <EduksxIcon name="ident" size={16} /> : null)}
+                    <a href={href} className={buttonClasses({ variant: 'outline', className: 'h-auto! min-h-9 w-full py-1 whitespace-normal!' })}>
+                        {icon ?? LOGOS[id]}
                         {label ?? ANBIETER[id] ?? id}
                     </a>
                 </li>

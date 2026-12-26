@@ -615,8 +615,11 @@ Kopfzeile, keine Navigation.
   der Meldung des Browsers. Kann der Browser keine Passkeys, fehlt der Knopf; ist er der einzige Weg, steht ein Hinweis.
 - **Anbieter** (`providers`): nur die eingeschalteten, in der Reihenfolge des Moduls. Ident, Microsoft, Google und Edulog
   bringen ihren Text mit, weitere brauchen `label`. Jeder Knopf ist ein Link im Modul (volle Navigation, kein `fetch`).
-- **Logos der Anbieter** sind nicht im Paket, `icon` nimmt sie auf. Google verlangt in seinen Vorgaben das farbige «G» auf
-  weissem Grund; Microsoft stellt eigene Bilder bereit. Ablage der Logos: OFFEN.
+- **Logos der Anbieter** (Kachel vom 26.12.2026): Ident, Microsoft und Google bringen ihr Logo mit, unverändert aus der
+  offiziellen Quelle. Das «G» steht immer auf weissem Grund, auch dunkel und beim Überfahren, wie Google es verlangt. Kein
+  Anbieter ist auffälliger als ein anderer. Status: Im Test.
+- **Edulog ohne Logo:** Das Handbuch «Edulog: Die Marke» erlaubt es nur Teilnehmenden der Föderation; das Recht kommt mit
+  dem Teilnahmevertrag (Art. 17). Bis dahin steht nur der Text, danach nimmt `icon` die Datei auf. Status: Offen.
 - **Schritt 2** (`OneTimeCodeForm`, experimentell): erst nach geprüftem Passwort. Zeigt das Konto, das Feld Einmalcode
   (§2.80) und den Wechsel zum Wiederherstellungscode. `recovery={false}` bei Konten unter der Passkey-Pflicht, dort meldet
   ein solcher Code nicht an (KONZEPT-ANMELDUNG §3d PP3). Meldungen bleiben allgemein.

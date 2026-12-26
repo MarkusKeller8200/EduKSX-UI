@@ -49,6 +49,8 @@ describe('Anmeldung mit Passkey und Anbietern (#374, §2.47)', () => {
             ['Mit Google anmelden', '/g'],
             ['Mit Kantonskonto anmelden', '/k'],
         ]);
+        expect(screen.getByRole('link', { name: 'Mit Google anmelden' }).querySelector('img')).toHaveAttribute('alt', '');
+        expect(screen.getByRole('link', { name: 'Mit Kantonskonto anmelden' }).querySelector('img, svg')).toBeNull();
     });
 
     it('abgebrochener Passkey: deutscher Satz statt Browsermeldung', async () => {

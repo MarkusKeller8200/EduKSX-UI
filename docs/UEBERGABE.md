@@ -17,7 +17,8 @@ nachführen.
 - Auftrag vom 26.12.2026: eine Anmeldung für alle Module. `LoginForm` erweitert, neu `OneTimeCodeForm`,
   `OneTimeCodeInput`, `TwoFactorSetup`, `RecoveryCodes`, `QrCode` (experimenteller Einstieg). PR #377, 12 Referenzbilder
   neu (Anmeldung, Einmalcode, zweiter Faktor). Status: Im Test nach dem Merge.
-- Logos von Microsoft, Google und Edulog: nicht im Paket, Ablage und Vorgaben der Anbieter klären. Status: Offen.
+- Logos (Kachel vom 26.12.2026): Microsoft und Google sind dabei. Status: Im Test. Edulog erst mit Teilnahmevertrag und
+  Logodatei der Geschäftsstelle. Status: Offen.
 - Übernahme in die Module nach dem Release 0.17.0, je Modul ein Issue. Status: Offen.
 - `CopyField` meldet «Kopiert» auch, wenn das Kopieren scheitert; `src/lib/copy.ts` macht es richtig. Status: Offen.
 - Nicht geprüft: Screenreader, echte Authenticator-App, echter Passwort-Tresor, Einbau in einem Modul. Status: Offen.
