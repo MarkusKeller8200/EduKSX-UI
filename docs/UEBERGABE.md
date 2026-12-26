@@ -9,11 +9,12 @@ nachführen.
 
 - Auftrag vom 26.12.2026 (Kachel «Alle 14 wie empfohlen»): 14 Vorschläge aus der Beurteilung der Studie Registry-Cockpit umsetzen,
   Fehler zuerst. Bestehende Aufrufe gelten unverändert; das Original im Designlabor bleibt, wie es ist.
-  PR #417. Referenzbilder neu; mitbetroffen sind die Seitenmuster mit Listen (Trennlinien) und die Kopfzeile bei «Kontrast erhöht».
-- #413 Fehler: Trennlinien und runder Avatar im Eintrag, Modul-Symbol in der Kennzahl, Diagrammfarben an einem Bereich. Status: Im Test.
-- #414 Status im Eintrag, grosses Symbol und grösserer Wert in der Kennzahl, Avatar farbig. Status: Im Test.
-- #415 Diagramme: Säulen, Obergrenze, Gruppen, Anteil in der Mitte, Links. Status: Im Test.
-- #416 Menü oben mit Symbolen, Fläche und «Mehr»; Regel höchstens sechs Hauptpunkte (KONZEPT-BAUSTEINE §2.17b). Status: Im Test.
+  PR #417 gemergt, Issues am 26.12.2026 abgehakt und geschlossen. Status: Erledigt.
+  Referenzbilder neu; mitbetroffen sind die Seitenmuster mit Listen (Trennlinien) und die Kopfzeile bei «Kontrast erhöht».
+- #413 Fehler: Trennlinien und runder Avatar im Eintrag, Modul-Symbol in der Kennzahl, Diagrammfarben an einem Bereich. Status: Erledigt.
+- #414 Status im Eintrag, grosses Symbol und grösserer Wert in der Kennzahl, Avatar farbig. Status: Erledigt.
+- #415 Diagramme: Säulen, Obergrenze, Gruppen, Anteil in der Mitte, Links. Status: Erledigt.
+- #416 Menü oben mit Symbolen, Fläche und «Mehr»; Regel höchstens sechs Hauptpunkte (KONZEPT-BAUSTEINE §2.17b). Status: Erledigt.
 - DS31 in EduKSX-Architektur um diese Regel ergänzen (EduKSX-Architektur#462, `triage`). Status: Offen.
 - Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox (#398, #399). Status: Offen.
 
@@ -29,14 +30,17 @@ nachführen.
 ## Nachtrag 26.12.2026 – Restliche Punkte (#359, #385, #398, #400)
 
 - Auftrag vom 26.12.2026: alles Offene in EduKSX-UI erledigen, Punkte anderer Repositorys nur als Issue festhalten (PR #402).
+  #359, #385 und #400 am 26.12.2026 abgehakt und geschlossen, ebenso der Vergleich im Designlabor (#403, #409). Status: Erledigt.
 - Bausteine auf Englisch und Züritüütsch (#400, KONZEPT-BAUSTEINE §2.89), auf der Testseite umschaltbar. Neuer Text im Baustein:
-  mit `tr('…')` und im selben Commit in beide Kataloge unter `src/languages/`. Status: Im Test.
-- Tabelle von aussen steuern (#359, §2.4a) und Kopierfeld. Status: Im Test.
-- Lizenzübersicht neu erzeugt (#385). Status: Im Test.
+  mit `tr('…')` und im selben Commit in beide Kataloge unter `src/languages/`. Status: Erledigt.
+- Tabelle von aussen steuern (#359, §2.4a). Status: Erledigt. Kopierfeld meldet nur Erfolg. Status: Im Test.
+- Lizenzübersicht neu erzeugt (#385). Status: Erledigt.
 - Firefox 162 geprüft (#398): alle Seiten ohne Fehler. Kopieren und Einfügen in der Tabelle ging dort nicht, ist behoben.
-  Status: Im Test.
+  Status: Erledigt.
 - Nicht geprüft, braucht echte Geräte: Excel unter Windows, Safari, Screenreader, Handy, Authenticator-App (#368, #398, #399). Status: Offen.
-- Docker-Skripte unter Windows (#370) macht die Projektverantwortung. Status: Offen.
+- Docker-Skripte unter Windows (#370): `aktualisieren.ps1` lief am 26.12.2026 auf dem Entwicklungsrechner und baute und startete den
+  Container über `docker-lokal.ps1 -LokaleModule`. Es fehlen: Testseite öffnet sich von selbst, GUI-Tester prüft ein lokales Modul.
+  Status: Offen.
 - Token auf dem DEV-Server eingetragen (#358), «Stand nach GitHub» getestet: PR #405 gemergt. Es gilt ein Jahr, bis
   26.12.2027; erneuern nach `gui-tester/README.md`. Status: Erledigt.
 
@@ -96,7 +100,7 @@ nachführen.
   auf dem Entwicklungsrechner von selbst laufen. Das Volume `eduksx-ui-daten` bleibt (`external`), der Container von vor
   Compose wird beim ersten Lauf abgelöst; Port und «lokale Module» übernimmt das Skript von ihm. PR #369
   gemergt, erster Build auf dem Entwicklungsrechner gelungen, Daten noch da, #367 geschlossen. Status: Erledigt.
-- Nicht geprüft: `docker-lokal.ps1` und `aktualisieren.ps1` unter Windows (#370, `triage`). Status: Offen.
+- `docker-lokal.ps1` und `aktualisieren.ps1` unter Windows (#370, `triage`): teilweise geprüft, siehe «Restliche Punkte». Status: Offen.
 
 ## Nachtrag 25.12.2026 – Seitenleiste «Schlicht» (#362, PR #364)
 
