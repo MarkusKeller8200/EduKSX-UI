@@ -19,7 +19,7 @@ const SPALTEN: DataColumn<Zeile>[] = [
     { key: 'name', label: 'Name' },
     { key: 'klasse', label: 'Klasse' },
 ];
-const TERMINE: CalendarEvent[] = [{ id: 't1', title: 'Elternabend', date: '2027-03-16', start: '19:00', end: '20:30' }];
+const TERMINE: CalendarEvent[] = [{ id: 't1', title: 'Elterngespräch', date: '2027-03-16', start: '10:00', end: '11:30' }];
 
 function Muster() {
     const [tag, setTag] = useState('2027-03-15');
@@ -55,13 +55,15 @@ export function SpracheSeite() {
                         <Muster />
                     </Example>
                     <Example label="Einfache Auswahl für die Einstellungen">
-                        <NativeSelect aria-label="Sprache" value={sprache} onChange={(e) => void spracheWaehlen(e.target.value)} className="max-w-64">
-                            {UI_LANGUAGES.map((l) => (
-                                <option key={l.code} value={l.code} lang={l.code}>
-                                    {l.label}
-                                </option>
-                            ))}
-                        </NativeSelect>
+                        <div className="max-w-64">
+                            <NativeSelect aria-label="Sprache" value={sprache} onChange={(e) => void spracheWaehlen(e.target.value)}>
+                                {UI_LANGUAGES.map((l) => (
+                                    <option key={l.code} value={l.code} lang={l.code}>
+                                        {l.label}
+                                    </option>
+                                ))}
+                            </NativeSelect>
+                        </div>
                     </Example>
                 </div>
             }
