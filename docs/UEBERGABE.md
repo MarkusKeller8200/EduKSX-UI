@@ -9,7 +9,9 @@ nachführen.
 
 - Auftrag vom 26.12.2026 (Kachel «Ganzer Vorschlag», anhand von Bildern): nummeriertes Inhaltsverzeichnis, deutsche Namen
   mit Code-Name daneben, «Freigaben & Status» als eigene Seite, Untergruppe «Personen & Rechte» in den Fachbausteinen.
-  Status: Im Test nach dem Merge.
+  PR #373 gemergt. Status: Im Test.
+- #375 (Auftrag vom 26.12.2026): «Freigaben & Status» gruppiert, nummeriert und sortierbar mit `DataTable`. Status: Im Test
+  nach dem Merge.
 - Nicht geprüft: Screenreader. Status: Offen.
 
 ## Nachtrag 26.12.2026 – Einheitlicher Einstieg für lokales Docker (#367)

@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ENTRIES, GROUPS, hatLebenszyklus } from '../site/src/registry';
-import { alleSeiten, MENUE } from '../site/src/menue';
+import { alleSeiten, MENUE, verzeichnis } from '../site/src/menue';
 import { setSetting } from '../site/src/settings';
 import { App } from '../site/src/app';
 import { _zuruecksetzen } from '../site/src/versionen';
@@ -207,5 +207,33 @@ describe('Testseite', () => {
         window.location.hash = '/freigaben';
         render(<App />);
         expect(screen.getByRole('table', { name: 'Freigaben und Status der Bausteine' })).toBeInTheDocument();
+    });
+
+    it('«Freigaben & Status» (#375): nach Bereich gruppiert mit Nummern des Verzeichnisses, sortierbar, Suche mit Code-Namen', async () => {
+        const user = userEvent.setup();
+        window.location.hash = '/freigaben';
+        const { container } = render(<App />);
+        const tabelle = () => within(screen.getByRole('table', { name: 'Freigaben und Status der Bausteine' }));
+        const gruppen = () => [...container.querySelectorAll('tr[data-slot="table-group"]')].map((g) => g.textContent ?? '');
+        const bereiche = [...new Set(verzeichnis().filter((v) => hatLebenszyklus(v.entry)).map((v) => v.bereich))];
+        expect(gruppen()).toHaveLength(bereiche.length);
+        bereiche.forEach((b, i) => expect(gruppen()[i]).toContain(b));
+        const farbschema = verzeichnis().find((v) => v.entry.id === 'farbschema')!;
+        const zeile = tabelle().getByRole('link', { name: 'Farbschema' }).closest('tr')!;
+        expect(within(zeile).getByText(farbschema.nummer)).toBeInTheDocument();
+
+        await user.selectOptions(screen.getByRole('combobox', { name: 'Gruppieren' }), 'Untergruppe');
+        expect(gruppen().slice(1, 4).map((g) => g.replace(/\s*\d+ Zeilen?$/, ''))).toEqual(['3.1–3.4 Kopf und Fuss', '3.5–3.8 Einstellungen', '3.9–3.12 Einstieg']);
+        await user.selectOptions(screen.getByRole('combobox', { name: 'Gruppieren' }), 'Ohne');
+        expect(gruppen()).toHaveLength(0);
+        await user.click(tabelle().getByRole('button', { name: /^Überarbeitung/ }));
+        await user.click(tabelle().getByRole('button', { name: /^Überarbeitung/ }));
+        const zahlen = [...container.querySelectorAll('tbody tr')].map((r) => Number(/(\d+) offen/.exec(r.textContent ?? '')?.[1] ?? 0));
+        expect(zahlen[0]).toBeGreaterThan(0);
+        expect(zahlen).toEqual([...zahlen].sort((a, b) => b - a));
+
+        await user.type(screen.getByRole('searchbox', { name: 'In der Tabelle suchen' }), 'ColorSchemeToggle');
+        expect(tabelle().getAllByRole('link').map((a) => a.textContent)).toEqual(['Farbschema']);
+        window.localStorage.removeItem('eduksx:tabelle:testseite-freigaben');
     });
 });

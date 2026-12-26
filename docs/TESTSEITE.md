@@ -18,7 +18,7 @@ abnahmebereit, wenn er dort hell und dunkel und in allen Pflicht-Ansichten (§3)
 | Seiten | `site/src/registry.ts` | eine Zeile je Seite: deutscher Titel, Code-Name (`code`, #372), Gruppe, Status, Konzept, Issues, Komponente |
 | Menüstruktur | `site/src/menue.ts` | 11 Hauptmenüs mit Symbol, Erklärung und Untergruppen (#179, #372); jede Seite genau einmal (Test) |
 | Inhaltsverzeichnis | `site/src/sections/uebersicht.tsx` | Startseite der App: Bereiche und Seiten nummeriert in der Reihenfolge des Menüs, Sprungleiste, je Seite Name, Code-Name, Stand und Zweck (#372) |
-| Freigaben & Status | `site/src/sections/freigaben.tsx` | eigene Seite `#/freigaben` mit Stand aller Bausteine und Sammelfreigabe (#351, #372) |
+| Freigaben & Status | `site/src/sections/freigaben.tsx` | eigene Seite `#/freigaben` mit Stand aller Bausteine und Sammelfreigabe (#351, #372); `DataTable` mit den Nummern des Inhaltsverzeichnisses, gruppiert nach Bereich, Untergruppe oder Status, sortierbar (#375) |
 | Menü umschalten | Kopfzeile «Menü» | Seitenleiste (`SidebarLayout` + `SideNav`) in der Variante Schlicht (Vorgabe, #362), Fläche oder Balken, gemerkt je Browser |
 | Kopfzeile mit Vorschau, Fusszeile, Rahmen | `site/src/app.tsx` | `AppHeader`/`AppFooter` wie in den Modulen; Gerätevorschau, Menü, Vergleich; Navigation |
 | Einstellungen | `site/src/settings.ts` | je Browser in `localStorage`, nur Anzeige, ändert nichts für andere |

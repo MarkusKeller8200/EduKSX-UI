@@ -1,11 +1,80 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Alert } from '../../../src/components/alert';
 import { Button } from '../../../src/components/button';
+import { DataTable, type DataColumn, type DataRow } from '../../../src/components/data-table';
 import { AlertDialog } from '../../../src/components/dialog';
 import { Checkbox, Field, Textarea } from '../../../src/components/field';
-import { ENTRIES, hatLebenszyklus } from '../registry';
-import { Table } from '../ui';
-import { GITHUB_TEXTE, stand, standName, standNachGithub, usePrototypen, VERSION_STATUS_LABELS } from '../versionen';
+import { verzeichnis } from '../menue';
+import { ENTRIES, hatLebenszyklus, titelMitCode } from '../registry';
+import { GITHUB_TEXTE, stand, standName, standNachGithub, usePrototypen, VERSION_STATUS_LABELS, type ProtoDaten, type Version } from '../versionen';
+
+type Zeile = DataRow & {
+    titel: string;
+    nummer: string;
+    bereich: string;
+    untergruppe: string;
+    /** Name mit Code-Name, damit die Suche beide findet */
+    baustein: string;
+    code?: string;
+    status: string;
+    verbindlich: string;
+    inArbeit: string;
+    ueberarbeitung: number;
+    wuensche: number;
+    offen: boolean;
+};
+
+/** «25.12.2026» → «2026-12-25», damit nach Datum sortiert wird; ohne Datum zuerst. */
+const sortDatum = (text: string) => /(\d\d)\.(\d\d)\.(\d{4})/.exec(text)?.slice(1).reverse().join('-') ?? '';
+
+/** In der Tabelle nur das Datum, der Spaltentitel sagt den Rest. */
+const kurz = (v: Version) => standName(v).replace('Stand vom ', '');
+
+function zeileVon({ entry, nummer, bereich, untergruppe }: ReturnType<typeof verzeichnis>[number], daten: ProtoDaten): Zeile {
+    const s = stand(entry.id, daten);
+    return {
+        id: entry.id,
+        titel: entry.title,
+        nummer,
+        bereich,
+        untergruppe,
+        baustein: titelMitCode(entry),
+        code: entry.code,
+        status: VERSION_STATUS_LABELS[(s.offen ?? s.verbindlich)?.status ?? 'entwicklung'],
+        verbindlich: s.verbindlich ? kurz(s.verbindlich) : '–',
+        inArbeit: s.offen ? `${kurz(s.offen)} · ${VERSION_STATUS_LABELS[s.offen.status]}` : '–',
+        ueberarbeitung: s.ueberarbeiten.filter((u) => !u.erledigt).length,
+        wuensche: s.wuensche.filter((w) => !w.version).length,
+        offen: Boolean(s.offen),
+    };
+}
+
+const anzahlOffen = (n: number) => (n > 0 ? `${n} offen` : 'keine');
+
+const SPALTEN: DataColumn<Zeile>[] = [
+    { key: 'nummer', label: 'Nr.', width: 58 },
+    {
+        key: 'baustein',
+        label: 'Baustein',
+        width: 204,
+        card: 'title',
+        cell: (z) => (
+            <span className="inline-flex flex-wrap items-baseline gap-x-2 whitespace-normal">
+                <a href={`#/${z.id}`} className="font-medium text-link underline-offset-2 hover:underline">
+                    {z.titel}
+                </a>
+                {z.code && <code className="font-mono text-xs text-muted-foreground">{z.code}</code>}
+            </span>
+        ),
+    },
+    { key: 'verbindlich', label: 'Verbindlich', width: 118, sortValue: (z) => sortDatum(z.verbindlich) },
+    { key: 'inArbeit', label: 'In Arbeit', width: 112, cell: (z) => <span className="whitespace-normal">{z.inArbeit}</span>, sortValue: (z) => sortDatum(z.inArbeit) },
+    { key: 'ueberarbeitung', label: 'Überarbeitung', type: 'number', width: 140, cell: (z) => anzahlOffen(z.ueberarbeitung) },
+    { key: 'wuensche', label: 'Wünsche', type: 'number', width: 108, cell: (z) => anzahlOffen(z.wuensche) },
+    { key: 'status', label: 'Status', type: 'select', options: [VERSION_STATUS_LABELS.entwicklung, VERSION_STATUS_LABELS.pruefung, VERSION_STATUS_LABELS.freigegeben], hidden: true },
+    { key: 'bereich', label: 'Bereich', hidden: true },
+    { key: 'untergruppe', label: 'Untergruppe', hidden: true },
+];
 
 /** Seite «Freigaben & Status» (KONZEPT-BAUSTEINE 6.2, eigene Seite seit #372): lokal/DEV aus dem Speicher, sonst aus stand.json. */
 const anzahlText = (n: number) => (n === 1 ? '1 Baustein' : `${n} Bausteine`);
@@ -18,14 +87,30 @@ export function FreigabenSeite() {
     const [fehler, setFehler] = useState('');
     const [laeuft, setLaeuft] = useState(false);
     const [antwort, setAntwort] = useState<{ ok: boolean; text: string; url?: string } | null>(null);
-    const eintraege = ENTRIES.filter(hatLebenszyklus);
-    const offene = eintraege.filter((e) => stand(e.id, daten).offen).map((e) => e.id);
+    const zeilen = verzeichnis()
+        .filter((v) => hatLebenszyklus(v.entry))
+        .map((v) => zeileVon(v, daten));
+    const offene = zeilen.filter((z) => z.offen).map((z) => z.id);
     const gewaehlt = offene.filter((id) => auswahl.has(id));
     const umschalten = (id: string) => {
         const neu = new Set(auswahl);
         if (!neu.delete(id)) neu.add(id);
         setAuswahl(neu);
     };
+    const spalten: DataColumn<Zeile>[] = [
+        ...(daten.schreiben
+            ? [
+                  {
+                      key: 'auswahl',
+                      label: 'Auswahl',
+                      width: 80,
+                      action: true,
+                      cell: (z: Zeile) => z.offen && <Checkbox label={<span className="sr-only">{z.titel} auswählen</span>} checked={auswahl.has(z.id)} onChange={() => umschalten(z.id)} />,
+                  },
+              ]
+            : []),
+        ...SPALTEN,
+    ];
     const oeffnen = () => {
         setBemerkung('');
         setFehler('');
@@ -120,33 +205,20 @@ export function FreigabenSeite() {
                     </Alert>
                 )}
             </AlertDialog>
-            <Table head={[...(daten.schreiben ? ['Auswahl'] : []), 'Baustein', 'Verbindlich', 'In Arbeit', 'Überarbeitung', 'Wünsche']} caption="Freigaben und Status der Bausteine">
-                {eintraege.map((e) => {
-                    const s = stand(e.id, daten);
-                    const offen = s.ueberarbeiten.filter((u) => !u.erledigt).length;
-                    const wuensche = s.wuensche.filter((w) => !w.version).length;
-                    return (
-                        <tr key={e.id}>
-                            {daten.schreiben && (
-                                <td>
-                                    {s.offen && (
-                                        <Checkbox label={<span className="sr-only">{e.title} auswählen</span>} checked={auswahl.has(e.id)} onChange={() => umschalten(e.id)} />
-                                    )}
-                                </td>
-                            )}
-                            <td className="whitespace-nowrap">
-                                <a href={`#/${e.id}`} className="font-medium text-link underline-offset-2 hover:underline">
-                                    {e.title}
-                                </a>
-                            </td>
-                            <td className="whitespace-nowrap">{s.verbindlich ? standName(s.verbindlich) : '–'}</td>
-                            <td className="whitespace-nowrap">{s.offen ? `${standName(s.offen)} · ${VERSION_STATUS_LABELS[s.offen.status]}` : '–'}</td>
-                            <td>{offen > 0 ? `${offen} offen` : 'keine'}</td>
-                            <td>{wuensche > 0 ? `${wuensche} offen` : 'keine'}</td>
-                        </tr>
-                    );
-                })}
-            </Table>
+            {/* Neu aufbauen, sobald der Server antwortet: erst dann gibt es die Spalte «Auswahl». Die Breadcrumbs (44 px) kleben unter der Kopfzeile. */}
+            <div style={{ '--tabelle-oben': 'calc(var(--kopf-hoehe, 0px) + 44px)' } as CSSProperties}>
+                <DataTable
+                    key={String(daten.schreiben)}
+                    caption="Freigaben und Status der Bausteine"
+                    columns={spalten}
+                    rows={zeilen}
+                    groupKeys={['bereich', 'untergruppe', 'status']}
+                    defaultGroupBy="bereich"
+                    storageKey="testseite-freigaben"
+                    exportName="freigaben-status"
+                    scroll="page"
+                />
+            </div>
         </div>
     );
 }

@@ -98,11 +98,13 @@ export const MENUE: MenueGruppe[] = [
     { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', symbol: Wrench, text: 'Hilfen zum Prüfen, Freigeben und Entwickeln, nicht Teil eines Moduls.', kurz: 'Werkzeuge', seiten: ['freigaben', 'entwicklermodus', 'geraetevorschau', 'gui-tester', 'aenderungen', 'schriftgewichte'] },
 ];
 
-const NACH_ID = new Map(ENTRIES.map((e) => [e.id, e]));
+/* Erst beim Aufruf: registry.ts lädt über die Seite «Freigaben & Status» diese Datei. */
+let nachId: Map<string, Entry> | undefined;
 
 /** Seiten einer Liste von ids (unbekannte werden übersprungen). */
 export function seitenVon(ids: string[]): Entry[] {
-    return ids.map((id) => NACH_ID.get(id)).filter((e): e is Entry => Boolean(e));
+    const map = (nachId ??= new Map(ENTRIES.map((e) => [e.id, e])));
+    return ids.map((id) => map.get(id)).filter((e): e is Entry => Boolean(e));
 }
 
 /** Alle Seiten eines Hauptmenüs in Menü-Reihenfolge. */
@@ -118,4 +120,18 @@ export function ortVon(id: string): { haupt?: string; unter?: string } {
         if (u) return { haupt: g.titel, unter: u.titel };
     }
     return {};
+}
+
+/** Alle Seiten in Menü-Reihenfolge mit Nummer («3.5») und Ort: gleiche Nummern in Inhaltsverzeichnis und «Freigaben & Status» (#375). */
+export function verzeichnis(): { entry: Entry; nummer: string; bereich: string; /** mit Nummernbereich, damit die Gruppen in Menü-Reihenfolge stehen: «3.1–3.4 Kopf und Fuss» */ untergruppe: string }[] {
+    return MENUE.flatMap((g, gi) => {
+        const seiten = alleSeiten(g);
+        const nummer = (id: string) => `${gi + 1}.${seiten.findIndex((e) => e.id === id) + 1}`;
+        const gruppen = [...(g.seiten ? [{ titel: g.titel, seiten: g.seiten }] : []), ...(g.unter ?? [])];
+        return gruppen.flatMap((u) => {
+            const [erste, letzte] = [nummer(u.seiten[0]!), nummer(u.seiten.at(-1)!)];
+            const untergruppe = `${erste === letzte ? erste : `${erste}–${letzte}`} ${u.titel}`;
+            return seitenVon(u.seiten).map((entry) => ({ entry, nummer: nummer(entry.id), bereich: `${gi + 1}. ${g.titel}`, untergruppe }));
+        });
+    });
 }
