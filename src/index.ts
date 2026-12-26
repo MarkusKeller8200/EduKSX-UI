@@ -176,6 +176,7 @@ export { Switch } from './components/switch';
 export type { SwitchProps } from './components/switch';
 export { Combobox, MultiSelect, normalizeSearch, filterOptions } from './components/combobox';
 export type { ComboboxOption, ComboboxProps, MultiSelectProps } from './components/combobox';
+export type { OptionSearch } from './lib/option-search';
 export { DatePicker, parseDate, formatDate } from './components/date-picker';
 export type { DatePickerProps } from './components/date-picker';
 export { FileDrop, Attachment, checkFiles, acceptsFile, formatBytes } from './components/file-upload';

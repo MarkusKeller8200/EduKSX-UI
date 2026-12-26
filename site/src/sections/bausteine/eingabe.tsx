@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '../../../../src/components/button';
 import { ButtonGroup } from '../../../../src/components/button-group';
-import { Combobox, MultiSelect, type ComboboxOption } from '../../../../src/components/combobox';
+import { Combobox, MultiSelect, filterOptions, normalizeSearch, type ComboboxOption } from '../../../../src/components/combobox';
 import { DatePicker, formatDate } from '../../../../src/components/date-picker';
 import { Checkbox, Field, NativeSelect } from '../../../../src/components/field';
 import { Attachment, FileDrop } from '../../../../src/components/file-upload';
@@ -222,11 +222,17 @@ import { Switch } from '@eduksx/ui';
     );
 }
 
+/** Erfundener Server: antwortet nach kurzer Zeit, bei «fehler» gar nicht. */
+const personenSuchen = (q: string) =>
+    new Promise<ComboboxOption[]>((ja, nein) => window.setTimeout(() => (normalizeSearch(q) === 'fehler' ? nein(new Error('Beispiel')) : ja(filterOptions(PERSONEN, q))), 600));
+
 export function AuswahlSucheSeite() {
     const [person, setPerson] = useState<string | null>(null);
+    const [fern, setFern] = useState<string | null>(null);
     return (
         <BausteinSeite
             beispiele={
+                <div className="grid gap-4">
                 <Example label="Auswahl mit Suche" className="grid max-w-md gap-3">
                     <Field label="Person" hint="Tippen filtert, auch ohne Akzente: «zurcher» findet «Zürcher».">
                         <Combobox options={PERSONEN} value={person} onChange={setPerson} placeholder="Name eingeben …" />
@@ -235,35 +241,64 @@ export function AuswahlSucheSeite() {
                         Gewählt: {PERSONEN.find((p) => p.value === person)?.label ?? 'niemand'}
                     </p>
                 </Example>
+                <Example label="Treffer vom Server" className="grid max-w-md gap-3">
+                    <Field label="Person suchen" hint="Ab zwei Zeichen. «fehler» zeigt eine fehlgeschlagene Suche.">
+                        <Combobox onSearch={personenSuchen} value={fern} onChange={setFern} placeholder="Name eingeben …" />
+                    </Field>
+                </Example>
+                </div>
             }
             code={`
 import { Combobox } from '@eduksx/ui';
 
 <Field label="Person"><Combobox options={personen} value={id} onChange={setId} /></Field>
+
+// lange Personenlisten: Treffer vom Server, nie die ganze Liste im Browser
+<Field label="Person">
+  <Combobox onSearch={(q, signal) => api.personen(q, { signal })} selected={person} value={person?.value ?? null} onChange={setId} />
+</Field>
 `}
-            pruefen={['Tippen filtert ohne Akzente und Gross/Klein', 'Zusatzangabe je Eintrag (z. B. Klasse)', 'Pfeiltasten, Enter wählt, Esc schliesst', 'Anzahl Treffer wird angesagt']}
+            pruefen={['Tippen filtert ohne Akzente und Gross/Klein', 'Zusatzangabe je Eintrag (z. B. Klasse)', 'Pfeiltasten, Enter wählt, Esc schliesst', 'Anzahl Treffer wird angesagt', 'Vom Server: ab zwei Zeichen, «Wird gesucht», Fehler mit «Nochmals versuchen»']}
         />
     );
 }
 
 export function MehrfachauswahlSeite() {
     const [klassen, setKlassen] = useState<string[]>(['1a', '2b']);
+    const [pflicht, setPflicht] = useState<string[]>([]);
+    const [personen, setPersonen] = useState<string[]>([]);
     return (
         <BausteinSeite
             beispiele={
-                <Example label="Mehrfachauswahl" className="grid max-w-md gap-3">
-                    <div className="grid gap-1.5">
-                        <p className="text-sm font-medium">Klassen</p>
-                        <MultiSelect label="Klassen" options={KLASSEN} value={klassen} onChange={setKlassen} placeholder="Klassen wählen …" />
-                    </div>
-                </Example>
+                <div className="grid gap-4">
+                    <Example label="Mehrfachauswahl" className="grid max-w-md gap-3">
+                        <Field label="Klassen">
+                            <MultiSelect label="Klassen" options={KLASSEN} value={klassen} onChange={setKlassen} placeholder="Klassen wählen …" />
+                        </Field>
+                    </Example>
+                    <Example label="Pflicht, Fehler und gesperrt" className="grid max-w-md gap-5">
+                        <Field label="Zielgruppen" required error={pflicht.length === 0 ? 'Wähle mindestens eine Klasse.' : undefined}>
+                            <MultiSelect label="Zielgruppen" options={KLASSEN} value={pflicht} onChange={setPflicht} />
+                        </Field>
+                        <Field label="Klassen vom Vorjahr" hint="Abgeschlossen, nicht mehr änderbar." disabled>
+                            <MultiSelect label="Klassen vom Vorjahr" options={KLASSEN} value={['3a', '3b']} onChange={() => undefined} />
+                        </Field>
+                    </Example>
+                    <Example label="Personen vom Server" className="grid max-w-md gap-3">
+                        <Field label="Personen" hint="Ab zwei Zeichen.">
+                            <MultiSelect label="Personen" onSearch={personenSuchen} value={personen} onChange={setPersonen} placeholder="Personen suchen …" />
+                        </Field>
+                    </Example>
+                </div>
             }
             code={`
 import { MultiSelect } from '@eduksx/ui';
 
-<MultiSelect label="Klassen" options={klassen} value={gewaehlt} onChange={setGewaehlt} />
+<Field label="Klassen" required error={fehler}>
+  <MultiSelect label="Klassen" options={klassen} value={gewaehlt} onChange={setGewaehlt} />
+</Field>
 `}
-            pruefen={['Suche in der Liste', '«Alle» / «Keine» (bei Suche nur für die Treffer)', 'Gewählte Werte als Kennzeichen, einzeln entfernbar (24 px)', 'Esc schliesst, Fokus zurück an den Knopf']}
+            pruefen={['Suche in der Liste', '«Alle» / «Keine» (bei Suche nur für die Treffer)', 'Gewählte Werte als Kennzeichen, einzeln entfernbar (24 px)', 'Esc schliesst, Fokus zurück an den Knopf', 'Pflicht, Fehler und gesperrt wie bei den anderen Feldern']}
         />
     );
 }
