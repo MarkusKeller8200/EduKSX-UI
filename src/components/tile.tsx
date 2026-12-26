@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /**
  * Startseite mit Kacheln (DS24, KONZEPT-OBERFLAECHE §3.2): grosse Kacheln mit Symbol, Titel, lebendem Inhalt und einer
@@ -68,7 +69,8 @@ export type DockAction = { label: string; icon: ReactNode; href?: string; onClic
  * Dock mit den drei bis fünf Hauptaktionen, nur auf dem Handy (fest unten, Daumenbereich); ab `desk` ausgeblendet,
  * dort stehen die Aktionen in der Kopfzeile bzw. auf den Kacheln. Ziele mind. 44 px.
  */
-export function Dock({ actions, label = 'Hauptaktionen', preview = false, className }: { actions: DockAction[]; label?: string; /** Nur Vorschau (Testseite): im Fluss statt fest unten, immer sichtbar */ preview?: boolean; className?: string }) {
+export function Dock({ actions, label = tr('Hauptaktionen'), preview = false, className }: { actions: DockAction[]; label?: string; /** Nur Vorschau (Testseite): im Fluss statt fest unten, immer sichtbar */ preview?: boolean; className?: string }) {
+    useUiLanguage();
     return (
         <nav
             data-edx="startseite"

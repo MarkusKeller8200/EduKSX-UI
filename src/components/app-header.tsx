@@ -7,6 +7,7 @@ import { ModuleLinkIcon, ModuleSwitcher, type ModuleLink } from './module-switch
 import { Sheet } from './sheet';
 import type { SitemapLinkComponent } from './sitemap';
 import { MenuSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /** Schliesst das Menü auf dem Handy; mit `danach` läuft ein Schritt nach dem Schliessen, z. B. die Suche öffnen. */
 export type CloseMobileMenu = (danach?: () => void) => void;
@@ -70,7 +71,7 @@ export function AppHeader({
     sticky = false,
     mobileMenu,
     mobileMenuFooter,
-    mobileMenuTitle = 'Menü',
+    mobileMenuTitle = tr('Menü'),
     mobileActions,
     secondRow,
     linkComponent: Link,
@@ -78,6 +79,7 @@ export function AppHeader({
     alignClassName = 'mx-auto',
     className,
 }: AppHeaderProps) {
+    useUiLanguage();
     const kopf = useRef<HTMLElement>(null);
     const [offen, setOffen] = useState(false);
     const handy = mobileMenu !== undefined || mobileActions !== undefined;
@@ -134,7 +136,7 @@ export function AppHeader({
                 <div className={cn(inhalt, 'gap-y-2 py-2', handy ? 'gap-x-2 desk:flex-wrap desk:gap-x-4' : 'flex-wrap gap-x-4')}>
                     {mobileMenu !== undefined && (
                         <span className="-ml-2 shrink-0 desk:hidden">
-                            <IconButton label={`${mobileMenuTitle} öffnen`} icon={<MenuSymbol />} tooltipSide="bottom" aria-haspopup="dialog" aria-expanded={offen} onClick={() => setOffen(true)} />
+                            <IconButton label={tr('{0} öffnen', mobileMenuTitle)} icon={<MenuSymbol />} tooltipSide="bottom" aria-haspopup="dialog" aria-expanded={offen} onClick={() => setOffen(true)} />
                         </span>
                     )}
                     {Link ? (
@@ -170,7 +172,7 @@ export function AppHeader({
                     onOpenChange={setOffen}
                     side="left"
                     variant="menu"
-                    closeLabel={`${mobileMenuTitle} schliessen`}
+                    closeLabel={tr('{0} schliessen', mobileMenuTitle)}
                     title={
                         <>
                             <span className="sr-only">{mobileMenuTitle}</span>
@@ -185,8 +187,8 @@ export function AppHeader({
                     <div className="grid gap-6" onClick={beiLink}>
                         {imMenue(mobileMenu)}
                         {modules.length > 0 && (
-                            <nav aria-label="Module" className="grid gap-1">
-                                <p className="text-xs font-medium text-muted-foreground">Module</p>
+                            <nav aria-label={tr('Module')} className="grid gap-1">
+                                <p className="text-xs font-medium text-muted-foreground">{tr('Module')}</p>
                                 {modules.map((m) => (
                                     <a
                                         key={m.key}

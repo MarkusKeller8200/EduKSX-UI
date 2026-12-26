@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Begriff» (Daten anzeigen, KONZEPT-BAUSTEINE 2.46): Begriff aus dem Glossar (EduKSX-Glossary), fein gepunktet
@@ -115,6 +116,7 @@ export function TermText({ text }: { text: string }) {
 }
 
 function TermTrigger({ entries, href, children, className }: { entries: TermEntry[]; href: (id: string) => string; children: ReactNode; className?: string }) {
+    useUiLanguage();
     const anchor = useRef<HTMLSpanElement>(null);
     const card = useRef<HTMLDivElement>(null);
     const timer = useRef<number | null>(null);
@@ -211,7 +213,7 @@ function TermTrigger({ entries, href, children, className }: { entries: TermEntr
                         ref={card}
                         id={cardId}
                         role={single ? 'tooltip' : 'group'}
-                        aria-label={single ? undefined : 'Mehrere Bedeutungen'}
+                        aria-label={single ? undefined : tr('Mehrere Bedeutungen')}
                         onMouseEnter={() => later(() => setOpen(true), 0)}
                         onMouseLeave={hide}
                         onFocus={() => later(() => setOpen(true), 0)}
@@ -219,7 +221,7 @@ function TermTrigger({ entries, href, children, className }: { entries: TermEntr
                         style={{ top: pos.top, left: pos.left, width: WIDTH }}
                         className="fixed z-(--layer-tooltip) grid gap-3 rounded-md border border-border bg-popover p-3 text-sm text-popover-foreground shadow-md"
                     >
-                        {!single && <p className="text-xs text-muted-foreground">Mehrere Bedeutungen</p>}
+                        {!single && <p className="text-xs text-muted-foreground">{tr('Mehrere Bedeutungen')}</p>}
                         {entries.map((e) => (
                             <div key={e.id} className="grid gap-1">
                                 <p>
@@ -230,11 +232,11 @@ function TermTrigger({ entries, href, children, className }: { entries: TermEntr
                                     )}
                                     {e.abk && ' – '}
                                     <span translate="no">{e.bez}</span>
-                                    {e.historisch && <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">historisch</span>}
+                                    {e.historisch && <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{tr('historisch')}</span>}
                                 </p>
                                 {e.kurz && <p className="text-muted-foreground">{e.kurz}</p>}
                                 <a href={href(e.id)} className="w-fit text-xs text-link underline-offset-2 hover:underline focus-visible:underline">
-                                    Im Glossar öffnen
+                                    {tr('Im Glossar öffnen')}
                                 </a>
                             </div>
                         ))}

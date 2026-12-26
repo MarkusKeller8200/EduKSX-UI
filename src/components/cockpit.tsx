@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { cn } from '../lib/cn';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /**
  * Cockpit (DS24, KONZEPT-OBERFLAECHE §3.2): Kennzahlen als Ringe und Verlaufskurve mit Soll-Linie. Ohne festen
@@ -64,6 +65,7 @@ export type TrendLineProps = {
 
 /** Verlaufskurve mit Soll-Linie; darunter die Werte als Text (aufklappbar), damit nichts nur grafisch vorliegt. */
 export function TrendLine({ values, target, label, labels, unit = '', className }: TrendLineProps) {
+    useUiLanguage();
     const id = useId();
     const w = 300;
     const h = 100;
@@ -79,8 +81,8 @@ export function TrendLine({ values, target, label, labels, unit = '', className 
             <figcaption id={id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                 <span className="font-medium">{label}</span>
                 <span className="text-muted-foreground">
-                    zuletzt {last !== undefined ? fmt(last) : '–'}
-                    {target !== undefined && ` · Soll ${fmt(target)}`}
+                    {tr('zuletzt')} {last !== undefined ? fmt(last) : '–'}
+                    {target !== undefined && tr(' · Soll {0}', fmt(target))}
                 </span>
             </figcaption>
             <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true" className="h-24 w-full">
@@ -95,7 +97,7 @@ export function TrendLine({ values, target, label, labels, unit = '', className 
                 />
             </svg>
             <details className="text-xs text-muted-foreground">
-                <summary className="cursor-pointer">Werte als Text</summary>
+                <summary className="cursor-pointer">{tr('Werte als Text')}</summary>
                 <ul className="mt-1 grid grid-cols-2 gap-x-4 sm:grid-cols-4">
                     {values.map((v, i) => (
                         <li key={i}>

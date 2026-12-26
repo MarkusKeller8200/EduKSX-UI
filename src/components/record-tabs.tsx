@@ -5,6 +5,7 @@ import { IconButton } from './button';
 import { NativeSelect } from './field';
 import { MoreMenu, type MenuItem } from './menu';
 import { PinSymbol, XSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Datensatz-Reiter» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.85, KONZEPT-OBERFLAECHE 3.5): offene Datensätze
@@ -32,6 +33,7 @@ export type RecordTabsProps = {
 const REITER = 'inline-flex min-h-10 max-w-56 items-center gap-1.5 text-sm outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring';
 
 export function RecordTabs({ label, home, state, onChange, onBeforeClose, short = false, shortcuts = true, className }: RecordTabsProps) {
+    useUiLanguage();
     const { open, recent, active } = state;
     const nav = useRef<HTMLElement>(null);
     const waehlId = useId();
@@ -89,12 +91,12 @@ export function RecordTabs({ label, home, state, onChange, onBeforeClose, short 
     const aktionen: MenuItem[] = [
         ...(aktiv
             ? [
-                  { id: 'pin', label: aktiv.pinned ? 'Reiter lösen' : 'Reiter anheften', icon: <PinSymbol />, onSelect: () => onChange(pinRecordTab(state, aktiv.id, !aktiv.pinned)) },
-                  { id: 'zu', label: 'Reiter schliessen', icon: <XSymbol />, onSelect: () => void schliessen(aktiv) },
+                  { id: 'pin', label: aktiv.pinned ? tr('Reiter lösen') : tr('Reiter anheften'), icon: <PinSymbol />, onSelect: () => onChange(pinRecordTab(state, aktiv.id, !aktiv.pinned)) },
+                  { id: 'zu', label: tr('Reiter schliessen'), icon: <XSymbol />, onSelect: () => void schliessen(aktiv) },
               ]
             : []),
-        { id: 'andere', label: 'Andere schliessen', disabled: andere.length === 0, onSelect: () => onChange(closeOtherRecordTabs(state, active)) },
-        ...recent.map((r, i) => ({ id: `r-${r.id}`, label: `Wieder öffnen: ${r.title}`, separatorBefore: i === 0, onSelect: () => onChange(openRecordTab(state, r)) })),
+        { id: 'andere', label: tr('Andere schliessen'), disabled: andere.length === 0, onSelect: () => onChange(closeOtherRecordTabs(state, active)) },
+        ...recent.map((r, i) => ({ id: `r-${r.id}`, label: tr('Wieder öffnen: {0}', r.title), separatorBefore: i === 0, onSelect: () => onChange(openRecordTab(state, r)) })),
     ];
     const rand = (an: boolean) => cn('-mb-px flex shrink-0 items-center rounded-t-md border-b-2', an ? 'border-primary-mark font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground');
 
@@ -117,17 +119,17 @@ export function RecordTabs({ label, home, state, onChange, onBeforeClose, short 
                 >
                     <option value="">{home.title}</option>
                     {open.length > 0 && (
-                        <optgroup label="Geöffnet">
+                        <optgroup label={tr('Geöffnet')}>
                             {open.map((t) => (
                                 <option key={t.id} value={t.id}>
                                     {t.title}
-                                    {t.unsaved ? ' (nicht gespeichert)' : ''}
+                                    {t.unsaved ? tr(' (nicht gespeichert)') : ''}
                                 </option>
                             ))}
                         </optgroup>
                     )}
                     {recent.length > 0 && (
-                        <optgroup label="Zuletzt geöffnet">
+                        <optgroup label={tr('Zuletzt geöffnet')}>
                             {recent.map((t) => (
                                 <option key={t.id} value={t.id}>
                                     {t.title}
@@ -161,22 +163,22 @@ export function RecordTabs({ label, home, state, onChange, onBeforeClose, short 
                                 {t.pinned && <PinSymbol className="size-3.5 shrink-0" />}
                                 <span className="truncate">{short && t.short ? t.short : t.title}</span>
                                 {short && t.short && <span className="sr-only">{t.title}</span>}
-                                {t.pinned && <span className="sr-only">, angeheftet</span>}
+                                {t.pinned && <span className="sr-only">{tr(', angeheftet')}</span>}
                                 {t.unsaved && (
                                     <>
                                         <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-primary-mark" />
-                                        <span className="sr-only">, nicht gespeichert</span>
+                                        <span className="sr-only">{tr(', nicht gespeichert')}</span>
                                     </>
                                 )}
                             </a>
                             {/* Nur der gewählte Reiter hat zwei Tab-Stopps; die übrigen schliesst «Delete» oder das Menü */}
-                            {!t.pinned && <IconButton label={`${t.title} schliessen`} icon={<XSymbol />} size="icon-xs" tabIndex={an ? 0 : -1} onClick={() => void schliessen(t)} />}
+                            {!t.pinned && <IconButton label={tr('{0} schliessen', t.title)} icon={<XSymbol />} size="icon-xs" tabIndex={an ? 0 : -1} onClick={() => void schliessen(t)} />}
                         </li>
                     );
                 })}
             </ul>
             <div className="pb-1">
-                <MoreMenu label="Reiter verwalten" items={aktionen} />
+                <MoreMenu label={tr('Reiter verwalten')} items={aktionen} />
             </div>
         </nav>
     );
@@ -185,7 +187,8 @@ export function RecordTabs({ label, home, state, onChange, onBeforeClose, short 
 export type RecordSection = { id: string; title: string; href: string; /** Zähler, z. B. offene Einträge */ count?: number };
 
 /** Abschnitte eines Datensatzes mit Zählern; schmal als umbrechende Zeile, ab `lg` als Spalte. */
-export function RecordSections({ label = 'Abschnitte', sections, active, onSelect, className }: { label?: string; sections: RecordSection[]; active: string; onSelect?: (id: string) => void; className?: string }) {
+export function RecordSections({ label = tr('Abschnitte'), sections, active, onSelect, className }: { label?: string; sections: RecordSection[]; active: string; onSelect?: (id: string) => void; className?: string }) {
+    useUiLanguage();
     return (
         <nav data-edx="datensatz-reiter" data-slot="record-sections" aria-label={label} className={className}>
             <ul className="flex flex-wrap gap-1 lg:grid">

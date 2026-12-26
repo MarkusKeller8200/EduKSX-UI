@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { Button } from './button';
 import { ErrorSymbol, InfoSymbol, SuccessSymbol, WarningSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Prüfergebnis» (Fachbaustein Verwaltung, KONZEPT-BAUSTEINE 2.61, #183, DS32).
@@ -30,11 +31,11 @@ export type CheckResult = {
     onJump?: () => void;
 };
 
-const STUFE: Record<CheckLevel, { label: string; plural: string; icon: ReactNode; cls: string }> = {
+const STUFE: Record<CheckLevel, { label: string; plural: string; icon: ReactNode; cls: string }> = texts({
     error: { label: 'Fehler', plural: 'Fehler', icon: <ErrorSymbol className="size-4" />, cls: 'text-destructive-foreground' },
     warning: { label: 'Warnung', plural: 'Warnungen', icon: <WarningSymbol className="size-4" />, cls: 'text-warning' },
     info: { label: 'Hinweis', plural: 'Hinweise', icon: <InfoSymbol className="size-4" />, cls: 'text-info' },
-};
+});
 
 export function canRelease(results: CheckResult[]): boolean {
     return !results.some((r) => r.level === 'error');
@@ -50,7 +51,8 @@ export type CheckResultsProps = {
     className?: string;
 };
 
-export function CheckResults({ results, title = 'Prüfergebnis', checkedAt, onRecheck, className }: CheckResultsProps) {
+export function CheckResults({ results, title = tr('Prüfergebnis'), checkedAt, onRecheck, className }: CheckResultsProps) {
+    useUiLanguage();
     const zahl = (l: CheckLevel) => results.filter((r) => r.level === l).length;
     const sortiert = [...results].sort((a, b) => ['error', 'warning', 'info'].indexOf(a.level) - ['error', 'warning', 'info'].indexOf(b.level));
     return (
@@ -66,15 +68,15 @@ export function CheckResults({ results, title = 'Prüfergebnis', checkedAt, onRe
                     ))}
                     {onRecheck && (
                         <Button size="sm" variant="outline" onClick={onRecheck}>
-                            Erneut prüfen
+                            {tr('Erneut prüfen')}
                         </Button>
                     )}
                 </div>
             </div>
-            {checkedAt && <p className="text-xs text-muted-foreground">Geprüft am {checkedAt}</p>}
+            {checkedAt && <p className="text-xs text-muted-foreground">{tr('Geprüft am')} {checkedAt}</p>}
             {results.length === 0 ? (
                 <p className="inline-flex items-center gap-2 text-sm text-success">
-                    <SuccessSymbol className="size-4" /> Keine Befunde
+                    <SuccessSymbol className="size-4" /> {tr('Keine Befunde')}
                 </p>
             ) : (
                 <ul className="grid gap-2">
@@ -91,7 +93,7 @@ export function CheckResults({ results, title = 'Prüfergebnis', checkedAt, onRe
                             </span>
                             {r.onJump && (
                                 <Button size="sm" variant="link" onClick={r.onJump}>
-                                    Zur Stelle
+                                    {tr('Zur Stelle')}
                                 </Button>
                             )}
                         </li>

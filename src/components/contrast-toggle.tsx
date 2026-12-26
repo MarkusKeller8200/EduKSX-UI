@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { IconButton } from './button';
 import { ContrastSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /**
  * Kontrastmodus «Kontrast erhöht» (DS19), Vorbild Prototyp EduKSX-Experience GUI-EX (`data-kontrast`): eigener Schalter,
@@ -52,10 +53,11 @@ export type ContrastToggleProps = {
 
 /** Schalter «Kontrast erhöht» (`aria-pressed`, Tooltip), in der Kopfzeile neben dem Farbschema, 36 px hoch. */
 export function ContrastToggle({ value, onChange, tooltipSide = 'bottom', className }: ContrastToggleProps) {
+    useUiLanguage();
     return (
         <IconButton
             data-edx="farbschema"
-            label="Kontrast erhöht"
+            label={tr('Kontrast erhöht')}
             icon={<ContrastSymbol />}
             pressed={value}
             size="icon"

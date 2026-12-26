@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton, TOGGLE_GROUP_CLASSES } from './button';
 import { AlignCenterSymbol, AlignStartSymbol, ExpandSymbol, LaptopSymbol, SparklesSymbol, Maximize2Symbol, MoveHorizontalSymbol, ShrinkSymbol, SmartphoneSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /**
  * Seitenbreite der Ansicht (KONZEPT-TOKENS 4.3, #19, verbindlich für alle Module seit #70 / DS15):
@@ -14,12 +15,12 @@ export type ViewWidth = 'mobile' | 'optimized' | 'wide' | 'full';
 /** Angebotene Stufen, von schmal nach breit. */
 export const VIEW_WIDTHS: ViewWidth[] = ['optimized', 'wide', 'full'];
 
-export const VIEW_WIDTH_LABELS: Record<ViewWidth, string> = {
+export const VIEW_WIDTH_LABELS: Record<ViewWidth, string> = texts({
     mobile: 'Mobil',
     optimized: 'Darstellungsoptimiert',
     wide: 'Breit',
     full: 'Voll (ganze Breite)',
-};
+});
 
 /**
  * Tailwind-Klasse der Seitenbreite je Ansicht. Wie breit eine Seite höchstens wird, regelt die Seitenart
@@ -42,11 +43,11 @@ export type PageKind = 'info' | 'work' | 'narrow';
 
 export const PAGE_KINDS: PageKind[] = ['info', 'work', 'narrow'];
 
-export const PAGE_KIND_LABELS: Record<PageKind, string> = {
+export const PAGE_KIND_LABELS: Record<PageKind, string> = texts({
     info: 'Info-Seite',
     work: 'Arbeitsseite',
     narrow: 'Schmale Seite',
-};
+});
 
 /** Höchststufe der Seitenbreite je Seitenart. */
 export const PAGE_KIND_MAX_WIDTH: Record<PageKind, ViewWidth> = {
@@ -115,11 +116,11 @@ export type ViewAlign = 'auto' | 'center' | 'start';
 
 export const VIEW_ALIGNS: ViewAlign[] = ['auto', 'center', 'start'];
 
-export const VIEW_ALIGN_LABELS: Record<ViewAlign, string> = {
+export const VIEW_ALIGN_LABELS: Record<ViewAlign, string> = texts({
     auto: 'Automatisch',
     center: 'Zentriert',
     start: 'Links',
-};
+});
 
 export const VIEW_ALIGN_STORAGE_KEY = 'eduksx:ausrichtung';
 /** Ereignis am `window` nach jeder Änderung, damit Erscheinungsbild und Seite gleich bleiben. */
@@ -244,7 +245,8 @@ export type ViewAlignToggleProps = {
  * Fenster «Erscheinungsbild» «Ausrichtung in der Kopfzeile zeigen» eingeschaltet hat; liest und speichert selbst
  * (`useViewAlign`), bleibt also mit dem Erscheinungsbild gleich.
  */
-export function ViewAlignToggle({ sideNav = false, always = false, label = 'Ausrichtung', tooltipSide = 'bottom', className }: ViewAlignToggleProps) {
+export function ViewAlignToggle({ sideNav = false, always = false, label = tr('Ausrichtung'), tooltipSide = 'bottom', className }: ViewAlignToggleProps) {
+    useUiLanguage();
     const [align, setAlign] = useViewAlign();
     const [inHeader] = useViewAlignInHeader();
     if (!inHeader && !always) return null;
@@ -253,7 +255,7 @@ export function ViewAlignToggle({ sideNav = false, always = false, label = 'Ausr
             {VIEW_ALIGNS.map((a) => {
                 const Icon = ALIGN_ICONS[a];
                 const active = a === align;
-                const text = a === 'auto' ? `${VIEW_ALIGN_LABELS.auto} (${resolveViewAlign('auto', sideNav) === 'start' ? 'links' : 'zentriert'})` : VIEW_ALIGN_LABELS[a];
+                const text = a === 'auto' ? `${VIEW_ALIGN_LABELS.auto} (${resolveViewAlign('auto', sideNav) === 'start' ? tr('links') : tr('zentriert')})` : VIEW_ALIGN_LABELS[a];
                 return (
                     <IconButton
                         key={a}
@@ -292,7 +294,8 @@ const ICONS: Record<ViewWidth, typeof LaptopSymbol> = {
  * Umschalter der Ansicht (#19, Vorbild Glossary `view-width-tabs`, DEC-023): Symbol-Knöpfe mit `aria-pressed`,
  * `aria-label` und Tooltip. Eigene Symbole, nicht verwechselbar mit «Wie System» beim Farbschema.
  */
-export function ViewWidthToggle({ value, onChange, label = 'Ansicht', options = VIEW_WIDTHS, tooltipSide = 'bottom', className }: ViewWidthToggleProps) {
+export function ViewWidthToggle({ value, onChange, label = tr('Ansicht'), options = VIEW_WIDTHS, tooltipSide = 'bottom', className }: ViewWidthToggleProps) {
+    useUiLanguage();
     return (
         <div data-edx="ansicht" role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {options.map((v) => {
@@ -322,6 +325,7 @@ export type FullscreenButtonProps = { tooltipSide?: 'top' | 'bottom'; className?
  * Vollbild (z. B. iPhone), erscheint der Knopf nicht.
  */
 export function FullscreenButton({ tooltipSide = 'bottom', className }: FullscreenButtonProps) {
+    useUiLanguage();
     const [active, setActive] = useState(false);
     const [supported, setSupported] = useState(false);
     useEffect(() => {
@@ -334,7 +338,7 @@ export function FullscreenButton({ tooltipSide = 'bottom', className }: Fullscre
     return (
         <IconButton
             data-edx="ansicht"
-            label={active ? 'Vollbild beenden' : 'Vollbild'}
+            label={active ? tr('Vollbild beenden') : tr('Vollbild')}
             icon={active ? <ShrinkSymbol /> : <ExpandSymbol />}
             size="icon"
             variant="outline"

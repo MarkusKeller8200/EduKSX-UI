@@ -11,6 +11,7 @@ import { Checkbox, Field, Input, NativeSelect } from './field';
 import { InvitationListDialog } from './invitation-list';
 import { day } from './rights-overview';
 import { CheckSymbol, ClockSymbol, MinusSymbol } from './symbols';
+import { texts, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Einladungen» für das Portal von EduKSX-Ident (KONZEPT-BAUSTEINE 2.76, #255; EduKSX-Architektur
@@ -84,7 +85,7 @@ export type InvitationRequest =
     | { action: 'invite_list'; emails: string[]; group: string; no_pupil: true }
     | { action: 'revoke'; id: string };
 
-export const INVITATIONS_LABELS = {
+export const INVITATIONS_LABELS = texts({
     ...ADDRESS_LIST_LABELS,
     title: 'Einladungen',
     school: 'Schule',
@@ -163,7 +164,7 @@ export const INVITATIONS_LABELS = {
     resultListRequested: 'Antrag gestellt. Die Mails gehen raus, sobald eine zweite Person bestätigt.',
     resultRevoked: 'Einladung widerrufen. Der Link gilt nicht mehr.',
     resultCancelled: 'Abgebrochen. Es wurde nichts geändert.',
-};
+});
 export type InvitationsLabels = typeof INVITATIONS_LABELS;
 
 export type InvitationsProps = {
@@ -324,6 +325,7 @@ function Cell({ label, children }: { label: string; children: string }) {
 }
 
 export function Invitations({ data, loadProblem, onRetry, onAction, onCheckList, result, onDismissResult, level = 2, labels, className }: InvitationsProps) {
+    useUiLanguage();
     const t = { ...INVITATIONS_LABELS, ...labels };
     const HList = `h${level + 1}` as 'h3';
     const formId = useId();

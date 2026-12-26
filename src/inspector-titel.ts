@@ -37,6 +37,7 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     einmalcode: 'Einmalcode (OneTimeCodeInput)',
     eintrag: 'Eintrag (Item)',
     erscheinungsbild: 'Erscheinungsbild (AppearanceDialog)',
+    sprache: 'Sprache der Bausteine (setUiLanguage)',
     'export-menue': 'Export-Menü (ExportMenu)',
     farbschema: 'Farbschema (ColorSchemeToggle)',
     fehlerseiten: 'Fehlerseiten (ErrorPage)',

@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Karten & Seitenkopf» (Daten anzeigen, KONZEPT-BAUSTEINE 2.38). Seitenkopf: ein H1 je Seite, Beschreibung
@@ -19,6 +20,7 @@ export type PageHeaderProps = {
 };
 
 export function PageHeader({ title, description, actions, inline = false, className }: PageHeaderProps) {
+    useUiLanguage();
     const titel = <h1 className="min-w-0 text-2xl font-bold tracking-tight text-foreground text-balance">{title}</h1>;
     const text = description && <p className="text-sm text-muted-foreground text-pretty">{description}</p>;
     if (inline)

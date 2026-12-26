@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode, TdHTMLAttributes, ThHTMLAttributes } from 'react';
 import { cn } from '../lib/cn';
 import { ArrowDownSymbol, ArrowUpSymbol, ChevronsUpDownSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein 3.1 «Tabellen», Teil «Einfache Tabelle für kurze Listen». Die bearbeitbare Tabelle (Filter, Spaltenwahl,
@@ -119,7 +120,8 @@ export function TableCell({ className, numeric, ...rest }: TableCellProps) {
 }
 
 /** Leere Tabelle: eine Zeile über alle Spalten mit Hinweis. */
-export function TableEmpty({ colSpan, children = 'Keine Einträge.' }: { colSpan: number; children?: ReactNode }) {
+export function TableEmpty({ colSpan, children = tr('Keine Einträge.') }: { colSpan: number; children?: ReactNode }) {
+    useUiLanguage();
     return (
         <tr data-edx="tabelle" data-slot="table-empty" data-empty="">
             <td colSpan={colSpan} className="p-6 text-center text-sm text-muted-foreground">

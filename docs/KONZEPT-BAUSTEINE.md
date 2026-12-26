@@ -164,8 +164,14 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
   Seite (Datenminimierung); Suche, Filter, Sortierung und Seite gehen als Anfrage (`DataTableQuery`) an das Modul, beim
   Tippen nach 0,3 Sekunden. Ohne Gruppen und Export, weil beides alle Zeilen braucht; einen Export macht dann der Server.
   «Alle auswählen» gilt für die sichtbare Seite. Der Server prüft die Rechte bei jeder Anfrage selbst.
-- **Aus dem INTRANET noch offen** (nach Bedarf): Gruppieren nach Mehrfachwerten (#359), eigene Exporte, Sortieren-Dialog mit
-  drei Stufen (Umschalt+Klick kann dasselbe).
+- **Seite steuert, Tabelle zeigt** (#359): `searchable`, `filterable` und `columnPicker` auf `false` blenden Suche, Filterzeile und
+  «Spalten» einzeln aus; mit `search` kommt der Suchtext von aussen, damit nie zwei Suchfelder dastehen.
+  `onVisibleRowsChange` meldet die gefilterten Zeilen in der angezeigten Reihenfolge, z. B. für einen eigenen Export.
+- **Gruppen von aussen** (`groups`, #359): Titel, Reihenfolge und Zeilen bestimmt das Modul, z. B. «Heute» vor «Diese Woche».
+  Eine Zeile darf in mehreren Gruppen stehen; was in keiner steht, folgt unter «Ohne Gruppe». Ausgewählt und gemeldet wird
+  jede Zeile einmal.
+- **Umbruch** (`wrap` je Spalte, #359): Lange Texte brechen in der Zelle um, statt mit «…» zu enden.
+- **Aus dem INTRANET noch offen** (nach Bedarf): Sortieren-Dialog mit drei Stufen (Umschalt+Klick kann dasselbe).
 
 ### 2.5 Dialog (4.1) – `Dialog`
 
@@ -449,7 +455,8 @@ Knöpfe untereinander, z. B. Vergrössern und Verkleinern am Rand einer Zeichenf
 ### 2.26 Eingabegruppe (#137) – `InputGroup`, `SearchField`, `CopyField`
 
 Feld mit Symbol, Text davor/danach oder Knopf in einem Rahmen: Suche mit Symbol und «Leeren» (auch Esc), Text davor
-und danach («CHF», «@schule.example»; Bildschirmleser hören ihn mit), Knopf im Feld (Kopieren, meldet «Kopiert»). Der
+und danach («CHF», «@schule.example»; Bildschirmleser hören ihn mit), Knopf im Feld (Kopieren). «Kopiert»
+erscheint nur, wenn es gelungen ist; sonst ist der Text markiert und ein Satz nennt Strg+C oder Cmd+C. Der
 Rahmen zeigt Fokus und Fehler des Felds. Funktioniert in `Field` wie jedes Feld (2.3).
 
 ### 2.27 Dropdown und Optionsfelder (#137) – `NativeSelect`, `RadioGroup`
@@ -1351,6 +1358,43 @@ import { ErrorPage, errorPageKind } from '@eduksx/ui/experimental';
 <ErrorPage kind={errorPageKind(status)} reference={kennung} actions={<Button onClick={neuLaden}>Nochmals versuchen</Button>} />
 ```
 
+### 2.89 Sprache der Bausteine (#400) – `setUiLanguage`, `useUiLanguage`, `@eduksx/ui/languages/*`
+
+Kennung `EDX-UI:sprache`. Experimenteller Einstieg. Sprachen: Deutsch (Vorgabe), Englisch, Züritüütsch (Entscheid
+Projektverantwortung 26.12.2026). Übersetzungen aus dem INTRANET inhaltlich übernommen, der Rest neu. Status: Im Test.
+
+- **Deutscher Text ist der Schlüssel.** Im Code der Bausteine stehen nur deutsche Texte (`tr('Zeile')`, `texts({ … })`). Fehlt eine
+  Übersetzung, steht der deutsche Text da.
+- **Übersetzt wird alles, was der Baustein mitbringt**, auch Tooltips, Platzhalter, `aria-label`, Ansagen und die exportierten
+  `XXX_LABELS`. Texte, die das Modul übergibt (Titel, Spalten, `labels`), gehen vor und bleiben unverändert.
+- **Daten werden nie übersetzt** (Namen, Zelleninhalte, Titel von Terminen). Das Modul schützt sie mit `translate="no"` auch vor
+  Übersetzern im Browser.
+- **Wechsel ohne Neuladen**, auch zurück auf Deutsch. Eine Seite hat genau eine Sprache. Das Modul lädt den Katalog vor dem
+  ersten Zeichnen, damit kein deutscher Text aufblitzt, und setzt `lang` am `<html>`.
+- **Sprachwahl** in den Einstellungen und kompakt unten in der Seitenleiste (`SideNavLanguage`), Sprachnamen in der eigenen
+  Sprache. Die Wahl gilt je Browser.
+- **Schreibweise:** Englisch britisch mit schulnahen Begriffen; Züritüütsch nach Dieth, Fachbegriffe bleiben. «ss» statt «ß» in jeder Sprache.
+  Datum TT.MM.JJJJ und Zahlen wie in der Schweiz (`de-CH`) bleiben in jeder Sprache gleich, ebenso die Schreibweise «SJ 27/28» (DS18).
+- **Zahlen und Namen als Platzhalter** (`{0}`), damit die Wortstellung je Sprache stimmt; nie Satzteile zusammenkleben.
+- **Weitere Sprachen** sind ein weiterer Katalog; ein Modul kann auch einen eigenen übergeben.
+- **Pflege:** neuer Text auf Deutsch im Code und im selben Commit in alle Kataloge. `tests/sprachen.test.tsx` meldet fehlende,
+  überzählige und falsch gesetzte Einträge.
+- **Nicht übersetzt:** Entwicklermodus (nur für Entwickler), Wartungsseite und Fehlerseiten als HTML-Dateien (Deutsch und Englisch auf
+  derselben Seite, 2.78 und 2.88), Beschreibungen der Modul-Icons.
+
+```tsx
+// EDX-UI:sprache
+import { setUiLanguage } from '@eduksx/ui/experimental';
+
+if (sprache === 'en') setUiLanguage((await import('@eduksx/ui/languages/en')).en);
+else if (sprache.startsWith('gsw')) setUiLanguage((await import('@eduksx/ui/languages/gsw')).gsw);
+else setUiLanguage(null); // Deutsch
+document.documentElement.lang = sprache;
+```
+
+Ruft ein Modul Hilfsfunktionen mit Text selbst auf (z. B. `formatDayLong`, `describeRecurrence`), zeichnet `useUiLanguage()` die
+Komponente beim Wechsel neu. `XXX_LABELS` erst beim Zeichnen lesen, nicht beim Laden der Datei kopieren.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -1407,6 +1451,8 @@ import { ErrorPage, errorPageKind } from '@eduksx/ui/experimental';
 | #392 | Zuordnen mit Plätzen, Sperren und Bestätigung (2.34) | Erledigt |
 | #393 | A–Z-Leiste (2.87) | Erledigt |
 | #395 | Fehlerseiten (2.88) | Erledigt |
+| #359 | Tabelle: Suche, Gruppen und Export von aussen, Umbruch in der Zelle (2.4a) | Im Test |
+| #400 | Sprache der Bausteine: Englisch und Züritüütsch (2.89) | Im Test |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 
@@ -1589,4 +1635,5 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-25: 2.17a dritte Variante «Schlicht» der Seitenleiste, Vorgabe der Testseite statt der Liste; eingeklappt ein
   Eintrag je Hauptmenü, mit Kurzwort oder nur Symbole (#362).
 - 2026-12-26: 2.82–2.88 aus dem UI-Review (#390, #391, #393, #395); 2.30, 2.31, 2.34, 2.38, 2.41 und 2.57 ergänzt (#386–#388, #392).
+- 2026-12-26: 2.89 Sprache der Bausteine (#400); 2.4a Tabelle von aussen steuern (#359); 2.26 Kopierfeld meldet nur Erfolg.
 - 2026-12-26: §6.2 «Freigaben & Status» als eigene Seite der Testseite (#372), gruppiert und sortierbar (#375).

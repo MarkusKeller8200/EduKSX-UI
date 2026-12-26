@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { Button, IconButton } from './button';
 import { LayoutGridSymbol, MinusSymbol, MoveDiagonal2Symbol, MoveSymbol, XSymbol } from './symbols';
 import type { ViewWidth } from './view-width-toggle';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /**
  * Arbeitsfläche (DS24, KONZEPT-OBERFLAECHE §3.7, #111): verschiebbare und vergrösserbare Fenster, Taskleiste und
@@ -97,7 +98,8 @@ export function arrangeWindows(count: number, area: { w: number; h: number }, ga
 }
 
 /** Arbeitsfläche mit Fenstern und Taskleiste; ausserhalb von Breit/Voll auf dem Desktop der Ersatz. */
-export function Workspace({ view, windows, label = 'Arbeitsfläche', fallback, onClose, desk, height = '36rem', className }: WorkspaceProps) {
+export function Workspace({ view, windows, label = tr('Arbeitsfläche'), fallback, onClose, desk, height = '36rem', className }: WorkspaceProps) {
+    useUiLanguage();
     const detected = useDesk();
     const available = workspaceAvailable(view, desk ?? detected);
     if (!available) {
@@ -120,6 +122,7 @@ export function Workspace({ view, windows, label = 'Arbeitsfläche', fallback, o
 }
 
 function WindowArea({ windows, label, onClose, height, className }: { windows: WorkspaceWindow[]; label: string; onClose?: (id: string) => void; height: string; className?: string }) {
+    useUiLanguage();
     const baseId = useId();
     const areaRef = useRef<HTMLDivElement>(null);
     const winRefs = useRef(new Map<string, HTMLDivElement>());
@@ -169,14 +172,14 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
 
     const close = (id: string) => {
         setClosed((prev) => [...prev, id]);
-        setAnnounce(`Fenster «${title(id)}» geschlossen`);
+        setAnnounce(tr('Fenster «{0}» geschlossen', title(id)));
         const next = visible.filter((x) => x !== id);
         if (next.length) pendingFocus.current = next[next.length - 1];
         onClose?.(id);
     };
     const minimize = (id: string) => {
         update(id, (l) => ({ ...l, minimized: true }));
-        setAnnounce(`Fenster «${title(id)}» minimiert`);
+        setAnnounce(tr('Fenster «{0}» minimiert', title(id)));
         const next = visible.filter((x) => x !== id);
         if (next.length) pendingFocus.current = next[next.length - 1];
     };
@@ -200,7 +203,7 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
             });
             return next;
         });
-        setAnnounce(`${ids.length} Fenster angeordnet`);
+        setAnnounce(tr('{0} Fenster angeordnet', ids.length));
     };
 
     /** Alt+Bild↓ / Alt+Bild↑: nächstes bzw. voriges sichtbares Fenster. */
@@ -211,7 +214,7 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
         const i = activeId ? ids.indexOf(activeId) : -1;
         const next = ids[(i + (e.key === 'PageDown' ? 1 : ids.length - 1)) % ids.length];
         activate(next, true);
-        setAnnounce(`Fenster «${title(next)}»`);
+        setAnnounce(tr('Fenster «{0}»', title(next)));
     };
 
     const arrowDelta = (e: KeyboardEvent): [number, number] | null => {
@@ -228,7 +231,7 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
         e.preventDefault();
         const l = clamp({ ...layoutOf(id), x: layoutOf(id).x + d[0], y: layoutOf(id).y + d[1] });
         update(id, () => l);
-        setAnnounce(`«${title(id)}» links ${l.x}, oben ${l.y}`);
+        setAnnounce(tr('«{0}» links {1}, oben {2}', title(id), l.x, l.y));
     };
     const onResizeKey = (id: string, e: KeyboardEvent) => {
         const d = arrowDelta(e);
@@ -236,7 +239,7 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
         e.preventDefault();
         const l = clamp({ ...layoutOf(id), w: layoutOf(id).w + d[0], h: layoutOf(id).h + d[1] });
         update(id, () => l);
-        setAnnounce(`«${title(id)}» ${l.w} × ${l.h} Pixel`);
+        setAnnounce(tr('«{0}» {1} × {2} Pixel', title(id), l.w, l.h));
     };
 
     /** Ziehen mit Maus, Stift oder Finger: kind «move» verschiebt, «resize» ändert die Grösse. */
@@ -270,7 +273,7 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
         <div data-edx="arbeitsflaeche" data-slot="workspace" className={cn('flex flex-col overflow-hidden rounded-lg border border-border bg-muted/40', className)}>
             <div ref={areaRef} role="region" aria-label={label} aria-describedby={hintId} onKeyDown={onAreaKey} className="relative shrink-0 overflow-hidden" style={{ height }}>
                 <p id={hintId} className="sr-only">
-                    Alt+Bild ab und Alt+Bild auf wechseln das Fenster. Griffe «verschieben» und «Grösse ändern» mit den Pfeiltasten bedienen, mit Shift in grösseren Schritten.
+                    {tr('Alt+Bild ab und Alt+Bild auf wechseln das Fenster. Griffe «verschieben» und «Grösse ändern» mit den Pfeiltasten bedienen, mit Shift in grösseren Schritten.')}
                 </p>
                 {open.map((w) => {
                     const l = layoutOf(w.id);
@@ -304,18 +307,18 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
                                 className={cn('flex shrink-0 cursor-move items-center gap-1 border-b border-border py-1 pr-1 pl-1 select-none', active ? 'bg-secondary text-secondary-foreground' : 'bg-muted text-muted-foreground')}
                                 onPointerDown={(e) => startDrag(w.id, 'move', e)}
                             >
-                                <IconButton label={`«${w.title}» verschieben (Pfeiltasten)`} icon={<MoveSymbol />} size="icon-xs" tooltipSide="bottom" onKeyDown={(e) => onMoveKey(w.id, e)} />
+                                <IconButton label={tr('«{0}» verschieben (Pfeiltasten)', w.title)} icon={<MoveSymbol />} size="icon-xs" tooltipSide="bottom" onKeyDown={(e) => onMoveKey(w.id, e)} />
                                 <h3 id={titleId} className="min-w-0 flex-1 truncate text-sm font-semibold">
                                     {w.title}
-                                    {active && <span className="sr-only"> (aktiv)</span>}
+                                    {active && <span className="sr-only"> {tr('(aktiv)')}</span>}
                                 </h3>
-                                <IconButton label={`«${w.title}» minimieren`} icon={<MinusSymbol />} size="icon-xs" tooltipSide="bottom" onClick={() => minimize(w.id)} />
-                                <IconButton label={`«${w.title}» schliessen`} icon={<XSymbol />} size="icon-xs" tooltipSide="bottom" onClick={() => close(w.id)} />
+                                <IconButton label={tr('«{0}» minimieren', w.title)} icon={<MinusSymbol />} size="icon-xs" tooltipSide="bottom" onClick={() => minimize(w.id)} />
+                                <IconButton label={tr('«{0}» schliessen', w.title)} icon={<XSymbol />} size="icon-xs" tooltipSide="bottom" onClick={() => close(w.id)} />
                             </div>
                             <div className="min-h-0 flex-1 overflow-auto p-3 text-sm">{w.children}</div>
                             <div className="absolute right-0 bottom-0" onPointerDown={(e) => startDrag(w.id, 'resize', e)}>
                                 <IconButton
-                                    label={`Grösse von «${w.title}» ändern (Pfeiltasten)`}
+                                    label={tr('Grösse von «{0}» ändern (Pfeiltasten)', w.title)}
                                     icon={<MoveDiagonal2Symbol />}
                                     size="icon-xs"
                                     className="cursor-nwse-resize"
@@ -325,9 +328,9 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
                         </div>
                     );
                 })}
-                {open.length === 0 && <p className="p-4 text-sm text-muted-foreground">Keine Fenster offen.</p>}
+                {open.length === 0 && <p className="p-4 text-sm text-muted-foreground">{tr('Keine Fenster offen.')}</p>}
             </div>
-            <div role="group" aria-label="Taskleiste" data-edx="arbeitsflaeche" data-slot="workspace-taskbar" className="flex flex-wrap items-center gap-1 border-t border-border bg-background p-1">
+            <div role="group" aria-label={tr('Taskleiste')} data-edx="arbeitsflaeche" data-slot="workspace-taskbar" className="flex flex-wrap items-center gap-1 border-t border-border bg-background p-1">
                 {stack.length > 0 &&
                     [...open].map((w) => {
                         const l = layoutOf(w.id);
@@ -341,14 +344,14 @@ function WindowArea({ windows, label, onClose, height, className }: { windows: W
                                 onClick={() => onTaskbar(w.id)}
                             >
                                 {w.title}
-                                {l.minimized && <span className="text-xs text-muted-foreground">(minimiert)</span>}
+                                {l.minimized && <span className="text-xs text-muted-foreground">{tr('(minimiert)')}</span>}
                             </Button>
                         );
                     })}
                 <span className="flex-1" />
                 <Button size="sm" variant="outline" onClick={arrange} disabled={visible.length === 0}>
                     <LayoutGridSymbol />
-                    Anordnen
+                    {tr('Anordnen')}
                 </Button>
             </div>
             <p aria-live="polite" className="sr-only">

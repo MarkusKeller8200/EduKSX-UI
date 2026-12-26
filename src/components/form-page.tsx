@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { Button } from './button';
 import { ErrorSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Bausteine für das Seitenmuster «Formular» (KONZEPT-OBERFLAECHE 3.11, KONZEPT-BAUSTEINE 2.50, 2.51):
@@ -26,13 +27,14 @@ export type ErrorSummaryProps = {
 };
 
 export function ErrorSummary({ errors, title, autoFocus = true, attempt = 0, className }: ErrorSummaryProps) {
+    useUiLanguage();
     const ref = useRef<HTMLDivElement>(null);
     const anzahl = errors.length;
     useEffect(() => {
         if (autoFocus && anzahl > 0) ref.current?.focus();
     }, [autoFocus, anzahl, attempt]);
     if (anzahl === 0) return null;
-    const text = title ?? (anzahl === 1 ? 'Bitte 1 Angabe korrigieren' : `Bitte ${anzahl} Angaben korrigieren`);
+    const text = title ?? (anzahl === 1 ? tr('Bitte 1 Angabe korrigieren') : tr('Bitte {0} Angaben korrigieren', anzahl));
     return (
         <div
             data-edx="muster-formular"
@@ -85,7 +87,8 @@ export type FormActionsProps = {
     className?: string;
 };
 
-export function FormActions({ dirty = false, saving = false, saveLabel = 'Speichern', cancelLabel = 'Abbrechen', onSave, onCancel, sticky = false, extra, className }: FormActionsProps) {
+export function FormActions({ dirty = false, saving = false, saveLabel = tr('Speichern'), cancelLabel = tr('Abbrechen'), onSave, onCancel, sticky = false, extra, className }: FormActionsProps) {
+    useUiLanguage();
     return (
         <div
             data-edx="muster-formular"
@@ -103,7 +106,7 @@ export function FormActions({ dirty = false, saving = false, saveLabel = 'Speich
                     {dirty && (
                         <>
                             <span aria-hidden="true" className="size-2 rounded-full bg-warning" />
-                            Ungespeicherte Änderungen
+                            {tr('Ungespeicherte Änderungen')}
                         </>
                     )}
                 </p>

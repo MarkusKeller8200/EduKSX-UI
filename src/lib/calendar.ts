@@ -6,11 +6,13 @@
  * mit Intervall, Ende am Datum oder nach Anzahl und Ausnahmen.
  */
 
+import { texts, tr } from './i18n';
+
 export type IsoDate = string;
 
-export const MONTHS_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-export const WEEKDAYS_SHORT_DE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-export const WEEKDAYS_DE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+export const MONTHS_DE = texts(['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']);
+export const WEEKDAYS_SHORT_DE = texts(['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']);
+export const WEEKDAYS_DE = texts(['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']);
 
 type Parts = { y: number; m: number; d: number };
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -100,7 +102,7 @@ export function formatDayShort(s: IsoDate): string {
 /** «Montag, 15. März 2027» (ohne Jahr: «Montag, 15. März») */
 export function formatDayLong(s: IsoDate, withYear = true): string {
     const { y, m, d } = parts(s);
-    return `${WEEKDAYS_DE[weekday(s)]}, ${d}. ${MONTHS_DE[m - 1]}${withYear ? ` ${y}` : ''}`;
+    return `${tr('{0}, {1}. {2}', WEEKDAYS_DE[weekday(s)], d, MONTHS_DE[m - 1])}${withYear ? ` ${y}` : ''}`;
 }
 
 /** «HH:MM» → Minuten seit Mitternacht */
@@ -116,7 +118,7 @@ export function timeOf(minutes: number): string {
 
 /** «08:15–09:00» bzw. «ganztägig» */
 export function formatTimeRange(start?: string, end?: string): string {
-    if (!start) return 'ganztägig';
+    if (!start) return tr('ganztägig');
     return end ? `${start}–${end}` : start;
 }
 
@@ -186,30 +188,30 @@ export function parseRRule(text: string): Recurrence | null {
     return r;
 }
 
-const EINHEIT: Record<RecurrenceFreq, [string, string]> = {
+const EINHEIT: Record<RecurrenceFreq, [string, string]> = texts({
     DAILY: ['Täglich', 'Tage'],
     WEEKLY: ['Wöchentlich', 'Wochen'],
     MONTHLY: ['Monatlich', 'Monate'],
     YEARLY: ['Jährlich', 'Jahre'],
-};
+});
 
 /** Wiederholung in Worten, z. B. «Alle 2 Wochen am Montag und Donnerstag, bis 30.06.2028». */
 export function describeRecurrence(r: Recurrence | null | undefined, start?: IsoDate): string {
-    if (!r) return 'Keine Wiederholung';
+    if (!r) return tr('Keine Wiederholung');
     const n = r.interval ?? 1;
-    let s = n > 1 ? `Alle ${n} ${EINHEIT[r.freq][1]}` : EINHEIT[r.freq][0];
+    let s = n > 1 ? tr('Alle {0} {1}', n, EINHEIT[r.freq][1]) : EINHEIT[r.freq][0];
     if (r.freq === 'WEEKLY') {
         const days = r.byDay?.length ? [...r.byDay].sort() : start ? [weekday(start)] : [];
         if (days.length) {
             const namen = days.map((d) => WEEKDAYS_DE[d]);
-            s += ` am ${namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen[namen.length - 1]}` : namen[0]}`;
+            s += tr(' am {0}', namen.length > 1 ? tr('{0} und {1}', namen.slice(0, -1).join(', '), namen[namen.length - 1]) : namen[0]);
         }
     }
-    if (r.freq === 'MONTHLY' && start) s += ` am ${parts(start).d}.`;
-    if (r.freq === 'YEARLY' && start) s += ` am ${parts(start).d}. ${MONTHS_DE[parts(start).m - 1]}`;
-    if (r.until) s += `, bis ${formatDayShort(r.until)}`;
-    else if (r.count) s += `, ${r.count}-mal`;
-    if (r.exdates?.length) s += ` (${r.exdates.length} ${r.exdates.length === 1 ? 'Ausnahme' : 'Ausnahmen'})`;
+    if (r.freq === 'MONTHLY' && start) s += tr(' am {0}.', parts(start).d);
+    if (r.freq === 'YEARLY' && start) s += tr(' am {0}. {1}', parts(start).d, MONTHS_DE[parts(start).m - 1]);
+    if (r.until) s += tr(', bis {0}', formatDayShort(r.until));
+    else if (r.count) s += tr(', {0}-mal', r.count);
+    if (r.exdates?.length) s += ` (${r.exdates.length} ${r.exdates.length === 1 ? tr('Ausnahme') : tr('Ausnahmen')})`;
     return s;
 }
 

@@ -18,6 +18,7 @@ import { Button } from './button';
 import { AlertDialog, Dialog } from './dialog';
 import { Checkbox, Field, Input, NativeSelect, Textarea } from './field';
 import { Table, TableBody, TableCaption, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from './table';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Gemeinsames Formular «E-Mail-Versand» (#129, Core #85 Punkt 3): Verbindungen mit Standard und aktiv/inaktiv,
@@ -129,22 +130,24 @@ export function mailInputOf(d: Draft, lockVersion?: number): MailConnectionInput
 }
 
 function message(e: unknown): string {
-    return e instanceof Error ? e.message : 'Unbekannter Fehler.';
+    return e instanceof Error ? e.message : tr('Unbekannter Fehler.');
 }
 
 /** Status einer Verbindung als Text (nie nur Farbe). */
 function StatusText({ c }: { c: MailConnection }) {
-    const parts = [c.is_default ? 'Standard' : c.is_active ? 'aktiv' : 'inaktiv', c.verified_at ? `geprüft ${formatDateTime(c.verified_at)}` : 'nicht geprüft'];
+    useUiLanguage();
+    const parts = [c.is_default ? tr('Standard') : c.is_active ? tr('aktiv') : tr('inaktiv'), c.verified_at ? tr('geprüft {0}', formatDateTime(c.verified_at)) : tr('nicht geprüft')];
     return <span>{parts.join(', ')}</span>;
 }
 
 /** Verwaltung der Verbindungen für den E-Mail-Versand (MailConnections). */
-const NOT_CONFIGURED: Record<'none' | 'server', string> = {
+const NOT_CONFIGURED: Record<'none' | 'server', string> = texts({
     none: 'Eine Standard-Verbindung anlegen und mit einer Testmail prüfen. Bis dahin werden keine E-Mails verschickt.',
     server: 'Eine Standard-Verbindung anlegen und mit einer Testmail prüfen. Bis dahin wird über die Einstellung des Servers (MAIL_*) versendet.',
-};
+});
 
-export function MailConnections({ client, title = 'Verbindungen für den E-Mail-Versand', testRecipient = '', fallback = 'none', notConfiguredText, onChange, className }: MailConnectionsProps) {
+export function MailConnections({ client, title = tr('Verbindungen für den E-Mail-Versand'), testRecipient = '', fallback = 'none', notConfiguredText, onChange, className }: MailConnectionsProps) {
+    useUiLanguage();
     const [data, setData] = useState<MailOverview | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [notice, setNotice] = useState<{ variant: 'success' | 'destructive'; text: string } | null>(null);
@@ -190,23 +193,23 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
 
     if (loadError && !data) {
         return (
-            <Alert data-edx="core-mail" variant="destructive" title="Verbindungen nicht geladen" action={<Button variant="outline" size="sm" onClick={() => void load()}>Erneut versuchen</Button>} className={className}>
+            <Alert data-edx="core-mail" variant="destructive" title={tr('Verbindungen nicht geladen')} action={<Button variant="outline" size="sm" onClick={() => void load()}>{tr('Erneut versuchen')}</Button>} className={className}>
                 {loadError}
             </Alert>
         );
     }
-    if (!data) return <p data-edx="core-mail" className={className} role="status" aria-live="polite" aria-busy="true">Verbindungen werden geladen …</p>;
+    if (!data) return <p data-edx="core-mail" className={className} role="status" aria-live="polite" aria-busy="true">{tr('Verbindungen werden geladen …')}</p>;
 
     return (
         <div data-edx="core-mail" data-slot="mail-connections" className={['grid gap-4', className].filter(Boolean).join(' ')}>
             {data.locked ? (
-                <Alert variant="info" title="Über die Umgebung eingestellt">
-                    Der Versand ist auf dem Server über die Umgebung eingestellt (MAIL_*). Verbindungen lassen sich hier nicht ändern.
+                <Alert variant="info" title={tr('Über die Umgebung eingestellt')}>
+                    {tr('Der Versand ist auf dem Server über die Umgebung eingestellt (MAIL_*). Verbindungen lassen sich hier nicht ändern.')}
                 </Alert>
             ) : data.configured ? (
-                <Alert variant="success" title="Versand eingerichtet">Die Standard-Verbindung ist aktiv und geprüft.</Alert>
+                <Alert variant="success" title={tr('Versand eingerichtet')}>{tr('Die Standard-Verbindung ist aktiv und geprüft.')}</Alert>
             ) : (
-                <Alert variant="warning" title="Versand noch nicht eingerichtet">
+                <Alert variant="warning" title={tr('Versand noch nicht eingerichtet')}>
                     {notConfiguredText ?? NOT_CONFIGURED[fallback]}
                 </Alert>
             )}
@@ -218,21 +221,21 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
             {!data.locked && (
                 <>
                     <div className="flex flex-wrap justify-end gap-2">
-                        <Button onClick={() => setEditing('neu')}>Verbindung hinzufügen</Button>
+                        <Button onClick={() => setEditing('neu')}>{tr('Verbindung hinzufügen')}</Button>
                     </div>
                     <Table scrollLabel={title}>
                         <TableCaption>{title}</TableCaption>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Bezeichnung</TableHead>
-                                <TableHead>Anbieter</TableHead>
-                                <TableHead>Absender</TableHead>
-                                <TableHead>Status</TableHead>
-                                <TableHead>Aktionen</TableHead>
+                                <TableHead>{tr('Bezeichnung')}</TableHead>
+                                <TableHead>{tr('Anbieter')}</TableHead>
+                                <TableHead>{tr('Absender')}</TableHead>
+                                <TableHead>{tr('Status')}</TableHead>
+                                <TableHead>{tr('Aktionen')}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {data.connections.length === 0 && <TableEmpty colSpan={5}>Noch keine Verbindung.</TableEmpty>}
+                            {data.connections.length === 0 && <TableEmpty colSpan={5}>{tr('Noch keine Verbindung.')}</TableEmpty>}
                             {data.connections.map((c) => (
                                 <TableRow key={c.id}>
                                     <TableCell className="font-medium">{c.name}</TableCell>
@@ -241,21 +244,21 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
                                     <TableCell><StatusText c={c} /></TableCell>
                                     <TableCell>
                                         <div className="flex flex-wrap gap-1">
-                                            <Button size="sm" variant="outline" onClick={() => setEditing(c)} aria-label={`${c.name} bearbeiten`}>Bearbeiten</Button>
-                                            <Button size="sm" variant="outline" onClick={() => setTesting(c)} aria-label={`Testmail über ${c.name}`}>Testmail</Button>
+                                            <Button size="sm" variant="outline" onClick={() => setEditing(c)} aria-label={tr('{0} bearbeiten', c.name)}>{tr('Bearbeiten')}</Button>
+                                            <Button size="sm" variant="outline" onClick={() => setTesting(c)} aria-label={tr('Testmail über {0}', c.name)}>{tr('Testmail')}</Button>
                                             {!c.is_default && (
-                                                <Button size="sm" variant="ghost" loading={busy === `d${c.id}`} aria-label={`${c.name} zum Standard machen`}
-                                                    onClick={() => void act(`d${c.id}`, () => client.makeDefault(c.id), `«${c.name}» ist jetzt der Standard.`)}>
-                                                    Zum Standard
+                                                <Button size="sm" variant="ghost" loading={busy === `d${c.id}`} aria-label={tr('{0} zum Standard machen', c.name)}
+                                                    onClick={() => void act(`d${c.id}`, () => client.makeDefault(c.id), tr('«{0}» ist jetzt der Standard.', c.name))}>
+                                                    {tr('Zum Standard')}
                                                 </Button>
                                             )}
                                             {!c.is_default && (
-                                                <Button size="sm" variant="ghost" loading={busy === `a${c.id}`} aria-label={`${c.name} ${c.is_active ? 'ausschalten' : 'einschalten'}`}
-                                                    onClick={() => void act(`a${c.id}`, () => client.setActive(c.id, !c.is_active), `«${c.name}» ist jetzt ${c.is_active ? 'inaktiv' : 'aktiv'}.`)}>
-                                                    {c.is_active ? 'Ausschalten' : 'Einschalten'}
+                                                <Button size="sm" variant="ghost" loading={busy === `a${c.id}`} aria-label={`${c.name} ${c.is_active ? tr('ausschalten') : tr('einschalten')}`}
+                                                    onClick={() => void act(`a${c.id}`, () => client.setActive(c.id, !c.is_active), tr('«{0}» ist jetzt {1}.', c.name, c.is_active ? tr('inaktiv') : tr('aktiv')))}>
+                                                    {c.is_active ? tr('Ausschalten') : tr('Einschalten')}
                                                 </Button>
                                             )}
-                                            <Button size="sm" variant="ghost" onClick={() => setDeleting(c)} aria-label={`${c.name} löschen`}>Löschen</Button>
+                                            <Button size="sm" variant="ghost" onClick={() => setDeleting(c)} aria-label={tr('{0} löschen', c.name)}>{tr('Löschen')}</Button>
                                         </div>
                                     </TableCell>
                                 </TableRow>
@@ -272,7 +275,7 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
                     onClose={() => setEditing(null)}
                     onSaved={(c, created) => {
                         setEditing(null);
-                        setNotice({ variant: 'success', text: created ? `«${c.name}» angelegt. Jetzt mit einer Testmail prüfen.` : `«${c.name}» gespeichert. Bitte erneut mit einer Testmail prüfen.` });
+                        setNotice({ variant: 'success', text: created ? tr('«{0}» angelegt. Jetzt mit einer Testmail prüfen.', c.name) : tr('«{0}» gespeichert. Bitte erneut mit einer Testmail prüfen.', c.name) });
                         void changed();
                     }}
                 />
@@ -280,23 +283,23 @@ export function MailConnections({ client, title = 'Verbindungen für den E-Mail-
             {testing && (
                 <TestDialog connection={testing} client={client} initial={testRecipient} onClose={() => setTesting(null)} onSent={(c, to) => {
                     setTesting(null);
-                    setNotice({ variant: 'success', text: `Testmail über «${c.name}» an ${to} gesendet.` });
+                    setNotice({ variant: 'success', text: tr('Testmail über «{0}» an {1} gesendet.', c.name, to) });
                     void changed();
                 }} />
             )}
             <AlertDialog
                 open={deleting !== null}
                 onOpenChange={(o) => !o && setDeleting(null)}
-                title={`«${deleting?.name ?? ''}» löschen?`}
-                description="Die Verbindung und ihre Zugangsdaten werden gelöscht. Das lässt sich nicht rückgängig machen."
-                confirmLabel="Löschen"
+                title={tr('«{0}» löschen?', deleting?.name ?? '')}
+                description={tr('Die Verbindung und ihre Zugangsdaten werden gelöscht. Das lässt sich nicht rückgängig machen.')}
+                confirmLabel={tr('Löschen')}
                 onConfirm={async () => {
                     const c = deleting;
                     if (!c) return;
                     let ok = false;
                     try {
                         await client.remove(c.id);
-                        setNotice({ variant: 'success', text: `«${c.name}» gelöscht.` });
+                        setNotice({ variant: 'success', text: tr('«{0}» gelöscht.', c.name) });
                         ok = true;
                     } catch (e) {
                         setNotice({ variant: 'destructive', text: message(e) });
@@ -317,6 +320,7 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
     onClose: () => void;
     onSaved: (c: MailConnection, created: boolean) => void;
 }) {
+    useUiLanguage();
     const [d, setD] = useState<Draft>(connection ? draftOf(connection) : EMPTY);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [error, setError] = useState<string | null>(null);
@@ -357,14 +361,14 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
     }
 
     const secretField = (key: 'password' | 'client_secret', label: string) => (
-        <Field label={label} error={errors[key]} hint={has(key) ? 'Gesetzt. Leer lassen = behalten.' : undefined} required={key === 'client_secret' && !has(key)}>
+        <Field label={label} error={errors[key]} hint={has(key) ? tr('Gesetzt. Leer lassen = behalten.') : undefined} required={key === 'client_secret' && !has(key)}>
             <Input type="password" autoComplete="new-password" value={d[key]} onChange={(e) => set(key, e.target.value)} />
         </Field>
     );
     const removeBox = (key: MailSecret) =>
         has(key) && (
             <Checkbox
-                label={`${MAIL_SECRET_LABELS[key]} entfernen`}
+                label={tr('{0} entfernen', MAIL_SECRET_LABELS[key])}
                 checked={d.remove_secrets.includes(key)}
                 onChange={(e) => set('remove_secrets', e.target.checked ? [...d.remove_secrets, key] : d.remove_secrets.filter((s) => s !== key))}
             />
@@ -375,29 +379,29 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
             open
             onOpenChange={(o) => !o && onClose()}
             size="lg"
-            title={connection ? `«${connection.name}» bearbeiten` : 'Verbindung hinzufügen'}
-            description="Zugangsdaten werden verschlüsselt gespeichert und nie angezeigt."
+            title={connection ? tr('«{0}» bearbeiten', connection.name) : tr('Verbindung hinzufügen')}
+            description={tr('Zugangsdaten werden verschlüsselt gespeichert und nie angezeigt.')}
             footer={
                 <>
-                    <Button variant="outline" onClick={onClose}>Abbrechen</Button>
-                    <Button type="submit" form={formId} loading={saving}>Speichern</Button>
+                    <Button variant="outline" onClick={onClose}>{tr('Abbrechen')}</Button>
+                    <Button type="submit" form={formId} loading={saving}>{tr('Speichern')}</Button>
                 </>
             }
         >
             <form id={formId} onSubmit={(e) => void submit(e)} className="grid gap-4" noValidate>
                 {error && <Alert variant="destructive" announce>{error}</Alert>}
                 {!connection && (
-                    <Field label="Vorlage" hint={presets[preset]?.hint ?? 'Füllt Anbieter, Server und Port vor.'}>
-                        <NativeSelect value={preset} placeholder="Keine Vorlage" onChange={(e) => applyPreset(e.target.value)}>
+                    <Field label={tr('Vorlage')} hint={presets[preset]?.hint ?? tr('Füllt Anbieter, Server und Port vor.')}>
+                        <NativeSelect value={preset} placeholder={tr('Keine Vorlage')} onChange={(e) => applyPreset(e.target.value)}>
                             {Object.keys(presets).map((p) => <option key={p} value={p}>{p}</option>)}
                         </NativeSelect>
                     </Field>
                 )}
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="Bezeichnung" error={errors.name} required>
+                    <Field label={tr('Bezeichnung')} error={errors.name} required>
                         <Input value={d.name} onChange={(e) => set('name', e.target.value)} maxLength={100} />
                     </Field>
-                    <Field label="Anbieter" error={errors.provider} required>
+                    <Field label={tr('Anbieter')} error={errors.provider} required>
                         <NativeSelect value={d.provider} onChange={(e) => set('provider', e.target.value as MailProvider)}>
                             {(Object.keys(MAIL_PROVIDER_LABELS) as MailProvider[]).map((p) => <option key={p} value={p}>{MAIL_PROVIDER_LABELS[p]}</option>)}
                         </NativeSelect>
@@ -405,32 +409,32 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
                 </div>
                 {d.provider === 'smtp' && (
                     <fieldset className="grid gap-4 sm:grid-cols-2">
-                        <legend className="sr-only">Server</legend>
-                        <Field label="Server" error={errors.host} required className="sm:col-span-2">
+                        <legend className="sr-only">{tr('Server')}</legend>
+                        <Field label={tr('Server')} error={errors.host} required className="sm:col-span-2">
                             <Input value={d.host} onChange={(e) => set('host', e.target.value)} placeholder="smtp.schule.example" autoComplete="off" />
                         </Field>
                         <Field label="Port" error={errors.port} required>
                             <Input type="number" inputMode="numeric" min={1} max={65535} value={d.port} onChange={(e) => set('port', e.target.value)} />
                         </Field>
-                        <Field label="Verschlüsselung" error={errors.encryption} required>
+                        <Field label={tr('Verschlüsselung')} error={errors.encryption} required>
                             <NativeSelect value={d.encryption} onChange={(e) => set('encryption', e.target.value as MailEncryption)}>
                                 {(Object.keys(MAIL_ENCRYPTION_LABELS) as MailEncryption[]).map((v) => <option key={v} value={v}>{MAIL_ENCRYPTION_LABELS[v]}</option>)}
                             </NativeSelect>
                         </Field>
-                        <Field label="Benutzername" error={errors.username}>
+                        <Field label={tr('Benutzername')} error={errors.username}>
                             <Input value={d.username} onChange={(e) => set('username', e.target.value)} autoComplete="off" />
                         </Field>
-                        {secretField('password', 'Passwort')}
+                        {secretField('password', tr('Passwort'))}
                         {removeBox('password')}
                     </fieldset>
                 )}
                 {d.provider === 'microsoft' && (
                     <fieldset className="grid gap-4 sm:grid-cols-2">
                         <legend className="sr-only">Microsoft 365</legend>
-                        <Field label="Mandant (Tenant-ID)" error={errors.tenant_id} required>
+                        <Field label={tr('Mandant (Tenant-ID)')} error={errors.tenant_id} required>
                             <Input value={d.tenant_id} onChange={(e) => set('tenant_id', e.target.value)} placeholder="schule.example" autoComplete="off" />
                         </Field>
-                        <Field label="Client-ID" error={errors.client_id} required hint="UUID der App-Registrierung">
+                        <Field label="Client-ID" error={errors.client_id} required hint={tr('UUID der App-Registrierung')}>
                             <Input value={d.client_id} onChange={(e) => set('client_id', e.target.value)} autoComplete="off" />
                         </Field>
                         {secretField('client_secret', 'Client-Secret')}
@@ -440,29 +444,29 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
                 {d.provider === 'google' && (
                     <fieldset className="grid gap-4">
                         <legend className="sr-only">Google Workspace</legend>
-                        <Field label="Schlüssel des Dienstkontos (JSON)" error={errors.service_account} required={!has('private_key')}
-                            hint={has('private_key') ? `Gesetzt${connection?.client_id ? ` (${connection.client_id})` : ''}. Leer lassen = behalten.` : 'Inhalt der JSON-Datei des Dienstkontos.'}>
+                        <Field label={tr('Schlüssel des Dienstkontos (JSON)')} error={errors.service_account} required={!has('private_key')}
+                            hint={has('private_key') ? tr('Gesetzt{0}. Leer lassen = behalten.', connection?.client_id ? ` (${connection.client_id})` : '') : tr('Inhalt der JSON-Datei des Dienstkontos.')}>
                             <Textarea rows={4} value={d.service_account} onChange={(e) => set('service_account', e.target.value)} spellCheck={false} className="font-mono" />
                         </Field>
                         {removeBox('private_key')}
                     </fieldset>
                 )}
                 <fieldset className="grid gap-4 sm:grid-cols-2">
-                    <legend className="sr-only">Absender</legend>
-                    <Field label="Absender (E-Mail)" error={errors.from_address} required>
+                    <legend className="sr-only">{tr('Absender')}</legend>
+                    <Field label={tr('Absender (E-Mail)')} error={errors.from_address} required>
                         <Input type="email" value={d.from_address} onChange={(e) => set('from_address', e.target.value)} placeholder="noreply@schule.example" />
                     </Field>
-                    <Field label="Absendername" error={errors.from_name}>
+                    <Field label={tr('Absendername')} error={errors.from_name}>
                         <Input value={d.from_name} onChange={(e) => set('from_name', e.target.value)} />
                     </Field>
-                    <Field label="Antwortadresse" error={errors.reply_to} hint="Antworten gehen hierhin statt an den Absender." className="sm:col-span-2">
+                    <Field label={tr('Antwortadresse')} error={errors.reply_to} hint={tr('Antworten gehen hierhin statt an den Absender.')} className="sm:col-span-2">
                         <Input type="email" value={d.reply_to} onChange={(e) => set('reply_to', e.target.value)} />
                     </Field>
                 </fieldset>
-                <Field label="Signatur" error={errors.signature} hint="Wird unter jede E-Mail gesetzt. HTML wird auf sichere Elemente gekürzt.">
+                <Field label={tr('Signatur')} error={errors.signature} hint={tr('Wird unter jede E-Mail gesetzt. HTML wird auf sichere Elemente gekürzt.')}>
                     <Textarea rows={4} value={d.signature} onChange={(e) => set('signature', e.target.value)} maxLength={5000} />
                 </Field>
-                <Checkbox label="Signatur ist HTML" checked={d.signature_format === 'html'} onChange={(e) => set('signature_format', e.target.checked ? 'html' : 'text')} />
+                <Checkbox label={tr('Signatur ist HTML')} checked={d.signature_format === 'html'} onChange={(e) => set('signature_format', e.target.checked ? 'html' : 'text')} />
             </form>
         </Dialog>
     );
@@ -475,6 +479,7 @@ function TestDialog({ connection, client, initial, onClose, onSent }: {
     onClose: () => void;
     onSent: (c: MailConnection, to: string) => void;
 }) {
+    useUiLanguage();
     const [to, setTo] = useState(initial);
     const [error, setError] = useState<string | null>(null);
     const [sending, setSending] = useState(false);
@@ -498,17 +503,17 @@ function TestDialog({ connection, client, initial, onClose, onSent }: {
             open
             onOpenChange={(o) => !o && onClose()}
             size="sm"
-            title={`Testmail über «${connection.name}»`}
-            description="Die Adresse wird nicht gespeichert."
+            title={tr('Testmail über «{0}»', connection.name)}
+            description={tr('Die Adresse wird nicht gespeichert.')}
             footer={
                 <>
-                    <Button variant="outline" onClick={onClose}>Abbrechen</Button>
-                    <Button type="submit" form={formId} loading={sending}>Senden</Button>
+                    <Button variant="outline" onClick={onClose}>{tr('Abbrechen')}</Button>
+                    <Button type="submit" form={formId} loading={sending}>{tr('Senden')}</Button>
                 </>
             }
         >
             <form id={formId} onSubmit={(e) => void submit(e)} noValidate>
-                <Field label="Empfänger" error={error ?? undefined} required>
+                <Field label={tr('Empfänger')} error={error ?? undefined} required>
                     <Input type="email" value={to} onChange={(e) => setTo(e.target.value)} placeholder="name@schule.example" />
                 </Field>
             </form>

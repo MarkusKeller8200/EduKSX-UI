@@ -9,6 +9,7 @@ import { Dialog } from './dialog';
 import { RadioGroup } from './radio-group';
 import { day, validity } from './rights-overview';
 import { CheckSymbol, ClockSymbol, MinusSymbol } from './symbols';
+import { texts, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Zugehörigkeiten und Übersicht der Organisation» für das Portal von EduKSX-Ident (KONZEPT-BAUSTEINE 2.76,
@@ -81,7 +82,7 @@ export type MembershipsData = {
 
 export type MembershipRequest = { action: 'confirm'; id: string; role: MembershipRole } | { action: 'reject' | 'revoke'; id: string };
 
-export const MEMBERSHIPS_LABELS = {
+export const MEMBERSHIPS_LABELS = texts({
     title: 'Zugehörigkeiten',
     school: 'Schule',
     intro: 'Wer gehört zur Schule und mit welchen Rollen? Jede Änderung verlangt eine frische Anmeldung mit Passkey.',
@@ -148,7 +149,7 @@ export const MEMBERSHIPS_LABELS = {
     resultRejected: 'Vorschlag abgelehnt und gelöscht.',
     resultRevoked: 'Zugehörigkeit entzogen.',
     resultCancelled: 'Abgebrochen. Es wurde nichts geändert.',
-};
+});
 export type MembershipsLabels = typeof MEMBERSHIPS_LABELS;
 
 export type MembershipsProps = {
@@ -285,6 +286,7 @@ function StepForm({ step, t, formId, onSubmit }: { step: Step; t: MembershipsLab
 }
 
 export function Memberships({ data, loadProblem, onRetry, onAction, result, onDismissResult, sections = ['proposals', 'members'], toolbar, footer, level = 2, labels, className }: MembershipsProps) {
+    useUiLanguage();
     const t = { ...MEMBERSHIPS_LABELS, ...labels };
     const HList = `h${level + 1}` as 'h3';
     const HPerson = `h${level + 2}` as 'h4';

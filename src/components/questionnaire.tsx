@@ -4,6 +4,7 @@ import { PROGRESS_CLASSES } from '../lib/native-bars';
 import { Button } from './button';
 import { Checkbox, FieldError, Textarea } from './field';
 import { RadioGroup } from './radio-group';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Fragebogen» (Eingabe, KONZEPT-BAUSTEINE 2.35): Umfrage in Schritten mit Einfach-, Mehrfachauswahl und
@@ -25,7 +26,7 @@ export function isAnswered(q: Question, a: Answers[string]): boolean {
 }
 
 export function answerText(q: Question, a: Answers[string]): string {
-    if (!isAnswered(q, a)) return 'Übersprungen';
+    if (!isAnswered(q, a)) return tr('Übersprungen');
     if (q.type === 'text') return String(a);
     const werte = Array.isArray(a) ? a : [a as string];
     return q.options
@@ -41,7 +42,8 @@ export type QuestionnaireProps = {
     className?: string;
 };
 
-export function Questionnaire({ questions, onSubmit, title = 'Umfrage', className }: QuestionnaireProps) {
+export function Questionnaire({ questions, onSubmit, title = tr('Umfrage'), className }: QuestionnaireProps) {
+    useUiLanguage();
     const [schritt, setSchritt] = useState(0);
     const [antworten, setAntworten] = useState<Answers>({});
     const [fehler, setFehler] = useState(false);
@@ -77,13 +79,13 @@ export function Questionnaire({ questions, onSubmit, title = 'Umfrage', classNam
     return (
         <section data-edx="fragebogen" aria-label={title} data-slot="questionnaire" className={cn('grid gap-5', className)}>
             <div className="grid gap-1.5">
-                <p className="text-sm text-muted-foreground">{uebersicht ? 'Übersicht vor dem Absenden' : `Frage ${schritt + 1} von ${questions.length}`}</p>
-                <progress max={100} value={anteil} aria-label="Fortschritt" className={cn('h-1.5 w-full', PROGRESS_CLASSES)} />
+                <p className="text-sm text-muted-foreground">{uebersicht ? tr('Übersicht vor dem Absenden') : tr('Frage {0} von {1}', schritt + 1, questions.length)}</p>
+                <progress max={100} value={anteil} aria-label={tr('Fortschritt')} className={cn('h-1.5 w-full', PROGRESS_CLASSES)} />
             </div>
             {uebersicht ? (
                 <>
                     <h2 ref={kopf} tabIndex={-1} className="typo-h3 outline-none">
-                        Ihre Antworten
+                        {tr('Ihre Antworten')}
                     </h2>
                     <dl className="grid gap-3">
                         {questions.map((f, i) => (
@@ -95,22 +97,22 @@ export function Questionnaire({ questions, onSubmit, title = 'Umfrage', classNam
                                 <Button
                                     size="sm"
                                     variant="outline"
-                                    aria-label={`Ändern: ${f.title}`}
+                                    aria-label={tr('Ändern: {0}', f.title)}
                                     onClick={() => {
                                         setZurUebersicht(true);
                                         setSchritt(i);
                                     }}
                                 >
-                                    Ändern
+                                    {tr('Ändern')}
                                 </Button>
                             </div>
                         ))}
                     </dl>
                     <div className="flex justify-between gap-2">
                         <Button variant="outline" onClick={() => setSchritt(questions.length - 1)}>
-                            Zurück
+                            {tr('Zurück')}
                         </Button>
-                        <Button onClick={() => onSubmit(antworten)}>Absenden</Button>
+                        <Button onClick={() => onSubmit(antworten)}>{tr('Absenden')}</Button>
                     </div>
                 </>
             ) : (
@@ -122,7 +124,7 @@ export function Questionnaire({ questions, onSubmit, title = 'Umfrage', classNam
                                 *
                             </span>
                         ) : (
-                            <span className="ml-2 text-sm font-normal text-muted-foreground">(freiwillig)</span>
+                            <span className="ml-2 text-sm font-normal text-muted-foreground">{tr('(freiwillig)')}</span>
                         )}
                     </h2>
                     <div aria-describedby={fehler ? fehlerId : undefined}>
@@ -153,18 +155,18 @@ export function Questionnaire({ questions, onSubmit, title = 'Umfrage', classNam
                             </div>
                         )}
                     </div>
-                    {fehler && <FieldError id={fehlerId}>Diese Frage ist Pflicht. Bitte eine Antwort wählen oder eingeben.</FieldError>}
+                    {fehler && <FieldError id={fehlerId}>{tr('Diese Frage ist Pflicht. Bitte eine Antwort wählen oder eingeben.')}</FieldError>}
                     <div className="flex flex-wrap justify-between gap-2">
                         <Button variant="outline" disabled={schritt === 0} onClick={() => setSchritt(schritt - 1)}>
-                            Zurück
+                            {tr('Zurück')}
                         </Button>
                         <div className="flex gap-2">
                             {!q.required && (
                                 <Button variant="ghost" onClick={() => weiter(true)}>
-                                    Überspringen
+                                    {tr('Überspringen')}
                                 </Button>
                             )}
-                            <Button onClick={() => weiter()}>{zurUebersicht || schritt === questions.length - 1 ? 'Zur Übersicht' : 'Weiter'}</Button>
+                            <Button onClick={() => weiter()}>{zurUebersicht || schritt === questions.length - 1 ? tr('Zur Übersicht') : tr('Weiter')}</Button>
                         </div>
                     </div>
                 </>

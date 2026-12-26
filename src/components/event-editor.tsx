@@ -7,6 +7,7 @@ import type { CalendarEvent } from './calendar';
 import { DatePicker } from './date-picker';
 import { Checkbox, Field, Input, NativeSelect, Textarea } from './field';
 import { ClockSymbol, MapPinSymbol, RepeatSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Termine bearbeiten» (Planner, KONZEPT-BAUSTEINE 2.54, #151): `EventCard` zeigt einen Termin, `EventEditor`
@@ -29,33 +30,34 @@ export type EventCardProps = {
 };
 
 export function EventCard({ event, date = event.date, children, actions, className }: EventCardProps) {
+    useUiLanguage();
     const c = VALUE_COLOR_CLASSES[event.color ?? 'brand'] ?? VALUE_COLOR_CLASSES.brand;
     return (
         <article data-edx="termine" data-slot="event-card" className={cn('relative overflow-hidden rounded-lg border border-border bg-card p-4 pl-5 text-card-foreground', event.tentative && 'border-dashed', className)}>
             <span aria-hidden="true" className={cn('absolute inset-y-0 left-0 w-1.5', c.dot)} />
             <div className="flex items-start justify-between gap-3">
                 <h3 className="font-semibold">{event.title}</h3>
-                {event.tentative && <span className="rounded border border-dashed border-border px-1.5 text-xs text-muted-foreground">provisorisch</span>}
+                {event.tentative && <span className="rounded border border-dashed border-border px-1.5 text-xs text-muted-foreground">{tr('provisorisch')}</span>}
             </div>
             <dl className="mt-2 grid gap-1 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
-                    <dt className="sr-only">Wann</dt>
+                    <dt className="sr-only">{tr('Wann')}</dt>
                     <ClockSymbol className="size-4 shrink-0" />
                     <dd>
                         {formatDayLong(date)}
-                        {event.endDate && event.endDate !== event.date ? ` bis ${formatDayLong(event.endDate)}` : ''}, {formatTimeRange(event.start, event.end)}
+                        {event.endDate && event.endDate !== event.date ? tr(' bis {0}', formatDayLong(event.endDate)) : ''}, {formatTimeRange(event.start, event.end)}
                     </dd>
                 </div>
                 {event.location && (
                     <div className="flex items-center gap-2">
-                        <dt className="sr-only">Ort</dt>
+                        <dt className="sr-only">{tr('Ort')}</dt>
                         <MapPinSymbol className="size-4 shrink-0" />
                         <dd>{event.location}</dd>
                     </div>
                 )}
                 {event.recurrence && (
                     <div className="flex items-center gap-2">
-                        <dt className="sr-only">Wiederholung</dt>
+                        <dt className="sr-only">{tr('Wiederholung')}</dt>
                         <RepeatSymbol className="size-4 shrink-0" />
                         <dd>{describeRecurrence(event.recurrence, event.date)}</dd>
                     </div>
@@ -91,6 +93,7 @@ export type RecurrenceEditorProps = {
 };
 
 export function RecurrenceEditor({ value, onChange, start, className }: RecurrenceEditorProps) {
+    useUiLanguage();
     const id = useId();
     const vorlage = vorlageVon(value);
     const ende: 'nie' | 'datum' | 'anzahl' = value?.until ? 'datum' : value?.count ? 'anzahl' : 'nie';
@@ -108,36 +111,36 @@ export function RecurrenceEditor({ value, onChange, start, className }: Recurren
     };
     return (
         <fieldset data-edx="termine" data-slot="recurrence-editor" className={cn('grid gap-3', className)}>
-            <legend className="sr-only">Wiederholung</legend>
-            <Field label="Wiederholung" id={`${id}-art`} className="max-w-xs">
+            <legend className="sr-only">{tr('Wiederholung')}</legend>
+            <Field label={tr('Wiederholung')} id={`${id}-art`} className="max-w-xs">
                 <NativeSelect value={vorlage} onChange={(e) => setze(e.target.value as Vorlage)}>
-                    <option value="keine">Keine</option>
-                    <option value="taeglich">Täglich</option>
-                    <option value="woechentlich">Wöchentlich am {WEEKDAYS_DE[weekday(start)]}</option>
-                    <option value="zweiwoechentlich">Alle 2 Wochen am {WEEKDAYS_DE[weekday(start)]}</option>
-                    <option value="monatlich">Monatlich</option>
-                    <option value="jaehrlich">Jährlich</option>
-                    <option value="eigene">Eigene …</option>
+                    <option value="keine">{tr('Keine')}</option>
+                    <option value="taeglich">{tr('Täglich')}</option>
+                    <option value="woechentlich">{tr('Wöchentlich am')} {WEEKDAYS_DE[weekday(start)]}</option>
+                    <option value="zweiwoechentlich">{tr('Alle 2 Wochen am')} {WEEKDAYS_DE[weekday(start)]}</option>
+                    <option value="monatlich">{tr('Monatlich')}</option>
+                    <option value="jaehrlich">{tr('Jährlich')}</option>
+                    <option value="eigene">{tr('Eigene …')}</option>
                 </NativeSelect>
             </Field>
             {value && vorlage === 'eigene' && (
                 <div className="flex flex-wrap items-end gap-3">
-                    <Field label="Alle" id={`${id}-n`}>
+                    <Field label={tr('Alle')} id={`${id}-n`}>
                         <Input type="number" min={1} max={99} value={value.interval ?? 1} onChange={(e) => onChange({ ...value, interval: Math.max(1, Number(e.target.value) || 1) })} className="w-20" />
                     </Field>
-                    <Field label="Einheit" id={`${id}-einheit`}>
+                    <Field label={tr('Einheit')} id={`${id}-einheit`}>
                         <NativeSelect value={value.freq} onChange={(e) => onChange({ ...value, freq: e.target.value as RecurrenceFreq, byDay: e.target.value === 'WEEKLY' ? (value.byDay ?? [weekday(start)]) : undefined })}>
-                            <option value="DAILY">Tage</option>
-                            <option value="WEEKLY">Wochen</option>
-                            <option value="MONTHLY">Monate</option>
-                            <option value="YEARLY">Jahre</option>
+                            <option value="DAILY">{tr('Tage')}</option>
+                            <option value="WEEKLY">{tr('Wochen')}</option>
+                            <option value="MONTHLY">{tr('Monate')}</option>
+                            <option value="YEARLY">{tr('Jahre')}</option>
                         </NativeSelect>
                     </Field>
                 </div>
             )}
             {value?.freq === 'WEEKLY' && vorlage === 'eigene' && (
                 <fieldset>
-                    <legend className="mb-1.5 text-sm font-medium">An diesen Tagen</legend>
+                    <legend className="mb-1.5 text-sm font-medium">{tr('An diesen Tagen')}</legend>
                     <div className="flex flex-wrap gap-1">
                         {WEEKDAYS_SHORT_DE.map((w, i) => {
                             const an = value.byDay?.includes(i) ?? false;
@@ -162,7 +165,7 @@ export function RecurrenceEditor({ value, onChange, start, className }: Recurren
             )}
             {value && (
                 <div className="flex flex-wrap items-end gap-3">
-                    <Field label="Endet" id={`${id}-ende`}>
+                    <Field label={tr('Endet')} id={`${id}-ende`}>
                         <NativeSelect
                             value={ende}
                             onChange={(e) => {
@@ -172,18 +175,18 @@ export function RecurrenceEditor({ value, onChange, start, className }: Recurren
                                 else onChange(rest);
                             }}
                         >
-                            <option value="nie">Nie</option>
-                            <option value="datum">Am Datum</option>
-                            <option value="anzahl">Nach Anzahl</option>
+                            <option value="nie">{tr('Nie')}</option>
+                            <option value="datum">{tr('Am Datum')}</option>
+                            <option value="anzahl">{tr('Nach Anzahl')}</option>
                         </NativeSelect>
                     </Field>
                     {ende === 'datum' && (
-                        <Field label="Letzter Tag" id={`${id}-bis`}>
+                        <Field label={tr('Letzter Tag')} id={`${id}-bis`}>
                             <DatePicker value={value.until ?? null} min={start} onChange={(d) => onChange({ ...value, until: d ?? start })} />
                         </Field>
                     )}
                     {ende === 'anzahl' && (
-                        <Field label="Anzahl Termine" id={`${id}-anzahl`}>
+                        <Field label={tr('Anzahl Termine')} id={`${id}-anzahl`}>
                             <Input type="number" min={1} max={500} value={value.count ?? 10} onChange={(e) => onChange({ ...value, count: Math.max(1, Number(e.target.value) || 1) })} className="w-24" />
                         </Field>
                     )}
@@ -216,14 +219,15 @@ export type EventEditorProps = {
 /** Prüft einen Termin; liefert Fehler je Feld (leer = gültig). */
 export function validateEvent(e: CalendarEvent): Partial<Record<'title' | 'date' | 'end', string>> {
     const f: Partial<Record<'title' | 'date' | 'end', string>> = {};
-    if (!e.title.trim()) f.title = 'Titel angeben.';
-    if (!e.date) f.date = 'Tag wählen.';
-    if (e.start && e.end && minutesOf(e.end) <= minutesOf(e.start)) f.end = '«Bis» muss nach «Von» liegen.';
-    if (e.endDate && e.endDate < e.date) f.date = 'Der letzte Tag liegt vor dem ersten.';
+    if (!e.title.trim()) f.title = tr('Titel angeben.');
+    if (!e.date) f.date = tr('Tag wählen.');
+    if (e.start && e.end && minutesOf(e.end) <= minutesOf(e.start)) f.end = tr('«Bis» muss nach «Von» liegen.');
+    if (e.endDate && e.endDate < e.date) f.date = tr('Der letzte Tag liegt vor dem ersten.');
     return f;
 }
 
 export function EventEditor({ value, onChange, onSave, onCancel, onDelete, children, notes, onNotesChange, className }: EventEditorProps) {
+    useUiLanguage();
     const id = useId();
     const [versucht, setVersucht] = useState(false);
     const fehler = versucht ? validateEvent(value) : {};
@@ -240,15 +244,15 @@ export function EventEditor({ value, onChange, onSave, onCancel, onDelete, child
                 if (!Object.keys(validateEvent(value)).length) onSave(value);
             }}
         >
-            <Field label="Titel" required id={`${id}-titel`} error={fehler.title}>
+            <Field label={tr('Titel')} required id={`${id}-titel`} error={fehler.title}>
                 <Input value={value.title} onChange={(e) => onChange({ ...value, title: e.target.value })} autoComplete="off" />
             </Field>
             <div className="flex flex-wrap items-end gap-3">
-                <Field label="Tag" required id={`${id}-tag`} error={fehler.date}>
+                <Field label={tr('Tag')} required id={`${id}-tag`} error={fehler.date}>
                     <DatePicker value={value.date || null} onChange={(d) => onChange({ ...value, date: d ?? '' })} />
                 </Field>
                 <Checkbox
-                    label="Ganztägig"
+                    label={tr('Ganztägig')}
                     checked={ganztaegig}
                     onChange={(e) => onChange(e.target.checked ? { ...value, start: undefined, end: undefined } : { ...value, start: '08:00', end: '09:00' })}
                     className="pb-2"
@@ -256,7 +260,7 @@ export function EventEditor({ value, onChange, onSave, onCancel, onDelete, child
             </div>
             {!ganztaegig && (
                 <div className="flex flex-wrap items-start gap-3">
-                    <Field label="Von" id={`${id}-von`}>
+                    <Field label={tr('Von')} id={`${id}-von`}>
                         <Input
                             type="time"
                             step={300}
@@ -268,33 +272,33 @@ export function EventEditor({ value, onChange, onSave, onCancel, onDelete, child
                             className="w-32 font-mono tabular-nums"
                         />
                     </Field>
-                    <Field label="Bis" id={`${id}-bis`} error={fehler.end}>
+                    <Field label={tr('Bis')} id={`${id}-bis`} error={fehler.end}>
                         <Input type="time" step={300} value={value.end ?? ''} onChange={(e) => onChange({ ...value, end: e.target.value })} className="w-32 font-mono tabular-nums" />
                     </Field>
                 </div>
             )}
-            <Field label="Ort" id={`${id}-ort`}>
+            <Field label={tr('Ort')} id={`${id}-ort`}>
                 <Input value={value.location ?? ''} onChange={(e) => onChange({ ...value, location: e.target.value || undefined })} />
             </Field>
             {value.date && <RecurrenceEditor value={value.recurrence ?? null} onChange={(r) => onChange({ ...value, recurrence: r })} start={value.date} />}
-            <Checkbox label="Provisorisch" hint="Noch nicht bestätigt; erscheint gestrichelt." checked={!!value.tentative} onChange={(e) => onChange({ ...value, tentative: e.target.checked || undefined })} />
+            <Checkbox label={tr('Provisorisch')} hint={tr('Noch nicht bestätigt; erscheint gestrichelt.')} checked={!!value.tentative} onChange={(e) => onChange({ ...value, tentative: e.target.checked || undefined })} />
             {children}
             {onNotesChange && (
-                <Field label="Notiz" id={`${id}-notiz`}>
+                <Field label={tr('Notiz')} id={`${id}-notiz`}>
                     <Textarea value={notes ?? ''} onChange={(e) => onNotesChange(e.target.value)} />
                 </Field>
             )}
             <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
                 {onDelete && (
                     <Button variant="destructive" onClick={onDelete}>
-                        Löschen
+                        {tr('Löschen')}
                     </Button>
                 )}
                 <div className="ml-auto flex gap-2">
                     <Button variant="outline" onClick={onCancel}>
-                        Abbrechen
+                        {tr('Abbrechen')}
                     </Button>
-                    <Button type="submit">Speichern</Button>
+                    <Button type="submit">{tr('Speichern')}</Button>
                 </div>
             </div>
         </form>
@@ -314,10 +318,11 @@ export type SlotPickerProps = {
     className?: string;
 };
 
-const STATUS_TEXT = { frei: 'frei', besetzt: 'besetzt', teilweise: 'teilweise frei' } as const;
+const STATUS_TEXT = texts({ frei: 'frei', besetzt: 'besetzt', teilweise: 'teilweise frei' } as const);
 
 /** Zeitfenster wählen (Elterngespräche, Raum buchen). Besetzte Fenster sind sichtbar, aber nicht wählbar. Pfeiltasten wie Optionsfelder. */
 export function SlotPicker({ slots, value, onChange, label, className }: SlotPickerProps) {
+    useUiLanguage();
     const name = useId();
     return (
         <fieldset data-edx="termine" data-slot="slot-picker" className={cn('grid gap-2', className)}>
@@ -362,7 +367,7 @@ export function commonFreeSlots(rows: AvailabilityRow[], from: string, to: strin
     for (let s = a; s + minutes <= b; s += Math.max(step, minutes)) {
         const e = s + minutes;
         const belegt = rows.filter((r) => r.busy.some((x) => minutesOf(x.start) < e && minutesOf(x.end) > s)).length;
-        out.push({ start: timeOf(s), end: timeOf(e), status: belegt === 0 ? 'frei' : belegt === rows.length ? 'besetzt' : 'teilweise', note: belegt && belegt < rows.length ? `${rows.length - belegt} von ${rows.length}` : undefined });
+        out.push({ start: timeOf(s), end: timeOf(e), status: belegt === 0 ? 'frei' : belegt === rows.length ? 'besetzt' : 'teilweise', note: belegt && belegt < rows.length ? tr('{0} von {1}', rows.length - belegt, rows.length) : undefined });
     }
     return out;
 }
@@ -380,6 +385,7 @@ export type AvailabilityProps = {
 
 /** Belegung je Person, Raum oder Gerät als Balken; jede Zeile nennt ihre belegten Zeiten auch als Text. */
 export function Availability({ rows, from, to, highlight, caption, className }: AvailabilityProps) {
+    useUiLanguage();
     const a = minutesOf(from);
     const b = minutesOf(to);
     const pos = (t: string) => `${((Math.min(Math.max(minutesOf(t), a), b) - a) / (b - a)) * 100}%`;
@@ -404,7 +410,7 @@ export function Availability({ rows, from, to, highlight, caption, className }: 
                             {r.name}
                             {r.hint && <span className="block text-xs text-muted-foreground">{r.hint}</span>}
                         </span>
-                        <div className="relative h-7 rounded bg-success-soft" role="img" aria-label={`${r.name}: ${r.busy.length ? `besetzt ${r.busy.map((x) => `${x.start}–${x.end}${x.label ? ` (${x.label})` : ''}`).join(', ')}, sonst frei` : 'ganz frei'}`}>
+                        <div className="relative h-7 rounded bg-success-soft" role="img" aria-label={`${r.name}: ${r.busy.length ? tr('besetzt {0}, sonst frei', r.busy.map((x) => `${x.start}–${x.end}${x.label ? ` (${x.label})` : ''}`).join(', ')) : tr('ganz frei')}`}>
                             {highlight && <span className="absolute inset-y-0 border-x-2 border-primary-mark bg-primary-mark/15" style={{ left: pos(highlight.start), width: breite(highlight.start, highlight.end) }} />}
                             {r.busy.map((x) => (
                                 <span
@@ -415,7 +421,7 @@ export function Availability({ rows, from, to, highlight, caption, className }: 
                                 >
                                     {/* Passt die Beschriftung nicht ganz, rutscht sie in die abgeschnittene zweite Zeile (#343). */}
                                     <span className="h-6 w-0" />
-                                    <span className="whitespace-nowrap">{x.label ?? 'besetzt'}</span>
+                                    <span className="whitespace-nowrap">{x.label ?? tr('besetzt')}</span>
                                 </span>
                             ))}
                         </div>
@@ -424,10 +430,10 @@ export function Availability({ rows, from, to, highlight, caption, className }: 
             </div>
             <p className="mt-2 flex flex-wrap gap-4 text-xs text-muted-foreground" aria-hidden="true">
                 <span className="flex items-center gap-1.5">
-                    <span className="inline-block size-3 rounded-sm bg-success-soft" /> frei
+                    <span className="inline-block size-3 rounded-sm bg-success-soft" /> {tr('frei')}
                 </span>
                 <span className="flex items-center gap-1.5">
-                    <span className="inline-block size-3 rounded-sm border border-border bg-muted" /> besetzt
+                    <span className="inline-block size-3 rounded-sm border border-border bg-muted" /> {tr('besetzt')}
                 </span>
             </p>
         </figure>

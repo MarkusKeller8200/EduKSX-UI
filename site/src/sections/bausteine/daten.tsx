@@ -6,7 +6,8 @@ import { Button, IconButton } from '../../../../src/components/button';
 import { Card, CardContent, CardFooter, CardHeader, EmptyState, Metric, PageHeader } from '../../../../src/components/card';
 import { BarChart, DonutChart, LineChart } from '../../../../src/components/charts';
 import { CodeBlock } from '../../../../src/components/code-block';
-import { DataTable, type DataColumn, type DataRow, type DataTableLayout, type DataTableQuery, type DataView, type SortRule, filterRows, sortRows } from '../../../../src/components/data-table';
+import { SearchField } from '../../../../src/components/input-group';
+import { DataTable, type DataColumn, type DataRow, type DataTableGroup, type DataTableLayout, type DataTableQuery, type DataView, type SortRule, filterRows, sortRows } from '../../../../src/components/data-table';
 import { Item, ItemList } from '../../../../src/components/item';
 import { MeterBar, Progress } from '../../../../src/components/progress';
 import { ScrollArea } from '../../../../src/components/scroll-area';
@@ -250,6 +251,35 @@ function Darstellungen() {
     );
 }
 
+type Begriff = { id: string; begriff: string; erklaerung: string; kategorien: string[] };
+const BEGRIFFE: Begriff[] = [
+    { id: 'b1', begriff: 'Übertritt', erklaerung: 'Wechsel von der Primarstufe in die Sekundarstufe. Grundlage sind Zeugnis, Beobachtungen und das Gespräch mit den Eltern.', kategorien: ['schule', 'verwaltung'] },
+    { id: 'b2', begriff: 'Pensum', erklaerung: 'Anzahl Lektionen, die eine Lehrperson pro Woche unterrichtet, meist in Prozent angegeben.', kategorien: ['verwaltung'] },
+    { id: 'b3', begriff: 'Förderplanung', erklaerung: 'Vereinbarte Ziele und Schritte für Lernende mit besonderem Bedarf, regelmässig überprüft.', kategorien: ['schule'] },
+    { id: 'b4', begriff: 'Schulgemeinde', erklaerung: 'Körperschaft, die für die Volksschule in ihrem Gebiet zuständig ist.', kategorien: ['verwaltung'] },
+];
+const BEGRIFF_SPALTEN: DataColumn<Begriff>[] = [
+    { key: 'begriff', label: 'Begriff', width: 160 },
+    { key: 'erklaerung', label: 'Erklärung', wrap: true },
+];
+const BEGRIFF_GRUPPEN: DataTableGroup[] = [
+    { key: 'verwaltung', label: 'Verwaltung', rowIds: BEGRIFFE.filter((b) => b.kategorien.includes('verwaltung')).map((b) => b.id) },
+    { key: 'schule', label: 'Schule', rowIds: BEGRIFFE.filter((b) => b.kategorien.includes('schule')).map((b) => b.id) },
+];
+
+/** Die Seite sucht und gruppiert selbst; die Tabelle meldet, was sichtbar ist. */
+function VonAussen() {
+    const [suche, setSuche] = useState('');
+    const [sichtbar, setSichtbar] = useState<Begriff[]>([]);
+    return (
+        <div className="grid gap-3">
+            <SearchField aria-label="Begriffe suchen" value={suche} onValueChange={setSuche} groupClassName="max-w-sm" />
+            <DataTable caption="Begriffe (erfundene Beispieldaten)" columns={BEGRIFF_SPALTEN} rows={BEGRIFFE} search={suche} searchable={false} filterable={false} columnPicker={false} exportable={false} groups={BEGRIFF_GRUPPEN} onVisibleRowsChange={setSichtbar} />
+            <p className="text-sm text-muted-foreground">Für den Export der Seite: {sichtbar.map((b) => b.begriff).join(', ') || 'nichts'}</p>
+        </div>
+    );
+}
+
 export function TabellenSeite() {
     const [rows, setRows] = useState(PERSONEN);
     return (
@@ -295,6 +325,9 @@ export function TabellenSeite() {
                         <Benutzerliste />
                     </div>
                 </Example>
+                <Example label="Suche und Gruppen von aussen, Umbruch in der Zelle">
+                    <VonAussen />
+                </Example>
                 <Example label="Tabelle, Liste oder Karten">
                     <Darstellungen />
                 </Example>
@@ -333,6 +366,8 @@ const geraete: DataColumn<Geraet>[] = [
 <DataTable caption="Benutzer" columns={konten} rows={rows} toolbarStart={<Filter />} exportable={false} scroll="page" groupKeys={['organisation']} groupsCollapsed storageKey="benutzer" />
 
 // Karten oder Liste, Sortierung von aussen; auf dem Handy erscheinen Karten von selbst (Felder je Spalte: card)
+<DataTable caption="Begriffe" columns={spalten} rows={rows} search={suche} searchable={false} filterable={false}
+    columnPicker={false} groups={[{ key: 'heute', label: 'Heute', rowIds: ['b1', 'b2'] }]} onVisibleRowsChange={setSichtbar} />
 <DataTable caption="Geräte" columns={geraete} rows={rows} layout={layout} sort={sort} onSortChange={setSort} />
 `}
             pruefen={[

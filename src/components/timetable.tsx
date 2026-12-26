@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { WEEKDAYS_DE, WEEKDAYS_SHORT_DE } from '../lib/calendar';
 import { VALUE_COLOR_CLASSES, type ValueColor } from './badge';
 import { WarningSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Stundenplan» (Planner, KONZEPT-BAUSTEINE 2.56, #153): Raster Lektionen × Tage (Montag bis Freitag,
@@ -36,7 +37,7 @@ export type TimetableEntry = {
 };
 
 export type TimetableView = 'klasse' | 'lehrperson' | 'raum';
-export const TIMETABLE_VIEW_LABELS: Record<TimetableView, string> = { klasse: 'Klasse', lehrperson: 'Lehrperson', raum: 'Raum' };
+export const TIMETABLE_VIEW_LABELS: Record<TimetableView, string> = texts({ klasse: 'Klasse', lehrperson: 'Lehrperson', raum: 'Raum' });
 
 const SCHLUESSEL: Record<TimetableView, (e: TimetableEntry) => string> = { klasse: (e) => e.className, lehrperson: (e) => e.teacher, raum: (e) => e.room };
 
@@ -88,14 +89,15 @@ function zusatz(e: TimetableEntry, view: TimetableView): string {
 function zelleName(e: TimetableEntry, view: TimetableView, p: TimetablePeriod & { nr: number }, end: string, titel: string, konflikt: boolean) {
     const teile = [titel, zusatz(e, view)];
     if (e.note) teile.push(e.note);
-    if (e.cancelled) teile.push('fällt aus');
-    if (konflikt) teile.push('Konflikt');
+    if (e.cancelled) teile.push(tr('fällt aus'));
+    if (konflikt) teile.push(tr('Konflikt'));
     if (titel !== e.subject) teile.push(e.subject);
     teile.push(`${WEEKDAYS_DE[e.day]} ${p.start}–${end}`);
     return teile.join(', ');
 }
 
 export function Timetable({ periods, entries, view, caption, days = 5, onEntrySelect, className }: TimetableProps) {
+    useUiLanguage();
     const lektionen = periods.filter((p): p is TimetablePeriod & { nr: number } => 'nr' in p);
     const endeVon = (nr: number, span = 1) => lektionen.find((p) => p.nr === nr + span - 1)?.end ?? lektionen.find((p) => p.nr === nr)?.end ?? '';
     const konflikte = timetableConflicts(entries);
@@ -125,10 +127,10 @@ export function Timetable({ periods, entries, view, caption, days = 5, onEntrySe
                 <span className={cn('block font-semibold', e.cancelled && 'line-through')}>{titel}</span>{' '}
                 <span className="block truncate text-2xs opacity-90">{zusatz(e, view)}</span>{' '}
                 {e.note && <span className="block truncate text-2xs italic">{e.note}</span>}{' '}
-                {e.cancelled && <span className="block text-2xs font-medium">fällt aus</span>}{' '}
+                {e.cancelled && <span className="block text-2xs font-medium">{tr('fällt aus')}</span>}{' '}
                 {imKonflikt.has(e.id) && (
                     <span className="mt-0.5 flex items-center gap-1 text-2xs font-medium">
-                        <WarningSymbol className="size-3" /> Konflikt
+                        <WarningSymbol className="size-3" /> {tr('Konflikt')}
                     </span>
                 )}
             </>
@@ -153,8 +155,8 @@ export function Timetable({ periods, entries, view, caption, days = 5, onEntrySe
                 <p role="status" className="flex items-start gap-2 rounded-md border border-warning bg-warning-soft px-3 py-2 text-sm text-foreground">
                     <WarningSymbol className="mt-0.5 size-4 shrink-0" />
                     <span>
-                        <span className="font-medium">{konflikte.length === 1 ? '1 Konflikt' : `${konflikte.length} Konflikte`}:</span>{' '}
-                        {konflikte.map(([a, b]) => `${WEEKDAYS_DE[a.day]} ${a.period}. Lektion: ${a.subject} und ${b.subject}`).join('; ')}
+                        <span className="font-medium">{konflikte.length === 1 ? tr('1 Konflikt') : tr('{0} Konflikte', konflikte.length)}:</span>{' '}
+                        {konflikte.map(([a, b]) => tr('{0} {1}. Lektion: {2} und {3}', WEEKDAYS_DE[a.day], a.period, a.subject, b.subject)).join('; ')}
                     </span>
                 </p>
             )}
@@ -165,7 +167,7 @@ export function Timetable({ periods, entries, view, caption, days = 5, onEntrySe
                     <thead className="bg-muted/50">
                         <tr>
                             <th scope="col" className="w-24 px-2 py-2 text-left font-medium">
-                                Lektion
+                                {tr('Lektion')}
                             </th>
                             {tage.map((t) => (
                                 <th key={t} scope="col" abbr={WEEKDAYS_DE[t]} className="px-2 py-2 text-left font-medium">
@@ -235,7 +237,7 @@ export function Timetable({ periods, entries, view, caption, days = 5, onEntrySe
                                     })}
                                 </ul>
                             ) : (
-                                <p className="text-sm text-muted-foreground">Keine Lektionen.</p>
+                                <p className="text-sm text-muted-foreground">{tr('Keine Lektionen.')}</p>
                             )}
                         </section>
                     );

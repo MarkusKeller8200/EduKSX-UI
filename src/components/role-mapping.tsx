@@ -10,6 +10,7 @@ import { Checkbox } from './field';
 import { RadioGroup } from './radio-group';
 import { day } from './rights-overview';
 import { CheckSymbol, ChevronDownSymbol, ChevronRightSymbol, ClockSymbol, MinusSymbol } from './symbols';
+import { texts, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Rollen und Zuordnung» für das Portal von EduKSX-Ident (KONZEPT-BAUSTEINE 2.76, #255;
@@ -77,7 +78,7 @@ export type RoleMappingRequest = {
     no_pupils?: true;
 };
 
-export const ROLE_MAPPING_LABELS = {
+export const ROLE_MAPPING_LABELS = texts({
     title: 'Rollen und Zuordnung',
     school: 'Schule',
     intro: 'Welche Funktion an der Schule ergibt welche Rolle in einem Modul? Das Modul schlägt vor, die Schule entscheidet.',
@@ -138,7 +139,7 @@ export const ROLE_MAPPING_LABELS = {
     resultReleased: 'Zuordnung freigegeben. Sie gilt ab der nächsten Anmeldung im Modul.',
     resultRequested: 'Gespeichert. Weitreichende Zuordnungen warten auf eine zweite Person.',
     resultCancelled: 'Abgebrochen. Es wurde nichts geändert.',
-};
+});
 export type RoleMappingLabels = typeof ROLE_MAPPING_LABELS;
 
 export type RoleMappingProps = {
@@ -285,6 +286,7 @@ function ReleaseForm({ module, picked, t, formId, onSubmit }: { module: RoleMapp
 }
 
 export function RoleMapping({ data, loadProblem, onRetry, onAction, result, onDismissResult, variant = 'detailed', level = 2, labels, className }: RoleMappingProps) {
+    useUiLanguage();
     const t = { ...ROLE_MAPPING_LABELS, ...labels };
     const HModule = `h${level + 1}` as 'h3';
     const baseId = useId();

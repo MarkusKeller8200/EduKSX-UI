@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { Button } from './button';
 import { Dialog } from './dialog';
 import { CloudCheckSymbol, DownloadSymbol, ErrorSymbol, RefreshSymbol, SpinnerSymbol, WarningSymbol, WifiOffSymbol } from './symbols';
+import { tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Bausteine «Abgleich» und «App installieren» (KONZEPT-BAUSTEINE 2.67, #186, DS32).
@@ -34,15 +35,15 @@ export type SyncStatusProps = {
 export function syncText(state: SyncState, savedAt?: string, pending = 0): string {
     switch (state) {
         case 'saved':
-            return savedAt ? `Gespeichert um ${savedAt}` : 'Gespeichert';
+            return savedAt ? tr('Gespeichert um {0}', savedAt) : tr('Gespeichert');
         case 'saving':
-            return 'Wird gespeichert …';
+            return tr('Wird gespeichert …');
         case 'offline':
-            return pending > 0 ? `Offline – ${pending} ${pending === 1 ? 'Änderung wartet' : 'Änderungen warten'}` : 'Offline';
+            return pending > 0 ? tr('Offline – {0} {1}', pending, pending === 1 ? tr('Änderung wartet') : tr('Änderungen warten')) : tr('Offline');
         case 'conflict':
-            return 'Konflikt beim Abgleich';
+            return tr('Konflikt beim Abgleich');
         case 'error':
-            return 'Speichern fehlgeschlagen';
+            return tr('Speichern fehlgeschlagen');
     }
 }
 
@@ -55,6 +56,7 @@ const SYMBOL: Record<SyncState, { icon: ReactNode; cls: string }> = {
 };
 
 export function SyncStatus({ state, savedAt, pending = 0, onRetry, onResolve, compact = false, className }: SyncStatusProps) {
+    useUiLanguage();
     const text = syncText(state, savedAt, pending);
     const dringend = state === 'error' || state === 'conflict';
     return (
@@ -65,12 +67,12 @@ export function SyncStatus({ state, savedAt, pending = 0, onRetry, onResolve, co
             </span>
             {state === 'error' && onRetry && (
                 <Button size="sm" variant="outline" icon={<RefreshSymbol />} onClick={onRetry}>
-                    Erneut versuchen
+                    {tr('Erneut versuchen')}
                 </Button>
             )}
             {state === 'conflict' && onResolve && (
                 <Button size="sm" variant="outline" onClick={onResolve}>
-                    Lösen
+                    {tr('Lösen')}
                 </Button>
             )}
         </span>
@@ -98,6 +100,7 @@ export type InstallAppButtonProps = {
 };
 
 export function InstallAppButton({ appName, forcePlatform, className }: InstallAppButtonProps) {
+    useUiLanguage();
     const [angebot, setAngebot] = useState<InstallPrompt | null>(null);
     const [anleitung, setAnleitung] = useState(false);
     const [fertig, setFertig] = useState(istInstalliert);
@@ -127,13 +130,13 @@ export function InstallAppButton({ appName, forcePlatform, className }: InstallA
     return (
         <>
             <Button data-edx="abgleich" variant="outline" size="sm" icon={<DownloadSymbol />} onClick={klick} className={className} data-slot="install-app">
-                App installieren
+                {tr('App installieren')}
             </Button>
-            <Dialog open={anleitung} onOpenChange={setAnleitung} title={`${appName} auf dem Home-Bildschirm`} description="Auf iPhone und iPad geht das über Safari.">
+            <Dialog open={anleitung} onOpenChange={setAnleitung} title={tr('{0} auf dem Home-Bildschirm', appName)} description={tr('Auf iPhone und iPad geht das über Safari.')}>
                 <ol className="list-decimal space-y-2 pl-5 text-sm">
-                    <li>Unten in Safari auf «Teilen» tippen (Quadrat mit Pfeil nach oben).</li>
-                    <li>«Zum Home-Bildschirm» wählen.</li>
-                    <li>Mit «Hinzufügen» bestätigen. {appName} startet dann wie eine App.</li>
+                    <li>{tr('Unten in Safari auf «Teilen» tippen (Quadrat mit Pfeil nach oben).')}</li>
+                    <li>{tr('«Zum Home-Bildschirm» wählen.')}</li>
+                    <li>{tx('Mit «Hinzufügen» bestätigen. {0} startet dann wie eine App.', appName)}</li>
                 </ol>
             </Dialog>
         </>

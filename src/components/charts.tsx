@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { Button } from './button';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Diagramme» (Daten anzeigen, KONZEPT-BAUSTEINE 2.42): Balken-, Linien- und Ringdiagramme für Kennzahlen
@@ -35,22 +36,24 @@ export function sharePercents(values: number[]): number[] {
 }
 
 function ChartFrame({ title, table, children, className }: { title: ReactNode; table: ReactNode; children: ReactNode; className?: string }) {
+    useUiLanguage();
     const [asTable, setAsTable] = useState(false);
     return (
         <figure data-edx="diagramme" data-slot="chart" className={cn('grid gap-3', className)}>
             <figcaption className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-foreground">{title}</span>
                 <Button variant="ghost" size="sm" aria-pressed={asTable} onClick={() => setAsTable((t) => !t)}>
-                    Als Tabelle
+                    {tr('Als Tabelle')}
                 </Button>
             </figcaption>
             {asTable ? table : children}
-            {!asTable && <p className="sr-only">Die Werte stehen auch als Tabelle bereit («Als Tabelle»).</p>}
+            {!asTable && <p className="sr-only">{tr('Die Werte stehen auch als Tabelle bereit («Als Tabelle»).')}</p>}
         </figure>
     );
 }
 
 function DataTable({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
+    useUiLanguage();
     return (
         <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -58,7 +61,7 @@ function DataTable({ head, rows }: { head: string[]; rows: (string | number)[][]
                     <tr className="border-b border-border text-left">
                         {head.map((h, i) => (
                             <th key={i} scope="col" className={cn('py-1.5 font-medium', i > 0 && 'pl-3 text-right')}>
-                                {h || <span className="sr-only">Bezeichnung</span>}
+                                {h || <span className="sr-only">{tr('Bezeichnung')}</span>}
                             </th>
                         ))}
                     </tr>
@@ -111,7 +114,8 @@ export type BarChartProps = {
     className?: string;
 };
 
-export function BarChart({ title, data, unit = '', valueLabel = 'Wert', secondaryLabel, labelPosition = 'left', className }: BarChartProps) {
+export function BarChart({ title, data, unit = '', valueLabel = tr('Wert'), secondaryLabel, labelPosition = 'left', className }: BarChartProps) {
+    useUiLanguage();
     const oben = labelPosition === 'top';
     const max = Math.max(1, ...data.map((d) => Math.max(d.value, d.secondary ?? 0)));
     const pair = secondaryLabel !== undefined;
@@ -225,6 +229,7 @@ export function LineChart({ title, labels, series, unit = '', className }: { tit
 }
 
 export function DonutChart({ title, data, unit = '', className }: { title: string; data: { label: string; value: number }[]; unit?: string; className?: string }) {
+    useUiLanguage();
     const total = data.reduce((s, d) => s + d.value, 0);
     const pcts = sharePercents(data.map((d) => d.value));
     const r = 15.915;
@@ -264,7 +269,7 @@ export function DonutChart({ title, data, unit = '', className }: { title: strin
                         <tr className="border-t border-border">
                             <td />
                             <th scope="row" className="py-0.5 pr-4 text-left font-medium">
-                                Total
+                                {tr('Total')}
                             </th>
                             <td className="py-0.5 pr-3 text-right font-medium tabular-nums">{formatNumber(total, unit)}</td>
                             <td className="py-0.5 text-right tabular-nums text-muted-foreground">100 %</td>

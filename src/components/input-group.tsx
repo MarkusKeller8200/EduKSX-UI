@@ -1,8 +1,10 @@
-import { useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
+import { useRef, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { cn } from '../lib/cn';
+import { COPY_FAILED, useCopy } from '../lib/copy';
 import { IconButton } from './button';
 import { useFieldControl } from './field';
 import { CheckSymbol, CopySymbol, SearchSymbol, XSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Eingabegruppe» (Eingabe, KONZEPT-BAUSTEINE 2.26): Feld mit Symbol, Text davor/danach oder Knopf in einem
@@ -29,6 +31,7 @@ export type InputGroupProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'prefi
 };
 
 export function InputGroup({ prefix, suffix, action, groupClassName, className, ...props }: InputGroupProps) {
+    useUiLanguage();
     const p = useFieldControl(props);
     const id = p.id ?? props.name;
     const zusatzId = id ? `${id}-zusatz` : undefined;
@@ -44,7 +47,7 @@ export function InputGroup({ prefix, suffix, action, groupClassName, className, 
             {suffix && <span className={cn(ZUSATZ, 'border-l border-input bg-muted rounded-r-md')}>{suffix}</span>}
             {(typeof prefix === 'string' || typeof suffix === 'string') && zusatzId && (
                 <span id={zusatzId} className="sr-only">
-                    {[typeof prefix === 'string' ? `Einheit ${prefix}` : '', typeof suffix === 'string' ? `endet mit ${suffix}` : ''].filter(Boolean).join(', ')}
+                    {[typeof prefix === 'string' ? tr('Einheit {0}', prefix) : '', typeof suffix === 'string' ? tr('endet mit {0}', suffix) : ''].filter(Boolean).join(', ')}
                 </span>
             )}
             {action && <span className="flex shrink-0 items-center pr-1">{action}</span>}
@@ -60,7 +63,8 @@ export type SearchFieldProps = Omit<InputGroupProps, 'prefix' | 'action' | 'type
 };
 
 /** Suche mit Symbol und Knopf «Leeren» (Esc leert ebenfalls). */
-export function SearchField({ value, onValueChange, clearLabel = 'Suche leeren', placeholder = 'Suchen …', ...rest }: SearchFieldProps) {
+export function SearchField({ value, onValueChange, clearLabel = tr('Suche leeren'), placeholder = tr('Suchen …'), ...rest }: SearchFieldProps) {
+    useUiLanguage();
     const ref = useRef<HTMLInputElement>(null);
     return (
         <InputGroup
@@ -96,35 +100,28 @@ export function SearchField({ value, onValueChange, clearLabel = 'Suche leeren',
     );
 }
 
-/** Feld nur zum Lesen mit Knopf «Kopieren»; meldet «Kopiert» für Bildschirmleser. */
-export function CopyField({ value, label = 'Kopieren', ...rest }: Omit<InputGroupProps, 'value' | 'readOnly' | 'action'> & { value: string; label?: string }) {
-    const [kopiert, setKopiert] = useState(false);
+/** Feld nur zum Lesen mit Knopf «Kopieren»; meldet «Kopiert» nur, wenn es gelungen ist, sonst ist der Text markiert. */
+export function CopyField({ value, label = tr('Kopieren'), ref, ...rest }: Omit<InputGroupProps, 'value' | 'readOnly' | 'action'> & { value: string; label?: string }) {
+    useUiLanguage();
+    const feld = useRef<HTMLInputElement>(null);
+    const [state, copy] = useCopy(feld);
+    const kopiert = state === 'copied';
     return (
         <>
             <InputGroup
                 {...rest}
+                ref={(el) => {
+                    feld.current = el;
+                    if (typeof ref === 'function') ref(el);
+                    else if (ref) ref.current = el;
+                }}
                 value={value}
                 readOnly
-                action={
-                    <IconButton
-                        label={kopiert ? 'Kopiert' : label}
-                        icon={kopiert ? <CheckSymbol /> : <CopySymbol />}
-                        size="icon-xs"
-                        onClick={async () => {
-                            try {
-                                await navigator.clipboard?.writeText(value);
-                            } catch {
-                                /* ohne Zugriff: Text bleibt markierbar */
-                            }
-                            setKopiert(true);
-                            window.setTimeout(() => setKopiert(false), 2000);
-                        }}
-                    />
-                }
+                action={<IconButton label={kopiert ? tr('Kopiert') : label} icon={kopiert ? <CheckSymbol /> : <CopySymbol />} size="icon-xs" onClick={() => void copy(value)} />}
             />
-            <span data-edx="eingabegruppe" className="sr-only" aria-live="polite">
-                {kopiert ? 'In die Zwischenablage kopiert' : ''}
-            </span>
+            <p data-edx="eingabegruppe" role="status" className={state === 'failed' ? 'mt-1 text-xs text-muted-foreground' : 'sr-only'}>
+                {kopiert ? tr('In die Zwischenablage kopiert') : state === 'failed' ? tr(COPY_FAILED) : ''}
+            </p>
         </>
     );
 }

@@ -107,6 +107,22 @@ describe('Tabelle wie in Excel: Bedienung (#382)', () => {
         expect(zelle(1, 2)).not.toHaveAttribute('aria-selected');
     });
 
+    it('Firefox: Kopieren und Einfügen kommen am body an und gelten der Zelle mit dem Fokus (#398)', () => {
+        render(
+            <>
+                <T />
+                <input aria-label="Notiz" />
+            </>,
+        );
+        act(() => zelle(0, 0).focus());
+        expect(ablage(document.body, 'copy')).toBe('Laptop 01');
+        act(() => ablage(document.body, 'paste', 'Laptop 09'));
+        expect(stand[0]!.name).toBe('Laptop 09');
+        act(() => screen.getByLabelText('Notiz').focus());
+        ablage(document.body, 'paste', 'falsch');
+        expect(stand[0]!.name).toBe('Laptop 09');
+    });
+
     it('fügt aus Excel ein, meldet Unpassendes und hängt mit createRow Zeilen an', () => {
         let n = 0;
         render(<T createRow={() => ({ id: `neu${++n}`, name: '', art: '', preis: null, faellig: null, tags: [] })} />);

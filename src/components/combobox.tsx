@@ -6,6 +6,7 @@ import { Button, IconButton } from './button';
 import { FIELD_CONTROL_CLASSES, useFieldControl } from './field';
 import { Spinner } from './loading';
 import { CheckSymbol, ChevronDownSymbol, SearchSymbol, XSymbol } from './symbols';
+import { tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Bausteine «Auswahl mit Suche» und «Mehrfachauswahl» (Eingabe, KONZEPT-BAUSTEINE 2.30 und 2.31).
@@ -46,24 +47,25 @@ type ServerSearchProps = {
 
 /** Zeile in der Liste, solange der Server keine Treffer liefert. */
 function SuchHinweis({ zustand, minChars, onRetry }: { zustand: 'kurz' | 'laedt' | 'fehler'; minChars: number; onRetry: () => void }) {
-    if (zustand === 'kurz') return <>Mindestens {minChars} Zeichen eingeben.</>;
+    useUiLanguage();
+    if (zustand === 'kurz') return <>{tx('Mindestens {0} Zeichen eingeben.', minChars)}</>;
     if (zustand === 'laedt')
         return (
             <span className="inline-flex items-center gap-2">
-                <Spinner /> Wird gesucht …
+                <Spinner /> {tr('Wird gesucht …')}
             </span>
         );
     return (
         <span className="grid justify-items-center gap-2">
-            Die Suche ist fehlgeschlagen.
+            {tr('Die Suche ist fehlgeschlagen.')}
             <Button size="sm" variant="outline" onMouseDown={(e) => e.preventDefault()} onClick={onRetry}>
-                Nochmals versuchen
+                {tr('Nochmals versuchen')}
             </Button>
         </span>
     );
 }
 
-const ansageServer = (zustand: 'kurz' | 'laedt' | 'fehler' | 'bereit', anzahl: number) => (zustand === 'laedt' ? 'Wird gesucht' : zustand === 'fehler' ? 'Die Suche ist fehlgeschlagen' : zustand === 'bereit' ? `${anzahl} Treffer` : '');
+const ansageServer = (zustand: 'kurz' | 'laedt' | 'fehler' | 'bereit', anzahl: number) => (zustand === 'laedt' ? tr('Wird gesucht') : zustand === 'fehler' ? tr('Die Suche ist fehlgeschlagen') : zustand === 'bereit' ? tr('{0} Treffer', anzahl) : '');
 
 const LISTE = cn('absolute top-full right-0 left-0 z-(--layer-dropdown) mt-1 max-h-64 overflow-auto rounded-md border border-border bg-popover text-sm text-popover-foreground shadow-lg', OPEN_UP_CLASSES);
 
@@ -86,7 +88,8 @@ export type ComboboxProps = ServerSearchProps & {
     className?: string;
 };
 
-export function Combobox({ options = [], selected, onSearch, minChars = 2, value, onChange, placeholder = 'Suchen …', emptyText = 'Nichts gefunden.', limit = 50, className, ...rest }: ComboboxProps) {
+export function Combobox({ options = [], selected, onSearch, minChars = 2, value, onChange, placeholder = tr('Suchen …'), emptyText = tr('Nichts gefunden.'), limit = 50, className, ...rest }: ComboboxProps) {
+    useUiLanguage();
     const p = useFieldControl(rest);
     const listId = useId();
     const [gemerkt, setGemerkt] = useState<ComboboxOption | null>(null);
@@ -242,7 +245,8 @@ export type MultiSelectProps = ServerSearchProps & {
     className?: string;
 };
 
-export function MultiSelect({ options = [], selected = [], onSearch, minChars = 2, value, onChange, label, placeholder = 'Auswählen …', className, ...rest }: MultiSelectProps) {
+export function MultiSelect({ options = [], selected = [], onSearch, minChars = 2, value, onChange, label, placeholder = tr('Auswählen …'), className, ...rest }: MultiSelectProps) {
+    useUiLanguage();
     // Ein Knopf kennt weder Pflicht noch Ungültig; die Rolle «combobox» mit Fenster schon (ARIA 1.2).
     const { required, disabled, ...feld } = useFieldControl(rest);
     const [gemerkt, setGemerkt] = useState<ComboboxOption[]>([]);
@@ -293,7 +297,7 @@ export function MultiSelect({ options = [], selected = [], onSearch, minChars = 
                 className={cn(FIELD_CONTROL_CLASSES, 'flex h-9 cursor-pointer items-center justify-between gap-2 px-3 text-left')}
             >
                 <span className={cn('truncate', gewaehlt.length === 0 && 'text-muted-foreground')}>
-                    {gewaehlt.length === 0 ? placeholder : `${label}: ${gewaehlt.length} gewählt`}
+                    {gewaehlt.length === 0 ? placeholder : tr('{0}: {1} gewählt', label, gewaehlt.length)}
                 </span>
                 <ChevronDownSymbol className="size-4 shrink-0 text-muted-foreground" />
             </button>
@@ -317,8 +321,8 @@ export function MultiSelect({ options = [], selected = [], onSearch, minChars = 
                         <input
                             ref={suchfeld}
                             type="search"
-                            aria-label={`${label} durchsuchen`}
-                            placeholder="Suchen …"
+                            aria-label={tr('{0} durchsuchen', label)}
+                            placeholder={tr('Suchen …')}
                             value={suche}
                             onChange={(e) => setSuche(e.target.value)}
                             className={cn(FIELD_CONTROL_CLASSES, 'h-8 pr-2 pl-8')}
@@ -327,15 +331,15 @@ export function MultiSelect({ options = [], selected = [], onSearch, minChars = 
                     <div className="flex gap-2">
                         {!onSearch && (
                             <Button size="sm" variant="ghost" onClick={() => onChange([...new Set([...value, ...treffer.filter((o) => !o.disabled).map((o) => o.value)])])}>
-                                Alle
+                                {tr('Alle')}
                             </Button>
                         )}
                         <Button size="sm" variant="ghost" onClick={() => onChange(suche && !onSearch ? value.filter((v) => !treffer.some((o) => o.value === v)) : [])}>
-                            Keine
+                            {tr('Keine')}
                         </Button>
                     </div>
                     <ul className="max-h-56 overflow-auto" aria-busy={zustand === 'laedt' || undefined}>
-                        {treffer.length === 0 && <li className="px-2 py-3 text-center text-muted-foreground">{zustand === 'bereit' ? 'Nichts gefunden.' : <SuchHinweis zustand={zustand} minChars={minChars} onRetry={server.nochmals} />}</li>}
+                        {treffer.length === 0 && <li className="px-2 py-3 text-center text-muted-foreground">{zustand === 'bereit' ? tr('Nichts gefunden.') : <SuchHinweis zustand={zustand} minChars={minChars} onRetry={server.nochmals} />}</li>}
                         {treffer.map((o) => (
                             <li key={o.value}>
                                 <label className={cn('flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent', o.disabled && 'cursor-not-allowed opacity-50')}>
@@ -354,11 +358,11 @@ export function MultiSelect({ options = [], selected = [], onSearch, minChars = 
                 </div>
             )}
             {gewaehlt.length > 0 && (
-                <ul aria-label={`Gewählte ${label}`} className="flex flex-wrap gap-1.5">
+                <ul aria-label={tr('Gewählte {0}', label)} className="flex flex-wrap gap-1.5">
                     {gewaehlt.map((o) => (
                         <li key={o.value} className={cn('inline-flex items-center gap-0.5 rounded-full border border-border bg-muted py-0.5 pl-2.5 text-xs font-medium', disabled ? 'min-h-7 pr-2.5' : 'pr-0.5')}>
                             {o.label}
-                            {!disabled && <RemoveChip label={`${o.label} entfernen`} onRemove={() => onChange(value.filter((v) => v !== o.value))} />}
+                            {!disabled && <RemoveChip label={tr('{0} entfernen', o.label)} onRemove={() => onChange(value.filter((v) => v !== o.value))} />}
                         </li>
                     ))}
                 </ul>

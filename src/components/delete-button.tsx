@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Button, IconButton } from './button';
 import { AlertDialog } from './dialog';
 import { TrashSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Löschen» (Eingabe, KONZEPT-BAUSTEINE 2.69, #187, DS32). Aus dem INTRANET übernommen.
@@ -25,19 +26,20 @@ export type DeleteButtonProps = {
     className?: string;
 };
 
-export function DeleteButton({ itemName, itemKind, consequence = 'Das lässt sich nicht rückgängig machen.', onDelete, iconOnly = false, size = 'sm', disabled, className }: DeleteButtonProps) {
+export function DeleteButton({ itemName, itemKind, consequence = tr('Das lässt sich nicht rückgängig machen.'), onDelete, iconOnly = false, size = 'sm', disabled, className }: DeleteButtonProps) {
+    useUiLanguage();
     const [offen, setOffen] = useState(false);
-    const name = `${itemKind ? `${itemKind} ` : ''}«${itemName}» löschen`;
+    const name = tr('{0}«{1}» löschen', itemKind ? `${itemKind} ` : '', itemName);
     return (
         <>
             {iconOnly ? (
                 <IconButton data-edx="loeschen" label={name} icon={<TrashSymbol />} variant="ghost" size={size === 'sm' ? 'icon-sm' : 'icon'} onClick={() => setOffen(true)} disabled={disabled} className={className} />
             ) : (
                 <Button data-edx="loeschen" variant="outline" size={size} icon={<TrashSymbol />} onClick={() => setOffen(true)} disabled={disabled} className={className} data-slot="delete-button">
-                    Löschen
+                    {tr('Löschen')}
                 </Button>
             )}
-            <AlertDialog open={offen} onOpenChange={setOffen} title={`${name}?`} description={consequence} confirmLabel="Löschen" tone="destructive" onConfirm={onDelete} />
+            <AlertDialog open={offen} onOpenChange={setOffen} title={`${name}?`} description={consequence} confirmLabel={tr('Löschen')} tone="destructive" onConfirm={onDelete} />
         </>
     );
 }

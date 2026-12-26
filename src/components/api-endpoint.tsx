@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { CodeBlock } from './code-block';
 import { ChevronDownSymbol, ChevronRightSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Schnittstelle» und Seitenmuster «Entwickler» (KONZEPT-BAUSTEINE 2.71, #187, DS32).
@@ -44,6 +45,7 @@ export type ApiEndpointProps = {
 };
 
 export function ApiEndpoint({ method, path, summary, description, parameters = [], request, response, permission, defaultOpen = false, level = 4, className }: ApiEndpointProps) {
+    useUiLanguage();
     const [auf, setAuf] = useState(defaultOpen);
     const id = useId();
     const H = `h${level}` as 'h4';
@@ -70,19 +72,19 @@ export function ApiEndpoint({ method, path, summary, description, parameters = [
                     {description && <div>{description}</div>}
                     {permission && (
                         <p className="text-xs text-muted-foreground">
-                            Berechtigung: <code className="font-mono">{permission}</code>
+                            {tr('Berechtigung:')} <code className="font-mono">{permission}</code>
                         </p>
                     )}
                     {parameters.length > 0 && (
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
-                                <caption className="sr-only">Parameter</caption>
+                                <caption className="sr-only">{tr('Parameter')}</caption>
                                 <thead className="text-muted-foreground">
                                     <tr>
-                                        <th scope="col" className="p-1 font-medium">Name</th>
-                                        <th scope="col" className="p-1 font-medium">Ort</th>
-                                        <th scope="col" className="p-1 font-medium">Typ</th>
-                                        <th scope="col" className="p-1 font-medium">Beschreibung</th>
+                                        <th scope="col" className="p-1 font-medium">{tr('Name')}</th>
+                                        <th scope="col" className="p-1 font-medium">{tr('Ort')}</th>
+                                        <th scope="col" className="p-1 font-medium">{tr('Typ')}</th>
+                                        <th scope="col" className="p-1 font-medium">{tr('Beschreibung')}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -90,7 +92,7 @@ export function ApiEndpoint({ method, path, summary, description, parameters = [
                                         <tr key={`${p.in}-${p.name}`} className="border-t border-border">
                                             <td className="p-1 font-mono">
                                                 {p.name}
-                                                {p.required && <span className="text-destructive-foreground"> *<span className="sr-only"> Pflicht</span></span>}
+                                                {p.required && <span className="text-destructive-foreground"> *<span className="sr-only"> {tr('Pflicht')}</span></span>}
                                             </td>
                                             <td className="p-1">{p.in}</td>
                                             <td className="p-1 font-mono">{p.type}</td>
@@ -101,8 +103,8 @@ export function ApiEndpoint({ method, path, summary, description, parameters = [
                             </table>
                         </div>
                     )}
-                    {request && <CodeBlock title="Beispiel-Anfrage" language="json" code={request} />}
-                    {response && <CodeBlock title="Beispiel-Antwort" language="json" code={response} />}
+                    {request && <CodeBlock title={tr('Beispiel-Anfrage')} language="json" code={request} />}
+                    {response && <CodeBlock title={tr('Beispiel-Antwort')} language="json" code={response} />}
                 </div>
             )}
         </article>

@@ -5,6 +5,7 @@ import { VALUE_COLOR_CLASSES, type ValueColor } from './badge';
 import { Checkbox } from './field';
 import { DiamondSymbol, WarningSymbol } from './symbols';
 import { ToggleGroup } from './toggle';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Zeitstrahl, Meilensteine, Ressourcen» (Planner, KONZEPT-BAUSTEINE 2.55, #152; Regeln KONZEPT-OBERFLAECHE
@@ -65,6 +66,7 @@ export type PlannerTimelineProps = {
 const ZEILE = 34; // px je Aufgabe
 
 export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItemSelect, filterable = true, today = todayIso(), caption, className }: PlannerTimelineProps) {
+    useUiLanguage();
     const [versteckt, setVersteckt] = useState<string[]>([]);
     const tage = eachDay(from, addDays(from, TIMELINE_ZOOM_DAYS[zoom] - 1));
     const bis = tage[tage.length - 1];
@@ -93,31 +95,31 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
     // zuerst der sichtbare Text (Titel, Fortschritt) in derselben Reihenfolge (WCAG 2.5.3), dann der Rest
     const name = (i: TimelineItem) => {
         const teile = [i.title];
-        if (i.progress !== undefined && i.kind !== 'meilenstein') teile.push(`${i.progress} % erledigt`);
-        teile.push(i.kind === 'meilenstein' ? `Meilenstein am ${formatDayLong(i.start)}` : `${formatDayShort(i.start)} bis ${formatDayShort(i.end ?? i.start)}`);
-        if (i.dependsOn?.length) teile.push(`nach ${i.dependsOn.map((v) => nachId.get(v)?.title ?? v).join(', ')}`);
-        if (istKaputt(i.id)) teile.push('Warnung: beginnt vor dem Ende des Vorgängers');
+        if (i.progress !== undefined && i.kind !== 'meilenstein') teile.push(tr('{0} % erledigt', i.progress));
+        teile.push(i.kind === 'meilenstein' ? tr('Meilenstein am {0}', formatDayLong(i.start)) : tr('{0} bis {1}', formatDayShort(i.start), formatDayShort(i.end ?? i.start)));
+        if (i.dependsOn?.length) teile.push(tr('nach {0}', i.dependsOn.map((v) => nachId.get(v)?.title ?? v).join(', ')));
+        if (istKaputt(i.id)) teile.push(tr('Warnung: beginnt vor dem Ende des Vorgängers'));
         return teile.join(', ');
     };
 
     return (
-        <section data-edx="zeitstrahl" data-slot="planner-timeline" className={cn('space-y-3', className)} aria-label={typeof caption === 'string' ? caption : 'Zeitstrahl'}>
+        <section data-edx="zeitstrahl" data-slot="planner-timeline" className={cn('space-y-3', className)} aria-label={typeof caption === 'string' ? caption : tr('Zeitstrahl')}>
             <div className="flex flex-wrap items-center gap-3">
                 <h3 className="mr-auto text-base font-semibold">{caption}</h3>
                 <ToggleGroup
-                    label="Zeitraum"
+                    label={tr('Zeitraum')}
                     value={zoom}
                     onChange={onZoomChange}
                     options={[
-                        { value: 'woche', label: 'Woche' },
+                        { value: 'woche', label: tr('Woche') },
                         { value: '2wochen', label: '2 Wochen' },
-                        { value: 'monat', label: 'Monat' },
+                        { value: 'monat', label: tr('Monat') },
                     ]}
                 />
             </div>
             {filterable && lanes.length > 1 && (
                 <fieldset className="flex flex-wrap gap-x-4 gap-y-1">
-                    <legend className="sr-only">Bahnen anzeigen</legend>
+                    <legend className="sr-only">{tr('Bahnen anzeigen')}</legend>
                     {lanes.map((l) => (
                         <Checkbox key={l.id} label={l.label} checked={!versteckt.includes(l.id)} onChange={(e) => setVersteckt(e.target.checked ? versteckt.filter((v) => v !== l.id) : [...versteckt, l.id])} />
                     ))}
@@ -127,7 +129,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                 <p className="flex items-start gap-2 rounded-md border border-warning bg-warning-soft px-3 py-2 text-sm text-foreground" role="status">
                     <WarningSymbol className="mt-0.5 size-4 shrink-0" />
                     <span>
-                        <span className="font-medium">Abhängigkeit verletzt:</span> {kaputt.map((k) => `«${k.item.title}» beginnt vor dem Ende von «${k.before.title}»`).join('; ')}.
+                        <span className="font-medium">{tr('Abhängigkeit verletzt:')}</span> {kaputt.map((k) => tr('«{0}» beginnt vor dem Ende von «{1}»', k.item.title, k.before.title)).join('; ')}.
                     </span>
                 </p>
             )}
@@ -136,7 +138,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
             <div className="hidden overflow-x-auto rounded-lg border border-border bg-card md:block">
                 <div className="grid min-w-[44rem]" style={{ gridTemplateColumns: '10rem 1fr' }}>
                     <div className="border-b border-r border-border px-2 py-1 text-xs text-muted-foreground">
-                        {MONTHS_DE[dateParts(from).m - 1]} {dateParts(from).y} · KW {isoWeek(from)}
+                        {MONTHS_DE[dateParts(from).m - 1]} {dateParts(from).y} {tr('· KW')} {isoWeek(from)}
                     </div>
                     <div className="grid border-b border-border" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} aria-hidden="true">
                         {tage.map((d) => (
@@ -187,7 +189,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                         </svg>
                         {jetzt >= 0 && jetzt < n && <div aria-hidden="true" data-edx="zeitstrahl" data-slot="now-line" className="absolute inset-y-0 z-(--layer-raised) border-l-2 border-destructive" style={{ left: `${((jetzt + 0.5) / n) * 100}%` }} />}
                         {/* Balken */}
-                        <ul aria-label="Aufgaben und Meilensteine">
+                        <ul aria-label={tr('Aufgaben und Meilensteine')}>
                             {zeilen.flatMap((z) =>
                                 z.items.map((i) => {
                                     const l = lage.get(i.id)!;
@@ -230,7 +232,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
             </div>
 
             {/* schmal: Liste nach Datum */}
-            <ol className="space-y-2 md:hidden" aria-label="Aufgaben nach Datum">
+            <ol className="space-y-2 md:hidden" aria-label={tr('Aufgaben nach Datum')}>
                 {items
                     .filter((i) => imBereich(i) && !versteckt.includes(i.lane))
                     .sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0))
@@ -242,11 +244,11 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
                                     <span className="flex items-center gap-2 font-medium">
                                         {i.kind === 'meilenstein' ? <DiamondSymbol className="size-4 fill-current text-primary-mark" /> : <span aria-hidden="true" className={cn('size-2 rounded-full', VALUE_COLOR_CLASSES[lane?.color ?? 'brand'].dot)} />}
                                         {i.title}
-                                        {istKaputt(i.id) && <span className="ml-auto text-xs font-normal text-foreground">⚠ Abhängigkeit</span>}
+                                        {istKaputt(i.id) && <span className="ml-auto text-xs font-normal text-foreground">{tr('⚠ Abhängigkeit')}</span>}
                                     </span>
                                     <span className="text-xs text-muted-foreground">
                                         {lane?.label} · {i.kind === 'meilenstein' ? formatDayShort(i.start) : `${formatDayShort(i.start)} – ${formatDayShort(i.end ?? i.start)}`}
-                                        {i.dependsOn?.length ? ` · nach ${i.dependsOn.map((v) => nachId.get(v)?.title ?? v).join(', ')}` : ''}
+                                        {i.dependsOn?.length ? tr(' · nach {0}', i.dependsOn.map((v) => nachId.get(v)?.title ?? v).join(', ')) : ''}
                                     </span>
                                     {i.progress !== undefined && i.kind !== 'meilenstein' && (
                                         <span className="flex items-center gap-2 text-xs">
@@ -270,7 +272,7 @@ export function PlannerTimeline({ lanes, items, from, zoom, onZoomChange, onItem
 export type Resource = { id: string; name: string; kind: 'raum' | 'geraet' | 'person'; capacity: number; unit?: string };
 export type ResourceBooking = { resource: string; date: IsoDate; amount: number; label?: string };
 
-export const RESOURCE_KIND_LABELS: Record<Resource['kind'], string> = { raum: 'Raum', geraet: 'Gerät', person: 'Person' };
+export const RESOURCE_KIND_LABELS: Record<Resource['kind'], string> = texts({ raum: 'Raum', geraet: 'Gerät', person: 'Person' });
 
 /** Auslastung je Ressource und Tag (Summe der Buchungen). */
 export function resourceLoad(bookings: ResourceBooking[], resource: string, date: IsoDate): number {
@@ -289,6 +291,7 @@ export type ResourcePlanProps = {
 };
 
 export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect, caption, className }: ResourcePlanProps) {
+    useUiLanguage();
     const tage = eachDay(from, addDays(from, days - 1));
     return (
         <div data-edx="zeitstrahl" data-slot="resource-plan" className={cn('overflow-x-auto rounded-lg border border-border', className)}>
@@ -297,7 +300,7 @@ export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect
                 <thead className="bg-muted/50">
                     <tr>
                         <th scope="col" className="px-3 py-2 text-left font-medium">
-                            Ressource
+                            {tr('Ressource')}
                         </th>
                         {tage.map((d) => (
                             <th key={d} scope="col" className="px-2 py-2 text-center font-medium" abbr={formatDayLong(d)}>
@@ -312,7 +315,7 @@ export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect
                             <th scope="row" className="px-3 py-2 text-left font-medium">
                                 {r.name}
                                 <span className="block text-xs font-normal text-muted-foreground">
-                                    {RESOURCE_KIND_LABELS[r.kind]} · Kapazität {r.capacity}
+                                    {RESOURCE_KIND_LABELS[r.kind]} {tr('· Kapazität')} {r.capacity}
                                     {r.unit ? ` ${r.unit}` : ''}
                                 </span>
                             </th>
@@ -323,11 +326,11 @@ export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect
                                 const voll = !ueber && anteil >= 0.9;
                                 const titel = bookings
                                     .filter((b) => b.resource === r.id && b.date === d)
-                                    .map((b) => `${b.label ?? 'Buchung'} (${b.amount})`)
+                                    .map((b) => `${b.label ?? tr('Buchung')} (${b.amount})`)
                                     .join(', ');
-                                const zustand = ueber ? 'überbucht' : voll ? 'fast voll' : undefined;
+                                const zustand = ueber ? tr('überbucht') : voll ? tr('fast voll') : undefined;
                                 // zuerst der sichtbare Text (WCAG 2.5.3), dann ausgeschrieben
-                                const name = `${r.name}, ${formatDayLong(d)}: ${[`${last}/${r.capacity}`, zustand, `${last} von ${r.capacity} belegt`].filter(Boolean).join(', ')}${titel ? ` – ${titel}` : ''}`;
+                                const name = `${r.name}, ${formatDayLong(d)}: ${[`${last}/${r.capacity}`, zustand, tr('{0} von {1} belegt', last, r.capacity)].filter(Boolean).join(', ')}${titel ? ` – ${titel}` : ''}`;
                                 const inhalt = (
                                     <>
                                         <span className="block font-mono text-xs tabular-nums">
@@ -341,7 +344,7 @@ export function ResourcePlan({ resources, bookings, from, days = 5, onCellSelect
                                     </>
                                 );
                                 return (
-                                    <td key={d} className={cn('px-2 py-1.5 text-center align-top', ueber && 'bg-destructive-soft', isWeekend(d) && 'bg-muted/40')} title={titel || 'frei'}>
+                                    <td key={d} className={cn('px-2 py-1.5 text-center align-top', ueber && 'bg-destructive-soft', isWeekend(d) && 'bg-muted/40')} title={titel || tr('frei')}>
                                         {onCellSelect ? (
                                             <button
                                                 type="button"

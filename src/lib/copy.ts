@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import {  } from './i18n';
+
+export const COPY_FAILED = 'Kopieren ist nicht möglich. Der Text ist markiert: mit Strg+C oder Cmd+C kopieren.';
 
 export type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -18,7 +21,11 @@ export function useCopy(quelle?: RefObject<HTMLElement | null>): [CopyState, (te
             setState('copied');
             uhr.current = window.setTimeout(() => setState('idle'), 3000);
         } catch {
-            if (quelle?.current) window.getSelection()?.selectAllChildren(quelle.current);
+            const el = quelle?.current;
+            if (el instanceof HTMLInputElement) {
+                el.focus();
+                el.select();
+            } else if (el) window.getSelection()?.selectAllChildren(el);
             setState('failed');
         }
     };

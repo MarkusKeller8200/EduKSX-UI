@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { Button } from './button';
 import { DropdownMenu, type MenuItem } from './menu';
 import { ChevronDownSymbol, DownloadSymbol, FileSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Export-Menü» (Eingabe, KONZEPT-BAUSTEINE 2.84), aus dem Glossary für alle Module: ein Knopf «Export», jeder Eintrag
@@ -33,7 +34,8 @@ export type ExportMenuProps = {
     className?: string;
 };
 
-export function ExportMenu({ formats, scope, unavailable, align = 'end', label = 'Export', className }: ExportMenuProps) {
+export function ExportMenu({ formats, scope, unavailable, align = 'end', label = tr('Export'), className }: ExportMenuProps) {
+    useUiLanguage();
     const id = useId();
     const [laeuft, setLaeuft] = useState<string | null>(null);
     const [meldung, setMeldung] = useState<{ fehler: boolean; text: string } | null>(null);
@@ -42,9 +44,9 @@ export function ExportMenu({ formats, scope, unavailable, align = 'end', label =
         setLaeuft(f.id);
         try {
             await f.onExport();
-            setMeldung({ fehler: false, text: `${f.label}: Export bereit` });
+            setMeldung({ fehler: false, text: tr('{0}: Export bereit', f.label) });
         } catch {
-            setMeldung({ fehler: true, text: 'Der Export ist fehlgeschlagen. Bitte nochmals versuchen.' });
+            setMeldung({ fehler: true, text: tr('Der Export ist fehlgeschlagen. Bitte nochmals versuchen.') });
         } finally {
             setLaeuft(null);
         }
@@ -62,7 +64,7 @@ export function ExportMenu({ formats, scope, unavailable, align = 'end', label =
     });
     const inhalt = (
         <>
-            {laeuft ? 'Export läuft …' : label}
+            {laeuft ? tr('Export läuft …') : label}
             <ChevronDownSymbol />
         </>
     );
@@ -92,7 +94,7 @@ export function ExportMenu({ formats, scope, unavailable, align = 'end', label =
                 />
             )}
             <span role="status" className="sr-only">
-                {laeuft ? 'Export läuft' : meldung && !meldung.fehler ? meldung.text : ''}
+                {laeuft ? tr('Export läuft') : meldung && !meldung.fehler ? meldung.text : ''}
             </span>
             {meldung?.fehler && (
                 <span role="alert" className="text-sm text-destructive-foreground">

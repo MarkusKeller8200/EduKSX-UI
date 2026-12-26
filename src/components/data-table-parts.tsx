@@ -8,6 +8,7 @@ import { Kalender, parseDate } from './date-picker';
 import { DeleteButton } from './delete-button';
 import { Checkbox } from './field';
 import { CalendarSymbol, PlusSymbol, XSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /* Teile der bearbeitbaren Tabelle (KONZEPT-BAUSTEINE 2.4a, #382): Editoren für Datum und Mehrfachauswahl, Filter, eigene Ansichten. */
 
@@ -66,6 +67,7 @@ const verlassen = (e: React.FocusEvent<HTMLElement>) => !e.currentTarget.contain
 
 /** Datum eintippen oder mit dem Knopf (Alt+Pfeil runter) im Kalender wählen. */
 export function DateEditor({ label, initial, onKey, onCommit }: EditorProps) {
+    useUiLanguage();
     const [text, setText] = useState(initial);
     const [offen, setOffen] = useState(false);
     const feld = useRef<HTMLInputElement>(null);
@@ -76,7 +78,7 @@ export function DateEditor({ label, initial, onKey, onCommit }: EditorProps) {
                 autoFocus
                 aria-label={label}
                 inputMode="numeric"
-                placeholder="TT.MM.JJJJ"
+                placeholder={tr('TT.MM.JJJJ')}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => {
@@ -87,7 +89,7 @@ export function DateEditor({ label, initial, onKey, onCommit }: EditorProps) {
                 }}
                 className="h-full w-full min-w-0 border-0 bg-transparent px-2 text-sm tabular-nums outline-none"
             />
-            <IconButton label="Kalender öffnen" icon={<CalendarSymbol />} size="icon-sm" aria-haspopup="dialog" aria-expanded={offen} onClick={() => setOffen(!offen)} className="mr-0.5 shrink-0" />
+            <IconButton label={tr('Kalender öffnen')} icon={<CalendarSymbol />} size="icon-sm" aria-haspopup="dialog" aria-expanded={offen} onClick={() => setOffen(!offen)} className="mr-0.5 shrink-0" />
             {offen && (
                 <ZellFenster>
                     <Kalender
@@ -155,6 +157,7 @@ export type FilterBuilderProps = {
 
 /** Bedingungen untereinander, verknüpft mit UND oder ODER; gilt sofort. */
 export function FilterBuilder({ columns, conditions, logic, onChange }: FilterBuilderProps) {
+    useUiLanguage();
     const rahmen = useRef<HTMLDivElement>(null);
     const setzen = (i: number, teil: Partial<FilterCondition>) => onChange(conditions.map((c, n) => (n === i ? { ...c, ...teil } : c)), logic);
     const vorgabe = (key: string): FilterCondition => ({ key, op: FILTER_OPS[columns.find((c) => c.key === key)?.type ?? 'text'][0]! });
@@ -164,7 +167,7 @@ export function FilterBuilder({ columns, conditions, logic, onChange }: FilterBu
         if (spalte?.type === 'select' || spalte?.type === 'multi')
             return (
                 <select {...props} onChange={(e) => setzen(i, { [feld]: e.target.value })}>
-                    <option value="">Wählen …</option>
+                    <option value="">{tr('Wählen …')}</option>
                     {spalte.options?.map((o) => (
                         <option key={o}>{o}</option>
                     ))}
@@ -176,29 +179,29 @@ export function FilterBuilder({ columns, conditions, logic, onChange }: FilterBu
         <div ref={rahmen} data-edx="tabellen" data-slot="data-table-filter" className="grid grid-cols-1 gap-3">
             {conditions.length > 1 && (
                 <label className="flex items-center gap-2 text-sm">
-                    Zeilen zeigen, wenn
-                    <select value={logic} onChange={(e) => onChange(conditions, e.target.value as FilterLogic)} aria-label="Verknüpfung" className={FELD}>
-                        <option value="and">alle zutreffen (UND)</option>
-                        <option value="or">eine zutrifft (ODER)</option>
+                    {tr('Zeilen zeigen, wenn')}
+                    <select value={logic} onChange={(e) => onChange(conditions, e.target.value as FilterLogic)} aria-label={tr('Verknüpfung')} className={FELD}>
+                        <option value="and">{tr('alle zutreffen (UND)')}</option>
+                        <option value="or">{tr('eine zutrifft (ODER)')}</option>
                     </select>
                 </label>
             )}
-            {conditions.length === 0 && <p className="text-sm text-muted-foreground">Noch keine Bedingung. Alle Zeilen sind sichtbar.</p>}
+            {conditions.length === 0 && <p className="text-sm text-muted-foreground">{tr('Noch keine Bedingung. Alle Zeilen sind sichtbar.')}</p>}
             <ul role="list" className="grid grid-cols-1 gap-3">
                 {conditions.map((c, i) => {
                     const typ = columns.find((x) => x.key === c.key)?.type ?? 'text';
-                    const nr = `Bedingung ${i + 1}`;
+                    const nr = tr('Bedingung {0}', i + 1);
                     return (
                         <li key={i} aria-label={nr} className="grid grid-cols-1 gap-2 border-t border-border pt-3 first:border-t-0 first:pt-0">
                             <div className="flex items-center gap-2">
-                                <select aria-label={`${nr}: Spalte`} value={c.key} onChange={(e) => onChange(conditions.map((x, n) => (n === i ? vorgabe(e.target.value) : x)), logic)} className={cn(FELD, 'flex-1')}>
+                                <select aria-label={tr('{0}: Spalte', nr)} value={c.key} onChange={(e) => onChange(conditions.map((x, n) => (n === i ? vorgabe(e.target.value) : x)), logic)} className={cn(FELD, 'flex-1')}>
                                     {columns.map((x) => (
                                         <option key={x.key} value={x.key}>
                                             {x.label}
                                         </option>
                                     ))}
                                 </select>
-                                <select aria-label={`${nr}: Vergleich`} value={c.op} onChange={(e) => setzen(i, { op: e.target.value as FilterOp })} className={cn(FELD, 'flex-1')}>
+                                <select aria-label={tr('{0}: Vergleich', nr)} value={c.op} onChange={(e) => setzen(i, { op: e.target.value as FilterOp })} className={cn(FELD, 'flex-1')}>
                                     {FILTER_OPS[typ].map((op) => (
                                         <option key={op} value={op}>
                                             {FILTER_OP_LABELS[op]}
@@ -206,7 +209,7 @@ export function FilterBuilder({ columns, conditions, logic, onChange }: FilterBu
                                     ))}
                                 </select>
                                 <IconButton
-                                    label={`${nr} entfernen`}
+                                    label={tr('{0} entfernen', nr)}
                                     icon={<XSymbol />}
                                     size="icon-sm"
                                     onClick={() => {
@@ -217,11 +220,11 @@ export function FilterBuilder({ columns, conditions, logic, onChange }: FilterBu
                             </div>
                             {needsValue(c.op) && (
                                 <div className="flex items-center gap-2 pr-10">
-                                    {wertFeld(c, i, 'value', `${nr}: ${c.op === 'between' ? 'von' : 'Wert'}`)}
+                                    {wertFeld(c, i, 'value', `${nr}: ${c.op === 'between' ? tr('Von').toLowerCase() : tr('Wert')}`)}
                                     {c.op === 'between' && (
                                         <>
-                                            <span aria-hidden="true">und</span>
-                                            {wertFeld(c, i, 'value2', `${nr}: bis`)}
+                                            <span aria-hidden="true">{tr('und')}</span>
+                                            {wertFeld(c, i, 'value2', tr('{0}: bis', nr))}
                                         </>
                                     )}
                                 </div>
@@ -232,10 +235,10 @@ export function FilterBuilder({ columns, conditions, logic, onChange }: FilterBu
             </ul>
             <div className="flex flex-wrap gap-2">
                 <Button data-hinzu="" variant="outline" size="sm" onClick={() => columns[0] && onChange([...conditions, vorgabe(columns[0].key)], logic)}>
-                    <PlusSymbol /> Bedingung
+                    <PlusSymbol /> {tr('Bedingung')}
                 </Button>
                 <Button variant="ghost" size="sm" disabled={conditions.length === 0} onClick={() => onChange([], logic)}>
-                    Alle entfernen
+                    {tr('Alle entfernen')}
                 </Button>
             </div>
         </div>
@@ -244,6 +247,7 @@ export function FilterBuilder({ columns, conditions, logic, onChange }: FilterBu
 
 /** Aktuellen Zustand als eigene Ansicht speichern; gleicher Name ersetzt die eigene Ansicht. */
 export function ViewManager({ views, onSave, onDelete }: { views: DataView[]; onSave: (label: string) => void; onDelete: (id: string) => void }) {
+    useUiLanguage();
     const [name, setName] = useState('');
     const eigene = views.filter((v) => v.own);
     const gesperrt = views.some((v) => !v.own && v.label === name.trim());
@@ -261,22 +265,22 @@ export function ViewManager({ views, onSave, onDelete }: { views: DataView[]; on
                 }}
             >
                 <label className="grid gap-1 text-sm font-medium">
-                    Name der Ansicht
+                    {tr('Name der Ansicht')}
                     <input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} className={cn(FELD, 'font-normal')} />
                 </label>
                 <p role="status" className="text-xs text-muted-foreground">
-                    {gesperrt ? 'Diesen Namen hat schon eine Ansicht des Moduls.' : ersetzt ? 'Ersetzt deine Ansicht mit diesem Namen.' : 'Speichert Spalten, Sortierung, Filter und Gruppierung.'}
+                    {gesperrt ? tr('Diesen Namen hat schon eine Ansicht des Moduls.') : ersetzt ? tr('Ersetzt deine Ansicht mit diesem Namen.') : tr('Speichert Spalten, Sortierung, Filter und Gruppierung.')}
                 </p>
                 <Button type="submit" size="sm" disabled={!name.trim() || gesperrt} className="w-fit">
-                    Speichern
+                    {tr('Speichern')}
                 </Button>
             </form>
             {eigene.length > 0 && (
-                <ul role="list" aria-label="Eigene Ansichten" className="grid gap-1 border-t border-border pt-3">
+                <ul role="list" aria-label={tr('Eigene Ansichten')} className="grid gap-1 border-t border-border pt-3">
                     {eigene.map((v) => (
                         <li key={v.id} className="flex items-center justify-between gap-2">
                             <span className="min-w-0 truncate">{v.label}</span>
-                            <DeleteButton iconOnly itemKind="Ansicht" itemName={v.label} onDelete={() => onDelete(v.id)} />
+                            <DeleteButton iconOnly itemKind={tr('Ansicht')} itemName={v.label} onDelete={() => onDelete(v.id)} />
                         </li>
                     ))}
                 </ul>

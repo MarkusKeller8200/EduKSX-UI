@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '../lib/cn';
 import { ModuleSymbol, moduleSymbolName } from './module-symbol';
 import { ChevronDownSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /** Eintrag aus GET /api/v1/me/modules (Plattform S7). */
 export type ModuleLink = { key: string; name: string; url: string; icon?: string };
@@ -16,11 +17,11 @@ export function moduleLinks(response: MeModulesResponse): ModuleLink[] {
     return response.modules.filter((m) => istHttps(m.url)).map((m) => ({ key: m.module, name: m.name, url: m.url, ...(istHttps(m.icon) ? { icon: m.icon } : {}) }));
 }
 
-export const MODULE_SWITCHER_LABELS = {
+export const MODULE_SWITCHER_LABELS = texts({
     loading: 'Module werden geladen …',
     empty: 'Keine Module verfügbar.',
     single: 'Keine weiteren Module verfügbar.',
-};
+});
 
 /** Symbol eines Eintrags: Module aus dem Icon-Set im gewählten Set, hell und dunkel (#287, #299), sonst das Bild aus S7. */
 export function ModuleLinkIcon({ module }: { module: ModuleLink }) {
@@ -45,7 +46,8 @@ export type ModuleSwitcherProps = {
  * Modulwechsel als Schaltfläche mit Liste (Muster «Disclosure», kein ARIA-Menü).
  * Tastatur: Enter/Leertaste öffnet, Escape schliesst; verlässt der Fokus Knopf und Liste (Tab, Shift+Tab), schliesst die Liste.
  */
-export function ModuleSwitcher({ modules, current, label = 'Module', loading = false, showEmpty = false, labels }: ModuleSwitcherProps) {
+export function ModuleSwitcher({ modules, current, label = tr('Module'), loading = false, showEmpty = false, labels }: ModuleSwitcherProps) {
+    useUiLanguage();
     const [open, setOpen] = useState(false);
     const listId = useId();
     const button = useRef<HTMLButtonElement>(null);

@@ -9,6 +9,7 @@ import { EmptyState } from './card';
 import { Dialog } from './dialog';
 import { Checkbox } from './field';
 import { day } from './rights-overview';
+import { texts, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Mit Liste vergleichen» für das Portal von EduKSX-Ident (KONZEPT-BAUSTEINE 2.76, #293; EduKSX-Architektur
@@ -55,7 +56,7 @@ export type MembershipComparisonData = {
 
 export type MembershipComparisonRequest = { action: 'revoke'; ids: string[] };
 
-export const MEMBERSHIP_COMPARISON_LABELS = {
+export const MEMBERSHIP_COMPARISON_LABELS = texts({
     ...ADDRESS_LIST_LABELS,
     title: 'Mit Liste vergleichen',
     school: 'Schule',
@@ -103,7 +104,7 @@ export const MEMBERSHIP_COMPARISON_LABELS = {
     resultRevoked: 'Zugehörigkeiten entzogen.',
     resultRequested: 'Antrag gestellt. Entzogen wird erst, wenn eine zweite Person bestätigt.',
     resultCancelled: 'Abgebrochen. Es wurde nichts geändert.',
-};
+});
 export type MembershipComparisonLabels = typeof MEMBERSHIP_COMPARISON_LABELS;
 
 export type MembershipComparisonProps = {
@@ -136,6 +137,7 @@ function outcomeOf(result: ComparisonResult, t: MembershipComparisonLabels): Out
 }
 
 export function MembershipComparison({ data, loadProblem, onRetry, onCompare, onAction, result, onDismissResult, level = 2, labels, className }: MembershipComparisonProps) {
+    useUiLanguage();
     const t = { ...MEMBERSHIP_COMPARISON_LABELS, ...labels };
     const HList = `h${level + 1}` as 'h3';
     const id = useId();

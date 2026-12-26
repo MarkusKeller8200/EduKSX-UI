@@ -1,11 +1,12 @@
 import { parseCsvRows } from '../components/column-mapping';
+import { texts } from './i18n';
 
 /*
  * Adressen aus einer Datei lesen (#293, EduKSX-Architektur KONZEPT-IDENT SL2). Alles geschieht im Browser: Heraus kommen nur
  * Adressen, andere Spalten und die Datei selbst gehen nirgends hin. Nicht Teil der Schnittstelle.
  */
 
-export const ADDRESS_LIST_LABELS = {
+export const ADDRESS_LIST_LABELS = texts({
     listFile: 'Liste hierher ziehen oder auswählen',
     listFileHint: 'Eine Spalte mit E-Mail-Adressen genügt. In Excel: «Speichern unter», dann CSV wählen.',
     listFileTypes: 'CSV oder Text',
@@ -23,7 +24,7 @@ export const ADDRESS_LIST_LABELS = {
     listRow: 'Zeile {n}',
     listSameAs: 'wie Zeile {n}',
     listEmptyCell: 'keine Adresse',
-};
+});
 export type AddressListLabels = typeof ADDRESS_LIST_LABELS;
 
 /** Platzhalter `{name}` in einem Text ersetzen */

@@ -2,17 +2,18 @@ import { useCallback, useEffect, useState } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton, TOGGLE_GROUP_CLASSES } from './button';
 import { MoonSymbol, SunMoonSymbol, SunSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /** Farbschema der Person: hell, dunkel oder wie das Betriebssystem (Vorgabe). */
 export type ColorScheme = 'light' | 'dark' | 'system';
 
 export const COLOR_SCHEMES: ColorScheme[] = ['light', 'dark', 'system'];
 
-export const COLOR_SCHEME_LABELS: Record<ColorScheme, string> = {
+export const COLOR_SCHEME_LABELS: Record<ColorScheme, string> = texts({
     light: 'Hell',
     dark: 'Dunkel',
     system: 'Wie System',
-};
+});
 
 /** Schlüssel in localStorage; gleich in allen Modulen, damit die Wahl je Browser und Adresse erhalten bleibt. */
 export const COLOR_SCHEME_STORAGE_KEY = 'eduksx:farbschema';
@@ -100,7 +101,8 @@ const ICONS: Record<ColorScheme, typeof SunSymbol> = { light: SunSymbol, dark: M
  * Umschalter Hell / Dunkel / Wie System mit Symbolen Sonne, Mond und Sonne-Mond (#17, Vorbild Glossary
  * `appearance-tabs`). Drei Symbol-Knöpfe mit `aria-pressed`, `aria-label` und Tooltip; Platz in der Kopfzeile rechts.
  */
-export function ColorSchemeToggle({ value, onChange, label = 'Farbschema', tooltipSide = 'bottom', className }: ColorSchemeToggleProps) {
+export function ColorSchemeToggle({ value, onChange, label = tr('Farbschema'), tooltipSide = 'bottom', className }: ColorSchemeToggleProps) {
+    useUiLanguage();
     return (
         <div data-edx="farbschema" role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>
             {COLOR_SCHEMES.map((s) => {

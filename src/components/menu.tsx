@@ -4,6 +4,7 @@ import { useShiftIntoView } from '../lib/placement';
 import { IconButton } from './button';
 import { ChevronDownSymbol, ChevronRightSymbol, EllipsisSymbol } from './symbols';
 import type { NavGroup } from './side-nav';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Bausteine «Menü» und «Kontextmenü» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.17 und 2.23).
@@ -208,7 +209,8 @@ export function DropdownMenu({ trigger, label, items, header, align = 'start', t
 }
 
 /** Knopf «…» mit den Aktionen eines Eintrags – sichtbare Alternative zu jedem Kontextmenü. */
-export function MoreMenu({ items, label = 'Weitere Aktionen', align = 'end' }: { items: MenuItem[]; label?: string; align?: 'start' | 'end' }) {
+export function MoreMenu({ items, label = tr('Weitere Aktionen'), align = 'end' }: { items: MenuItem[]; label?: string; align?: 'start' | 'end' }) {
+    useUiLanguage();
     return (
         <DropdownMenu
             trigger={null}
@@ -296,7 +298,8 @@ export type BreadcrumbsProps = {
     className?: string;
 };
 
-export function Breadcrumbs({ items, onMenu, label = 'Pfad', className }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, onMenu, label = tr('Pfad'), className }: BreadcrumbsProps) {
+    useUiLanguage();
     const letzte = items.length - 1;
     return (
         <nav data-edx="menue" aria-label={label} data-slot="breadcrumbs" className={className}>
@@ -346,7 +349,8 @@ export function Breadcrumbs({ items, onMenu, label = 'Pfad', className }: Breadc
 export type NavMenuProps = { groups: NavGroup[]; current?: string; label?: string; className?: string };
 
 /** Navigationsmenü oben: Links und aufklappbare Gruppen (Disclosure). Esc oder Klick daneben schliesst. */
-export function NavMenu({ groups, current, label = 'Navigation', className }: NavMenuProps) {
+export function NavMenu({ groups, current, label = tr('Navigation'), className }: NavMenuProps) {
+    useUiLanguage();
     const [auf, setAuf] = useState<string | null>(null);
     const rahmen = useRef<HTMLElement>(null);
     useAussenKlick(auf !== null, rahmen, () => setAuf(null));

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode, ty
 import { cn } from '../lib/cn';
 import { Button, IconButton } from './button';
 import { XSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein 4.1 «Dialog» und 4.2 «Rückfrage» auf dem nativen <dialog> mit showModal(): der Browser sperrt die
@@ -59,7 +60,8 @@ export type DialogProps = DialogBaseProps & {
 const SIZE = { sm: 'sm:max-w-sm', md: 'sm:max-w-lg', lg: 'sm:max-w-2xl' } as const;
 
 /** Dialog für Details oder ein kurzes Formular. Schliesst mit Esc, Klick daneben und «Schliessen». */
-export function Dialog({ open, onOpenChange, title, description, children, footer, size = 'md', closeLabel = 'Schliessen', className }: DialogProps) {
+export function Dialog({ open, onOpenChange, title, description, children, footer, size = 'md', closeLabel = tr('Schliessen'), className }: DialogProps) {
+    useUiLanguage();
     const ref = useModal(open);
     const titleId = useId();
     const descId = useId();
@@ -121,7 +123,8 @@ export type AlertDialogProps = DialogBaseProps & {
  * Rückfrage (Alert Dialog) für Löschen und unumkehrbare Schritte: muss bewusst beantwortet werden, schliesst
  * nicht mit Klick daneben, Fokus zuerst auf «Abbrechen». Esc gilt als Abbrechen.
  */
-export function AlertDialog({ open, onOpenChange, title, description, confirmLabel, cancelLabel = 'Abbrechen', tone = 'destructive', onConfirm, children, className }: AlertDialogProps) {
+export function AlertDialog({ open, onOpenChange, title, description, confirmLabel, cancelLabel = tr('Abbrechen'), tone = 'destructive', onConfirm, children, className }: AlertDialogProps) {
+    useUiLanguage();
     const ref = useModal(open);
     const titleId = useId();
     const descId = useId();

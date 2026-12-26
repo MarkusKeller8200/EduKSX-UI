@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { texts, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Zeitleiste» (Daten anzeigen, KONZEPT-BAUSTEINE 2.43): Verlauf mit Datum, z. B. Versionen, Änderungen,
@@ -18,7 +19,7 @@ const DOT: Record<TimelineTone, string> = {
     info: 'bg-info',
     destructive: 'bg-destructive',
 };
-const TONE_TEXT: Record<TimelineTone, string> = { default: '', success: 'Erfolg', warning: 'Warnung', info: 'Hinweis', destructive: 'Fehler' };
+const TONE_TEXT: Record<TimelineTone, string> = texts({ default: '', success: 'Erfolg', warning: 'Warnung', info: 'Hinweis', destructive: 'Fehler' });
 
 /** Neueste zuerst (ISO-Datum). */
 export function sortTimeline(entries: TimelineEntry[]): TimelineEntry[] {
@@ -33,6 +34,7 @@ export function formatTimelineDate(iso: string): string {
 }
 
 export function Timeline({ entries, label, sort = true, className }: { entries: TimelineEntry[]; label?: string; sort?: boolean; className?: string }) {
+    useUiLanguage();
     const list = sort ? sortTimeline(entries) : entries;
     return (
         <ol data-edx="zeitleiste" data-slot="timeline" aria-label={label} className={cn('relative ml-1.5 grid gap-5 border-l border-border pl-5', className)}>

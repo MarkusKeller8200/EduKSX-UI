@@ -5,6 +5,7 @@ import { Button } from './button';
 import { Checkbox } from './field';
 import { Tooltip } from './tooltip';
 import { GlobeSymbol, ServerSymbol, ShieldCheckSymbol, SparklesSymbol, SuccessSymbol, ErrorSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «KI: Datenschutz und Freigabe» (KI, KONZEPT-BAUSTEINE 2.59, #156). Für Schulen zentral: sichtbar, wo Daten
@@ -22,11 +23,11 @@ import { GlobeSymbol, ServerSymbol, ShieldCheckSymbol, SparklesSymbol, SuccessSy
 
 export type ProcessingLocation = 'lokal' | 'schweiz' | 'ausland';
 
-const ORT: Record<ProcessingLocation, { text: string; icon: ReactNode; variant: 'success' | 'info' | 'warning' }> = {
+const ORT: Record<ProcessingLocation, { text: string; icon: ReactNode; variant: 'success' | 'info' | 'warning' }> = texts({
     lokal: { text: 'Lokal verarbeitet', icon: <ServerSymbol />, variant: 'success' },
     schweiz: { text: 'In der Schweiz verarbeitet', icon: <ShieldCheckSymbol />, variant: 'info' },
     ausland: { text: 'Im Ausland verarbeitet', icon: <GlobeSymbol />, variant: 'warning' },
-};
+});
 
 export type ProcessingBadgeProps = {
     location: ProcessingLocation;
@@ -38,17 +39,18 @@ export type ProcessingBadgeProps = {
 };
 
 export function ProcessingBadge({ location, provider, country, className }: ProcessingBadgeProps) {
+    useUiLanguage();
     const o = ORT[location];
     const text = location === 'ausland' && country ? `${o.text} (${country})` : o.text;
     const badge = (
         <Badge data-edx="ki-datenschutz" variant={o.variant} data-location={location} className={cn('text-xs', className)} tabIndex={provider ? 0 : undefined}>
             {o.icon}
             {text}
-            {provider && <span className="sr-only">, Anbieter: {provider}</span>}
+            {provider && <span className="sr-only">{tr(', Anbieter:')} {provider}</span>}
         </Badge>
     );
     return provider ? (
-        <Tooltip content={`Anbieter: ${provider}`} describe={false}>
+        <Tooltip content={tr('Anbieter: {0}', provider)} describe={false}>
             {badge}
         </Tooltip>
     ) : (
@@ -62,7 +64,7 @@ export type PseudonymKind = 'person' | 'klasse' | 'ort' | 'email' | 'telefon' | 
 export type PseudonymTerm = { value: string; kind: PseudonymKind };
 export type Replacement = { original: string; placeholder: string; kind: PseudonymKind };
 
-const KIND_LABEL: Record<PseudonymKind, string> = { person: 'Person', klasse: 'Klasse', ort: 'Ort', email: 'E-Mail', telefon: 'Telefon', ahv: 'AHV-Nr.' };
+const KIND_LABEL: Record<PseudonymKind, string> = texts({ person: 'Person', klasse: 'Klasse', ort: 'Ort', email: 'E-Mail', telefon: 'Telefon', ahv: 'AHV-Nr.' });
 const MUSTER: [PseudonymKind, RegExp][] = [
     ['email', /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g],
     ['ahv', /\b756\.\d{4}\.\d{4}\.\d{2}\b/g],
@@ -133,20 +135,21 @@ function markiert(text: string, replacements: Replacement[]) {
 }
 
 export function AnonymizationPreview({ original, terms = [], location, country, provider, className }: AnonymizationPreviewProps) {
+    useUiLanguage();
     const { text, replacements } = pseudonymize(original, terms);
     return (
-        <section data-edx="ki-datenschutz" data-slot="anonymization-preview" aria-label="Vorschau der gesendeten Daten" className={cn('rounded-lg border border-border bg-card', className)}>
+        <section data-edx="ki-datenschutz" data-slot="anonymization-preview" aria-label={tr('Vorschau der gesendeten Daten')} className={cn('rounded-lg border border-border bg-card', className)}>
             <header className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
-                <h4 className="mr-auto text-sm font-semibold">Das geht an die KI</h4>
+                <h4 className="mr-auto text-sm font-semibold">{tr('Das geht an die KI')}</h4>
                 <ProcessingBadge location={location} country={country} provider={provider} />
             </header>
             <div className="grid gap-px bg-border md:grid-cols-2">
                 <div className="bg-card p-3">
-                    <p className="mb-1 text-xs font-medium text-muted-foreground">Original (bleibt hier)</p>
+                    <p className="mb-1 text-xs font-medium text-muted-foreground">{tr('Original (bleibt hier)')}</p>
                     <p className="text-sm whitespace-pre-wrap">{original}</p>
                 </div>
                 <div className="bg-card p-3">
-                    <p className="mb-1 text-xs font-medium text-muted-foreground">Gesendet</p>
+                    <p className="mb-1 text-xs font-medium text-muted-foreground">{tr('Gesendet')}</p>
                     <p className="text-sm whitespace-pre-wrap">{markiert(text, replacements)}</p>
                 </div>
             </div>
@@ -154,7 +157,7 @@ export function AnonymizationPreview({ original, terms = [], location, country, 
                 {replacements.length ? (
                     <details>
                         <summary className="cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-ring">
-                            {replacements.length} {replacements.length === 1 ? 'Angabe' : 'Angaben'} ersetzt: {[...new Set(replacements.map((r) => KIND_LABEL[r.kind]))].join(', ')}
+                            {replacements.length} {replacements.length === 1 ? tr('Angabe') : tr('Angaben')} {tr('ersetzt:')} {[...new Set(replacements.map((r) => KIND_LABEL[r.kind]))].join(', ')}
                         </summary>
                         <ul className="mt-1 grid gap-0.5">
                             {replacements.map((r) => (
@@ -165,7 +168,7 @@ export function AnonymizationPreview({ original, terms = [], location, country, 
                         </ul>
                     </details>
                 ) : (
-                    'Keine Personendaten erkannt. Bitte trotzdem prüfen.'
+                    tr('Keine Personendaten erkannt. Bitte trotzdem prüfen.')
                 )}
             </footer>
         </section>
@@ -195,6 +198,7 @@ export type AiApprovalProps = {
 };
 
 export function AiApproval({ title, changes, affects, state, onApprove, onReject, onEdit, decidedBy, decidedAt, className }: AiApprovalProps) {
+    useUiLanguage();
     const [geprueft, setGeprueft] = useState(false);
     const [fehler, setFehler] = useState(false);
     const id = useId();
@@ -202,11 +206,11 @@ export function AiApproval({ title, changes, affects, state, onApprove, onReject
         <section data-edx="ki-datenschutz" data-slot="ai-approval" data-state={state} aria-labelledby={`${id}-t`} className={cn('rounded-lg border bg-card', state === 'offen' ? 'border-primary-mark' : 'border-border', className)}>
             <header className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2.5">
                 <SparklesSymbol className="size-4 text-primary-mark" />
-                <p className="text-xs font-medium text-muted-foreground">Vorschlag der KI · braucht Freigabe</p>
+                <p className="text-xs font-medium text-muted-foreground">{tr('Vorschlag der KI · braucht Freigabe')}</p>
                 {state !== 'offen' && (
                     <Badge variant={state === 'freigegeben' ? 'success' : 'secondary'} className="ml-auto">
                         {state === 'freigegeben' ? <SuccessSymbol /> : <ErrorSymbol />}
-                        {state === 'freigegeben' ? 'Freigegeben' : 'Abgelehnt'}
+                        {state === 'freigegeben' ? tr('Freigegeben') : tr('Abgelehnt')}
                     </Badge>
                 )}
             </header>
@@ -214,7 +218,7 @@ export function AiApproval({ title, changes, affects, state, onApprove, onReject
                 <h4 id={`${id}-t`} className="font-semibold">
                     {title}
                 </h4>
-                {affects && <p className="text-sm text-muted-foreground">Betrifft: {affects}</p>}
+                {affects && <p className="text-sm text-muted-foreground">{tr('Betrifft:')} {affects}</p>}
                 <ul className="list-disc space-y-1 pl-5 text-sm">
                     {changes.map((c, i) => (
                         <li key={i}>{c}</li>
@@ -223,13 +227,13 @@ export function AiApproval({ title, changes, affects, state, onApprove, onReject
                 {state === 'offen' ? (
                     <>
                         <Checkbox
-                            label="Ich habe den Vorschlag geprüft."
+                            label={tr('Ich habe den Vorschlag geprüft.')}
                             checked={geprueft}
                             onChange={(e) => {
                                 setGeprueft(e.target.checked);
                                 if (e.target.checked) setFehler(false);
                             }}
-                            error={fehler ? 'Bitte zuerst prüfen und das Häkchen setzen.' : undefined}
+                            error={fehler ? tr('Bitte zuerst prüfen und das Häkchen setzen.') : undefined}
                         />
                         <div className="flex flex-wrap gap-2">
                             <Button
@@ -238,23 +242,23 @@ export function AiApproval({ title, changes, affects, state, onApprove, onReject
                                     onApprove();
                                 }}
                             >
-                                Freigeben und ausführen
+                                {tr('Freigeben und ausführen')}
                             </Button>
                             {onEdit && (
                                 <Button variant="outline" onClick={onEdit}>
-                                    Bearbeiten
+                                    {tr('Bearbeiten')}
                                 </Button>
                             )}
                             <Button variant="ghost" onClick={onReject}>
-                                Ablehnen
+                                {tr('Ablehnen')}
                             </Button>
                         </div>
                     </>
                 ) : (
                     <p className="text-sm text-muted-foreground" role="status">
-                        {state === 'freigegeben' ? 'Freigegeben' : 'Abgelehnt'}
-                        {decidedBy ? ` von ${decidedBy}` : ''}
-                        {decidedAt ? ` am ${decidedAt}` : ''}.
+                        {state === 'freigegeben' ? tr('Freigegeben') : tr('Abgelehnt')}
+                        {decidedBy ? tr(' von {0}', decidedBy) : ''}
+                        {decidedAt ? tr(' am {0}', decidedAt) : ''}.
                     </p>
                 )}
             </div>
@@ -275,7 +279,8 @@ export type AiLabelProps = {
 
 /** Kennzeichen an KI-erzeugten Inhalten (Text, Bild, Termin, Zusammenfassung). Bleibt dauerhaft, auch nach der Prüfung. */
 export function AiLabel({ reviewedBy, reviewedAt, model, className }: AiLabelProps) {
-    const text = reviewedBy ? `Mit KI erstellt · geprüft von ${reviewedBy}${reviewedAt ? ` am ${reviewedAt}` : ''}` : 'Mit KI erstellt · nicht geprüft';
+    useUiLanguage();
+    const text = reviewedBy ? tr('Mit KI erstellt · geprüft von {0}{1}', reviewedBy, reviewedAt ? tr(' am {0}', reviewedAt) : '') : tr('Mit KI erstellt · nicht geprüft');
     const badge = (
         <span
             data-edx="ki-datenschutz"
@@ -286,11 +291,11 @@ export function AiLabel({ reviewedBy, reviewedAt, model, className }: AiLabelPro
         >
             <SparklesSymbol className="size-3 text-primary-mark" />
             {text}
-            {model && <span className="sr-only">, Modell: {model}</span>}
+            {model && <span className="sr-only">{tr(', Modell:')} {model}</span>}
         </span>
     );
     return model ? (
-        <Tooltip content={`Modell: ${model}`} describe={false}>
+        <Tooltip content={tr('Modell: {0}', model)} describe={false}>
             {badge}
         </Tooltip>
     ) : (

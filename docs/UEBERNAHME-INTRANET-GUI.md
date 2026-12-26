@@ -127,6 +127,8 @@ passenden Reiter. Neue Meldungen erscheinen ohne Neuladen zusätzlich als kurze 
 
 ## 4. Sprachkonzept, soweit es die GUI betrifft
 
+> Für die Bausteine übernommen in KONZEPT-BAUSTEINE §2.89 (#400). Massgebend ist §2.89; Kurzformen und Prüfseite bleiben hier als Idee.
+
 - **Sprachwahl** in den Einstellungen › Darstellung, mit Flaggen und den Sprachnamen in der eigenen Sprache;
   zusätzlich eine kompakte Auswahl unten in der Seitenleiste. Die Sprache gilt je Browser.
 - Sprachen im INTRANET: Deutsch (`de-CH`, Standard, «ss» statt «ß», Datum TT.MM.JJJJ), Englisch (britisch,

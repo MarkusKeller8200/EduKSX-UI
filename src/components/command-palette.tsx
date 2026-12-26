@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { useModal } from './dialog';
 import { SearchSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /**
  * Suche und Befehle (DS23, KONZEPT-OBERFLAECHE §3.1), Pflicht in jedem Modul: öffnet mit `Ctrl/⌘ K`, mit `/` (nicht in
@@ -30,14 +31,14 @@ export const COMMAND_PALETTE_EVENT = 'eduksx:suche-oeffnen';
 export const APPEARANCE_OPEN_EVENT = 'eduksx:erscheinungsbild-oeffnen';
 
 /** Gemeinsamer Befehl aus `@eduksx/ui`: öffnet das Fenster «Erscheinungsbild» (`AppearanceButton` hört darauf). */
-export const APPEARANCE_COMMAND: CommandItem = {
+export const APPEARANCE_COMMAND: CommandItem = texts({
     id: 'eduksx:erscheinungsbild',
     group: 'Einstellungen',
     label: 'Erscheinungsbild …',
     keywords: 'theme farbe dichte kompakt komfortabel animation bewegung transparenz einstellungen',
     suggested: true,
     onSelect: () => window.dispatchEvent(new Event(APPEARANCE_OPEN_EVENT)),
-};
+});
 
 /** Filtert nach allen eingegebenen Wörtern (Bezeichnung, Zusatz, Suchwörter); ohne Eingabe die Vorschläge. */
 export function filterCommands(items: CommandItem[], query: string, limit = 50): CommandItem[] {
@@ -85,7 +86,8 @@ export type CommandPaletteProps = {
 };
 
 /** Fenster «Suchen oder Befehl» (native `<dialog>`, auf dem Handy als Vollbild). */
-export function CommandPalette({ open, onOpenChange, items, placeholder = 'Suchen oder Befehl …', emptyText = 'Nichts gefunden.' }: CommandPaletteProps) {
+export function CommandPalette({ open, onOpenChange, items, placeholder = tr('Suchen oder Befehl …'), emptyText = tr('Nichts gefunden.') }: CommandPaletteProps) {
+    useUiLanguage();
     const ref = useModal(open);
     const listId = useId();
     const [query, setQuery] = useState('');
@@ -135,7 +137,7 @@ export function CommandPalette({ open, onOpenChange, items, placeholder = 'Suche
             data-edx="suche"
             ref={ref}
             data-slot="command-palette"
-            aria-label="Suchen und Befehle"
+            aria-label={tr('Suchen und Befehle')}
             onCancel={(e) => {
                 e.preventDefault();
                 onOpenChange(false);
@@ -159,7 +161,7 @@ export function CommandPalette({ open, onOpenChange, items, placeholder = 'Suche
                             aria-controls={listId}
                             aria-autocomplete="list"
                             aria-activedescendant={hits.length ? `${listId}-${current}` : undefined}
-                            aria-label="Suchen oder Befehl eingeben"
+                            aria-label={tr('Suchen oder Befehl eingeben')}
                             placeholder={placeholder}
                             autoComplete="off"
                             spellCheck={false}
@@ -177,10 +179,10 @@ export function CommandPalette({ open, onOpenChange, items, placeholder = 'Suche
                             onClick={() => onOpenChange(false)}
                             className="rounded-md px-2 py-1 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring desk:hidden"
                         >
-                            Schliessen
+                            {tr('Schliessen')}
                         </button>
                     </div>
-                    <div id={listId} role="listbox" aria-label="Treffer" className="min-h-0 flex-1 overflow-y-auto p-2">
+                    <div id={listId} role="listbox" aria-label={tr('Treffer')} className="min-h-0 flex-1 overflow-y-auto p-2">
                         {groups.length === 0 && <p className="px-3 py-6 text-center text-sm text-muted-foreground">{emptyText}</p>}
                         {groups.map((g) => (
                             <div key={g.name} role="group" aria-label={g.name} className="pb-2">
@@ -213,7 +215,7 @@ export function CommandPalette({ open, onOpenChange, items, placeholder = 'Suche
                         ))}
                     </div>
                     <p className="hidden border-t border-border px-3 py-2 text-xs text-muted-foreground desk:block">
-                        ↑↓ wählen · Enter ausführen · Esc schliessen · Öffnen mit Ctrl/⌘ K oder /
+                        {tr('↑↓ wählen · Enter ausführen · Esc schliessen · Öffnen mit Ctrl/⌘ K oder /')}
                     </p>
                 </div>
             )}
@@ -228,6 +230,7 @@ export type CommandPaletteButtonProps = Omit<CommandPaletteProps, 'open' | 'onOp
 
 /** Lupe für die Kopfzeile: öffnet die Suche, registriert `Ctrl/⌘ K` und `/`. Einmal je Seite einsetzen. */
 export function CommandPaletteButton({ tooltipSide = 'bottom', className, ...palette }: CommandPaletteButtonProps) {
+    useUiLanguage();
     const [open, setOpen] = useState(false);
     const show = useMemo(() => () => setOpen(true), []);
     useCommandPaletteShortcut(show);
@@ -235,7 +238,7 @@ export function CommandPaletteButton({ tooltipSide = 'bottom', className, ...pal
         <>
             <IconButton
                 data-edx="suche"
-                label="Suchen (Ctrl/⌘ K)"
+                label={tr('Suchen (Ctrl/⌘ K)')}
                 icon={<SearchSymbol />}
                 size="icon"
                 variant="outline"

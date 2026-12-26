@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { CheckSymbol } from './symbols';
+import { texts, tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Schrittanzeige» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.21): zeigt einen Ablauf in Schritten
@@ -26,9 +27,10 @@ export function stepState(index: number, current: number): StepState {
     return index < current ? 'erledigt' : index === current ? 'aktuell' : 'offen';
 }
 
-const ZUSTAND_TEXT: Record<StepState, string> = { erledigt: 'erledigt', aktuell: 'aktueller Schritt', offen: 'offen' };
+const ZUSTAND_TEXT: Record<StepState, string> = texts({ erledigt: 'erledigt', aktuell: 'aktueller Schritt', offen: 'offen' });
 
-export function Stepper({ steps, current, label = 'Schritte', orientation = 'horizontal', className }: StepperProps) {
+export function Stepper({ steps, current, label = tr('Schritte'), orientation = 'horizontal', className }: StepperProps) {
+    useUiLanguage();
     const quer = orientation === 'horizontal';
     return (
         <ol data-edx="schrittanzeige" aria-label={label} data-slot="stepper" className={cn('flex flex-col gap-4', quer && 'sm:flex-row sm:gap-2', className)}>
@@ -55,7 +57,7 @@ export function Stepper({ steps, current, label = 'Schritte', orientation = 'hor
                                 {s.title}
                                 <span className="sr-only">
                                     {' '}
-                                    – Schritt {i + 1} von {steps.length}, {ZUSTAND_TEXT[z]}
+                                    {tx('– Schritt {0} von', i + 1)} {steps.length}, {ZUSTAND_TEXT[z]}
                                 </span>
                             </p>
                             {s.description && <p className="text-xs text-muted-foreground">{s.description}</p>}

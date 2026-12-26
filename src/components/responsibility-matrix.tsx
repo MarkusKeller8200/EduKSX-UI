@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Funktionendiagramm» (Fachbaustein Zuständigkeit, KONZEPT-BAUSTEINE 2.65, #185, DS32).
@@ -15,12 +16,12 @@ import { cn } from '../lib/cn';
 
 export type ResponsibilityCode = { code: string; label: string };
 
-export const DEFAULT_RESPONSIBILITY_CODES: ResponsibilityCode[] = [
+export const DEFAULT_RESPONSIBILITY_CODES: ResponsibilityCode[] = texts([
     { code: 'A', label: 'Antrag' },
     { code: 'E', label: 'Entscheid' },
     { code: 'V', label: 'Vollzug' },
     { code: 'M', label: 'Mitsprache' },
-];
+]);
 
 export type ResponsibilityMatrixProps = {
     caption: ReactNode;
@@ -41,6 +42,7 @@ const TON: Record<string, string> = {
 };
 
 export function ResponsibilityMatrix({ caption, roles, tasks, values, codes = DEFAULT_RESPONSIBILITY_CODES, onChange, className }: ResponsibilityMatrixProps) {
+    useUiLanguage();
     const name = (c: string) => codes.find((x) => x.code === c)?.label ?? c;
     const weiter = (v: string | undefined) => {
         const i = v ? codes.findIndex((c) => c.code === v) : -1;
@@ -49,7 +51,7 @@ export function ResponsibilityMatrix({ caption, roles, tasks, values, codes = DE
     let letzteGruppe: string | undefined;
     return (
         <div data-edx="funktionendiagramm" data-slot="responsibility-matrix" className={cn('grid gap-2', className)}>
-            <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Legende">
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label={tr('Legende')}>
                 {codes.map((c) => (
                     <span key={c.code} className="inline-flex items-center gap-1">
                         <span className={cn('inline-flex size-5 items-center justify-center rounded font-semibold', TON[c.code] ?? 'bg-muted')}>{c.code}</span>
@@ -57,13 +59,13 @@ export function ResponsibilityMatrix({ caption, roles, tasks, values, codes = DE
                     </span>
                 ))}
             </p>
-            <div className="relative max-h-[32rem] overflow-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label="Funktionendiagramm, scrollbar">
+            <div className="relative max-h-[32rem] overflow-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label={tr('Funktionendiagramm, scrollbar')}>
                 <table className="w-full border-collapse text-sm">
                     <caption className="sr-only">{caption}</caption>
                     <thead className="sticky top-0 z-(--layer-raised) bg-card">
                         <tr>
                             <th scope="col" className="sticky left-0 z-(--layer-raised) bg-card p-2 text-left font-semibold">
-                                Aufgabe
+                                {tr('Aufgabe')}
                             </th>
                             {roles.map((r) => (
                                 <th key={r.id} scope="col" className="min-w-14 p-2 text-center text-xs font-semibold" title={r.label}>
@@ -104,7 +106,7 @@ export function ResponsibilityMatrix({ caption, roles, tasks, values, codes = DE
                                             </span>
                                         ) : (
                                             <span className="text-muted-foreground">
-                                                –<span className="sr-only">keine Zuständigkeit</span>
+                                                –<span className="sr-only">{tr('keine Zuständigkeit')}</span>
                                             </span>
                                         );
                                         return (
@@ -113,7 +115,7 @@ export function ResponsibilityMatrix({ caption, roles, tasks, values, codes = DE
                                                     <button
                                                         type="button"
                                                         className="inline-flex min-h-8 min-w-10 items-center justify-center rounded-md hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
-                                                        aria-label={`${r.label}: ${v ? [...v.split(','), ...v.split(',').map(name)].join(', ') : 'keine Zuständigkeit'}. Ändern`}
+                                                        aria-label={tr('{0}: {1}. Ändern', r.label, v ? [...v.split(','), ...v.split(',').map(name)].join(', ') : tr('keine Zuständigkeit'))}
                                                         onClick={() => onChange(t.id, r.id, weiter(v?.split(',')[0]))}
                                                     >
                                                         {inhalt}

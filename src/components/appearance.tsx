@@ -8,6 +8,7 @@ import { Checkbox } from './field';
 import { ModuleSymbol } from './module-symbol';
 import { PaletteSymbol } from './symbols';
 import { VIEW_ALIGNS, VIEW_ALIGN_LABELS, useViewAlign, useViewAlignInHeader, type ViewAlign } from './view-width-toggle';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /**
  * Erscheinungsbild (DS20–DS22, KONZEPT-OBERFLAECHE §2): Stil, Modul-Symbole, Theme, Dichte, Animationen und Transparenz. Seltene
@@ -17,7 +18,7 @@ import { VIEW_ALIGNS, VIEW_ALIGN_LABELS, useViewAlign, useViewAlignInHeader, typ
  */
 export type Density = 'kompakt' | 'normal' | 'komfortabel';
 export const DENSITIES: Density[] = ['kompakt', 'normal', 'komfortabel'];
-export const DENSITY_LABELS: Record<Density, string> = { kompakt: 'Kompakt', normal: 'Normal', komfortabel: 'Komfortabel' };
+export const DENSITY_LABELS: Record<Density, string> = texts({ kompakt: 'Kompakt', normal: 'Normal', komfortabel: 'Komfortabel' });
 
 export const THEME_STORAGE_KEY = 'eduksx:theme';
 export const STYLE_STORAGE_KEY = 'eduksx:stil';
@@ -55,12 +56,12 @@ export type StilOption = { key: Stil; name: string; description: string };
 /** Mitgelieferte Stile (DS20): Klassisch, Campus, Bühne. */
 export const APPEARANCE_STYLES: StilOption[] = STYLES.map((s) => ({ key: s.key, name: s.name, description: s.description }));
 
-export const MODULE_SYMBOLS_LABELS: Record<ModuleSymbols, { name: string; description: string }> = {
+export const MODULE_SYMBOLS_LABELS: Record<ModuleSymbols, { name: string; description: string }> = texts({
     stil: { name: 'Wie Stil', description: 'Vorgabe des Stils' },
     klar: { name: 'Klar', description: 'heutige Symbole' },
     'campus-2d': { name: 'Campus 2D', description: 'flach mit Verlauf' },
     'campus-3d': { name: 'Campus 3D', description: 'plastisch' },
-};
+});
 
 const THEME_KEY = /^[a-z0-9-]{1,40}$/;
 
@@ -136,6 +137,7 @@ export function useAppearance(
     themes: ThemeOption[] = APPEARANCE_THEMES,
     styles: StilOption[] = APPEARANCE_STYLES,
 ): [Appearance, (change: Partial<Appearance>) => void, () => void] {
+    useUiLanguage();
     const [value, setValue] = useState<Appearance>(() => readAppearance(defaults, themes, styles));
     const key = JSON.stringify(defaults) + themes.map((t) => t.key).join(',') + styles.map((t) => t.key).join(',');
 
@@ -211,19 +213,20 @@ const OPTION = 'flex min-h-11 cursor-pointer items-center gap-3 rounded-md borde
  * Transparenz deaktivieren und «Auf Vorgabe zurücksetzen». Wirkt sofort. Native Optionsfelder und Kontrollkästchen, per Tastatur bedienbar.
  */
 export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset, themes = APPEARANCE_THEMES, styles = APPEARANCE_STYLES, defaultsLabel, align, onAlignChange, alignInHeader = false, onAlignInHeaderChange }: AppearanceDialogProps) {
+    useUiLanguage();
     const name = useId();
     return (
         <Dialog
             open={open}
             onOpenChange={onOpenChange}
-            title="Erscheinungsbild"
-            description="Wirkt sofort und gilt in diesem Browser für alle EduKSX-Module."
+            title={tr('Erscheinungsbild')}
+            description={tr('Wirkt sofort und gilt in diesem Browser für alle EduKSX-Module.')}
             footer={
                 <>
                     <Button variant="outline" onClick={onReset}>
-                        Auf Vorgabe zurücksetzen
+                        {tr('Auf Vorgabe zurücksetzen')}
                     </Button>
-                    <Button onClick={() => onOpenChange(false)}>Fertig</Button>
+                    <Button onClick={() => onOpenChange(false)}>{tr('Fertig')}</Button>
                 </>
             }
         >
@@ -231,7 +234,7 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                 {defaultsLabel && <p className="text-sm text-muted-foreground">{defaultsLabel}</p>}
                 {styles.length > 1 && (
                     <fieldset className="grid gap-2">
-                        <legend className="mb-2 text-sm font-semibold text-foreground">Stil</legend>
+                        <legend className="mb-2 text-sm font-semibold text-foreground">{tr('Stil')}</legend>
                         <div className="grid gap-2 sm:grid-cols-3">
                             {styles.map((s) => (
                                 <label key={s.key} className={cn(OPTION, 'flex-col items-stretch')}>
@@ -257,12 +260,12 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                                 </label>
                             ))}
                         </div>
-                        <p className="text-xs text-muted-foreground">Der Stil ändert Formen, Schatten und Titelschrift. Farben und Inhalt bleiben gleich.</p>
+                        <p className="text-xs text-muted-foreground">{tr('Der Stil ändert Formen, Schatten und Titelschrift. Farben und Inhalt bleiben gleich.')}</p>
                     </fieldset>
                 )}
                 {styles.length > 1 && (
                     <fieldset className="grid gap-2">
-                        <legend className="mb-2 text-sm font-semibold text-foreground">Modul-Symbole</legend>
+                        <legend className="mb-2 text-sm font-semibold text-foreground">{tr('Modul-Symbole')}</legend>
                         <div className="grid gap-2 sm:grid-cols-2">
                             {MODULE_SYMBOLS.map((m) => (
                                 <label key={m} className={OPTION}>
@@ -294,7 +297,7 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                 )}
                 {themes.length > 1 && (
                     <fieldset className="grid gap-2">
-                        <legend className="mb-2 text-sm font-semibold text-foreground">Theme</legend>
+                        <legend className="mb-2 text-sm font-semibold text-foreground">{tr('Theme')}</legend>
                         <div className="grid gap-2 sm:grid-cols-2">
                             {themes.map((t) => (
                                 <label key={t.key} className={OPTION}>
@@ -311,11 +314,11 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                                 </label>
                             ))}
                         </div>
-                        <p className="text-xs text-muted-foreground">Die Wortmarke bleibt in jedem Theme in den EduKSX-Farben.</p>
+                        <p className="text-xs text-muted-foreground">{tr('Die Wortmarke bleibt in jedem Theme in den EduKSX-Farben.')}</p>
                     </fieldset>
                 )}
                 <fieldset className="grid gap-2">
-                    <legend className="mb-2 text-sm font-semibold text-foreground">Informationsdichte</legend>
+                    <legend className="mb-2 text-sm font-semibold text-foreground">{tr('Informationsdichte')}</legend>
                     <div className="grid gap-2 sm:grid-cols-3">
                         {DENSITIES.map((d) => (
                             <label key={d} className={OPTION}>
@@ -331,11 +334,11 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                             </label>
                         ))}
                     </div>
-                    <p className="text-xs text-muted-foreground">Kompakt wirkt nur mit Maus oder Trackpad, nicht auf Touch-Geräten.</p>
+                    <p className="text-xs text-muted-foreground">{tr('Kompakt wirkt nur mit Maus oder Trackpad, nicht auf Touch-Geräten.')}</p>
                 </fieldset>
                 {align && onAlignChange && (
                     <fieldset className="grid gap-2">
-                        <legend className="mb-2 text-sm font-semibold text-foreground">Ausrichtung der Seite</legend>
+                        <legend className="mb-2 text-sm font-semibold text-foreground">{tr('Ausrichtung der Seite')}</legend>
                         <div className="grid gap-2 sm:grid-cols-3">
                             {VIEW_ALIGNS.map((a) => (
                                 <label key={a} className={OPTION}>
@@ -352,12 +355,12 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                             ))}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Wirkt, wenn die Seite schmaler als das Fenster ist (nicht bei «Voll»). Automatisch: links mit Seitenleiste, sonst zentriert.
+                            {tr('Wirkt, wenn die Seite schmaler als das Fenster ist (nicht bei «Voll»). Automatisch: links mit Seitenleiste, sonst zentriert.')}
                         </p>
                         {onAlignInHeaderChange && (
                             <Checkbox
-                                label="Ausrichtung in der Kopfzeile zeigen"
-                                hint="Drei Knöpfe neben der Breite, zum schnellen Umschalten."
+                                label={tr('Ausrichtung in der Kopfzeile zeigen')}
+                                hint={tr('Drei Knöpfe neben der Breite, zum schnellen Umschalten.')}
                                 checked={alignInHeader}
                                 onChange={(e) => onAlignInHeaderChange(e.currentTarget.checked)}
                             />
@@ -365,20 +368,20 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                     </fieldset>
                 )}
                 <fieldset className={cn('grid gap-3')}>
-                    <legend className="mb-2 text-sm font-semibold text-foreground">Barrierefreiheit</legend>
+                    <legend className="mb-2 text-sm font-semibold text-foreground">{tr('Barrierefreiheit')}</legend>
                     <Checkbox
-                        label="Animationen reduzieren"
-                        hint="Keine Übergänge und Bewegungen, zusätzlich zur Einstellung des Betriebssystems."
+                        label={tr('Animationen reduzieren')}
+                        hint={tr('Keine Übergänge und Bewegungen, zusätzlich zur Einstellung des Betriebssystems.')}
                         checked={value.reduceMotion}
                         onChange={(e) => onChange({ reduceMotion: e.currentTarget.checked })}
                     />
                     <Checkbox
-                        label="Transparenz deaktivieren"
-                        hint="Deckende Flächen statt durchscheinender, z. B. hinter Dialogen."
+                        label={tr('Transparenz deaktivieren')}
+                        hint={tr('Deckende Flächen statt durchscheinender, z. B. hinter Dialogen.')}
                         checked={value.reduceTransparency}
                         onChange={(e) => onChange({ reduceTransparency: e.currentTarget.checked })}
                     />
-                    <p className="text-xs text-muted-foreground">Erhöhter Kontrast: Schalter in der Kopfzeile.</p>
+                    <p className="text-xs text-muted-foreground">{tr('Erhöhter Kontrast: Schalter in der Kopfzeile.')}</p>
                 </fieldset>
             </div>
         </Dialog>
@@ -397,6 +400,7 @@ export type AppearanceButtonProps = {
 
 /** Knopf «Erscheinungsbild» (Palette) für die Kopfzeile, öffnet das Fenster und speichert die Wahl selbst. */
 export function AppearanceButton({ defaults = APPEARANCE_DEFAULTS, themes = APPEARANCE_THEMES, styles = APPEARANCE_STYLES, defaultsLabel, tooltipSide = 'bottom', className }: AppearanceButtonProps) {
+    useUiLanguage();
     const [open, setOpen] = useState(false);
     const [value, set, reset] = useAppearance(defaults, themes, styles);
     const [align, setAlign] = useViewAlign();
@@ -411,7 +415,7 @@ export function AppearanceButton({ defaults = APPEARANCE_DEFAULTS, themes = APPE
         <>
             <IconButton
                 data-edx="erscheinungsbild"
-                label="Erscheinungsbild"
+                label={tr('Erscheinungsbild')}
                 icon={<PaletteSymbol />}
                 size="icon"
                 variant="outline"

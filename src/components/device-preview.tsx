@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
 import { IconButton, TOGGLE_GROUP_CLASSES } from './button';
 import { MonitorSymbol, RectangleHorizontalSymbol, RefreshSymbol, SmartphoneSymbol, TabletSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Gerätevorschau» (#365, KONZEPT-BAUSTEINE 2.79): zeigt die aktuelle Seite des Moduls in Gerätegrösse. Die Seite
@@ -58,11 +59,11 @@ function adresseIn(frame: HTMLIFrameElement | null): string | null {
     }
 }
 
-const OPTIONEN = [
+const OPTIONEN = texts([
     { device: null, label: 'Desktop', Icon: MonitorSymbol },
     { device: 'phone', label: 'Handy', Icon: SmartphoneSymbol },
     { device: 'tablet', label: 'Tablet', Icon: TabletSymbol },
-] as const;
+] as const);
 
 export type DevicePreviewProps = {
     /** Freigabe vom Server: nur DEV und TEST und nur mit dem Recht `system.develop`. */
@@ -72,6 +73,7 @@ export type DevicePreviewProps = {
 
 /** Umschalter für die Kopfzeile, gehört in `brandActions` von `AppHeader` (direkt neben den Modulnamen). */
 export function DevicePreview({ allowed, className }: DevicePreviewProps) {
+    useUiLanguage();
     const [wahl, setWahl] = useState<Wahl | null>(null);
     const leiste = useRef<HTMLDivElement>(null);
     const frame = useRef<HTMLIFrameElement>(null);
@@ -91,7 +93,7 @@ export function DevicePreview({ allowed, className }: DevicePreviewProps) {
 
     return (
         <div data-edx="geraetevorschau" data-slot="device-preview" ref={leiste} className={cn('inline-flex items-center gap-2', className)}>
-            <div data-edx="geraetevorschau" data-slot="toggle-group" role="group" aria-label="Gerätevorschau" className={TOGGLE_GROUP_CLASSES}>
+            <div data-edx="geraetevorschau" data-slot="toggle-group" role="group" aria-label={tr('Gerätevorschau')} className={TOGGLE_GROUP_CLASSES}>
                 {OPTIONEN.map(({ device, label, Icon }) => {
                     const gewaehlt = (wahl?.device ?? null) === device;
                     return (
@@ -110,7 +112,7 @@ export function DevicePreview({ allowed, className }: DevicePreviewProps) {
             </div>
             {wahl && (
                 <IconButton
-                    label="Querformat"
+                    label={tr('Querformat')}
                     icon={<RectangleHorizontalSymbol />}
                     pressed={wahl.quer}
                     size="icon"
@@ -128,6 +130,7 @@ type Navigation = EventTarget | undefined;
 
 /** Fläche unter der Kopfzeile mit dem Gerät; passt es nicht, wird es verkleinert. */
 function Buehne({ wahl, leiste, frame }: { wahl: Wahl; leiste: RefObject<HTMLDivElement | null>; frame: RefObject<HTMLIFrameElement | null> }) {
+    useUiLanguage();
     const flaeche = useRef<HTMLDivElement>(null);
     const [oben, setOben] = useState(0);
     const [platz, setPlatz] = useState({ width: 0, height: 0 });
@@ -185,22 +188,22 @@ function Buehne({ wahl, leiste, frame }: { wahl: Wahl; leiste: RefObject<HTMLDiv
     }, [folgen]);
 
     const massstab = platz.width && platz.height ? Math.min(1, (platz.width - 32) / (width + RAHMEN), (platz.height - 16) / (height + RAHMEN)) : 1;
-    const name = `${wahl.device === 'phone' ? 'Handy' : 'Tablet'} ${wahl.quer ? 'quer' : 'hoch'}`;
+    const name = `${wahl.device === 'phone' ? tr('Handy') : tr('Tablet')} ${wahl.quer ? 'quer' : 'hoch'}`;
 
     return (
         <section
             data-edx="geraetevorschau"
             data-slot="device-preview-stage"
             data-print="hide"
-            aria-label={`Gerätevorschau ${name}`}
+            aria-label={tr('Gerätevorschau {0}', name)}
             className="fixed inset-x-0 bottom-0 z-(--layer-raised) flex flex-col bg-muted print:hidden"
             style={{ top: oben }}
         >
             <div className="flex items-center justify-center gap-2 py-1 text-sm text-muted-foreground">
                 <span>
-                    {name} · {width} × {height} px{massstab < 1 && ` · verkleinert auf ${Math.round(massstab * 100)} %`}
+                    {name} · {width} × {height} px{massstab < 1 && tr(' · verkleinert auf {0} %', Math.round(massstab * 100))}
                 </span>
-                <IconButton label="Vorschau neu laden" icon={<RefreshSymbol />} size="icon-xs" tooltipSide="bottom" onClick={() => frame.current?.contentWindow?.location.reload()} />
+                <IconButton label={tr('Vorschau neu laden')} icon={<RefreshSymbol />} size="icon-xs" tooltipSide="bottom" onClick={() => frame.current?.contentWindow?.location.reload()} />
             </div>
             <div ref={flaeche} className="flex min-h-0 flex-1 justify-center overflow-hidden">
                 <div style={{ width: (width + RAHMEN) * massstab, height: (height + RAHMEN) * massstab }}>
@@ -208,7 +211,7 @@ function Buehne({ wahl, leiste, frame }: { wahl: Wahl; leiste: RefObject<HTMLDiv
                         ref={frame}
                         name={FRAME_NAME}
                         src={start}
-                        title={`Vorschau ${name}`}
+                        title={tr('Vorschau {0}', name)}
                         className="origin-top-left rounded-[1.25rem] border-8 border-foreground bg-background shadow-lg"
                         style={{ transform: `scale(${massstab})`, width: width + RAHMEN, height: height + RAHMEN }}
                     />

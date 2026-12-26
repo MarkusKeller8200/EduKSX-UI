@@ -5,6 +5,7 @@ import { BrandWordmark } from './brand-wordmark';
 import { IconButton } from './button';
 import type { SitemapLinkComponent } from './sitemap';
 import { ChevronUpSymbol } from './symbols';
+import { texts, useUiLanguage } from '../lib/i18n';
 
 export type FooterLink = {
     /** Sichtbarer Text, z. B. «API» oder «Daten CC BY 4.0». */
@@ -70,7 +71,7 @@ export type AppFooterProps = {
 const LINK = 'rounded-sm whitespace-nowrap text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 /** Linktexte der Pflichtlinks (GUIDELINE §4.1). */
-export const FOOTER_LABELS = {
+export const FOOTER_LABELS = texts({
     version: 'Version',
     help: 'Hilfe',
     privacy: 'Datenschutz',
@@ -85,7 +86,7 @@ export const FOOTER_LABELS = {
     issues: 'Fehler melden',
     toggleOpen: 'Version und Links ausblenden',
     toggleClosed: 'Version und Links anzeigen',
-} as const;
+} as const);
 
 export type FooterLinksInput = Pick<
     AppFooterProps,
@@ -161,6 +162,7 @@ export function AppFooter({
     linkComponent,
     ...linkProps
 }: AppFooterProps) {
+    useUiLanguage();
     const [open, setOpen] = useState(false);
     const panelId = useId();
     const fuss = useRef<HTMLElement>(null);

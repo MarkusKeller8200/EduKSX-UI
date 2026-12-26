@@ -2,6 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { ErrorSymbol, InfoSymbol, SuccessSymbol, WarningSymbol, XSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein 4.1 «Meldungen», Teil «Hinweisbox». Status immer mit Symbol und Text, nie nur Farbe
@@ -10,19 +11,14 @@ import { ErrorSymbol, InfoSymbol, SuccessSymbol, WarningSymbol, XSymbol } from '
 
 export type AlertVariant = 'info' | 'success' | 'warning' | 'destructive';
 
-const VARIANTS: Record<AlertVariant, { box: string; title: string; Symbol: typeof InfoSymbol; label: string }> = {
-    info: { box: 'border-info bg-info-soft', title: 'text-info', Symbol: InfoSymbol, label: 'Hinweis' },
-    success: { box: 'border-success bg-success-soft', title: 'text-success', Symbol: SuccessSymbol, label: 'Erfolg' },
-    warning: { box: 'border-warning bg-warning-soft', title: 'text-warning', Symbol: WarningSymbol, label: 'Warnung' },
-    destructive: { box: 'border-destructive-foreground bg-destructive-soft', title: 'text-destructive-foreground', Symbol: ErrorSymbol, label: 'Fehler' },
+const VARIANTS: Record<AlertVariant, { box: string; title: string; Symbol: typeof InfoSymbol }> = {
+    info: { box: 'border-info bg-info-soft', title: 'text-info', Symbol: InfoSymbol },
+    success: { box: 'border-success bg-success-soft', title: 'text-success', Symbol: SuccessSymbol },
+    warning: { box: 'border-warning bg-warning-soft', title: 'text-warning', Symbol: WarningSymbol },
+    destructive: { box: 'border-destructive-foreground bg-destructive-soft', title: 'text-destructive-foreground', Symbol: ErrorSymbol },
 };
 
-export const ALERT_LABELS: Record<AlertVariant, string> = {
-    info: VARIANTS.info.label,
-    success: VARIANTS.success.label,
-    warning: VARIANTS.warning.label,
-    destructive: VARIANTS.destructive.label,
-};
+export const ALERT_LABELS: Record<AlertVariant, string> = texts({ info: 'Hinweis', success: 'Erfolg', warning: 'Warnung', destructive: 'Fehler' });
 
 export type AlertProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
     variant?: AlertVariant;
@@ -40,7 +36,8 @@ export type AlertProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
 };
 
 /** Hinweisbox (Info, Erfolg, Warnung, Fehler). Für Bildschirmleser beginnt sie mit der Art («Warnung:»). */
-export function Alert({ variant = 'info', title, announce = false, action, onDismiss, dismissLabel = 'Hinweis schliessen', className, children, ...rest }: AlertProps) {
+export function Alert({ variant = 'info', title, announce = false, action, onDismiss, dismissLabel = tr('Hinweis schliessen'), className, children, ...rest }: AlertProps) {
+    useUiLanguage();
     const v = VARIANTS[variant];
     const role = announce ? (variant === 'destructive' || variant === 'warning' ? 'alert' : 'status') : undefined;
     return (
@@ -57,12 +54,12 @@ export function Alert({ variant = 'info', title, announce = false, action, onDis
             <div className="grid min-w-0 flex-1 grid-cols-1 gap-1 break-words">
                 {title ? (
                     <p className={cn('font-semibold', v.title)}>
-                        <span className="sr-only">{v.label}:</span> {title}
+                        <span className="sr-only">{ALERT_LABELS[variant]}:</span> {title}
                     </p>
                 ) : null}
                 {(children || !title) && (
                     <div className="leading-normal">
-                        {!title && <span className="sr-only">{v.label}:</span>} {children}
+                        {!title && <span className="sr-only">{ALERT_LABELS[variant]}:</span>} {children}
                     </div>
                 )}
                 {action && <div className="mt-2 flex flex-wrap gap-2">{action}</div>}

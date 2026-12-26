@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { Button } from './button';
+import { tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Leiste für ausgewählte Einträge» (Daten anzeigen, KONZEPT-BAUSTEINE 2.83): Sammelaktionen für Karten, Listen und
@@ -24,8 +25,9 @@ export type SelectionBarProps = {
     className?: string;
 };
 
-export function SelectionBar({ count, total, onSelectAll, onClear, children, sticky = false, label = 'Aktionen für die Auswahl', className }: SelectionBarProps) {
-    const text = count === 0 ? '' : total === undefined ? `${count} ausgewählt` : `${count} von ${total} ausgewählt`;
+export function SelectionBar({ count, total, onSelectAll, onClear, children, sticky = false, label = tr('Aktionen für die Auswahl'), className }: SelectionBarProps) {
+    useUiLanguage();
+    const text = count === 0 ? '' : total === undefined ? tr('{0} ausgewählt', count) : tr('{0} von {1} ausgewählt', count, total);
     return (
         <section
             data-edx="auswahlleiste"
@@ -47,11 +49,11 @@ export function SelectionBar({ count, total, onSelectAll, onClear, children, sti
                     <div className="ml-auto flex flex-wrap gap-2">
                         {onSelectAll && total !== undefined && count < total && (
                             <Button variant="ghost" size="sm" onClick={onSelectAll}>
-                                Alle {total} auswählen
+                                {tx('Alle {0} auswählen', total)}
                             </Button>
                         )}
                         <Button variant="ghost" size="sm" onClick={onClear}>
-                            Auswahl aufheben
+                            {tr('Auswahl aufheben')}
                         </Button>
                     </div>
                 </>

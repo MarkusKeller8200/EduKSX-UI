@@ -151,3 +151,7 @@ export { ErrorPage } from './components/error-page';
 export type { ErrorPageProps } from './components/error-page';
 export { ERROR_PAGES, errorPageKind } from './lib/error-pages';
 export type { ErrorPageKind } from './lib/error-pages';
+
+// Sprache der Bausteintexte (#400, KONZEPT-BAUSTEINE 2.89); Kataloge: @eduksx/ui/languages/en und /gsw
+export { setUiLanguage, tr as uiText, UI_LANGUAGES, uiLanguage, useUiLanguage } from './lib/i18n';
+export type { UiCatalog } from './lib/i18n';

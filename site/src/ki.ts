@@ -24,7 +24,7 @@ export function kennungsTeil(text: string): string {
         .normalize('NFKD')
         .replace(/[̀-ͯ]/g, '')
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
+        .replace(/^-|-$/g, '');
 }
 
 export function kennung(seite: string, beispiel?: string): string {

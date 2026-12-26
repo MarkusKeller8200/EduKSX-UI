@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { ArrowDownSymbol, ArrowUpSymbol, CheckSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Soll, Ist, Saldo» (Fachbaustein Kennzahlen, KONZEPT-BAUSTEINE 2.64, #185, DS32).
@@ -41,15 +42,16 @@ export type TargetActualProps = {
 };
 
 export function TargetActual({ label, target, actual, unit, hours = false, decimals = 2, higherIs = 'neutral', tolerance = 0, labels, compact = false, className }: TargetActualProps) {
+    useUiLanguage();
     const fmt = (n: number) => (hours ? formatHours(n) : n.toLocaleString('de-CH', { minimumFractionDigits: 0, maximumFractionDigits: decimals }).replace('-', '−'));
     const saldo = actual - target;
     const imRahmen = Math.abs(saldo) <= tolerance;
     const plus = saldo > 0;
     const ton = imRahmen ? 'ok' : higherIs === 'neutral' ? 'warn' : (plus && higherIs === 'bad') || (!plus && higherIs === 'good') ? 'bad' : 'good';
     const tonCls = { ok: 'text-success', good: 'text-success', warn: 'text-warning', bad: 'text-destructive-foreground' }[ton];
-    const wort = imRahmen ? 'im Rahmen' : plus ? 'Überschuss' : 'fehlt';
+    const wort = imRahmen ? tr('im Rahmen') : plus ? tr('Überschuss') : tr('fehlt');
     const saldoZahl = `${saldo > 0 ? '+' : saldo < 0 ? '−' : '±'}${fmt(Math.abs(saldo))}`;
-    const l = { target: 'Soll', actual: 'Ist', balance: 'Saldo', ...labels };
+    const l = { target: tr('Soll'), actual: tr('Ist'), balance: tr('Saldo'), ...labels };
     const ratio = target > 0 ? Math.min(actual / target, 1.5) : 0;
     const symbol = imRahmen ? <CheckSymbol className="size-3.5" /> : plus ? <ArrowUpSymbol className="size-3.5" /> : <ArrowDownSymbol className="size-3.5" />;
 
