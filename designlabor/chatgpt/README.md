@@ -10,7 +10,7 @@ python -m http.server 8080 --bind 127.0.0.1
 
 | Studie | Stand |
 | --- | --- |
-| [Registry-Cockpit](prototypes/cockpit/README.md) | Original, Klassisch und Campus als lokaler Vergleich mit den UI-Quellen. Einmaliger Build gemäss Anleitung. |
+| [Registry-Cockpit](prototypes/cockpit/README.md) | Original, Klassisch und Campus im [Onlinevergleich](https://markuskeller8200.github.io/EduKSX-UI/designlabor/chatgpt/prototypes/cockpit/Registry-Cockpit.html). Für eine lokale Kopie die Anleitung beachten. |
 | [Registry Experience](prototypes/experience/index.html) | Lokaler Prototyp mit vier Designs, fünf Bedienkonzepten und Direktvergleich. [Anleitung](prototypes/experience/README.md) |
 | [EduKSX](prototypes/eduksx/index.html) | Entwurf für die neue Homepage mit Campus V4 und Farbwechsel |
 | [Landingpage](prototypes/landingpage/index.html) | Frühe Vergleichsversion mit Originalen |
@@ -25,6 +25,6 @@ python -m http.server 8080 --bind 127.0.0.1
 
 ## GitHub Pages
 
-Unter Marke → Designlabor zeigt die Testseite die fünf ChatGPT-Seiten und die acht Claude-Seiten, die Wortmarken, die vier animierten Szenen und alle 30 Campus-V4-Motive in vier Varianten. Die EduKSX-Microsite und die Galerie teilen sich die im Browser gespeicherte Farbauswahl.
+Unter Marke → Designlabor zeigt die Testseite die sechs ChatGPT-Seiten und die acht Claude-Seiten, die Wortmarken, die vier animierten Szenen und alle 30 Campus-V4-Motive in vier Varianten. Die EduKSX-Microsite und die Galerie teilen sich die im Browser gespeicherte Farbauswahl.
 
 Der Build übernimmt die öffentlichen Seiten und zugehörigen Ressourcen. Interne Dokumente bleiben im Repository. Prüfen mit `npm run site:build` und `npm run site:preview`.

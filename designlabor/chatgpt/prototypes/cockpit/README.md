@@ -1,6 +1,6 @@
 # Registry · Cockpit im Vergleich (#403)
 
-Referenz für R01 ist EduKSX-UI main 9339b76. Die Paketnummer ist dort noch 0.16.0. Der Build nutzt die Quellen des jeweiligen Checkouts. Die Datei ist eine lokale Designstudie mit erfundenen Daten.
+Referenz für R01 ist EduKSX-UI main 9339b76. Die Paketnummer ist dort noch 0.16.0. Der Build nutzt die Quellen des jeweiligen Checkouts. Die Designstudie verwendet erfundene Daten. [Online vergleichen](https://markuskeller8200.github.io/EduKSX-UI/designlabor/chatgpt/prototypes/cockpit/Registry-Cockpit.html).
 
 ## Start
 
@@ -11,7 +11,7 @@ npm run tokens
 node designlabor/chatgpt/prototypes/cockpit/build.mjs
 ```
 
-Im selben Ordner die erzeugte Registry-Cockpit.html öffnen. Optional den Zielpfad als Argument übergeben. Das Ergebnis enthält React, Schriften, Symbole und Daten lokal. Die Datei bleibt ausserhalb des Pages-Builds. Die Designlabor-Startseite verweist lokal auf den Standardpfad.
+Im selben Ordner die erzeugte Registry-Cockpit.html öffnen. Optional den Zielpfad als Argument übergeben. Das Ergebnis enthält React, Schriften, Symbole und Daten lokal. Der Pages-Build erzeugt die Datei separat aus den aktuellen Quellen. Ab 1100 px öffnet das Trio, auf kleineren Bildschirmen Campus.
 
 ## Vergleich
 

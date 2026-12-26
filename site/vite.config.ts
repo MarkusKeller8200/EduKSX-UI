@@ -2,7 +2,10 @@ import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 // Testseite (#15, #17, #19, #21): eigene Vite-Seite, als statische Seite für GitHub Pages gebaut (dist-site/).
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -27,6 +30,18 @@ function versionJson(): Plugin {
 // Die Verzeichnisstruktur bleibt im Projekt-Unterpfad von GitHub Pages erhalten.
 function designlabor(): Plugin {
     const lab = 'designlabor/chatgpt/';
+    const cockpit = lab + 'prototypes/cockpit/Registry-Cockpit.html';
+    // Nutzung desselben Builds wie für die Offline-Datei, ohne Artefakte im Quellbaum.
+    function buildCockpit() {
+        const dir = mkdtempSync(join(tmpdir(), 'eduksx-cockpit-'));
+        try {
+            const target = join(dir, 'Registry-Cockpit.html');
+            execFileSync(process.execPath, [repo + lab + 'prototypes/cockpit/build.mjs', target], { cwd: repo });
+            return readFileSync(target);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    }
     const claude = 'designlabor/claude/';
     const claudePages = ['index', 'module', 'glossary', 'codex', 'prinzipien', 'mitmachen'].map((n) => claude + 'microsite/' + n + '.html');
     const pages = [
@@ -51,14 +66,22 @@ function designlabor(): Plugin {
     return {
         name: 'eduksx-designlabor',
         generateBundle() {
+            this.emitFile({ type: 'asset', fileName: cockpit, source: buildCockpit() });
             for (const fileName of files) {
                 this.emitFile({ type: 'asset', fileName, source: readFileSync(repo + fileName) });
             }
         },
         configureServer(server) {
+            let preview: Buffer | undefined;
             server.middlewares.use((req, res, next) => {
                 const path = (req.url ?? '').split('?')[0].slice(1);
                 const name = path.endsWith('/') ? path + 'index.html' : path;
+                if (name === cockpit) {
+                    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+                    preview ??= buildCockpit();
+                    res.end(preview);
+                    return;
+                }
                 if (!files.has(name)) return next();
                 res.setHeader('Content-Type', (mime[name.split('.').pop()!] ?? 'text/plain') + '; charset=utf-8');
                 res.end(readFileSync(repo + name));
