@@ -14,7 +14,8 @@
         "sidebar-primary-foreground": "#ffffff",
         "sidebar-accent": "#e6f3fa",
         "sidebar-accent-foreground": "#08415f",
-        "chart-1": "#007ebb"
+        "chart-1": "#007ebb",
+        "chart-2": "#ff8a00"
       },
       "dark": {
         "primary": "#32b8f2",
@@ -26,7 +27,8 @@
         "sidebar-primary-foreground": "#151b24",
         "sidebar-accent": "#12324a",
         "sidebar-accent-foreground": "#d6eefb",
-        "chart-1": "#32b8f2"
+        "chart-1": "#32b8f2",
+        "chart-2": "#ff8a00"
       },
       "kontrast": {
         "light": {
@@ -60,7 +62,8 @@
         "sidebar-accent": "#f3eefa",
         "sidebar-accent-foreground": "#3b1a78",
         "sidebar-ring": "#7952b3",
-        "chart-1": "#7952b3"
+        "chart-1": "#7952b3",
+        "chart-3": "#ff8a00"
       },
       "dark": {
         "primary": "#b59aff",
@@ -76,7 +79,8 @@
         "sidebar-accent": "#2e2250",
         "sidebar-accent-foreground": "#ede9fe",
         "sidebar-ring": "#b59aff",
-        "chart-1": "#b59aff"
+        "chart-1": "#b59aff",
+        "chart-3": "#ff8a00"
       },
       "kontrast": {
         "light": {

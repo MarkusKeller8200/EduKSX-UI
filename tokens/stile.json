@@ -91,18 +91,86 @@
               "spread": "-6px"
             }
           ]
+        },
+        "md": {
+          "light": [
+            {
+              "color": "#2a1a660f",
+              "offsetX": "0",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "-1px"
+            },
+            {
+              "color": "#2a1a6624",
+              "offsetX": "0",
+              "offsetY": "12px",
+              "blur": "28px",
+              "spread": "-8px"
+            }
+          ],
+          "dark": [
+            {
+              "color": "#00000066",
+              "offsetX": "0",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "-1px"
+            },
+            {
+              "color": "#00000099",
+              "offsetX": "0",
+              "offsetY": "12px",
+              "blur": "28px",
+              "spread": "-8px"
+            }
+          ]
+        },
+        "lg": {
+          "light": [
+            {
+              "color": "#2a1a6614",
+              "offsetX": "0",
+              "offsetY": "4px",
+              "blur": "8px",
+              "spread": "-2px"
+            },
+            {
+              "color": "#2a1a6633",
+              "offsetX": "0",
+              "offsetY": "24px",
+              "blur": "48px",
+              "spread": "-12px"
+            }
+          ],
+          "dark": [
+            {
+              "color": "#00000080",
+              "offsetX": "0",
+              "offsetY": "4px",
+              "blur": "8px",
+              "spread": "-2px"
+            },
+            {
+              "color": "#000000b3",
+              "offsetX": "0",
+              "offsetY": "24px",
+              "blur": "48px",
+              "spread": "-12px"
+            }
+          ]
         }
       },
       "page": {
         "light": [
-          "#faf7ff",
-          "#f6f7ff",
-          "#f2f7ff"
+          "#fcf4ff",
+          "#f2f7ff",
+          "#e2fbff"
         ],
         "dark": [
-          "#17162b",
-          "#151b2b",
-          "#13202f"
+          "#1c1838",
+          "#16203a",
+          "#112a40"
         ]
       },
       "hero": {

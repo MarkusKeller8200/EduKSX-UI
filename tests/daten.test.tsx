@@ -19,6 +19,7 @@ import {
     LineChart,
     matchesFilter,
     MeterBar,
+    Metric,
     nextSort,
     percentOf,
     Progress,
@@ -37,6 +38,7 @@ import {
     type DataRow,
     type TermEntry,
 } from '../src';
+import { contrastRatio, defaultColors } from '../src/contrast';
 import { lineSegments } from '../src/components/charts';
 import { expectAccessible } from './a11y';
 
@@ -340,6 +342,26 @@ describe('Daten anzeigen aus dem INTRANET (#138)', () => {
         expect(screen.getByRole('progressbar', { name: 'Import' })).toHaveAttribute('aria-valuenow', '45');
         expect(screen.getByRole('progressbar', { name: 'Versand' })).not.toHaveAttribute('aria-valuenow');
         expect(screen.getByText('(voll)')).toBeInTheDocument();
+    });
+
+    it('Überbelegung wird benannt, nicht als «voll» gezeigt (#386)', () => {
+        render(<MeterBar label="Plätze" value={11} max={10} />);
+        expect(screen.getByText('(1 zu viel)')).toBeInTheDocument();
+        expect(screen.queryByText('(voll)')).toBeNull();
+        const balken = screen.getByRole('meter', { name: 'Plätze' });
+        expect(balken).toHaveAttribute('aria-valuenow', '10');
+        expect(balken).toHaveAttribute('aria-valuetext', '11 von 10, 1 zu viel');
+    });
+
+    it('Kennzahl mit Ton und Ziel: ganze Fläche als Link, Schrift lesbar (#387)', async () => {
+        const { container } = render(<Metric label="Zuteilung offen" value="4" tone="orange" href="#offen" />);
+        expect(screen.getByRole('link', { name: 'Zuteilung offen' })).toHaveAttribute('href', '#offen');
+        expect(container.querySelector('[data-slot="metric"]')).toHaveAttribute('data-tone', 'orange');
+        const schriften = ['foreground', 'muted-foreground', 'success', 'destructive-foreground'];
+        for (const flaeche of ['value-orange-soft', 'value-ci-violet-soft', 'value-ci-blue-soft', 'value-teal-soft'])
+            for (const mode of ['light', 'dark'] as const)
+                for (const s of schriften) expect(contrastRatio(defaultColors(mode)[s], defaultColors(mode)[flaeche]), `${s} auf ${flaeche} (${mode})`).toBeGreaterThanOrEqual(4.5);
+        await expectAccessible(container);
     });
 
     it('Diagramme: immer auch als Tabelle, Anteile ergeben 100', async () => {

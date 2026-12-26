@@ -23,8 +23,8 @@ function Anwendung({ stil }: { stil: Stil }) {
         <div data-stil={stil} className="grid gap-4 p-5 text-foreground">
             <PageHeader title="Übersicht" description="Übertritt, Schuljahr 2027/28" actions={<Button>Klassen planen</Button>} />
             <div className="grid grid-cols-2 gap-3">
-                <Metric label="Lernende" value="36" />
-                <Metric label="Zuteilung offen" value="4" />
+                <Metric label="Lernende" value="36" tone="violet" />
+                <Metric label="Zuteilung offen" value="4" tone="orange" />
             </div>
             <Card>
                 <CardHeader title="Lernende" level={2} action={<Button variant="outline">Filter</Button>} />

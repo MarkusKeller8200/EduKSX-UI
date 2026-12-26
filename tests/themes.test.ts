@@ -1,4 +1,5 @@
 import { BUILTIN_THEMES, CONTRAST_MODE, checkTheme } from '../src';
+import { defaultColors } from '../src/contrast';
 import { TOKENS_CSS } from '../src/generated/css';
 
 // Mitgelieferte Themes (DS11, #42, #105): Standard «EduKSX - Orange» plus je Farbe der Wortmarke ein Theme; hoher
@@ -14,6 +15,13 @@ describe('Mitgelieferte Themes', () => {
         expect((farbe('violett').light as Record<string, string>).primary).toBe('#7952b3');
         expect((farbe('blau').light as Record<string, string>).primary).toBe('#007bb6');
         expect((farbe('neutral').light as Record<string, string>).primary).toBe('#222222');
+    });
+
+    it.each(BUILTIN_THEMES.map((t) => [t.name, t] as const))('%s hat fünf verschiedene Diagrammfarben (#386)', (_name, theme) => {
+        for (const mode of ['light', 'dark'] as const) {
+            const farben = [1, 2, 3, 4, 5].map((n) => (theme[mode] as Record<string, string>)[`chart-${n}`] ?? defaultColors(mode)[`chart-${n}`]);
+            expect(new Set(farben).size, `${mode}: ${farben.join(', ')}`).toBe(5);
+        }
     });
 
     it.each(BUILTIN_THEMES.map((t) => [t.name, t] as const))('%s besteht die Kontrastprüfung hell und dunkel', (_name, theme) => {

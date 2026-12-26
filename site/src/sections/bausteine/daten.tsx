@@ -340,6 +340,12 @@ export function KartenSeite() {
                             <Metric label="Defekte Geräte" value="7" change={-3} changeUnit="" changeText="seit Vorwoche" higherIsBetter={false} />
                         </div>
                     </Example>
+                    <Example label="Kennzahlen getönt und als Link" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        <Metric label="Lernende" value="36" tone="violet" href="#/karten" />
+                        <Metric label="Zuteilung offen" value="4" tone="orange" href="#/karten" change={-2} changeUnit="" changeText="seit gestern" higherIsBetter={false} />
+                        <Metric label="Klassen" value="12" tone="blue" href="#/karten" />
+                        <Metric label="Bestätigt" value="32" tone="teal" />
+                    </Example>
                     <Example label="Leerer Zustand">
                         <EmptyState icon={<SearchSymbol />} title="Noch keine Geräte" description="Hier erscheinen die Geräte, sobald sie erfasst oder importiert sind." action={<Button>Gerät erfassen</Button>} />
                     </Example>
@@ -351,9 +357,10 @@ import { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptySta
 <PageHeader title="Geräte" description="…" actions={<Button>Gerät erfassen</Button>} />
 <Card><CardHeader title="Offene Tickets" /><CardContent>…</CardContent></Card>
 <Metric label="Lizenzen" value="412" change={12} changeText="seit Vormonat" />
+<Metric label="Zuteilung offen" value="4" tone="orange" href="/zuteilung?status=offen" />
 <EmptyState title="Noch keine Geräte" description="…" action={…} />
 `}
-            pruefen={['Ein H1 je Seite im Seitenkopf, Aktion auf dem Handy unter dem Titel', 'Veränderung mit Vorzeichen und Text, nicht nur Farbe', 'Leerer Zustand sagt warum und bietet den nächsten Schritt']}
+            pruefen={['Ein H1 je Seite im Seitenkopf, Aktion auf dem Handy unter dem Titel', 'Veränderung mit Vorzeichen und Text, nicht nur Farbe', 'Kennzahl mit Ziel: die ganze Fläche ist der Link, Fokus sichtbar', 'Leerer Zustand sagt warum und bietet den nächsten Schritt']}
         />
     );
 }
@@ -480,6 +487,7 @@ export function FortschrittSeite() {
                         <MeterBar label="Lizenzen Office" value={38} max={50} />
                         <MeterBar label="Lizenzen Zeichnen" value={47} max={50} />
                         <MeterBar label="Speicher" value={100} max={100} unit="GB" />
+                        <MeterBar label="Plätze Klasse 1a" value={11} max={10} />
                     </Example>
                 </div>
             }
