@@ -46,7 +46,7 @@ export function bausteineAusCode(code: string): string[] {
 
 const konzeptUrl = (path: string) => (path.startsWith('http') ? path : `${REPO}/blob/main/${path}`);
 
-export type KiQuelle = { entry: Pick<Entry, 'id' | 'title' | 'summary' | 'concept' | 'group'>; code?: string; beispiel?: string };
+export type KiQuelle = { entry: Pick<Entry, 'id' | 'title' | 'code' | 'summary' | 'concept' | 'group'>; code?: string; beispiel?: string };
 
 /**
  * Fertige Anweisung für die KI eines Modul-Projekts. Sie muss ohne die Testseite verständlich sein: Kennung, Zweck,
@@ -59,7 +59,7 @@ export function kiAnweisung({ entry, code, beispiel }: KiQuelle): string {
     const istBaustein = namen.length > 0;
     const zeilen: string[] = [
         `EduKSX-UI-Baustein einbauen: ${k}`,
-        `Baustein: ${entry.title}${beispiel ? ` – Beispiel «${beispiel}»` : ''}`,
+        `Baustein: ${entry.title}${entry.code ? ` (${entry.code})` : ''}${beispiel ? ` – Beispiel «${beispiel}»` : ''}`,
         `Zweck: ${entry.summary}`,
         '',
         `Paket: @eduksx/ui ab Version ${pkg.version} (Styles einmal: import '@eduksx/ui/eduksx.css').`,

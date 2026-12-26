@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 26.12.2026 (0.17.0 in Arbeit): Übersicht der Testseite als nummeriertes Inhaltsverzeichnis, deutsche Namen,
+> «Freigaben & Status» als eigene Seite (#372). Status: Im Test nach dem Merge.
+>
 > Stand 25.12.2026 (0.17.0 in Arbeit): Ganze Liste einladen und mit einer neuen Liste vergleichen (#293, `Invitations`,
 > `MembershipComparison`), Bildvergleich auch für Fachbausteine und Seitenmuster (#349). Status: Im Test nach dem Merge.
 >

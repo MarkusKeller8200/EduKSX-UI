@@ -15,8 +15,10 @@ abnahmebereit, wenn er dort hell und dunkel und in allen Pflicht-Ansichten (§3)
 
 | Teil | Datei | Inhalt |
 | --- | --- | --- |
-| Inhaltsverzeichnis | `site/src/registry.ts` | eine Zeile je Seite: Gruppe, Status, Konzept, Issues, Komponente |
-| Menüstruktur | `site/src/menue.ts` | 11 Hauptmenüs mit Untergruppen (#179); jede Seite genau einmal (Test) |
+| Seiten | `site/src/registry.ts` | eine Zeile je Seite: deutscher Titel, Code-Name (`code`, #372), Gruppe, Status, Konzept, Issues, Komponente |
+| Menüstruktur | `site/src/menue.ts` | 11 Hauptmenüs mit Symbol, Erklärung und Untergruppen (#179, #372); jede Seite genau einmal (Test) |
+| Inhaltsverzeichnis | `site/src/sections/uebersicht.tsx` | Startseite der App: Bereiche und Seiten nummeriert in der Reihenfolge des Menüs, Sprungleiste, je Seite Name, Code-Name, Stand und Zweck (#372) |
+| Freigaben & Status | `site/src/sections/freigaben.tsx` | eigene Seite `#/freigaben` mit Stand aller Bausteine und Sammelfreigabe (#351, #372) |
 | Menü umschalten | Kopfzeile «Menü» | Seitenleiste (`SidebarLayout` + `SideNav`) in der Variante Schlicht (Vorgabe, #362), Fläche oder Balken, gemerkt je Browser |
 | Kopfzeile mit Vorschau, Fusszeile, Rahmen | `site/src/app.tsx` | `AppHeader`/`AppFooter` wie in den Modulen; Gerätevorschau, Menü, Vergleich; Navigation |
 | Einstellungen | `site/src/settings.ts` | je Browser in `localStorage`, nur Anzeige, ändert nichts für andere |
@@ -92,7 +94,7 @@ Anschauung; alle Personen erfunden.
 
 1. Seite `site/src/sections/bausteine/<name>.tsx` mit dem Gerüst `BausteinSeite` (Beispiele, Verwendung, Zum Prüfen).
    Beispiele immer in `<Example>`, damit Farbschema und Vergleich greifen; nur erfundene Beispieldaten.
-2. Eintrag in `ENTRIES` (`site/src/registry.ts`), Gruppe `Bausteine`, Status (`entwicklung` → `beta` →
+2. Eintrag in `ENTRIES` (`site/src/registry.ts`), Titel auf Deutsch, der Name im Code als `code` (z. B. «Farbschema», `ColorSchemeToggle`), Gruppe `Bausteine`, Status (`entwicklung` → `beta` →
    `freigegeben`; bei Bausteinen zeigt das Schild den Stand aus «Status & Verlauf», #302), Konzept und Issues; dazu die id an der passenden Stelle in `site/src/menue.ts` (Hauptmenü bzw.
    Untergruppe), sonst schlägt der Test der Menüstruktur fehl.
 3. Kennung im HTML: `data-edx="<id>"` am äussersten Element und an jedem Teil mit `data-slot`, dazu die Zuordnung in
@@ -100,8 +102,9 @@ Anschauung; alle Personen erfunden.
 4. `npm run check` – der Test zeichnet jede Seite und prüft die Überschrift.
 
 Neue Grundlagen (Tokens), Prüfseiten und Werkzeuge genauso, immer als Seite der App mit den Bausteinen von
-`@eduksx/ui` (keine eigenen HTML-Seiten, #97). Neue Hauptbereiche bekommen zusätzlich eine Kachel im Hauptmenü
-(`KACHELN` in `site/src/sections/uebersicht.tsx`).
+`@eduksx/ui` (keine eigenen HTML-Seiten, #97). Neue Hauptbereiche brauchen in `MENUE` ein
+Symbol und einen Satz zum Zweck; das Inhaltsverzeichnis entsteht daraus von selbst. Die Nummern zeigen nur die
+Reihenfolge und verschieben sich mit neuen Seiten; zum Verweisen dient die Kennung (§4a).
 
 ## 4a. Kennung und «Für KI kopieren» (#191, DS33)
 
@@ -129,8 +132,8 @@ Bausteine sind automatisch dabei, sobald ihre Seite in `site/src/registry.ts` st
 ## 5b. GUI-Tester (DS13, #44)
 
 Jede Baustein-Seite hat die Reiter **Beispiele** (mit Verwendung und Prüfliste), **Status & Verlauf**,
-**Überarbeitung** und **Wünsche** (Gerüst `BausteinSeite`, `site/src/sections/bausteine/vorlage.tsx`). Die Übersicht
-zeigt «Freigaben & Status» aller Bausteine.
+**Überarbeitung** und **Wünsche** (Gerüst `BausteinSeite`, `site/src/sections/bausteine/vorlage.tsx`). Die Seite
+«Freigaben & Status» zeigt den Stand aller Bausteine.
 
 - **Pflege im Code:** `site/src/versionen.ts` je Baustein: Stände (keine Versionsnummer je Baustein, DS36; «Geändert in» aus dem CHANGELOG), Status Entwicklung →
   Prüfung → Freigegeben (ältere «abgelöst»), Verlauf mit Datum, Person, Bemerkung, Issues; nach einer Freigabe die

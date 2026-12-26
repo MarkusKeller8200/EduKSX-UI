@@ -64,10 +64,38 @@ describe('Testseite', () => {
     it('zeigt die Übersicht mit allen Seiten und die Vorschau-Leiste', () => {
         window.location.hash = '';
         render(<App />);
-        expect(screen.getByRole('heading', { level: 1, name: 'Testseite des EduKSX-Designsystems' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 1, name: 'Inhaltsverzeichnis' })).toBeInTheDocument();
         for (const name of ['Hell', 'Dunkel', 'Wie System', 'Desktop', 'Handy', 'Tablet', 'Darstellungsoptimiert', 'Breit', 'Voll (ganze Breite)', 'Kontrast erhöht', 'Erscheinungsbild']) {
             expect(screen.getByRole('button', { name })).toBeInTheDocument();
         }
+    });
+
+    it('Inhaltsverzeichnis (#372): Bereiche nummeriert wie das Menü, jede Seite einmal, Sprung setzt den Fokus', async () => {
+        const sprung = vi.fn();
+        Element.prototype.scrollIntoView = sprung;
+        window.location.hash = '';
+        const { container } = render(<App />);
+        const main = within(container.querySelector<HTMLElement>('#inhalt')!);
+        MENUE.forEach((g, gi) => {
+            const bereich = within(main.getByRole('region', { name: `${gi + 1}. ${g.titel}` }));
+            const seiten = alleSeiten(g);
+            const links = bereich.getAllByRole('link').map((a) => a.getAttribute('href'));
+            expect(links).toEqual(seiten.map((e) => `#/${e.id}`)); // gezeigte Reihenfolge = Menü
+            seiten.forEach((e, i) => expect(bereich.getByText(`${gi + 1}.${i + 1}`).closest('li')).toHaveTextContent(e.title));
+            for (const u of g.unter ?? []) expect(bereich.getByRole('heading', { level: 3, name: u.titel })).toBeInTheDocument();
+        });
+        await userEvent.click(within(main.getByRole('navigation', { name: 'Bereiche' })).getByRole('button', { name: /Eingabe/ }));
+        expect(sprung).toHaveBeenCalled();
+        expect(main.getByRole('heading', { level: 2, name: '5. Eingabe' })).toHaveFocus();
+        for (const a of main.getAllByRole('link', { name: 'Freigaben & Status' })) expect(a).toHaveAttribute('href', '#/freigaben');
+    });
+
+    it('Titel sind deutsch, der Code-Name steht daneben und ist nie Teil des Titels (#372)', () => {
+        for (const e of ENTRIES) if (e.code) expect(e.title, e.id).not.toContain(e.code);
+        expect(new Set(ENTRIES.map((e) => e.title)).size).toBe(ENTRIES.length);
+        window.location.hash = '/farbschema';
+        render(<App />);
+        expect(within(screen.getByRole('heading', { level: 1, name: 'Farbschema' }).closest('header')!).getByText('ColorSchemeToggle')).toBeInTheDocument();
     });
 
     it('zeigt Baustein-Seiten als GUI-Tester mit fünf Reitern, per Pfeiltaste bedienbar (#44)', async () => {
@@ -118,7 +146,7 @@ describe('Testseite', () => {
         }
     });
 
-    it('gibt in der Übersicht mehrere Bausteine auf einmal frei (#351)', async () => {
+    it('gibt unter «Freigaben & Status» mehrere Bausteine auf einmal frei (#351)', async () => {
         _zuruecksetzen();
         const frei = { versionen: [{ version: 'stand-1', status: 'freigegeben', issues: [], verlauf: [{ datum: '25.12.2026', person: 'Test', status: 'freigegeben', bemerkung: '' }] }] };
         const gesendet: { bausteine: string[]; bemerkung: string }[] = [];
@@ -135,7 +163,7 @@ describe('Testseite', () => {
         }) as typeof fetch;
         try {
             const user = userEvent.setup();
-            window.location.hash = '/uebersicht';
+            window.location.hash = '/freigaben';
             render(<App />);
             const alle = await screen.findByRole('checkbox', { name: /^Alle auswählen/ });
             const knopf = screen.getByRole('button', { name: 'Auswahl freigeben' });
@@ -175,8 +203,8 @@ describe('Testseite', () => {
         expect(within(claude).getByRole('link', { name: /Alle Module \(Claude\)/ })).toHaveAttribute('href', './designlabor/claude/microsite/module.html');
     });
 
-    it('zeigt in der Übersicht Freigaben und Status aller Bausteine (#44)', () => {
-        window.location.hash = '';
+    it('zeigt Freigaben und Status aller Bausteine auf eigener Seite (#44, #372)', () => {
+        window.location.hash = '/freigaben';
         render(<App />);
         expect(screen.getByRole('table', { name: 'Freigaben und Status der Bausteine' })).toBeInTheDocument();
     });

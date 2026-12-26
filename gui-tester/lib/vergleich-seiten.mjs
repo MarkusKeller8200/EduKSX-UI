@@ -7,5 +7,5 @@ export const VERGLEICH_GRUPPEN = ['Bausteine', 'Core', 'Planner', 'KI', 'Verwalt
 
 /** Kennungen der Seiten in der Reihenfolge des Verzeichnisses */
 export function vergleichSeiten(registry) {
-    return [...registry.matchAll(/\{ id: '([a-z0-9-]+)', title: '[^']*', group: '([^']+)'/g)].filter((m) => VERGLEICH_GRUPPEN.includes(m[2])).map((m) => m[1]);
+    return [...registry.matchAll(/\{ id: '([a-z0-9-]+)', title: '[^']*',(?: code: '[^']*',)? group: '([^']+)'/g)].filter((m) => VERGLEICH_GRUPPEN.includes(m[2])).map((m) => m[1]);
 }

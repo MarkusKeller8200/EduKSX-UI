@@ -1,20 +1,23 @@
+import { AppWindow, Blocks, Compass, Layers, LayoutTemplate, MessageSquareWarning, Palette, Table2, TextCursorInput, Wrench, type LucideIcon } from 'lucide-react';
 import { ENTRIES, type Entry } from './registry';
 
 /*
  * Menüstruktur der Testseiten-App (Entscheid Markus 08.12.2026, #179): 11 Hauptmenüs, gleichartige Seiten zusammen,
- * höchstens drei Ebenen (KONZEPT-BAUSTEINE 2.17a). Gilt für die Liste links, die Seitenleiste, die Übersicht und die
- * Suche. `group` in registry.ts bleibt die technische Art der Seite (z. B. «Bausteine» für den Bildvergleich).
+ * höchstens drei Ebenen (KONZEPT-BAUSTEINE 2.17a). Gilt für die Seitenleiste, die Übersicht (Nummern in dieser
+ * Reihenfolge, #372) und die Suche. `group` in registry.ts bleibt die technische Art der Seite (z. B. «Bausteine» für den Bildvergleich).
  * Jede Seite steht genau einmal hier (Test in tests/testseite.test.tsx).
  */
 
 export type MenueUntergruppe = { titel: string; seiten: string[] };
 /** `kurz`: Kurzwort für die eingeklappte Seitenleiste (#362) */
-export type MenueGruppe = { id: string; titel: string; kurz?: string; seiten?: string[]; unter?: MenueUntergruppe[] };
+export type MenueGruppe = { id: string; titel: string; /** Symbol in Seitenleiste und Übersicht */ symbol: LucideIcon; /** Ein Satz zum Bereich (Übersicht) */ text: string; kurz?: string; seiten?: string[]; unter?: MenueUntergruppe[] };
 
 export const MENUE: MenueGruppe[] = [
     {
         id: 'grundlagen',
         titel: 'Grundlagen',
+        symbol: Layers,
+        text: 'Regeln, die für jeden Baustein gelten: Farben, Schrift, Abstände, Ansichten und Zustände.',
         seiten: ['guideline'],
         unter: [
             { titel: 'Farben', seiten: ['farben', 'kontrast', 'themes'] },
@@ -22,26 +25,32 @@ export const MENUE: MenueGruppe[] = [
             { titel: 'Ansichten', seiten: ['ansichten', 'zustaende', 'druck'] },
         ],
     },
-    { id: 'marke', titel: 'Marke', seiten: ['wortmarken', 'icons', 'brand-wordmark', 'eduksx-icon', 'designlabor'] },
+    { id: 'marke', titel: 'Marke', symbol: Palette, text: 'Wie EduKSX und die Module heissen und aussehen.', seiten: ['wortmarken', 'icons', 'brand-wordmark', 'eduksx-icon', 'designlabor'] },
     {
         id: 'app-rahmen',
         titel: 'App-Rahmen',
+        symbol: AppWindow,
+        text: 'Was in jedem Modul gleich ist: Kopf, Fuss, Einstellungen und Einstieg.',
         kurz: 'Rahmen',
         unter: [
             { titel: 'Kopf und Fuss', seiten: ['app-header', 'app-footer', 'module-switcher', 'neue-version'] },
             { titel: 'Einstellungen', seiten: ['farbschema', 'ansicht', 'erscheinungsbild', 'stil'] },
-            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung', 'rechteuebersicht', 'rollenvergabe', 'zugehoerigkeiten', 'einladungen', 'listenvergleich', 'rollenzuordnung', 'antraege', 'ueberpruefung'] },
+            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung'] },
         ],
     },
     {
         id: 'navigation',
         titel: 'Navigation & Aufbau',
+        symbol: Compass,
+        text: 'Wie man sich in einem Modul bewegt und wie eine Seite aufgebaut ist.',
         kurz: 'Navigation',
         seiten: ['menue', 'sitemap', 'seitenpanel', 'reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht'],
     },
     {
         id: 'eingabe',
         titel: 'Eingabe',
+        symbol: TextCursorInput,
+        text: 'Wie Angaben erfasst, gewählt und Dateien übergeben werden.',
         unter: [
             { titel: 'Knöpfe', seiten: ['button', 'knopfgruppe', 'loeschen'] },
             { titel: 'Felder', seiten: ['formularfelder', 'eingabegruppe', 'dropdown', 'optionsfelder', 'schalter', 'schieberegler'] },
@@ -52,6 +61,8 @@ export const MENUE: MenueGruppe[] = [
     {
         id: 'daten',
         titel: 'Daten anzeigen',
+        symbol: Table2,
+        text: 'Wie Listen, Kennzahlen und Verläufe dargestellt werden.',
         kurz: 'Daten',
         unter: [
             { titel: 'Tabellen', seiten: ['tabelle', 'tabellen'] },
@@ -60,12 +71,15 @@ export const MENUE: MenueGruppe[] = [
             { titel: 'Verlauf und Gliederung', seiten: ['zeitleiste', 'history-list', 'akkordeon', 'scrollbereich'] },
         ],
     },
-    { id: 'rueckmeldung', titel: 'Rückmeldung', kurz: 'Meldungen', seiten: ['tooltip', 'popover', 'vorschaukarte', 'hinweisbox', 'banner', 'meldungen', 'dialog', 'ladezustaende', 'wartungsseite'] },
+    { id: 'rueckmeldung', titel: 'Rückmeldung', symbol: MessageSquareWarning, text: 'Wie ein Modul antwortet: Meldungen, Rückfragen, Laden und Hinweise.', kurz: 'Meldungen', seiten: ['tooltip', 'popover', 'vorschaukarte', 'hinweisbox', 'banner', 'meldungen', 'dialog', 'ladezustaende', 'wartungsseite'] },
     {
         id: 'fach',
         titel: 'Fachbausteine',
+        symbol: Blocks,
+        text: 'Fertige Bausteine für ein Fachgebiet: Personen und Rechte, Planung, KI, Verwaltung und Ablage.',
         kurz: 'Fach',
         unter: [
+            { titel: 'Personen & Rechte', seiten: ['rechteuebersicht', 'rollenvergabe', 'zugehoerigkeiten', 'einladungen', 'listenvergleich', 'rollenzuordnung', 'antraege', 'ueberpruefung'] },
             { titel: 'Planner', seiten: ['kalender', 'termine', 'zeitstrahl', 'stundenplan'] },
             { titel: 'KI', seiten: ['ki-unterhaltung', 'ki-nachvollziehbarkeit', 'ki-datenschutz'] },
             { titel: 'Verwaltung', seiten: ['recht', 'pruefergebnis', 'freigabeweg', 'aufgabeneingang', 'soll-ist', 'funktionendiagramm'] },
@@ -76,10 +90,12 @@ export const MENUE: MenueGruppe[] = [
     {
         id: 'seitenmuster',
         titel: 'Seitenmuster',
+        symbol: LayoutTemplate,
+        text: 'Ganze Seiten als Vorlage, aus den Bausteinen zusammengesetzt.',
         kurz: 'Muster',
         seiten: ['muster-liste', 'muster-detail', 'muster-liste-detail', 'muster-formular', 'muster-assistent', 'muster-einstellungen', 'muster-suchtreffer', 'muster-import-export', 'muster-entwickler'],
     },
-    { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', kurz: 'Werkzeuge', seiten: ['entwicklermodus', 'geraetevorschau', 'gui-tester', 'aenderungen', 'schriftgewichte'] },
+    { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', symbol: Wrench, text: 'Hilfen zum Prüfen, Freigeben und Entwickeln, nicht Teil eines Moduls.', kurz: 'Werkzeuge', seiten: ['freigaben', 'entwicklermodus', 'geraetevorschau', 'gui-tester', 'aenderungen', 'schriftgewichte'] },
 ];
 
 const NACH_ID = new Map(ENTRIES.map((e) => [e.id, e]));
