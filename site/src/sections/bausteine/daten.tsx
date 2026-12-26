@@ -4,6 +4,7 @@ import { Accordion } from '../../../../src/components/accordion';
 import { Avatar, AvatarGroup, Badge, CountBadge, ValueBadge } from '../../../../src/components/badge';
 import { Button, IconButton } from '../../../../src/components/button';
 import { Card, CardContent, CardFooter, CardHeader, EmptyState, Metric, PageHeader } from '../../../../src/components/card';
+import { ModuleSymbol } from '../../../../src/components/module-symbol';
 import { BarChart, DonutChart, LineChart } from '../../../../src/components/charts';
 import { CodeBlock } from '../../../../src/components/code-block';
 import { SearchField } from '../../../../src/components/input-group';
@@ -455,6 +456,13 @@ export function EintragSeite() {
                             <Item variant="muted" media={<FileSymbol />} title={<>Entwurf Elternbrief <Badge variant="secondary">Entwurf</Badge></>} description="Gedämpfte Variante für Nebeninformation" />
                         </ul>
                     </Example>
+                    <Example label="Aufgaben mit Status">
+                        <ItemList label="Offene Aufgaben">
+                            <Item media={<Avatar name="Anna Muster" size="lg" colored />} title="Zuteilung der Klasse 1a prüfen" description="Zwei Plätze sind noch frei" status={<Badge variant="warning">offen</Badge>} href="#" />
+                            <Item media={<Avatar name="Ben Beispiel" size="lg" colored />} title="Übertritt bestätigen" description="Wartet auf die Schulleitung" status={<Badge variant="info">in Arbeit</Badge>} href="#" />
+                            <Item media={<FileSymbol />} title="Klassenliste an das Sekretariat" description="PDF, 120 KB" status={<Badge variant="success">erledigt</Badge>} />
+                        </ItemList>
+                    </Example>
                 </div>
             }
             code={`
@@ -462,9 +470,10 @@ import { Item, ItemList, Avatar } from '@eduksx/ui';
 
 <ItemList label="Personen">
   <Item variant="plain" media={<Avatar name="Anna Muster" />} title="Anna Muster" description="Lehrperson" meta="80 %" actions={…} href="/personen/1" />
+  <Item title="Zuteilung prüfen" status={<Badge variant="warning">offen</Badge>} href="/aufgaben/7" />
 </ItemList>
 `}
-            pruefen={['Ganzer Eintrag klickbar, Aktionen bleiben eigene Ziele', 'Beschreibung einzeilig gekürzt; Zusatzangabe erst ab Tablet', 'Aktionsknöpfe mit Namen («Aktionen für Anna»)']}
+            pruefen={['Ganzer Eintrag klickbar, Aktionen bleiben eigene Ziele', 'Beschreibung einzeilig gekürzt; Zusatzangabe erst ab Tablet, Status auch auf dem Handy', 'Trennlinien zwischen den Einträgen, Avatar rund', 'Aktionsknöpfe mit Namen («Aktionen für Anna»)']}
         />
     );
 }
@@ -501,6 +510,11 @@ export function KartenSeite() {
                         <Metric label="Klassen" value="12" tone="blue" href="#/karten" />
                         <Metric label="Bestätigt" value="32" tone="teal" />
                     </Example>
+                    <Example label="Kennzahlen mit grossem Symbol" className="grid gap-3 sm:grid-cols-3">
+                        <Metric label="Lernende" value="1’248" tone="violet" symbol={<ModuleSymbol name="registry" size={48} />} href="#/karten" />
+                        <Metric label="Begriffe" value="412" symbol={<ModuleSymbol name="glossary" size={48} />} change={12} changeUnit="" changeText="seit Vormonat" />
+                        <Metric label="Offene Tickets" value="7" icon={<FileSymbol />} />
+                    </Example>
                     <Example label="Leerer Zustand">
                         <EmptyState icon={<SearchSymbol />} title="Noch keine Geräte" description="Hier erscheinen die Geräte, sobald sie erfasst oder importiert sind." action={<Button>Gerät erfassen</Button>} />
                     </Example>
@@ -514,6 +528,7 @@ import { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptySta
 <Card><CardHeader title="Offene Tickets" /><CardContent>…</CardContent></Card>
 <Metric label="Lizenzen" value="412" change={12} changeText="seit Vormonat" />
 <Metric label="Zuteilung offen" value="4" tone="orange" href="/zuteilung?status=offen" />
+<Metric label="Lernende" value="1’248" symbol={<ModuleSymbol name="registry" size={48} />} />
 <EmptyState title="Noch keine Geräte" description="…" action={…} />
 `}
             pruefen={['Ein H1 je Seite im Seitenkopf, Aktion auf dem Handy unter dem Titel', 'Veränderung mit Vorzeichen und Text, nicht nur Farbe', 'Kennzahl mit Ziel: die ganze Fläche ist der Link, Fokus sichtbar', 'Leerer Zustand sagt warum und bietet den nächsten Schritt']}
@@ -569,6 +584,11 @@ export function BadgesSeite() {
                         <Avatar name="Dario Keller" size="lg" src={PROFILBILD} />
                         <AvatarGroup names={['Anna Muster', 'Ben Beispiel', 'Chiara Rossi', 'Dario Keller', 'Elif Yilmaz', 'Fabienne Müller']} />
                     </Example>
+                    <Example label="Avatar farbig" className="flex flex-wrap items-center gap-3">
+                        {['Anna Muster', 'Ben Beispiel', 'Chiara Rossi', 'Dario Keller', 'Elif Yilmaz', 'Fabienne Müller'].map((n) => (
+                            <Avatar key={n} name={n} size="lg" colored />
+                        ))}
+                    </Example>
                 </div>
             }
             code={`
@@ -580,8 +600,9 @@ import { Badge, ValueBadge, CountBadge, Avatar, AvatarGroup } from '@eduksx/ui';
 <ValueBadge color={farben[wert]}>{wert}</ValueBadge>   {/* Farbe aus den Einstellungen des Moduls */}
 <CountBadge count={3} label="ungelesen" />
 <Avatar name="Anna Muster" src={person.bild} />
+<Avatar name="Anna Muster" colored />                  {/* Farbe je Name, ohne Bedeutung */}
 `}
-            pruefen={['CI-Farben und Status in Farbe hell, dunkel und mit erhöhtem Kontrast lesbar', 'Kennzeichen mit Erklärung: Darüberfahren, Tab oder Antippen zeigt sie, Esc schliesst', 'Status immer mit Text, Farbe nur zusätzlich', 'Farbe der Auswahlwerte aus den Einstellungen, nie fest im Code', 'Zähler ab 100 als «99+», Bildschirmleser hört die Zahl mit Bezeichnung', 'Avatar: Initialen statt Fotos von Schülerinnen und Schülern']}
+            pruefen={['CI-Farben und Status in Farbe hell, dunkel und mit erhöhtem Kontrast lesbar', 'Kennzeichen mit Erklärung: Darüberfahren, Tab oder Antippen zeigt sie, Esc schliesst', 'Status immer mit Text, Farbe nur zusätzlich', 'Farbe der Auswahlwerte aus den Einstellungen, nie fest im Code', 'Zähler ab 100 als «99+», Bildschirmleser hört die Zahl mit Bezeichnung', 'Avatar farbig: dieselbe Person hat überall dieselbe Farbe', 'Avatar: Initialen statt Fotos von Schülerinnen und Schülern']}
         />
     );
 }
@@ -683,6 +704,18 @@ export function DiagrammeSeite() {
                     <Example label="Anteile als Ring">
                         <DonutChart title="Geräte nach Zustand" data={[{ label: 'in Betrieb', value: 498 }, { label: 'in Reparatur', value: 21 }, { label: 'ausgemustert', value: 35 }]} />
                     </Example>
+                    <Example label="Ring mit Anteil in der Mitte">
+                        <DonutChart title="Stand der Zuteilung" centerIndex={0} data={[{ label: 'bestätigt', value: 32, href: '#/diagramme' }, { label: 'offen', value: 4, href: '#/diagramme' }]} />
+                    </Example>
+                    <Example label="Säulen mit Plätzen">
+                        <BarChart title="Belegung der Klassen" orientation="vertical" capacity valueLabel="belegt" secondaryLabel="Plätze" data={[{ label: '1a', value: 18, secondary: 20, href: '#/diagramme' }, { label: '1b', value: 20, secondary: 20, href: '#/diagramme' }, { label: '2a', value: 22, secondary: 20, href: '#/diagramme' }, { label: '2b', value: 12, secondary: 20, href: '#/diagramme' }]} />
+                    </Example>
+                    <Example label="Säulen nach Gruppen">
+                        <BarChart title="Lernende je Klasse" orientation="vertical" valueLabel="Lernende" groups={['1. Klassen', '2. Klassen']} data={[{ label: '1a', value: 18, group: 0 }, { label: '1b', value: 20, group: 0 }, { label: '2a', value: 22, group: 1 }, { label: '2b', value: 12, group: 1 }]} />
+                    </Example>
+                    <Example label="Zu viele Säulen werden Balken">
+                        <BarChart title="Lernende je Schulhaus" orientation="vertical" valueLabel="Lernende" data={[{ label: 'Schulhaus Nord', value: 212 }, { label: 'Schulhaus Süd', value: 184 }, { label: 'Schulhaus am Bach', value: 96 }, { label: 'Schulhaus Zentrum', value: 240 }, { label: 'Tagesschule', value: 58 }, { label: 'Kindergarten', value: 74 }]} />
+                    </Example>
                 </div>
             }
             code={`
@@ -692,8 +725,11 @@ import { BarChart, LineChart, DonutChart } from '@eduksx/ui';
 <LineChart title="Tickets je Monat" labels={monate} series={[{ label: 'neu', values }]} />   // null = kein Wert
 <BarChart title="Aufwand" labelPosition="top" data={…} />                  // lange Bezeichnungen
 <DonutChart title="Geräte nach Zustand" data={…} />
+<DonutChart title="Zuteilung" centerIndex={0} data={[{ label: 'bestätigt', value: 32, href: '/zuteilung?status=ok' }, …]} />
+<BarChart title="Belegung" orientation="vertical" capacity valueLabel="belegt" secondaryLabel="Plätze" data={[{ label: '1a', value: 18, secondary: 20 }]} />
+<BarChart title="Lernende" groups={['1. Klassen', '2. Klassen']} data={[{ label: '1a', value: 18, group: 0 }]} />
 `}
-            pruefen={['Jedes Diagramm hat einen Titel und «Als Tabelle»', 'Werte als Zahl sichtbar, nicht nur Farbe', 'Farben chart-1…5 in hell, dunkel und Kontrast unterscheidbar', 'Achse beginnt bei 0', 'Gleiche Werte ergeben gleich lange Balken, fehlende Werte stehen als «–» in der Tabelle']}
+            pruefen={['Jedes Diagramm hat einen Titel und «Als Tabelle»', 'Werte als Zahl sichtbar, nicht nur Farbe', 'Farben chart-1…5 in hell, dunkel und Kontrast unterscheidbar', 'Achse beginnt bei 0', 'Säulen, die nicht in die Breite passen, werden Balken', 'Überbelegung steht als Text («2 zu viel»), nicht nur als Farbe', 'Links liegen auf der Bezeichnung und sind mit Tab erreichbar', 'Gleiche Werte ergeben gleich lange Balken, fehlende Werte stehen als «–» in der Tabelle']}
         />
     );
 }

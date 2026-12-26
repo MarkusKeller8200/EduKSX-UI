@@ -82,8 +82,19 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   (`groups`) vom Modul, meldet die sichtbaren Zeilen (`onVisibleRowsChange`), blendet Suche, Filterzeile und Spaltenwahl aus
   (`searchable`, `filterable`, `columnPicker`) und bricht Text in der Zelle um (`wrap`). `EDX-UI:tabellen`
 
+- **Menü oben (#416, KONZEPT-BAUSTEINE §2.17b):** `NavMenu` kennt Symbole (`icons`), den aktiven Punkt als Fläche
+  (`variant="flaeche"`) und «Mehr» für alles, was nicht in eine Zeile passt (`overflow="more"`). Regel: höchstens sechs Hauptpunkte
+  und eine Unterebene, sonst Seitenleiste. `EDX-UI:menue`
+- **Diagramme (#415, §2.42):** `BarChart` mit Säulen (`orientation="vertical"`), Obergrenze (`capacity`) und Gruppen (`groups`);
+  `DonutChart` mit einem Anteil in der Mitte (`centerIndex`); beide mit Links (`href`). `EDX-UI:diagramme`
+- **Status im Eintrag (#414, §2.37):** `Item` zeigt `status` auf jedem Gerät. `EDX-UI:eintrag`
+- **Grosses Symbol in der Kennzahl (#414, §2.38):** `Metric` kennt `symbol`. `EDX-UI:karten`
+- **Avatar farbig (#414, §2.39):** `colored` gibt jeder Person eine feste Farbe. `EDX-UI:badges`
+
 ### Geändert
 
+- **Kennzahl und Diagrammtitel (#414, #415):** Der Wert der `Metric` ist grösser (30 statt 24 px), Diagrammtitel sehen aus wie
+  Kartentitel. `EDX-UI:karten` `EDX-UI:diagramme`
 - **Mehrfachauswahl im Feld (#388):** `MultiSelect` übernimmt Pflicht, Fehler, Hinweis und «gesperrt» vom `Field`. **Übernahme
   nötig:** Der Knopf hat neu die Rolle `combobox`; Tests, die ihn als `button` suchen, anpassen. `EDX-UI:mehrfachauswahl`
 - **Campus (#387):** weichere Schatten für Menüs und Dialoge, Seitenverlauf mit mehr Farbe, hell und dunkel. `EDX-UI:stil`
@@ -120,6 +131,10 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Behoben
 
+- **Eintrag (#413):** `ItemList` zeigt wieder Trennlinien, ein `Avatar` im `Item` hat kein Quadrat mehr dahinter. `EDX-UI:eintrag`
+- **Modul-Symbol in der Kennzahl (#413):** Ein `ModuleSymbol` als `icon` behält auch in der Fassung «Klar» seine Grösse. `EDX-UI:karten`
+- **Diagrammfarben an einem Bereich (#413):** Diagramme folgen `data-theme` auch, wenn es nur an einem Bereich steht. `EDX-UI:diagramme`
+- **Menü oben bei «Kontrast erhöht» (#416):** Der aktive Punkt ist wieder markiert. `EDX-UI:menue`
 - **Tabelle in Firefox (#398):** Kopieren und Einfügen von Zellen mit Ctrl+C und Ctrl+V geht auch in Firefox. `EDX-UI:tabellen`
 - **Kopierfeld:** `CopyField` meldet «Kopiert» nur noch, wenn es geklappt hat; sonst ist der Text markiert und der Hinweis nennt die
   Tasten. `EDX-UI:eingabegruppe`

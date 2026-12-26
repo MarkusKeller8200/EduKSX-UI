@@ -5,6 +5,18 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Registry-Cockpit des externen Designers (#413–#416)
+
+- Auftrag vom 26.12.2026 (Kachel «Alle 14 wie empfohlen»): 14 Vorschläge aus der Beurteilung der Studie Registry-Cockpit umsetzen,
+  Fehler zuerst. Bestehende Aufrufe gelten unverändert; das Original im Designlabor bleibt, wie es ist.
+  PR #417. Referenzbilder neu; mitbetroffen sind die Seitenmuster mit Listen (Trennlinien) und die Kopfzeile bei «Kontrast erhöht».
+- #413 Fehler: Trennlinien und runder Avatar im Eintrag, Modul-Symbol in der Kennzahl, Diagrammfarben an einem Bereich. Status: Im Test.
+- #414 Status im Eintrag, grosses Symbol und grösserer Wert in der Kennzahl, Avatar farbig. Status: Im Test.
+- #415 Diagramme: Säulen, Obergrenze, Gruppen, Anteil in der Mitte, Links. Status: Im Test.
+- #416 Menü oben mit Symbolen, Fläche und «Mehr»; Regel höchstens sechs Hauptpunkte (KONZEPT-BAUSTEINE §2.17b). Status: Im Test.
+- DS31 in EduKSX-Architektur um diese Regel ergänzen (EduKSX-Architektur#462, `triage`). Status: Offen.
+- Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox (#398, #399). Status: Offen.
+
 ## Nachtrag 26.12.2026 – Lokaler Docker ohne Datenbank (#406)
 
 - Auftrag vom 26.12.2026: Der lokale Docker zeigt Freigaben, Wünsche und Bemerkungen bei jeder Aktualisierung aus

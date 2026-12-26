@@ -177,6 +177,8 @@
   "Dock": "wert",
   "DockAction": "typ",
   "DonutChart": "wert",
+  "DonutChartProps": "typ",
+  "DonutDatum": "typ",
   "DropdownMenu": "wert",
   "DropdownMenuProps": "typ",
   "EDUKSX_ICON_BUNDLES": "wert",

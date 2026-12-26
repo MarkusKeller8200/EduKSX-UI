@@ -719,6 +719,7 @@ export const en: UiCatalog = {
         'Mandant (Tenant-ID)': 'Tenant (tenant ID)',
         'Markiert': 'Marked',
         'März': 'March',
+        'Mehr · {0}': 'More · {0}',
         'Mehrere Bedeutungen': 'Several meanings',
         'mehrere möglich': 'several possible',
         'Meilenstein am {0}': 'Milestone on {0}',

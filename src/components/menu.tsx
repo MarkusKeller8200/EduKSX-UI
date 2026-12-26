@@ -346,10 +346,36 @@ export function Breadcrumbs({ items, onMenu, label = tr('Pfad'), className }: Br
     );
 }
 
-export type NavMenuProps = { groups: NavGroup[]; current?: string; label?: string; className?: string };
+export type NavMenuProps = {
+    groups: NavGroup[];
+    current?: string;
+    label?: string;
+    /** Aktiver Punkt: `linie` (Vorgabe) unterstrichen, `flaeche` als Fläche in der Hauptfarbe (#416) */
+    variant?: 'linie' | 'flaeche';
+    /** Symbole der Hauptmenüs (`NavGroup.icon`) vor der Bezeichnung zeigen */
+    icons?: boolean;
+    /** Was nicht in eine Zeile passt: `wrap` (Vorgabe) bricht um, `more` stellt es unter «Mehr» */
+    overflow?: 'wrap' | 'more';
+    className?: string;
+};
 
-/** Navigationsmenü oben: Links und aufklappbare Gruppen (Disclosure). Esc oder Klick daneben schliesst. */
-export function NavMenu({ groups, current, label = tr('Navigation'), className }: NavMenuProps) {
+/** Schlüssel der Gruppe «Mehr»; kommt in den Daten eines Moduls nicht vor */
+const MEHR = ' mehr';
+
+/** Wie viele Einträge in eine Zeile passen. Passen nicht alle, bleibt Platz für «Mehr». */
+export function navMenuFit(widths: number[], more: number, available: number, gap = 4): number {
+    const summe = (n: number) => widths.slice(0, n).reduce((s, b) => s + b, 0) + Math.max(0, n - 1) * gap;
+    if (summe(widths.length) <= available) return widths.length;
+    let n = widths.length - 1;
+    while (n > 0 && summe(n) + gap + more > available) n -= 1;
+    return n;
+}
+
+/**
+ * Navigationsmenü oben: Links und aufklappbare Gruppen (Disclosure). Esc oder Klick daneben schliesst. Für höchstens sechs
+ * Hauptpunkte und eine Unterebene, sonst die Seitenleiste (KONZEPT-BAUSTEINE 2.17b).
+ */
+export function NavMenu({ groups, current, label = tr('Navigation'), variant = 'linie', icons = false, overflow = 'wrap', className }: NavMenuProps) {
     useUiLanguage();
     const [auf, setAuf] = useState<string | null>(null);
     const rahmen = useRef<HTMLElement>(null);
@@ -362,13 +388,85 @@ export function NavMenu({ groups, current, label = tr('Navigation'), className }
         const zuViel = el.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
         if (zuViel > 0) el.style.left = `${-zuViel}px`;
     }, [auf]);
+
+    /* «Mehr»: eine unsichtbare Zeile mit allen Einträgen misst, wie viele Platz haben (#416). */
+    const mass = useRef<HTMLDivElement>(null);
+    const [platz, setPlatz] = useState(groups.length);
+    useLayoutEffect(() => {
+        const el = mass.current;
+        const nav = rahmen.current;
+        if (overflow !== 'more' || !el || !nav) return;
+        const messen = () => {
+            const breiten = [...el.children].map((k) => (k as HTMLElement).getBoundingClientRect().width);
+            const mehr = breiten.pop() ?? 0;
+            setPlatz(navMenuFit(breiten, mehr, nav.clientWidth));
+        };
+        messen();
+        if (typeof ResizeObserver === 'undefined') return;
+        const ro = new ResizeObserver(messen);
+        ro.observe(nav);
+        for (const k of el.children) ro.observe(k); // Schrift geladen, Sprache oder Dichte gewechselt
+        return () => ro.disconnect();
+    }, [overflow, groups, icons]);
+
+    const sichtbar = overflow === 'more' ? groups.slice(0, platz) : groups;
+    const rest = overflow === 'more' ? groups.slice(platz) : [];
+    const istAktiv = (g: NavGroup) => g.id === current || Boolean(g.items?.some((i) => i.id === current));
+    const knopf = (aktiv: boolean) =>
+        cn(
+            'inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-4',
+            overflow === 'more' && 'whitespace-nowrap',
+            aktiv && variant === 'flaeche' ? 'bg-primary text-primary-foreground' : 'hover:bg-accent hover:text-accent-foreground',
+            aktiv && variant === 'linie' && 'text-foreground shadow-[inset_0_-2px_0_var(--primary-mark)] [:root[data-kontrast=an]_&]:border-b-3 [:root[data-kontrast=an]_&]:border-b-foreground',
+        );
+    const text = (g: NavGroup) => (
+        <>
+            {icons && g.icon && (
+                <span aria-hidden="true" className="contents">
+                    {g.icon}
+                </span>
+            )}
+            {g.label}
+        </>
+    );
+    const link = (it: { id: string; href?: string; icon?: ReactNode; label: string }) => (
+        <a
+            href={it.href}
+            aria-current={it.id === current ? 'page' : undefined}
+            onClick={() => setAuf(null)}
+            className="flex items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:font-semibold [&_svg]:size-4"
+        >
+            {it.icon && (
+                <span aria-hidden="true" className="contents">
+                    {it.icon}
+                </span>
+            )}
+            {it.label}
+        </a>
+    );
+    const flaeche = 'absolute top-full left-0 z-(--layer-dropdown) mt-1 grid min-w-56 gap-0.5 rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg';
+    const aufklappen = (id: string, aktiv: boolean, inhalt: ReactNode, eintraege: ReactNode, className?: string) => (
+        <>
+            <button type="button" data-gruppe={id} aria-expanded={auf === id} onClick={() => setAuf(auf === id ? null : id)} className={knopf(aktiv)}>
+                {inhalt}
+                <ChevronDownSymbol className={cn('transition-transform', auf === id && 'rotate-180')} />
+            </button>
+            {auf === id && (
+                <ul ref={liste} className={cn(flaeche, className)}>
+                    {eintraege}
+                </ul>
+            )}
+        </>
+    );
+    const mehrText = tr('Mehr · {0}', rest.length || groups.length);
     return (
         <nav
             data-edx="menue"
             ref={rahmen}
             aria-label={label}
             data-slot="nav-menu"
-            className={className}
+            data-variant={variant}
+            className={cn(overflow === 'more' && 'relative w-full min-w-0', className)}
             onKeyDown={(e) => {
                 if (e.key === 'Escape' && auf) {
                     e.preventDefault();
@@ -377,47 +475,65 @@ export function NavMenu({ groups, current, label = tr('Navigation'), className }
                 }
             }}
         >
-            <ul className="flex flex-wrap items-center gap-1">
-                {groups.map((g) => {
-                    const aktiv = g.id === current || g.items?.some((i) => i.id === current);
-                    const knopf = cn(
-                        'inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4',
-                        aktiv && 'text-foreground shadow-[inset_0_-2px_0_var(--primary-mark)]',
-                    );
-                    return (
-                        <li key={g.id} className="relative">
-                            {g.items?.length ? (
-                                <>
-                                    <button type="button" data-gruppe={g.id} aria-expanded={auf === g.id} onClick={() => setAuf(auf === g.id ? null : g.id)} className={knopf}>
-                                        {g.label}
-                                        <ChevronDownSymbol className={cn('transition-transform', auf === g.id && 'rotate-180')} />
-                                    </button>
-                                    {auf === g.id && (
-                                        <ul ref={liste} className="absolute top-full left-0 z-(--layer-dropdown) mt-1 grid min-w-56 gap-0.5 rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
-                                            {g.items.map((it) => (
-                                                <li key={it.id}>
-                                                    <a
-                                                        href={it.href}
-                                                        aria-current={it.id === current ? 'page' : undefined}
-                                                        onClick={() => setAuf(null)}
-                                                        className="flex items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:font-semibold [&_svg]:size-4"
-                                                    >
-                                                        {it.icon && <span aria-hidden="true" className="contents">{it.icon}</span>}
-                                                        {it.label}
-                                                    </a>
-                                                </li>
-                                            ))}
-                                        </ul>
+            {overflow === 'more' && (
+                <div aria-hidden="true" className="pointer-events-none invisible absolute inset-x-0 top-0 h-0 overflow-hidden">
+                    <div ref={mass} data-edx="menue" data-slot="nav-menu-measure" className="flex w-max gap-1">
+                        {groups.map((g) => (
+                            <span key={g.id} className={knopf(false)}>
+                                {text(g)}
+                                {Boolean(g.items?.length) && <ChevronDownSymbol />}
+                            </span>
+                        ))}
+                        <span className={knopf(false)}>
+                            {tr('Mehr · {0}', groups.length)}
+                            <ChevronDownSymbol />
+                        </span>
+                    </div>
+                </div>
+            )}
+            <ul className={cn('flex items-center gap-1', overflow === 'wrap' && 'flex-wrap')}>
+                {sichtbar.map((g) => (
+                    <li key={g.id} className="relative">
+                        {g.items?.length ? (
+                            aufklappen(
+                                g.id,
+                                istAktiv(g),
+                                text(g),
+                                g.items.map((it) => <li key={it.id}>{link(it)}</li>),
+                            )
+                        ) : (
+                            <a href={g.href} aria-current={g.id === current ? 'page' : undefined} className={knopf(istAktiv(g))}>
+                                {text(g)}
+                            </a>
+                        )}
+                    </li>
+                ))}
+                {rest.length > 0 && (
+                    <li className="relative">
+                        {aufklappen(
+                            MEHR,
+                            rest.some(istAktiv),
+                            mehrText,
+                            rest.map((g) => (
+                                <li key={g.id}>
+                                    {g.items?.length ? (
+                                        <>
+                                            <span className="block px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground">{g.label}</span>
+                                            <ul aria-label={g.label}>
+                                                {g.items.map((it) => (
+                                                    <li key={it.id}>{link(it)}</li>
+                                                ))}
+                                            </ul>
+                                        </>
+                                    ) : (
+                                        link({ ...g, icon: icons ? g.icon : undefined })
                                     )}
-                                </>
-                            ) : (
-                                <a href={g.href} aria-current={g.id === current ? 'page' : undefined} className={knopf}>
-                                    {g.label}
-                                </a>
-                            )}
-                        </li>
-                    );
-                })}
+                                </li>
+                            )),
+                            'max-h-[calc(100dvh-8rem)] overflow-y-auto',
+                        )}
+                    </li>
+                )}
             </ul>
         </nav>
     );

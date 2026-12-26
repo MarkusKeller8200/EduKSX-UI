@@ -23,7 +23,6 @@ const OHNE_KENNUNG: Record<string, string> = {
     IconButton: 'ist ein Button mit Tooltip und trägt deren Kennungen',
     GlossaryProvider: 'zeichnet selbst nichts',
     TermText: 'zeichnet Text mit TermTrigger, der die Kennung trägt',
-    BarChart: 'liegt in ChartFrame, der die Kennung trägt',
     LineChart: 'liegt in ChartFrame, der die Kennung trägt',
     Term: 'zeichnet TermTrigger, der die Kennung trägt',
     DeveloperMode: 'Anzeige selbst, wird nie gemessen',

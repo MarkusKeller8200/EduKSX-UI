@@ -1,7 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { Breadcrumbs, Button, clampSize, Collapsible, ContextMenu, DropdownMenu, MoreMenu, NavMenu, orderMenuItems, pageRange, Pagination, Sheet, SideNav, SplitView, Stepper, stepState, Tabs, Toggle, ToggleGroup, type MenuItem } from '../src';
+import { navMenuFit } from '../src/components/menu';
+import { expectAccessible } from './a11y';
 
 const items = (fn = vi.fn()): MenuItem[] => [
     { id: 'loeschen', label: 'Löschen', destructive: true, onSelect: () => fn('loeschen') },
@@ -221,6 +223,40 @@ describe('Befunde aus der Abnahme, Gruppe 2', () => {
             lage.mockReturnValue({ right: 300 } as DOMRect);
             await user.click(knopf);
             expect(liste().style.left).toBe('');
+        } finally {
+            breite.mockRestore();
+            lage.mockRestore();
+        }
+    });
+
+    it('Menü oben: wie viele Einträge neben «Mehr» passen (#416)', () => {
+        expect(navMenuFit([100, 100, 100], 80, 308)).toBe(3);
+        expect(navMenuFit([100, 100, 100], 80, 307)).toBe(2);
+        expect(navMenuFit([100, 100, 100], 80, 200)).toBe(1);
+        expect(navMenuFit([100, 100, 100], 80, 60)).toBe(0);
+    });
+
+    it('Menü oben: «Mehr» zeigt den Rest mit Untereinträgen und schliesst mit Esc (#416)', async () => {
+        const user = userEvent.setup();
+        const breite = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(250);
+        const lage = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ width: 100, right: 100 } as DOMRect);
+        const gruppen = [
+            { id: 'a', label: 'Start', href: '#a' },
+            { id: 'b', label: 'Klassen', href: '#b' },
+            { id: 'c', label: 'Verwaltung', items: [{ id: 'k', label: 'Konten', href: '#k' }] },
+        ];
+        try {
+            const { container } = render(<NavMenu groups={gruppen} current="k" variant="flaeche" overflow="more" />);
+            const mehr = screen.getByRole('button', { name: 'Mehr · 2' });
+            expect(mehr).toHaveClass('bg-primary');
+            expect(screen.queryByRole('link', { name: 'Klassen' })).toBeNull();
+            await user.click(mehr);
+            expect(screen.getByRole('link', { name: 'Klassen' })).toBeInTheDocument();
+            expect(within(screen.getByRole('list', { name: 'Verwaltung' })).getByRole('link', { name: 'Konten' })).toHaveAttribute('aria-current', 'page');
+            await expectAccessible(container);
+            await user.keyboard('{Escape}');
+            expect(mehr).toHaveAttribute('aria-expanded', 'false');
+            expect(mehr).toHaveFocus();
         } finally {
             breite.mockRestore();
             lage.mockRestore();

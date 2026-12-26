@@ -95,7 +95,8 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
   das von selbst aus `currentModule` bzw. `product`; kein eigenes `icon` übergeben. Ohne eigenes Icon im Set steht das
   Icon «EduKSX». Unter 360 px Breite entfällt es in der Kopfzeile mit Handy-Menü und steht oben im Menü.
   Module ohne Seitenleiste (#275): `sticky`, auf dem Handy eine Zeile mit Menü links (`mobileMenu`) und Symbolen rechts
-  (`mobileActions`); das Menü des Bereichs steht in der zweiten Zeile (`secondRow`).
+  (`mobileActions`); das Menü des Bereichs steht in der zweiten Zeile (`secondRow`),
+  höchstens sechs Hauptpunkte mit einer Unterebene, sonst Seitenleiste (KONZEPT-BAUSTEINE 2.17b, #416).
 - **Seitenbreite (verbindlich, DS15, #70):** drei Stufen (#365, «Mobil» entfällt) – Darstellungsoptimiert
   1152 px (Vorgabe), Breit 1536 px, Voll. Ausrichtung nach KONZEPT-TOKENS 4.3a (`viewWidthClass`, `viewAlignClass`).
   Höchststufe je **Seitenart** (#215): Info-Seiten bis Breit, Arbeitsseiten (Eingaben, Formulare, Detailseiten,
