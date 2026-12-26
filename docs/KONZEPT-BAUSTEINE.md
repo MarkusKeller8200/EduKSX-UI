@@ -1401,6 +1401,12 @@ import { ErrorPage, errorPageKind } from '@eduksx/ui/experimental';
 | #206 | Sitemap aus den Menüdaten (2.72) | Meilenstein 0.14.0 |
 | #262 | Rechteübersicht der Person (2.73) | Im Test |
 | #264 | Rollen im Modul vergeben (2.74), Ergänzung der Rechteübersicht (2.73) | Im Test |
+| #386–#388 | UI-Review: Fehler, Campus und Kennzahl, Treffer vom Server und Feldzustände (2.30, 2.31, 2.38, 2.41, 2.57) | Im Test |
+| #390 | Aktive Filter, Leiste für die Auswahl, Export-Menü (2.82–2.84) | Im Test |
+| #391 | Datensatz-Reiter und geschützter Wert (2.85, 2.86) | Im Test |
+| #392 | Zuordnen mit Plätzen, Sperren und Bestätigung (2.34) | Im Test |
+| #393 | A–Z-Leiste (2.87) | Im Test |
+| #395 | Fehlerseiten (2.88) | Im Test |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 
