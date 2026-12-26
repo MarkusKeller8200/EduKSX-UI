@@ -62,7 +62,7 @@ function Preview({id,dark,fit,reset,visible}) {
     </div>
 }
 function Lab() {
-    const [view,setView]=useState(innerWidth>=1100?'pair':'campus')
+    const [view,setView]=useState(innerWidth>=1100?'all':'campus')
     const [partner,setPartner]=useState('original')
     const [dark,setDark]=useState(false)
     const [fit,setFit]=useState(true)

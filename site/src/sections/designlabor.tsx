@@ -9,6 +9,7 @@ const variants = [
 ] as const;
 const studies = [
     [home, 'EduKSX entdecken', 'glossary', 'Vier Stationen eines Schultags mit drehbaren Glaskacheln und Modulübersicht.'],
+    [lab + 'prototypes/cockpit/Registry-Cockpit.html', 'Registry-Cockpit', 'registry', 'Original, Klassisch und Campus einzeln, zu zweit oder im Trio vergleichen.'],
     [gallery, 'Icons vergleichen', 'registry', 'Originale und Entwürfe nebeneinander ansehen und als SVG oder PNG speichern.'],
     [lab + 'prototypes/glossary/index.html', 'Glossary', 'codex', 'Begriffe suchen und zwischen Campus Classic und den Originalen wechseln.'],
     [lab + 'prototypes/landingpage/index.html', 'Erste Landingpage', 'intranet', 'Den frühen Entwurf des Schultags mit den ursprünglichen Icons ansehen.'],

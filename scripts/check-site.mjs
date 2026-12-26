@@ -37,6 +37,10 @@ for (const page of ['', 'prototypes/eduksx', 'prototypes/glossary', 'prototypes/
         if (!existsSync(join(path, '..', ref))) errors.push(page + ' → ' + ref + ' fehlt');
     }
 }
+const cockpit = readFileSync(join(out, 'designlabor/chatgpt/prototypes/cockpit/Registry-Cockpit.html'), 'utf8');
+for (const marker of ['id="reference"', 'id="data"', 'id="bundle"', 'Klassisch', 'Campus', 'Trio']) {
+    if (!cockpit.includes(marker)) errors.push('Registry-Cockpit unvollständig: ' + marker);
+}
 const gallery = readFileSync(join(out, 'designlabor/chatgpt/gallery/index.html'), 'utf8');
 const sets = JSON.parse(gallery.split('const sets=')[1].split('\nconst labels=')[0]);
 if (Object.keys(sets).length !== 30) errors.push('Campus V4: 30 Motive erwartet');
