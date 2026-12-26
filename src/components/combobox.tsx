@@ -177,7 +177,7 @@ export function Combobox({ options = [], selected, onSearch, minChars = 2, value
             />
             <ChevronDownSymbol className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
             {offen && zustand !== 'bereit' && (
-                <div ref={hinweis} data-slot="combobox-status" className={cn(LISTE, 'px-2 py-3 text-center text-muted-foreground')}>
+                <div ref={hinweis} data-edx="auswahl-suche" data-slot="combobox-status" className={cn(LISTE, 'px-2 py-3 text-center text-muted-foreground')}>
                     <ul id={listId} role="listbox" aria-busy={zustand === 'laedt' || undefined} />
                     <SuchHinweis zustand={zustand} minChars={minChars} onRetry={server.nochmals} />
                 </div>

@@ -377,6 +377,13 @@ import { Slider } from '@eduksx/ui';
     );
 }
 
+const WAHLFAECHER = [
+    { id: 'offen', title: 'Nicht zugeteilt' },
+    { id: 'kochen', title: 'Kochen', capacity: 2 },
+    { id: 'theater', title: 'Theater', capacity: 3 },
+    { id: 'robotik', title: 'Robotik', locked: 'Anmeldung geschlossen' },
+];
+
 export function DragDropSeite() {
     const [liste, setListe] = useState<SortableItem[]>(['Begrüssung', 'Rückblick', 'Planung Frühling', 'Verschiedenes'].map((t, i) => ({ id: `t${i}`, label: t })));
     const [karten, setKarten] = useState<BoardItem[]>([
@@ -389,6 +396,13 @@ export function DragDropSeite() {
         { id: 't1', column: 'neu', label: 'Beamer Zimmer 12' },
         { id: 't2', column: 'arbeit', label: 'Laptop-Akku' },
         { id: 't3', column: 'erledigt', label: 'Drucker Lehrerzimmer' },
+    ]);
+    const [wahl, setWahl] = useState<BoardItem[]>([
+        { id: 'w1', column: 'offen', label: 'Anna Muster' },
+        { id: 'w2', column: 'offen', label: 'Ben Beispiel' },
+        { id: 'w3', column: 'kochen', label: 'Chiara Rossi' },
+        { id: 'w4', column: 'kochen', label: 'Dario Keller', locked: 'Fest zugeteilt' },
+        { id: 'w5', column: 'theater', label: 'Elin Graf' },
     ]);
     return (
         <BausteinSeite
@@ -421,6 +435,21 @@ export function DragDropSeite() {
                             onMove={(id, col) => setTickets((k) => k.map((x) => (x.id === id ? { ...x, column: col } : x)))}
                         />
                     </Example>
+                    <Example label="Plätze, gesperrte Ziele und Bestätigung">
+                        <AssignBoard
+                            label="Wahlfächer"
+                            columns={WAHLFAECHER}
+                            items={wahl}
+                            onMove={async (id, col) => {
+                                await new Promise((r) => window.setTimeout(r, 800));
+                                if (col === 'theater') return { error: 'Theater ist inzwischen voll belegt.' };
+                                setWahl((k) => k.map((x) => (x.id === id ? { ...x, column: col } : x)));
+                            }}
+                        />
+                    </Example>
+                    <Example label="Nur ansehen">
+                        <AssignBoard label="Wahlfächer, nur ansehen" columns={WAHLFAECHER} items={wahl} onMove={() => undefined} readOnly />
+                    </Example>
                 </div>
             }
             code={`
@@ -428,10 +457,21 @@ import { SortableList, AssignBoard } from '@eduksx/ui';
 
 <SortableList label="Traktanden" items={liste} onReorder={setListe} />
 <AssignBoard label="Einteilung" columns={gruppen} items={karten} onMove={(id, spalte) => …} />
+
+// Plätze, gesperrte Ziele und Bestätigung durch den Server
+<AssignBoard
+  label="Wahlfächer"
+  columns={[{ id: 'kochen', title: 'Kochen', capacity: 12 }, { id: 'robotik', title: 'Robotik', locked: 'Anmeldung geschlossen' }]}
+  items={karten}
+  onMove={async (id, spalte) => { const r = await api.zuteilen(id, spalte); if (!r.ok) return { error: r.grund }; neuLaden(); }}
+  readOnly={!darfZuteilen}
+/>
 `}
             pruefen={[
                 'Alles geht auch ohne Ziehen: Griff + Leertaste/Pfeile/Leertaste, Esc bricht ab; Knöpfe «Nach oben/unten»',
                 'Zuordnen und Kanban: Karte ziehen oder «Nach …» wählen',
+                'Volle und gesperrte Spalten nehmen nichts an, der Grund steht dabei',
+                'Lehnt der Server ab, bleibt die Karte am alten Ort und der Grund erscheint',
                 'Jede Änderung wird angesagt',
                 'Dateien: Datei hochladen; Tabellen-Spalten: Spaltenmenü',
             ]}

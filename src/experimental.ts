@@ -129,3 +129,25 @@ export { RecoveryCodes, TwoFactorSetup } from './components/two-factor';
 export type { RecoveryCodesProps, TwoFactorResult, TwoFactorSetupProps } from './components/two-factor';
 export { QrCode } from './components/qr-code';
 export type { QrCodeProps } from './components/qr-code';
+
+// Arbeiten mit Listen und Datensätzen (UI-Review 26.12.2026, #390, #391, #393, KONZEPT-BAUSTEINE 2.82–2.87)
+export { FilterChips } from './components/filter-chips';
+export type { ActiveFilter, FilterChipsProps } from './components/filter-chips';
+export { SelectionBar } from './components/selection-bar';
+export type { SelectionBarProps } from './components/selection-bar';
+export { ExportMenu } from './components/export-menu';
+export type { ExportFormat, ExportMenuProps } from './components/export-menu';
+export { RecordSections, RecordTabs } from './components/record-tabs';
+export type { RecordSection, RecordTabsProps } from './components/record-tabs';
+export { closeOtherRecordTabs, closeRecordTab, emptyRecordTabs, MAX_RECORD_TABS, openRecordTab, pinRecordTab } from './lib/record-tabs';
+export type { RecordTab, RecordTabsState } from './lib/record-tabs';
+export { ProtectedValue } from './components/protected-value';
+export type { ProtectedValueProps } from './components/protected-value';
+export { ALPHABET, AlphabetBar, letterOf } from './components/alphabet-bar';
+export type { AlphabetBarProps } from './components/alphabet-bar';
+
+// Fehlerseiten, auch als fertige HTML-Dateien (#395, KONZEPT-BAUSTEINE 2.88)
+export { ErrorPage } from './components/error-page';
+export type { ErrorPageProps } from './components/error-page';
+export { ERROR_PAGES, errorPageKind } from './lib/error-pages';
+export type { ErrorPageKind } from './lib/error-pages';
