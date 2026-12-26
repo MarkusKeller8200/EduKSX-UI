@@ -29,6 +29,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Einheitlicher Einstieg für lokales Docker (#367):** `docker/lokal.sh` baut und startet den Container `eduksx-ui` über
   Compose, `--nur-bauen` baut nur das Abbild. `docker-lokal.ps1` und `aktualisieren.ps1` rufen ihn auf. Prototypen und
   Berichte bleiben erhalten. `EDX-UI:allgemein`
+- **Lokal ohne Datenbank (#406, KONZEPT-BAUSTEINE §6.6):** Freigaben, Wünsche und Bemerkungen kommen im lokalen Docker und
+  mit `start.ps1` aus `site/src/stand.json`, nur zum Ansehen. Freigegeben wird auf dem DEV-Server; `-MitDatenbank` nur zum
+  Entwickeln. `EDX-UI:allgemein`
 - **Seitenmuster «Versionen» (#380, KONZEPT-OBERFLAECHE §3.17):** installierte Version mit Stufe und Build, Fehler melden, Idee
   vorschlagen und die Neuerungen je Version. `EDX-UI:muster-versionen`
 - **Benutzermenü (#379, KONZEPT-BAUSTEINE §2.17a):** `SideNavUser` zeigt mit `image` das Profilbild und beginnt das Menü mit

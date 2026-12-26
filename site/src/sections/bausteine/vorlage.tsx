@@ -68,7 +68,7 @@ function useSchritt() {
     return { daten, los, laeuft, rueckmeldung };
 }
 
-const NUR_ANSEHEN = 'Nur zum Ansehen (freigegebener Stand aus dem Repo). Ändern lokal mit «.\\start.ps1» oder auf dem DEV-Server.';
+const NUR_ANSEHEN = 'Nur zum Ansehen (Stand aus dem Repo). Freigaben und Wünsche auf dem DEV-Server erfassen; sie erscheinen hier nach dem Merge und dem nächsten Update.';
 
 /** Schritte der offenen Version bzw. neue Version anlegen (KONZEPT-BAUSTEINE 6.3). */
 function VersionSchritte({ id }: { id: string }) {

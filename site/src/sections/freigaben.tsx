@@ -147,7 +147,7 @@ export function FreigabenSeite() {
     };
     return (
         <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">{daten.schreiben ? 'Stand aus dem Speicher des Servers.' : 'Freigegebener Stand aus dem Repo.'}</p>
+            <p className="text-sm text-muted-foreground">{daten.schreiben ? 'Stand aus dem Speicher des Servers.' : 'Stand aus dem Repo, nur zum Ansehen. Freigegeben wird auf dem DEV-Server; neue Freigaben erscheinen hier nach dem Merge und dem nächsten Update.'}</p>
             {daten.schreiben && (
                 <div className="flex flex-wrap items-center gap-3">
                     <Button variant="outline" loading={laeuft} disabled={!daten.github} onClick={senden}>

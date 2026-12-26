@@ -157,6 +157,18 @@ export function verwendungLaden(datei) {
 }
 
 /**
+ * Nur Lesen (#406): Auf dem eigenen Rechner gilt immer der Stand aus stand.json, ohne Datenbank; freigegeben wird auf
+ * dem DEV-Server. Eingeschaltet mit `GUI_PROTOTYP_NUR_LESEN=ja` (docker/compose.lokal.yaml, start.ps1, start.sh).
+ */
+export const nurLesen = (env = process.env) => env.GUI_PROTOTYP_NUR_LESEN === 'ja';
+
+/** Stand aus stand.json ohne Datenbank, nur zum Ansehen. */
+export function standLesen(startDatei) {
+    const stand = Object.fromEntries(Object.entries(JSON.parse(readFileSync(startDatei, 'utf8'))).filter(([key]) => SCHLUESSEL.test(key)));
+    return { alle: () => structuredClone(stand) };
+}
+
+/**
  * SQLite-Speicher (node:sqlite, ab Node 22.13 ohne Schalter). Ein Datensatz je Baustein als JSON.
  * Wirft beim Öffnen einen verständlichen Fehler, wenn Node zu alt ist.
  */

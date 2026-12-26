@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 26.12.2026 (0.17.0 in Arbeit): Lokaler Docker ohne Datenbank, Freigaben aus dem Repo nur zum Ansehen (#406).
+> Status: Im Test.
+>
 > Stand 26.12.2026 (0.17.0 in Arbeit): Bausteine auf Deutsch, Englisch und Züritüütsch (#400), Tabelle von aussen steuerbar (#359),
 > Kopieren und Einfügen in der Tabelle auch in Firefox (#398). Status: Im Test.
 >

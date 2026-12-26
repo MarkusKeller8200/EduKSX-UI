@@ -10,8 +10,9 @@
     .\docker-lokal.ps1 -OhneBrowser
 
   Der Checkout liegt in einer eigenen Kopie (%LOCALAPPDATA%\eduksx-ui-docker); der Arbeitsordner bleibt unberührt,
-  nicht gepushte Änderungen sind darum nicht dabei (dafür .\start.ps1). Prototypen und Berichte bleiben im Volume
-  «eduksx-ui-daten» erhalten. Nur auf diesem Rechner erreichbar (127.0.0.1), nie auf PROD oder TEST.
+  nicht gepushte Änderungen sind darum nicht dabei (dafür .\start.ps1). Freigaben, Wünsche und Bemerkungen kommen aus
+  dem geholten Stand (site/src/stand.json), nur zum Ansehen und ohne Datenbank; freigegeben wird auf dem DEV-Server (#406).
+  Berichte des GUI-Testers bleiben im Volume «eduksx-ui-daten» erhalten. Nur auf diesem Rechner erreichbar (127.0.0.1), nie auf PROD oder TEST.
   Bauen und starten übernimmt docker/lokal.sh aus dem geholten Stand (#367), in der Git Bash (kommt mit Git für Windows).
 #>
 param(

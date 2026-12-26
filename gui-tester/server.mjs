@@ -9,7 +9,8 @@
  * Seiten:  /            gebaute Testseite (dist-site) mit Hauptmenü; der GUI-Tester ist dort die Seite #/gui-tester (#97)
  *          /testseite/  dieselbe Testseite als Prüfziel, damit die Regeln an den Bausteinen live geprüft werden können
  *          /api/…       Katalog, Prüfung, Berichte, Stand für das Hauptmenü
- *          /api/prototypen  GUI-Prototypen (#132): Versionen, Status, Wünsche, Überarbeitung in SQLite
+ *          /api/prototypen  GUI-Prototypen (#132): Versionen, Status, Wünsche, Überarbeitung in SQLite; auf dem eigenen
+ *                           Rechner nur zum Ansehen aus stand.json, ohne Datenbank (#406)
  */
 import { createServer } from 'node:http';
 import { execFileSync } from 'node:child_process';
@@ -23,7 +24,7 @@ import { coreWeiterleiten, coreZiel } from './lib/core-proxy.mjs';
 import { bindAdresse, browserAngaben, eigenerRechner, umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
 import { githubEinstellungen, standNachGithub } from './lib/github-abgleich.mjs';
 import { anmeldungEinstellungen, cookieLesen, cookieSetzen, passwortAendern, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from './lib/anmeldung.mjs';
-import { ablageOeffnen, mehrereFreigeben, schluesselPruefen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
+import { ablageOeffnen, mehrereFreigeben, nurLesen, schluesselPruefen, standLesen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HIER, '..');
@@ -58,11 +59,12 @@ const RECHNER = eigenerRechner(umgebung);
 const STAND_DATEI = join(REPO, 'site', 'src', 'stand.json');
 const VERWENDUNG_DATEI = join(REPO, 'site', 'src', 'verwendung.json');
 const PERSON = (process.env.GUI_PROTOTYP_PERSON ?? 'Markus Keller').trim() || 'Markus Keller';
-const GITHUB = githubEinstellungen();
+const NUR_LESEN = nurLesen();
+const GITHUB = NUR_LESEN ? null : githubEinstellungen();
 let ablage = null;
 let ablageFehler = null;
 try {
-    ablage = await ablageOeffnen(resolve(process.env.GUI_PROTOTYP_DB ?? join(HIER, 'daten', 'prototypen.sqlite')), STAND_DATEI);
+    ablage = NUR_LESEN ? standLesen(STAND_DATEI) : await ablageOeffnen(resolve(process.env.GUI_PROTOTYP_DB ?? join(HIER, 'daten', 'prototypen.sqlite')), STAND_DATEI);
 } catch (e) {
     ablageFehler = e.message;
     console.error(e.message);
@@ -215,7 +217,8 @@ async function freigabeNachGithub() {
 
 async function prototypen(req, res, pfad) {
     if (!ablage) return senden(res, 503, { fehler: ablageFehler ?? 'Speicher der GUI-Prototypen fehlt.' });
-    if (req.method === 'GET' && pfad === '/api/prototypen') return senden(res, 200, { schreiben: true, person: PERSON, github: Boolean(GITHUB), stand: ablage.alle(), verwendung: verwendungLaden(VERWENDUNG_DATEI) });
+    if (req.method === 'GET' && pfad === '/api/prototypen') return senden(res, 200, { schreiben: !NUR_LESEN, person: PERSON, github: Boolean(GITHUB), stand: ablage.alle(), verwendung: verwendungLaden(VERWENDUNG_DATEI) });
+    if (NUR_LESEN) return senden(res, 403, { fehler: 'Hier nur zum Ansehen. Freigaben, Wünsche und Bemerkungen auf dem DEV-Server erfassen.' });
     if (req.method === 'POST' && pfad === '/api/prototypen/github') {
         if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
         if (!GITHUB) return senden(res, 400, { fehler: 'Kein GitHub-Token auf diesem Server (GUI_PROTOTYP_GITHUB_TOKEN). Stand lokal bleibt erhalten.' });
