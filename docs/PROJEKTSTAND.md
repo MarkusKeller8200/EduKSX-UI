@@ -1,7 +1,7 @@
 # EduKSX-UI – Projektstand
 
-> Stand 26.12.2026 (0.17.0): Version 0.17.0 «Tabelle, Anmeldung und Sprachen» vorbereitet, alle Issues geschlossen. Prüfungen mit
-> echten Geräten (#368, #398, #399) sind in 0.18.0. Status: In Arbeit.
+> Stand 26.12.2026 (0.17.0): Version 0.17.0 «Tabelle, Anmeldung und Sprachen» veröffentlicht, auch auf npm. Status: Erledigt.
+> Prüfungen mit echten Geräten (#368, #398, #399) sind in 0.18.0. Status: Offen.
 >
 > Stand 26.12.2026 (0.17.0): Überarbeitung nur bei «Übernahme nötig», ein Punkt je Modul und Änderung, je Modul
 > gesammelt abhakbar (#420, KONZEPT-BAUSTEINE §6.4). Status: Erledigt.

@@ -10,9 +10,9 @@ nachführen.
 - Auftrag vom 26.12.2026: Release 0.17.0, restliche Issues in die nächste Version. Die Nummer bleibt (neue Funktionen, vor 1.0
   auch mit «Übernahme nötig» eine Minor-Version), der Meilenstein hiess vorher «Einladungen per Liste». Status: Erledigt.
 - #368, #398 und #399 (`triage`) sind im Meilenstein «0.18.0 – Prüfung mit echten Geräten». Status: Offen.
-- Version-PR gemergt nur nach Freigabe, danach legt `release.yml` Tag und Release an. Status: In Arbeit.
-- Paket auf npm freigeben («Staged Packages», Projektverantwortliche:r). Status: Offen.
-- Danach Übernahme in die Module, siehe «Übernahme nach dem Release 0.17.0» in den Abschnitten unten. Status: Offen.
+- Am 26.12.2026 veröffentlicht (PR #423, dazu die Freigaben vom DEV-Server, PR #411). Status: Erledigt.
+- Paket auf npm freigegeben, `latest` ist 0.17.0. Status: Erledigt.
+- Als Nächstes Übernahme in die Module, siehe «Übernahme nach dem Release 0.17.0» in den Abschnitten unten. Status: Offen.
 
 ## Nachtrag 26.12.2026 – Überarbeitung nur bei «Übernahme nötig» (#420)
 
@@ -20,7 +20,7 @@ nachführen.
   CHANGELOG-Eintrag mit «Übernahme nötig», je Modul und Änderung (KONZEPT-BAUSTEINE §6.4). Status: Erledigt.
 - Beim ersten Start entfernt der DEV-Server die 461 alten Punkte aus seiner Datenbank. Status: Erledigt.
 - Nach dem Merge den Workflow «Verwendet in» einmal starten: Er trägt die Paketversion von Registry in
-  `site/src/modul-stand.json` ein und aktualisiert Glossary. Status: Offen.
+  `site/src/modul-stand.json` ein und aktualisiert Glossary. Gelaufen, PR #422 gemergt. Status: Erledigt.
 
 ## Nachtrag 26.12.2026 – Registry-Cockpit des externen Designers (#413–#416)
 
