@@ -1529,7 +1529,7 @@ ist kein Entwicklungsauftrag.
 - Ohne Server (GitHub Pages) zeigt die App den Stand aus `stand.json`, ohne Knöpfe.
 - Auf dem eigenen Rechner (lokaler Docker, `start.ps1`, `start.sh`, #406) gibt es keine Datenbank: Die App zeigt den Stand
   aus `stand.json`, ohne Knöpfe. Freigegeben wird auf dem DEV-Server. Zum Entwickeln der Freigabe-Funktion:
-  `start.ps1 -MitDatenbank` (`gui-tester/daten/`). Status: Im Test.
+  `start.ps1 -MitDatenbank` (`gui-tester/daten/`). Status: Erledigt.
 - GitHub kann die Datenbank auf dem DEV-Server nicht lesen: Der Server schickt den Stand. Bei einer Freigabe (und
   per Knopf «Stand nach GitHub») schreibt er `stand.json` auf den Branch `gui-prototypen/stand` und öffnet einen PR
   (oder ergänzt den offenen, #133). Der Merge ist der Nachweis.
