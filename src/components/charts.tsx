@@ -10,10 +10,13 @@ import { tr, useUiLanguage } from '../lib/i18n';
  *   Diagramm selbst ist für Bildschirmleser ausgeblendet bzw. verweist auf die Tabelle.
  * - Werte als Zahl daneben (Balken) bzw. in der Legende (Ring); nie nur Farbe. Höchstens fünf Reihen/Teile.
  * - Zahlen im Schweizer Format (Apostroph), Einheit nach der Zahl. Achse beginnt bei 0.
+ * - Farben direkt aus den Tokens (`--chart-1` …), nicht über `--color-*`: nur so folgen sie einem Theme, das an einem
+ *   Bereich steht (#413).
+ * - Links (`href` je Teil) liegen auf der Beschriftung; der Klick auf die Fläche kommt nur dazu.
  * - Kleine Verläufe im Cockpit bleiben `TrendLine`, Fortschritt `ProgressRing`.
  */
 
-export const CHART_COLORS = ['var(--color-chart-1)', 'var(--color-chart-2)', 'var(--color-chart-3)', 'var(--color-chart-4)', 'var(--color-chart-5)'] as const;
+export const CHART_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'] as const;
 
 export function formatNumber(n: number, unit = ''): string {
     return `${n.toLocaleString('de-CH')}${unit ? ` ${unit}` : ''}`;
@@ -35,13 +38,33 @@ export function sharePercents(values: number[]): number[] {
     return floor;
 }
 
+/** Wirkliche Breite eines Bereichs in px; 600, bis gemessen ist. */
+function useBreite<T extends HTMLElement>() {
+    const rahmen = useRef<T>(null);
+    const [breite, setBreite] = useState(600);
+    // Mit «Als Tabelle» verschwindet der Bereich: nach jedem Rendern prüfen, ob ein neuer da ist
+    const [el, setEl] = useState<T | null>(null);
+    useEffect(() => setEl(rahmen.current));
+    useEffect(() => {
+        if (!el || typeof ResizeObserver === 'undefined') return;
+        const ro = new ResizeObserver(([e]) => e && e.contentRect.width > 0 && setBreite(Math.round(e.contentRect.width)));
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, [el]);
+    return [rahmen, breite] as const;
+}
+
+/** Titel wie in `CardHeader`, in der Titelschrift des Stils */
+const TITEL = 'font-title text-base leading-tight font-semibold text-foreground';
+const LINK = 'rounded-sm underline decoration-muted-foreground underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+
 function ChartFrame({ title, table, children, className }: { title: ReactNode; table: ReactNode; children: ReactNode; className?: string }) {
     useUiLanguage();
     const [asTable, setAsTable] = useState(false);
     return (
         <figure data-edx="diagramme" data-slot="chart" className={cn('grid gap-3', className)}>
-            <figcaption className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-foreground">{title}</span>
+            <figcaption className="flex min-h-8 items-center justify-between gap-2">
+                <span className={TITEL}>{title}</span>
                 <Button variant="ghost" size="sm" aria-pressed={asTable} onClick={() => setAsTable((t) => !t)}>
                     {tr('Als Tabelle')}
                 </Button>
@@ -88,12 +111,12 @@ function DataTable({ head, rows }: { head: string[]; rows: (string | number)[][]
     );
 }
 
-function Legend({ items }: { items: { label: string; color: string; line?: boolean }[] }) {
+function Legend({ items }: { items: { label: string; color: string; line?: boolean; rand?: boolean }[] }) {
     return (
         <div className="flex flex-wrap gap-4 text-xs text-muted-foreground" aria-hidden="true">
             {items.map((it) => (
                 <span key={it.label} className="flex items-center gap-1.5">
-                    <span className={cn('rounded-sm', it.line ? 'h-0.5 w-4' : 'size-2.5')} style={{ backgroundColor: it.color }} />
+                    <span className={cn('rounded-sm', it.line ? 'h-0.5 w-4' : 'size-2.5', it.rand && 'border border-border')} style={{ backgroundColor: it.color }} />
                     {it.label}
                 </span>
             ))}
@@ -101,7 +124,15 @@ function Legend({ items }: { items: { label: string; color: string; line?: boole
     );
 }
 
-export type BarDatum = { label: string; value: number; secondary?: number };
+export type BarDatum = {
+    label: string;
+    value: number;
+    secondary?: number;
+    /** Ziel, z. B. die gefilterte Liste; die Bezeichnung ist dann ein Link */
+    href?: string;
+    /** Position in `groups`: bestimmt die Farbe */
+    group?: number;
+};
 
 export type BarChartProps = {
     title: string;
@@ -111,43 +142,102 @@ export type BarChartProps = {
     secondaryLabel?: string;
     /** Bezeichnung links neben dem Balken (Vorgabe, bricht um) oder darüber, z. B. bei langen Bezeichnungen */
     labelPosition?: 'left' | 'top';
+    /** `vertical`: Säulen für wenige, kurze Bezeichnungen. Passen sie nicht in die Breite, erscheinen waagrechte Balken. */
+    orientation?: 'horizontal' | 'vertical';
+    /** `secondary` ist eine Obergrenze (z. B. Plätze): ruhige Fläche dahinter, «{n} zu viel» bei mehr */
+    capacity?: boolean;
+    /** Namen der Gruppen (höchstens fünf) für `group`; sie stehen in der Legende */
+    groups?: string[];
     className?: string;
 };
 
-export function BarChart({ title, data, unit = '', valueLabel = tr('Wert'), secondaryLabel, labelPosition = 'left', className }: BarChartProps) {
+const ZWEITWERT = 'color-mix(in srgb, var(--chart-1) 35%, transparent)';
+
+export function BarChart({ title, data, unit = '', valueLabel = tr('Wert'), secondaryLabel, labelPosition = 'left', orientation = 'horizontal', capacity = false, groups, className }: BarChartProps) {
     useUiLanguage();
+    const [rahmen, breite] = useBreite<HTMLDivElement>();
     const oben = labelPosition === 'top';
     const max = Math.max(1, ...data.map((d) => Math.max(d.value, d.secondary ?? 0)));
     const pair = secondaryLabel !== undefined;
-    const head = pair ? ['', secondaryLabel!, valueLabel] : ['', valueLabel];
-    const rows = data.map((d) => (pair ? [d.label, formatNumber(d.secondary ?? 0, unit), formatNumber(d.value, unit)] : [d.label, formatNumber(d.value, unit)]));
+    const gruppe = (d: BarDatum) => (groups && d.group !== undefined ? groups[d.group] : undefined);
+    const farbe = (d: BarDatum) => CHART_COLORS[(groups ? (d.group ?? 0) : 0) % 5]!;
+    const zuViel = (d: BarDatum) => (capacity && d.secondary !== undefined ? Math.max(0, d.value - d.secondary) : 0);
+    const anteil = (n: number) => `${(Math.max(0, n) / max) * 100}%`;
+    const wert = (d: BarDatum) => (pair ? `${formatNumber(d.value)} / ${formatNumber(d.secondary ?? 0, unit)}` : formatNumber(d.value, unit));
+    const head = ['', ...(groups ? [tr('Gruppe')] : []), ...(pair ? [secondaryLabel!] : []), valueLabel];
+    const rows = data.map((d) => [d.label, ...(groups ? [gruppe(d) ?? '–'] : []), ...(pair ? [formatNumber(d.secondary ?? 0, unit)] : []), formatNumber(d.value, unit)]);
+    // Säulen nur, wenn die breiteste Angabe neben die nächste passt
+    const platz = Math.max(20, ...data.map((d) => Math.max(textBreite(d.label), textBreite(wert(d))) * (14 / SCHRIFT))) + 6;
+    const saeulen = orientation === 'vertical' && breite >= data.length * platz;
+    // Mit Links ist die Liste auch für Bildschirmleser da, sonst genügt die Tabelle
+    const verlinkt = data.some((d) => d.href);
+    const liste = verlinkt ? { 'aria-label': title } : { 'aria-hidden': true as const };
+    const name = (d: BarDatum) =>
+        d.href ? (
+            <a href={d.href} className={LINK}>
+                {d.label}
+                <span className="sr-only">
+                    {`, ${[gruppe(d), `${valueLabel} ${formatNumber(d.value, unit)}`, pair && `${secondaryLabel} ${formatNumber(d.secondary ?? 0, unit)}`].filter(Boolean).join(', ')}`}
+                </span>
+            </a>
+        ) : (
+            d.label
+        );
+    const ueber = (d: BarDatum) => zuViel(d) > 0 && <span className="text-xs font-medium text-destructive-foreground">{tr('{0} zu viel', formatNumber(zuViel(d), unit))}</span>;
     return (
         <ChartFrame title={title} table={<DataTable head={head} rows={rows} />} className={className}>
-            {pair && (
+            {(pair || groups) && (
                 <Legend
                     items={[
-                        { label: secondaryLabel!, color: 'color-mix(in srgb, var(--color-chart-1) 35%, transparent)' },
-                        { label: valueLabel, color: CHART_COLORS[0] },
+                        ...(pair ? [{ label: secondaryLabel!, color: capacity ? 'var(--muted)' : ZWEITWERT, rand: capacity }] : []),
+                        ...(groups ? groups.map((label, i) => ({ label, color: CHART_COLORS[i % 5]! })) : [{ label: valueLabel, color: CHART_COLORS[0] }]),
                     ]}
                 />
             )}
-            {/* Ein Raster für alle Zeilen (Subgrid), damit gleiche Werte gleich lange Balken ergeben */}
-            <ul className={cn('grid gap-x-2 gap-y-2', oben ? 'grid-cols-[minmax(0,1fr)_auto]' : 'grid-cols-[fit-content(8rem)_minmax(0,1fr)_auto]')} aria-hidden="true">
-                {data.map((d) => (
-                    <li key={d.label} className={cn('grid grid-cols-subgrid items-center gap-y-1 text-sm', oben ? 'col-span-2' : 'col-span-3')}>
-                        <span className={cn('min-w-0 break-words hyphens-auto text-muted-foreground', oben && 'col-span-2')}>{d.label}</span>
-                        <span className="relative h-4 rounded bg-muted">
-                            {d.secondary !== undefined && (
-                                <span className="absolute inset-y-0 left-0 rounded" style={{ width: `${(d.secondary / max) * 100}%`, backgroundColor: 'color-mix(in srgb, var(--color-chart-1) 35%, transparent)' }} />
-                            )}
-                            <span className={cn('absolute left-0 rounded', d.secondary !== undefined ? 'inset-y-1' : 'inset-y-0')} style={{ width: `${(d.value / max) * 100}%`, backgroundColor: CHART_COLORS[0] }} />
-                        </span>
-                        <span className="min-w-12 text-right tabular-nums text-foreground">
-                            {pair ? `${formatNumber(d.value)} / ${formatNumber(d.secondary ?? 0, unit)}` : formatNumber(d.value, unit)}
-                        </span>
-                    </li>
-                ))}
-            </ul>
+            <div ref={rahmen} className="min-w-0">
+                {saeulen ? (
+                    <ul data-edx="diagramme" data-slot="chart-columns" className="flex gap-1" {...liste}>
+                        {data.map((d) => (
+                            <li key={d.label} className="relative grid min-w-0 flex-1 content-start justify-items-center gap-1 text-center text-sm">
+                                <span className="relative mt-6 block h-28 w-full max-w-11" aria-hidden="true">
+                                    {d.secondary !== undefined && (
+                                        <span className={cn('absolute inset-x-0 bottom-0 rounded', capacity && 'border border-border bg-muted')} style={{ height: anteil(d.secondary), ...(!capacity && { backgroundColor: ZWEITWERT }) }} />
+                                    )}
+                                    <span className={cn('absolute bottom-0 rounded', d.secondary !== undefined && !capacity ? 'inset-x-1.5' : 'inset-x-0')} style={{ height: anteil(d.value), backgroundColor: farbe(d) }} />
+                                    {zuViel(d) > 0 && <span data-edx="diagramme" data-slot="chart-limit" className="absolute -inset-x-1 border-t-2 border-dashed border-foreground" style={{ bottom: anteil(d.secondary!) }} />}
+                                    <span className="absolute left-1/2 -translate-x-1/2 font-semibold whitespace-nowrap tabular-nums text-foreground" style={{ bottom: anteil(Math.max(d.value, d.secondary ?? 0)) }}>
+                                        {wert(d)}
+                                    </span>
+                                    {d.href && <a href={d.href} tabIndex={-1} className="absolute inset-0" />}
+                                </span>
+                                <span className="text-muted-foreground">{name(d)}</span>
+                                {ueber(d)}
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    /* Ein Raster für alle Zeilen (Subgrid), damit gleiche Werte gleich lange Balken ergeben */
+                    <ul className={cn('grid gap-x-2 gap-y-2', oben ? 'grid-cols-[minmax(0,1fr)_auto]' : 'grid-cols-[fit-content(8rem)_minmax(0,1fr)_auto]')} {...liste}>
+                        {data.map((d) => (
+                            <li key={d.label} className={cn('grid grid-cols-subgrid items-center gap-y-1 text-sm', oben ? 'col-span-2' : 'col-span-3')}>
+                                <span className={cn('min-w-0 break-words hyphens-auto text-muted-foreground', oben && 'col-span-2')}>{name(d)}</span>
+                                <span className={cn('relative h-4 rounded', !capacity && 'bg-muted')} aria-hidden="true">
+                                    {d.secondary !== undefined && (
+                                        <span className={cn('absolute inset-y-0 left-0 rounded', capacity && 'border border-border bg-muted')} style={{ width: anteil(d.secondary), ...(!capacity && { backgroundColor: ZWEITWERT }) }} />
+                                    )}
+                                    <span className={cn('absolute left-0 rounded', d.secondary !== undefined && !capacity ? 'inset-y-1' : 'inset-y-0')} style={{ width: anteil(d.value), backgroundColor: farbe(d) }} />
+                                    {zuViel(d) > 0 && <span data-edx="diagramme" data-slot="chart-limit" className="absolute -inset-y-1 border-l-2 border-dashed border-foreground" style={{ left: anteil(d.secondary!) }} />}
+                                    {d.href && <a href={d.href} tabIndex={-1} className="absolute inset-0" />}
+                                </span>
+                                <span className="grid min-w-12 text-right tabular-nums text-foreground">
+                                    <span aria-hidden="true">{wert(d)}</span>
+                                    {ueber(d)}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </div>
         </ChartFrame>
     );
 }
@@ -173,15 +263,7 @@ export function lineSegments(values: (number | null | undefined)[]): number[][] 
 
 export function LineChart({ title, labels, series, unit = '', className }: { title: string; labels: string[]; series: LineSeries[]; unit?: string; className?: string }) {
     // Gezeichnet in der wirklichen Breite: die Schrift bleibt auf dem Handy gleich gross
-    const rahmen = useRef<HTMLDivElement>(null);
-    const [w, setW] = useState(600);
-    useEffect(() => {
-        const el = rahmen.current;
-        if (!el || typeof ResizeObserver === 'undefined') return;
-        const ro = new ResizeObserver(([e]) => e && e.contentRect.width > 0 && setW(Math.round(e.contentRect.width)));
-        ro.observe(el);
-        return () => ro.disconnect();
-    }, []);
+    const [rahmen, w] = useBreite<HTMLDivElement>();
     const max = Math.max(1, ...series.flatMap((s) => s.values.filter((v) => v !== null)));
     const h = 200;
     const pad = 28;
@@ -200,8 +282,8 @@ export function LineChart({ title, labels, series, unit = '', className }: { tit
             <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" aria-hidden="true">
                 {achse.map(({ f, text }) => (
                     <g key={f}>
-                        <line x1={links} x2={w - pad} y1={y(max * f)} y2={y(max * f)} stroke="var(--color-border)" strokeDasharray="3 3" />
-                        <text x={links - 6} y={y(max * f) + 4} textAnchor="end" fontSize={SCHRIFT} fill="var(--color-muted-foreground)">
+                        <line x1={links} x2={w - pad} y1={y(max * f)} y2={y(max * f)} stroke="var(--border)" strokeDasharray="3 3" />
+                        <text x={links - 6} y={y(max * f) + 4} textAnchor="end" fontSize={SCHRIFT} fill="var(--muted-foreground)">
                             {text}
                         </text>
                     </g>
@@ -217,7 +299,7 @@ export function LineChart({ title, labels, series, unit = '', className }: { tit
                 {labels.map(
                     (l, i) =>
                         i % schritt === 0 && (
-                            <text key={l} x={x(i)} y={h - 6} textAnchor="middle" fontSize={SCHRIFT} fill="var(--color-muted-foreground)">
+                            <text key={l} x={x(i)} y={h - 6} textAnchor="middle" fontSize={SCHRIFT} fill="var(--muted-foreground)">
                                 {l}
                             </text>
                         ),
@@ -228,27 +310,50 @@ export function LineChart({ title, labels, series, unit = '', className }: { tit
     );
 }
 
-export function DonutChart({ title, data, unit = '', className }: { title: string; data: { label: string; value: number }[]; unit?: string; className?: string }) {
+export type DonutDatum = { label: string; value: number; /** Ziel, z. B. die gefilterte Liste */ href?: string };
+
+export type DonutChartProps = {
+    title: string;
+    data: DonutDatum[];
+    unit?: string;
+    /** Teil, dessen Anteil mit Bezeichnung in der Mitte steht (Position in `data`); ohne Angabe das Total */
+    centerIndex?: number;
+    className?: string;
+};
+
+export function DonutChart({ title, data, unit = '', centerIndex, className }: DonutChartProps) {
     useUiLanguage();
     const total = data.reduce((s, d) => s + d.value, 0);
     const pcts = sharePercents(data.map((d) => d.value));
+    const mitte = centerIndex !== undefined && total > 0 ? data[centerIndex] : undefined;
     const r = 15.915;
     let offset = 25;
     return (
         <figure data-edx="diagramme" data-slot="chart" className={cn('grid gap-3', className)}>
-            <figcaption className="text-sm font-semibold text-foreground">{title}</figcaption>
+            <figcaption className={cn('flex min-h-8 items-center', TITEL)}>{title}</figcaption>
             <div className="flex flex-wrap items-center gap-6">
                 <svg viewBox="0 0 42 42" className="size-36 shrink-0" aria-hidden="true">
-                    <circle cx="21" cy="21" r={r} fill="none" stroke="var(--color-muted)" strokeWidth="6" />
+                    <circle cx="21" cy="21" r={r} fill="none" stroke="var(--muted)" strokeWidth="6" />
                     {data.map((d, i) => {
                         const pct = total > 0 ? (d.value / total) * 100 : 0;
                         const el = <circle key={d.label} cx="21" cy="21" r={r} fill="none" stroke={CHART_COLORS[i % 5]} strokeWidth="6" strokeDasharray={`${pct} ${100 - pct}`} strokeDashoffset={offset} />;
                         offset -= pct;
-                        return el;
+                        return d.href ? (
+                            <a key={d.label} href={d.href} tabIndex={-1}>
+                                {el}
+                            </a>
+                        ) : (
+                            el
+                        );
                     })}
-                    <text x="21" y="22.5" textAnchor="middle" fontSize="5" fontWeight="600" fill="var(--color-foreground)">
-                        {formatNumber(total)}
+                    <text x="21" y={mitte ? 21.5 : 22.5} textAnchor="middle" fontSize={mitte ? 6 : 5} fontWeight="600" fill="var(--foreground)">
+                        {mitte ? `${pcts[centerIndex!]} %` : formatNumber(total)}
                     </text>
+                    {mitte && (
+                        <text x="21" y="25.6" textAnchor="middle" fontSize="3.2" fill="var(--muted-foreground)">
+                            {mitte.label.length > 14 ? `${mitte.label.slice(0, 13)}…` : mitte.label}
+                        </text>
+                    )}
                 </svg>
                 {/* Legende = Tabelle (Wert und Anteil), daher kein Umschalter nötig */}
                 <table className="text-sm">
@@ -260,7 +365,13 @@ export function DonutChart({ title, data, unit = '', className }: { title: strin
                                     <span className="inline-block size-2.5 rounded-sm" style={{ backgroundColor: CHART_COLORS[i % 5] }} aria-hidden="true" />
                                 </td>
                                 <th scope="row" className="py-0.5 pr-4 text-left font-normal">
-                                    {d.label}
+                                    {d.href ? (
+                                        <a href={d.href} className={LINK}>
+                                            {d.label}
+                                        </a>
+                                    ) : (
+                                        d.label
+                                    )}
                                 </th>
                                 <td className="py-0.5 pr-3 text-right tabular-nums">{formatNumber(d.value, unit)}</td>
                                 <td className="py-0.5 text-right tabular-nums text-muted-foreground">{pcts[i]} %</td>

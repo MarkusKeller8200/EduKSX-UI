@@ -206,7 +206,7 @@ export type { AccordionItem, AccordionProps } from './components/accordion';
 export { Progress, MeterBar, percentOf } from './components/progress';
 export type { ProgressProps } from './components/progress';
 export { BarChart, LineChart, DonutChart, CHART_COLORS, formatNumber, sharePercents } from './components/charts';
-export type { BarChartProps, BarDatum, LineSeries } from './components/charts';
+export type { BarChartProps, BarDatum, DonutChartProps, DonutDatum, LineSeries } from './components/charts';
 export { Timeline, sortTimeline, formatTimelineDate } from './components/timeline';
 export type { TimelineEntry, TimelineTone } from './components/timeline';
 export { ScrollArea } from './components/scroll-area';

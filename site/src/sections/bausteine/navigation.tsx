@@ -49,6 +49,16 @@ const aktionen = (melden: (t: string) => void): MenuItem[] => [
     { id: 'archiv', label: 'Archivieren', disabled: true, onSelect: () => undefined },
 ];
 
+/** Menü oben: sechs Hauptpunkte sind die Obergrenze (KONZEPT-BAUSTEINE 2.17b). */
+const MENUE_OBEN: NavGroup[] = [
+    { id: 'o-start', label: 'Übersicht', icon: <Landmark />, href: '#/menue' },
+    { id: 'o-lernende', label: 'Lernende', icon: <Users />, items: [{ id: 'o-alle', label: 'Alle Lernenden', href: '#/menue' }, { id: 'o-neu', label: 'Neu erfassen', href: '#/menue' }] },
+    { id: 'o-klassen', label: 'Klassen', icon: <BookOpen />, href: '#/menue' },
+    { id: 'o-zuteilung', label: 'Zuteilung', icon: <ListChecks />, href: '#/menue' },
+    { id: 'o-kalender', label: 'Kalender', icon: <CalendarDays />, href: '#/menue' },
+    { id: 'o-einstellungen', label: 'Einstellungen', icon: <Settings />, items: [{ id: 'o-konten', label: 'Konten', href: '#/menue' }, { id: 'o-schule', label: 'Schule', href: '#/menue' }] },
+];
+
 const MENUE: NavGroup[] = [
     { id: 'start', label: 'Start', href: '#/menue', color: 'var(--chart-1)' },
     {
@@ -286,6 +296,14 @@ export function MenueSeite() {
                     <Example label="Navigationsmenü oben">
                         <NavMenu groups={MENUE} current="konten" />
                     </Example>
+                    <Example label="Menü oben mit Symbolen und Fläche">
+                        <NavMenu groups={MENUE_OBEN} current="o-klassen" label="Menü oben mit Fläche" variant="flaeche" icons overflow="more" />
+                    </Example>
+                    <Example label="Menü oben, Rest unter «Mehr»">
+                        <div className="max-w-96">
+                            <NavMenu groups={MENUE_OBEN} current="o-konten" label="Menü oben mit Mehr" overflow="more" />
+                        </div>
+                    </Example>
                     <Sheet open={menueOffen} onOpenChange={setMenueOffen} side="left" size="sm" title="Menü">
                         <SideNav groups={MENUE} current="begriffe-neu" iconOnly={false} label="Hauptmenü im Seitenpanel" className="bg-transparent p-0" />
                     </Sheet>
@@ -306,6 +324,9 @@ import { SidebarLayout, SideNav, SideNavHeader, SideNavVersion, SideNavLanguage,
 >
   {seite}
 </SidebarLayout>
+
+{/* Menü oben: höchstens sechs Hauptpunkte und eine Unterebene, sonst Seitenleiste */}
+<NavMenu groups={menue} current="klassen" variant="flaeche" icons overflow="more" />
 `}
             pruefen={[
                 'Varianten «Fläche» und «Balken»: Farben nur aus Tokens, Schrift in Textfarbe; im Kontrastmodus Fläche ohne Tönung mit Rahmen',
@@ -315,6 +336,7 @@ import { SidebarLayout, SideNav, SideNavHeader, SideNavVersion, SideNavLanguage,
                 'Ctrl/⌘ B klappt ein: ein Eintrag je Hauptmenü, Klick öffnet die Seiten daneben, Esc schliesst', 'Trennlinie: Ziehen, Pfeiltasten 16 px, Doppelklick = 256 px',
                 'Überlagernd und Handy: Seitenleiste im Seitenpanel von links; auf dem Handy Wischen öffnet und schliesst',
                 'Kopf und Fuss stehen fest, nur die Menüs scrollen; Person öffnet ihr Menü nach oben',
+                'Menü oben: höchstens sechs Hauptpunkte; was nicht passt, steht unter «Mehr», Esc und Klick daneben schliessen',
                 'Aktionsmenü: Pfeiltasten, Pos1/Ende, Anfangsbuchstabe, Enter, Esc; Gefährliches zuletzt',
             ]}
         />

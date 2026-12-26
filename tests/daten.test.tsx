@@ -16,6 +16,8 @@ import {
     formatTimelineDate,
     GlossaryProvider,
     initials,
+    Item,
+    ItemList,
     LineChart,
     matchesFilter,
     MeterBar,
@@ -40,6 +42,7 @@ import {
 } from '../src';
 import { contrastRatio, defaultColors } from '../src/contrast';
 import { lineSegments } from '../src/components/charts';
+import { ModuleSymbol } from '../src/components/module-symbol';
 import { expectAccessible } from './a11y';
 
 type P = DataRow & { name: string; rolle: string; pensum: number };
@@ -362,6 +365,87 @@ describe('Daten anzeigen aus dem INTRANET (#138)', () => {
             for (const mode of ['light', 'dark'] as const)
                 for (const s of schriften) expect(contrastRatio(defaultColors(mode)[s], defaultColors(mode)[flaeche]), `${s} auf ${flaeche} (${mode})`).toBeGreaterThanOrEqual(4.5);
         await expectAccessible(container);
+    });
+
+    it('Eintrag: Trennlinien, runder Avatar, Status auf jedem Gerät (#413, #414)', async () => {
+        const { container } = render(
+            <ItemList label="Aufgaben">
+                <Item title="Prüfen" media={<Avatar name="Anna Muster" colored />} meta="80 %" status={<Badge>offen</Badge>} />
+                <Item title="Bestätigen" />
+            </ItemList>,
+        );
+        expect(screen.getByRole('list', { name: 'Aufgaben' })).toHaveClass('[&>li+li]:border-t');
+        expect(container.querySelector('[data-slot="item-status"]')).not.toHaveClass('hidden');
+        expect(container.querySelector('[data-slot="avatar"]')!.parentElement).toHaveClass('has-data-[slot=avatar]:rounded-full');
+        await expectAccessible(container);
+    });
+
+    it('Avatar farbig: gleiche Farbe je Name, Vorgabe grau, Schrift lesbar (#414)', () => {
+        render(
+            <>
+                <Avatar name="Anna Muster" colored />
+                <Avatar name="Anna Muster" colored />
+                <Avatar name="Ben Beispiel" />
+            </>,
+        );
+        const [a, b] = screen.getAllByRole('img', { name: 'Anna Muster' });
+        expect(a!.className).toBe(b!.className);
+        expect(a!.className).toMatch(/bg-value-/);
+        expect(screen.getByRole('img', { name: 'Ben Beispiel' })).toHaveClass('bg-muted');
+        for (const mode of ['light', 'dark'] as const)
+            for (const f of ['ci-violet', 'ci-blue', 'teal', 'orange']) expect(contrastRatio(defaultColors(mode)[`value-${f}-foreground`], defaultColors(mode)[`value-${f}-soft`]), `${f} (${mode})`).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it('Kennzahl: grosses Symbol ist Schmuck, Modul-Symbol behält seine Grösse (#413, #414)', () => {
+        const { container } = render(<Metric label="Lernende" value="36" icon={<ModuleSymbol name="registry" size={48} />} symbol={<i>S</i>} />);
+        expect(container.querySelector('[data-slot="metric-symbol"]')).toHaveAttribute('aria-hidden', 'true');
+        const svg = container.querySelector('svg')!;
+        expect(svg.matches('svg:not([data-edx=stil])')).toBe(false);
+    });
+
+    it('Diagramme: Farben direkt aus den Tokens, damit ein Theme am Bereich gilt (#413)', () => {
+        const { container } = render(
+            <>
+                <BarChart title="A" data={[{ label: 'x', value: 1 }]} />
+                <LineChart title="B" labels={['1', '2']} series={[{ label: 's', values: [1, 2] }]} />
+                <DonutChart title="C" data={[{ label: 'x', value: 1 }]} />
+            </>,
+        );
+        expect(container.innerHTML).toContain('var(--chart-1)');
+        expect(container.innerHTML).not.toContain('var(--color-');
+    });
+
+    it('Säulen: Plätze, Überbelegung als Text, Links mit Werten (#415)', async () => {
+        const daten = [{ label: '1a', value: 18, secondary: 20, href: '#1a' }, { label: '2a', value: 22, secondary: 20, href: '#2a' }];
+        const { container } = render(<BarChart title="Belegung" orientation="vertical" capacity valueLabel="belegt" secondaryLabel="Plätze" data={daten} />);
+        expect(container.querySelector('[data-slot="chart-columns"]')).toBeInTheDocument();
+        expect(screen.getByText('2 zu viel')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '2a, belegt 22, Plätze 20' })).toHaveAttribute('href', '#2a');
+        expect(container.querySelectorAll('[data-slot="chart-limit"]')).toHaveLength(1);
+        await expectAccessible(container);
+    });
+
+    it('Säulen, die nicht in die Breite passen, werden Balken (#415)', () => {
+        const daten = Array.from({ length: 9 }, (_, i) => ({ label: `Schulhaus Nummer ${i + 1}`, value: i }));
+        const { container } = render(<BarChart title="Lernende" orientation="vertical" data={daten} />);
+        expect(container.querySelector('[data-slot="chart-columns"]')).toBeNull();
+        expect(container.querySelectorAll('li')).toHaveLength(9);
+    });
+
+    it('Balken nach Gruppen: Legende und Spalte in der Tabelle (#415)', async () => {
+        const user = userEvent.setup();
+        render(<BarChart title="Lernende" valueLabel="Anzahl" groups={['1. Klassen', '2. Klassen']} data={[{ label: '1a', value: 18, group: 0 }, { label: '2a', value: 12, group: 1 }]} />);
+        expect(screen.getByText('2. Klassen')).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: 'Als Tabelle' }));
+        expect(screen.getByRole('row', { name: '2a 2. Klassen 12' })).toBeInTheDocument();
+    });
+
+    it('Ring: Anteil in der Mitte, Link in der Legende, ohne Werte das Total (#415)', () => {
+        const { container, rerender } = render(<DonutChart title="Zuteilung" centerIndex={0} data={[{ label: 'bestätigt', value: 32, href: '#ok' }, { label: 'offen', value: 4 }]} />);
+        expect(container.querySelector('svg')!.textContent).toBe('89 %bestätigt');
+        expect(screen.getByRole('link', { name: 'bestätigt' })).toHaveAttribute('href', '#ok');
+        rerender(<DonutChart title="Zuteilung" centerIndex={0} data={[{ label: 'bestätigt', value: 0 }]} />);
+        expect(container.querySelector('svg')!.textContent).toBe('0');
     });
 
     it('Diagramme: immer auch als Tabelle, Anteile ergeben 100', async () => {

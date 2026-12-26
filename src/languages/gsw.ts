@@ -719,6 +719,7 @@ export const gsw: UiCatalog = {
         'Mandant (Tenant-ID)': 'Mandant (Tenant-ID)',
         'Markiert': 'Markiert',
         'März': 'März',
+        'Mehr · {0}': 'Meh · {0}',
         'Mehrere Bedeutungen': 'Mehreri Bedütige',
         'mehrere möglich': 'mehreri möglich',
         'Meilenstein am {0}': 'Meilestei am {0}',

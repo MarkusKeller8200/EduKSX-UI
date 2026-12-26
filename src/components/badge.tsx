@@ -10,7 +10,7 @@ import { tr, useUiLanguage } from '../lib/i18n';
  * - ValueBadge: Auswahlwert (Kategorie, Rolle, Standort) in der Farbe aus dem Farbkonzept. Welcher Wert welche Farbe
  *   hat, steht in den Daten des Moduls (Einstellung), nie fest im Code. Variante `dot` für ruhige Listen.
  * - CountBadge: Zähler; ab 100 «99+», Name für Bildschirmleser mit der Zahl («3 ungelesen»).
- * - Avatar: Bild oder Initialen; nie Fotos von Schülerinnen und Schülern, Initialen als Ersatz.
+ * - Avatar: Bild oder Initialen, auf Wunsch farbig (`colored`, Farbe je Name, ohne Bedeutung); nie Fotos von Schülerinnen und Schülern, Initialen als Ersatz.
  */
 
 export type BadgeVariant = 'default' | 'secondary' | 'outline' | 'destructive' | 'success' | 'warning' | 'info';
@@ -182,9 +182,19 @@ export function initials(name: string): string {
     return (first + last).toLocaleUpperCase('de-CH');
 }
 
+/** Farben für `colored`: nur zur Unterscheidung, ohne Bedeutung; kein Rot, das wirkt wie ein Fehler. Dieselbe Person hat überall dieselbe Farbe (#414). */
+const AVATAR_FARBEN = [
+    'bg-value-ci-violet-soft text-value-ci-violet-foreground',
+    'bg-value-ci-blue-soft text-value-ci-blue-foreground',
+    'bg-value-teal-soft text-value-teal-foreground',
+    'bg-value-orange-soft text-value-orange-foreground',
+] as const;
+
+const avatarFarbe = (name: string) => AVATAR_FARBEN[([...name].reduce((h, z) => Math.imul(h ^ z.codePointAt(0)!, 16777619), 2166136261) >>> 15) % AVATAR_FARBEN.length];
+
 const AVATAR_SIZE = { sm: 'size-6 text-2xs', default: 'size-8 text-xs', lg: 'size-10 text-sm' } as const;
 
-export function Avatar({ name, src, initials: eigene, size = 'default', className }: { name: string; src?: string; /** Vorgabe: aus dem Namen */ initials?: string; size?: keyof typeof AVATAR_SIZE; className?: string }) {
+export function Avatar({ name, src, initials: eigene, size = 'default', colored = false, className }: { name: string; src?: string; /** Vorgabe: aus dem Namen */ initials?: string; size?: keyof typeof AVATAR_SIZE; /** Fläche in einer Farbe je Name, ohne Bedeutung; Vorgabe grau */ colored?: boolean; className?: string }) {
     // je Adresse gemerkt, damit ein neues Bild wieder versucht wird
     const [failed, setFailed] = useState<string | null>(null);
     return (
@@ -194,7 +204,7 @@ export function Avatar({ name, src, initials: eigene, size = 'default', classNam
             role="img"
             aria-label={name}
             title={name}
-            className={cn('relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted font-semibold text-muted-foreground', AVATAR_SIZE[size], className)}
+            className={cn('relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-semibold', colored ? avatarFarbe(name) : 'bg-muted text-muted-foreground', AVATAR_SIZE[size], className)}
         >
             {src && failed !== src ? <img src={src} alt="" className="size-full object-cover" onError={() => setFailed(src)} /> : <span aria-hidden="true">{eigene ?? initials(name)}</span>}
         </span>

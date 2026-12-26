@@ -305,7 +305,7 @@ Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nic
   `scroll-padding-top` = Kopfzeile + Pfad-Leiste. Im Druck steht die Leiste normal im Fluss. Die Seite wiederholt den
   Pfad nicht noch einmal über dem Titel.
 - **Navigationsmenü oben** (`NavMenu`): wenige Bereiche als Links, Gruppen klappen eine Liste von Links auf
-  (Disclosure, keine `role="menu"`, weil es Links sind); Esc und Klick daneben schliessen.
+  (Disclosure, keine `role="menu"`, weil es Links sind); Esc und Klick daneben schliessen. Wann erlaubt: 2.17b.
 - Die Kopfzeile (`AppHeader`, `ModuleSwitcher`) bleibt unverändert; das Hauptmenü eines Moduls ist die Seitenleiste.
 
 ### 2.17a Seitenleiste im Detail (aus dem INTRANET, BESCHLOSSEN 08.12.2026, DS31, #174)
@@ -381,6 +381,18 @@ Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
 von rechts nach links schliesst (mindestens 60 px waagrecht, schneller als 0,7 s, deutlich waagrecht). Nicht in
 Bereichen, die selbst waagrecht scrollen (Tabellen), und nicht in Eingabefeldern; ein Bereich kann sich mit
 `data-no-swipe` ausnehmen. Wischen ist nie der einzige Weg (Menü-Knopf, erster Eintrag der Breadcrumbs).
+
+### 2.17b Menü oben oder Seitenleiste (BESCHLOSSEN 26.12.2026, ergänzt DS31, #416)
+
+- **Vorgabe ist die Seitenleiste.** Das Menü oben (`NavMenu`, zweite Zeile der Kopfzeile, `secondRow`) ist erlaubt, wenn ein Modul
+  **höchstens sechs Hauptpunkte und eine Unterebene** hat und nicht absehbar wächst. Sonst `SideNav`. Status: Im Test.
+- Grund, gemessen mit zehn Hauptpunkten: zwei Zeilen bei 1360 px und fünf auf dem Handy; mit «Mehr» sind bei 1360 px drei, bei
+  1024 px fünf davon versteckt. Die Seitenleiste zeigt alle und trägt drei Ebenen.
+- **Was nicht passt** (`overflow="more"`), steht unter «Mehr · n», mit den Untereinträgen als Gruppen. Enthält «Mehr» die aktuelle
+  Seite, ist es markiert. Vorgabe bleibt der Umbruch (`wrap`). Status: Im Test.
+- **Aktiver Punkt:** Linie (Vorgabe) oder Fläche in der Hauptfarbe (`variant="flaeche"`), je Modul nur eine Art; bei «Kontrast erhöht»
+  mit Rahmenlinie. Symbole vor der Bezeichnung mit `icons`, nie ohne Text. Status: Im Test.
+- Auf dem Handy gehört das Menü in das Menü der Kopfzeile (`mobileMenu`); «Mehr» ist dort nur der Notbehelf.
 
 ### 2.18 Seitenpanel (#136) – `Sheet`
 
@@ -559,7 +571,8 @@ Linie und Quelle; leiser und kleiner Text für Hinweise. Code im Text und Tasten
 Zeile mit Symbol oder Bild, Titel, Beschreibung, Zusatzangabe und Aktionen – für Personen, Dokumente, Plugins.
 Beschreibung einzeilig gekürzt, Zusatzangabe erst ab Tablet. Mit `href` ist der ganze Eintrag das Klickziel, die
 Aktionen bleiben eigene Ziele mit Namen («Aktionen für Anna»); mehr als zwei Aktionen ins Menü «…». Varianten: mit
-Rahmen, ohne (in `ItemList` mit Trennlinien), gedämpft.
+Rahmen, ohne (in `ItemList` mit Trennlinien), gedämpft. **Status** (`status`, ein `Badge`) ist im Gegensatz zur Zusatzangabe auf
+jedem Gerät sichtbar (#414, Status: Im Test). Ein `Avatar` als Bild bleibt rund, ohne Fläche dahinter (#413, Status: Im Test).
 
 ### 2.38 Karten & Seitenkopf (#138) – `PageHeader`, `Card`, `CardHeader`, `CardContent`, `CardFooter`, `Metric`, `EmptyState`
 
@@ -570,6 +583,8 @@ Bezeichnung, Wert gross, Veränderung mit Vorzeichen und Text («+12 % seit Vorm
 zusätzlich, `higherIsBetter` legt fest, was gut ist. **Leerer Zustand:** sagt, warum nichts da ist, und bietet den
 nächsten Schritt. **Kennzahl mit Ton und Ziel (#387, Status: Erledigt):** `tone` (orange, violett, blau, türkis) gliedert nur, ein
 Status braucht Text; `href` macht die ganze Fläche zum Link auf die Liste dahinter. Kacheln der Startseite bleiben `Tile` (K2, 2.11).
+**Grosses Symbol** (`symbol`, #414, Status: Im Test): rechts über beide Zeilen, z. B. `ModuleSymbol` mit 40 bis 64 px, reiner Schmuck.
+`icon` bleibt das kleine Zeichen neben der Bezeichnung. Der Wert steht in `text-3xl`, in jedem Stil in Inter (DS20).
 
 ### 2.39 Badges, Status & Avatar (#138) – `Badge`, `ValueBadge`, `CountBadge`, `Avatar`, `AvatarGroup`
 
@@ -581,7 +596,8 @@ den Einstellungen des Moduls, nie fest im Code; `dot` für ruhige Listen. **Stat
 sind auch Rand und Schrift farbig (Erfolg, Warnung, Hinweis, Fehler). **Erklärung:** `hint` an beiden zeigt einen
 Tooltip mit Maus, Tastatur und Antippen, statt `title`, das auf dem Handy fehlt. **Zähler:** ab 100 «99+», Name mit Zahl und
 Bezeichnung («3 ungelesen»). **Avatar:** Bild oder Initialen (erster und letzter Namensteil); nie Fotos von
-Schülerinnen und Schülern. Gruppe überlappend mit «+n».
+Schülerinnen und Schülern. Gruppe überlappend mit «+n». Mit `colored` (#414, Status: Im Test)
+hat die Fläche eine von vier Farben, fest je Name; sie hilft beim Wiederfinden und bedeutet nichts. Kein Rot, das wirkt wie ein Fehler.
 
 ### 2.40 Akkordeon (#138) – `Accordion`
 
@@ -608,6 +624,16 @@ Ring (Prozent ergeben genau 100). Kleine Verläufe im Cockpit: `TrendLine`.
 
 - **Grosse Beträge** (#278): Die y-Achse nimmt den Platz, den ihre Zahlen brauchen. Die Schrift bleibt auf dem Handy
   gleich gross; passen nicht alle Bezeichnungen der x-Achse, steht nur jede zweite, dritte …
+- **Säulen** (`orientation="vertical"`, #415, Status: Im Test): für wenige, kurze Bezeichnungen. Passen sie nicht in die Breite,
+  erscheinen von selbst waagrechte Balken; es gibt keine schrägen oder gekürzten Bezeichnungen.
+- **Obergrenze** (`capacity`, #415, Status: Im Test): Der zweite Wert ist die Zahl der Plätze und liegt als ruhige Fläche dahinter.
+  Darüber: gestrichelte Linie und Text «2 zu viel», nie nur Farbe.
+- **Gruppen** (`groups` und `group`, #415, Status: Im Test): höchstens fünf, immer mit Legende und eigener Spalte in der Tabelle.
+  Ohne Gruppen hat ein Diagramm eine Farbe; jede Säule anders einzufärben ist nicht erlaubt.
+- **Anteil in der Mitte** (`centerIndex` am Ring, #415, Status: Im Test): der wichtigste Teil in Prozent mit Bezeichnung, sonst das Total.
+- **Links** (`href` je Teil, #415, Status: Im Test) liegen auf der Bezeichnung, mit Werten im Namen für Bildschirmleser; der Klick auf
+  Säule oder Ringteil kommt nur dazu.
+- **Farben** kommen direkt aus `--chart-n`, damit ein Theme an einem Bereich gilt (#413, Status: Im Test).
 - **Fehlende Werte** (`null`): Lücke in der Linie, «–» in der Tabelle, nie 0.
 - **Balken** aller Zeilen liegen im selben Raster: Gleiche Werte sind gleich lang. Lange Bezeichnungen brechen um oder
   stehen mit `labelPosition="top"` über dem Balken.
@@ -1453,6 +1479,7 @@ Komponente beim Wechsel neu. `XXX_LABELS` erst beim Zeichnen lesen, nicht beim L
 | #395 | Fehlerseiten (2.88) | Erledigt |
 | #359 | Tabelle: Suche, Gruppen und Export von aussen, Umbruch in der Zelle (2.4a) | Im Test |
 | #400 | Sprache der Bausteine: Englisch und Züritüütsch (2.89) | Im Test |
+| #413–#416 | Registry-Cockpit: Fehler, Eintrag, Kennzahl, Avatar, Diagramme, Menü oben (2.17b, 2.37–2.39, 2.42) | Im Test |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 
@@ -1641,3 +1668,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-26: 2.89 Sprache der Bausteine (#400); 2.4a Tabelle von aussen steuern (#359); 2.26 Kopierfeld meldet nur Erfolg.
 - 2026-12-26: §6.2 «Freigaben & Status» als eigene Seite der Testseite (#372), gruppiert und sortierbar (#375).
 - 2026-12-26: §6.6 eigener Rechner ohne Datenbank, Stand nur zum Ansehen (#406).
+- 2026-12-26: 2.17b Menü oben oder Seitenleiste; 2.37, 2.38, 2.39 und 2.42 aus dem Registry-Cockpit ergänzt (#413–#416).

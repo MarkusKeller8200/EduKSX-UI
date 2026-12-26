@@ -85,7 +85,10 @@ export type MetricProps = {
     changeText?: string;
     /** ob ein Anstieg gut ist (grün) oder schlecht (rot), Vorgabe gut */
     higherIsBetter?: boolean;
+    /** kleines Symbol neben der Bezeichnung (16 px); ein `ModuleSymbol` behält seine Grösse */
     icon?: ReactNode;
+    /** grosses Symbol rechts über beide Zeilen, z. B. `ModuleSymbol` mit 40 bis 64 px (#414) */
+    symbol?: ReactNode;
     /** getönte Fläche, nur zur Gliederung; ein Status braucht zusätzlich Text */
     tone?: MetricTone;
     /** Ziel, z. B. die gefilterte Liste; die ganze Fläche ist dann der Link */
@@ -103,7 +106,7 @@ const TON: Record<MetricTone, string> = {
     teal: 'border-value-teal-border bg-value-teal-soft',
 };
 
-export function Metric({ label, value, change, changeUnit = '%', changeText, higherIsBetter = true, icon, tone = 'default', href, className }: MetricProps) {
+export function Metric({ label, value, change, changeUnit = '%', changeText, higherIsBetter = true, icon, symbol, tone = 'default', href, className }: MetricProps) {
     const good = change === undefined || change === 0 ? undefined : change > 0 === higherIsBetter;
     return (
         <div
@@ -112,6 +115,7 @@ export function Metric({ label, value, change, changeUnit = '%', changeText, hig
             data-tone={tone === 'default' ? undefined : tone}
             className={cn(
                 'relative grid gap-1 rounded-xl border p-4 shadow-flat',
+                Boolean(symbol) && 'grid-cols-[minmax(0,1fr)_auto] gap-x-3',
                 TON[tone],
                 href && 'transition-colors hover:border-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring',
                 className,
@@ -125,9 +129,14 @@ export function Metric({ label, value, change, changeUnit = '%', changeText, hig
                 ) : (
                     <span>{label}</span>
                 )}
-                {icon && <span className="[&_svg]:size-4" aria-hidden="true">{icon}</span>}
+                {icon && <span className="[&_svg:not([data-edx=stil])]:size-4" aria-hidden="true">{icon}</span>}
             </div>
-            <div className="text-2xl font-semibold tabular-nums text-foreground">{value}</div>
+            {symbol && (
+                <span data-edx="karten" data-slot="metric-symbol" className={cn('col-start-2 row-start-1 self-center', change === undefined ? 'row-span-2' : 'row-span-3')} aria-hidden="true">
+                    {symbol}
+                </span>
+            )}
+            <div className="text-3xl leading-tight font-semibold tabular-nums text-foreground">{value}</div>
             {change !== undefined && (
                 <div className={cn('text-xs tabular-nums', good === undefined ? 'text-muted-foreground' : good ? 'text-success' : 'text-destructive-foreground')}>
                     {formatChange(change, changeUnit)}
