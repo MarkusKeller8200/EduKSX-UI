@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Pencil } from 'lucide-react';
 import { Accordion } from '../../../../src/components/accordion';
 import { Avatar, AvatarGroup, Badge, CountBadge, ValueBadge } from '../../../../src/components/badge';
@@ -6,7 +6,7 @@ import { Button, IconButton } from '../../../../src/components/button';
 import { Card, CardContent, CardFooter, CardHeader, EmptyState, Metric, PageHeader } from '../../../../src/components/card';
 import { BarChart, DonutChart, LineChart } from '../../../../src/components/charts';
 import { CodeBlock } from '../../../../src/components/code-block';
-import { DataTable, type DataColumn, type DataRow, type DataTableLayout, type DataView, type SortRule } from '../../../../src/components/data-table';
+import { DataTable, type DataColumn, type DataRow, type DataTableLayout, type DataTableQuery, type DataView, type SortRule, filterRows, sortRows } from '../../../../src/components/data-table';
 import { Item, ItemList } from '../../../../src/components/item';
 import { MeterBar, Progress } from '../../../../src/components/progress';
 import { ScrollArea } from '../../../../src/components/scroll-area';
@@ -183,6 +183,47 @@ function WieExcel() {
     );
 }
 
+const SERVER_SPALTEN = GERAETE_SPALTEN.filter((c) => ['nr', 'art', 'standort', 'raum', 'preis'].includes(c.key));
+
+/** Ersatz für einen Server: antwortet verzögert und liefert nur die verlangte Seite. */
+function VomServer() {
+    const [antwort, setAntwort] = useState<{ rows: Geraet[]; total: number }>({ rows: [], total: 0 });
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const scheitert = useRef(false);
+    const warten = useRef(0);
+    const laden = (q: DataTableQuery) => {
+        window.clearTimeout(warten.current);
+        setLoading(true);
+        warten.current = window.setTimeout(() => {
+            setLoading(false);
+            if (scheitert.current) {
+                scheitert.current = false;
+                return setError('Der Server antwortet nicht. Die Liste zeigt den letzten Stand.');
+            }
+            setError('');
+            const treffer = sortRows(filterRows(GERAETE, SERVER_SPALTEN, q.search, q.filters), q.sort, SERVER_SPALTEN);
+            setAntwort({ rows: treffer.slice((q.page - 1) * q.pageSize, q.page * q.pageSize), total: treffer.length });
+        }, 600);
+    };
+    useEffect(() => () => window.clearTimeout(warten.current), []);
+    return (
+        <DataTable
+            caption="Geräte vom Server (erfundene Beispieldaten)"
+            columns={SERVER_SPALTEN}
+            rows={antwort.rows}
+            loading={loading}
+            error={error}
+            server={{ total: antwort.total, pageSize: 25, onQuery: laden }}
+            toolbar={
+                <Button variant="outline" size="sm" onClick={() => (scheitert.current = true)}>
+                    Nächstes Laden scheitert
+                </Button>
+            }
+        />
+    );
+}
+
 const DARSTELLUNGEN = [
     { value: 'table', label: 'Tabelle' },
     { value: 'list', label: 'Liste' },
@@ -232,6 +273,9 @@ export function TabellenSeite() {
                 <Example label="Bearbeiten wie in Excel">
                     <WieExcel />
                 </Example>
+                <Example label="Laden Seite für Seite">
+                    <VomServer />
+                </Example>
                 <Example label="Gruppen, Spaltenbreiten und stehende Spalten">
                     <DataTable
                         caption="Geräte (erfundene Beispieldaten)"
@@ -274,6 +318,10 @@ const ausleihen: DataColumn<Ausleihe>[] = [
 <DataTable caption="Ausleihen" columns={ausleihen} rows={rows} onRowsChange={setRows} createRow={leereZeile}
   filterBuilder reorderable views={ansichten} onViewsChange={ansichtenSpeichern} rowMenu={(r) => [{ id: 'mahnen', label: 'Erinnerung senden', onSelect: () => mahnen(r) }]} />
 
+// Seite für Seite vom Server: Suche, Filter und Sortierung gehen als Anfrage an das Modul
+<DataTable caption="Personen" columns={spalten} rows={seite.rows} loading={laedt} error={fehler}
+  server={{ total: seite.total, pageSize: 50, onQuery: (anfrage) => laden(anfrage) }} />
+
 const geraete: DataColumn<Geraet>[] = [
   { key: 'nr', label: 'Gerät', pin: 'left', cell: (g) => <Link href={g.url}>{g.nr}</Link> },
   { key: 'alter', label: 'Alter', type: 'number', sortValue: (g) => alter(g), cell: (g) => alterText(g) },
@@ -295,6 +343,8 @@ const geraete: DataColumn<Geraet>[] = [
                 'Ausleihen: Ctrl+Z und Ctrl+Y, Entf leert den Bereich, Ctrl+D füllt nach unten; «Nächste Woche» als Datum einfügen wird gemeldet',
                 'Ausleihen: Rechtsklick auf Zelle und Spaltenkopf, Spalte ziehen, fixieren, eigene Ansicht speichern und löschen',
                 'Ausleihen: Filter «Rückgabe ist leer» ODER «Kaution liegt zwischen 10 und 30» zeigt drei Zeilen',
+                'Geräte vom Server: Suche, Filter und Sortierung wirken über alle 240 Zeilen und beginnen auf Seite 1',
+                'Geräte vom Server: «Nächstes Laden scheitert», Seite wechseln, «Nochmals versuchen»',
                 'Spalten ein-/ausblenden, Ansicht wählen, Export als CSV öffnet in Excel richtig',
                 'Spalte mit Maus und Pfeiltasten breiter ziehen, neu laden: Breite und Sortierung bleiben; Doppelklick passt an den Inhalt an',
                 'Schmales Fenster, seitlich scrollen: erste und letzte Spalte bleiben sichtbar (Handy: nur die erste)',

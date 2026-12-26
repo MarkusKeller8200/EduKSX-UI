@@ -41,6 +41,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Tabelle wie in Excel (#382, KONZEPT-BAUSTEINE §2.4a):** In jeder bearbeitbaren `DataTable` lassen sich Bereiche wählen,
   kopieren, einfügen, ausfüllen und leeren, auch von und nach Excel; Ctrl+Y wiederholt. Neue Spaltentypen `date` und
   `multi`. Nach Bedarf: `createRow`, `filterBuilder`, `reorderable`, `onViewsChange`, `rowMenu`. `EDX-UI:tabellen`
+- **Tabelle lädt vom Server (#389, KONZEPT-BAUSTEINE §2.4a):** `DataTable` zeigt «Lädt» (`loading`) und Fehler (`error`,
+  `onRetry`) und holt grosse Listen Seite für Seite (`server`). `EDX-UI:tabellen`
 
 - **Anmeldung für alle Module (#374, KONZEPT-BAUSTEINE §2.47):** `LoginForm` kennt neu Passkey (`onPasskey`), eingeschaltete
   Anbieter (`providers`: Ident, Microsoft, Google, Edulog, weitere), `identifier` (Benutzername, E-Mail oder beides),

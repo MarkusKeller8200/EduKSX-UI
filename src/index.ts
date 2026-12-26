@@ -190,7 +190,7 @@ export type { Question, Answers, QuestionnaireProps } from './components/questio
 export { DataTable, filterRows, sortRows, nextSort, matchesFilter, toCsv, cellText, orderColumns } from './components/data-table';
 export { applyConditions, matchesCondition, dateRange, parseTsv, toTsv, parseCell, plainText, FILTER_OPS, FILTER_OP_LABELS } from './components/data-table-tools';
 export type { FilterCondition, FilterLogic, FilterOp } from './components/data-table-tools';
-export type { DataColumn, DataColumnType, DataRow, DataView, SortRule, DataTableProps } from './components/data-table';
+export type { DataColumn, DataColumnType, DataRow, DataView, SortRule, DataTableProps, DataTableQuery, DataTableServer } from './components/data-table';
 export { Heading, Lead, Text, Blockquote, InlineCode, Kbd, KbdGroup, Separator, Prose } from './components/typography';
 export { Item, ItemList, ItemGroup } from './components/item';
 export type { ItemProps } from './components/item';

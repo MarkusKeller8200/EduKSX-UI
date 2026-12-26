@@ -161,6 +161,8 @@
   "DataRow": "typ",
   "DataTable": "wert",
   "DataTableProps": "typ",
+  "DataTableQuery": "typ",
+  "DataTableServer": "typ",
   "DataView": "typ",
   "DatePicker": "wert",
   "DatePickerProps": "typ",

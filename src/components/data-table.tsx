@@ -1,15 +1,18 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { useHandy } from '../lib/use-handy';
+import { Alert } from './alert';
 import { ValueBadge, type ValueColor } from './badge';
 import { Button, IconButton } from './button';
 import { DateEditor, FilterBuilder, MultiEditor, ViewManager } from './data-table-parts';
 import { applyConditions, isComplete, parseCell, parseTsv, plainText, toTsv, type FilterCondition, type FilterLogic } from './data-table-tools';
 import { Checkbox } from './field';
+import { Skeleton } from './loading';
 import { ContextMenu, type MenuItem } from './menu';
+import { Pagination } from './pagination';
 import { Popover } from './popover';
 import { Sheet } from './sheet';
-import { BookmarkPlusSymbol, ArrowDownSymbol, ArrowUpSymbol, ChevronDownSymbol, ChevronsUpDownSymbol, ColumnsSymbol, CopySymbol, DownloadSymbol, EyeOffSymbol, ListCollapseSymbol, ListFilterSymbol, PinSymbol, PlusSymbol, RedoSymbol, SearchSymbol, SlidersSymbol, UndoSymbol } from './symbols';
+import { ArrowDownSymbol, ArrowUpSymbol, BookmarkPlusSymbol, ChevronDownSymbol, ChevronsUpDownSymbol, ColumnsSymbol, CopySymbol, DownloadSymbol, EyeOffSymbol, ListCollapseSymbol, ListFilterSymbol, PinSymbol, PlusSymbol, RedoSymbol, RefreshSymbol, SearchSymbol, SlidersSymbol, UndoSymbol } from './symbols';
 
 /*
  * Baustein «Tabellen», Teil «Bearbeitbare Tabelle» (Daten anzeigen, KONZEPT-BAUSTEINE 2.4a). Grundlage: Personenliste.
@@ -28,7 +31,8 @@ import { BookmarkPlusSymbol, ArrowDownSymbol, ArrowUpSymbol, ChevronDownSymbol, 
  * - Bereiche (#382): Umschalt+Pfeile, Umschalt+Klick oder Ziehen; Ctrl/⌘ C und V auch von und nach Excel, Ctrl D füllt nach
  *   unten, Entf leert, Ctrl Y wiederholt. Typen `date` und `multi`. Nach Bedarf: Spalten verschieben und fixieren
  *   (`reorderable`), neue Zeile (`createRow`), Filter mit Bedingungen (`filterBuilder`), eigene Ansichten (`onViewsChange`),
- *   eigene Einträge im Kontextmenü (`rowMenu`). Rechenteil in data-table-tools.ts, Editoren und Fenster in data-table-parts.tsx.
+ *   eigene Einträge im Kontextmenü (`rowMenu`). Laden, Fehler und Seite für Seite vom Server (#389): `loading`, `error`,
+ *   `server`. Rechenteil in data-table-tools.ts, Editoren und Fenster in data-table-parts.tsx.
  */
 
 /** `date`: JJJJ-MM-TT; `multi`: Liste von Werten aus `options` */
@@ -244,6 +248,29 @@ export function orderColumns<C extends { key: string }>(columns: C[], order: str
 
 export type DataTableLayout = 'table' | 'list' | 'cards';
 
+/** Was die Tabelle mit `server` vom Modul braucht. Filtertexte wie eingegeben, z. B. «>5» oder «03.2027». */
+export type DataTableQuery = {
+    /** Seite ab 1 */
+    page: number;
+    pageSize: number;
+    search: string;
+    /** Filter je Spalte, nur gesetzte */
+    filters: Record<string, string>;
+    sort: SortRule[];
+    /** Vollständige Bedingungen aus `filterBuilder` */
+    conditions: FilterCondition[];
+    logic: FilterLogic;
+};
+
+export type DataTableServer = {
+    /** Anzahl Treffer über alle Seiten */
+    total: number;
+    /** Zeilen je Seite (Vorgabe 50) */
+    pageSize?: number;
+    /** Beim Start und bei jeder Änderung. Das Modul verwirft Antworten, die von einer neueren Anfrage überholt sind. */
+    onQuery: (query: DataTableQuery) => void;
+};
+
 export type DataTableProps<T extends DataRow> = {
     caption: string;
     columns: DataColumn<T>[];
@@ -293,6 +320,17 @@ export type DataTableProps<T extends DataRow> = {
     onViewsChange?: (views: DataView[]) => void;
     /** Weitere Einträge im Kontextmenü einer Zeile; dieselben Aktionen immer auch sichtbar anbieten, z. B. mit `MoreMenu` */
     rowMenu?: (row: T) => MenuItem[];
+    /** Daten werden geladen: Platzhalter, solange keine Zeilen da sind; sonst bleiben die Zeilen stehen */
+    loading?: boolean;
+    /** Fehler beim Laden, in Worten für die Person; schon geladene Zeilen bleiben sichtbar */
+    error?: ReactNode;
+    /** «Nochmals versuchen» bei `error`; mit `server` ohne Angabe die letzte Anfrage */
+    onRetry?: () => void;
+    /**
+     * Seite für Seite vom Server: `rows` ist nur die sichtbare Seite, Suche, Filter und Sortierung laufen auf dem Server.
+     * Ohne Gruppen und Export, weil beides alle Zeilen braucht.
+     */
+    server?: DataTableServer;
     className?: string;
 };
 
@@ -306,7 +344,7 @@ export function DataTable<T extends DataRow>({
     selected: selectedProp,
     onSelectedChange,
     exportName = 'tabelle',
-    exportable = true,
+    exportable: exportableProp = true,
     toolbarStart,
     toolbar,
     layout = 'table',
@@ -316,7 +354,7 @@ export function DataTable<T extends DataRow>({
     sort: sortProp,
     onSortChange,
     scroll = 'area',
-    groupKeys = [],
+    groupKeys: groupKeysProp = [],
     defaultGroupBy = '',
     groupsCollapsed = false,
     resizable = false,
@@ -326,8 +364,14 @@ export function DataTable<T extends DataRow>({
     filterBuilder = false,
     onViewsChange,
     rowMenu,
+    loading = false,
+    error,
+    onRetry,
+    server,
     className,
 }: DataTableProps<T>) {
+    const exportable = exportableProp && !server;
+    const groupKeys = server ? [] : groupKeysProp;
     const [search, setSearch] = useState('');
     const [filters, setFilters] = useState<Record<string, string>>({});
     const [sortOwn, setSortOwn] = useState<SortRule[]>(() => gemerktLesen(storageKey).sort.filter((x) => columns.some((c) => c.key === x.key)));
@@ -388,8 +432,57 @@ export function DataTable<T extends DataRow>({
         const an = geordnet.filter((c) => visible.includes(c.key));
         return [...an.filter((c) => c.pin === 'left'), ...an.filter((c) => !c.pin), ...an.filter((c) => c.pin === 'right')];
     }, [geordnet, visible]);
-    const gefiltert = useMemo(() => sortRows(applyConditions(filterRows(rows, cols, search, filters), columns, conditions, logic), sort, columns), [rows, cols, columns, search, filters, conditions, logic, sort]);
-    const gruppenSpalte = columns.find((c) => c.key === groupBy);
+    const vomServer = server !== undefined;
+    const gefiltert = useMemo(
+        () => (vomServer ? rows : sortRows(applyConditions(filterRows(rows, cols, search, filters), columns, conditions, logic), sort, columns)),
+        [vomServer, rows, cols, columns, search, filters, conditions, logic, sort],
+    );
+    // Anfrage an den Server: Tippen wartet kurz, jede neue Auswahl beginnt auf Seite 1
+    const [seite, setSeite] = useState({ kriterien: '', page: 1 });
+    const pageSize = server?.pageSize ?? 50;
+    const kriterien = JSON.stringify({
+        search: search.trim(),
+        filters: Object.fromEntries(Object.entries(filters).filter(([, v]) => v.trim() !== '')),
+        sort,
+        conditions: conditions.filter(isComplete),
+        logic,
+    } satisfies Omit<DataTableQuery, 'page' | 'pageSize'>);
+    const page = seite.kriterien === kriterien ? seite.page : 1;
+    const seiten = Math.max(1, Math.ceil((server?.total ?? 0) / pageSize));
+    const anfragen = () => server?.onQuery({ ...(JSON.parse(kriterien) as Omit<DataTableQuery, 'page' | 'pageSize'>), page, pageSize });
+    const anfrage = useRef(anfragen);
+    useEffect(() => {
+        anfrage.current = anfragen;
+    });
+    const getippt = `${search}|${JSON.stringify(filters)}|${JSON.stringify(conditions)}`;
+    const zuletztGetippt = useRef(getippt);
+    useEffect(() => {
+        if (!vomServer) return;
+        const warten = zuletztGetippt.current !== getippt;
+        zuletztGetippt.current = getippt;
+        if (!warten) return anfrage.current();
+        const t = window.setTimeout(() => anfrage.current(), 300);
+        return () => window.clearTimeout(t);
+    }, [vomServer, kriterien, page, pageSize]); // eslint-disable-line react-hooks/exhaustive-deps
+    const nochmals = onRetry ?? (server ? anfragen : undefined);
+    const fehler = error ? (
+        <Alert
+            variant="destructive"
+            announce
+            title="Die Daten konnten nicht geladen werden"
+            action={
+                nochmals && (
+                    <Button variant="outline" size="sm" onClick={nochmals} disabled={loading}>
+                        <RefreshSymbol /> Nochmals versuchen
+                    </Button>
+                )
+            }
+        >
+            {error}
+        </Alert>
+    ) : null;
+    const ersteLadung = loading && rows.length === 0;
+    const gruppenSpalte = server ? undefined : columns.find((c) => c.key === groupBy);
     const gruppen = useMemo(() => (gruppenSpalte ? groupRows(gefiltert, gruppenSpalte, sort.find((x) => x.key === gruppenSpalte.key)?.dir) : null), [gefiltert, gruppenSpalte, sort]);
     // Sichtbare Zeilen in der Reihenfolge der Anzeige, ohne zugeklappte Gruppen
     const shown = useMemo(() => (gruppen ? gruppen.flatMap((g) => (istZu(g.key) ? [] : g.rows)) : gefiltert), [gruppen, gefiltert, umgeklappt, groupsCollapsed]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -1148,14 +1241,21 @@ export function DataTable<T extends DataRow>({
     };
 
     const ohneTabelle = (
-        <div ref={stapel} className={cn('grid gap-3', scroll === 'area' && !handy && 'max-h-[32rem] overflow-y-auto p-0.5 [scrollbar-width:thin]')} role="region" aria-label={caption} tabIndex={scroll === 'area' && !handy ? 0 : -1}>
+        <div ref={stapel} className={cn('grid gap-3', scroll === 'area' && !handy && 'max-h-[32rem] overflow-y-auto p-0.5 [scrollbar-width:thin]')} role="region" aria-label={caption} aria-busy={loading || undefined} tabIndex={scroll === 'area' && !handy ? 0 : -1}>
             {selectable && shown.length > 0 && (
                 <label className="flex min-h-6 w-fit items-center gap-2 text-sm">
                     {alleKasten}
                     Alle auswählen
                 </label>
             )}
-            {gefiltert.length === 0 && (
+            {ersteLadung &&
+                Array.from({ length: 3 }, (_, i) => (
+                    <div key={i} aria-hidden="true" data-edx="tabellen" data-slot="table-loading" className="grid gap-2 rounded-md border border-border p-4">
+                        <Skeleton className="h-4 w-1/2" />
+                        <Skeleton className="h-4 w-3/4" />
+                    </div>
+                ))}
+            {gefiltert.length === 0 && !loading && !error && (
                 <p data-edx="tabellen" data-slot="table-empty" className="rounded-md border border-border p-6 text-center text-sm text-muted-foreground">
                     {LEER}
                 </p>
@@ -1282,7 +1382,15 @@ export function DataTable<T extends DataRow>({
     const ansichtenVerwalten = onViewsChange && <ViewManager views={views} onSave={ansichtSpeichern} onDelete={ansichtLoeschen} />;
     const anzahl = (
         <p className={cn('text-xs whitespace-nowrap text-muted-foreground tabular-nums', !handy && 'ml-auto')} aria-live="polite">
-            {gefiltert.length === rows.length ? `${rows.length} Zeilen` : `${gefiltert.length} von ${rows.length} Zeilen`}
+            {loading
+                ? 'Wird geladen …'
+                : server
+                  ? `${server.total} Zeilen`
+                  : error && rows.length === 0
+                    ? ''
+                    : gefiltert.length === rows.length
+                      ? `${rows.length} Zeilen`
+                      : `${gefiltert.length} von ${rows.length} Zeilen`}
             {selectable && selected.length > 0 && `, ${selected.length} ausgewählt`}
         </p>
     );
@@ -1463,7 +1571,8 @@ export function DataTable<T extends DataRow>({
                     {anzeigeInhalt}
                 </Sheet>
             )}
-            {darstellung !== 'table' ? (
+            {fehler}
+            {error && rows.length === 0 ? null : darstellung !== 'table' ? (
                 ohneTabelle
             ) : (
                 (mitMenue ? rahmenMenue : (x: ReactNode) => x)(
@@ -1482,7 +1591,7 @@ export function DataTable<T extends DataRow>({
                         setMenueZiel(ziel);
                     }}
                 >
-                <table ref={tableRef} role={editable ? 'grid' : undefined} aria-multiselectable={editable || undefined} onCopy={kopieren} onPaste={eingefuegt} aria-rowcount={rows.length + (handy ? 1 : 2)} className={cn('border-collapse text-sm', festeBreiten ? 'w-max' : 'w-full')}>
+                <table ref={tableRef} aria-busy={loading || undefined} role={editable ? 'grid' : undefined} aria-multiselectable={editable || undefined} onCopy={kopieren} onPaste={eingefuegt} aria-rowcount={(server?.total ?? rows.length) + (handy ? 1 : 2)} className={cn('border-collapse text-sm', festeBreiten ? 'w-max' : 'w-full')}>
                     <caption className="sr-only">
                         {caption}
                         {editable && '. Zelle mit Pfeiltasten wählen, mit Umschalt einen Bereich; Enter bearbeitet, Esc bricht ab.'}
@@ -1587,7 +1696,18 @@ export function DataTable<T extends DataRow>({
                         )}
                     </thead>
                     <tbody>
-                        {gefiltert.length === 0 && (
+                        {ersteLadung &&
+                            Array.from({ length: 5 }, (_, i) => (
+                                <tr key={i} aria-hidden="true" data-edx="tabellen" data-slot="table-loading" className="border-t border-border">
+                                    {selectable && <td className="px-2" />}
+                                    {cols.map((c) => (
+                                        <td key={c.key} className="h-9 px-2">
+                                            <Skeleton className="h-4 w-full max-w-32" />
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))}
+                        {gefiltert.length === 0 && !loading && !error && (
                             <tr data-edx="tabellen" data-slot="table-empty">
                                 <td colSpan={cols.length + (selectable ? 1 : 0)} className="p-0">
                                     {/* so breit wie der sichtbare Bereich, damit der Hinweis nie daneben steht */}
@@ -1616,6 +1736,7 @@ export function DataTable<T extends DataRow>({
                 </div>,
                 )
             )}
+            {server && <Pagination page={Math.min(page, seiten)} pageCount={seiten} onPageChange={(p) => setSeite({ kriterien, page: p })} label={`Seiten: ${caption}`} />}
             {mitMenue && (
                 <p role="status" className={meldung ? 'text-xs text-muted-foreground' : 'sr-only'}>
                     {meldung}

@@ -158,6 +158,12 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
   Server bei der Person, nicht im Browser: Filter können Personendaten enthalten.
 - **Kontextmenü** (2.23): Rechtsklick, langes Drücken, Umschalt+F10 oder Menütaste auf Zelle und Spaltenkopf; eigene Einträge
   mit `rowMenu`. Dieselben Aktionen stehen immer auch sichtbar zur Verfügung (Knöpfe, «Spalten», `MoreMenu` in der Zeile).
+- **Laden und Fehler** (#389, DS26): `loading` zeigt beim ersten Laden Platzhalterzeilen, beim Nachladen bleiben die Zeilen
+  stehen. `error` meldet den Fehler über der Tabelle mit «Nochmals versuchen» (`onRetry`); geladene Zeilen bleiben sichtbar.
+- **Seite für Seite vom Server** (`server`, #389): für grosse Listen und Personendaten. Der Browser erhält nur die sichtbare
+  Seite (Datenminimierung); Suche, Filter, Sortierung und Seite gehen als Anfrage (`DataTableQuery`) an das Modul, beim
+  Tippen nach 0,3 Sekunden. Ohne Gruppen und Export, weil beides alle Zeilen braucht; einen Export macht dann der Server.
+  «Alle auswählen» gilt für die sichtbare Seite. Der Server prüft die Rechte bei jeder Anfrage selbst.
 - **Aus dem INTRANET noch offen** (nach Bedarf): Gruppieren nach Mehrfachwerten (#359), eigene Exporte, Sortieren-Dialog mit
   drei Stufen (Umschalt+Klick kann dasselbe).
 

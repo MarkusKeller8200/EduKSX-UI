@@ -106,6 +106,8 @@ async function main() {
                 await seite.goto(`${basis}#/${id}`, { waitUntil: 'networkidle' });
                 await seite.addStyleTag({ content: RUHIG });
                 await seite.evaluate(() => document.fonts.ready);
+                // Tabellen, die Daten erst holen (#389), fertig laden lassen, sonst hinge das Bild vom Zeitpunkt ab
+                await seite.waitForFunction(() => !document.querySelector('[data-slot="data-table"] [aria-busy="true"]'));
                 await seite.waitForTimeout(150);
                 // Nur der Bereich «Beispiele» (Baustein-Seiten nach der Vorlage), sonst der ganze Inhalt
                 const bereich = seite.locator('[data-slot="baustein-beispiele"]');
