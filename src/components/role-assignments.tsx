@@ -10,6 +10,7 @@ import { SkeletonText } from './loading';
 import { RadioGroup } from './radio-group';
 import { contactLink, day, suspension, validity } from './rights-overview';
 import { CheckSymbol, ClockSymbol, MinusSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Rollen im Modul vergeben» (KONZEPT-BAUSTEINE 2.74, #264; EduKSX-Architektur KONZEPT-ROLLEN §8m, VM1–VM21).
@@ -91,7 +92,7 @@ export type AssignmentRequest =
     | { action: 'suspend'; person: string; role: string; until: string; reason: SuspensionReason }
     | { action: 'revoke' | 'resume'; person: string; role: string };
 
-export const ROLE_ASSIGNMENTS_LABELS = {
+export const ROLE_ASSIGNMENTS_LABELS = texts({
     title: 'Rollen vergeben',
     school: 'Schule',
     intro: 'Rollen dieses Moduls geben, entziehen oder aussetzen. Jede Änderung wird in Ident bestätigt und gespeichert.',
@@ -162,7 +163,7 @@ export const ROLE_ASSIGNMENTS_LABELS = {
     resultSuspended: 'Rolle ausgesetzt.',
     resultResumed: 'Aussetzung aufgehoben.',
     resultCancelled: 'In Ident abgebrochen. Es wurde nichts geändert.',
-};
+});
 export type RoleAssignmentsLabels = typeof ROLE_ASSIGNMENTS_LABELS;
 
 export type RoleAssignmentsProps = {
@@ -243,6 +244,7 @@ function StateBadge({ state, t }: { state: AssignedRole['state']; t: RoleAssignm
 
 /** Formular eines Schritts; wird mit jedem Öffnen neu angelegt, darum bleibt keine Eingabe stehen. */
 function StepForm({ step, data, t, formId, busy, onSubmit }: { step: Step; data: RoleAssignmentsData; t: RoleAssignmentsLabels; formId: string; busy: boolean; onSubmit: (request: AssignmentRequest) => void }) {
+    useUiLanguage();
     const { action, person, role } = step;
     const [chosen, setChosen] = useState('');
     const [until, setUntil] = useState('');
@@ -255,7 +257,7 @@ function StepForm({ step, data, t, formId, busy, onSubmit }: { step: Step; data:
     const option = options.find((r) => r.role === chosen);
     const errors = {
         role: action === 'assign' && !option ? t.roleMissing : undefined,
-        until: needsEnd && !(until >= limits.earliest_end && until <= latest) ? `Ein Datum vom ${day(limits.earliest_end)} bis ${day(latest)} wählen.` : undefined,
+        until: needsEnd && !(until >= limits.earliest_end && until <= latest) ? tr('Ein Datum vom {0} bis {1} wählen.', day(limits.earliest_end), day(latest)) : undefined,
         reason: action === 'suspend' && !reason ? t.reasonMissing : undefined,
     };
 
@@ -310,7 +312,7 @@ function StepForm({ step, data, t, formId, busy, onSubmit }: { step: Step; data:
                 <Field
                     label={action === 'assign' ? t.until : t.suspendUntil}
                     required
-                    hint={action === 'assign' ? `Spätestens ${day(latest)}` : `Allein bis ${day(limits.suspend_alone_until)}, spätestens ${day(latest)}. ${t.suspendRepeated}`}
+                    hint={action === 'assign' ? tr('Spätestens {0}', day(latest)) : tr('Allein bis {0}, spätestens {1}. {2}', day(limits.suspend_alone_until), day(latest), t.suspendRepeated)}
                     error={checked && errors.until}
                 >
                     <Input type="date" min={limits.earliest_end} max={latest} value={until} onChange={(e) => setUntil(e.target.value)} className="max-w-44" />
@@ -341,6 +343,7 @@ function StepForm({ step, data, t, formId, busy, onSubmit }: { step: Step; data:
 }
 
 export function RoleAssignments({ data, loadProblem, onRetry, onAction, result, onDismissResult, toolbar, footer, level = 2, labels, className }: RoleAssignmentsProps) {
+    useUiLanguage();
     const t = { ...ROLE_ASSIGNMENTS_LABELS, ...labels };
     const H = `h${level}` as 'h2';
     const HList = `h${level + 1}` as 'h3';

@@ -40,6 +40,14 @@
       "types": "./dist/lucide.d.ts",
       "import": "./dist/lucide.js"
     },
+    "./languages/en": {
+      "types": "./dist/languages/en.d.ts",
+      "import": "./dist/languages/en.js"
+    },
+    "./languages/gsw": {
+      "types": "./dist/languages/gsw.d.ts",
+      "import": "./dist/languages/gsw.js"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
     "./eduksx.css": "./dist/eduksx.css",

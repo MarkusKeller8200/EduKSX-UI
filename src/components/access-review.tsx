@@ -9,6 +9,7 @@ import { Dialog } from './dialog';
 import { RadioGroup } from './radio-group';
 import { day, validity } from './rights-overview';
 import { CheckSymbol, ClockSymbol, MinusSymbol } from './symbols';
+import { texts, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Überprüfung der Zuweisungen» für das Portal von EduKSX-Ident (KONZEPT-BAUSTEINE 2.76, #255;
@@ -70,7 +71,7 @@ export type AccessReviewData = {
 
 export type AccessReviewDecision = { id: string; decision: ReviewDecision };
 
-export const ACCESS_REVIEW_LABELS = {
+export const ACCESS_REVIEW_LABELS = texts({
     title: 'Zuweisungen überprüfen',
     school: 'Schule',
     intro: 'Braucht jede Person ihre Zugehörigkeit und ihre Rollen noch? Was nicht bestätigt ist, wird nach der Frist gesperrt.',
@@ -125,7 +126,7 @@ export const ACCESS_REVIEW_LABELS = {
     problemUnavailable: 'Ident ist zurzeit nicht erreichbar. Bitte später nochmals versuchen.',
     resultSaved: 'Entscheide gespeichert.',
     resultCancelled: 'Abgebrochen. Es wurde nichts gespeichert.',
-};
+});
 export type AccessReviewLabels = typeof ACCESS_REVIEW_LABELS;
 
 export type AccessReviewProps = {
@@ -199,6 +200,7 @@ function StateBadge({ state, t }: { state: ReviewItem['state']; t: AccessReviewL
 }
 
 export function AccessReview({ data, loadProblem, onRetry, onAction, result, onDismissResult, toolbar, footer, level = 2, labels, className }: AccessReviewProps) {
+    useUiLanguage();
     const t = { ...ACCESS_REVIEW_LABELS, ...labels };
     const HList = `h${level + 1}` as 'h3';
     const HPerson = `h${level + 2}` as 'h4';

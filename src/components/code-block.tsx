@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { cn } from '../lib/cn';
 import { CheckSymbol, CopySymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Codeblock» (Daten anzeigen, KONZEPT-BAUSTEINE 2.45): Code, Konsolenausgabe und Vergleiche mit Kopfzeile,
@@ -46,6 +47,7 @@ export function CodeBlock({
     lineNumbers?: boolean;
     className?: string;
 }) {
+    useUiLanguage();
     const [copied, setCopied] = useState(false);
     const lines = code.replace(/\n$/, '').split('\n');
     const consoleLike = variant === 'console';
@@ -62,7 +64,7 @@ export function CodeBlock({
         <figure data-edx="codeblock" data-slot="code-block" data-variant={variant} className={cn('overflow-hidden rounded-lg border border-border text-sm', consoleLike ? 'bg-console text-console-foreground' : 'bg-muted/40', className)}>
             <figcaption className={cn('flex items-center justify-between gap-2 border-b px-3 py-1.5 text-xs', consoleLike ? 'border-console-accent text-console-muted' : 'border-border bg-muted/60 text-muted-foreground')}>
                 <span className="truncate" translate="no">
-                    {title ?? language ?? (consoleLike ? 'Konsole' : 'Code')}
+                    {title ?? language ?? (consoleLike ? tr('Konsole') : tr('Code'))}
                 </span>
                 <button
                     type="button"
@@ -70,7 +72,7 @@ export function CodeBlock({
                     className={cn('inline-flex min-h-7 items-center gap-1 rounded px-1.5 focus-visible:outline-2 focus-visible:outline-ring', consoleLike ? 'hover:bg-console-accent' : 'hover:bg-accent')}
                 >
                     {copied ? <CheckSymbol className="size-3.5" /> : <CopySymbol className="size-3.5" />}
-                    <span aria-live="polite">{copied ? 'Kopiert' : 'Kopieren'}</span>
+                    <span aria-live="polite">{copied ? tr('Kopiert') : tr('Kopieren')}</span>
                 </button>
             </figcaption>
             <pre tabIndex={0} className="overflow-x-auto p-3 font-mono text-xs leading-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring" translate="no">
@@ -89,7 +91,7 @@ export function CodeBlock({
                                         {i + 1}
                                     </span>
                                 )}
-                                {kind && <span className="sr-only">{kind === 'add' ? 'neu: ' : 'entfernt: '}</span>}
+                                {kind && <span className="sr-only">{kind === 'add' ? tr('neu: ') : tr('entfernt: ')}</span>}
                                 {prompt ? (
                                     <>
                                         <span className="select-none text-console-prompt">$ </span>

@@ -8,6 +8,7 @@ import { Field, Input } from './field';
 import { OneTimeCodeInput } from './one-time-code';
 import { GOOGLE_LOGO, MICROSOFT_LOGO } from './provider-logos.data';
 import { EyeOffSymbol, EyeSymbol, KeySymbol, LogInSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Anmeldung (KONZEPT-BAUSTEINE §2.47), übernommen aus dem Aufbau der INTRANET-Anmeldeseite (auth-simple-layout,
@@ -71,7 +72,8 @@ export async function runCheck(pruefen: () => Pruefung, ersatz: string): Promise
 }
 
 /** Trenner «oder» zwischen zwei Wegen */
-export function OrDivider({ children = 'oder' }: { children?: ReactNode }) {
+export function OrDivider({ children = tr('oder') }: { children?: ReactNode }) {
+    useUiLanguage();
     return (
         <div data-edx="anmeldung" data-slot="or-divider" className="flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
             {children}
@@ -97,12 +99,12 @@ export type LoginProvider = {
     icon?: ReactNode;
 };
 
-const ANBIETER: Record<string, string> = {
+const ANBIETER: Record<string, string> = texts({
     ident: 'Mit EduKSX-Ident anmelden',
     microsoft: 'Mit Microsoft anmelden',
     google: 'Mit Google anmelden',
     edulog: 'Mit Edulog anmelden',
-};
+});
 
 const LOGOS: Record<string, ReactNode> = {
     ident: <EduksxIcon name="ident" className="size-5" />,
@@ -118,6 +120,7 @@ const LOGOS: Record<string, ReactNode> = {
 
 /** Knöpfe der eingeschalteten Anbieter, in der übergebenen Reihenfolge. */
 export function LoginProviders({ providers, className }: { providers: LoginProvider[]; className?: string }) {
+    useUiLanguage();
     if (providers.length === 0) return null;
     return (
         <ul data-edx="anmeldung" data-slot="login-providers" className={cn('grid grid-cols-1 gap-2', className)}>
@@ -135,7 +138,7 @@ export function LoginProviders({ providers, className }: { providers: LoginProvi
 
 export type LoginValues = { benutzer: string; passwort: string };
 
-const KENNUNG = { username: 'Benutzername', email: 'E-Mail', both: 'Benutzername oder E-Mail' };
+const KENNUNG = texts({ username: 'Benutzername', email: 'E-Mail', both: 'Benutzername oder E-Mail' });
 
 export type LoginFormProps = {
     /** Prüft die Anmeldung; gibt bei Fehler eine Meldung zurück (oder wirft), sonst nichts. Ohne Passwort-Anmeldung nicht nötig. */
@@ -181,8 +184,8 @@ export function LoginForm({
     defaultUser = '',
     identifier = 'username',
     userLabel = KENNUNG[identifier],
-    passwordLabel = 'Passwort',
-    submitLabel = 'Anmelden',
+    passwordLabel = tr('Passwort'),
+    submitLabel = tr('Anmelden'),
     password = true,
     onPasskey,
     providers = [],
@@ -191,6 +194,7 @@ export function LoginForm({
     notice,
     className,
 }: LoginFormProps) {
+    useUiLanguage();
     const [benutzer, setBenutzer] = useState(defaultUser);
     const [passwort, setPasswort] = useState('');
     const [zeigen, setZeigen] = useState(false);
@@ -208,7 +212,7 @@ export function LoginForm({
         if (laeuft || !onSubmit) return;
         setLaeuft('passwort');
         setFehler(null);
-        const meldung = await runCheck(() => onSubmit({ benutzer: benutzer.trim(), passwort }), NICHT_MOEGLICH);
+        const meldung = await runCheck(() => onSubmit({ benutzer: benutzer.trim(), passwort }), tr(NICHT_MOEGLICH));
         setLaeuft(null);
         if (meldung) {
             setFehler(meldung);
@@ -221,14 +225,14 @@ export function LoginForm({
         if (laeuft || !onPasskey) return;
         setLaeuft('passkey');
         setFehler(null);
-        const meldung = await runPasskey(onPasskey, PASSKEY_ABGEBROCHEN);
+        const meldung = await runPasskey(onPasskey, tr(PASSKEY_ABGEBROCHEN));
         setLaeuft(null);
         if (meldung) setFehler(meldung);
     };
 
     const passkeyKnopf = onPasskey && kannPasskey && (
         <Button variant={password ? 'outline' : 'default'} loading={laeuft === 'passkey'} disabled={laeuft === 'passwort'} icon={<KeySymbol />} onClick={mitPasskey}>
-            Mit Passkey anmelden
+            {tr('Mit Passkey anmelden')}
         </Button>
     );
 
@@ -254,7 +258,7 @@ export function LoginForm({
                             autoFocus={!defaultUser}
                         />
                     </Field>
-                    <Field label={passwordLabel} id={passwortId} required hint={gross ? 'Feststelltaste ist aktiv.' : undefined}>
+                    <Field label={passwordLabel} id={passwortId} required hint={gross ? tr('Feststelltaste ist aktiv.') : undefined}>
                         <div className="relative">
                             <Input
                                 ref={passwortFeld}
@@ -269,7 +273,7 @@ export function LoginForm({
                                 className="pr-10"
                             />
                             <span className="absolute inset-y-0 right-0 flex items-center pr-0.5">
-                                <IconButton type="button" size="icon-sm" label={zeigen ? 'Passwort verbergen' : 'Passwort anzeigen'} pressed={zeigen} icon={zeigen ? <EyeOffSymbol /> : <EyeSymbol />} onClick={() => setZeigen((z) => !z)} />
+                                <IconButton type="button" size="icon-sm" label={zeigen ? tr('Passwort verbergen') : tr('Passwort anzeigen')} pressed={zeigen} icon={zeigen ? <EyeOffSymbol /> : <EyeSymbol />} onClick={() => setZeigen((z) => !z)} />
                             </span>
                         </div>
                     </Field>
@@ -279,22 +283,22 @@ export function LoginForm({
                     {forgotHref && (
                         <p className="text-center text-sm">
                             <a href={forgotHref} className={LINK}>
-                                Passwort vergessen?
+                                {tr('Passwort vergessen?')}
                             </a>
                         </p>
                     )}
                 </form>
             )}
-            {!password && onPasskey && !kannPasskey && <Alert variant="warning">Dieser Browser unterstützt keine Passkeys. Bitte einen aktuellen Browser verwenden.</Alert>}
+            {!password && onPasskey && !kannPasskey && <Alert variant="warning">{tr('Dieser Browser unterstützt keine Passkeys. Bitte einen aktuellen Browser verwenden.')}</Alert>}
             {password && (passkeyKnopf || providers.length > 0) && <OrDivider />}
             {passkeyKnopf}
             {!password && onPasskey && providers.length > 0 && <OrDivider />}
             <LoginProviders providers={providers} />
             {registerHref && (
                 <p className="text-center text-sm text-muted-foreground">
-                    Noch kein Konto?{' '}
+                    {tr('Noch kein Konto?')}{' '}
                     <a href={registerHref} className={LINK}>
-                        Konto erstellen
+                        {tr('Konto erstellen')}
                     </a>
                 </p>
             )}
@@ -326,7 +330,8 @@ export type OneTimeCodeFormProps = {
 };
 
 /** Anmeldung, Schritt 2: Einmalcode oder Wiederherstellungscode. */
-export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery = true, onPasskey, resetHref, submitLabel = 'Anmelden', className }: OneTimeCodeFormProps) {
+export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery = true, onPasskey, resetHref, submitLabel = tr('Anmelden'), className }: OneTimeCodeFormProps) {
+    useUiLanguage();
     const [method, setMethod] = useState<OneTimeCodeValues['method']>('totp');
     const [code, setCode] = useState('');
     const [laeuft, setLaeuft] = useState<'code' | 'passkey' | null>(null);
@@ -341,7 +346,7 @@ export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery =
         if (laeuft) return;
         setLaeuft('code');
         setFehler(null);
-        const meldung = await runCheck(() => onSubmit({ code: code.trim(), method }), NICHT_MOEGLICH);
+        const meldung = await runCheck(() => onSubmit({ code: code.trim(), method }), tr(NICHT_MOEGLICH));
         setLaeuft(null);
         if (meldung) {
             setFehler(meldung);
@@ -353,7 +358,7 @@ export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery =
         if (laeuft || !onPasskey) return;
         setLaeuft('passkey');
         setFehler(null);
-        const meldung = await runPasskey(onPasskey, PASSKEY_ABGEBROCHEN);
+        const meldung = await runPasskey(onPasskey, tr(PASSKEY_ABGEBROCHEN));
         setLaeuft(null);
         if (meldung) setFehler(meldung);
     };
@@ -369,12 +374,12 @@ export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery =
             {account && (
                 <div className="grid grid-cols-1 gap-1 rounded-md border border-border bg-muted px-3 py-2 text-sm">
                     <p>
-                        <span className="text-muted-foreground">Konto </span>
+                        <span className="text-muted-foreground">{tr('Konto')} </span>
                         <span className="font-medium break-all">{account}</span>
                     </p>
                     {onChangeAccount && (
                         <Button variant="link" className="justify-self-start" onClick={onChangeAccount}>
-                            Mit anderem Konto anmelden
+                            {tr('Mit anderem Konto anmelden')}
                         </Button>
                     )}
                 </div>
@@ -386,11 +391,11 @@ export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery =
             )}
             <form onSubmit={absenden} className="grid grid-cols-1 gap-4">
                 {totp ? (
-                    <Field key="totp" label="Einmalcode" required hint="Sechs Ziffern aus der Authenticator-App oder dem Passwort-Tresor.">
+                    <Field key="totp" label={tr('Einmalcode')} required hint={tr('Sechs Ziffern aus der Authenticator-App oder dem Passwort-Tresor.')}>
                         <OneTimeCodeInput ref={feld} name="code" value={code} onValueChange={setCode} autoFocus />
                     </Field>
                 ) : (
-                    <Field key="recovery" label="Wiederherstellungscode" required hint="Einer der Codes, die beim Einrichten angezeigt wurden. Jeder gilt nur einmal.">
+                    <Field key="recovery" label={tr('Wiederherstellungscode')} required hint={tr('Einer der Codes, die beim Einrichten angezeigt wurden. Jeder gilt nur einmal.')}>
                         <Input ref={feld} name="recovery-code" autoComplete="off" autoCapitalize="none" spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} className="font-mono" />
                     </Field>
                 )}
@@ -402,7 +407,7 @@ export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery =
                 <>
                     <OrDivider />
                     <Button variant="outline" loading={laeuft === 'passkey'} disabled={laeuft === 'code'} icon={<KeySymbol />} onClick={mitPasskey}>
-                        Mit Passkey anmelden
+                        {tr('Mit Passkey anmelden')}
                     </Button>
                 </>
             )}
@@ -410,12 +415,12 @@ export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery =
                 <div className="grid justify-items-center gap-2 text-sm">
                     {recovery && (
                         <Button variant="link" className="whitespace-normal!" onClick={wechseln}>
-                            {totp ? 'Wiederherstellungscode verwenden' : 'Einmalcode verwenden'}
+                            {totp ? tr('Wiederherstellungscode verwenden') : tr('Einmalcode verwenden')}
                         </Button>
                     )}
                     {resetHref && (
                         <a href={resetHref} className={LINK}>
-                            Zweiten Faktor zurücksetzen
+                            {tr('Zweiten Faktor zurücksetzen')}
                         </a>
                     )}
                 </div>

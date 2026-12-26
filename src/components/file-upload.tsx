@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { PROGRESS_CLASSES } from '../lib/native-bars';
 import { Button, IconButton } from './button';
 import { ErrorSymbol, FileSymbol, RefreshSymbol, UploadSymbol, XSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Datei hochladen» (Eingabe, KONZEPT-BAUSTEINE 2.33): Ablagefläche zum Hineinziehen oder Anklicken
@@ -32,8 +33,8 @@ export function acceptsFile(file: File, accept?: string): boolean {
 
 export function checkFiles(files: File[], { accept, maxSize, typeLabel }: { accept?: string; maxSize?: number; typeLabel?: string }): FileCheck[] {
     return files.map((file) => {
-        if (!acceptsFile(file, accept)) return { file, error: `Dateityp nicht erlaubt${typeLabel ? ` (erlaubt: ${typeLabel})` : ''}.` };
-        if (maxSize && file.size > maxSize) return { file, error: `Datei zu gross (${formatBytes(file.size)}, höchstens ${formatBytes(maxSize)}).` };
+        if (!acceptsFile(file, accept)) return { file, error: tr('Dateityp nicht erlaubt{0}.', typeLabel ? tr(' (erlaubt: {0})', typeLabel) : '') };
+        if (maxSize && file.size > maxSize) return { file, error: tr('Datei zu gross ({0}, höchstens {1}).', formatBytes(file.size), formatBytes(maxSize)) };
         return { file };
     });
 }
@@ -54,7 +55,8 @@ export type FileDropProps = {
     className?: string;
 };
 
-export function FileDrop({ files, onFilesChange, label = 'Datei hierher ziehen oder auswählen', accept, typeLabel, maxSize, multiple = false, disabled, className }: FileDropProps) {
+export function FileDrop({ files, onFilesChange, label = tr('Datei hierher ziehen oder auswählen'), accept, typeLabel, maxSize, multiple = false, disabled, className }: FileDropProps) {
+    useUiLanguage();
     const feld = useRef<HTMLInputElement>(null);
     const hinweisId = useId();
     const [ueber, setUeber] = useState(false);
@@ -65,7 +67,7 @@ export function FileDrop({ files, onFilesChange, label = 'Datei hierher ziehen o
         setFehler(geprueft.filter((c) => c.error));
         if (gut.length) onFilesChange(multiple ? [...files, ...gut.filter((g) => !files.some((f) => f.name === g.name && f.size === g.size))] : gut);
     };
-    const hinweis = [typeLabel, maxSize ? `höchstens ${formatBytes(maxSize)}` : '', multiple ? 'mehrere möglich' : ''].filter(Boolean).join(' · ');
+    const hinweis = [typeLabel, maxSize ? tr('höchstens {0}', formatBytes(maxSize)) : '', multiple ? tr('mehrere möglich') : ''].filter(Boolean).join(' · ');
     return (
         <div data-edx="datei-hochladen" className={cn('grid gap-3', className)} data-slot="file-drop">
             <button
@@ -91,7 +93,7 @@ export function FileDrop({ files, onFilesChange, label = 'Datei hierher ziehen o
                 )}
             >
                 <UploadSymbol className="size-6 text-muted-foreground" />
-                <span className="font-medium text-foreground">{ueber && !disabled ? 'Hier ablegen' : label}</span>
+                <span className="font-medium text-foreground">{ueber && !disabled ? tr('Hier ablegen') : label}</span>
                 {hinweis && (
                     <span id={hinweisId} className="text-muted-foreground">
                         {hinweis}
@@ -115,13 +117,13 @@ export function FileDrop({ files, onFilesChange, label = 'Datei hierher ziehen o
                     <p key={f.file.name} className="flex items-start gap-1.5 text-sm font-medium text-destructive-foreground">
                         <ErrorSymbol className="mt-0.5 size-4 shrink-0" />
                         <span>
-                            <span className="sr-only">Fehler:</span> {f.file.name}: {f.error}
+                            <span className="sr-only">{tr('Fehler:')}</span> {f.file.name}: {f.error}
                         </span>
                     </p>
                 ))}
             </div>
             {files.length > 0 && (
-                <ul aria-label="Gewählte Dateien" className="grid gap-2">
+                <ul aria-label={tr('Gewählte Dateien')} className="grid gap-2">
                     {files.map((f) => (
                         <li key={`${f.name}-${f.size}`}>
                             <Attachment file={f} onRemove={() => onFilesChange(files.filter((x) => x !== f))} />
@@ -146,6 +148,7 @@ export type AttachmentProps = {
 
 /** Anhang als Zeile: Vorschaubild (Bilder) oder Symbol, Name, Grösse, Fortschritt oder Fehler, Nochmals versuchen, Entfernen. */
 export function Attachment({ file, progress, error, onRetry, onRemove, className }: AttachmentProps) {
+    useUiLanguage();
     // Vorschau über ein Canvas statt <img src>: Die Datei wird nie als URL ins DOM geschrieben (CodeQL js/xss-through-dom, #170).
     const leinwand = useRef<HTMLCanvasElement>(null);
     const [bild, setBild] = useState(false);
@@ -179,11 +182,11 @@ export function Attachment({ file, progress, error, onRetry, onRemove, className
                 <p className="truncate font-medium text-foreground">{file.name}</p>
                 {error ? (
                     <p className="text-destructive-foreground">
-                        <span className="sr-only">Fehler:</span> {error}
+                        <span className="sr-only">{tr('Fehler:')}</span> {error}
                     </p>
                 ) : progress !== undefined && progress < 100 ? (
                     <div className="mt-1 flex items-center gap-2">
-                        <progress max={100} value={progress} aria-label={`${file.name} wird hochgeladen`} className={cn('h-1.5 flex-1', PROGRESS_CLASSES)} />
+                        <progress max={100} value={progress} aria-label={tr('{0} wird hochgeladen', file.name)} className={cn('h-1.5 flex-1', PROGRESS_CLASSES)} />
                         <span className="text-xs tabular-nums text-muted-foreground">{progress} %</span>
                     </div>
                 ) : (
@@ -191,11 +194,11 @@ export function Attachment({ file, progress, error, onRetry, onRemove, className
                 )}
             </div>
             {Boolean(error) && onRetry && (
-                <Button variant="outline" size="sm" className="shrink-0" onClick={onRetry} aria-label={`Nochmals versuchen: ${file.name}`}>
-                    <RefreshSymbol /> <span className="sr-only desk:not-sr-only">Nochmals versuchen</span>
+                <Button variant="outline" size="sm" className="shrink-0" onClick={onRetry} aria-label={tr('Nochmals versuchen: {0}', file.name)}>
+                    <RefreshSymbol /> <span className="sr-only desk:not-sr-only">{tr('Nochmals versuchen')}</span>
                 </Button>
             )}
-            {onRemove && <IconButton label={`${file.name} entfernen`} icon={<XSymbol />} size="icon-sm" onClick={onRemove} />}
+            {onRemove && <IconButton label={tr('{0} entfernen', file.name)} icon={<XSymbol />} size="icon-sm" onClick={onRemove} />}
         </div>
     );
 }

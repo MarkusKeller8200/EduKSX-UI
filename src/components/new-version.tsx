@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Banner } from './banner';
 import { Button } from './button';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Neue Version» (KONZEPT-BAUSTEINE 2.48, #162): Die geöffnete App merkt, dass eine neue Version ausgerollt
@@ -26,12 +27,12 @@ export const NEW_VERSION_INTERVAL_DEFAULT = 5 * 60_000;
 /** Speicher für «Später» (nur diese Sitzung, je Version). */
 export const NEW_VERSION_STORAGE_KEY = 'eduksx:neue-version-spaeter';
 
-export const NEW_VERSION_LABELS = {
+export const NEW_VERSION_LABELS = texts({
     title: 'Neue Version verfügbar:',
     reload: 'Neu laden',
     later: 'Später',
-    text: (v: string) => `Version ${v} ist bereit. Vor dem Neuladen nicht gespeicherte Eingaben sichern.`,
-} as const;
+    text: (v: string) => tr('Version {0} ist bereit. Vor dem Neuladen nicht gespeicherte Eingaben sichern.', v),
+} as const);
 
 /** Kennung einer Ausrollung: Build, wenn vorhanden, sonst Version. */
 export function versionKey(v: AppVersion): string {
@@ -143,12 +144,13 @@ export type NewVersionBannerProps = {
 
 /** Banner «Neue Version verfügbar» mit «Neu laden» (Hauptaktion) und «Später». */
 export function NewVersionBanner({ latest, onReload, onLater, className }: NewVersionBannerProps) {
+    useUiLanguage();
     return (
         <Banner
             data-edx="neue-version"
             variant="info"
             data-new-version=""
-            aria-label="Neue Version"
+            aria-label={tr('Neue Version')}
             title={NEW_VERSION_LABELS.title}
             className={className}
             action={
@@ -176,6 +178,7 @@ export type NewVersionNoticeProps = UseNewVersionOptions & { className?: string 
  * (höfliche Live-Region, die schon vorher da ist) und zeigt dann das Banner.
  */
 export function NewVersionNotice({ className, ...options }: NewVersionNoticeProps) {
+    useUiLanguage();
     const { latest, available, dismiss, reload } = useNewVersion(options);
     return (
         <>

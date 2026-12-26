@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import type { CommandItem } from './command-palette';
+import { texts } from '../lib/i18n';
 
 /*
  * Baustein «Entwicklermodus» (#281, DS39, KONZEPT-BAUSTEINE 2.75): zeigt in einem Modul, welche Bausteine aus
@@ -34,13 +35,13 @@ function schreiben(view: InspectorView | null) {
     }
 }
 
-const BEFEHL: CommandItem = {
+const BEFEHL: CommandItem = texts({
     id: 'eduksx:ui-bausteine',
     group: 'Entwicklung',
     label: 'UI-Bausteine anzeigen oder ausblenden',
     keywords: 'entwicklermodus developer inspector rahmen kennung edx-ui element',
     onSelect: () => window.dispatchEvent(new Event(DEVELOPER_MODE_EVENT)),
-};
+});
 
 /** Befehl für die Suche (Ctrl/⌘ K) des Moduls; ohne Freigabe eine leere Liste. */
 export function developerModeCommands(allowed: boolean): CommandItem[] {

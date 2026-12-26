@@ -2,6 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { InfoSymbol, SuccessSymbol, WarningSymbol, WifiOffSymbol, XSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Banner» (Rückmeldung, KONZEPT-BAUSTEINE 2.12): Hinweis über die ganze Breite oben auf der Seite, z. B.
@@ -10,14 +11,14 @@ import { InfoSymbol, SuccessSymbol, WarningSymbol, WifiOffSymbol, XSymbol } from
 
 export type BannerVariant = 'info' | 'warning' | 'success' | 'offline';
 
-const VARIANTS: Record<BannerVariant, { box: string; icon: string; Symbol: typeof InfoSymbol; label: string }> = {
+const VARIANTS: Record<BannerVariant, { box: string; icon: string; Symbol: typeof InfoSymbol; label: string }> = texts({
     info: { box: 'border-info bg-info-soft', icon: 'text-info', Symbol: InfoSymbol, label: 'Hinweis' },
     warning: { box: 'border-warning bg-warning-soft', icon: 'text-warning', Symbol: WarningSymbol, label: 'Warnung' },
     success: { box: 'border-success bg-success-soft', icon: 'text-success', Symbol: SuccessSymbol, label: 'Erfolg' },
     offline: { box: 'border-border bg-muted', icon: 'text-foreground', Symbol: WifiOffSymbol, label: 'Offline' },
-};
+});
 
-export const BANNER_LABELS: Record<BannerVariant, string> = { info: 'Hinweis', warning: 'Warnung', success: 'Erfolg', offline: 'Offline' };
+export const BANNER_LABELS: Record<BannerVariant, string> = texts({ info: 'Hinweis', warning: 'Warnung', success: 'Erfolg', offline: 'Offline' });
 
 export type BannerProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
     variant?: BannerVariant;
@@ -31,7 +32,8 @@ export type BannerProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
 };
 
 /** Banner über die ganze Breite (`role="region"` mit Namen, damit es in der Seitenübersicht erscheint). */
-export function Banner({ variant = 'info', title, action, onDismiss, dismissLabel = 'Banner schliessen', className, children, ...rest }: BannerProps) {
+export function Banner({ variant = 'info', title, action, onDismiss, dismissLabel = tr('Banner schliessen'), className, children, ...rest }: BannerProps) {
+    useUiLanguage();
     const v = VARIANTS[variant];
     return (
         <div

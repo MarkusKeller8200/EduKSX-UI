@@ -6,6 +6,7 @@ import { Field } from './field';
 import { SearchField } from './input-group';
 import { StatCount } from './stat-count';
 import { ToggleGroup } from './toggle';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Sitemap» (#206, KONZEPT-BAUSTEINE §2.72, Kennung EDX-UI:sitemap). Seite `/sitemap` jedes Moduls für Menschen:
@@ -29,7 +30,7 @@ export type SitemapLabels = {
     via: string;
 };
 
-export const SITEMAP_LABELS: SitemapLabels = {
+export const SITEMAP_LABELS: SitemapLabels = texts({
     pages: 'Seiten',
     withoutMenu: 'ohne Menüpunkt',
     search: 'Seiten suchen',
@@ -39,11 +40,11 @@ export const SITEMAP_LABELS: SitemapLabels = {
     onlyWithoutMenu: 'Nur ohne Menüpunkt',
     jumpTo: 'Abschnitte',
     noResults: 'Keine Treffer.',
-    results: (n) => (n === 1 ? '1 Seite gefunden' : `${n} Seiten gefunden`),
+    results: (n) => (n === 1 ? tr('1 Seite gefunden') : tr('{0} Seiten gefunden', n)),
     planned: 'geplant',
     reach: { link: 'über Seite', flow: 'Ablauf', mail: 'Mail/Brief' },
     via: 'Weg',
-};
+});
 
 /** Link-Baustein des Moduls (z. B. Inertia `Link`), damit Seitenwechsel ohne Neuladen gehen. */
 export type SitemapLinkComponent = ComponentType<{ href: string; className?: string; children: ReactNode }>;
@@ -112,6 +113,7 @@ function Knoten({ node, showPaths, l, Link }: { node: SitemapNode; showPaths: bo
 
 /** Sitemap-Seite: Kennzahlen, Suche, Filter, Sprungleiste und je Menügruppe ein Abschnitt mit verschachtelter Liste. */
 export function Sitemap({ sections, showPaths = true, labels, linkComponent, defaultFilter, className }: SitemapProps) {
+    useUiLanguage();
     const l = { ...SITEMAP_LABELS, ...labels, reach: { ...SITEMAP_LABELS.reach, ...labels?.reach } };
     const [query, setQuery] = useState(defaultFilter?.query ?? '');
     const [art, setArt] = useState<'all' | 'without'>(defaultFilter?.withoutMenuOnly ? 'without' : 'all');

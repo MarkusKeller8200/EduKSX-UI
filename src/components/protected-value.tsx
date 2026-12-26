@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { Button } from './button';
 import { EyeOffSymbol, EyeSymbol, LockSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Geschützter Wert» (Fachbausteine, KONZEPT-BAUSTEINE 2.86, KONZEPT-OBERFLAECHE 3.5): heikle Angaben erscheinen erst
@@ -27,7 +28,8 @@ export type ProtectedValueProps = {
 
 type Zustand = { art: 'verborgen' } | { art: 'laedt' } | { art: 'fehler' } | { art: 'sichtbar'; wert: ReactNode };
 
-export function ProtectedValue({ label, onReveal, allowed = true, deniedHint, notice = 'Das Anzeigen wird protokolliert.', hideAfter = 60, className }: ProtectedValueProps) {
+export function ProtectedValue({ label, onReveal, allowed = true, deniedHint, notice = tr('Das Anzeigen wird protokolliert.'), hideAfter = 60, className }: ProtectedValueProps) {
+    useUiLanguage();
     const [z, setZ] = useState<Zustand>({ art: 'verborgen' });
     const lauf = useRef(0);
     const hinweisId = useId();
@@ -61,7 +63,7 @@ export function ProtectedValue({ label, onReveal, allowed = true, deniedHint, no
         return (
             <span data-edx="geschuetzter-wert" data-slot="protected-value" data-state="denied" className={cn('inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground', className)}>
                 <LockSymbol className="size-4 shrink-0" />
-                <span>Keine Berechtigung{deniedHint ? <> · {deniedHint}</> : null}</span>
+                <span>{tr('Keine Berechtigung')}{deniedHint ? <> · {deniedHint}</> : null}</span>
             </span>
         );
     const sichtbar = z.art === 'sichtbar';
@@ -72,7 +74,7 @@ export function ProtectedValue({ label, onReveal, allowed = true, deniedHint, no
             ) : (
                 <span className="text-muted-foreground">
                     <span aria-hidden="true">••••••</span>
-                    <span className="sr-only">{label} verborgen</span>
+                    <span className="sr-only">{label} {tr('verborgen')}</span>
                 </span>
             )}
             <Button
@@ -80,11 +82,11 @@ export function ProtectedValue({ label, onReveal, allowed = true, deniedHint, no
                 size="sm"
                 icon={sichtbar ? <EyeOffSymbol /> : <EyeSymbol />}
                 loading={z.art === 'laedt'}
-                aria-label={sichtbar ? `Verbergen: ${label}` : `Anzeigen: ${label}`}
+                aria-label={sichtbar ? tr('Verbergen: {0}', label) : tr('Anzeigen: {0}', label)}
                 aria-describedby={notice && !sichtbar ? hinweisId : undefined}
                 onClick={sichtbar ? verbergen : () => void anzeigen()}
             >
-                {sichtbar ? 'Verbergen' : 'Anzeigen'}
+                {sichtbar ? tr('Verbergen') : tr('Anzeigen')}
             </Button>
             {notice && !sichtbar && (
                 <span id={hinweisId} className="text-xs text-muted-foreground">
@@ -93,11 +95,11 @@ export function ProtectedValue({ label, onReveal, allowed = true, deniedHint, no
             )}
             {/* Nur der Zustand wird angesagt, nie der Wert: Er würde sonst ungefragt laut vorgelesen. */}
             <span role="status" className="sr-only">
-                {sichtbar ? `${label} wird angezeigt` : ''}
+                {sichtbar ? tr('{0} wird angezeigt', label) : ''}
             </span>
             {z.art === 'fehler' && (
                 <span role="alert" className="text-destructive-foreground">
-                    Konnte nicht geladen werden. Bitte nochmals versuchen.
+                    {tr('Konnte nicht geladen werden. Bitte nochmals versuchen.')}
                 </span>
             )}
         </span>

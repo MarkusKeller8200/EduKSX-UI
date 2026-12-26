@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { FieldHint } from './field';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Schalter» (Eingabe, KONZEPT-BAUSTEINE 2.28): Ein/Aus für Einstellungen, die **sofort** gelten
@@ -22,6 +23,7 @@ export type SwitchProps = {
 };
 
 export function Switch({ checked, onCheckedChange, label, hint, disabled, showState, id, className }: SwitchProps) {
+    useUiLanguage();
     const auto = useId();
     const sid = id ?? auto;
     const hintId = hint ? `${sid}-hint` : undefined;
@@ -48,7 +50,7 @@ export function Switch({ checked, onCheckedChange, label, hint, disabled, showSt
                 {label}
                 {showState && (
                     <span aria-hidden="true" className="ml-2 text-xs text-muted-foreground">
-                        {checked ? 'Ein' : 'Aus'}
+                        {checked ? tr('Ein') : tr('Aus')}
                     </span>
                 )}
             </label>

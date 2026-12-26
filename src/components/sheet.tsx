@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { useModal } from './dialog';
 import { XSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Seitenpanel» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.18): fährt von rechts, links oder unten ein
@@ -44,7 +45,8 @@ const MENU: Record<SheetSide, string> = {
 };
 const SIZE = { sm: 'sm:max-w-xs', md: 'sm:max-w-sm', lg: 'sm:max-w-xl' } as const;
 
-export function Sheet({ open, onOpenChange, title, description, side = 'right', children, footer, size = 'md', closeLabel = 'Schliessen', variant = 'panel', className }: SheetProps) {
+export function Sheet({ open, onOpenChange, title, description, side = 'right', children, footer, size = 'md', closeLabel = tr('Schliessen'), variant = 'panel', className }: SheetProps) {
+    useUiLanguage();
     const menu = variant === 'menu';
     const ref = useModal(open);
     const titleId = useId();

@@ -4,6 +4,7 @@ import { COPY_FAILED, useCopy } from '../lib/copy';
 import { IconButton } from './button';
 import { useFieldControl } from './field';
 import { CheckSymbol, CopySymbol, SearchSymbol, XSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Eingabegruppe» (Eingabe, KONZEPT-BAUSTEINE 2.26): Feld mit Symbol, Text davor/danach oder Knopf in einem
@@ -30,6 +31,7 @@ export type InputGroupProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'prefi
 };
 
 export function InputGroup({ prefix, suffix, action, groupClassName, className, ...props }: InputGroupProps) {
+    useUiLanguage();
     const p = useFieldControl(props);
     const id = p.id ?? props.name;
     const zusatzId = id ? `${id}-zusatz` : undefined;
@@ -45,7 +47,7 @@ export function InputGroup({ prefix, suffix, action, groupClassName, className, 
             {suffix && <span className={cn(ZUSATZ, 'border-l border-input bg-muted rounded-r-md')}>{suffix}</span>}
             {(typeof prefix === 'string' || typeof suffix === 'string') && zusatzId && (
                 <span id={zusatzId} className="sr-only">
-                    {[typeof prefix === 'string' ? `Einheit ${prefix}` : '', typeof suffix === 'string' ? `endet mit ${suffix}` : ''].filter(Boolean).join(', ')}
+                    {[typeof prefix === 'string' ? tr('Einheit {0}', prefix) : '', typeof suffix === 'string' ? tr('endet mit {0}', suffix) : ''].filter(Boolean).join(', ')}
                 </span>
             )}
             {action && <span className="flex shrink-0 items-center pr-1">{action}</span>}
@@ -61,7 +63,8 @@ export type SearchFieldProps = Omit<InputGroupProps, 'prefix' | 'action' | 'type
 };
 
 /** Suche mit Symbol und Knopf «Leeren» (Esc leert ebenfalls). */
-export function SearchField({ value, onValueChange, clearLabel = 'Suche leeren', placeholder = 'Suchen …', ...rest }: SearchFieldProps) {
+export function SearchField({ value, onValueChange, clearLabel = tr('Suche leeren'), placeholder = tr('Suchen …'), ...rest }: SearchFieldProps) {
+    useUiLanguage();
     const ref = useRef<HTMLInputElement>(null);
     return (
         <InputGroup
@@ -98,7 +101,8 @@ export function SearchField({ value, onValueChange, clearLabel = 'Suche leeren',
 }
 
 /** Feld nur zum Lesen mit Knopf «Kopieren»; meldet «Kopiert» nur, wenn es gelungen ist, sonst ist der Text markiert. */
-export function CopyField({ value, label = 'Kopieren', ref, ...rest }: Omit<InputGroupProps, 'value' | 'readOnly' | 'action'> & { value: string; label?: string }) {
+export function CopyField({ value, label = tr('Kopieren'), ref, ...rest }: Omit<InputGroupProps, 'value' | 'readOnly' | 'action'> & { value: string; label?: string }) {
+    useUiLanguage();
     const feld = useRef<HTMLInputElement>(null);
     const [state, copy] = useCopy(feld);
     const kopiert = state === 'copied';
@@ -113,10 +117,10 @@ export function CopyField({ value, label = 'Kopieren', ref, ...rest }: Omit<Inpu
                 }}
                 value={value}
                 readOnly
-                action={<IconButton label={kopiert ? 'Kopiert' : label} icon={kopiert ? <CheckSymbol /> : <CopySymbol />} size="icon-xs" onClick={() => void copy(value)} />}
+                action={<IconButton label={kopiert ? tr('Kopiert') : label} icon={kopiert ? <CheckSymbol /> : <CopySymbol />} size="icon-xs" onClick={() => void copy(value)} />}
             />
             <p data-edx="eingabegruppe" role="status" className={state === 'failed' ? 'mt-1 text-xs text-muted-foreground' : 'sr-only'}>
-                {kopiert ? 'In die Zwischenablage kopiert' : state === 'failed' ? COPY_FAILED : ''}
+                {kopiert ? tr('In die Zwischenablage kopiert') : state === 'failed' ? tr(COPY_FAILED) : ''}
             </p>
         </>
     );

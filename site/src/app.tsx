@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Columns2, House, List, PanelLeft, PanelLeftDashed, Sun } from 'lucide-react';
 import { Breadcrumbs } from '../../src/components/menu';
-import { SideNav, SideNavVersion, SidebarLayout, type NavGroup } from '../../src/components/side-nav';
+import { SideNav, SideNavLanguage, SideNavVersion, SidebarLayout, type NavGroup } from '../../src/components/side-nav';
 import pkg from '../../package.json';
 import { AppFooter } from '../../src/components/app-footer';
 import { AppHeader } from '../../src/components/app-header';
@@ -18,6 +18,8 @@ import { cn } from '../../src/lib/cn';
 /* Beta-Stempel (Wunsch Markus 07.12.2026): jeder Build zeigt seine Stufe hinter der Version. */
 const STUFE = typeof __EDUKSX_STUFE__ === 'string' ? __EDUKSX_STUFE__ : 'beta';
 const BUILD = typeof __EDUKSX_BUILD__ === 'string' ? __EDUKSX_BUILD__ : '';
+import { UI_LANGUAGES, useUiLanguage } from '../../src/lib/i18n';
+import { spracheWaehlen } from './sprache';
 import { NewVersionNotice } from '../../src/components/new-version';
 import { PrintHeader } from '../../src/components/print';
 import { ENTRIES, type Entry } from './registry';
@@ -290,6 +292,7 @@ function Fuss() {
 function Content() {
     const [route] = useRoute(START);
     const { ansicht, menue } = useSettings();
+    const sprache = useUiLanguage();
     const entry = ENTRIES.find((e) => e.id === route);
     const main = useRef<HTMLElement>(null);
     const kiCode = useRef<string | undefined>(undefined);
@@ -335,7 +338,12 @@ function Content() {
                 height="calc(100dvh - var(--kopf-hoehe, 4rem) - var(--fuss-hoehe, 0px))"
                 top="var(--kopf-hoehe, 4rem)"
                 nav={<SideNav groups={SEITENLEISTE} current={entry?.id ?? START} variant={menue} storageKey="testseite" label="Inhalt" />}
-                footer={<SideNavVersion version={pkg.version} build={BUILD || undefined} stage={STUFE && STUFE !== 'stabil' ? STUFE.charAt(0).toUpperCase() + STUFE.slice(1) : undefined} note="Testseite" href={`${REPO}/releases`} />}
+                footer={
+                    <>
+                        {sprache !== 'de-CH' && <SideNavLanguage languages={UI_LANGUAGES} value={sprache} onChange={(c) => void spracheWaehlen(c)} />}
+                        <SideNavVersion version={pkg.version} build={BUILD || undefined} stage={STUFE && STUFE !== 'stabil' ? STUFE.charAt(0).toUpperCase() + STUFE.slice(1) : undefined} note="Testseite" href={`${REPO}/releases`} />
+                    </>
+                }
                 topbar={<Breadcrumbs label="Pfad" items={pfadVon(entry)} />}
                 sheetTitle="Inhalt"
                 className="print:block"

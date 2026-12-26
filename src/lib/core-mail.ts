@@ -4,6 +4,8 @@
  * Fehler kommen als problem+json und werden zu `MailProblem` mit Feldfehlern.
  */
 
+import { tr, texts } from './i18n';
+
 export type MailProvider = 'smtp' | 'microsoft' | 'google' | 'log';
 export type MailEncryption = 'none' | 'starttls' | 'tls';
 export type MailSecret = 'password' | 'client_secret' | 'private_key';
@@ -80,24 +82,24 @@ export type MailClient = {
     test(id: string, to: string): Promise<MailConnection>;
 };
 
-export const MAIL_PROVIDER_LABELS: Record<MailProvider, string> = {
+export const MAIL_PROVIDER_LABELS: Record<MailProvider, string> = texts({
     smtp: 'SMTP',
     microsoft: 'Microsoft 365 (Graph)',
     google: 'Google Workspace (Gmail-API)',
     log: 'Nur Protokoll (kein Versand)',
-};
+});
 
-export const MAIL_ENCRYPTION_LABELS: Record<MailEncryption, string> = {
+export const MAIL_ENCRYPTION_LABELS: Record<MailEncryption, string> = texts({
     none: 'Keine',
     starttls: 'STARTTLS',
     tls: 'SSL/TLS',
-};
+});
 
-export const MAIL_SECRET_LABELS: Record<MailSecret, string> = {
+export const MAIL_SECRET_LABELS: Record<MailSecret, string> = texts({
     password: 'Passwort',
     client_secret: 'Client-Secret',
     private_key: 'Schlüssel des Dienstkontos',
-};
+});
 
 /** Fehler einer Anfrage (problem+json): Status, Text und Feldfehler. */
 export class MailProblem extends Error {
@@ -157,7 +159,7 @@ export function createCoreMailClient(baseUrl: string, options: CoreMailClientOpt
                 body: body === undefined ? undefined : JSON.stringify(body),
             });
         } catch {
-            throw new MailProblem(0, 'Core ist nicht erreichbar. Läuft der Server?', 'unreachable');
+            throw new MailProblem(0, tr('Core ist nicht erreichbar. Läuft der Server?'), 'unreachable');
         }
         if (res.status === 204) return undefined as T;
         const text = await res.text();
@@ -169,7 +171,7 @@ export function createCoreMailClient(baseUrl: string, options: CoreMailClientOpt
         }
         if (!res.ok) {
             const p = (data ?? {}) as { detail?: string; title?: string; message?: string; code?: string; errors?: Record<string, string[]> | null };
-            throw new MailProblem(res.status, p.detail ?? p.message ?? p.title ?? `Anfrage fehlgeschlagen (${res.status}).`, p.code ?? null, p.errors ?? {});
+            throw new MailProblem(res.status, p.detail ?? p.message ?? p.title ?? tr('Anfrage fehlgeschlagen ({0}).', res.status), p.code ?? null, p.errors ?? {});
         }
         return data as T;
     }

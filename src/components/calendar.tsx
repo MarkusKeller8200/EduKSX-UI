@@ -30,6 +30,7 @@ import { VALUE_COLOR_CLASSES, type ValueColor } from './badge';
 import { Button, IconButton } from './button';
 import { ChevronLeftSymbol, ChevronRightSymbol, MapPinSymbol, RepeatSymbol } from './symbols';
 import { ToggleGroup } from './toggle';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Kalenderansichten» (Planner, KONZEPT-BAUSTEINE 2.53, #150): Jahr (Schuljahr nach DS18), Monat, Woche und
@@ -81,12 +82,13 @@ const MARK_CLASSES: Record<DayMark['kind'], string> = {
     feiertag: 'bg-destructive-soft',
     schulfrei: 'bg-warning-soft',
 };
-const MARK_LABEL: Record<DayMark['kind'], string> = { ferien: 'Ferien', feiertag: 'Feiertag', schulfrei: 'Schulfrei' };
+const MARK_LABEL: Record<DayMark['kind'], string> = texts({ ferien: 'Ferien', feiertag: 'Feiertag', schulfrei: 'Schulfrei' });
 
 /** Legende für Ferien, Feiertage und schulfreie Tage (gehört unter jede Kalenderansicht mit Markierungen). */
 export function CalendarLegend({ kinds = ['ferien', 'feiertag', 'schulfrei'], className }: { kinds?: DayMark['kind'][]; className?: string }) {
+    useUiLanguage();
     return (
-        <ul data-edx="kalender" className={cn('flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground', className)} aria-label="Legende">
+        <ul data-edx="kalender" className={cn('flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground', className)} aria-label={tr('Legende')}>
             {kinds.map((k) => (
                 <li key={k} className="flex items-center gap-1.5">
                     <span aria-hidden="true" className={cn('inline-block size-3 rounded-sm border border-border', MARK_CLASSES[k])} />
@@ -95,7 +97,7 @@ export function CalendarLegend({ kinds = ['ferien', 'feiertag', 'schulfrei'], cl
             ))}
             <li className="flex items-center gap-1.5">
                 <span aria-hidden="true" className="inline-block size-3 rounded-sm border border-border bg-muted" />
-                Wochenende
+                {tr('Wochenende')}
             </li>
         </ul>
     );
@@ -121,7 +123,7 @@ function rasterTaste(e: KeyboardEvent, d: IsoDate): IsoDate | null {
 function tagesName(d: IsoDate, marks: DayMark[], anzahl: number) {
     const teile = [formatDayLong(d)];
     for (const m of marksOn(d, marks)) teile.push(`${MARK_LABEL[m.kind]}: ${m.label}`);
-    if (anzahl) teile.push(anzahl === 1 ? '1 Termin' : `${anzahl} Termine`);
+    if (anzahl) teile.push(anzahl === 1 ? '1 Termin' : tr('{0} Termine', anzahl));
     return teile.join(', ');
 }
 
@@ -142,6 +144,7 @@ export type MiniCalendarProps = {
 
 /** Kleiner Monatskalender zum Springen (Seitenleiste des Kalenders, Termin-Dialog). */
 export function MiniCalendar({ value, onChange, eventDays = [], marks = [], showWeeks = true, today = todayIso(), className }: MiniCalendarProps) {
+    useUiLanguage();
     const titelId = useId();
     const raster = useRef<HTMLTableElement>(null);
     const fokusSetzen = useRef(false);
@@ -158,18 +161,18 @@ export function MiniCalendar({ value, onChange, eventDays = [], marks = [], show
     return (
         <div data-edx="kalender" data-slot="mini-calendar" className={cn('w-fit rounded-lg border border-border bg-card p-3 text-card-foreground', className)}>
             <div className="mb-2 flex items-center justify-between gap-2">
-                <IconButton label="Vorheriger Monat" icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => onChange(addMonths(value, -1))} />
+                <IconButton label={tr('Vorheriger Monat')} icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => onChange(addMonths(value, -1))} />
                 <h3 id={titelId} aria-live="polite" className="text-sm font-semibold">
                     {MONTHS_DE[m - 1]} {y}
                 </h3>
-                <IconButton label="Nächster Monat" icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => onChange(addMonths(value, 1))} />
+                <IconButton label={tr('Nächster Monat')} icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => onChange(addMonths(value, 1))} />
             </div>
             <table ref={raster} role="grid" aria-labelledby={titelId} className="border-collapse text-center text-sm">
                 <thead>
                     <tr>
                         {showWeeks && (
-                            <th scope="col" abbr="Kalenderwoche" className="pb-1 pr-1 text-2xs font-medium text-muted-foreground">
-                                KW
+                            <th scope="col" abbr={tr('Kalenderwoche')} className="pb-1 pr-1 text-2xs font-medium text-muted-foreground">
+                                {tr('KW')}
                             </th>
                         )}
                         {WEEKDAYS_SHORT_DE.map((w, i) => (
@@ -196,7 +199,7 @@ export function MiniCalendar({ value, onChange, eventDays = [], marks = [], show
                                         <button
                                             type="button"
                                             tabIndex={gewaehlt ? 0 : -1}
-                                            aria-label={tagesName(d, marks, mitTermin.has(d) ? 1 : 0).replace(/1 Termin$/, 'mit Terminen')}
+                                            aria-label={tagesName(d, marks, mitTermin.has(d) ? 1 : 0).replace(/1 Termin$/, tr('mit Terminen'))}
                                             aria-current={d === today ? 'date' : undefined}
                                             onClick={() => gehe(d)}
                                             onKeyDown={(e) => {
@@ -229,11 +232,12 @@ export function MiniCalendar({ value, onChange, eventDays = [], marks = [], show
 /* ---------------- Termin-Chip ---------------- */
 
 function TerminChip({ occ, onSelect, kompakt }: { occ: CalendarOccurrence; onSelect?: (o: CalendarOccurrence) => void; kompakt?: boolean }) {
+    useUiLanguage();
     const ev = occ.event;
     const c = farbe(ev.color);
     const zeit = ev.start ? `${ev.start} ` : '';
     // Beginnt mit dem sichtbaren Text «HH:MM Titel» (WCAG 2.5.3)
-    const name = `${zeit}${ev.title}, ${ev.start ? (ev.end ? `bis ${ev.end}` : 'ohne Ende') : 'ganztägig'}${ev.location ? `, ${ev.location}` : ''}${ev.tentative ? ', provisorisch' : ''}`;
+    const name = `${zeit}${ev.title}, ${ev.start ? (ev.end ? tr('bis {0}', ev.end) : tr('ohne Ende')) : tr('ganztägig')}${ev.location ? `, ${ev.location}` : ''}${ev.tentative ? tr(', provisorisch') : ''}`;
     return (
         <button
             type="button"
@@ -267,7 +271,8 @@ export type AgendaProps = {
 };
 
 /** Terminliste nach Tagen, auch die Ansicht «Woche» auf dem Handy. Leere Tage fallen weg (ausser Feiertage und schulfreie Tage), Ferien stehen als Text dabei. */
-export function Agenda({ events, from, days = 14, marks = [], onEventSelect, level = 3, emptyText = 'Keine Termine in diesem Zeitraum.', className }: AgendaProps) {
+export function Agenda({ events, from, days = 14, marks = [], onEventSelect, level = 3, emptyText = tr('Keine Termine in diesem Zeitraum.'), className }: AgendaProps) {
+    useUiLanguage();
     const bis = addDays(from, days - 1);
     const occ = occurrencesBetween(events, from, bis);
     // Tage mit Terminen, dazu Feiertage und schulfreie Tage (Ferien nur als Hinweis am Tag)
@@ -285,14 +290,14 @@ export function Agenda({ events, from, days = 14, marks = [], onEventSelect, lev
                 <section key={d} aria-label={formatDayLong(d)}>
                     <H className="mb-1.5 flex flex-wrap items-baseline gap-2 text-sm font-semibold">
                         {formatDayLong(d, false)}
-                        {d === todayIso() && <span className="rounded bg-primary px-1.5 text-xs font-semibold text-primary-foreground">heute</span>}
+                        {d === todayIso() && <span className="rounded bg-primary px-1.5 text-xs font-semibold text-primary-foreground">{tr('heute')}</span>}
                         {marksOn(d, marks).map((mk) => (
                             <span key={mk.label} className={cn('rounded px-1.5 text-xs font-normal text-foreground', MARK_CLASSES[mk.kind])}>
                                 {MARK_LABEL[mk.kind]}: {mk.label}
                             </span>
                         ))}
                     </H>
-                    {!occ.some((o) => o.date === d) && <p className="text-sm text-muted-foreground">Keine Termine.</p>}
+                    {!occ.some((o) => o.date === d) && <p className="text-sm text-muted-foreground">{tr('Keine Termine.')}</p>}
                     <ul className="divide-y divide-border rounded-lg border border-border bg-card empty:hidden">
                         {occ
                             .filter((o) => o.date === d)
@@ -308,8 +313,8 @@ export function Agenda({ events, from, days = 14, marks = [], onEventSelect, lev
                                             <span className="flex items-center gap-2 font-medium">
                                                 <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', farbe(o.event.color).dot)} />
                                                 <span className="truncate">{o.event.title}</span>
-                                                {o.event.recurrence && <RepeatSymbol className="size-3.5 shrink-0 text-muted-foreground" aria-label="wiederholt sich" />}
-                                                {o.event.tentative && <span className="text-xs font-normal text-muted-foreground">provisorisch</span>}
+                                                {o.event.recurrence && <RepeatSymbol className="size-3.5 shrink-0 text-muted-foreground" aria-label={tr('wiederholt sich')} />}
+                                                {o.event.tentative && <span className="text-xs font-normal text-muted-foreground">{tr('provisorisch')}</span>}
                                             </span>
                                             {o.event.location && (
                                                 <span className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
@@ -331,7 +336,7 @@ export function Agenda({ events, from, days = 14, marks = [], onEventSelect, lev
 
 export type CalendarViewMode = 'jahr' | 'monat' | 'woche' | 'tag';
 
-export const CALENDAR_VIEW_LABELS: Record<CalendarViewMode, string> = { jahr: 'Jahr', monat: 'Monat', woche: 'Woche', tag: 'Tag' };
+export const CALENDAR_VIEW_LABELS: Record<CalendarViewMode, string> = texts({ jahr: 'Jahr', monat: 'Monat', woche: 'Woche', tag: 'Tag' });
 
 export type CalendarViewProps = {
     view: CalendarViewMode;
@@ -377,6 +382,7 @@ export function CalendarView({
     nowTime,
     className,
 }: CalendarViewProps) {
+    useUiLanguage();
     const titelId = useId();
     const { y, m } = dateParts(date);
     const sj = schuljahrStart(date, cutoff);
@@ -389,24 +395,24 @@ export function CalendarView({
             : view === 'monat'
               ? `${MONTHS_DE[m - 1]} ${y}`
               : view === 'woche'
-                ? `KW ${isoWeek(date)} · ${dateParts(wochenStart).d}. ${MONTHS_DE[dateParts(wochenStart).m - 1]} – ${dateParts(addDays(wochenStart, 6)).d}. ${MONTHS_DE[dateParts(addDays(wochenStart, 6)).m - 1]} ${dateParts(addDays(wochenStart, 6)).y}`
+                ? tr('KW {0} · {1}. {2} – {3}. {4} {5}', isoWeek(date), dateParts(wochenStart).d, MONTHS_DE[dateParts(wochenStart).m - 1], dateParts(addDays(wochenStart, 6)).d, MONTHS_DE[dateParts(addDays(wochenStart, 6)).m - 1], dateParts(addDays(wochenStart, 6)).y)
                 : formatDayLong(date);
     const schritt = (n: number) => onDateChange(view === 'jahr' ? addMonths(date, 12 * n) : view === 'monat' ? addMonths(date, n) : addDays(date, view === 'woche' ? 7 * n : n));
-    const zeitraum = { jahr: 'Jahr', monat: 'Monat', woche: 'Woche', tag: 'Tag' }[view];
+    const zeitraum = { jahr: tr('Jahr'), monat: tr('Monat'), woche: tr('Woche'), tag: tr('Tag') }[view];
 
     return (
         <section data-edx="kalender" data-slot="calendar" data-view={view} aria-labelledby={titelId} className={cn('space-y-3', className)}>
             <div className="flex flex-wrap items-center gap-2">
                 <Button variant="outline" size="sm" onClick={() => onDateChange(today)}>
-                    Heute
+                    {tr('Heute')}
                 </Button>
-                <IconButton label={`${zeitraum === 'Woche' ? 'Vorherige' : zeitraum === 'Jahr' ? 'Vorheriges' : 'Vorheriger'} ${zeitraum}`} icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => schritt(-1)} />
-                <IconButton label={`${zeitraum === 'Woche' ? 'Nächste' : zeitraum === 'Jahr' ? 'Nächstes' : 'Nächster'} ${zeitraum}`} icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => schritt(1)} />
+                <IconButton label={`${view === 'woche' ? tr('Vorherige') : view === 'jahr' ? tr('Vorheriges') : tr('Vorheriger')} ${zeitraum}`} icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => schritt(-1)} />
+                <IconButton label={`${view === 'woche' ? tr('Nächste') : view === 'jahr' ? tr('Nächstes') : tr('Nächster')} ${zeitraum}`} icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => schritt(1)} />
                 <h2 id={titelId} aria-live="polite" className="mr-auto text-base font-semibold">
                     {titel}
                 </h2>
                 <ToggleGroup
-                    label="Ansicht des Kalenders"
+                    label={tr('Ansicht des Kalenders')}
                     value={view}
                     onChange={onViewChange}
                     options={(Object.keys(CALENDAR_VIEW_LABELS) as CalendarViewMode[]).map((v) => ({ value: v, label: CALENDAR_VIEW_LABELS[v] }))}
@@ -446,7 +452,7 @@ export function CalendarView({
                         onDateChange(d);
                         onViewChange('tag');
                     }} />
-                    <Agenda events={events} from={wochenStart} days={7} marks={marks} onEventSelect={onEventSelect} className="md:hidden" emptyText="Keine Termine in dieser Woche." />
+                    <Agenda events={events} from={wochenStart} days={7} marks={marks} onEventSelect={onEventSelect} className="md:hidden" emptyText={tr('Keine Termine in dieser Woche.')} />
                 </>
             )}
             {view === 'tag' && <Zeitraster tage={[date]} events={events} marks={marks} hours={hours} today={today} nowTime={nowTime} onEventSelect={onEventSelect} />}
@@ -474,6 +480,7 @@ function Monatsansicht({
     onEventSelect?: (o: CalendarOccurrence) => void;
     onDay: (d: IsoDate) => void;
 }) {
+    useUiLanguage();
     const raster = useRef<HTMLTableElement>(null);
     const fokusSetzen = useRef(false);
     const { y, m } = dateParts(date);
@@ -489,8 +496,8 @@ function Monatsansicht({
             <table ref={raster} role="grid" aria-labelledby={titelId} className="w-full min-w-[42rem] table-fixed border-collapse text-sm">
                 <thead>
                     <tr>
-                        <th scope="col" abbr="Kalenderwoche" className="w-10 pb-1 text-xs font-medium text-muted-foreground">
-                            KW
+                        <th scope="col" abbr={tr('Kalenderwoche')} className="w-10 pb-1 text-xs font-medium text-muted-foreground">
+                            {tr('KW')}
                         </th>
                         {WEEKDAYS_SHORT_DE.map((w, i) => (
                             <th key={w} scope="col" abbr={WEEKDAYS_DE[i]} className="pb-1 text-xs font-medium text-muted-foreground">
@@ -544,7 +551,7 @@ function Monatsansicht({
                                             {heute.slice(0, MAX).map((o) => (
                                                 <TerminChip key={o.event.id} occ={o} onSelect={onEventSelect} kompakt />
                                             ))}
-                                            {heute.length > MAX && <p className="px-1 text-2xs text-muted-foreground">+{heute.length - MAX} weitere</p>}
+                                            {heute.length > MAX && <p className="px-1 text-2xs text-muted-foreground">+{heute.length - MAX} {tr('weitere')}</p>}
                                         </div>
                                     </td>
                                 );
@@ -578,6 +585,7 @@ function Zeitraster({
     onDay?: (d: IsoDate) => void;
     className?: string;
 }) {
+    useUiLanguage();
     const [h0, h1] = hours;
     const PX = 48; // Höhe einer Stunde
     const occ = occurrencesBetween(events, tage[0], tage[tage.length - 1]);
@@ -600,7 +608,7 @@ function Zeitraster({
                             <button type="button" onClick={() => onDay(d)} className="cursor-pointer rounded px-1 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
                                 {inhalt}
                                 {' '}
-                                <span className="sr-only">{`${MONTHS_DE[dateParts(d).m - 1]} ${dateParts(d).y}, Tag öffnen`}</span>
+                                <span className="sr-only">{tr('{0} {1}, Tag öffnen', MONTHS_DE[dateParts(d).m - 1], dateParts(d).y)}</span>
                             </button>
                         ) : (
                             <span>{inhalt}</span>
@@ -610,7 +618,7 @@ function Zeitraster({
                 );
             })}
             {/* ganztägig */}
-            <div className="border-b border-border px-1 py-1 text-right text-2xs text-muted-foreground">ganzt.</div>
+            <div className="border-b border-border px-1 py-1 text-right text-2xs text-muted-foreground">{tr('ganzt.')}</div>
             {tage.map((d) => (
                 <div key={d} className="min-h-7 space-y-0.5 border-b border-l border-border p-0.5">
                     {occ
@@ -665,7 +673,7 @@ function Zeitraster({
                                     <span className="block truncate font-medium">{o.event.title}</span>
                                     {' '}
                                     <span className="block truncate font-mono tabular-nums opacity-90">{formatTimeRange(o.event.start, o.event.end)}</span>
-                                    <span className="sr-only">{`, ${formatDayLong(d)}${o.event.location ? `, ${o.event.location}` : ''}${o.event.tentative ? ', provisorisch' : ''}`}</span>
+                                    <span className="sr-only">{`, ${formatDayLong(d)}${o.event.location ? `, ${o.event.location}` : ''}${o.event.tentative ? tr(', provisorisch') : ''}`}</span>
                                 </button>
                             );
                         })}
@@ -684,6 +692,7 @@ function JetztLinie({ h0, h1, px, time }: { h0: number; h1: number; px: number; 
 }
 
 function Jahresansicht({ start, events, marks, today, onMonth }: { start: IsoDate; events: CalendarEvent[]; marks: DayMark[]; today: IsoDate; onMonth: (d: IsoDate) => void }) {
+    useUiLanguage();
     const ende = addDays(addMonths(start, 12), -1);
     const tageMitTermin = new Set(occurrencesBetween(events, start, ende).map((o) => o.date));
     return (
@@ -693,7 +702,7 @@ function Jahresansicht({ start, events, marks, today, onMonth }: { start: IsoDat
                 return (
                     <div key={ms} className="rounded-lg border border-border bg-card p-2">
                         <h3 className="mb-1 text-sm font-semibold">
-                            <button type="button" onClick={() => onMonth(ms)} className="cursor-pointer rounded px-1 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring" aria-label={`${MONTHS_DE[m - 1]} ${y} öffnen`}>
+                            <button type="button" onClick={() => onMonth(ms)} className="cursor-pointer rounded px-1 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring" aria-label={tr('{0} {1} öffnen', MONTHS_DE[m - 1], y)}>
                                 {MONTHS_DE[m - 1]} {y}
                             </button>
                         </h3>
@@ -716,11 +725,11 @@ function Jahresansicht({ start, events, marks, today, onMonth }: { start: IsoDat
                                             return (
                                                 <td
                                                     key={d}
-                                                    title={tagesName(d, marks, tageMitTermin.has(d) ? 1 : 0).replace(/1 Termin$/, 'mit Terminen')}
+                                                    title={tagesName(d, marks, tageMitTermin.has(d) ? 1 : 0).replace(/1 Termin$/, tr('mit Terminen'))}
                                                     className={cn('h-5 tabular-nums', mk ? MARK_CLASSES[mk.kind] : isWeekend(d) && 'bg-muted/60 text-muted-foreground', tageMitTermin.has(d) && 'font-semibold')}
                                                 >
-                                                    {d === today ? <span className="inline-block min-w-4 rounded bg-primary px-0.5 font-bold text-primary-foreground">{dateParts(d).d}<span className="sr-only"> (heute)</span></span> : dateParts(d).d}
-                                                    {tageMitTermin.has(d) && <span className="sr-only"> (Termine)</span>}
+                                                    {d === today ? <span className="inline-block min-w-4 rounded bg-primary px-0.5 font-bold text-primary-foreground">{dateParts(d).d}<span className="sr-only"> {tr('(heute)')}</span></span> : dateParts(d).d}
+                                                    {tageMitTermin.has(d) && <span className="sr-only"> {tr('(Termine)')}</span>}
                                                 </td>
                                             );
                                         })}
@@ -738,7 +747,7 @@ function Jahresansicht({ start, events, marks, today, onMonth }: { start: IsoDat
                                 })
                                 .map((mk) => (
                                     <li key={mk.label + mk.start}>
-                                        <span className="text-foreground">{mk.label}</span> ab {dateParts(mk.start).d}.{dateParts(mk.start).m}.
+                                        <span className="text-foreground">{mk.label}</span> {tr('ab')} {dateParts(mk.start).d}.{dateParts(mk.start).m}.
                                     </li>
                                 ))}
                         </ul>

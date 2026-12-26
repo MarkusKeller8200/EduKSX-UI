@@ -6,6 +6,7 @@ import { Badge } from './badge';
 import { buttonClasses } from './button';
 import { CheckSymbol, ClockSymbol, MinusSymbol } from './symbols';
 import { Collapsible } from './toggle';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Rechteübersicht der Person» (KONZEPT-BAUSTEINE 2.73, #262; EduKSX-Architektur KONZEPT-ROLLEN §8l, RU1–RU8).
@@ -41,7 +42,7 @@ export type RightsOverviewData = {
     assigned_by: { office: AssigningOffice; contact: { type: 'email' | 'url'; value: string } | null } | null;
 };
 
-export const RIGHTS_OVERVIEW_LABELS = {
+export const RIGHTS_OVERVIEW_LABELS = texts({
     title: 'Rollen und Rechte',
     school: 'Schule',
     roles: 'Eigene Rollen',
@@ -80,7 +81,7 @@ export const RIGHTS_OVERVIEW_LABELS = {
     localLinkedTitle: 'Nur Grundrechte in dieser Sitzung',
     localLinked: 'Das Konto ist mit Ident verknüpft, die Anmeldung lief aber direkt über dieses Modul. Rollen gelten erst nach der Anmeldung über Ident.',
     identLogin: 'Über Ident anmelden',
-};
+});
 export type RightsOverviewLabels = typeof RIGHTS_OVERVIEW_LABELS;
 
 export type RightsOverviewProps = {
@@ -100,10 +101,10 @@ export function day(value: string | null): string | null {
 export function validity(from: string | null, until: string | null): string {
     const ab = day(from);
     const bis = day(until);
-    if (ab && bis) return `Gültig vom ${ab} bis ${bis}`;
-    if (ab) return `Gültig ab ${ab}, unbefristet`;
-    if (bis) return `Gültig bis ${bis}`;
-    return 'Unbefristet gültig';
+    if (ab && bis) return tr('Gültig vom {0} bis {1}', ab, bis);
+    if (ab) return tr('Gültig ab {0}, unbefristet', ab);
+    if (bis) return tr('Gültig bis {0}', bis);
+    return tr('Unbefristet gültig');
 }
 
 /** Nur `mailto:` und `https:`; alles andere wird nicht zum Link und nicht gezeigt. */
@@ -121,12 +122,12 @@ export function contactLink(contact: { type: string; value: string } | null, pag
 export function suspension(since: string | null, until: string | null): string {
     const seit = day(since);
     const bis = day(until);
-    return ['Ausgesetzt', seit && `seit ${seit}`, bis && `bis ${bis}`].filter(Boolean).join(' ');
+    return [tr('Ausgesetzt'), seit && tr('seit {0}', seit), bis && tr('bis {0}', bis)].filter(Boolean).join(' ');
 }
 
 function inactiveTexts(role: RightsOverviewData['inactive'][number], t: RightsOverviewLabels): { state: string; reason?: string; date?: string } {
     const seit = day(role.since);
-    const ruht = { state: t.resting, date: seit ? `Ruht seit ${seit}` : undefined };
+    const ruht = { state: t.resting, date: seit ? tr('Ruht seit {0}', seit) : undefined };
     switch (role.reason) {
         case 'linked':
             return { ...ruht, reason: t.reasonLinked };
@@ -135,7 +136,7 @@ function inactiveTexts(role: RightsOverviewData['inactive'][number], t: RightsOv
         case 'transition_ended':
             return { ...ruht, reason: t.reasonTransitionEnded };
         case 'expired':
-            return { state: t.expired, date: day(role.valid_until) ? `War gültig bis ${day(role.valid_until)}` : undefined };
+            return { state: t.expired, date: day(role.valid_until) ? tr('War gültig bis {0}', day(role.valid_until)) : undefined };
         case 'not_yet_valid':
             return { state: t.notYetValid, date: day(role.valid_from) ? validity(role.valid_from, role.valid_until) : undefined };
         default:
@@ -179,6 +180,7 @@ function Block({ title, hint, level, children }: { title: string; hint?: ReactNo
 }
 
 export function RightsOverview({ data, identLoginHref, level = 2, labels, className }: RightsOverviewProps) {
+    useUiLanguage();
     const t = { ...RIGHTS_OVERVIEW_LABELS, ...labels };
     const H = `h${level}` as 'h2';
     const sub = (level + 1) as 3 | 4;

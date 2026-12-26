@@ -1,4 +1,5 @@
 import { formatDateTime } from '../lib/format';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /** Eintrag der Historie nach DB-Standard A7 (`data_changes`). */
 export type HistoryEntry = {
@@ -18,14 +19,14 @@ export type HistoryListProps = {
     timeZone?: string;
 };
 
-export const ACTION_LABELS: Record<HistoryEntry['action'], string> = {
+export const ACTION_LABELS: Record<HistoryEntry['action'], string> = texts({
     created: 'angelegt',
     updated: 'geändert',
     deleted: 'gelöscht',
     restored: 'wiederhergestellt',
-};
+});
 
-const SOURCE_LABELS: Record<string, string> = {
+const SOURCE_LABELS: Record<string, string> = texts({
     web: 'Website',
     api: 'API',
     import: 'Import',
@@ -34,7 +35,7 @@ const SOURCE_LABELS: Record<string, string> = {
     system: 'System',
     migration: 'Migration',
     restore: 'Wiederherstellung',
-};
+});
 
 function show(value: unknown): string {
     if (value === null || value === undefined || value === '') return '–';
@@ -43,7 +44,8 @@ function show(value: unknown): string {
 
 /** Ansicht «Verlauf» – gleich in allen Modulen (KONZEPT-DESIGN 4, DB A7). */
 export function HistoryList({ entries, fieldLabels = {}, timeZone }: HistoryListProps) {
-    if (entries.length === 0) return <p data-edx="history-list" className="text-sm text-muted-foreground">Noch keine Änderungen.</p>;
+    useUiLanguage();
+    if (entries.length === 0) return <p data-edx="history-list" className="text-sm text-muted-foreground">{tr('Noch keine Änderungen.')}</p>;
     return (
         <ol data-edx="history-list" className="space-y-3">
             {entries.map((e) => (
@@ -63,16 +65,16 @@ export function HistoryList({ entries, fieldLabels = {}, timeZone }: HistoryList
                                     <dt className="text-muted-foreground">{fieldLabels[field] ?? field}</dt>
                                     <dd className="min-w-0 wrap-anywhere">
                                         {change === 'changed' ? (
-                                            'geändert (Wert wird nicht angezeigt)'
+                                            tr('geändert (Wert wird nicht angezeigt)')
                                         ) : (
                                             <>
                                                 <del className="text-muted-foreground">
-                                                    <span className="sr-only">vorher: </span>
+                                                    <span className="sr-only">{tr('vorher:')} </span>
                                                     {show(change.old)}
                                                 </del>{' '}
                                                 <span aria-hidden="true">→</span>{' '}
                                                 <ins className="no-underline">
-                                                    <span className="sr-only">nachher: </span>
+                                                    <span className="sr-only">{tr('nachher:')} </span>
                                                     {show(change.new)}
                                                 </ins>
                                             </>

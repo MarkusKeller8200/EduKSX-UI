@@ -72,6 +72,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   Bestätigung durch den Server und `readOnly`. `EDX-UI:drag-drop`
 - **Kennzahl mit Ton und Ziel (#387, §2.38):** `Metric` kennt `tone` und `href`. `EDX-UI:karten`
 
+- **Bausteine auf Englisch und Züritüütsch (#400, KONZEPT-BAUSTEINE §2.89):** `setUiLanguage` in `@eduksx/ui/experimental` schaltet
+  alle Bausteintexte um, auch Tooltips, Platzhalter und Texte für Screenreader. Kataloge in `@eduksx/ui/languages/en` und
+  `@eduksx/ui/languages/gsw`; ohne Aufruf bleibt alles deutsch. `EDX-UI:sprache` `EDX-UI:allgemein`
+- **Tabelle von aussen steuern (#359, KONZEPT-BAUSTEINE §2.4a):** `DataTable` übernimmt Suche (`search`, `onSearchChange`) und Gruppen
+  (`groups`) vom Modul, meldet die sichtbaren Zeilen (`onVisibleRowsChange`), blendet Suche, Filterzeile und Spaltenwahl aus
+  (`searchable`, `filterable`, `columnPicker`) und bricht Text in der Zelle um (`wrap`). `EDX-UI:tabellen`
+
 ### Geändert
 
 - **Mehrfachauswahl im Feld (#388):** `MultiSelect` übernimmt Pflicht, Fehler, Hinweis und «gesperrt» vom `Field`. **Übernahme
@@ -110,6 +117,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Behoben
 
+- **Tabelle in Firefox (#398):** Kopieren und Einfügen von Zellen mit Ctrl+C und Ctrl+V geht auch in Firefox. `EDX-UI:tabellen`
+- **Kopierfeld:** `CopyField` meldet «Kopiert» nur noch, wenn es geklappt hat; sonst ist der Text markiert und der Hinweis nennt die
+  Tasten. `EDX-UI:eingabegruppe`
 - **Diagrammfarben (#386):** In den Themes Blau und Violett hatten zwei Datenreihen dieselbe Farbe. `EDX-UI:diagramme`
 - **Überbelegung (#386):** `MeterBar` zeigt über 100 % «(1 zu viel)» statt «(voll)». `EDX-UI:fortschritt`
 - **Sichtbarer Text im Namen (#356, WCAG 2.5.3):** Knöpfe in `Timetable`, `PlannerTimeline`, `ResourcePlan` und

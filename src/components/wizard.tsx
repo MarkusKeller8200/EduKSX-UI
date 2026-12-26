@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { Alert } from './alert';
 import { Button } from './button';
 import { Stepper } from './stepper';
+import { tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Assistent» (Seitenmuster, KONZEPT-OBERFLAECHE 3.12, KONZEPT-BAUSTEINE 2.49): führt in Schritten durch
@@ -38,7 +39,8 @@ export type WizardProps = {
     className?: string;
 };
 
-export function Wizard({ steps, summary, onFinish, finishLabel = 'Abschliessen', onCancel, cancelLabel = 'Abbrechen', label = 'Assistent', step: gesteuert, onStepChange, className }: WizardProps) {
+export function Wizard({ steps, summary, onFinish, finishLabel = tr('Abschliessen'), onCancel, cancelLabel = tr('Abbrechen'), label = tr('Assistent'), step: gesteuert, onStepChange, className }: WizardProps) {
+    useUiLanguage();
     const [eigen, setEigen] = useState(0);
     const step = gesteuert ?? eigen;
     const setStep = (s: number) => (onStepChange ? onStepChange(s) : setEigen(s));
@@ -51,7 +53,7 @@ export function Wizard({ steps, summary, onFinish, finishLabel = 'Abschliessen',
     const letzter = mitUebersicht ? steps.length : steps.length - 1;
     const uebersicht = mitUebersicht && step >= steps.length;
     const aktuell = uebersicht ? null : steps[Math.min(step, steps.length - 1)];
-    const anzeige = [...steps.map((s) => ({ id: s.id, title: s.title, description: s.description })), ...(mitUebersicht ? [{ id: 'uebersicht', title: 'Übersicht' }] : [])];
+    const anzeige = [...steps.map((s) => ({ id: s.id, title: s.title, description: s.description })), ...(mitUebersicht ? [{ id: 'uebersicht', title: tr('Übersicht') }] : [])];
 
     useEffect(() => {
         if (erstes.current) {
@@ -96,14 +98,14 @@ export function Wizard({ steps, summary, onFinish, finishLabel = 'Abschliessen',
 
     return (
         <section data-edx="muster-assistent" aria-label={label} data-slot="wizard" className={cn('grid gap-6', className)}>
-            <Stepper steps={anzeige} current={step} label={`${label}: Schritte`} />
+            <Stepper steps={anzeige} current={step} label={tr('{0}: Schritte', label)} />
             <div className="grid gap-4">
                 <div>
                     <p className="text-sm text-muted-foreground">
-                        Schritt {Math.min(step, letzter) + 1} von {letzter + 1}
+                        {tx('Schritt {0} von', Math.min(step, letzter) + 1)} {letzter + 1}
                     </p>
                     <h2 ref={kopf} tabIndex={-1} className="typo-h2 outline-none focus-visible:outline-2 focus-visible:outline-ring">
-                        {uebersicht ? 'Übersicht' : aktuell?.title}
+                        {uebersicht ? tr('Übersicht') : aktuell?.title}
                     </h2>
                 </div>
                 {fehler && <Alert variant="destructive">{fehler}</Alert>}
@@ -118,7 +120,7 @@ export function Wizard({ steps, summary, onFinish, finishLabel = 'Abschliessen',
                 <div className="flex flex-wrap gap-2">
                     {step > 0 && (
                         <Button variant="outline" onClick={() => goTo(step - 1)} disabled={busy}>
-                            Zurück
+                            {tr('Zurück')}
                         </Button>
                     )}
                     {onCancel && (
@@ -132,7 +134,7 @@ export function Wizard({ steps, summary, onFinish, finishLabel = 'Abschliessen',
                         {finishLabel}
                     </Button>
                 ) : (
-                    <Button onClick={weiter}>Weiter</Button>
+                    <Button onClick={weiter}>{tr('Weiter')}</Button>
                 )}
             </div>
         </section>

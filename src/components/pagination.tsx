@@ -1,6 +1,7 @@
 import { cn } from '../lib/cn';
 import { buttonClasses } from './button';
 import { ChevronLeftSymbol, ChevronRightSymbol } from './symbols';
+import { tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Seitenweise Anzeige» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.20): Blättern in langen Listen ausserhalb
@@ -38,7 +39,8 @@ export function pageRange(page: number, pageCount: number, siblings = 1): (numbe
     return liste;
 }
 
-export function Pagination({ page, pageCount, onPageChange, siblings = 1, label = 'Seiten', className }: PaginationProps) {
+export function Pagination({ page, pageCount, onPageChange, siblings = 1, label = tr('Seiten'), className }: PaginationProps) {
+    useUiLanguage();
     if (pageCount <= 1) return null;
     const seiten = pageRange(page, pageCount, siblings);
     const knopf = (aktiv: boolean) => cn(buttonClasses({ variant: aktiv ? 'outline' : 'ghost', size: 'icon' }), 'min-w-9 w-auto px-2', aktiv && 'border-primary-mark font-semibold');
@@ -46,7 +48,7 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, label 
         <nav data-edx="seitenweise" aria-label={label} data-slot="pagination" className={cn('flex items-center justify-center gap-1', className)}>
             <button type="button" className={buttonClasses({ variant: 'ghost' })} onClick={() => onPageChange(page - 1)} disabled={page <= 1}>
                 <ChevronLeftSymbol />
-                <span>Zurück</span>
+                <span>{tr('Zurück')}</span>
             </button>
             <ul className="hidden items-center gap-1 sm:flex">
                 {seiten.map((s, i) =>
@@ -60,7 +62,7 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, label 
                                 type="button"
                                 className={knopf(s === page)}
                                 aria-current={s === page ? 'page' : undefined}
-                                aria-label={`Seite ${s}`}
+                                aria-label={tr('Seite {0}', s)}
                                 onClick={() => s !== page && onPageChange(s)}
                             >
                                 {s}
@@ -70,10 +72,10 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, label 
                 )}
             </ul>
             <p className="text-sm whitespace-nowrap text-muted-foreground sm:hidden" aria-live="polite">
-                Seite {page} von {pageCount}
+                {tx('Seite {0} von', page)} {pageCount}
             </p>
             <button type="button" className={buttonClasses({ variant: 'ghost' })} onClick={() => onPageChange(page + 1)} disabled={page >= pageCount}>
-                <span>Weiter</span>
+                <span>{tr('Weiter')}</span>
                 <ChevronRightSymbol />
             </button>
         </nav>

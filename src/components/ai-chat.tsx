@@ -4,6 +4,7 @@ import { Button, IconButton } from './button';
 import { Textarea } from './field';
 import type { MenuItem } from './menu';
 import { ArrowDownSymbol, CopySymbol, RefreshSymbol, SendSymbol, SparklesSymbol, StopSymbol, ThumbsDownSymbol, ThumbsUpSymbol, UserSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «KI-Unterhaltung» (KI, KONZEPT-BAUSTEINE 2.57, #154): `ChatThread` (Verlauf), `ChatMessage` (Nachricht als
@@ -35,6 +36,7 @@ const NAH_AM_ENDE = 32;
  * ein Knopf führt ans Ende; eine eigene neue Nachricht springt immer dorthin. Ansage nur bei fertigen Nachrichten.
  */
 export function ChatThread({ label, busy = false, children, className }: ChatThreadProps) {
+    useUiLanguage();
     const ref = useRef<HTMLDivElement>(null);
     const folgen = useRef(true);
     const anzahl = useRef(0);
@@ -72,7 +74,7 @@ export function ChatThread({ label, busy = false, children, className }: ChatThr
                             ref.current?.focus({ preventScroll: true });
                         }}
                     >
-                        <ArrowDownSymbol /> Zur neuesten Nachricht
+                        <ArrowDownSymbol /> {tr('Zur neuesten Nachricht')}
                     </Button>
                 </div>
             )}
@@ -97,6 +99,7 @@ export type ChatMessageProps = {
 };
 
 export function ChatMessage({ role, children, author, time, status = 'done', actions, footer, className }: ChatMessageProps) {
+    useUiLanguage();
     if (role === 'system')
         return (
             <p data-edx="ki-unterhaltung" data-slot="chat-message" data-role="system" className={cn('mx-auto max-w-prose text-center text-xs text-muted-foreground', className)}>
@@ -104,7 +107,7 @@ export function ChatMessage({ role, children, author, time, status = 'done', act
             </p>
         );
     const ki = role === 'assistant';
-    const name = author ?? (ki ? 'KI' : 'Ich');
+    const name = author ?? (ki ? tr('KI') : tr('Ich'));
     return (
         <article data-edx="ki-unterhaltung" data-slot="chat-message" data-role={role} data-status={status} aria-label={`${name}${time ? `, ${time}` : ''}`} className={cn('flex max-w-[min(42rem,92%)] gap-2', ki ? 'self-start' : 'flex-row-reverse self-end', className)}>
             <span aria-hidden="true" className={cn('mt-0.5 grid size-7 shrink-0 place-items-center rounded-full', ki ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground')}>
@@ -118,7 +121,7 @@ export function ChatMessage({ role, children, author, time, status = 'done', act
                 <div className={cn('rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed [&_p+p]:mt-2', ki ? 'rounded-tl-sm border border-border bg-card text-card-foreground' : 'rounded-tr-sm bg-primary text-primary-foreground', status === 'error' && 'border-destructive bg-destructive-soft text-foreground')}>
                     {children}
                     {status === 'streaming' && <span aria-hidden="true" className="ml-0.5 inline-block h-4 w-1.5 animate-pulse rounded-sm bg-current align-text-bottom motion-reduce:animate-none" />}
-                    {status === 'stopped' && <span className="mt-2 block text-xs italic text-muted-foreground">Abgebrochen.</span>}
+                    {status === 'stopped' && <span className="mt-2 block text-xs italic text-muted-foreground">{tr('Abgebrochen.')}</span>}
                 </div>
                 {footer && <div className="mt-2 text-sm">{footer}</div>}
                 {actions && <div className="mt-1">{actions}</div>}
@@ -130,7 +133,7 @@ export function ChatMessage({ role, children, author, time, status = 'done', act
 /** Rückmeldung zu einer Antwort: Daumen hoch/runter, bei «runter» Grund und Text. */
 export type ResponseRating = { value: 'gut' | 'schlecht'; reason?: string; comment?: string };
 
-export const RATING_REASONS = ['Falsch oder erfunden', 'Unvollständig', 'Nicht hilfreich', 'Unpassend für Schule', 'Anderes'];
+export const RATING_REASONS = texts(['Falsch oder erfunden', 'Unvollständig', 'Nicht hilfreich', 'Unpassend für Schule', 'Anderes']);
 
 export type ChatResponseActionsProps = {
     /** Antwort entsteht gerade: nur «Abbrechen» */
@@ -145,6 +148,7 @@ export type ChatResponseActionsProps = {
 };
 
 export function ChatResponseActions({ streaming, onStop, copyText, onRegenerate, rating, onRate, className }: ChatResponseActionsProps) {
+    useUiLanguage();
     const [kopiert, setKopiert] = useState(false);
     const [formular, setFormular] = useState(false);
     const [grund, setGrund] = useState('');
@@ -153,21 +157,21 @@ export function ChatResponseActions({ streaming, onStop, copyText, onRegenerate,
     if (streaming)
         return (
             <div data-edx="ki-unterhaltung" className={cn('flex items-center gap-2 text-xs text-muted-foreground', className)} data-slot="chat-response-actions">
-                <span role="status">Antwort wird erstellt …</span>
+                <span role="status">{tr('Antwort wird erstellt …')}</span>
                 {onStop && (
                     <Button size="sm" variant="outline" onClick={onStop}>
-                        <StopSymbol className="size-3.5 fill-current" /> Abbrechen
+                        <StopSymbol className="size-3.5 fill-current" /> {tr('Abbrechen')}
                     </Button>
                 )}
             </div>
         );
     return (
         <div data-edx="ki-unterhaltung" data-slot="chat-response-actions" className={cn('space-y-2', className)}>
-            <div className="flex flex-wrap items-center gap-0.5" role="group" aria-label="Aktionen zur Antwort">
+            <div className="flex flex-wrap items-center gap-0.5" role="group" aria-label={tr('Aktionen zur Antwort')}>
                 {copyText !== undefined && (
                     <IconButton
                         size="icon-sm"
-                        label={kopiert ? 'Kopiert' : 'Antwort kopieren'}
+                        label={kopiert ? tr('Kopiert') : tr('Antwort kopieren')}
                         icon={<CopySymbol />}
                         onClick={async () => {
                             try {
@@ -180,13 +184,13 @@ export function ChatResponseActions({ streaming, onStop, copyText, onRegenerate,
                         }}
                     />
                 )}
-                {onRegenerate && <IconButton size="icon-sm" label="Neu erzeugen" icon={<RefreshSymbol />} onClick={onRegenerate} />}
+                {onRegenerate && <IconButton size="icon-sm" label={tr('Neu erzeugen')} icon={<RefreshSymbol />} onClick={onRegenerate} />}
                 {onRate && (
                     <>
-                        <IconButton size="icon-sm" label="Gute Antwort" pressed={rating?.value === 'gut'} icon={<ThumbsUpSymbol />} onClick={() => onRate(rating?.value === 'gut' ? null : { value: 'gut' })} />
+                        <IconButton size="icon-sm" label={tr('Gute Antwort')} pressed={rating?.value === 'gut'} icon={<ThumbsUpSymbol />} onClick={() => onRate(rating?.value === 'gut' ? null : { value: 'gut' })} />
                         <IconButton
                             size="icon-sm"
-                            label="Schlechte Antwort"
+                            label={tr('Schlechte Antwort')}
                             pressed={rating?.value === 'schlecht'}
                             icon={<ThumbsDownSymbol />}
                             onClick={() => {
@@ -202,9 +206,9 @@ export function ChatResponseActions({ streaming, onStop, copyText, onRegenerate,
                     </>
                 )}
                 <span aria-live="polite" className="sr-only">
-                    {kopiert ? 'Antwort kopiert' : ''}
+                    {kopiert ? tr('Antwort kopiert') : ''}
                 </span>
-                {rating && !formular && <span className="ml-1 text-xs text-muted-foreground">Danke für die Rückmeldung.</span>}
+                {rating && !formular && <span className="ml-1 text-xs text-muted-foreground">{tr('Danke für die Rückmeldung.')}</span>}
             </div>
             {formular && onRate && (
                 <form
@@ -217,9 +221,9 @@ export function ChatResponseActions({ streaming, onStop, copyText, onRegenerate,
                     }}
                 >
                     <p id={`${id}-t`} className="text-sm font-medium">
-                        Was war nicht gut?
+                        {tr('Was war nicht gut?')}
                     </p>
-                    <div className="flex flex-wrap gap-1.5" role="group" aria-label="Grund">
+                    <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr('Grund')}>
                         {RATING_REASONS.map((r) => (
                             <button key={r} type="button" aria-pressed={grund === r} onClick={() => setGrund(grund === r ? '' : r)} className={cn('cursor-pointer rounded-full border px-2.5 py-1 text-xs focus-visible:outline-2 focus-visible:outline-ring', grund === r ? 'border-primary-mark bg-primary text-primary-foreground' : 'border-border hover:bg-accent')}>
                                 {r}
@@ -227,15 +231,15 @@ export function ChatResponseActions({ streaming, onStop, copyText, onRegenerate,
                         ))}
                     </div>
                     <label htmlFor={`${id}-k`} className="text-sm">
-                        Bemerkung (freiwillig, ohne Personendaten)
+                        {tr('Bemerkung (freiwillig, ohne Personendaten)')}
                     </label>
                     <Textarea id={`${id}-k`} rows={2} value={text} onChange={(e) => setText(e.target.value)} />
                     <div className="flex justify-end gap-2">
                         <Button size="sm" variant="ghost" onClick={() => setFormular(false)}>
-                            Überspringen
+                            {tr('Überspringen')}
                         </Button>
                         <Button size="sm" type="submit">
-                            Senden
+                            {tr('Senden')}
                         </Button>
                     </div>
                 </form>
@@ -261,7 +265,8 @@ export type ChatComposerProps = {
     className?: string;
 };
 
-export function ChatComposer({ value, onChange, onSend, busy = false, onStop, suggestions = [], label = 'Nachricht an die KI', placeholder = 'Frage oder Auftrag eingeben …', maxLength = 4000, hint, className }: ChatComposerProps) {
+export function ChatComposer({ value, onChange, onSend, busy = false, onStop, suggestions = [], label = tr('Nachricht an die KI'), placeholder = tr('Frage oder Auftrag eingeben …'), maxLength = 4000, hint, className }: ChatComposerProps) {
+    useUiLanguage();
     const id = useId();
     const feld = useRef<HTMLTextAreaElement>(null);
     const senden = () => {
@@ -280,7 +285,7 @@ export function ChatComposer({ value, onChange, onSend, busy = false, onStop, su
             }}
         >
             {suggestions.length > 0 && (
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Vorschläge">
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr('Vorschläge')}>
                     {suggestions.map((s) => (
                         <button
                             key={s}
@@ -323,14 +328,14 @@ export function ChatComposer({ value, onChange, onSend, busy = false, onStop, su
                     className="field-sizing-content max-h-48 min-h-9 flex-1 resize-none bg-transparent px-1.5 py-1.5 text-sm outline-none placeholder:text-muted-foreground"
                 />
                 {busy ? (
-                    <IconButton label="Antwort abbrechen" icon={<StopSymbol className="size-4 fill-current" />} variant="outline" onClick={onStop} />
+                    <IconButton label={tr('Antwort abbrechen')} icon={<StopSymbol className="size-4 fill-current" />} variant="outline" onClick={onStop} />
                 ) : (
-                    <IconButton type="submit" label="Senden" icon={<SendSymbol />} variant="default" aria-disabled={!value.trim() || undefined} />
+                    <IconButton type="submit" label={tr('Senden')} icon={<SendSymbol />} variant="default" aria-disabled={!value.trim() || undefined} />
                 )}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                 {hint ? <div id={`${id}-h`}>{hint}</div> : <span />}
-                <span>Enter sendet, Shift+Enter neue Zeile</span>
+                <span>{tr('Enter sendet, Shift+Enter neue Zeile')}</span>
             </div>
         </form>
     );
@@ -358,7 +363,7 @@ export function aiMenuItems(items: MenuItem[], ai: { id: string; label: string; 
     const gefaehrlich = items.filter((i) => i.destructive);
     return [
         ...sicher,
-        ...ai.map((a, k) => ({ ...a, label: `${a.label} (KI)`, icon: <SparklesSymbol />, separatorBefore: k === 0 })),
+        ...ai.map((a, k) => ({ ...a, label: tr('{0} (KI)', a.label), icon: <SparklesSymbol />, separatorBefore: k === 0 })),
         ...gefaehrlich,
     ];
 }

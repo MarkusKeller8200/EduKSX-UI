@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../lib/cn';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «A–Z-Leiste» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.87), aus dem Glossary für alle Module: springt in langen,
@@ -31,7 +32,8 @@ export type AlphabetBarProps = {
     className?: string;
 };
 
-export function AlphabetBar({ available, letters = ALPHABET, targetId, current, onSelect, variant = 'row', label = 'Springen zu Buchstabe', className }: AlphabetBarProps) {
+export function AlphabetBar({ available, letters = ALPHABET, targetId, current, onSelect, variant = 'row', label = tr('Springen zu Buchstabe'), className }: AlphabetBarProps) {
+    useUiLanguage();
     const da = useMemo(() => new Set(available), [available]);
     const [eigen, setEigen] = useState<string | null>(null);
     const [zieht, setZieht] = useState(false);
@@ -138,7 +140,7 @@ export function AlphabetBar({ available, letters = ALPHABET, targetId, current, 
                         <li key={l} className={rail ? 'flex min-h-0 flex-1' : undefined}>
                             <button
                                 type="button"
-                                aria-label={frei ? l : `${l}, keine Einträge`}
+                                aria-label={frei ? l : tr('{0}, keine Einträge', l)}
                                 aria-current={an ? 'true' : undefined}
                                 aria-disabled={!frei || undefined}
                                 tabIndex={l === stopp ? 0 : -1}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Fortschritt» (Daten anzeigen, KONZEPT-BAUSTEINE 2.41): Fortschrittsbalken für Import, Versand oder Abgabe.
@@ -28,6 +29,7 @@ export type ProgressProps = {
 const TONE = { default: 'bg-primary-mark', success: 'bg-success', warning: 'bg-warning', destructive: 'bg-destructive' } as const;
 
 export function Progress({ label, value, max = 100, showValue = true, hint, tone = 'default', className }: ProgressProps) {
+    useUiLanguage();
     const known = typeof value === 'number';
     const pct = known ? percentOf(value, max) : 0;
     return (
@@ -42,7 +44,7 @@ export function Progress({ label, value, max = 100, showValue = true, hint, tone
                 aria-valuemin={0}
                 aria-valuemax={known ? max : undefined}
                 aria-valuenow={known ? value : undefined}
-                aria-valuetext={known ? `${pct} %` : 'läuft'}
+                aria-valuetext={known ? `${pct} %` : tr('läuft')}
                 className="relative h-2 overflow-hidden rounded-full bg-muted"
             >
                 {known ? (
@@ -57,6 +59,7 @@ export function Progress({ label, value, max = 100, showValue = true, hint, tone
 }
 
 export function MeterBar({ label, value, max, unit = '', warnAt = 0.9, className }: { label: ReactNode; value: number; max: number; unit?: string; warnAt?: number; className?: string }) {
+    useUiLanguage();
     const ratio = max > 0 ? value / max : value > 0 ? 1 : 0;
     const zuViel = value > max ? value - max : 0;
     const tone = ratio >= 1 ? 'destructive' : ratio >= warnAt ? 'warning' : 'default';
@@ -67,13 +70,13 @@ export function MeterBar({ label, value, max, unit = '', warnAt = 0.9, className
                 <span className="text-foreground">{label}</span>
                 <span className="tabular-nums text-muted-foreground">
                     <span className="whitespace-nowrap">
-                        <span className="font-semibold text-foreground">{fmt(value)}</span> von {fmt(max)}
+                        <span className="font-semibold text-foreground">{fmt(value)}</span> {tr('von')} {fmt(max)}
                         {unit && ` ${unit}`}
                     </span>
-                    {tone === 'destructive' && <span className="text-destructive-foreground"> ({zuViel > 0 ? `${fmt(zuViel)} zu viel` : 'voll'})</span>}
+                    {tone === 'destructive' && <span className="text-destructive-foreground"> ({zuViel > 0 ? tr('{0} zu viel', fmt(zuViel)) : tr('voll')})</span>}
                 </span>
             </div>
-            <div role="meter" aria-label={typeof label === 'string' ? label : undefined} aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(value, max)} aria-valuetext={zuViel > 0 ? `${fmt(value)} von ${fmt(max)}${unit ? ` ${unit}` : ''}, ${fmt(zuViel)} zu viel` : undefined} className="h-2 overflow-hidden rounded-full bg-muted">
+            <div role="meter" aria-label={typeof label === 'string' ? label : undefined} aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(value, max)} aria-valuetext={zuViel > 0 ? tr('{0} von {1}{2}, {3} zu viel', fmt(value), fmt(max), unit ? ` ${unit}` : '', fmt(zuViel)) : undefined} className="h-2 overflow-hidden rounded-full bg-muted">
                 <div className={cn('h-full rounded-full', TONE[tone])} style={{ width: `${percentOf(value, max)}%` }} />
             </div>
         </div>

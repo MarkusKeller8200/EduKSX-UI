@@ -5,6 +5,18 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Restliche Punkte (#359, #385, #398, #400)
+
+- Auftrag vom 26.12.2026: alles Offene in EduKSX-UI erledigen, Punkte anderer Repositorys nur als Issue festhalten.
+- Bausteine auf Englisch und Züritüütsch (#400, KONZEPT-BAUSTEINE §2.89), auf der Testseite umschaltbar. Neuer Text im Baustein:
+  mit `tr('…')` und im selben Commit in beide Kataloge unter `src/languages/`. Status: Im Test.
+- Tabelle von aussen steuern (#359, §2.4a) und Kopierfeld. Status: Im Test.
+- Lizenzübersicht neu erzeugt (#385). Status: Im Test.
+- Firefox 162 geprüft (#398): alle Seiten ohne Fehler. Kopieren und Einfügen in der Tabelle ging dort nicht, ist behoben.
+  Status: Im Test.
+- Nicht geprüft, braucht echte Geräte: Excel unter Windows, Safari, Screenreader, Handy, Authenticator-App (#368, #398, #399). Status: Offen.
+- Token auf dem DEV-Server (#358) und Docker-Skripte unter Windows (#370) macht die Projektverantwortung. Status: Offen.
+
 ## Nachtrag 26.12.2026 – Externes UI-Review umgesetzt (#386–#388, #390–#396)
 
 - Auftrag vom 26.12.2026: das Review-Papier vollständig umsetzen, Rückfragen gesammelt stellen.
@@ -15,7 +27,7 @@ nachführen.
   Seitenmuster Cockpit und Öffentliche Startseite. Erweitert: `Combobox`, `MultiSelect`, `AssignBoard`. Status: Erledigt.
 - Tabelle mit Daten vom Server (#389) kam mit PR #383. Status: Erledigt.
 - Campus in einem echten Modul erproben: EduKSX-Glossary#915. Status: Offen.
-- Rollen und Protokollfrist zu `ProtectedValue` legt jedes Modul mit dem Datenschutz fest. Status: Offen.
+- Rollen und Protokollfrist zu `ProtectedValue`: EduKSX-Architektur#461 (`triage`). Status: Offen.
 - Nicht geprüft: Screenreader, echtes Handy (Fahren über die A–Z-Leiste), Einbau in einem Modul (#399, `triage`).
   Status: Offen.
 
@@ -27,8 +39,8 @@ nachführen.
   Knopfgruppe: PR #383 gemergt (079d879), Referenzbilder der betroffenen Seiten neu. Status: Erledigt.
 - #382 Tabelle bearbeiten wie in Excel und #389 Laden, Fehler, Seite für Seite (Review-Punkt A17), ebenfalls PR #383.
   Status: Erledigt.
-- Nicht geprüft: Screenreader, Einfügen aus einem echten Excel unter Windows, Safari und Firefox (#398,
-  `triage`). Status: Offen.
+- Nicht geprüft: Screenreader, Einfügen aus einem echten Excel unter Windows, Safari (#398,
+  `triage`). Status: Offen. Firefox am 26.12.2026 geprüft. Status: Erledigt.
 - Wünsche auf dem Server des INTRANET am 26.12.2026 durchgesehen: keine offen. Status: Erledigt.
 - Ausbau im INTRANET als Issue 251 im dortigen Repository. Status: In Arbeit.
 

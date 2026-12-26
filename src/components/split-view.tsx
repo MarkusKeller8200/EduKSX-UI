@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Geteilte Ansicht» (Navigation & Aufbau, KONZEPT-BAUSTEINE 2.24): zwei Bereiche nebeneinander mit
@@ -32,7 +33,8 @@ export function clampSize(value: number, min: number, max: number): number {
     return Math.round(Math.min(max, Math.max(min, value)) * 10) / 10;
 }
 
-export function SplitView({ start, end, defaultSize = 40, size: gesteuert, onSizeChange, min = 20, max = 80, step = 2, label = 'Trennlinie verschieben', height = '24rem', className }: SplitViewProps) {
+export function SplitView({ start, end, defaultSize = 40, size: gesteuert, onSizeChange, min = 20, max = 80, step = 2, label = tr('Trennlinie verschieben'), height = '24rem', className }: SplitViewProps) {
+    useUiLanguage();
     const [eigen, setEigen] = useState(clampSize(defaultSize, min, max));
     const size = gesteuert ?? eigen;
     const rahmen = useRef<HTMLDivElement>(null);
@@ -65,7 +67,7 @@ export function SplitView({ start, end, defaultSize = 40, size: gesteuert, onSiz
                 aria-valuenow={size}
                 aria-valuemin={min}
                 aria-valuemax={max}
-                aria-valuetext={`${Math.round(size)} Prozent`}
+                aria-valuetext={tr('{0} Prozent', Math.round(size))}
                 tabIndex={0}
                 onKeyDown={onKey}
                 onDoubleClick={() => setzen(defaultSize)}

@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { Button } from './button';
 import { ToggleGroup } from './toggle';
 import { ChevronDownSymbol, ErrorSymbol, FileSymbol, SearchSymbol, SparklesSymbol, SpinnerSymbol, SuccessSymbol, ClockSymbol, WrenchSymbol } from './symbols';
+import { texts, tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «KI-Nachvollziehbarkeit» (KI, KONZEPT-BAUSTEINE 2.58, #155):
@@ -21,15 +22,16 @@ export type AiSource = { id: string; title: string; href?: string; excerpt?: str
 export type SourceListProps = { sources: AiSource[]; /** Präfix der Anker, damit mehrere Antworten auf einer Seite stehen können */ idPrefix: string; className?: string };
 
 export function SourceList({ sources, idPrefix, className }: SourceListProps) {
+    useUiLanguage();
     if (!sources.length)
         return (
             <p data-edx="ki-nachvollziehbarkeit" data-slot="source-list" className={cn('text-xs text-muted-foreground', className)}>
-                Ohne Quelle: Die Antwort stützt sich auf kein Dokument. Bitte selbst prüfen.
+                {tr('Ohne Quelle: Die Antwort stützt sich auf kein Dokument. Bitte selbst prüfen.')}
             </p>
         );
     return (
-        <section data-edx="ki-nachvollziehbarkeit" data-slot="source-list" aria-label="Quellen" className={cn('rounded-lg border border-border bg-muted/40 p-3', className)}>
-            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quellen</h4>
+        <section data-edx="ki-nachvollziehbarkeit" data-slot="source-list" aria-label={tr('Quellen')} className={cn('rounded-lg border border-border bg-muted/40 p-3', className)}>
+            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr('Quellen')}</h4>
             <ol className="grid gap-2 text-sm">
                 {sources.map((s, i) => (
                     <li key={s.id} id={`${idPrefix}-${i + 1}`} tabIndex={-1} className="flex gap-2 rounded focus:outline-2 focus:outline-ring">
@@ -59,11 +61,12 @@ export function SourceList({ sources, idPrefix, className }: SourceListProps) {
 
 /** Verweis im Text: [n] springt zur Quelle n (Fokus auf den Eintrag). */
 export function Citation({ n, idPrefix, title }: { n: number; idPrefix: string; title?: string }) {
+    useUiLanguage();
     return (
         <sup data-edx="ki-nachvollziehbarkeit">
             <a
                 href={`#${idPrefix}-${n}`}
-                aria-label={`Quelle ${n}${title ? `: ${title}` : ''}`}
+                aria-label={tr('Quelle {0}{1}', n, title ? `: ${title}` : '')}
                 title={title}
                 onClick={(e) => {
                     const ziel = document.getElementById(`${idPrefix}-${n}`);
@@ -95,22 +98,23 @@ export type AiTraceStep = {
     durationMs?: number;
 };
 
-const ART: Record<AiTraceStep['kind'], { label: string; icon: ReactNode }> = {
+const ART: Record<AiTraceStep['kind'], { label: string; icon: ReactNode }> = texts({
     ueberlegen: { label: 'Überlegen', icon: <SparklesSymbol className="size-3.5" /> },
     suchen: { label: 'Suchen', icon: <SearchSymbol className="size-3.5" /> },
     werkzeug: { label: 'Werkzeug', icon: <WrenchSymbol className="size-3.5" /> },
     antwort: { label: 'Antwort', icon: <SparklesSymbol className="size-3.5" /> },
-};
-const STATUS: Record<AiTraceStep['status'], { label: string; icon: ReactNode; cls: string }> = {
+});
+const STATUS: Record<AiTraceStep['status'], { label: string; icon: ReactNode; cls: string }> = texts({
     ok: { label: 'erledigt', icon: <SuccessSymbol className="size-4" />, cls: 'text-success' },
     laeuft: { label: 'läuft', icon: <SpinnerSymbol className="size-4 animate-spin motion-reduce:animate-none" />, cls: 'text-primary-mark' },
     fehler: { label: 'Fehler', icon: <ErrorSymbol className="size-4" />, cls: 'text-destructive-foreground' },
     wartet: { label: 'wartet', icon: <ClockSymbol className="size-4" />, cls: 'text-muted-foreground' },
-};
+});
 
 const sekunden = (ms: number) => (ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1).replace('.', ',')} s`);
 
 export function AiTrace({ steps, defaultOpen = false, className }: { steps: AiTraceStep[]; defaultOpen?: boolean; className?: string }) {
+    useUiLanguage();
     const [offen, setOffen] = useState(defaultOpen);
     const id = useId();
     const total = steps.reduce((s, x) => s + (x.durationMs ?? 0), 0);
@@ -119,10 +123,10 @@ export function AiTrace({ steps, defaultOpen = false, className }: { steps: AiTr
         <div data-edx="ki-nachvollziehbarkeit" data-slot="ai-trace" className={cn('rounded-lg border border-border bg-card', className)}>
             <button type="button" aria-expanded={offen} aria-controls={id} onClick={() => setOffen(!offen)} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
                 <ChevronDownSymbol className={cn('size-4 transition-transform motion-reduce:transition-none', !offen && '-rotate-90')} />
-                <span className="font-medium">Ablauf anzeigen</span>
+                <span className="font-medium">{tr('Ablauf anzeigen')}</span>
                 <span className="text-xs text-muted-foreground">
-                    {steps.length} Schritte{total ? ` · ${sekunden(total)}` : ''}
-                    {fehler ? ` · ${fehler} Fehler` : ''}
+                    {steps.length} {tr('Schritte')}{total ? ` · ${sekunden(total)}` : ''}
+                    {fehler ? tr(' · {0} Fehler', fehler) : ''}
                 </span>
             </button>
             {offen && (
@@ -150,7 +154,7 @@ export function AiTrace({ steps, defaultOpen = false, className }: { steps: AiTr
                                     <dl className="mt-1.5 grid gap-1 text-xs">
                                         {s.input && (
                                             <div>
-                                                <dt className="text-muted-foreground">Eingabe</dt>
+                                                <dt className="text-muted-foreground">{tr('Eingabe')}</dt>
                                                 <dd>
                                                     <pre className="max-h-32 overflow-auto rounded bg-muted p-2 font-mono text-2xs whitespace-pre-wrap">{s.input}</pre>
                                                 </dd>
@@ -158,7 +162,7 @@ export function AiTrace({ steps, defaultOpen = false, className }: { steps: AiTr
                                         )}
                                         {s.output && (
                                             <div>
-                                                <dt className="text-muted-foreground">Ergebnis</dt>
+                                                <dt className="text-muted-foreground">{tr('Ergebnis')}</dt>
                                                 <dd>
                                                     <pre className="max-h-32 overflow-auto rounded bg-muted p-2 font-mono text-2xs whitespace-pre-wrap">{s.output}</pre>
                                                 </dd>
@@ -220,6 +224,7 @@ export type AiDiffProps = {
 };
 
 export function AiDiff({ before, after, title, onAccept, onReject, className }: AiDiffProps) {
+    useUiLanguage();
     const [mode, setMode] = useState<'woerter' | 'zeilen'>('woerter');
     const [ansicht, setAnsicht] = useState<'markiert' | 'nebeneinander'>('markiert');
     const teile = diffWords(before, after, mode);
@@ -230,41 +235,41 @@ export function AiDiff({ before, after, title, onAccept, onReject, className }: 
             <span key={k}>{t.text}</span>
         ) : t.kind === 'neu' ? (
             <ins key={k} className="mx-px rounded-sm px-0.5 bg-success-soft text-foreground underline decoration-success decoration-2 underline-offset-2">
-                <span className="sr-only">[eingefügt: </span>
+                <span className="sr-only">{tr('[eingefügt:')} </span>
                 {t.text}
                 <span className="sr-only">]</span>
             </ins>
         ) : (
             <del key={k} className="mx-px rounded-sm px-0.5 bg-destructive-soft text-foreground line-through decoration-destructive decoration-2">
-                <span className="sr-only">[entfernt: </span>
+                <span className="sr-only">{tr('[entfernt:')} </span>
                 {t.text}
                 <span className="sr-only">]</span>
             </del>
         );
     return (
-        <section data-edx="ki-nachvollziehbarkeit" data-slot="ai-diff" className={cn('rounded-lg border border-border bg-card', className)} aria-label={typeof title === 'string' ? title : 'Änderungen der KI'}>
+        <section data-edx="ki-nachvollziehbarkeit" data-slot="ai-diff" className={cn('rounded-lg border border-border bg-card', className)} aria-label={typeof title === 'string' ? title : tr('Änderungen der KI')}>
             <header className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
                 <SparklesSymbol className="size-4 text-primary-mark" />
                 <h4 className="mr-auto text-sm font-semibold">{title}</h4>
                 <span className="text-xs text-muted-foreground">
-                    {neu} eingefügt, {weg} entfernt
+                    {neu} {tx('eingefügt, {0} entfernt', weg)}
                 </span>
                 <ToggleGroup
-                    label="Vergleichen nach"
+                    label={tr('Vergleichen nach')}
                     value={mode}
                     onChange={setMode}
                     options={[
-                        { value: 'woerter', label: 'Wörter' },
-                        { value: 'zeilen', label: 'Zeilen' },
+                        { value: 'woerter', label: tr('Wörter') },
+                        { value: 'zeilen', label: tr('Zeilen') },
                     ]}
                 />
                 <ToggleGroup
-                    label="Darstellung"
+                    label={tr('Darstellung')}
                     value={ansicht}
                     onChange={setAnsicht}
                     options={[
-                        { value: 'markiert', label: 'Markiert' },
-                        { value: 'nebeneinander', label: 'Nebeneinander' },
+                        { value: 'markiert', label: tr('Markiert') },
+                        { value: 'nebeneinander', label: tr('Nebeneinander') },
                     ]}
                 />
             </header>
@@ -273,11 +278,11 @@ export function AiDiff({ before, after, title, onAccept, onReject, className }: 
             ) : (
                 <div className="grid gap-px bg-border md:grid-cols-2">
                     <div className="bg-card p-3 text-sm leading-relaxed whitespace-pre-wrap">
-                        <p className="mb-1 text-xs font-medium text-muted-foreground">Vorher</p>
+                        <p className="mb-1 text-xs font-medium text-muted-foreground">{tr('Vorher')}</p>
                         {teile.filter((t) => t.kind !== 'neu').map(stueck)}
                     </div>
                     <div className="bg-card p-3 text-sm leading-relaxed whitespace-pre-wrap">
-                        <p className="mb-1 text-xs font-medium text-muted-foreground">Nachher (Vorschlag)</p>
+                        <p className="mb-1 text-xs font-medium text-muted-foreground">{tr('Nachher (Vorschlag)')}</p>
                         {teile.filter((t) => t.kind !== 'weg').map(stueck)}
                     </div>
                 </div>
@@ -286,12 +291,12 @@ export function AiDiff({ before, after, title, onAccept, onReject, className }: 
                 <footer className="flex flex-wrap justify-end gap-2 border-t border-border px-3 py-2">
                     {onReject && (
                         <Button variant="outline" size="sm" onClick={onReject}>
-                            Verwerfen
+                            {tr('Verwerfen')}
                         </Button>
                     )}
                     {onAccept && (
                         <Button size="sm" onClick={onAccept}>
-                            Übernehmen
+                            {tr('Übernehmen')}
                         </Button>
                     )}
                 </footer>

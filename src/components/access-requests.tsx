@@ -11,6 +11,7 @@ import { Dialog } from './dialog';
 import { Checkbox } from './field';
 import { day, validity } from './rights-overview';
 import { ClockSymbol } from './symbols';
+import { texts, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Anträge mit zweiter Person» für das Portal von EduKSX-Ident (KONZEPT-BAUSTEINE 2.76, #255;
@@ -75,7 +76,7 @@ export type AccessRequestsData = {
 /** `different_person` nur bei `approve`, wenn der Antrag `holders` nennt */
 export type AccessRequestDecision = { action: 'approve'; id: string; different_person?: true } | { action: 'reject' | 'withdraw'; id: string };
 
-export const ACCESS_REQUESTS_LABELS = {
+export const ACCESS_REQUESTS_LABELS = texts({
     title: 'Offene Anträge',
     school: 'Schule',
     intro: 'Weitreichende Rollen gelten erst, wenn eine zweite Person den Antrag bestätigt. Bis dahin ändert sich nichts.',
@@ -149,7 +150,7 @@ export const ACCESS_REQUESTS_LABELS = {
     resultRejected: 'Antrag abgelehnt. Es wurde nichts geändert.',
     resultWithdrawn: 'Antrag zurückgezogen.',
     resultCancelled: 'Abgebrochen. Der Antrag bleibt offen.',
-};
+});
 export type AccessRequestsLabels = typeof ACCESS_REQUESTS_LABELS;
 
 export type AccessRequestsProps = {
@@ -216,6 +217,7 @@ const roleName = (r: AccessRequest, t: AccessRequestsLabels) => r.role ?? (r.kin
 
 /** Formular eines Schritts; wird mit jedem Öffnen neu angelegt, darum bleibt kein Haken stehen. */
 function StepForm({ step, t, formId, onSubmit }: { step: Step; t: AccessRequestsLabels; formId: string; onSubmit: (decision: AccessRequestDecision) => void }) {
+    useUiLanguage();
     const { action, entry } = step;
     const [different, setDifferent] = useState(false);
     const [missing, setMissing] = useState(false);
@@ -295,6 +297,7 @@ function StepForm({ step, t, formId, onSubmit }: { step: Step; t: AccessRequests
 }
 
 export function AccessRequests({ data, loadProblem, onRetry, onAction, result, onDismissResult, level = 2, labels, className }: AccessRequestsProps) {
+    useUiLanguage();
     const t = { ...ACCESS_REQUESTS_LABELS, ...labels };
     const HList = `h${level + 1}` as 'h3';
     const HRequest = `h${level + 2}` as 'h4';

@@ -4,6 +4,7 @@ import { Badge } from './badge';
 import { Input } from './field';
 import { ScaleSymbol } from './symbols';
 import { Tooltip } from './tooltip';
+import { tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Rechtsverweis und Gesetzesansicht» (Fachbaustein Verwaltung, KONZEPT-BAUSTEINE 2.60, #183, DS32).
@@ -42,7 +43,8 @@ export type LegalRefProps = {
 };
 
 export function LegalRef({ law, nr, detail, title, kind = 'para', href, onOpen, className }: LegalRefProps) {
-    const text = kind === 'art' ? `Art. ${nr}${detail ? ` ${detail}` : ''} ${law}` : `§ ${nr}${detail ? ` ${detail}` : ''} ${law}`;
+    useUiLanguage();
+    const text = kind === 'art' ? tr('Art. {0}{1} {2}', nr, detail ? ` ${detail}` : '', law) : `§ ${nr}${detail ? ` ${detail}` : ''} ${law}`;
     const ziel = href ?? `#${legalAnchor(law, nr)}`;
     const extern = /^https?:/.test(ziel);
     const cls = cn('inline-flex items-baseline gap-1 rounded-sm text-link underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-ring', className);
@@ -51,7 +53,7 @@ export function LegalRef({ law, nr, detail, title, kind = 'para', href, onOpen, 
             <ScaleSymbol className="size-3.5 shrink-0 self-center" />
             <span className="whitespace-nowrap">{text}</span>
             {title && <span className="sr-only">: {title}</span>}
-            {extern && <span className="sr-only"> (öffnet in neuem Tab)</span>}
+            {extern && <span className="sr-only"> {tr('(öffnet in neuem Tab)')}</span>}
         </>
     );
     const el = onOpen ? (
@@ -100,6 +102,7 @@ export type LawViewerProps = {
 };
 
 export function LawViewer({ law, title, meta, sections, kind = 'para', numbered = true, className }: LawViewerProps) {
+    useUiLanguage();
     const [suche, setSuche] = useState('');
     const sucheId = useId();
     const w = suche.trim().toLowerCase();
@@ -111,7 +114,7 @@ export function LawViewer({ law, title, meta, sections, kind = 'para', numbered 
         [sections, w],
     );
     const treffer = gefiltert.reduce((n, s) => n + s.items.length, 0);
-    const zeichen = kind === 'art' ? 'Art.' : '§';
+    const zeichen = kind === 'art' ? tr('Art.') : '§';
     return (
         <section data-edx="recht" data-slot="law-viewer" aria-label={title} className={cn('grid gap-4', className)}>
             <header className="grid gap-1">
@@ -125,11 +128,11 @@ export function LawViewer({ law, title, meta, sections, kind = 'para', numbered 
             </header>
             <div className="grid gap-1">
                 <label htmlFor={sucheId} className="text-sm font-medium">
-                    In {law} suchen
+                    {tx('In {0} suchen', law)}
                 </label>
-                <Input id={sucheId} type="search" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder="Stichwort oder Paragraf" className="max-w-sm" />
+                <Input id={sucheId} type="search" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder={tr('Stichwort oder Paragraf')} className="max-w-sm" />
                 <p className="text-sm text-muted-foreground" aria-live="polite">
-                    {w ? `${treffer} ${treffer === 1 ? 'Bestimmung' : 'Bestimmungen'} gefunden` : ''}
+                    {w ? tr('{0} {1} gefunden', treffer, treffer === 1 ? tr('Bestimmung') : tr('Bestimmungen')) : ''}
                 </p>
             </div>
             {gefiltert.map((s) => (
@@ -146,7 +149,7 @@ export function LawViewer({ law, title, meta, sections, kind = 'para', numbered 
                             <h4 className="flex flex-wrap items-baseline gap-2 font-semibold">
                                 {zeichen} {p.nr}
                                 {p.title && <span className="font-medium text-muted-foreground">{p.title}</span>}
-                                {p.repealed && <Badge variant="outline">aufgehoben</Badge>}
+                                {p.repealed && <Badge variant="outline">{tr('aufgehoben')}</Badge>}
                             </h4>
                             {p.paragraphs.map((t, i) => (
                                 <p key={i} className="max-w-prose text-sm">
@@ -159,7 +162,7 @@ export function LawViewer({ law, title, meta, sections, kind = 'para', numbered 
                     ))}
                 </section>
             ))}
-            {gefiltert.length === 0 && <p className="text-sm text-muted-foreground">Keine Bestimmung enthält «{suche}».</p>}
+            {gefiltert.length === 0 && <p className="text-sm text-muted-foreground">{tr('Keine Bestimmung enthält «')}{suche}».</p>}
         </section>
     );
 }

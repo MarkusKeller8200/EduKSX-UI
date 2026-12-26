@@ -13,6 +13,7 @@ import { Pagination } from './pagination';
 import { Popover } from './popover';
 import { Sheet } from './sheet';
 import { ArrowDownSymbol, ArrowUpSymbol, BookmarkPlusSymbol, ChevronDownSymbol, ChevronsUpDownSymbol, ColumnsSymbol, CopySymbol, DownloadSymbol, EyeOffSymbol, ListCollapseSymbol, ListFilterSymbol, PinSymbol, PlusSymbol, RedoSymbol, RefreshSymbol, SearchSymbol, SlidersSymbol, UndoSymbol } from './symbols';
+import { tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Tabellen», Teil «Bearbeitbare Tabelle» (Daten anzeigen, KONZEPT-BAUSTEINE 2.4a). Grundlage: Personenliste.
@@ -186,7 +187,7 @@ export function groupRows<T extends DataRow>(rows: T[], column: DataColumn<T>, d
     const v = dir === 'asc' ? 1 : -1;
     return [...map]
         .sort(([a], [b]) => (a === '' ? 1 : b === '' ? -1 : v * a.localeCompare(b, 'de-CH', { numeric: true, sensitivity: 'base' })))
-        .map(([key, liste]) => ({ key, label: key || `Ohne ${column.label}`, rows: liste }));
+        .map(([key, liste]) => ({ key, label: key || tr('Ohne {0}', column.label), rows: liste }));
 }
 
 /** Gruppe von aussen: Titel, Zeilen (`id`) und Reihenfolge bestimmt das Modul; eine Zeile darf in mehreren Gruppen stehen. */
@@ -199,7 +200,7 @@ export function assignGroups<T extends DataRow>(rows: T[], groups: DataTableGrou
         const ids = new Set(g.rowIds);
         return { key: g.key, label: g.label, rows: rows.filter((x) => ids.has(x.id)) };
     });
-    return [...alle, { key: '', label: 'Ohne Gruppe', rows: rows.filter((x) => !zugeteilt.has(x.id)) }].filter((g) => g.rows.length > 0);
+    return [...alle, { key: '', label: tr('Ohne Gruppe'), rows: rows.filter((x) => !zugeteilt.has(x.id)) }].filter((g) => g.rows.length > 0);
 }
 
 export const COLUMN_WIDTH = { min: 56, max: 800, step: 16 } as const;
@@ -405,6 +406,7 @@ export function DataTable<T extends DataRow>({
     server,
     className,
 }: DataTableProps<T>) {
+    const sprache = useUiLanguage();
     const exportable = exportableProp && !server;
     const groups = server ? undefined : groupsProp;
     const groupKeys = server || groups ? [] : groupKeysProp;
@@ -460,7 +462,7 @@ export function DataTable<T extends DataRow>({
     const [logic, setLogic] = useState<FilterLogic>('and');
     const [ansage, setAnsage] = useState('');
     // Grösse des Bereichs steht nur, solange er gewählt ist
-    const meldung = ansage || (ende ? `${Math.abs(ende.r - active.r) + 1} × ${Math.abs(ende.c - active.c) + 1} Zellen gewählt` : '');
+    const meldung = ansage || (ende ? tr('{0} × {1} Zellen gewählt', Math.abs(ende.r - active.r) + 1, Math.abs(ende.c - active.c) + 1) : '');
     const [menueZiel, setMenueZiel] = useState<Stelle | { spalte: string } | null>(null);
     const neueId = useRef<string | null>(null);
     const [editing, setEditing] = useState<{ value: string } | null>(null);
@@ -510,11 +512,11 @@ export function DataTable<T extends DataRow>({
         <Alert
             variant="destructive"
             announce
-            title="Die Daten konnten nicht geladen werden"
+            title={tr('Die Daten konnten nicht geladen werden')}
             action={
                 nochmals && (
                     <Button variant="outline" size="sm" onClick={nochmals} disabled={loading}>
-                        <RefreshSymbol /> Nochmals versuchen
+                        <RefreshSymbol /> {tr('Nochmals versuchen')}
                     </Button>
                 )
             }
@@ -526,7 +528,7 @@ export function DataTable<T extends DataRow>({
     const gruppenSpalte = server || groups ? undefined : columns.find((c) => c.key === groupBy);
     const gruppen = useMemo(
         () => (groups ? assignGroups(gefiltert, groups) : gruppenSpalte ? groupRows(gefiltert, gruppenSpalte, sort.find((x) => x.key === gruppenSpalte.key)?.dir) : null),
-        [gefiltert, groups, gruppenSpalte, sort],
+        [gefiltert, groups, gruppenSpalte, sort, sprache], // eslint-disable-line react-hooks/exhaustive-deps -- Gruppennamen folgen der Sprache
     );
     // Nur melden, wenn sich Zeilen oder Reihenfolge ändern, sonst dreht sich ein Modul im Kreis, das den Wert speichert
     const gemeldet = useRef<T[] | null>(null);
@@ -702,7 +704,7 @@ export function DataTable<T extends DataRow>({
         };
         onViewsChange?.(alt ? views.map((v) => (v.id === alt.id ? neu : v)) : [...views, neu]);
         setView(neu.id);
-        setAnsage(`Ansicht «${label}» gespeichert`);
+        setAnsage(tr('Ansicht «{0}» gespeichert', label));
     };
     const ansichtLoeschen = (id: string) => {
         onViewsChange?.(views.filter((v) => v.id !== id));
@@ -718,7 +720,7 @@ export function DataTable<T extends DataRow>({
         liste.splice(liste.indexOf(ziel) + (nach ? 1 : 0), 0, key);
         setOrder(liste);
         const nr = cols.map((c) => c.key).filter((k) => k !== key).indexOf(ziel) + (nach ? 2 : 1);
-        setAnsage(`Spalte ${von.label} an Stelle ${nr} von ${cols.length}`);
+        setAnsage(tr('Spalte {0} an Stelle {1} von {2}', von.label, nr, cols.length));
     };
     const nachbar = (key: string, schritt: -1 | 1) => {
         const i = cols.findIndex((c) => c.key === key);
@@ -731,7 +733,7 @@ export function DataTable<T extends DataRow>({
     };
     const fixieren = (key: string, pin: 'left' | 'right' | null) => {
         setPins({ ...pins, [key]: pin });
-        setAnsage(`Spalte ${columns.find((c) => c.key === key)?.label ?? ''} ${pin ? 'fixiert' : 'gelöst'}`);
+        setAnsage(tr('Spalte {0} {1}', columns.find((c) => c.key === key)?.label ?? '', pin ? 'fixiert' : tr('gelöst')));
     };
 
     const focusCell = (r: number, c: number) => {
@@ -780,7 +782,7 @@ export function DataTable<T extends DataRow>({
         const col = cols[c];
         if (!row || !col || !onRowsChange) return;
         const after = col.type === 'date' || col.type === 'multi' ? parseCell(raw, col) : coerce(raw, col.type);
-        if (after === undefined) return setAnsage(`«${raw}» passt nicht in ${col.label} und wurde nicht übernommen`);
+        if (after === undefined) return setAnsage(tr('«{0}» passt nicht in {1} und wurde nicht übernommen', raw, col.label));
         setAnsage('');
         anwenden(aenderung(row, col, after));
     };
@@ -829,24 +831,45 @@ export function DataTable<T extends DataRow>({
         if (h > 1 || b > 1) setEnde({ r: Math.min(shown.length - 1, auswahl.r0 + h - 1), c: Math.min(cols.length - 1, auswahl.c0 + b - 1) });
         if (active.r !== auswahl.r0 || active.c !== auswahl.c0) setActive({ r: auswahl.r0, c: auswahl.c0 });
         setAnsage(
-            [`${h * b - falsch - gesperrt} ${h * b - falsch - gesperrt === 1 ? 'Wert' : 'Werte'} eingefügt`, falsch > 0 && `${falsch} ${falsch === 1 ? 'passt' : 'passen'} nicht zur Spalte`, gesperrt > 0 && `${gesperrt} ohne bearbeitbare Zelle`].filter(Boolean).join(', '),
+            [tr('{0} {1} eingefügt', h * b - falsch - gesperrt, h * b - falsch - gesperrt === 1 ? tr('Wert') : tr('Werte')), falsch > 0 && tr('{0} {1} nicht zur Spalte', falsch, falsch === 1 ? tr('passt') : tr('passen')), gesperrt > 0 && tr('{0} ohne bearbeitbare Zelle', gesperrt)].filter(Boolean).join(', '),
         );
     };
 
     /** Nur wenn eine Zelle den Fokus hat; in Feldern und bei markiertem Text gilt der Browser */
-    const zelleHatFokus = (e: ClipboardEvent<HTMLElement>) => editable && !editing && (e.target as HTMLElement).dataset.cell !== undefined;
-    const kopieren = (e: ClipboardEvent<HTMLElement>) => {
-        if (!zelleHatFokus(e)) return;
+    const zelleHatFokus = (ziel: EventTarget | null) => editable && !editing && ziel instanceof HTMLElement && ziel.dataset.cell !== undefined;
+    type Ablage = { target: EventTarget | null; clipboardData: DataTransfer | null; preventDefault: () => void };
+    const kopieren = (e: Ablage, ziel = e.target) => {
+        if (!zelleHatFokus(ziel) || !e.clipboardData) return;
         e.preventDefault();
         e.clipboardData.setData('text/plain', bereichText());
-        setAnsage('Kopiert');
+        setAnsage(tr('Kopiert'));
     };
-    const eingefuegt = (e: ClipboardEvent<HTMLElement>) => {
-        if (!zelleHatFokus(e)) return;
+    const eingefuegt = (e: Ablage, ziel = e.target) => {
+        if (!zelleHatFokus(ziel) || !e.clipboardData) return;
         e.preventDefault();
         const text = e.clipboardData.getData('text/plain');
         if (text) einfuegen(text);
     };
+    // Firefox meldet Kopieren und Einfügen nicht an der Zelle mit dem Fokus, sondern am `body` (#398)
+    const ablage = useRef({ kopieren, eingefuegt });
+    useEffect(() => {
+        ablage.current = { kopieren, eingefuegt };
+    });
+    useEffect(() => {
+        if (!editable) return;
+        const amBody = (e: globalThis.ClipboardEvent) => {
+            const zelle = document.activeElement;
+            if (e.target !== document.body || !tableRef.current?.contains(zelle) || !(window.getSelection()?.isCollapsed ?? true)) return;
+            if (e.type === 'copy') ablage.current.kopieren(e, zelle);
+            else ablage.current.eingefuegt(e, zelle);
+        };
+        document.addEventListener('copy', amBody);
+        document.addEventListener('paste', amBody);
+        return () => {
+            document.removeEventListener('copy', amBody);
+            document.removeEventListener('paste', amBody);
+        };
+    }, [editable]);
 
     const nachUnten = () => {
         const changes: Change[] = [];
@@ -879,7 +902,7 @@ export function DataTable<T extends DataRow>({
         setFilters({});
         setConditions([]);
         anwenden([], [row]);
-        setAnsage('Neue Zeile angefügt');
+        setAnsage(tr('Neue Zeile angefügt'));
     };
     useEffect(() => {
         const r = neueId.current ? shown.findIndex((x) => x.id === neueId.current) : -1;
@@ -902,16 +925,16 @@ export function DataTable<T extends DataRow>({
                 ...(col.action
                     ? []
                     : [
-                          { id: 'auf', label: 'Aufsteigend sortieren', icon: <ArrowUpSymbol />, onSelect: () => setSort([{ key, dir: 'asc' }]) },
-                          { id: 'ab', label: 'Absteigend sortieren', icon: <ArrowDownSymbol />, onSelect: () => setSort([{ key, dir: 'desc' }]) },
+                          { id: 'auf', label: tr('Aufsteigend sortieren'), icon: <ArrowUpSymbol />, onSelect: () => setSort([{ key, dir: 'asc' }]) },
+                          { id: 'ab', label: tr('Absteigend sortieren'), icon: <ArrowDownSymbol />, onSelect: () => setSort([{ key, dir: 'desc' }]) },
                       ]),
-                { id: 'links', label: 'Nach links verschieben', shortcut: 'Alt+←', separatorBefore: !col.action, disabled: !nachbar(key, -1), onSelect: () => spalteSchieben(key, -1) },
-                { id: 'rechts', label: 'Nach rechts verschieben', shortcut: 'Alt+→', disabled: !nachbar(key, 1), onSelect: () => spalteSchieben(key, 1) },
-                ...(col.pin ? [{ id: 'loesen', label: 'Fixierung lösen', icon: <PinSymbol />, onSelect: () => fixieren(key, null) }] : [
-                    { id: 'fix-links', label: 'Links fixieren', icon: <PinSymbol />, onSelect: () => fixieren(key, 'left') },
-                    { id: 'fix-rechts', label: 'Rechts fixieren', onSelect: () => fixieren(key, 'right') },
+                { id: 'links', label: tr('Nach links verschieben'), shortcut: 'Alt+←', separatorBefore: !col.action, disabled: !nachbar(key, -1), onSelect: () => spalteSchieben(key, -1) },
+                { id: 'rechts', label: tr('Nach rechts verschieben'), shortcut: 'Alt+→', disabled: !nachbar(key, 1), onSelect: () => spalteSchieben(key, 1) },
+                ...(col.pin ? [{ id: 'loesen', label: tr('Fixierung lösen'), icon: <PinSymbol />, onSelect: () => fixieren(key, null) }] : [
+                    { id: 'fix-links', label: tr('Links fixieren'), icon: <PinSymbol />, onSelect: () => fixieren(key, 'left') },
+                    { id: 'fix-rechts', label: tr('Rechts fixieren'), onSelect: () => fixieren(key, 'right') },
                 ]),
-                { id: 'aus', label: 'Spalte ausblenden', icon: <EyeOffSymbol />, separatorBefore: true, disabled: visible.length === 1, onSelect: () => setVisible(visible.filter((k) => k !== key)) },
+                { id: 'aus', label: tr('Spalte ausblenden'), icon: <EyeOffSymbol />, separatorBefore: true, disabled: visible.length === 1, onSelect: () => setVisible(visible.filter((k) => k !== key)) },
             ];
         }
         const { r, c } = menueZiel;
@@ -925,26 +948,26 @@ export function DataTable<T extends DataRow>({
                 ? [
                       {
                           id: 'kopieren',
-                          label: 'Kopieren',
+                          label: tr('Kopieren'),
                           icon: <CopySymbol />,
                           shortcut: 'Ctrl+C',
-                          onSelect: () => void navigator.clipboard?.writeText(bereichText()).then(() => setAnsage('Kopiert')).catch(() => setAnsage('Kopieren mit Ctrl+C')),
+                          onSelect: () => void navigator.clipboard?.writeText(bereichText()).then(() => setAnsage(tr('Kopiert'))).catch(() => setAnsage(tr('Kopieren mit Ctrl+C'))),
                       },
                       {
                           id: 'einfuegen',
-                          label: 'Einfügen',
+                          label: tr('Einfügen'),
                           shortcut: 'Ctrl+V',
                           disabled: !darf(col),
                           // Der Browser fragt nach oder lehnt ab; die Taste geht immer
-                          onSelect: () => void (navigator.clipboard?.readText?.() ?? Promise.reject(new Error())).then(einfuegen).catch(() => setAnsage('Der Browser erlaubt das hier nicht. Einfügen mit Ctrl+V.')),
+                          onSelect: () => void (navigator.clipboard?.readText?.() ?? Promise.reject(new Error())).then(einfuegen).catch(() => setAnsage(tr('Der Browser erlaubt das hier nicht. Einfügen mit Ctrl+V.'))),
                       },
-                      { id: 'leeren', label: 'Leeren', shortcut: 'Entf', disabled: !darf(col), onSelect: leeren },
+                      { id: 'leeren', label: tr('Leeren'), shortcut: tr('Entf'), disabled: !darf(col), onSelect: leeren },
                   ]
                 : []),
             ...(filterBuilder && !col.action && !Array.isArray(v) && plainText(v) !== ''
-                ? [{ id: 'filtern', label: `Nach «${cellText(v, col.type)}» filtern`, icon: <ListFilterSymbol />, separatorBefore: editable, onSelect: () => setConditions([...conditions, { key: col.key, op: 'equals', value: String(v) }]) }]
+                ? [{ id: 'filtern', label: tr('Nach «{0}» filtern', cellText(v, col.type)), icon: <ListFilterSymbol />, separatorBefore: editable, onSelect: () => setConditions([...conditions, { key: col.key, op: 'equals', value: String(v) }]) }]
                 : []),
-            ...(createRow ? [{ id: 'neu', label: 'Neue Zeile', icon: <PlusSymbol />, separatorBefore: true, onSelect: neueZeile }] : []),
+            ...(createRow ? [{ id: 'neu', label: tr('Neue Zeile'), icon: <PlusSymbol />, separatorBefore: true, onSelect: neueZeile }] : []),
             ...eigene.map((e, i) => (i === 0 && editable ? { ...e, separatorBefore: true } : e)),
         ];
     };
@@ -1032,7 +1055,7 @@ export function DataTable<T extends DataRow>({
                     <td className={cn('px-2', linksFest && 'sticky left-0', linksFest && (isSel ? AUSGEWAEHLT : 'bg-background'))}>
                         <input
                             type="checkbox"
-                            aria-label={`Zeile ${cellText(wert(row, cols[0]!), cols[0]!.type)} auswählen`}
+                            aria-label={tr('Zeile {0} auswählen', cellText(wert(row, cols[0]!), cols[0]!.type))}
                             checked={isSel}
                             onChange={() => setSelected(isSel ? selected.filter((id) => id !== row.id) : [...selected, row.id])}
                             className="block size-4 accent-[var(--color-primary)]"
@@ -1137,19 +1160,19 @@ export function DataTable<T extends DataRow>({
 
     const filterFeld = (c: DataColumn<T>, klassen: string) =>
         c.type === 'select' || c.type === 'multi' ? (
-            <select aria-label={`Filter ${c.label}`} value={filters[c.key] ?? ''} onChange={(e) => setFilters({ ...filters, [c.key]: e.target.value })} className={cn('w-full', FELD, klassen)}>
-                <option value="">Alle</option>
+            <select aria-label={tr('Filter {0}', c.label)} value={filters[c.key] ?? ''} onChange={(e) => setFilters({ ...filters, [c.key]: e.target.value })} className={cn('w-full', FELD, klassen)}>
+                <option value="">{tr('Alle')}</option>
                 {c.options?.map((o) => (
                     <option key={o}>{o}</option>
                 ))}
             </select>
         ) : (
             <input
-                aria-label={`Filter ${c.label}`}
+                aria-label={tr('Filter {0}', c.label)}
                 size={1}
                 value={filters[c.key] ?? ''}
                 onChange={(e) => setFilters({ ...filters, [c.key]: e.target.value })}
-                placeholder={c.type === 'number' ? 'z. B. >5' : c.type === 'date' ? 'z. B. 03.2027' : 'Filter'}
+                placeholder={c.type === 'number' ? 'z. B. >5' : c.type === 'date' ? 'z. B. 03.2027' : tr('Filter')}
                 className={cn('w-full', FELD, klassen, c.type === 'number' && !handy && 'text-right')}
             />
         );
@@ -1164,7 +1187,7 @@ export function DataTable<T extends DataRow>({
             <ChevronDownSymbol className={cn('size-4 transition-transform', istZu(g.key) && '-rotate-90')} />
             {g.label}{' '}
             <span className="text-xs font-normal text-muted-foreground tabular-nums">
-                {g.rows.length} {g.rows.length === 1 ? 'Zeile' : 'Zeilen'}
+                {g.rows.length} {g.rows.length === 1 ? tr('Zeile') : tr('Zeilen')}
             </span>
         </button>
     );
@@ -1173,7 +1196,7 @@ export function DataTable<T extends DataRow>({
     const alleKasten = (
         <input
             type="checkbox"
-            aria-label="Alle sichtbaren Zeilen auswählen"
+            aria-label={tr('Alle sichtbaren Zeilen auswählen')}
             checked={allShownSelected}
             ref={(el) => {
                 if (el) el.indeterminate = someSelected && !allShownSelected;
@@ -1231,7 +1254,7 @@ export function DataTable<T extends DataRow>({
                     <label className="-m-1 flex shrink-0 p-1.5">
                         <input
                             type="checkbox"
-                            aria-label={`Zeile ${titelSpalte ? cellText(wert(row, titelSpalte), titelSpalte.type) : row.id} auswählen`}
+                            aria-label={tr('Zeile {0} auswählen', titelSpalte ? cellText(wert(row, titelSpalte), titelSpalte.type) : row.id)}
                             checked={isSel}
                             onChange={() => setSelected(isSel ? selected.filter((id) => id !== row.id) : [...selected, row.id])}
                             className="size-4 accent-[var(--color-primary)]"
@@ -1299,7 +1322,7 @@ export function DataTable<T extends DataRow>({
             {selectable && shown.length > 0 && (
                 <label className="flex min-h-6 w-fit items-center gap-2 text-sm">
                     {alleKasten}
-                    Alle auswählen
+                    {tr('Alle auswählen')}
                 </label>
             )}
             {ersteLadung &&
@@ -1311,7 +1334,7 @@ export function DataTable<T extends DataRow>({
                 ))}
             {gefiltert.length === 0 && !loading && !error && (
                 <p data-edx="tabellen" data-slot="table-empty" className="rounded-md border border-border p-6 text-center text-sm text-muted-foreground">
-                    {LEER}
+                    {tr(LEER)}
                 </p>
             )}
             {gruppen
@@ -1328,7 +1351,7 @@ export function DataTable<T extends DataRow>({
                 : shown.length > 0 && eintraege(shown.slice(0, bis), caption)}
             {rest > 0 && (
                 <Button variant="outline" onClick={weitere}>
-                    Weitere {Math.min(rest, HANDY_SCHRITT)} von {rest} anzeigen
+                    {tx('Weitere {0} von {1} anzeigen', Math.min(rest, HANDY_SCHRITT), rest)}
                 </Button>
             )}
         </div>
@@ -1336,14 +1359,14 @@ export function DataTable<T extends DataRow>({
 
     const suche = searchable && (
         <label className={cn('relative flex-1', handy ? 'min-w-0' : 'min-w-40 max-w-xs')}>
-            <span className="sr-only">In der Tabelle suchen</span>
+            <span className="sr-only">{tr('In der Tabelle suchen')}</span>
             <SearchSymbol className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Suchen …" className={cn('h-9 w-full pr-3 pl-8 text-sm focus-visible:outline-offset-1', FELD)} />
+            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={tr('Suchen …')} className={cn('h-9 w-full pr-3 pl-8 text-sm focus-visible:outline-offset-1', FELD)} />
         </label>
     );
     const ansichtWahl = (
-        <select aria-label="Ansicht" value={view} onChange={(e) => applyView(e.target.value)} className={cn('h-9 px-2 text-sm', FELD, handy && 'w-full')}>
-            <option value="">Vorgabe</option>
+        <select aria-label={tr('Ansicht')} value={view} onChange={(e) => applyView(e.target.value)} className={cn('h-9 px-2 text-sm', FELD, handy && 'w-full')}>
+            <option value="">{tr('Vorgabe')}</option>
             {views.map((v) => (
                 <option key={v.id} value={v.id}>
                     {v.label}
@@ -1352,8 +1375,8 @@ export function DataTable<T extends DataRow>({
         </select>
     );
     const gruppenWahl = (
-        <select aria-label="Gruppieren" value={groupBy} onChange={(e) => gruppierenNach(e.target.value)} className={cn('h-9 px-2 text-sm', FELD, handy ? 'w-full' : 'max-w-40')}>
-            <option value="">Ohne</option>
+        <select aria-label={tr('Gruppieren')} value={groupBy} onChange={(e) => gruppierenNach(e.target.value)} className={cn('h-9 px-2 text-sm', FELD, handy ? 'w-full' : 'max-w-40')}>
+            <option value="">{tr('Ohne')}</option>
             {columns
                 .filter((c) => groupKeys.includes(c.key))
                 .map((c) => (
@@ -1366,7 +1389,7 @@ export function DataTable<T extends DataRow>({
     const spaltenWahl = (
         <>
             <fieldset className="grid gap-2">
-                <legend className="mb-1 text-sm font-medium">{darstellung === 'table' ? 'Sichtbare Spalten' : 'Sichtbare Felder'}</legend>
+                <legend className="mb-1 text-sm font-medium">{darstellung === 'table' ? tr('Sichtbare Spalten') : tr('Sichtbare Felder')}</legend>
                 {(reorderable ? [...cols, ...geordnet.filter((c) => !visible.includes(c.key))] : columns).map((c) => {
                     const an = visible.includes(c.key);
                     const kasten = (
@@ -1384,9 +1407,9 @@ export function DataTable<T extends DataRow>({
                             {kasten}
                             {an && (
                                 <span className="flex shrink-0">
-                                    <IconButton label={`${c.label} nach vorne`} icon={<ArrowUpSymbol />} size="icon-sm" disabled={!nachbar(c.key, -1)} onClick={() => spalteSchieben(c.key, -1)} />
-                                    <IconButton label={`${c.label} nach hinten`} icon={<ArrowDownSymbol />} size="icon-sm" disabled={!nachbar(c.key, 1)} onClick={() => spalteSchieben(c.key, 1)} />
-                                    {darstellung === 'table' && <IconButton label={`${c.label} fixieren`} icon={<PinSymbol />} size="icon-sm" pressed={Boolean(c.pin)} onClick={() => fixieren(c.key, c.pin ? null : 'left')} />}
+                                    <IconButton label={tr('{0} nach vorne', c.label)} icon={<ArrowUpSymbol />} size="icon-sm" disabled={!nachbar(c.key, -1)} onClick={() => spalteSchieben(c.key, -1)} />
+                                    <IconButton label={tr('{0} nach hinten', c.label)} icon={<ArrowDownSymbol />} size="icon-sm" disabled={!nachbar(c.key, 1)} onClick={() => spalteSchieben(c.key, 1)} />
+                                    {darstellung === 'table' && <IconButton label={tr('{0} fixieren', c.label)} icon={<PinSymbol />} size="icon-sm" pressed={Boolean(c.pin)} onClick={() => fixieren(c.key, c.pin ? null : 'left')} />}
                                 </span>
                             )}
                         </div>
@@ -1395,30 +1418,30 @@ export function DataTable<T extends DataRow>({
             </fieldset>
             {resizable && darstellung === 'table' && !handy && (
                 <Button variant="ghost" size="sm" className="mt-2" disabled={Object.keys(widths).length === 0} onClick={() => setWidths({})}>
-                    Breiten zurücksetzen
+                    {tr('Breiten zurücksetzen')}
                 </Button>
             )}
             {reorderable && (
                 <Button variant="ghost" size="sm" className="mt-2" disabled={order.length === 0 && Object.keys(pins).length === 0} onClick={() => (setOrder([]), setPins({}))}>
-                    Reihenfolge zurücksetzen
+                    {tr('Reihenfolge zurücksetzen')}
                 </Button>
             )}
         </>
     );
     const exportKnopf = exportable && (
-        <Button variant="outline" size="sm" onClick={exportCsv} title="Als CSV exportieren">
-            <DownloadSymbol /> <span className={BESCHRIFTUNG}>Export</span>
+        <Button variant="outline" size="sm" onClick={exportCsv} title={tr('Als CSV exportieren')}>
+            <DownloadSymbol /> <span className={BESCHRIFTUNG}>{tr('Export')}</span>
         </Button>
     );
     const rueckgaengigKnopf = editable && (
-        <Button variant="ghost" size="sm" onClick={doUndo} disabled={undo.length === 0} aria-keyshortcuts="Control+Z" title="Rückgängig">
-            <UndoSymbol /> <span className={BESCHRIFTUNG}>Rückgängig</span>
+        <Button variant="ghost" size="sm" onClick={doUndo} disabled={undo.length === 0} aria-keyshortcuts="Control+Z" title={tr('Rückgängig')}>
+            <UndoSymbol /> <span className={BESCHRIFTUNG}>{tr('Rückgängig')}</span>
         </Button>
     );
-    const wiederholenKnopf = editable && <IconButton label="Wiederholen" icon={<RedoSymbol />} size="icon-sm" onClick={doRedo} disabled={redo.length === 0} aria-keyshortcuts="Control+Y" />;
+    const wiederholenKnopf = editable && <IconButton label={tr('Wiederholen')} icon={<RedoSymbol />} size="icon-sm" onClick={doRedo} disabled={redo.length === 0} aria-keyshortcuts="Control+Y" />;
     const neuKnopf = createRow && editable && (
-        <Button variant="outline" size="sm" onClick={neueZeile} title="Neue Zeile">
-            <PlusSymbol /> <span className={BESCHRIFTUNG}>Neue Zeile</span>
+        <Button variant="outline" size="sm" onClick={neueZeile} title={tr('Neue Zeile')}>
+            <PlusSymbol /> <span className={BESCHRIFTUNG}>{tr('Neue Zeile')}</span>
         </Button>
     );
     const bedingungen = filterBuilder && (
@@ -1437,15 +1460,15 @@ export function DataTable<T extends DataRow>({
     const anzahl = (
         <p className={cn('text-xs whitespace-nowrap text-muted-foreground tabular-nums', !handy && 'ml-auto')} aria-live="polite">
             {loading
-                ? 'Wird geladen …'
+                ? tr('Wird geladen …')
                 : server
-                  ? `${server.total} Zeilen`
+                  ? tr('{0} Zeilen', server.total)
                   : error && rows.length === 0
                     ? ''
                     : gefiltert.length === rows.length
-                      ? `${rows.length} Zeilen`
-                      : `${gefiltert.length} von ${rows.length} Zeilen`}
-            {selectable && selected.length > 0 && `, ${selected.length} ausgewählt`}
+                      ? tr('{0} Zeilen', rows.length)
+                      : tr('{0} von {1} Zeilen', gefiltert.length, rows.length)}
+            {selectable && selected.length > 0 && tr(', {0} ausgewählt', selected.length)}
         </p>
     );
 
@@ -1456,10 +1479,10 @@ export function DataTable<T extends DataRow>({
     const mitAnzeige = handy || darstellung !== 'table';
     const anzeigeKnopf = mitAnzeige && (
         <Button variant="outline" size={handy ? 'default' : 'sm'} aria-haspopup="dialog" aria-expanded={anzeige} onClick={() => setAnzeige(true)} className={handy ? 'px-3' : undefined}>
-            <SlidersSymbol /> Anzeige
+            <SlidersSymbol /> {tr('Anzeige')}
             {aktiveFilter > 0 && (
                 <span className="tabular-nums">
-                    ({aktiveFilter} <span className="sr-only">Filter aktiv</span>)
+                    ({aktiveFilter} <span className="sr-only">{tr('Filter aktiv')}</span>)
                 </span>
             )}
         </Button>
@@ -1475,13 +1498,13 @@ export function DataTable<T extends DataRow>({
     const anzeigeInhalt = (
         <div className="grid gap-5">
             {handy && toolbarStart !== undefined && <div className="flex flex-wrap items-center gap-2">{toolbarStart}</div>}
-            {handy && views.length > 0 && beschriftet('Ansicht', ansichtWahl)}
+            {handy && views.length > 0 && beschriftet(tr('Ansicht'), ansichtWahl)}
             {handy && ansichtenVerwalten}
             {beschriftet(
-                'Sortieren',
+                tr('Sortieren'),
                 <span className="flex gap-2">
-                    <select aria-label="Sortieren nach" value={erste?.key ?? ''} onChange={(e) => setSort(e.target.value ? [{ key: e.target.value, dir: erste?.dir ?? 'asc' }] : [])} className={cn('h-9 min-w-0 flex-1 px-2 text-sm', FELD)}>
-                        <option value="">Ohne</option>
+                    <select aria-label={tr('Sortieren nach')} value={erste?.key ?? ''} onChange={(e) => setSort(e.target.value ? [{ key: e.target.value, dir: erste?.dir ?? 'asc' }] : [])} className={cn('h-9 min-w-0 flex-1 px-2 text-sm', FELD)}>
+                        <option value="">{tr('Ohne')}</option>
                         {sortierbar.map((c) => (
                             <option key={c.key} value={c.key}>
                                 {c.label}
@@ -1490,13 +1513,13 @@ export function DataTable<T extends DataRow>({
                     </select>
                     <Button variant="outline" disabled={!erste} onClick={() => erste && setSort([{ key: erste.key, dir: erste.dir === 'asc' ? 'desc' : 'asc' }, ...sort.slice(1)])}>
                         {erste?.dir === 'desc' ? <ArrowDownSymbol /> : <ArrowUpSymbol />}
-                        {erste?.dir === 'desc' ? 'Absteigend' : 'Aufsteigend'}
+                        {erste?.dir === 'desc' ? tr('Absteigend') : tr('Aufsteigend')}
                     </Button>
                 </span>,
             )}
-            {handy && groupKeys.length > 0 && beschriftet('Gruppieren', gruppenWahl)}
+            {handy && groupKeys.length > 0 && beschriftet(tr('Gruppieren'), gruppenWahl)}
             {filterable && <fieldset className="grid gap-3">
-                <legend className="mb-1 text-sm font-medium">Filter</legend>
+                <legend className="mb-1 text-sm font-medium">{tr('Filter')}</legend>
                 {cols
                     .filter((c) => !c.action)
                     .map((c) => (
@@ -1508,7 +1531,7 @@ export function DataTable<T extends DataRow>({
                         </div>
                     ))}
                 <Button variant="ghost" size="sm" className="w-fit" disabled={aktiveFilter === 0} onClick={() => setFilters({})}>
-                    Filter leeren
+                    {tr('Filter leeren')}
                 </Button>
             </fieldset>}
             {handy && bedingungen}
@@ -1533,7 +1556,7 @@ export function DataTable<T extends DataRow>({
         return reorderable && el?.dataset.spalte && el.dataset.spalte !== KASTEN ? { spalte: el.dataset.spalte } : null;
     };
     const rahmenMenue = (tabelle: ReactNode) => (
-        <ContextMenu label={menueZiel && 'spalte' in menueZiel ? 'Aktionen zur Spalte' : 'Aktionen zur Zelle'} items={menueEintraege()} className="min-w-0">
+        <ContextMenu label={menueZiel && 'spalte' in menueZiel ? tr('Aktionen zur Spalte') : tr('Aktionen zur Zelle')} items={menueEintraege()} className="min-w-0">
             {tabelle}
         </ContextMenu>
     );
@@ -1554,19 +1577,19 @@ export function DataTable<T extends DataRow>({
                     {suche}
                     {toolbarStart}
                     {views.length > 0 && (
-                        <span className="flex items-center gap-2 text-sm" title="Ansicht">
+                        <span className="flex items-center gap-2 text-sm" title={tr('Ansicht')}>
                             <span aria-hidden="true" className={cn('text-muted-foreground', BESCHRIFTUNG)}>
-                                Ansicht
+                                {tr('Ansicht')}
                             </span>
                             {ansichtWahl}
                         </span>
                     )}
                     {ansichtenVerwalten && (
                         <Popover
-                            label="Ansicht speichern"
+                            label={tr('Ansicht speichern')}
                             trigger={
-                                <Button variant="outline" size="sm" title="Ansicht speichern">
-                                    <BookmarkPlusSymbol /> <span className={BESCHRIFTUNG}>Ansicht speichern</span>
+                                <Button variant="outline" size="sm" title={tr('Ansicht speichern')}>
+                                    <BookmarkPlusSymbol /> <span className={BESCHRIFTUNG}>{tr('Ansicht speichern')}</span>
                                 </Button>
                             }
                         >
@@ -1575,14 +1598,14 @@ export function DataTable<T extends DataRow>({
                     )}
                     {bedingungen && (
                         <Popover
-                            label="Filter"
+                            label={tr('Filter')}
                             className="w-96"
                             trigger={
-                                <Button variant="outline" size="sm" title="Filter mit Bedingungen">
-                                    <ListFilterSymbol /> <span className={BESCHRIFTUNG}>Filter</span>
+                                <Button variant="outline" size="sm" title={tr('Filter mit Bedingungen')}>
+                                    <ListFilterSymbol /> <span className={BESCHRIFTUNG}>{tr('Filter')}</span>
                                     {gesetzt > 0 && (
                                         <span className="tabular-nums">
-                                            ({gesetzt} <span className="sr-only">aktiv</span>)
+                                            ({gesetzt} <span className="sr-only">{tr('aktiv')}</span>)
                                         </span>
                                     )}
                                 </Button>
@@ -1592,9 +1615,9 @@ export function DataTable<T extends DataRow>({
                         </Popover>
                     )}
                     {groupKeys.length > 0 && (
-                        <span className="flex items-center gap-2 text-sm" title="Gruppieren">
+                        <span className="flex items-center gap-2 text-sm" title={tr('Gruppieren')}>
                             <span aria-hidden="true" className={cn('text-muted-foreground', BESCHRIFTUNG)}>
-                                Gruppieren
+                                {tr('Gruppieren')}
                             </span>
                             <ListCollapseSymbol className="hidden size-4 text-muted-foreground group-data-kompakt/leiste:block" />
                             {gruppenWahl}
@@ -1602,11 +1625,11 @@ export function DataTable<T extends DataRow>({
                     )}
                     {anzeigeKnopf}
                     {columnPicker && <Popover
-                        label="Spalten"
+                        label={tr('Spalten')}
                         align="end"
                         trigger={
-                            <Button variant="outline" size="sm" title={darstellung === 'table' ? 'Spalten' : 'Felder'}>
-                                <ColumnsSymbol /> <span className={BESCHRIFTUNG}>{darstellung === 'table' ? 'Spalten' : 'Felder'}</span>
+                            <Button variant="outline" size="sm" title={darstellung === 'table' ? tr('Spalten') : tr('Felder')}>
+                                <ColumnsSymbol /> <span className={BESCHRIFTUNG}>{darstellung === 'table' ? tr('Spalten') : tr('Felder')}</span>
                             </Button>
                         }
                     >
@@ -1621,7 +1644,7 @@ export function DataTable<T extends DataRow>({
                 </div>
             )}
             {mitAnzeige && (
-                <Sheet open={anzeige} onOpenChange={setAnzeige} title="Anzeige" side={handy ? 'bottom' : 'right'} size="sm">
+                <Sheet open={anzeige} onOpenChange={setAnzeige} title={tr('Anzeige')} side={handy ? 'bottom' : 'right'} size="sm">
                     {anzeigeInhalt}
                 </Sheet>
             )}
@@ -1645,10 +1668,10 @@ export function DataTable<T extends DataRow>({
                         setMenueZiel(ziel);
                     }}
                 >
-                <table ref={tableRef} aria-busy={loading || undefined} role={editable ? 'grid' : undefined} aria-multiselectable={editable || undefined} onCopy={kopieren} onPaste={eingefuegt} aria-rowcount={(server?.total ?? Math.max(rows.length, shown.length)) + (handy || !filterable ? 1 : 2)} className={cn('border-collapse text-sm', festeBreiten ? 'w-max' : 'w-full')}>
+                <table ref={tableRef} aria-busy={loading || undefined} role={editable ? 'grid' : undefined} aria-multiselectable={editable || undefined} onCopy={(e) => kopieren(e)} onPaste={(e) => eingefuegt(e)} aria-rowcount={(server?.total ?? Math.max(rows.length, shown.length)) + (handy || !filterable ? 1 : 2)} className={cn('border-collapse text-sm', festeBreiten ? 'w-max' : 'w-full')}>
                     <caption className="sr-only">
                         {caption}
-                        {editable && '. Zelle mit Pfeiltasten wählen, mit Umschalt einen Bereich; Enter bearbeitet, Esc bricht ab.'}
+                        {editable && tr('. Zelle mit Pfeiltasten wählen, mit Umschalt einen Bereich; Enter bearbeitet, Esc bricht ab.')}
                     </caption>
                     <thead className={cn('sticky z-(--layer-raised) bg-background shadow-[0_1px_0_var(--color-border)]', scroll === 'page' && !breiter ? 'top-(--tabelle-oben,var(--kopf-hoehe,0px))' : 'top-0')}>
                         <tr>
@@ -1704,7 +1727,7 @@ export function DataTable<T extends DataRow>({
                                         {c.action ? c.label : <button
                                             type="button"
                                             onClick={(e: MouseEvent) => setSort(nextSort(sort, c.key, e.shiftKey))}
-                                            title={`Klick sortiert, Umschalt+Klick fügt eine Stufe hinzu${reorderable ? ', Alt+Pfeil verschiebt die Spalte' : ''}`}
+                                            title={tr('Klick sortiert, Umschalt+Klick fügt eine Stufe hinzu{0}', reorderable ? tr(', Alt+Pfeil verschiebt die Spalte') : '')}
                                             aria-keyshortcuts={reorderable ? 'Alt+ArrowLeft Alt+ArrowRight' : undefined}
                                             className={cn('-mx-1 inline-flex items-center gap-1 rounded-sm px-1 py-0.5 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring', c.type === 'number' && 'flex-row-reverse')}
                                         >
@@ -1716,18 +1739,18 @@ export function DataTable<T extends DataRow>({
                                             <span
                                                 role="separator"
                                                 aria-orientation="vertical"
-                                                aria-label={`Breite der Spalte ${c.label}`}
+                                                aria-label={tr('Breite der Spalte {0}', c.label)}
                                                 aria-valuemin={COLUMN_WIDTH.min}
                                                 aria-valuemax={COLUMN_WIDTH.max}
                                                 aria-valuenow={breite(widths[c.key] || masse[c.key] || COLUMN_WIDTH.min)}
-                                                aria-valuetext={`${widths[c.key] || masse[c.key] || COLUMN_WIDTH.min} Pixel`}
+                                                aria-valuetext={tr('{0} Pixel', widths[c.key] || masse[c.key] || COLUMN_WIDTH.min)}
                                                 tabIndex={0}
                                                 draggable={reorderable || undefined}
                                                 onDragStart={(e) => {
                                                     e.preventDefault();
                                                     e.stopPropagation();
                                                 }}
-                                                title="Ziehen oder Pfeiltasten ändern die Breite, Doppelklick oder Enter passt an den Inhalt an"
+                                                title={tr('Ziehen oder Pfeiltasten ändern die Breite, Doppelklick oder Enter passt an den Inhalt an')}
                                                 onPointerDown={(e) => ziehen(e, c.key)}
                                                 onDoubleClick={() => breiteSetzen(c.key, 0)}
                                                 onKeyDown={(e) => splitterTaste(e, c.key)}
@@ -1765,7 +1788,7 @@ export function DataTable<T extends DataRow>({
                             <tr data-edx="tabellen" data-slot="table-empty">
                                 <td colSpan={cols.length + (selectable ? 1 : 0)} className="p-0">
                                     {/* so breit wie der sichtbare Bereich, damit der Hinweis nie daneben steht */}
-                                    <div className="sticky left-0 w-[100cqw] max-w-full p-6 text-center text-muted-foreground">{LEER}</div>
+                                    <div className="sticky left-0 w-[100cqw] max-w-full p-6 text-center text-muted-foreground">{tr(LEER)}</div>
                                 </td>
                             </tr>
                         )}
@@ -1790,7 +1813,7 @@ export function DataTable<T extends DataRow>({
                 </div>,
                 )
             )}
-            {server && <Pagination page={Math.min(page, seiten)} pageCount={seiten} onPageChange={(p) => setSeite({ kriterien, page: p })} label={`Seiten: ${caption}`} />}
+            {server && <Pagination page={Math.min(page, seiten)} pageCount={seiten} onPageChange={(p) => setSeite({ kriterien, page: p })} label={tr('Seiten: {0}', caption)} />}
             {mitMenue && (
                 <p role="status" className={meldung ? 'text-xs text-muted-foreground' : 'sr-only'}>
                     {meldung}

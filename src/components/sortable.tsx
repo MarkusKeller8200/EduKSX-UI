@@ -5,6 +5,7 @@ import { IconButton } from './button';
 import { Spinner } from './loading';
 import { DropdownMenu } from './menu';
 import { ArrowDownSymbol, ArrowUpSymbol, GripVerticalSymbol, LockSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Drag & Drop» (Eingabe, KONZEPT-BAUSTEINE 2.34): Ziehen und Ablegen – Liste umsortieren, Zuordnen
@@ -34,6 +35,7 @@ export type SortableListProps = {
 };
 
 export function SortableList({ items, onReorder, label, className }: SortableListProps) {
+    useUiLanguage();
     const anleitung = useId();
     const [gehoben, setGehoben] = useState<{ id: string; start: number } | null>(null);
     const [ansage, setAnsage] = useState('');
@@ -45,13 +47,13 @@ export function SortableList({ items, onReorder, label, className }: SortableLis
         if (ziel < 0 || ziel >= items.length || ziel === i) return;
         const neu = moveItem(items, i, ziel);
         onReorder(neu);
-        if (sagen) setAnsage(`${name(items[i])}: Position ${ziel + 1} von ${items.length}`);
+        if (sagen) setAnsage(tr('{0}: Position {1} von {2}', name(items[i]), ziel + 1, items.length));
         fokusGriff(items[i].id);
     };
     return (
         <>
             <p data-edx="drag-drop" id={anleitung} className="sr-only">
-                Leertaste hebt den Eintrag an, Pfeiltasten verschieben, Leertaste legt ab, Esc bricht ab.
+                {tr('Leertaste hebt den Eintrag an, Pfeiltasten verschieben, Leertaste legt ab, Esc bricht ab.')}
             </p>
             <ul data-edx="drag-drop" ref={liste} aria-label={label} data-slot="sortable-list" className={cn('grid gap-1.5', className)}>
                 {items.map((it, i) => {
@@ -80,7 +82,7 @@ export function SortableList({ items, onReorder, label, className }: SortableLis
                             <button
                                 type="button"
                                 data-griff={it.id}
-                                aria-label={`${name(it)} verschieben`}
+                                aria-label={tr('{0} verschieben', name(it))}
                                 aria-describedby={anleitung}
                                 aria-pressed={oben}
                                 onKeyDown={(e) => {
@@ -88,10 +90,10 @@ export function SortableList({ items, onReorder, label, className }: SortableLis
                                         e.preventDefault();
                                         if (oben) {
                                             setGehoben(null);
-                                            setAnsage(`${name(it)} abgelegt auf Position ${i + 1}`);
+                                            setAnsage(tr('{0} abgelegt auf Position {1}', name(it), i + 1));
                                         } else {
                                             setGehoben({ id: it.id, start: i });
-                                            setAnsage(`${name(it)} angehoben, Position ${i + 1} von ${items.length}`);
+                                            setAnsage(tr('{0} angehoben, Position {1} von {2}', name(it), i + 1, items.length));
                                         }
                                     } else if (oben && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
                                         e.preventDefault();
@@ -100,7 +102,7 @@ export function SortableList({ items, onReorder, label, className }: SortableLis
                                         e.preventDefault();
                                         if (gehoben) verschieben(i, gehoben.start, false);
                                         setGehoben(null);
-                                        setAnsage(`Verschieben abgebrochen, ${name(it)} wieder auf Position ${(gehoben?.start ?? i) + 1}`);
+                                        setAnsage(tr('Verschieben abgebrochen, {0} wieder auf Position {1}', name(it), (gehoben?.start ?? i) + 1));
                                     }
                                 }}
                                 onBlur={() => oben && setGehoben(null)}
@@ -109,8 +111,8 @@ export function SortableList({ items, onReorder, label, className }: SortableLis
                                 <GripVerticalSymbol />
                             </button>
                             <span className="min-w-0 flex-1">{it.label}</span>
-                            <IconButton label={`${name(it)} nach oben`} icon={<ArrowUpSymbol />} size="icon-xs" disabled={i === 0} onClick={() => verschieben(i, i - 1)} />
-                            <IconButton label={`${name(it)} nach unten`} icon={<ArrowDownSymbol />} size="icon-xs" disabled={i === items.length - 1} onClick={() => verschieben(i, i + 1)} />
+                            <IconButton label={tr('{0} nach oben', name(it))} icon={<ArrowUpSymbol />} size="icon-xs" disabled={i === 0} onClick={() => verschieben(i, i - 1)} />
+                            <IconButton label={tr('{0} nach unten', name(it))} icon={<ArrowDownSymbol />} size="icon-xs" disabled={i === items.length - 1} onClick={() => verschieben(i, i + 1)} />
                         </li>
                     );
                 })}
@@ -158,6 +160,7 @@ export type AssignBoardProps = {
 
 /** Zuordnen und Kanban: Karten in Spalten ziehen oder mit «Nach …» verschieben. */
 export function AssignBoard({ columns, items, onMove, label, readOnly = false, className }: AssignBoardProps) {
+    useUiLanguage();
     const [ueber, setUeber] = useState<string | null>(null);
     const [zieht, setZieht] = useState(false);
     const [laufend, setLaufend] = useState<string[]>([]);
@@ -171,20 +174,20 @@ export function AssignBoard({ columns, items, onMove, label, readOnly = false, c
         setFehler(null);
         const antwort = onMove(it.id, spalte.id);
         if (!(antwort instanceof Promise)) {
-            setAnsage(`${name(it)} nach «${spalte.title}» verschoben`);
+            setAnsage(tr('{0} nach «{1}» verschoben', name(it), spalte.title));
             return;
         }
         setLaufend((l) => [...l, it.id]);
-        setAnsage(`${name(it)} wird verschoben`);
+        setAnsage(tr('{0} wird verschoben', name(it)));
         let grund: string | undefined;
         try {
             grund = (await antwort)?.error;
         } catch {
-            grund = 'Bitte nochmals versuchen.';
+            grund = tr('Bitte nochmals versuchen.');
         }
         setLaufend((l) => l.filter((x) => x !== it.id));
-        setAnsage(grund ? '' : `${name(it)} nach «${spalte.title}» verschoben`);
-        if (grund) setFehler(`${name(it)} bleibt am bisherigen Ort. ${grund}`);
+        setAnsage(grund ? '' : tr('{0} nach «{1}» verschoben', name(it), spalte.title));
+        if (grund) setFehler(tr('{0} bleibt am bisherigen Ort. {1}', name(it), grund));
     };
     return (
         <section data-edx="drag-drop" aria-label={label} data-slot="assign-board" className={cn('grid gap-3', className)}>
@@ -227,7 +230,7 @@ export function AssignBoard({ columns, items, onMove, label, readOnly = false, c
                                 <h3 className="flex items-center justify-between gap-2 text-sm font-semibold">
                                     {c.title}
                                     <span className={cn('text-xs font-normal text-muted-foreground tabular-nums', zuViel > 0 && 'font-medium text-destructive-foreground')}>
-                                        {c.capacity === undefined ? karten.length : `${karten.length} von ${c.capacity}${zuViel > 0 ? ` (${zuViel} zu viel)` : zuViel === 0 ? ' (voll)' : ''}`}
+                                        {c.capacity === undefined ? karten.length : tr('{0} von {1}{2}', karten.length, c.capacity, zuViel > 0 ? tr(' ({0} zu viel)', zuViel) : zuViel === 0 ? tr(' (voll)') : '')}
                                     </span>
                                 </h3>
                                 {c.locked && (
@@ -264,11 +267,11 @@ export function AssignBoard({ columns, items, onMove, label, readOnly = false, c
                                                     </span>
                                                 )}
                                             </span>
-                                            {laeuft && <Spinner aria-hidden="true" label="Wird verschoben" size="sm" />}
+                                            {laeuft && <Spinner aria-hidden="true" label={tr('Wird verschoben')} size="sm" />}
                                             {!fest && (
                                                 <DropdownMenu
-                                                    trigger="Nach …"
-                                                    label={`${name(it)} verschieben nach`}
+                                                    trigger={tr('Nach …')}
+                                                    label={tr('{0} verschieben nach', name(it))}
                                                     align="end"
                                                     triggerClassName="h-7 px-2 text-xs"
                                                     items={columns

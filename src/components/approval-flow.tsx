@@ -4,6 +4,7 @@ import { Avatar } from './badge';
 import { Button } from './button';
 import { Field, Textarea } from './field';
 import { CheckSymbol, ClockSymbol, ErrorSymbol, RepeatSymbol, UserSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Freigabeweg» (Fachbaustein Freigaben, KONZEPT-BAUSTEINE 2.62, #184, DS32).
@@ -42,13 +43,13 @@ export type ApprovalStage = {
     due?: string;
 };
 
-const ZUSTAND: Record<ApprovalState, { text: string; icon: ReactNode; cls: string }> = {
+const ZUSTAND: Record<ApprovalState, { text: string; icon: ReactNode; cls: string }> = texts({
     open: { text: 'offen', icon: <ClockSymbol className="size-3.5" />, cls: 'text-muted-foreground' },
     current: { text: 'ist dran', icon: <UserSymbol className="size-3.5 text-primary-mark" />, cls: 'font-medium text-foreground' },
     approved: { text: 'freigegeben', icon: <CheckSymbol className="size-3.5" />, cls: 'text-success' },
     rejected: { text: 'abgelehnt', icon: <ErrorSymbol className="size-3.5" />, cls: 'text-destructive-foreground' },
     skipped: { text: 'übersprungen', icon: <RepeatSymbol className="size-3.5" />, cls: 'text-muted-foreground' },
-};
+});
 
 /** Zustand einer Stufe aus den Personen. */
 export function stageState(stage: ApprovalStage): ApprovalState {
@@ -74,14 +75,15 @@ export type ApprovalFlowProps = {
     className?: string;
 };
 
-export function ApprovalFlow({ title = 'Freigabeweg', stages, mode = 'sequential', onDecide, canDecide = false, submitted, className }: ApprovalFlowProps) {
+export function ApprovalFlow({ title = tr('Freigabeweg'), stages, mode = 'sequential', onDecide, canDecide = false, submitted, className }: ApprovalFlowProps) {
+    useUiLanguage();
     const [bemerkung, setBemerkung] = useState('');
     const [fehler, setFehler] = useState('');
     const id = useId();
     const gesamt: ApprovalState = stages.some((s) => stageState(s) === 'rejected') ? 'rejected' : stages.every((s) => ['approved', 'skipped'].includes(stageState(s))) ? 'approved' : 'current';
     const entscheiden = (d: 'approve' | 'reject') => {
         if (d === 'reject' && !bemerkung.trim()) {
-            setFehler('Bitte begründen, warum abgelehnt wird.');
+            setFehler(tr('Bitte begründen, warum abgelehnt wird.'));
             return;
         }
         setFehler('');
@@ -96,11 +98,11 @@ export function ApprovalFlow({ title = 'Freigabeweg', stages, mode = 'sequential
                 </h3>
                 <span className={cn('inline-flex items-center gap-1 text-sm font-medium', ZUSTAND[gesamt].cls)}>
                     {ZUSTAND[gesamt].icon}
-                    {gesamt === 'approved' ? 'Freigegeben' : gesamt === 'rejected' ? 'Abgelehnt' : 'In Freigabe'}
+                    {gesamt === 'approved' ? tr('Freigegeben') : gesamt === 'rejected' ? tr('Abgelehnt') : tr('In Freigabe')}
                 </span>
             </div>
             {submitted && <p className="text-xs text-muted-foreground">{submitted}</p>}
-            <ol className="grid gap-3" aria-label={mode === 'parallel' ? 'Stufen, gleichzeitig' : 'Stufen, nacheinander'}>
+            <ol className="grid gap-3" aria-label={mode === 'parallel' ? tr('Stufen, gleichzeitig') : tr('Stufen, nacheinander')}>
                 {stages.map((s, i) => {
                     const st = stageState(s);
                     const need = s.required ?? s.people.length;
@@ -115,7 +117,7 @@ export function ApprovalFlow({ title = 'Freigabeweg', stages, mode = 'sequential
                                     {ZUSTAND[st].icon}
                                     {ZUSTAND[st].text}
                                 </span>
-                                {need > 1 && <span className="text-xs text-muted-foreground">{need === 2 && s.people.length >= 2 ? 'Vier-Augen-Prinzip' : `${need} von ${s.people.length} nötig`}</span>}
+                                {need > 1 && <span className="text-xs text-muted-foreground">{need === 2 && s.people.length >= 2 ? tr('Vier-Augen-Prinzip') : tr('{0} von {1} nötig', need, s.people.length)}</span>}
                                 {s.due && <span className="text-xs text-muted-foreground">{s.due}</span>}
                             </div>
                             <ul className="grid gap-2">
@@ -126,7 +128,7 @@ export function ApprovalFlow({ title = 'Freigabeweg', stages, mode = 'sequential
                                             <div>
                                                 <span className="font-medium">{p.name}</span>
                                                 {p.role && <span className="text-muted-foreground"> · {p.role}</span>}
-                                                {p.deputyFor && <span className="text-muted-foreground"> (in Vertretung für {p.deputyFor})</span>}
+                                                {p.deputyFor && <span className="text-muted-foreground"> {tr('(in Vertretung für')} {p.deputyFor})</span>}
                                             </div>
                                             <div className={cn('inline-flex items-center gap-1 text-xs', ZUSTAND[p.state].cls)}>
                                                 {ZUSTAND[p.state].icon}
@@ -144,13 +146,13 @@ export function ApprovalFlow({ title = 'Freigabeweg', stages, mode = 'sequential
             </ol>
             {onDecide && canDecide && gesamt === 'current' && (
                 <div className="grid gap-2 border-t border-border pt-3">
-                    <Field label="Bemerkung" hint="Beim Ablehnen Pflicht" error={fehler || undefined}>
+                    <Field label={tr('Bemerkung')} hint={tr('Beim Ablehnen Pflicht')} error={fehler || undefined}>
                         <Textarea value={bemerkung} onChange={(e) => setBemerkung(e.target.value)} rows={2} />
                     </Field>
                     <div className="flex flex-wrap gap-2">
-                        <Button onClick={() => entscheiden('approve')}>Freigeben</Button>
+                        <Button onClick={() => entscheiden('approve')}>{tr('Freigeben')}</Button>
                         <Button variant="outline" onClick={() => entscheiden('reject')}>
-                            Ablehnen
+                            {tr('Ablehnen')}
                         </Button>
                     </div>
                 </div>

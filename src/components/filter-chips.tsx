@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { cn } from '../lib/cn';
 import { Button, IconButton } from './button';
 import { XSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Aktive Filter» (Daten anzeigen, KONZEPT-BAUSTEINE 2.82): zeigt, was eine Liste gerade einschränkt, und nimmt
@@ -25,19 +26,20 @@ export type FilterChipsProps = {
     className?: string;
 };
 
-export function FilterChips({ filters, onRemove, onClear, label = 'Aktive Filter', className }: FilterChipsProps) {
+export function FilterChips({ filters, onRemove, onClear, label = tr('Aktive Filter'), className }: FilterChipsProps) {
+    useUiLanguage();
     const rahmen = useRef<HTMLDivElement>(null);
     const [ansage, setAnsage] = useState('');
     const entfernen = (f: ActiveFilter, i: number) => {
         // Fokus zuerst auf den Nachbarn, sonst ginge er mit dem Knopf verloren; beim letzten auf den Rahmen
         const knoepfe = rahmen.current?.querySelectorAll<HTMLElement>('[data-slot="filter-chip"] button');
         (knoepfe?.[i + 1] ?? knoepfe?.[i - 1] ?? rahmen.current)?.focus();
-        setAnsage(`Filter ${f.label}: ${f.value} entfernt`);
+        setAnsage(tr('Filter {0}: {1} entfernt', f.label, f.value));
         onRemove(f.id);
     };
     const alle = () => {
         rahmen.current?.focus();
-        setAnsage('Alle Filter entfernt');
+        setAnsage(tr('Alle Filter entfernt'));
         onClear();
     };
     return (
@@ -50,13 +52,13 @@ export function FilterChips({ filters, onRemove, onClear, label = 'Aktive Filter
                                 <span className="min-w-0 truncate">
                                     {f.label}: <span className="font-medium">{f.value}</span>
                                 </span>
-                                <IconButton label={`Filter ${f.label}: ${f.value} entfernen`} icon={<XSymbol />} size="icon-sm" onClick={() => entfernen(f, i)} />
+                                <IconButton label={tr('Filter {0}: {1} entfernen', f.label, f.value)} icon={<XSymbol />} size="icon-sm" onClick={() => entfernen(f, i)} />
                             </li>
                         ))}
                     </ul>
                     {filters.length > 1 && (
                         <Button variant="ghost" size="sm" onClick={alle}>
-                            Alle Filter entfernen
+                            {tr('Alle Filter entfernen')}
                         </Button>
                     )}
                 </div>

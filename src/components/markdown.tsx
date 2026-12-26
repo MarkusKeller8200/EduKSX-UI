@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Markdown» (Daten anzeigen, KONZEPT-BAUSTEINE 2.68, #187, DS32). Aus dem INTRANET übernommen.
@@ -40,7 +41,7 @@ function inline(text: string, renderText?: (t: string) => ReactNode, key = 'i'):
                 SICHER.test(href) ? (
                     <a key={k} href={href} target={href.startsWith('https') ? '_blank' : undefined} rel="noopener noreferrer" className="text-link underline underline-offset-4 hover:decoration-2">
                         {m[2]}
-                        {href.startsWith('https') && <span className="sr-only"> (öffnet in neuem Tab)</span>}
+                        {href.startsWith('https') && <span className="sr-only"> {tr('(öffnet in neuem Tab)')}</span>}
                     </a>
                 ) : (
                     <span key={k}>{m[2]}</span>
@@ -50,7 +51,7 @@ function inline(text: string, renderText?: (t: string) => ReactNode, key = 'i'):
             out.push(
                 <a key={k} href={m[4]} target="_blank" rel="noopener noreferrer" className="break-all text-link underline underline-offset-4 hover:decoration-2">
                     {m[4]}
-                    <span className="sr-only"> (öffnet in neuem Tab)</span>
+                    <span className="sr-only"> {tr('(öffnet in neuem Tab)')}</span>
                 </a>,
             );
         else if (m[5]) out.push(<strong key={k}>{inline(m[5], renderText, k)}</strong>);
@@ -62,6 +63,7 @@ function inline(text: string, renderText?: (t: string) => ReactNode, key = 'i'):
 }
 
 export function Markdown({ source, headingOffset = 2, renderText, className }: MarkdownProps) {
+    useUiLanguage();
     const zeilen = source.replace(/\r\n?/g, '\n').split('\n');
     const bloecke: ReactNode[] = [];
     let i = 0;

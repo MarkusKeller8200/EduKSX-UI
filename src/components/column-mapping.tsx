@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { cn } from '../lib/cn';
 import { normalizeSearch } from './combobox';
 import { NativeSelect } from './field';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Spaltenzuordnung» (Seitenmuster Import/Export, KONZEPT-OBERFLAECHE 3.15, KONZEPT-BAUSTEINE 2.52):
@@ -84,7 +85,8 @@ export type ColumnMappingProps = {
     className?: string;
 };
 
-export function ColumnMapping({ headers, targets, mapping, onMappingChange, sample, caption = 'Spalten zuordnen', className }: ColumnMappingProps) {
+export function ColumnMapping({ headers, targets, mapping, onMappingChange, sample, caption = tr('Spalten zuordnen'), className }: ColumnMappingProps) {
+    useUiLanguage();
     const base = useId();
     return (
         <div data-edx="muster-import-export" data-slot="column-mapping" className={cn('relative overflow-x-auto rounded-lg border border-border', className)}>
@@ -94,14 +96,14 @@ export function ColumnMapping({ headers, targets, mapping, onMappingChange, samp
                 <thead role="rowgroup" className="bg-muted text-left max-sm:sr-only">
                     <tr role="row">
                         <th scope="col" role="columnheader" className="px-3 py-2 font-medium">
-                            Feld
+                            {tr('Feld')}
                         </th>
                         <th scope="col" role="columnheader" className="px-3 py-2 font-medium">
-                            Spalte der Datei
+                            {tr('Spalte der Datei')}
                         </th>
                         {sample && (
                             <th scope="col" role="columnheader" className="px-3 py-2 font-medium">
-                                Beispiel
+                                {tr('Beispiel')}
                             </th>
                         )}
                     </tr>
@@ -133,23 +135,23 @@ export function ColumnMapping({ headers, targets, mapping, onMappingChange, samp
                                         value={wert === null || wert === undefined ? '' : String(wert)}
                                         onChange={(e) => onMappingChange({ ...mapping, [t.key]: e.target.value === '' ? null : Number(e.target.value) })}
                                     >
-                                        <option value="">{t.required ? '– Spalte wählen –' : 'nicht importieren'}</option>
+                                        <option value="">{t.required ? tr('– Spalte wählen –') : tr('nicht importieren')}</option>
                                         {headers.map((h, i) => (
                                             <option key={i} value={i}>
-                                                {h || `Spalte ${i + 1}`}
+                                                {h || tr('Spalte {0}', i + 1)}
                                             </option>
                                         ))}
                                     </NativeSelect>
                                     {fehlt && (
                                         <p id={`${id}-fehlt`} className="mt-1 text-xs font-medium text-destructive-foreground">
-                                            Pflichtfeld: Spalte wählen
+                                            {tr('Pflichtfeld: Spalte wählen')}
                                         </p>
                                     )}
                                 </td>
                                 {sample && (
                                     <td role="cell" className="px-3 py-2 wrap-anywhere text-muted-foreground max-sm:block max-sm:pt-0 max-sm:pb-1 max-sm:text-xs">
-                                        <span className="sm:hidden">Beispiel: </span>
-                                        {wert === null || wert === undefined ? '–' : sample[wert] || '(leer)'}
+                                        <span className="sm:hidden">{tr('Beispiel:')} </span>
+                                        {wert === null || wert === undefined ? '–' : sample[wert] || tr('(leer)')}
                                     </td>
                                 )}
                             </tr>

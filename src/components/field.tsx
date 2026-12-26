@@ -13,6 +13,7 @@ import {
 } from 'react';
 import { cn } from '../lib/cn';
 import { ChevronDownSymbol, ErrorSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein 2.3 «Formularfelder» und 2.5 «Dropdown» (einfaches Auswahlfeld des Browsers).
@@ -135,11 +136,12 @@ export function FieldHint({ className, ...rest }: { id?: string; className?: str
 
 /** Fehlermeldung immer mit Symbol und Text (KONZEPT-MARKE 6.2), nie nur rote Farbe. */
 export function FieldError({ className, children, ...rest }: { id?: string; className?: string; children: ReactNode }) {
+    useUiLanguage();
     return (
         <p data-edx="formularfelder" data-slot="field-error" className={cn('flex items-start gap-1.5 text-sm font-medium text-destructive-foreground', className)} {...rest}>
             <ErrorSymbol className="mt-0.5 size-4 shrink-0" />
             <span>
-                <span className="sr-only">Fehler:</span> {children}
+                <span className="sr-only">{tr('Fehler:')}</span> {children}
             </span>
         </p>
     );

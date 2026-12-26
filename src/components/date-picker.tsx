@@ -4,6 +4,7 @@ import { OPEN_UP_CLASSES, useOpenUpwards } from '../lib/placement';
 import { IconButton } from './button';
 import { FIELD_CONTROL_CLASSES, useFieldControl } from './field';
 import { CalendarSymbol, ChevronLeftSymbol, ChevronRightSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Datumsauswahl» (Eingabe, KONZEPT-BAUSTEINE 2.32): Datum eintippen (TT.MM.JJJJ) oder im Kalender wählen.
@@ -13,9 +14,9 @@ import { CalendarSymbol, ChevronLeftSymbol, ChevronRightSymbol } from './symbols
  * Monat und Jahr sind Auswahlfelder, damit z. B. ein Geburtsjahr mit einer Wahl erreicht ist.
  */
 
-export const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-export const WOCHENTAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-const WOCHENTAGE_LANG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+export const MONATE = texts(['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']);
+export const WOCHENTAGE = texts(['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']);
+const WOCHENTAGE_LANG = texts(['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']);
 
 type Tag = { j: number; m: number; t: number };
 const iso = ({ j, m, t }: Tag) => `${j}-${String(m).padStart(2, '0')}-${String(t).padStart(2, '0')}`;
@@ -93,6 +94,7 @@ export type KalenderProps = { value: string | null; min?: string; max?: string; 
 
 /** Fenster mit dem Monatsraster; auch in der Datumszelle der bearbeitbaren Tabelle. Liegt unter seinem Elternteil (`relative`). */
 export function Kalender({ value, min, max, onPick, onClose }: KalenderProps) {
+    useUiLanguage();
     const imBereich = (s: string) => inGrenzen(s, min, max);
     const begrenzen = (d: string) => (min && d < min ? min : max && d > max ? max : d);
     const [fokus, setFokus] = useState(() => begrenzen(value ?? heute()));
@@ -145,19 +147,19 @@ export function Kalender({ value, min, max, onPick, onClose }: KalenderProps) {
             className={cn('absolute top-11 left-0 z-(--layer-dropdown) w-72 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg', OPEN_UP_CLASSES)}
         >
             <div className="mb-2 flex items-center justify-between">
-                <IconButton label="Vorheriger Monat" icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => springen(-1)} />
+                <IconButton label={tr('Vorheriger Monat')} icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => springen(-1)} />
                 <h2 id={titelId} aria-live="polite" className="sr-only">
                     {MONATE[m - 1]} {j}
                 </h2>
                 <span className="flex items-center gap-1 text-sm font-semibold">
-                    <select aria-label="Monat" value={m} onChange={(e) => springen(Number(e.target.value) - m)} className={KOPFWAHL}>
+                    <select aria-label={tr('Monat')} value={m} onChange={(e) => springen(Number(e.target.value) - m)} className={KOPFWAHL}>
                         {MONATE.map((name, i) => (
                             <option key={name} value={i + 1} disabled={!monatErlaubt(i + 1)}>
                                 {name}
                             </option>
                         ))}
                     </select>
-                    <select aria-label="Jahr" value={j} onChange={(e) => springen((Number(e.target.value) - j) * 12)} className={cn(KOPFWAHL, 'tabular-nums')}>
+                    <select aria-label={tr('Jahr')} value={j} onChange={(e) => springen((Number(e.target.value) - j) * 12)} className={cn(KOPFWAHL, 'tabular-nums')}>
                         {Array.from({ length: bisJahr - vonJahr + 1 }, (_, i) => vonJahr + i).map((jahr) => (
                             <option key={jahr} value={jahr}>
                                 {jahr}
@@ -165,7 +167,7 @@ export function Kalender({ value, min, max, onPick, onClose }: KalenderProps) {
                         ))}
                     </select>
                 </span>
-                <IconButton label="Nächster Monat" icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => springen(1)} />
+                <IconButton label={tr('Nächster Monat')} icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => springen(1)} />
             </div>
             <table ref={raster} role="grid" aria-labelledby={titelId} className="w-full table-fixed border-collapse text-center text-sm">
                 <thead>
@@ -232,6 +234,7 @@ export function Kalender({ value, min, max, onPick, onClose }: KalenderProps) {
 }
 
 export function DatePicker({ value, onChange, min, max, onValidityChange, className, ...rest }: DatePickerProps) {
+    useUiLanguage();
     const p = useFieldControl(rest);
     const [text, setText] = useState(value ? formatDate(value) : '');
     const [fehler, setFehlerZustand] = useState<string | null>(null);
@@ -268,10 +271,10 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
     const pruefen = (s: string): string | null => {
         if (!s.trim()) return null;
         const d = parseDate(s);
-        if (!d) return 'Datum als TT.MM.JJJJ eingeben, z. B. 15.03.2027.';
+        if (!d) return tr('Datum als TT.MM.JJJJ eingeben, z. B. 15.03.2027.');
         if (imBereich(d)) return null;
-        if (min && max) return `Datum zwischen ${formatDate(min)} und ${formatDate(max)} wählen.`;
-        return min ? `Datum ab ${formatDate(min)} wählen.` : `Datum bis ${formatDate(max!)} wählen.`;
+        if (min && max) return tr('Datum zwischen {0} und {1} wählen.', formatDate(min), formatDate(max));
+        return min ? tr('Datum ab {0} wählen.', formatDate(min)) : tr('Datum bis {0} wählen.', formatDate(max!));
     };
     // Sperrt das Absenden schon beim Tippen, sichtbar wird der Fehler beim Verlassen des Felds oder beim Absenden (#268)
     const meldung = pruefen(text);
@@ -304,7 +307,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
                     ref={eingabe}
                     type="text"
                     inputMode="numeric"
-                    placeholder="TT.MM.JJJJ"
+                    placeholder={tr('TT.MM.JJJJ')}
                     autoComplete="off"
                     value={text}
                     aria-describedby={describedBy}
@@ -317,7 +320,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
                 />
                 <span data-edx="datumsauswahl" data-slot="date-picker-button">
                     <IconButton
-                        label="Kalender öffnen"
+                        label={tr('Kalender öffnen')}
                         icon={<CalendarSymbol />}
                         variant="outline"
                         disabled={p.disabled}
@@ -330,7 +333,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
             </div>
             {fehler && (
                 <p id={fehlerId} className="text-sm font-medium text-destructive-foreground">
-                    <span className="sr-only">Fehler:</span> {fehler}
+                    <span className="sr-only">{tr('Fehler:')}</span> {fehler}
                 </p>
             )}
             {offen && (

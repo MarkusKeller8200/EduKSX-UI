@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { ChevronDownSymbol, ChevronRightSymbol, FileSymbol, FolderOpenSymbol, FolderSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Bausteine «Ablage» (Fachbaustein Dateien, KONZEPT-BAUSTEINE 2.66, #186, DS32).
@@ -37,6 +38,7 @@ export type FolderTreeProps = {
 };
 
 export function FolderTree({ label, folders, selected, onSelect, defaultExpanded = [], onDropFiles, className }: FolderTreeProps) {
+    useUiLanguage();
     const [offen, setOffen] = useState(() => new Set(defaultExpanded));
     const [fokus, setFokus] = useState<string | undefined>(selected ?? folders[0]?.id);
     const [ziel, setZiel] = useState<string>();
@@ -122,7 +124,7 @@ export function FolderTree({ label, folders, selected, onSelect, defaultExpanded
                         {f.node.count !== undefined && (
                             <span className="tabular-nums text-xs text-muted-foreground">
                                 {f.node.count}
-                                <span className="sr-only"> Dateien</span>
+                                <span className="sr-only"> {tr('Dateien')}</span>
                             </span>
                         )}
                     </li>
@@ -163,10 +165,11 @@ export type FileListProps = {
 };
 
 export function FileList({ caption, files, onOpen, actions, empty, className }: FileListProps) {
+    useUiLanguage();
     if (files.length === 0)
         return (
             <div data-edx="ablage" data-slot="file-list" className={cn('rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground', className)}>
-                {empty ?? 'Dieser Ordner ist leer.'}
+                {empty ?? tr('Dieser Ordner ist leer.')}
             </div>
         );
     return (
@@ -175,13 +178,13 @@ export function FileList({ caption, files, onOpen, actions, empty, className }: 
                 <caption className="sr-only">{caption}</caption>
                 <thead className="bg-muted text-left text-xs text-muted-foreground">
                     <tr>
-                        <th scope="col" className="p-2 font-medium">Name</th>
-                        <th scope="col" className="hidden p-2 font-medium sm:table-cell">Typ</th>
-                        <th scope="col" className="p-2 text-right font-medium">Grösse</th>
-                        <th scope="col" className="hidden p-2 font-medium sm:table-cell">Geändert</th>
+                        <th scope="col" className="p-2 font-medium">{tr('Name')}</th>
+                        <th scope="col" className="hidden p-2 font-medium sm:table-cell">{tr('Typ')}</th>
+                        <th scope="col" className="p-2 text-right font-medium">{tr('Grösse')}</th>
+                        <th scope="col" className="hidden p-2 font-medium sm:table-cell">{tr('Geändert')}</th>
                         {actions && (
                             <th scope="col" className="p-2">
-                                <span className="sr-only">Aktionen</span>
+                                <span className="sr-only">{tr('Aktionen')}</span>
                             </th>
                         )}
                     </tr>

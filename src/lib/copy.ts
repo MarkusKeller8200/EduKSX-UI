@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import {  } from './i18n';
 
 export const COPY_FAILED = 'Kopieren ist nicht möglich. Der Text ist markiert: mit Strg+C oder Cmd+C kopieren.';
 

@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from 'react';
 import { cn } from '../lib/cn';
 import { SpinnerSymbol } from './symbols';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Ladezustände» (Rückmeldung, KONZEPT-BAUSTEINE 2.13): Spinner für kurze Wartezeiten, Platzhalter
@@ -17,7 +18,8 @@ export type SpinnerProps = HTMLAttributes<HTMLSpanElement> & {
 
 const GROESSE = { sm: 'size-4', default: 'size-5', lg: 'size-8' };
 
-export function Spinner({ label = 'Wird geladen', showLabel = false, size = 'default', className, ...rest }: SpinnerProps) {
+export function Spinner({ label = tr('Wird geladen'), showLabel = false, size = 'default', className, ...rest }: SpinnerProps) {
+    useUiLanguage();
     return (
         <span data-edx="ladezustaende" data-slot="spinner" role="status" className={cn('inline-flex items-center gap-2 text-muted-foreground', className)} {...rest}>
             <SpinnerSymbol className={cn('animate-spin motion-reduce:animate-none', GROESSE[size])} />

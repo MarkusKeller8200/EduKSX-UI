@@ -2,6 +2,7 @@ import { cloneElement, useState, type HTMLAttributes, type ReactElement, type Re
 import { cn } from '../lib/cn';
 import { ClockSymbol } from './symbols';
 import { Tooltip } from './tooltip';
+import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Badges, Status & Avatar» (Daten anzeigen, KONZEPT-BAUSTEINE 2.39).
@@ -75,6 +76,7 @@ export function versionWithStage(version: string, stage?: ReleaseStage | string)
  * Versionsnummer, in Kopf- und Fusszeile. Optional mit Build (kurzer Commit) als Tooltip und für Bildschirmleser.
  */
 export function StageBadge({ stage = 'beta', build, className }: { stage?: ReleaseStage | string; build?: string; className?: string }) {
+    useUiLanguage();
     if (!stage || stage === 'stabil') return null;
     const label = STAGE_LABEL[stage as keyof typeof STAGE_LABEL] ?? stage;
     return (
@@ -82,11 +84,11 @@ export function StageBadge({ stage = 'beta', build, className }: { stage?: Relea
             data-edx="badges"
             data-slot="stage-badge"
             data-stage={stage}
-            title={build ? `${label}, Build ${build}` : label}
+            title={build ? tr('{0}, Build {1}', label, build) : label}
             className={cn('inline-flex h-5 shrink-0 items-center rounded-md border border-warning bg-warning-soft px-1.5 text-2xs font-semibold uppercase tracking-wide text-foreground', className)}
         >
             {label}
-            {build && <span className="sr-only">, Build {build}</span>}
+            {build && <span className="sr-only">{tr(', Build')} {build}</span>}
         </span>
     );
 }
@@ -143,7 +145,8 @@ export function ValueBadge({ color = 'slate', dot = false, hint, children, class
 }
 
 /** Zustand «Wartet» (DS26, #141): Uhr-Symbol und Text, `data-state="pending"`, z. B. Freigabe oder Abgleich. */
-export function PendingBadge({ children = 'wird geprüft', className }: { children?: ReactNode; className?: string }) {
+export function PendingBadge({ children = tr('wird geprüft'), className }: { children?: ReactNode; className?: string }) {
+    useUiLanguage();
     return (
         <Badge variant="outline" data-state="pending" className={className}>
             <ClockSymbol aria-hidden="true" />
@@ -200,6 +203,7 @@ export function Avatar({ name, src, initials: eigene, size = 'default', classNam
 
 /** Mehrere Avatare überlappend, Rest als «+3». Nur so weit, dass alle Initialen lesbar bleiben (#329). */
 export function AvatarGroup({ names, max = 4, className }: { names: string[]; max?: number; className?: string }) {
+    useUiLanguage();
     const shown = names.slice(0, max);
     const rest = names.length - shown.length;
     return (
@@ -208,7 +212,7 @@ export function AvatarGroup({ names, max = 4, className }: { names: string[]; ma
                 <Avatar key={n} name={n} />
             ))}
             {rest > 0 && (
-                <span className="inline-flex size-8 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground" aria-label={`und ${rest} weitere`}>
+                <span className="inline-flex size-8 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground" aria-label={tr('und {0} weitere', rest)}>
                     +{rest}
                 </span>
             )}

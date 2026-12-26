@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { ErrorSymbol, InfoSymbol, SuccessSymbol, WarningSymbol, XSymbol } from './symbols';
+import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Meldungen & Dialoge», Teil «kurze Meldung» (Toast, KONZEPT-BAUSTEINE 2.16): bestätigt eine Aktion, ohne
@@ -14,12 +15,12 @@ export type ToastVariant = 'info' | 'success' | 'warning' | 'destructive';
 export type ToastInput = { title: ReactNode; description?: ReactNode; variant?: ToastVariant; /** z. B. «Rückgängig» */ action?: { label: string; onClick: () => void }; /** ms; 0 = bleibt */ duration?: number };
 type Eintrag = ToastInput & { id: number };
 
-const VARIANTS: Record<ToastVariant, { Symbol: typeof InfoSymbol; icon: string; label: string }> = {
+const VARIANTS: Record<ToastVariant, { Symbol: typeof InfoSymbol; icon: string; label: string }> = texts({
     info: { Symbol: InfoSymbol, icon: 'text-info', label: 'Hinweis' },
     success: { Symbol: SuccessSymbol, icon: 'text-success', label: 'Erfolg' },
     warning: { Symbol: WarningSymbol, icon: 'text-warning', label: 'Warnung' },
     destructive: { Symbol: ErrorSymbol, icon: 'text-destructive-foreground', label: 'Fehler' },
-};
+});
 
 export const TOAST_DURATION_DEFAULT = 6000;
 const MAX = 3;
@@ -35,7 +36,8 @@ export function useToast(): ToastContext {
 }
 
 /** Einmal um die App legen; zeigt die Meldungen in einem benannten Bereich («Meldungen»). */
-export function ToastProvider({ children, label = 'Meldungen' }: { children: ReactNode; label?: string }) {
+export function ToastProvider({ children, label = tr('Meldungen') }: { children: ReactNode; label?: string }) {
+    useUiLanguage();
     const [liste, setListe] = useState<Eintrag[]>([]);
     const naechste = useRef(1);
     const dismiss = useCallback((id: number) => setListe((l) => l.filter((t) => t.id !== id)), []);
@@ -80,6 +82,7 @@ export function ToastProvider({ children, label = 'Meldungen' }: { children: Rea
 }
 
 function ToastItem({ eintrag, onDismiss }: { eintrag: Eintrag; onDismiss: () => void }) {
+    useUiLanguage();
     const variant = eintrag.variant ?? 'info';
     const v = VARIANTS[variant];
     const dauer = eintrag.duration ?? (variant === 'destructive' ? 0 : TOAST_DURATION_DEFAULT);
@@ -121,7 +124,7 @@ function ToastItem({ eintrag, onDismiss }: { eintrag: Eintrag; onDismiss: () => 
                     </button>
                 )}
             </div>
-            <IconButton label="Meldung schliessen" icon={<XSymbol />} size="icon-sm" className="-m-1.5" onClick={onDismiss} />
+            <IconButton label={tr('Meldung schliessen')} icon={<XSymbol />} size="icon-sm" className="-m-1.5" onClick={onDismiss} />
         </div>
     );
 }

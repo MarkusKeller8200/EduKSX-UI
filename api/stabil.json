@@ -160,6 +160,7 @@
   "DataColumnType": "typ",
   "DataRow": "typ",
   "DataTable": "wert",
+  "DataTableGroup": "typ",
   "DataTableProps": "typ",
   "DataTableQuery": "typ",
   "DataTableServer": "typ",

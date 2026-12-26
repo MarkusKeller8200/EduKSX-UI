@@ -1,5 +1,6 @@
 import type { DataColumn, DataRow } from './data-table';
 import { formatDate, parseDate } from './date-picker';
+import { texts } from '../lib/i18n';
 
 /*
  * Rechenteil der bearbeitbaren Tabelle (KONZEPT-BAUSTEINE 2.4a, #382): Werte als Text und zurück, Zwischenablage mit Excel
@@ -92,7 +93,7 @@ export const FILTER_OPS: Record<NonNullable<DataColumn<never>['type']>, FilterOp
     date: ['equals', 'before', 'after', 'between', 'today', 'thisWeek', 'thisMonth', 'lastMonth', 'thisYear', 'empty', 'notEmpty'],
 };
 
-export const FILTER_OP_LABELS: Record<FilterOp, string> = {
+export const FILTER_OP_LABELS: Record<FilterOp, string> = texts({
     contains: 'enthält',
     starts: 'beginnt mit',
     ends: 'endet mit',
@@ -110,7 +111,7 @@ export const FILTER_OP_LABELS: Record<FilterOp, string> = {
     thisYear: 'in diesem Jahr',
     empty: 'ist leer',
     notEmpty: 'ist nicht leer',
-};
+});
 
 const OHNE_WERT: FilterOp[] = ['today', 'thisWeek', 'thisMonth', 'lastMonth', 'thisYear', 'empty', 'notEmpty'];
 export const needsValue = (op: FilterOp) => !OHNE_WERT.includes(op);
