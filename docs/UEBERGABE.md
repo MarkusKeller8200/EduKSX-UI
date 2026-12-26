@@ -9,6 +9,7 @@ nachführen.
 
 - Auftrag vom 26.12.2026 (Kachel «Alle 14 wie empfohlen»): 14 Vorschläge aus der Beurteilung der Studie Registry-Cockpit umsetzen,
   Fehler zuerst. Bestehende Aufrufe gelten unverändert; das Original im Designlabor bleibt, wie es ist.
+  PR #417. Referenzbilder neu; mitbetroffen sind die Seitenmuster mit Listen (Trennlinien) und die Kopfzeile bei «Kontrast erhöht».
 - #413 Fehler: Trennlinien und runder Avatar im Eintrag, Modul-Symbol in der Kennzahl, Diagrammfarben an einem Bereich. Status: Im Test.
 - #414 Status im Eintrag, grosses Symbol und grösserer Wert in der Kennzahl, Avatar farbig. Status: Im Test.
 - #415 Diagramme: Säulen, Obergrenze, Gruppen, Anteil in der Mitte, Links. Status: Im Test.
