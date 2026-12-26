@@ -1,0 +1,15 @@
+@import '../../../../site/src/styles.css';
+@source './';
+
+/* Die Diagramme lesen diese Aliase direkt in SVG und style.
+   Bei einem isolierten Build kann Tailwind ungenutzte @theme-inline-Aliase entfernen. */
+:root {
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-border: var(--border);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+}

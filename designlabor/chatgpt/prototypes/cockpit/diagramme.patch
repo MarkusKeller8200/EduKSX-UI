@@ -1,0 +1,72 @@
+diff --git a/src/components/charts.tsx b/src/components/charts.tsx
+index 6934dc4..49697a1 100644
+--- a/src/components/charts.tsx
++++ b/src/components/charts.tsx
+@@ -108,10 +108,12 @@ export type BarChartProps = {
+     secondaryLabel?: string;
+     /** Bezeichnung links neben dem Balken (Vorgabe, bricht um) oder darüber, z. B. bei langen Bezeichnungen */
+     labelPosition?: 'left' | 'top';
++    /** Kurze Kategorien als Säulen. Die Tabellenansicht bleibt erhalten. */
++    orientation?: 'horizontal' | 'vertical';
+     className?: string;
+ };
+ 
+-export function BarChart({ title, data, unit = '', valueLabel = 'Wert', secondaryLabel, labelPosition = 'left', className }: BarChartProps) {
++export function BarChart({ title, data, unit = '', valueLabel = 'Wert', secondaryLabel, orientation = 'horizontal', labelPosition = 'left', className }: BarChartProps) {
+     const oben = labelPosition === 'top';
+     const max = Math.max(1, ...data.map((d) => Math.max(d.value, d.secondary ?? 0)));
+     const pair = secondaryLabel !== undefined;
+@@ -127,6 +129,26 @@ export function BarChart({ title, data, unit = '', valueLabel = 'Wert', secondar
+                     ]}
+                 />
+             )}
++            {orientation === 'vertical' ? (
++                <ul className="flex gap-2 overflow-x-auto" aria-hidden="true">
++                    {data.map((d) => (
++                        <li key={d.label} className="grid min-w-12 flex-1 justify-items-center gap-1 text-sm">
++                            <span className="tabular-nums">{formatNumber(d.value, unit)}</span>
++                            <span className="relative h-28 w-8 rounded bg-muted">
++                                {d.secondary !== undefined && (
++                                    <span className="absolute inset-x-0 bottom-0 rounded"
++                                        style={{ height: `${100 * Math.max(0, d.secondary) / max}%`, backgroundColor: 'color-mix(in srgb, var(--color-chart-1) 35%, transparent)' }} />
++                                )}
++                                <span className="absolute inset-x-1 bottom-0 rounded"
++                                    style={{ height: `${100 * Math.max(0, d.value) / max}%`, backgroundColor: CHART_COLORS[0] }} />
++                            </span>
++                            <span>{d.label}</span>
++                            {d.secondary !== undefined && <span className="text-xs">{formatNumber(d.secondary, unit)}</span>}
++                        </li>
++                    ))}
++                </ul>
++            ) : (
++            <>
+             {/* Ein Raster für alle Zeilen (Subgrid), damit gleiche Werte gleich lange Balken ergeben */}
+             <ul className={cn('grid gap-x-2 gap-y-2', oben ? 'grid-cols-[minmax(0,1fr)_auto]' : 'grid-cols-[fit-content(8rem)_minmax(0,1fr)_auto]')} aria-hidden="true">
+                 {data.map((d) => (
+@@ -144,6 +166,8 @@ export function BarChart({ title, data, unit = '', valueLabel = 'Wert', secondar
+                     </li>
+                 ))}
+             </ul>
++            </>
++            )}
+         </ChartFrame>
+     );
+ }
+@@ -224,7 +248,7 @@ export function LineChart({ title, labels, series, unit = '', className }: { tit
+     );
+ }
+ 
+-export function DonutChart({ title, data, unit = '', className }: { title: string; data: { label: string; value: number }[]; unit?: string; className?: string }) {
++export function DonutChart({ title, data, unit = '', centerIndex, className }: { centerIndex?: number; title: string; data: { label: string; value: number }[]; unit?: string; className?: string }) {
+     const total = data.reduce((s, d) => s + d.value, 0);
+     const pcts = sharePercents(data.map((d) => d.value));
+     const r = 15.915;
+@@ -242,7 +266,7 @@ export function DonutChart({ title, data, unit = '', className }: { title: strin
+                         return el;
+                     })}
+                     <text x="21" y="22.5" textAnchor="middle" fontSize="5" fontWeight="600" fill="var(--color-foreground)">
+-                        {formatNumber(total)}
++                        {centerIndex !== undefined && pcts[centerIndex] !== undefined && total > 0 ? `${pcts[centerIndex]} %` : formatNumber(total)}
+                     </text>
+                 </svg>
+                 {/* Legende = Tabelle (Wert und Anteil), daher kein Umschalter nötig */}
