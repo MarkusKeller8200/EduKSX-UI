@@ -58,7 +58,7 @@ Theme = Farbe. Stil = Formen, Flächen, Schatten, Titelschrift und Bildsprache. 
 | Technik | Je Stil ein Satz Werte in `tokens/stile.json` über denselben Bausteinen, `data-stil` am Wurzelelement oder an einem Bereich. Ein Stil setzt **keine** Farb-Tokens. Kein Baustein braucht eine eigene Fassung je Stil, ausser Modul-Symbolen und Startbild | Erledigt (0.16.0) |
 | Neue Tokens | `font-title`, `radius-button`, `shadow-card`, `shadow-flat`; im Stil Klassisch gleich wie bisher | Erledigt (0.16.0) |
 | Klassisch | unverändert, ohne Attribut | Erledigt (0.16.0) |
-| Campus | Space Grotesk für Titel, rundere Ecken, weiche Schatten (auch Menüs und Dialoge), Verlauf Violett–Blau–Türkis als Seite, hell und dunkel (#387) | Im Test |
+| Campus | Space Grotesk für Titel, rundere Ecken, weiche Schatten (auch Menüs und Dialoge), Verlauf Violett–Blau–Türkis als Seite, hell und dunkel (#387) | Erledigt |
 | Bühne | Space Grotesk für Titel, grössere Seitentitel, runde Knöpfe, ruhige graue Seite | Erledigt (0.16.0) |
 | Seitenfläche | Der Stil färbt `body`. Module mit einer eigenen deckenden Fläche über der ganzen Seite entfernen sie, sonst ist der Verlauf nicht sichtbar | Erledigt (0.16.0) |
 | Schrift | Module liefern Space Grotesk selbst aus (M6). Fehlt sie, erscheint Inter | Erledigt (0.16.0) |
@@ -122,7 +122,7 @@ Ein Modul bietet die Ansichten an, die zu seinen Daten passen (z. B. Staffing: T
 | Kennzahlen auf einen Blick | Cockpit (§3.2) | `ProgressRing`, Verlaufskurve | Ringe untereinander | Baustein jetzt (#109) |
 | Planen mit Fristen und Abläufen | Zeitstrahl (§3.3) | – | senkrechte Liste | Regeln; Baustein mit Planner/Flow |
 | Massendaten erfassen und korrigieren | Tabelle/Raster (§3.4) | `DataTable` | Liste mit Karten | Baustein vorhanden (`DataTable`) |
-| An einzelnen Datensätzen arbeiten | Dossier mit Tabs (§3.5) | `RecordTabs`, `RecordSections`, `ProtectedValue` | Auswahlliste statt Tabs | Bausteine seit 0.17.0 (#391), Im Test |
+| An einzelnen Datensätzen arbeiten | Dossier mit Tabs (§3.5) | `RecordTabs`, `RecordSections`, `ProtectedValue` | Auswahlliste statt Tabs | Bausteine seit 0.17.0 (#391), Erledigt |
 | Kurz ansehen oder ändern, ohne die Liste zu verlassen | Detailspalte (§3.6) | – | Blatt von unten | Regeln; Baustein bei Bedarf |
 | Vergleichen, mehrere Dinge parallel | Arbeitsfläche (§3.7) | `Workspace` | entfällt | optional ab grossem Bildschirm, Baustein jetzt (#111) |
 
@@ -147,7 +147,7 @@ Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, w
 
 **Ansicht wechseln (Auftrag vom 26.12.2026, UI-Review A14, #396):** Beim Wechsel zwischen Ansichten derselben Daten (Liste,
 Karten, Kalender, Zeitstrahl, Dichte) bleiben **Auswahl, Suche, Filter, Sortierung und nicht gespeicherte Eingaben** erhalten.
-Lässt sich etwas in der neuen Ansicht nicht zeigen, sagt ein Hinweis, was fehlt. Status: Im Test.
+Lässt sich etwas in der neuen Ansicht nicht zeigen, sagt ein Hinweis, was fehlt. Status: Erledigt.
 
 ### 3.1 Suche und Befehle (DS23, Pflicht in jedem Modul)
 
@@ -333,7 +333,7 @@ Version-Box in der Seitenleiste (`SideNavVersion`).
 
 ### 3.18 Cockpit (#394)
 
-Übersicht für den Tag, ergänzt §3.2. Auftrag vom 26.12.2026 (UI-Review, A13). Status: Im Test.
+Übersicht für den Tag, ergänzt §3.2. Auftrag vom 26.12.2026 (UI-Review, A13). Status: Erledigt.
 
 - Reihenfolge: **Zu erledigen** (mit Frist als Text), dann höchstens **vier Kennzahlen**, dann höchstens **zwei Diagramme**.
 - Jede Kennzahl führt zur gefilterten Liste dahinter. Töne gliedern nur, der Text sagt, was los ist.
@@ -342,7 +342,7 @@ Version-Box in der Seitenleiste (`SideNavVersion`).
 
 ### 3.19 Öffentliche Startseite mit Suche (#394)
 
-Einstieg ohne Anmeldung, z. B. Glossary oder Codex. Auftrag vom 26.12.2026 (UI-Review, A13). Status: Im Test.
+Einstieg ohne Anmeldung, z. B. Glossary oder Codex. Auftrag vom 26.12.2026 (UI-Review, A13). Status: Erledigt.
 
 - Startbild (`PublicHero`) mit einem Satz, was man hier findet; direkt darunter das Suchfeld.
 - Zweiter Weg für alle, die den Begriff nicht kennen: A–Z (`AlphabetBar`) oder Themen.

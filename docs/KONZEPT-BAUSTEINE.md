@@ -481,7 +481,7 @@ Pfeile, Enter wählt, Esc schliesst; die Anzahl Treffer wird angesagt. Höchsten
 **Treffer vom Server (#388):** `onSearch(suche, signal)` statt `options`, ab zwei Zeichen (`minChars`), nach 250 ms Pause.
 Eine überholte Anfrage wird abgebrochen und ihre Antwort verworfen. Zustände mit Text: «Mindestens 2 Zeichen eingeben.»,
 «Wird gesucht …», nichts gefunden, Fehler mit «Nochmals versuchen». Für Personen ist das die Vorgabe: Die ganze Liste
-geht nie in den Browser (Datenminimierung). `selected` nennt den gespeicherten Eintrag, bevor gesucht wird. Status: Im Test.
+geht nie in den Browser (Datenminimierung). `selected` nennt den gespeicherten Eintrag, bevor gesucht wird. Status: Erledigt.
 
 Listen und Kalender (2.30 bis 2.32) öffnen nach unten; fehlt dort der Platz und passen sie über das Feld, öffnen sie nach
 oben (#320).
@@ -492,7 +492,7 @@ Mehrere Werte (Klassen, Zielgruppen): Knopf mit Anzahl, Liste mit Suche und Kont
 (bei Suche nur für die Treffer), gewählte Werte als **Kennzeichen**, einzeln entfernbar (Knopf 24 px, WCAG 2.5.8).
 
 **Im `Field` (#388):** Pflicht, Fehler, Hinweis und «gesperrt» wie bei den anderen Feldern; der Knopf hat die Rolle `combobox`.
-`onSearch` lädt Treffer vom Server wie in 2.30; «Alle» entfällt dann, weil niemand sieht, was alles gewählt würde. Status: Im Test.
+`onSearch` lädt Treffer vom Server wie in 2.30; «Alle» entfällt dann, weil niemand sieht, was alles gewählt würde. Status: Erledigt.
 
 ### 2.32 Datumsauswahl (#137) – `DatePicker`
 
@@ -519,7 +519,7 @@ Eigenbau ohne Bibliothek (B1, statt dnd-kit im INTRANET). **Alles geht auch ohne
 Leertaste hebt an, Pfeile verschieben, Leertaste legt ab, Esc bricht ab; dazu Knöpfe «Nach oben/unten» bzw. «Nach …»
 mit der Zielspalte. Jede Änderung wird angesagt. Dateien: 2.33; Tabellen-Spalten im Spaltenmenü (2.4).
 
-**Zuordnen mit Regeln (#392), Status: Im Test:**
+**Zuordnen mit Regeln (#392), Status: Erledigt:**
 
 - **Plätze:** `capacity` zeigt «2 von 12», «(voll)» oder «(1 zu viel)». Volle Spalten nehmen nichts an, ausser mit `overbook`.
 - **Gesperrt:** `locked` an Spalte oder Karte ist der Grund als Text («Anmeldung geschlossen»). Er steht sichtbar dabei und im
@@ -561,7 +561,7 @@ stehen die Knöpfe auf der Titelzeile, auch auf dem Handy, und eine längere Bes
 Beschreibung und Aktion, Inhalt, Fuss mit Aktionen; Überschriftenebene passt zur Seite (`level`). **Kennzahl:**
 Bezeichnung, Wert gross, Veränderung mit Vorzeichen und Text («+12 % seit Vormonat»); Farbe (Erfolg/Fehler) nur
 zusätzlich, `higherIsBetter` legt fest, was gut ist. **Leerer Zustand:** sagt, warum nichts da ist, und bietet den
-nächsten Schritt. **Kennzahl mit Ton und Ziel (#387, Status: Im Test):** `tone` (orange, violett, blau, türkis) gliedert nur, ein
+nächsten Schritt. **Kennzahl mit Ton und Ziel (#387, Status: Erledigt):** `tone` (orange, violett, blau, türkis) gliedert nur, ein
 Status braucht Text; `href` macht die ganze Fläche zum Link auf die Liste dahinter. Kacheln der Startseite bleiben `Tile` (K2, 2.11).
 
 ### 2.39 Badges, Status & Avatar (#138) – `Badge`, `ValueBadge`, `CountBadge`, `Avatar`, `AvatarGroup`
@@ -664,7 +664,7 @@ Kopfzeile, keine Navigation.
   bringen ihren Text mit, weitere brauchen `label`. Jeder Knopf ist ein Link im Modul (volle Navigation, kein `fetch`).
 - **Logos der Anbieter** (Kachel vom 26.12.2026): Ident, Microsoft und Google bringen ihr Logo mit, unverändert aus der
   offiziellen Quelle. Das «G» steht immer auf weissem Grund, auch dunkel und beim Überfahren, wie Google es verlangt. Kein
-  Anbieter ist auffälliger als ein anderer. Status: Im Test.
+  Anbieter ist auffälliger als ein anderer. Status: Erledigt.
 - **Edulog ohne Logo:** Das Handbuch «Edulog: Die Marke» erlaubt es nur Teilnehmenden der Föderation; das Recht kommt mit
   dem Teilnahmevertrag (Art. 17). Bis dahin steht nur der Text, danach nimmt `icon` die Datei auf. Status: Offen.
 - **Schritt 2** (`OneTimeCodeForm`, experimentell): erst nach geprüftem Passwort. Zeigt das Konto, das Feld Einmalcode
@@ -1089,8 +1089,8 @@ heute bereitsteht. Stand 25.12.2026.
 | Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | `Memberships` (Etappe 1, freigegeben 24.12.2026, experimentell) | Erledigt |
 | Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | `Memberships`, Teil «Personen der Schule», ohne Export | Erledigt |
 | Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | `Invitations` (Etappe 4, freigegeben 25.12.2026, experimentell) | Im Test |
-| Ganze Liste einladen | SL1–SL3, SL5 | `Invitations` mit `data.list` und `onCheckList` (#293, freigegeben 25.12.2026, experimentell); die Grenzen liefert Ident | Im Test |
-| Mit einer neuen Liste vergleichen | SL4 | `MembershipComparison` (#293, experimentell) | Im Test |
+| Ganze Liste einladen | SL1–SL3, SL5 | `Invitations` mit `data.list` und `onCheckList` (#293, freigegeben 25.12.2026, experimentell); die Grenzen liefert Ident | Erledigt |
+| Mit einer neuen Liste vergleichen | SL4 | `MembershipComparison` (#293, experimentell) | Erledigt |
 
 Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Konzept eine eigene Freigabe.
 
@@ -1206,7 +1206,7 @@ kommt darum als **fertige HTML-Datei** statt als React-Baustein. Aussehen: Entsc
 ### 2.79 Gerätevorschau (#365) – `DevicePreview`
 
 Kennung `EDX-UI:geraetevorschau`. Zeigt Entwicklern die aktuelle Seite eines Moduls als Handy oder Tablet, direkt im
-Browser. Experimenteller Einstieg `@eduksx/ui/experimental`. Status: Im Test.
+Browser. Experimenteller Einstieg `@eduksx/ui/experimental`. Status: Erledigt.
 
 - **Ort:** Kopfzeile, direkt neben dem Modulnamen (`brandActions` von `AppHeader`): Desktop, Handy, Tablet, dazu
   «Querformat». Auf dem Handy selbst fehlt der Umschalter.
@@ -1231,7 +1231,7 @@ import { DevicePreview } from '@eduksx/ui/experimental';
 ### 2.80 Einmalcode (#374) – `OneTimeCodeInput`
 
 Kennung `EDX-UI:einmalcode`. Feld für Codes aus Ziffern (Input OTP), Vorgabe sechs Stellen. Experimenteller Einstieg
-`@eduksx/ui/experimental`. Auftrag vom 26.12.2026. Status: Im Test.
+`@eduksx/ui/experimental`. Auftrag vom 26.12.2026. Status: Erledigt.
 
 - **Ein echtes Eingabefeld**, die Kästchen sind nur Anzeige. Bildschirmleser lesen ein Feld, nicht sechs.
 - **Einfügen** geht auch mit Leerzeichen («123 456»); alles ausser Ziffern entfällt.
@@ -1242,7 +1242,7 @@ Kennung `EDX-UI:einmalcode`. Feld für Codes aus Ziffern (Input OTP), Vorgabe se
 ### 2.81 Zweiten Faktor einrichten (#374) – `TwoFactorSetup`, `RecoveryCodes`, `QrCode`
 
 Kennung `EDX-UI:zweiter-faktor`. Ein Ablauf für alle Module, nach EduKSX-Architektur KONZEPT-ANMELDUNG §3, §3a und §3d.
-Experimenteller Einstieg `@eduksx/ui/experimental`. Auftrag vom 26.12.2026. Status: Im Test.
+Experimenteller Einstieg `@eduksx/ui/experimental`. Auftrag vom 26.12.2026. Status: Erledigt.
 
 1. **Passkey anbieten** (`onPasskey`), als empfohlenen Weg zuoberst. Dazu zwei Hinweise: nicht auf geteilten Geräten
    speichern (PP4); synchronisierte Passkeys liegen beim Anbieter, biometrische Daten bleiben auf dem Gerät (PK3).
@@ -1271,7 +1271,7 @@ import { TwoFactorSetup } from '@eduksx/ui/experimental';
 ### 2.82 Aktive Filter (#390) – `FilterChips`
 
 Kennung `EDX-UI:aktive-filter`. Zeigt, was eine Liste gerade einschränkt («Standort: Schulhaus Nord»), auch wenn die
-Filterfelder zugeklappt sind. Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A10). Status: Im Test.
+Filterfelder zugeklappt sind. Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A10). Status: Erledigt.
 
 - Jedes Kennzeichen nennt Feld und Wert und hat einen Knopf zum Entfernen; ab zwei zusätzlich «Alle Filter entfernen».
 - Beim Entfernen geht der Fokus zum Nachbarn; die Änderung wird angesagt.
@@ -1280,7 +1280,7 @@ Filterfelder zugeklappt sind. Experimenteller Einstieg. Auftrag vom 26.12.2026 (
 ### 2.83 Leiste für die Auswahl (#390) – `SelectionBar`
 
 Kennung `EDX-UI:auswahlleiste`. Sammelaktionen für Karten, Listen und Dateien. Experimenteller Einstieg. Auftrag vom
-26.12.2026 (UI-Review, A11). Status: Im Test.
+26.12.2026 (UI-Review, A11). Status: Erledigt.
 
 - Erscheint mit der ersten Auswahl und nennt «3 von 12 ausgewählt»; mit `sticky` klebt sie über der Fusszeile.
 - «Alle 12 auswählen» meint alle Treffer, auch auf anderen Seiten. Gefährliches zuletzt, mit Rückfrage und Anzahl.
@@ -1289,7 +1289,7 @@ Kennung `EDX-UI:auswahlleiste`. Sammelaktionen für Karten, Listen und Dateien. 
 ### 2.84 Export-Menü (#390) – `ExportMenu`
 
 Kennung `EDX-UI:export-menue`, aus EduKSX-Glossary. Ein Knopf «Export», jeder Eintrag nennt Format und Umfang («Excel – 24
-sichtbare Zeilen»). Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A20). Status: Im Test.
+sichtbare Zeilen»). Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A20). Status: Erledigt.
 
 - Während des Exports gesperrt mit «Export läuft …»; ein Fehler erscheint als Text ohne technische Angaben.
 - Ohne Recht bleibt der Knopf sichtbar und gesperrt, der Grund steht daneben (`unavailable`).
@@ -1299,7 +1299,7 @@ sichtbare Zeilen»). Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review
 ### 2.85 Datensatz-Reiter (#391) – `RecordTabs`, `RecordSections`
 
 Kennung `EDX-UI:datensatz-reiter`. Setzt KONZEPT-OBERFLAECHE §3.5 um. Experimenteller Einstieg. Auftrag vom 26.12.2026
-(UI-Review, A7). Status: Im Test.
+(UI-Review, A7). Status: Erledigt.
 
 - **Links statt ARIA-Tabs:** Jeder Datensatz hat eine eigene Adresse; `aria-current="page"` zeigt den gewählten.
 - **Höchstens acht:** Der neunte schiebt den ältesten nach «Zuletzt geöffnet». Angeheftete und ungespeicherte bleiben; sind
@@ -1314,7 +1314,7 @@ Kennung `EDX-UI:datensatz-reiter`. Setzt KONZEPT-OBERFLAECHE §3.5 um. Experimen
 ### 2.86 Geschützter Wert (#391) – `ProtectedValue`
 
 Kennung `EDX-UI:geschuetzter-wert`. Heikle Angaben erst nach «Anzeigen» (KONZEPT-OBERFLAECHE §3.5). Experimenteller Einstieg.
-Auftrag vom 26.12.2026 (UI-Review, A9). Status: Im Test.
+Auftrag vom 26.12.2026 (UI-Review, A9). Status: Erledigt.
 
 - **Der Wert ist vorher nicht in der Seite.** Er kommt erst mit `onReveal` vom Server, der das Recht prüft und protokolliert
   (wer, was, wann). Ein nur optisch verdeckter Wert wäre kein Schutz.
@@ -1326,7 +1326,7 @@ Auftrag vom 26.12.2026 (UI-Review, A9). Status: Im Test.
 ### 2.87 A–Z-Leiste (#393) – `AlphabetBar`
 
 Kennung `EDX-UI:alphabet-leiste`, aus EduKSX-Glossary. Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A12).
-Status: Im Test.
+Status: Erledigt.
 
 - `row` als Zeile über der Liste, `rail` als schmale Leiste am Rand (Handy), auch mit dem Finger zum Fahren.
 - Buchstaben ohne Einträge bleiben sichtbar und gesperrt. Umlaute stehen beim Grundbuchstaben (`letterOf`).
@@ -1336,7 +1336,7 @@ Status: Im Test.
 ### 2.88 Fehlerseiten (#395) – `ErrorPage`, `@eduksx/ui/fehlerseiten/*.html`
 
 Kennung `EDX-UI:fehlerseiten`. Kein Zugriff (403), nicht gefunden (404), Sitzung abgelaufen (419), Serverfehler (500).
-Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A19). Status: Im Test.
+Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A19). Status: Erledigt.
 
 - **Zwei Formen, dieselben Texte** (`src/lib/error-pages.json`): `ErrorPage` im Modul mit Kopf- und Fusszeile, fertige
   HTML-Dateien ohne JavaScript für den Fall, dass das Modul nicht antwortet (gleiches Gerüst wie 2.78).
@@ -1401,12 +1401,12 @@ import { ErrorPage, errorPageKind } from '@eduksx/ui/experimental';
 | #206 | Sitemap aus den Menüdaten (2.72) | Meilenstein 0.14.0 |
 | #262 | Rechteübersicht der Person (2.73) | Im Test |
 | #264 | Rollen im Modul vergeben (2.74), Ergänzung der Rechteübersicht (2.73) | Im Test |
-| #386–#388 | UI-Review: Fehler, Campus und Kennzahl, Treffer vom Server und Feldzustände (2.30, 2.31, 2.38, 2.41, 2.57) | Im Test |
-| #390 | Aktive Filter, Leiste für die Auswahl, Export-Menü (2.82–2.84) | Im Test |
-| #391 | Datensatz-Reiter und geschützter Wert (2.85, 2.86) | Im Test |
-| #392 | Zuordnen mit Plätzen, Sperren und Bestätigung (2.34) | Im Test |
-| #393 | A–Z-Leiste (2.87) | Im Test |
-| #395 | Fehlerseiten (2.88) | Im Test |
+| #386–#388 | UI-Review: Fehler, Campus und Kennzahl, Treffer vom Server und Feldzustände (2.30, 2.31, 2.38, 2.41, 2.57) | Erledigt |
+| #390 | Aktive Filter, Leiste für die Auswahl, Export-Menü (2.82–2.84) | Erledigt |
+| #391 | Datensatz-Reiter und geschützter Wert (2.85, 2.86) | Erledigt |
+| #392 | Zuordnen mit Plätzen, Sperren und Bestätigung (2.34) | Erledigt |
+| #393 | A–Z-Leiste (2.87) | Erledigt |
+| #395 | Fehlerseiten (2.88) | Erledigt |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 
