@@ -5,11 +5,14 @@
                     öffnet Testseite und GUI-Tester im Browser)
                    .\gui-tester\start.ps1 -NeuBauen  (Neubau erzwingen)
                    .\gui-tester\start.ps1 -Port 4181
+                   .\gui-tester\start.ps1 -MitDatenbank  (Freigaben und Wünsche in eigener Datenbank, zum Entwickeln
+                    dieser Funktion; ohne Schalter nur zum Ansehen aus site/src/stand.json, #406)
   Läuft nur lokal (127.0.0.1). Nie auf PROD oder TEST.
 #>
 param(
     [int]$Port = 4180,
     [switch]$NeuBauen,
+    [switch]$MitDatenbank,
     [switch]$OhneBrowser
 )
 $ErrorActionPreference = 'Stop'
@@ -54,6 +57,8 @@ try {
 
     $env:GUI_TESTER_ENV = 'local'
     $env:GUI_TESTER_PORT = "$Port"
+    # Freigegeben wird auf dem DEV-Server; lokal nur ansehen (#406)
+    $env:GUI_PROTOTYP_NUR_LESEN = if ($MitDatenbank) { 'nein' } else { 'ja' }
     $Adresse = "http://127.0.0.1:$Port/"
     if (-not $OhneBrowser) {
         Start-Job -ScriptBlock { param($u) Start-Sleep -Seconds 2; Start-Process $u } -ArgumentList $Adresse | Out-Null

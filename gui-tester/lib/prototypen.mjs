@@ -157,8 +157,8 @@ export function verwendungLaden(datei) {
 }
 
 /**
- * Nur Lesen (#406): Der lokale Docker zeigt immer den Stand aus stand.json und führt keine Datenbank; freigegeben wird
- * auf dem DEV-Server. Eingeschaltet mit `GUI_PROTOTYP_NUR_LESEN=ja` (docker/compose.lokal.yaml).
+ * Nur Lesen (#406): Auf dem eigenen Rechner gilt immer der Stand aus stand.json, ohne Datenbank; freigegeben wird auf
+ * dem DEV-Server. Eingeschaltet mit `GUI_PROTOTYP_NUR_LESEN=ja` (docker/compose.lokal.yaml, start.ps1, start.sh).
  */
 export const nurLesen = (env = process.env) => env.GUI_PROTOTYP_NUR_LESEN === 'ja';
 

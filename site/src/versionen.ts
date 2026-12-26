@@ -9,7 +9,7 @@ import VERWENDUNG from './verwendung.json';
  * in» aus dem CHANGELOG), höchstens ein offener Stand; bis zur nächsten Freigabe bleibt die zuletzt freigegebene verbindlich, ältere
  * gelten als «abgelöst». Jeder Schritt mit Datum, Person und Bemerkung.
  *
- * Arbeitsstand: SQLite im Server der App (DEV und start.ps1, `/api/prototypen`, #132). Im lokalen Docker (#406) und ohne
+ * Arbeitsstand: SQLite im Server der App (DEV, `/api/prototypen`, #132). Auf dem eigenen Rechner (#406) und ohne
  * Server (GitHub Pages) gilt der Stand aus `stand.json` im Repo, nur zum Ansehen.
  */
 export type VersionStatus = 'entwicklung' | 'pruefung' | 'freigegeben' | 'abgeloest';
@@ -29,7 +29,7 @@ export type BausteinStand = { versionen: Version[]; wuensche?: Wunsch[]; ueberar
 export type Verwendung = { modul: string; seite: string };
 
 export type ProtoDaten = {
-    /** true: Server mit Speicher erreichbar (DEV, start.ps1) – Knöpfe sichtbar; im lokalen Docker false (#406) */
+    /** true: Server mit Speicher erreichbar (DEV) – Knöpfe sichtbar; auf dem eigenen Rechner false (#406) */
     schreiben: boolean;
     person?: string;
     /** Server hat ein GitHub-Token: Freigaben gehen als PR nach GitHub (#133) */

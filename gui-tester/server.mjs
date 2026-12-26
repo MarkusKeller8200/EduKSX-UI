@@ -9,8 +9,8 @@
  * Seiten:  /            gebaute Testseite (dist-site) mit Hauptmenü; der GUI-Tester ist dort die Seite #/gui-tester (#97)
  *          /testseite/  dieselbe Testseite als Prüfziel, damit die Regeln an den Bausteinen live geprüft werden können
  *          /api/…       Katalog, Prüfung, Berichte, Stand für das Hauptmenü
- *          /api/prototypen  GUI-Prototypen (#132): Versionen, Status, Wünsche, Überarbeitung in SQLite; im lokalen Docker
- *                           nur zum Ansehen aus stand.json, ohne Datenbank (#406)
+ *          /api/prototypen  GUI-Prototypen (#132): Versionen, Status, Wünsche, Überarbeitung in SQLite; auf dem eigenen
+ *                           Rechner nur zum Ansehen aus stand.json, ohne Datenbank (#406)
  */
 import { createServer } from 'node:http';
 import { execFileSync } from 'node:child_process';

@@ -1523,12 +1523,13 @@ ist kein Entwicklungsauftrag.
 
 | Ort | Rolle |
 | --- | --- |
-| **SQLite-Datei** des Servers der App (auf DEV im Volume, mit `start.ps1` in `gui-tester/daten/`) | führender Arbeitsstand: Knöpfe für Version, Prüfung, Freigabe, Wünsche, Überarbeitung |
+| **SQLite-Datei** des Servers der App (auf DEV im Volume) | führender Arbeitsstand: Knöpfe für Version, Prüfung, Freigabe, Wünsche, Überarbeitung |
 | **`site/src/stand.json`** im Repo | Ausgangslage und freigegebener Stand; GitHub Pages und Module lesen nur diesen |
 
 - Ohne Server (GitHub Pages) zeigt die App den Stand aus `stand.json`, ohne Knöpfe.
-- Der lokale Docker (#406) hat keine Datenbank: Er zeigt bei jeder Aktualisierung den Stand aus `stand.json`, ohne Knöpfe.
-  Freigegeben wird auf dem DEV-Server. Status: Im Test.
+- Auf dem eigenen Rechner (lokaler Docker, `start.ps1`, `start.sh`, #406) gibt es keine Datenbank: Die App zeigt den Stand
+  aus `stand.json`, ohne Knöpfe. Freigegeben wird auf dem DEV-Server. Zum Entwickeln der Freigabe-Funktion:
+  `start.ps1 -MitDatenbank` (`gui-tester/daten/`). Status: Im Test.
 - GitHub kann die Datenbank auf dem DEV-Server nicht lesen: Der Server schickt den Stand. Bei einer Freigabe (und
   per Knopf «Stand nach GitHub») schreibt er `stand.json` auf den Branch `gui-prototypen/stand` und öffnet einen PR
   (oder ergänzt den offenen, #133). Der Merge ist der Nachweis.
@@ -1639,4 +1640,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-26: 2.82–2.88 aus dem UI-Review (#390, #391, #393, #395); 2.30, 2.31, 2.34, 2.38, 2.41 und 2.57 ergänzt (#386–#388, #392).
 - 2026-12-26: 2.89 Sprache der Bausteine (#400); 2.4a Tabelle von aussen steuern (#359); 2.26 Kopierfeld meldet nur Erfolg.
 - 2026-12-26: §6.2 «Freigaben & Status» als eigene Seite der Testseite (#372), gruppiert und sortierbar (#375).
-- 2026-12-26: §6.6 lokaler Docker ohne Datenbank, Stand nur zum Ansehen (#406).
+- 2026-12-26: §6.6 eigener Rechner ohne Datenbank, Stand nur zum Ansehen (#406).

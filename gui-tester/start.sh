@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
 # GUI-Tester von EduKSX-UI starten (macOS/Linux; #82). Windows: start.ps1.
-#   ./gui-tester/start.sh [--neu-bauen] [--port 4181] [--ohne-browser]
+#   ./gui-tester/start.sh [--neu-bauen] [--port 4181] [--ohne-browser] [--mit-datenbank]
+# Freigaben und Wünsche kommen aus site/src/stand.json, nur zum Ansehen (#406); --mit-datenbank nur zum Entwickeln dieser Funktion.
 # Läuft nur lokal (127.0.0.1). Nie auf PROD oder TEST.
 set -euo pipefail
 HIER="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(dirname "$HIER")"
-PORT=4180; NEU=0; BROWSER=1
+PORT=4180; NEU=0; BROWSER=1; NUR_LESEN=ja
 while [ $# -gt 0 ]; do
   case "$1" in
     --neu-bauen) NEU=1 ;;
     --port) PORT="$2"; shift ;;
     --ohne-browser) BROWSER=0 ;;
+    --mit-datenbank) NUR_LESEN=nein ;;
     *) echo "Unbekannt: $1"; exit 2 ;;
   esac; shift
 done
@@ -33,7 +35,7 @@ fi
 cd "$HIER"
 [ -d node_modules ] || npm ci --no-audit --no-fund
 npx playwright install chromium
-export GUI_TESTER_ENV=local GUI_TESTER_PORT="$PORT"
+export GUI_TESTER_ENV=local GUI_TESTER_PORT="$PORT" GUI_PROTOTYP_NUR_LESEN="$NUR_LESEN"
 URL="http://127.0.0.1:$PORT/"
 if [ "$BROWSER" = 1 ]; then
   ( sleep 2; command -v open >/dev/null && open "$URL" || xdg-open "$URL" >/dev/null 2>&1 || true ) &

@@ -10,8 +10,8 @@ nachführen.
 - Auftrag vom 26.12.2026: Der lokale Docker zeigt Freigaben, Wünsche und Bemerkungen bei jeder Aktualisierung aus
   `site/src/stand.json`, nur zum Ansehen (`GUI_PROTOTYP_NUR_LESEN=ja`, KONZEPT-BAUSTEINE §6.6). Der DEV-Server behält seine
   Datenbank und ist der einzige Ort zum Freigeben. Status: Im Test.
-- `start.ps1` (ohne Docker) führt weiterhin eine eigene Datenbank; ob es gleich behandelt wird, entscheidet die
-  Projektverantwortung. Status: Offen.
+- `start.ps1` und `start.sh` (ohne Docker) gleich, zum Entwickeln mit `-MitDatenbank` bzw. `--mit-datenbank`. Bestehende
+  lokale Datenbanken bleiben liegen. Status: Im Test.
 
 ## Nachtrag 26.12.2026 – Restliche Punkte (#359, #385, #398, #400)
 

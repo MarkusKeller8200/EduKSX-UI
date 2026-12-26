@@ -81,7 +81,9 @@ nächsten Aufruf von `docker-lokal.ps1` ohne `-LokaleModule`, wirkt nur in der U
 Der Server speichert Versionen, Status, Wünsche und Überarbeitungen der Bausteine in SQLite (`node:sqlite`, daher
 **Node 22.13 oder neuer**). Datei: `GUI_PROTOTYP_DB` (Vorgabe `gui-tester/daten/prototypen.sqlite`, nicht im Repo;
 im Docker-Abbild `/data/prototypen.sqlite`). Ein leerer Speicher übernimmt `site/src/stand.json`. Mit
-`GUI_PROTOTYP_NUR_LESEN=ja` (lokaler Docker, #406) gibt es keine Datenbank, nur den Stand aus dieser Datei. Person im Verlauf:
+`GUI_PROTOTYP_NUR_LESEN=ja` (lokaler Docker, `start.ps1`, `start.sh`, #406) gibt es keine Datenbank, nur den Stand aus
+dieser Datei. Zum Entwickeln der Freigabe-Funktion: `.\start.ps1 -MitDatenbank` bzw. `start.sh --mit-datenbank`; eine
+bestehende lokale Datenbank bleibt liegen. Person im Verlauf:
 `GUI_PROTOTYP_PERSON` (Vorgabe «Markus Keller»). Schreiben nur per JSON von derselben Herkunft. Regeln:
 `docs/KONZEPT-BAUSTEINE.md` §6.
 
