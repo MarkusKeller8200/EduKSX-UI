@@ -10,6 +10,7 @@ python -m http.server 8080 --bind 127.0.0.1
 
 | Studie | Stand |
 | --- | --- |
+| [Registry-Cockpit](prototypes/cockpit/README.md) | Original, Klassisch und Campus als lokaler Vergleich mit den UI-Quellen. Einmaliger Build gemäss Anleitung. |
 | [Registry Experience](prototypes/experience/index.html) | Lokaler Prototyp mit vier Designs, fünf Bedienkonzepten und Direktvergleich. [Anleitung](prototypes/experience/README.md) |
 | [EduKSX](prototypes/eduksx/index.html) | Entwurf für die neue Homepage mit Campus V4 und Farbwechsel |
 | [Landingpage](prototypes/landingpage/index.html) | Frühe Vergleichsversion mit Originalen |
