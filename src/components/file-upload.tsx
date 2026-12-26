@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { PROGRESS_CLASSES } from '../lib/native-bars';
-import { IconButton } from './button';
-import { ErrorSymbol, FileSymbol, UploadSymbol, XSymbol } from './symbols';
+import { Button, IconButton } from './button';
+import { ErrorSymbol, FileSymbol, RefreshSymbol, UploadSymbol, XSymbol } from './symbols';
 
 /*
  * Baustein «Datei hochladen» (Eingabe, KONZEPT-BAUSTEINE 2.33): Ablagefläche zum Hineinziehen oder Anklicken
@@ -138,12 +138,14 @@ export type AttachmentProps = {
     /** 0–100 während des Hochladens */
     progress?: number;
     error?: ReactNode;
+    /** Zeigt bei einem Fehler den Knopf «Nochmals versuchen» */
+    onRetry?: () => void;
     onRemove?: () => void;
     className?: string;
 };
 
-/** Anhang als Zeile: Vorschaubild (Bilder) oder Symbol, Name, Grösse, Fortschritt oder Fehler, Entfernen. */
-export function Attachment({ file, progress, error, onRemove, className }: AttachmentProps) {
+/** Anhang als Zeile: Vorschaubild (Bilder) oder Symbol, Name, Grösse, Fortschritt oder Fehler, Nochmals versuchen, Entfernen. */
+export function Attachment({ file, progress, error, onRetry, onRemove, className }: AttachmentProps) {
     // Vorschau über ein Canvas statt <img src>: Die Datei wird nie als URL ins DOM geschrieben (CodeQL js/xss-through-dom, #170).
     const leinwand = useRef<HTMLCanvasElement>(null);
     const [bild, setBild] = useState(false);
@@ -188,6 +190,11 @@ export function Attachment({ file, progress, error, onRemove, className }: Attac
                     <p className="text-xs text-muted-foreground">{formatBytes(file.size)}</p>
                 )}
             </div>
+            {Boolean(error) && onRetry && (
+                <Button variant="outline" size="sm" className="shrink-0" onClick={onRetry} aria-label={`Nochmals versuchen: ${file.name}`}>
+                    <RefreshSymbol /> <span className="sr-only desk:not-sr-only">Nochmals versuchen</span>
+                </Button>
+            )}
             {onRemove && <IconButton label={`${file.name} entfernen`} icon={<XSymbol />} size="icon-sm" onClick={onRemove} />}
         </div>
     );

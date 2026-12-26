@@ -9,12 +9,33 @@ import { cn } from '../lib/cn';
  * Kacheln der Startseite bleiben `Tile` (K2), Karten sind für Inhalte innerhalb einer Seite.
  */
 
-export function PageHeader({ title, description, actions, className }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; className?: string }) {
+export type PageHeaderProps = {
+    title: ReactNode;
+    description?: ReactNode;
+    actions?: ReactNode;
+    /** Aktionen auf der Titelzeile, auch auf dem Handy; die Beschreibung läuft darunter über die ganze Breite */
+    inline?: boolean;
+    className?: string;
+};
+
+export function PageHeader({ title, description, actions, inline = false, className }: PageHeaderProps) {
+    const titel = <h1 className="min-w-0 text-2xl font-bold tracking-tight text-foreground text-balance">{title}</h1>;
+    const text = description && <p className="text-sm text-muted-foreground text-pretty">{description}</p>;
+    if (inline)
+        return (
+            <header data-edx="karten" data-slot="page-header" data-inline="" className={cn('grid gap-1 border-b border-border pb-4', className)}>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                    {titel}
+                    {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+                </div>
+                {text}
+            </header>
+        );
     return (
         <header data-edx="karten" data-slot="page-header" className={cn('flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between', className)}>
             <div className="grid min-w-0 gap-1">
-                <h1 className="text-2xl font-bold tracking-tight text-foreground text-balance">{title}</h1>
-                {description && <p className="text-sm text-muted-foreground text-pretty">{description}</p>}
+                {titel}
+                {text}
             </div>
             {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
         </header>

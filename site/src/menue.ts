@@ -93,7 +93,7 @@ export const MENUE: MenueGruppe[] = [
         symbol: LayoutTemplate,
         text: 'Ganze Seiten als Vorlage, aus den Bausteinen zusammengesetzt.',
         kurz: 'Muster',
-        seiten: ['muster-liste', 'muster-detail', 'muster-liste-detail', 'muster-formular', 'muster-assistent', 'muster-einstellungen', 'muster-suchtreffer', 'muster-import-export', 'muster-entwickler'],
+        seiten: ['muster-liste', 'muster-detail', 'muster-liste-detail', 'muster-formular', 'muster-assistent', 'muster-einstellungen', 'muster-suchtreffer', 'muster-import-export', 'muster-entwickler', 'muster-versionen'],
     },
     { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', symbol: Wrench, text: 'Hilfen zum Prüfen, Freigeben und Entwickeln, nicht Teil eines Moduls.', kurz: 'Werkzeuge', seiten: ['freigaben', 'entwicklermodus', 'geraetevorschau', 'gui-tester', 'aenderungen', 'schriftgewichte'] },
 ];

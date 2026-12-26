@@ -5,6 +5,18 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Lücken aus dem Vergleich mit dem INTRANET (#379–#382)
+
+- Auftrag vom 26.12.2026: Vor dem Ausbau der alten Prototypen-Übersicht im INTRANET Soll und Ist verglichen, alle 40
+  Bausteine sind da, acht Lücken ergänzen (Kachel «Alles jetzt, auch die Tabelle»).
+- #379 Benutzermenü mit Kopf und Profilbild, #380 Seitenmuster «Versionen», #381 Seitenkopf, Anhang, Datumsauswahl und
+  Knopfgruppe: PR #383, Referenzbilder der betroffenen Seiten neu. Status: Im Test nach dem Merge.
+- #382 Tabelle bearbeiten wie in Excel und #389 Laden, Fehler, Seite für Seite (Review-Punkt A17), ebenfalls PR #383.
+  Status: Im Test nach dem Merge.
+- Nicht geprüft: Screenreader, Einfügen aus einem echten Excel unter Windows, Safari und Firefox. Status: Offen.
+- Ausbau im INTRANET als eigenes Issue dort, erst wenn #382 fertig ist. Vorher offene Wünsche auf dem Server des INTRANET
+  durchsehen. Status: Offen.
+
 ## Nachtrag 26.12.2026 – Übersicht als Inhaltsverzeichnis (#372)
 
 - Auftrag vom 26.12.2026 (Kachel «Ganzer Vorschlag», anhand von Bildern): nummeriertes Inhaltsverzeichnis, deutsche Namen

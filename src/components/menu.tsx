@@ -38,10 +38,11 @@ export function orderMenuItems(items: MenuItem[]): MenuItem[] {
     return [...normal, ...gefahr.map((i, n) => (n === 0 && normal.length > 0 ? { ...i, separatorBefore: true } : i))];
 }
 
-function MenuList({ items, label, onClose, autoFocus, className, style, listRef }: { items: MenuItem[]; label: string; onClose: (zurueck: boolean) => void; autoFocus: 'first' | 'last'; className?: string; style?: React.CSSProperties; listRef?: React.RefObject<HTMLDivElement | null> }) {
+function MenuList({ items, label, header, onClose, autoFocus, className, style, listRef }: { items: MenuItem[]; label: string; header?: ReactNode; onClose: (zurueck: boolean) => void; autoFocus: 'first' | 'last'; className?: string; style?: React.CSSProperties; listRef?: React.RefObject<HTMLDivElement | null> }) {
     const eigen = useRef<HTMLDivElement>(null);
     const ref = listRef ?? eigen;
     const liste = orderMenuItems(items);
+    const kopfId = useId();
     const knoepfe = () => Array.from(ref.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? []);
     useEffect(() => {
         const k = knoepfe();
@@ -74,16 +75,18 @@ function MenuList({ items, label, onClose, autoFocus, className, style, listRef 
             ziel.focus();
         }
     };
-    return (
+    const flaeche = 'z-(--layer-dropdown) min-w-48 max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg';
+    const menue = (
         <div
             ref={ref}
             role="menu"
             aria-label={label}
+            aria-describedby={header ? kopfId : undefined}
             data-edx="menue"
             data-slot="menu"
             onKeyDown={onKey}
-            style={style}
-            className={cn('z-(--layer-dropdown) min-w-48 max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg', className)}
+            style={header ? undefined : style}
+            className={header ? undefined : cn(flaeche, className)}
         >
             {liste.map((item) => (
                 <div key={item.id} role="none">
@@ -113,6 +116,16 @@ function MenuList({ items, label, onClose, autoFocus, className, style, listRef 
             ))}
         </div>
     );
+    if (!header) return menue;
+    // Der Kopf ist kein Menüeintrag und steht darum ausserhalb von role="menu"
+    return (
+        <div data-edx="menue" data-slot="menu-panel" style={style} className={cn(flaeche, className)}>
+            <div id={kopfId} data-edx="menue" data-slot="menu-header" className="-mx-1 -mt-1 mb-1 border-b border-border px-3 py-2">
+                {header}
+            </div>
+            {menue}
+        </div>
+    );
 }
 
 function useAussenKlick(offen: boolean, rahmen: React.RefObject<HTMLElement | null>, schliessen: () => void) {
@@ -132,6 +145,8 @@ export type DropdownMenuProps = {
     /** Name des Menüs und – bei Symbol-Knopf – des Knopfs */
     label: string;
     items: MenuItem[];
+    /** Inhalt über den Einträgen, z. B. wer angemeldet ist; nicht anklickbar */
+    header?: ReactNode;
     align?: 'start' | 'end';
     /** Klassen des Knopfs (Vorgabe: wie Button outline) */
     triggerClassName?: string;
@@ -139,7 +154,7 @@ export type DropdownMenuProps = {
     renderTrigger?: (props: { 'aria-haspopup': 'menu'; 'aria-expanded': boolean; 'data-state': 'open' | 'closed'; 'aria-controls'?: string; onClick: () => void; onKeyDown: (e: KeyboardEvent) => void }) => ReactNode;
 };
 
-export function DropdownMenu({ trigger, label, items, align = 'start', triggerClassName, renderTrigger }: DropdownMenuProps) {
+export function DropdownMenu({ trigger, label, items, header, align = 'start', triggerClassName, renderTrigger }: DropdownMenuProps) {
     const [offen, setOffen] = useState<false | 'first' | 'last'>(false);
     const id = useId();
     const rahmen = useRef<HTMLSpanElement>(null);
@@ -185,7 +200,7 @@ export function DropdownMenu({ trigger, label, items, align = 'start', triggerCl
             )}
             {offen && (
                 <div id={id} ref={flaeche} className={cn('absolute top-full z-(--layer-dropdown) mt-1', align === 'start' ? 'left-0' : 'right-0')}>
-                    <MenuList items={items} label={label} autoFocus={offen} onClose={schliessen} />
+                    <MenuList items={items} label={label} header={header} autoFocus={offen} onClose={schliessen} />
                 </div>
             )}
         </span>

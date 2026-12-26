@@ -311,6 +311,20 @@ Betrieb, hinter der Anmeldung mit passender Rolle.
   Berechtigung, Parametern und Beispielen (nur erfundene Daten, kopierbar).
 - Eine interaktive Referenz (Scalar, Swagger UI) darf das Modul zusätzlich einbinden; sie gehört nicht in `@eduksx/ui`.
 
+### 3.17 Versionen (#380)
+
+Jedes Modul hat eine Seite **Versionen**. Sie ist das Ziel der Versionsnummer in der Fusszeile (`AppFooter`) und der
+Version-Box in der Seitenleiste (`SideNavVersion`).
+
+- **Installierte Version** zuoberst: Nummer, Stufe (`StageBadge`), Build und Datum; bei Vorabversionen dazu die Zahl der
+  Änderungen seit der letzten Version und das Ziel.
+- **«Fehler melden»** und **«Idee vorschlagen»** öffnen das Formular des Moduls mit eingetragener Version. Es überträgt
+  keine Personendaten in ein öffentliches Repository.
+- **«Neuerungen als Mitteilung»** (Schalter, nur Verwaltung, gilt sofort): Nach einem Release erscheinen die Punkte «Für
+  Mitarbeitende» einmal als Mitteilung; Punkte mit einem Recht nur für Personen mit diesem Recht.
+- **Je Version eine Karte**, neueste zuerst, mit Datum und Abschnitten aus dem CHANGELOG (`Markdown`, ohne HTML). Die
+  laufende Version trägt «aktuell», Unveröffentlichtes heisst «In Entwicklung (Ziel x.y.z)».
+
 ## 4. Entscheide
 
 | Nr. | Frage | Entscheid | Status |
@@ -345,9 +359,11 @@ Betrieb, hinter der Anmeldung mit passender Rolle.
 | #148 | Seitenmuster Formular und Assistent | 0.8.0 |
 | #149 | Seitenmuster Einstellungen, Suchtreffer, Import/Export | 0.8.0 |
 | #152 | Zeitstrahl als Baustein (§3.3) | 0.9.0 |
+| #380 | Seitenmuster Versionen (§3.17) | 0.17.0 |
 
 ## 6. Verlauf
 
+- 2026-12-26: Seitenmuster Versionen §3.17 (#380).
 - 2026-12-25: §2.1a Stil, Modul-Symbole und Startbild umgesetzt (#287, DS20); Rangfolge §2.4 ergänzt.
 - 2026-12-07: Seitenmuster §3.8–§3.15 (DS28, #146–#149), Entscheide O11–O15; Bausteine `Wizard`, `ErrorSummary`, `FormActions`, `ColumnMapping`; Testseite Gruppe «Seitenmuster».
 - 2026-12-07: Baustein `Workspace` für die Arbeitsfläche (#111), Testseite «Workspace (Arbeitsfläche)».

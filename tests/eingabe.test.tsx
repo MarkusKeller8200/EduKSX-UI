@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { acceptsFile, checkFiles, Combobox, DatePicker, filterOptions, formatBytes, formatDate, moveItem, MultiSelect, normalizeSearch, parseDate, Questionnaire, RadioGroup, SearchField, Slider, SortableList, Switch, type SortableItem } from '../src';
+import { acceptsFile, Attachment, checkFiles, Combobox, DatePicker, filterOptions, formatBytes, formatDate, moveItem, MultiSelect, normalizeSearch, parseDate, Questionnaire, RadioGroup, SearchField, Slider, SortableList, Switch, type SortableItem } from '../src';
 
 describe('Eingabe aus dem INTRANET (#137)', () => {
     it('Suche ohne Akzente und Gross/Klein', () => {
@@ -193,6 +193,35 @@ describe('Eingabe aus dem INTRANET (#137)', () => {
         } finally {
             lage.mockRestore();
         }
+    });
+
+    it('Datumsauswahl: Monat und Jahr direkt wählen, Fokus bleibt, Grenzen gelten (#381)', async () => {
+        const user = userEvent.setup();
+        const fn = vi.fn();
+        render(<DatePicker aria-label="Geburtstag" value="2027-03-15" onChange={fn} min="1950-06-01" max="2027-06-30" />);
+        await user.click(screen.getByRole('button', { name: 'Kalender öffnen' }));
+        const jahr = screen.getByRole('combobox', { name: 'Jahr' });
+        await user.selectOptions(jahr, '1984');
+        expect(jahr).toHaveFocus();
+        await user.selectOptions(screen.getByRole('combobox', { name: 'Monat' }), 'Oktober');
+        expect(screen.getByRole('heading', { name: 'Oktober 1984' })).toBeInTheDocument();
+        await user.selectOptions(jahr, '2027');
+        // begrenzt auf das späteste Datum; spätere Monate sind gesperrt
+        expect(screen.getByRole('heading', { name: 'Juni 2027' })).toBeInTheDocument();
+        expect(screen.getByRole('option', { name: 'Juli' })).toBeDisabled();
+        await user.selectOptions(jahr, '1984');
+        await user.click(screen.getByRole('button', { name: /, 5\. Juni 1984/ }));
+        expect(fn).toHaveBeenLastCalledWith('1984-06-05');
+    });
+
+    it('Anhang: «Nochmals versuchen» nur bei einem Fehler (#381)', async () => {
+        const nochmals = vi.fn();
+        const datei = { name: 'Bericht.pdf', size: 1000 };
+        const { rerender } = render(<Attachment file={datei} onRetry={nochmals} />);
+        expect(screen.queryByRole('button')).toBeNull();
+        rerender(<Attachment file={datei} error="Verbindung unterbrochen." onRetry={nochmals} />);
+        await userEvent.click(screen.getByRole('button', { name: 'Nochmals versuchen: Bericht.pdf' }));
+        expect(nochmals).toHaveBeenCalledOnce();
     });
 
     it('Fragebogen: Pflichtfrage zeigt sichtbar nur einen Stern (#322)', () => {

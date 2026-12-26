@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Pencil } from 'lucide-react';
 import { Accordion } from '../../../../src/components/accordion';
 import { Avatar, AvatarGroup, Badge, CountBadge, ValueBadge } from '../../../../src/components/badge';
@@ -6,16 +6,17 @@ import { Button, IconButton } from '../../../../src/components/button';
 import { Card, CardContent, CardFooter, CardHeader, EmptyState, Metric, PageHeader } from '../../../../src/components/card';
 import { BarChart, DonutChart, LineChart } from '../../../../src/components/charts';
 import { CodeBlock } from '../../../../src/components/code-block';
-import { DataTable, type DataColumn, type DataRow, type DataTableLayout, type SortRule } from '../../../../src/components/data-table';
+import { DataTable, type DataColumn, type DataRow, type DataTableLayout, type DataTableQuery, type DataView, type SortRule, filterRows, sortRows } from '../../../../src/components/data-table';
 import { Item, ItemList } from '../../../../src/components/item';
 import { MeterBar, Progress } from '../../../../src/components/progress';
 import { ScrollArea } from '../../../../src/components/scroll-area';
 import { Switch } from '../../../../src/components/switch';
-import { EllipsisSymbol, FileSymbol, SearchSymbol } from '../../../../src/components/symbols';
+import { EllipsisSymbol, FileSymbol, SearchSymbol, SendSymbol } from '../../../../src/components/symbols';
 import { GlossaryProvider, Term, TermText, useTermHighlight, type TermEntry } from '../../../../src/components/term';
 import { Timeline } from '../../../../src/components/timeline';
 import { Blockquote, Heading, InlineCode, KbdGroup, Lead, Separator, Text } from '../../../../src/components/typography';
 import { Example } from '../../ui';
+import { PROFILBILD } from './profilbild';
 import { BausteinSeite } from './vorlage';
 
 /* Seiten der Bausteine «Daten anzeigen» aus dem INTRANET (#138). Alle Namen und Werte erfunden. */
@@ -131,6 +132,98 @@ function Benutzerliste() {
     );
 }
 
+type Ausleihe = DataRow & { geraet: string; person: string; art: string; zubehoer: string[]; von: string | null; bis: string | null; kaution: number | null };
+
+const ZUBEHOER = ['Ladegerät', 'Hülle', 'Maus', 'Stift'];
+const AUSLEIHEN: Ausleihe[] = (
+    [
+        ['Laptop 02', 'Anna Muster', 'Laptop', ['Ladegerät', 'Hülle'], '2027-03-01', '2027-03-19', 50],
+        ['Laptop 05', 'Ben Beispiel', 'Laptop', ['Ladegerät'], '2027-03-08', '2027-03-26', 50],
+        ['Tablet 11', 'Chiara Rossi', 'Tablet', ['Stift', 'Hülle'], '2027-03-10', null, null],
+        ['Beamer 01', 'Dario Keller', 'Beamer', [], '2027-03-12', '2027-03-12', 0],
+        ['Tablet 07', 'Elif Yilmaz', 'Tablet', ['Stift'], '2027-02-22', '2027-04-02', 20],
+        ['Drucker 03', 'Fabienne Müller', 'Drucker', [], '2027-01-11', null, null],
+    ] as const
+).map(([geraet, person, art, zubehoer, von, bis, kaution], i) => ({ id: `a${i}`, geraet, person, art, zubehoer: [...zubehoer], von, bis, kaution }));
+
+const AUSLEIHE_SPALTEN: DataColumn<Ausleihe>[] = [
+    { key: 'geraet', label: 'Gerät' },
+    { key: 'person', label: 'Person' },
+    { key: 'art', label: 'Art', type: 'select', options: ARTEN },
+    { key: 'zubehoer', label: 'Zubehör', type: 'multi', options: ZUBEHOER, colors: { Ladegerät: 'amber', Hülle: 'sky', Maus: 'violet', Stift: 'emerald' } },
+    { key: 'von', label: 'Von', type: 'date' },
+    { key: 'bis', label: 'Rückgabe', type: 'date' },
+    { key: 'kaution', label: 'Kaution CHF', type: 'number' },
+];
+
+function WieExcel() {
+    const [rows, setRows] = useState(AUSLEIHEN);
+    const [views, setViews] = useState<DataView[]>([{ id: 'offen', label: 'Ohne Rückgabe', conditions: [{ key: 'bis', op: 'empty' }] }]);
+    const [gemahnt, setGemahnt] = useState('');
+    return (
+        <div className="grid gap-2">
+            <DataTable
+                caption="Ausleihen (erfundene Beispieldaten)"
+                columns={AUSLEIHE_SPALTEN}
+                rows={rows}
+                onRowsChange={setRows}
+                createRow={() => ({ id: `n${Date.now()}`, geraet: '', person: '', art: '', zubehoer: [], von: null, bis: null, kaution: null })}
+                filterBuilder
+                reorderable
+                resizable
+                views={views}
+                onViewsChange={setViews}
+                rowMenu={(r) => [{ id: 'mahnen', label: 'Erinnerung senden', icon: <SendSymbol />, onSelect: () => setGemahnt(`Beispiel: Erinnerung an ${r.person || 'niemanden'}, nichts gesendet`) }]}
+                exportName="ausleihen"
+            />
+            <p role="status" className="min-h-5 text-sm text-muted-foreground">
+                {gemahnt}
+            </p>
+        </div>
+    );
+}
+
+const SERVER_SPALTEN = GERAETE_SPALTEN.filter((c) => ['nr', 'art', 'standort', 'raum', 'preis'].includes(c.key));
+
+/** Ersatz für einen Server: antwortet verzögert und liefert nur die verlangte Seite. */
+function VomServer() {
+    const [antwort, setAntwort] = useState<{ rows: Geraet[]; total: number }>({ rows: [], total: 0 });
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const scheitert = useRef(false);
+    const warten = useRef(0);
+    const laden = (q: DataTableQuery) => {
+        window.clearTimeout(warten.current);
+        setLoading(true);
+        warten.current = window.setTimeout(() => {
+            setLoading(false);
+            if (scheitert.current) {
+                scheitert.current = false;
+                return setError('Der Server antwortet nicht. Die Liste zeigt den letzten Stand.');
+            }
+            setError('');
+            const treffer = sortRows(filterRows(GERAETE, SERVER_SPALTEN, q.search, q.filters), q.sort, SERVER_SPALTEN);
+            setAntwort({ rows: treffer.slice((q.page - 1) * q.pageSize, q.page * q.pageSize), total: treffer.length });
+        }, 600);
+    };
+    useEffect(() => () => window.clearTimeout(warten.current), []);
+    return (
+        <DataTable
+            caption="Geräte vom Server (erfundene Beispieldaten)"
+            columns={SERVER_SPALTEN}
+            rows={antwort.rows}
+            loading={loading}
+            error={error}
+            server={{ total: antwort.total, pageSize: 25, onQuery: laden }}
+            toolbar={
+                <Button variant="outline" size="sm" onClick={() => (scheitert.current = true)}>
+                    Nächstes Laden scheitert
+                </Button>
+            }
+        />
+    );
+}
+
 const DARSTELLUNGEN = [
     { value: 'table', label: 'Tabelle' },
     { value: 'list', label: 'Liste' },
@@ -177,6 +270,12 @@ export function TabellenSeite() {
                         ]}
                     />
                 </Example>
+                <Example label="Bearbeiten wie in Excel">
+                    <WieExcel />
+                </Example>
+                <Example label="Laden Seite für Seite">
+                    <VomServer />
+                </Example>
                 <Example label="Gruppen, Spaltenbreiten und stehende Spalten">
                     <DataTable
                         caption="Geräte (erfundene Beispieldaten)"
@@ -211,6 +310,18 @@ const spalten: DataColumn<Person>[] = [
 ];
 <DataTable caption="Personen" columns={spalten} rows={rows} onRowsChange={setRows} selectable views={ansichten} />
 
+// Wie in Excel: Bereiche kopieren und einfügen geht immer; dazu nach Bedarf neue Zeilen, Filter, Spalten verschieben, eigene Ansichten
+const ausleihen: DataColumn<Ausleihe>[] = [
+  { key: 'zubehoer', label: 'Zubehör', type: 'multi', options: ZUBEHOER },  // Wert: string[]
+  { key: 'bis', label: 'Rückgabe', type: 'date' },                          // Wert: 'JJJJ-MM-TT' oder null
+];
+<DataTable caption="Ausleihen" columns={ausleihen} rows={rows} onRowsChange={setRows} createRow={leereZeile}
+  filterBuilder reorderable views={ansichten} onViewsChange={ansichtenSpeichern} rowMenu={(r) => [{ id: 'mahnen', label: 'Erinnerung senden', onSelect: () => mahnen(r) }]} />
+
+// Seite für Seite vom Server: Suche, Filter und Sortierung gehen als Anfrage an das Modul
+<DataTable caption="Personen" columns={spalten} rows={seite.rows} loading={laedt} error={fehler}
+  server={{ total: seite.total, pageSize: 50, onQuery: (anfrage) => laden(anfrage) }} />
+
 const geraete: DataColumn<Geraet>[] = [
   { key: 'nr', label: 'Gerät', pin: 'left', cell: (g) => <Link href={g.url}>{g.nr}</Link> },
   { key: 'alter', label: 'Alter', type: 'number', sortValue: (g) => alter(g), cell: (g) => alterText(g) },
@@ -228,6 +339,12 @@ const geraete: DataColumn<Geraet>[] = [
                 'Suche und Filter je Spalte (Zahl auch «>50»), Anzahl Zeilen wird angesagt',
                 'Klick sortiert auf/ab/aus, Umschalt+Klick fügt Stufen hinzu (Nummer neben dem Pfeil)',
                 'Zelle mit Pfeiltasten wählen, lostippen oder Enter bearbeitet, Enter/Tab speichert, Esc bricht ab, Ctrl+Z',
+                'Ausleihen: Bereich mit Maus oder Umschalt+Pfeil wählen, Ctrl+C, in Excel einfügen und zurück; ein Wert füllt den ganzen Bereich',
+                'Ausleihen: Ctrl+Z und Ctrl+Y, Entf leert den Bereich, Ctrl+D füllt nach unten; «Nächste Woche» als Datum einfügen wird gemeldet',
+                'Ausleihen: Rechtsklick auf Zelle und Spaltenkopf, Spalte ziehen, fixieren, eigene Ansicht speichern und löschen',
+                'Ausleihen: Filter «Rückgabe ist leer» ODER «Kaution liegt zwischen 10 und 30» zeigt drei Zeilen',
+                'Geräte vom Server: Suche, Filter und Sortierung wirken über alle 240 Zeilen und beginnen auf Seite 1',
+                'Geräte vom Server: «Nächstes Laden scheitert», Seite wechseln, «Nochmals versuchen»',
                 'Spalten ein-/ausblenden, Ansicht wählen, Export als CSV öffnet in Excel richtig',
                 'Spalte mit Maus und Pfeiltasten breiter ziehen, neu laden: Breite und Sortierung bleiben; Doppelklick passt an den Inhalt an',
                 'Schmales Fenster, seitlich scrollen: erste und letzte Spalte bleiben sichtbar (Handy: nur die erste)',
@@ -325,6 +442,9 @@ export function KartenSeite() {
                     <Example label="Seitenkopf mit Aktion">
                         <PageHeader title="Geräte" description="Alle Geräte der Schule mit Ausleihe und Zustand." actions={<Button>Gerät erfassen</Button>} />
                     </Example>
+                    <Example label="Knöpfe auf der Titelzeile">
+                        <PageHeader inline title="Ausleihen" description="Alle Ausleihen dieses Schuljahres. Überfällige stehen zuoberst, zurückgegebene Geräte verschwinden nach dreissig Tagen aus der Liste." actions={<Button size="sm">Erfassen</Button>} />
+                    </Example>
                     <Example label="Karte und Kennzahlen" className="grid gap-4 md:grid-cols-[2fr_1fr]">
                         <Card>
                             <CardHeader title="Offene Tickets" description="Stand heute, 08:00" action={<Button variant="ghost" size="sm">Alle</Button>} />
@@ -349,6 +469,7 @@ export function KartenSeite() {
 import { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptyState } from '@eduksx/ui';
 
 <PageHeader title="Geräte" description="…" actions={<Button>Gerät erfassen</Button>} />
+<PageHeader inline title="Ausleihen" description="…" actions={<Button size="sm">Erfassen</Button>} />
 <Card><CardHeader title="Offene Tickets" /><CardContent>…</CardContent></Card>
 <Metric label="Lizenzen" value="412" change={12} changeText="seit Vormonat" />
 <EmptyState title="Noch keine Geräte" description="…" action={…} />
@@ -403,6 +524,7 @@ export function BadgesSeite() {
                         <Avatar name="Anna Muster" size="sm" />
                         <Avatar name="Ben Beispiel" />
                         <Avatar name="Chiara Rossi" size="lg" />
+                        <Avatar name="Dario Keller" size="lg" src={PROFILBILD} />
                         <AvatarGroup names={['Anna Muster', 'Ben Beispiel', 'Chiara Rossi', 'Dario Keller', 'Elif Yilmaz', 'Fabienne Müller']} />
                     </Example>
                 </div>
@@ -415,7 +537,7 @@ import { Badge, ValueBadge, CountBadge, Avatar, AvatarGroup } from '@eduksx/ui';
 <ValueBadge color="ci-blue" hint="Datenschutzbeauftragte Person">DSB</ValueBadge>
 <ValueBadge color={farben[wert]}>{wert}</ValueBadge>   {/* Farbe aus den Einstellungen des Moduls */}
 <CountBadge count={3} label="ungelesen" />
-<Avatar name="Anna Muster" />
+<Avatar name="Anna Muster" src={person.bild} />
 `}
             pruefen={['CI-Farben und Status in Farbe hell, dunkel und mit erhöhtem Kontrast lesbar', 'Kennzeichen mit Erklärung: Darüberfahren, Tab oder Antippen zeigt sie, Esc schliesst', 'Status immer mit Text, Farbe nur zusätzlich', 'Farbe der Auswahlwerte aus den Einstellungen, nie fest im Code', 'Zähler ab 100 als «99+», Bildschirmleser hört die Zahl mit Bezeichnung', 'Avatar: Initialen statt Fotos von Schülerinnen und Schülern']}
         />

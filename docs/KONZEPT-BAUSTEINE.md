@@ -110,7 +110,7 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
   Auswahl genau («Alle» = kein Filter).
 - **Sortieren:** Klick im Kopf auf → ab → aus; Umschalt+Klick fügt eine Stufe hinzu (höchstens drei, Nummer neben
   dem Pfeil); `aria-sort` am Kopf. Zahlen numerisch, Text nach de-CH.
-- **Bearbeiten wie in Excel** (mit `onRowsChange`): Tabelle als `grid`, eine Zelle im Tab-Ablauf (roving tabindex).
+- **Bearbeiten** (mit `onRowsChange`): Tabelle als `grid`, eine Zelle im Tab-Ablauf (roving tabindex).
   Pfeile, Pos1/Ende (mit Ctrl ganz oben/unten) wählen; Enter, F2, Doppelklick oder direkt lostippen bearbeitet;
   Enter speichert und geht nach unten (Umschalt nach oben), Tab nach rechts, Esc bricht ab; Entf leert; Ctrl/⌘ Z
   macht die letzten 50 Änderungen rückgängig. Spalten mit `editable: false` sind gesperrt.
@@ -142,11 +142,30 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
 - **Stehende Spalten** (`pin: 'left' | 'right'`): Schlüsselspalte links, Aktionen rechts; auf dem Handy nur links.
 - **Freier Inhalt** (`cell`), eigener Wert zum Sortieren (`sortValue`), Knopfspalte (`action`: ohne Sortieren, Filter,
   Suche und Export). **Viele Zeilen:** die ersten 80 sofort, der Rest in Schritten.
-- **Aus dem INTRANET noch offen** (nach Bedarf, je eigene Version): Kopieren/Einfügen von Bereichen (auch aus Excel),
-  Bereiche mit Umschalt wählen, Ctrl+Y, Gruppieren nach Mehrfachwerten, Spalten verschieben (Einrastpunkt),
-  Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
-  Zeile, Tabelle und Kopf mit eigenen Zeilen-Einträgen, «Neue Zeile», eigene Exporte, Editoren für Mehrfachauswahl
-  (Häkchen-Liste) und Datum (Kalender, Leeren, Heute), Sortieren-Dialog mit drei Stufen.
+- **Bereiche wie in Excel** (#382, in jeder bearbeitbaren Tabelle): Ziehen, Umschalt+Klick, Umschalt+Pfeile oder Ctrl/⌘ A
+  wählen; Ctrl/⌘ C und V kopieren und einfügen, auch von und nach Excel. Ein Wert füllt den ganzen Bereich, ein Block
+  wiederholt sich, wenn er mehrfach hineinpasst. Ctrl/⌘ D füllt nach unten, Entf leert, Ctrl/⌘ Y wiederholt. Was
+  nicht in die Spalte passt (kein Datum, unbekannte Auswahl), bleibt weg und wird gezählt gemeldet (`role="status"`).
+- **Datum und Mehrfachauswahl** (`type: 'date' | 'multi'`, #382): Datum eintippen oder mit Alt+Pfeil runter im Kalender wählen,
+  Mehrfachauswahl als Liste mit Häkchen. Werte: `JJJJ-MM-TT` oder `null` und `string[]`.
+- **Neue Zeile** (`createRow`): Knopf und Kontextmenü; sie hebt Suche und Filter auf, damit die leere Zeile sichtbar ist.
+  Einfügen über das Ende hinaus hängt Zeilen an.
+- **Filter mit Bedingungen** (`filterBuilder`): je Bedingung Spalte, Vergleich und Wert, verknüpft mit UND oder ODER. Leer,
+  zwischen, heute, diese Woche (ab Montag), dieser und letzter Monat, dieses Jahr. Unvollständige Bedingungen zählen nicht.
+- **Spalten verschieben und fixieren** (`reorderable`): Kopf ziehen, Alt+Pfeil links/rechts, Kontextmenü oder Knöpfe unter
+  «Spalten». Reihenfolge und Fixierung werden mit `storageKey` gemerkt.
+- **Eigene Ansichten** (`onViewsChange`): Name vergeben, wählen, löschen (mit Rückfrage). Das Modul speichert sie auf dem
+  Server bei der Person, nicht im Browser: Filter können Personendaten enthalten.
+- **Kontextmenü** (2.23): Rechtsklick, langes Drücken, Umschalt+F10 oder Menütaste auf Zelle und Spaltenkopf; eigene Einträge
+  mit `rowMenu`. Dieselben Aktionen stehen immer auch sichtbar zur Verfügung (Knöpfe, «Spalten», `MoreMenu` in der Zeile).
+- **Laden und Fehler** (#389, DS26): `loading` zeigt beim ersten Laden Platzhalterzeilen, beim Nachladen bleiben die Zeilen
+  stehen. `error` meldet den Fehler über der Tabelle mit «Nochmals versuchen» (`onRetry`); geladene Zeilen bleiben sichtbar.
+- **Seite für Seite vom Server** (`server`, #389): für grosse Listen und Personendaten. Der Browser erhält nur die sichtbare
+  Seite (Datenminimierung); Suche, Filter, Sortierung und Seite gehen als Anfrage (`DataTableQuery`) an das Modul, beim
+  Tippen nach 0,3 Sekunden. Ohne Gruppen und Export, weil beides alle Zeilen braucht; einen Export macht dann der Server.
+  «Alle auswählen» gilt für die sichtbare Seite. Der Server prüft die Rechte bei jeder Anfrage selbst.
+- **Aus dem INTRANET noch offen** (nach Bedarf): Gruppieren nach Mehrfachwerten (#359), eigene Exporte, Sortieren-Dialog mit
+  drei Stufen (Umschalt+Klick kann dasselbe).
 
 ### 2.5 Dialog (4.1) – `Dialog`
 
@@ -270,6 +289,7 @@ Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nic
   Esc schliesst; der Fokus geht zurück an den Knopf. **Gefährliches zuletzt:** rot (`destructive-foreground`, #307) und mit Trennlinie, der Baustein
   sortiert selbst (`orderMenuItems`); Löschen fragt danach mit der Rückfrage (2.6) nach. Gesperrte Einträge bleiben
   sichtbar. `MoreMenu` ist derselbe Baustein mit dem Symbol-Knopf «…» («Weitere Aktionen»).
+  `header` (#379) zeigt Text über den Einträgen, z. B. wer angemeldet ist; er ist kein Menüeintrag und beschreibt das Menü.
 - **Breadcrumbs:** zeigen, wo man ist (`nav` «Pfad», letzter Eintrag `aria-current="page"`). Der **erste Eintrag öffnet
   das Menü wieder** (z. B. Seitenleiste auf dem Handy). Auf dem Handy nur erster und letzter Eintrag, dazwischen «…».
   **Breadcrumbs bleiben immer stehen** (BESCHLOSSEN 08.12.2026, Markus): Die Pfad-Leiste klebt direkt unter der
@@ -327,9 +347,12 @@ Hauptmenüs scrollt; Kopf und Fuss bleiben immer sichtbar.
     Bildschirm auf die Hauptmenüs ein (eingeklappt).
 - **Nach der Auswahl** schliesst sich das Menü auf dem Handy.
 - **Fuss** (fest, von oben): optional «App installieren» (PWA), **Version-Box** (`SideNavVersion`, GUIDELINE §4.1),
-  Sprachwahl (kompakt, Flagge und Sprachname in der eigenen Sprache), **Person** (Avatar mit Initialen, Name,
-  Menü mit Profil, Einstellungen, Hilfe, **Sitemap** (#206, §2.72), Abmelden; öffnet nach oben bzw. in der Symbolleiste
+  Sprachwahl (kompakt, Flagge und Sprachname in der eigenen Sprache), **Person** (`SideNavUser`: Profilbild, sonst Initialen, Name,
+  Menü mit Profil, Einstellungen, Darstellung, Hilfe, **Sitemap** (#206, §2.72), Abmelden; öffnet nach oben bzw. in der Symbolleiste
   nach rechts). «Sitemap» steht zwischen «Hilfe» und «Abmelden»; die Module geben den Eintrag in `items` mit.
+  Das Menü beginnt mit einem Kopf aus Bild, Name, E-Mail und Rolle (#379); jeder Eintrag trägt ein Symbol. Das Bild kommt
+  vom Modul (`image`), lädt es nicht, erscheinen die Initialen. Profilbilder sind Personendaten: nur Adressen der eigenen
+  Instanz, kein fremder Bilddienst.
 
 **Einklappen und Breite (nur Tablet und Desktop, `desk:`).**
 
@@ -420,7 +443,8 @@ INTRANET bereits – Ctrl+K (Mac: Cmd+K) oder Knopf, Tippen filtert, Gruppen nac
 Zusammengehörende Knöpfe ohne Abstand in einem gemeinsamen Rahmen: Aktionen (Export CSV / Excel mit Menü «Weitere»),
 Auswahl der Ansicht (Liste / Kacheln, `aria-pressed`) und Ein/Aus-Knöpfe (Fett, Kursiv). Die Gruppe ist benannt
 (`role="group"`), der Fokus liegt sichtbar über den Nachbarn. Höchstens drei bis vier Knöpfe, sonst Menü «Weitere».
-Für eine Auswahl aus Optionen in der Kopfzeile gilt die Umschaltgruppe (2.22).
+Für eine Auswahl aus Optionen in der Kopfzeile gilt die Umschaltgruppe (2.22). `orientation="vertical"` (#381) stellt die
+Knöpfe untereinander, z. B. Vergrössern und Verkleinern am Rand einer Zeichenfläche.
 
 ### 2.26 Eingabegruppe (#137) – `InputGroup`, `SearchField`, `CopyField`
 
@@ -467,6 +491,8 @@ Mehrere Werte (Klassen, Zielgruppen): Knopf mit Anzahl, Liste mit Suche und Kont
 Datum **eintippen** (TT.MM.JJJJ, auch «15.3.27») oder im **Kalender** wählen. Woche beginnt am Montag, heute ist
 markiert, frühestes/spätestes Datum gesperrt und beim Eintippen geprüft (Fehler sagt den erlaubten Bereich). Kalender:
 Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat (Shift: Jahr), Pos1/Ende, Enter, Esc. Werte als `JJJJ-MM-TT`.
+**Monat und Jahr** sind Auswahlfelder (#381), damit ein Geburtsjahr mit einer Wahl erreicht ist. Ohne Grenzen reichen die
+Jahre von 100 zurück bis 20 voraus, sonst von `min` bis `max`. Der Fokus bleibt beim gewählten Feld.
 Eine ungültige oder nicht erlaubte Eingabe **sperrt das Absenden** des Formulars (`setCustomValidity`, #268); Formulare
 mit `noValidate` erfahren davon über `onValidityChange`.
 
@@ -475,7 +501,8 @@ mit `noValidate` erfahren davon über `onValidityChange`.
 Ablagefläche zum Hineinziehen oder Anklicken (Liste, Export aus einem Fremdsystem, Dokument, PDF). Eine oder mehrere
 Dateien, erlaubte Typen und Höchstgrösse stehen auf der Fläche und werden **im Browser geprüft** (Fehler mit
 Dateiname). Die Dateien bleiben im Browser, bis das Formular gesendet wird. Liste mit Entfernen; `Attachment` zeigt
-Vorschaubild (Bilder), Grösse, Fortschritt und Fehler.
+Vorschaubild (Bilder), Grösse, Fortschritt und Fehler. Hilft ein zweiter Versuch (Verbindung unterbrochen), zeigt `onRetry`
+«Nochmals versuchen» (#381); bei falschem Typ oder zu grosser Datei nicht.
 
 ### 2.34 Drag & Drop (#137) – `SortableList`, `AssignBoard`
 
@@ -512,7 +539,8 @@ Rahmen, ohne (in `ItemList` mit Trennlinien), gedämpft.
 
 ### 2.38 Karten & Seitenkopf (#138) – `PageHeader`, `Card`, `CardHeader`, `CardContent`, `CardFooter`, `Metric`, `EmptyState`
 
-**Seitenkopf:** H1, Beschreibung in einem Satz, Hauptaktion rechts (Handy: darunter). **Karte:** Kopf mit Titel,
+**Seitenkopf:** H1, Beschreibung in einem Satz, Hauptaktion rechts (Handy: darunter). Mit `inline` (#381)
+stehen die Knöpfe auf der Titelzeile, auch auf dem Handy, und eine längere Beschreibung läuft über die ganze Breite. **Karte:** Kopf mit Titel,
 Beschreibung und Aktion, Inhalt, Fuss mit Aktionen; Überschriftenebene passt zur Seite (`level`). **Kennzahl:**
 Bezeichnung, Wert gross, Veränderung mit Vorzeichen und Text («+12 % seit Vormonat»); Farbe (Erfolg/Fehler) nur
 zusätzlich, `higherIsBetter` legt fest, was gut ist. **Leerer Zustand:** sagt, warum nichts da ist, und bietet den

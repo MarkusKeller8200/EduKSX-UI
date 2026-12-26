@@ -600,6 +600,25 @@ export const SlidersSymbol = make(
         <path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3" />
     </>,
 );
+
+export const RedoSymbol = make(
+    <>
+        <path d="m15 14 5-5-5-5" />
+        <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" />
+    </>,
+);
+
+export const PinSymbol = make(
+    <>
+        <path d="M12 17v5" />
+        <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+    </>,
+);
+
+export const ListFilterSymbol = make(<path d="M2 5h20M6 12h12M9 19h6" />);
+
+export const BookmarkPlusSymbol = make(<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16zM12 7v6M15 10H9" />);
+
 /** Lucide `KeyRound` – Passkey, Schlüssel */
 export const KeySymbol = make(
     <>
