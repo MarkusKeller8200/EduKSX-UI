@@ -131,7 +131,7 @@ describe('Testseite', () => {
 
     it('zeigt mit Server die Knöpfe der GUI-Prototypen und gibt eine Version frei (#132)', async () => {
         _zuruecksetzen();
-        const stand = { versionen: [{ version: '1.0.0', status: 'pruefung', issues: [], verlauf: [] }], wuensche: [], ueberarbeiten: [] };
+        const stand = { versionen: [{ version: '1.0.0', status: 'pruefung', issues: [], verlauf: [] }], wuensche: [] };
         const freigegeben = { ...stand, versionen: [{ ...stand.versionen[0], status: 'freigegeben', verlauf: [{ datum: '07.12.2026', person: 'Markus Keller', status: 'freigegeben', bemerkung: 'passt' }] }] };
         const aufrufe: { url: string; body?: string }[] = [];
         const original = globalThis.fetch;

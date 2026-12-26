@@ -9,7 +9,7 @@
  * Seiten:  /            gebaute Testseite (dist-site) mit Hauptmenü; der GUI-Tester ist dort die Seite #/gui-tester (#97)
  *          /testseite/  dieselbe Testseite als Prüfziel, damit die Regeln an den Bausteinen live geprüft werden können
  *          /api/…       Katalog, Prüfung, Berichte, Stand für das Hauptmenü
- *          /api/prototypen  GUI-Prototypen (#132): Versionen, Status, Wünsche, Überarbeitung in SQLite; auf dem eigenen
+ *          /api/prototypen  GUI-Prototypen (#132): Versionen, Status, Wünsche, Übernahmen in SQLite; auf dem eigenen
  *                           Rechner nur zum Ansehen aus stand.json, ohne Datenbank (#406)
  */
 import { createServer } from 'node:http';
@@ -24,7 +24,7 @@ import { coreWeiterleiten, coreZiel } from './lib/core-proxy.mjs';
 import { bindAdresse, browserAngaben, eigenerRechner, umgebungPruefen, zielErlaubt } from './lib/umgebung.mjs';
 import { githubEinstellungen, standNachGithub } from './lib/github-abgleich.mjs';
 import { anmeldungEinstellungen, cookieLesen, cookieSetzen, passwortAendern, sitzungErstellen, sitzungPruefen, sperreErstellen, zugangPruefen } from './lib/anmeldung.mjs';
-import { ablageOeffnen, mehrereFreigeben, nurLesen, schluesselPruefen, standLesen, statusWechseln, ueberarbeitungAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
+import { ablageOeffnen, mehrereFreigeben, nurLesen, schluesselPruefen, standLesen, statusWechseln, uebernahmenAbhaken, verwendungLaden, versionAnlegen, wunschErfassen } from './lib/prototypen.mjs';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HIER, '..');
@@ -58,6 +58,7 @@ const RECHNER = eigenerRechner(umgebung);
 /** GUI-Prototypen (#132): SQLite-Datei; leer → Ausgangslage aus site/src/stand.json. Person aus der Umgebung. */
 const STAND_DATEI = join(REPO, 'site', 'src', 'stand.json');
 const VERWENDUNG_DATEI = join(REPO, 'site', 'src', 'verwendung.json');
+const MODUL_STAND_DATEI = join(REPO, 'site', 'src', 'modul-stand.json');
 const PERSON = (process.env.GUI_PROTOTYP_PERSON ?? 'Markus Keller').trim() || 'Markus Keller';
 const NUR_LESEN = nurLesen();
 const GITHUB = NUR_LESEN ? null : githubEinstellungen();
@@ -227,12 +228,17 @@ async function prototypen(req, res, pfad) {
     if (req.method === 'POST' && pfad === '/api/prototypen/freigeben') {
         if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
         const { bausteine, bemerkung } = await lesenJson(req);
-        const ergebnis = mehrereFreigeben(ablage, { bausteine, bemerkung, person: PERSON, verwendung: verwendungLaden(VERWENDUNG_DATEI) });
+        const ergebnis = mehrereFreigeben(ablage, { bausteine, bemerkung, person: PERSON });
         // Der Stand geht einmal nach GitHub, nicht je Baustein (#351).
         const github = Object.keys(ergebnis.stand).length > 0 ? await freigabeNachGithub() : {};
         return senden(res, 200, { ...ergebnis, ...github });
     }
-    const m = pfad.match(/^\/api\/prototypen\/([^/]+)\/(version|status|wunsch|ueberarbeitung)$/);
+    if (req.method === 'POST' && pfad === '/api/prototypen/uebernahmen') {
+        if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
+        const { punkte, erledigt } = await lesenJson(req);
+        return senden(res, 200, { stand: uebernahmenAbhaken(ablage, { punkte, erledigt: erledigt !== false, person: PERSON, module: Object.keys(verwendungLaden(MODUL_STAND_DATEI)) }) });
+    }
+    const m = pfad.match(/^\/api\/prototypen\/([^/]+)\/(version|status|wunsch)$/);
     if (!m || req.method !== 'POST') return senden(res, 404, { fehler: 'Nicht gefunden.' });
     if (!schreibenErlaubt(req)) return senden(res, 403, { fehler: 'Nur JSON von dieser Seite.' });
     const key = schluesselPruefen(decodeURIComponent(m[1]));
@@ -241,9 +247,8 @@ async function prototypen(req, res, pfad) {
     const basis = { person: PERSON };
     const neu =
         m[2] === 'version' ? versionAnlegen(alt, { ...basis, art: daten.art, aenderungen: daten.aenderungen, wuensche: daten.wuensche, issues: daten.issues })
-        : m[2] === 'status' ? statusWechseln(alt, { ...basis, aktion: daten.aktion, bemerkung: daten.bemerkung, verwendung: verwendungLaden(VERWENDUNG_DATEI)[key] ?? [] })
-        : m[2] === 'wunsch' ? wunschErfassen(alt, { ...basis, text: daten.text })
-        : ueberarbeitungAbhaken(alt, { ...basis, modul: String(daten.modul ?? ''), seite: String(daten.seite ?? ''), erledigt: daten.erledigt !== false });
+        : m[2] === 'status' ? statusWechseln(alt, { ...basis, aktion: daten.aktion, bemerkung: daten.bemerkung })
+        : wunschErfassen(alt, { ...basis, text: daten.text });
     const stand = ablage.speichern(key, neu);
     const github = m[2] === 'status' && daten.aktion === 'freigeben' ? await freigabeNachGithub() : {};
     return senden(res, 200, { key, stand, ...github });

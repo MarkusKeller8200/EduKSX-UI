@@ -8,13 +8,13 @@ import { tmpdir } from 'node:os';
 // @ts-expect-error – ohne @types/node
 import { join } from 'node:path';
 // @ts-expect-error – .mjs ohne Typen
-import { ablageOeffnen, artPruefen, ausgangslage, mehrereFreigeben, nurLesen, standLesen, standName, statusWechseln, ueberarbeitungAbhaken, versionAnlegen, wunschErfassen } from '../gui-tester/lib/prototypen.mjs';
+import { ablageOeffnen, artPruefen, ausgangslage, mehrereFreigeben, nurLesen, standLesen, standName, statusWechseln, uebernahmenAbhaken, versionAnlegen, wunschErfassen } from '../gui-tester/lib/prototypen.mjs';
 import START from '../site/src/stand.json';
 
 type Rec = {
     versionen: { version: string; status: string; verlauf: { status: string; bemerkung: string; person: string }[] }[];
     wuensche: { id: string; version?: string }[];
-    ueberarbeiten: { modul: string; seite: string; erledigt: boolean; erledigtVon?: string }[];
+    uebernahmen?: { modul: string; aenderung: string; erledigtAm?: string; erledigtVon?: string }[];
 };
 const P = { person: 'Test Person', datum: '07.12.2026' };
 
@@ -35,11 +35,11 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
         expect(() => statusWechseln(r, { ...P, aktion: 'zurueck', bemerkung: ' ' })).toThrow(/Bemerkung/);
         r = statusWechseln(r, { ...P, aktion: 'zurueck', bemerkung: 'Fokus fehlt' });
         r = statusWechseln(r, { ...P, aktion: 'pruefen' });
-        r = statusWechseln(r, { ...P, aktion: 'freigeben', verwendung: [{ modul: 'Glossary', seite: 'pages/home.tsx' }] });
+        r = statusWechseln(r, { ...P, aktion: 'freigeben' });
         expect(r.versionen[0].status).toBe('freigegeben');
         expect(r.versionen[0].verlauf.map((s) => s.status)).toEqual(['pruefung', 'entwicklung', 'pruefung', 'freigegeben']);
         expect(r.versionen[0].verlauf[1]).toMatchObject({ bemerkung: 'Fokus fehlt', person: 'Test Person' });
-        expect(r.ueberarbeiten).toEqual([{ modul: 'Glossary', seite: 'pages/home.tsx', version: 'stand-1', erledigt: false }]);
+        expect(r).not.toHaveProperty('ueberarbeiten'); // eine Freigabe merkt nichts vor (#420)
     });
 
     it('höchstens eine offene Version; Wünsche fliessen in die neue Version', () => {
@@ -56,13 +56,37 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
         expect(r.versionen.map((v) => v.status)).toEqual(['abgeloest', 'freigegeben']);
     });
 
-    it('Überarbeitung abhaken und wieder öffnen', () => {
-        let r: Rec = statusWechseln(statusWechseln(ausgangslage(), { ...P, aktion: 'pruefen' }), { ...P, aktion: 'freigeben', verwendung: [{ modul: 'Registry', seite: 'a.tsx' }] });
-        r = ueberarbeitungAbhaken(r, { ...P, modul: 'Registry', seite: 'a.tsx' });
-        expect(r.ueberarbeiten[0]).toMatchObject({ erledigt: true, erledigtVon: 'Test Person' });
-        r = ueberarbeitungAbhaken(r, { ...P, modul: 'Registry', seite: 'a.tsx', erledigt: false });
-        expect(r.ueberarbeiten[0].erledigt).toBe(false);
-        expect(() => ueberarbeitungAbhaken(r, { ...P, modul: 'X', seite: 'y' })).toThrow();
+    it('Übernahmen gesammelt abhaken und wieder öffnen; alte Listen je Datei entfallen beim Öffnen (#420)', async () => {
+        const ordner = mkdtempSync(join(tmpdir(), 'gui-uebernahme-'));
+        const datei = join(ordner, 'p.sqlite');
+        const alt = await ablageOeffnen(datei);
+        alt.speichern('button', { ...ausgangslage(), wuensche: [{ id: 'w1' }], ueberarbeiten: [{ modul: 'Registry', seite: 'a.tsx', erledigt: false }] });
+        alt.schliessen();
+        const ablage = await ablageOeffnen(datei);
+        try {
+            expect(ablage.holen('button')).not.toHaveProperty('ueberarbeiten');
+            expect(ablage.holen('button').wuensche).toHaveLength(1);
+            const module = ['Glossary', 'Registry'];
+            const punkte = [
+                { key: 'button', modul: 'Registry', aenderung: '0.15.0/button' },
+                { key: 'app-footer', modul: 'Registry', aenderung: '0.15.0/app-footer' },
+            ];
+            expect(Object.keys(uebernahmenAbhaken(ablage, { ...P, module, punkte }))).toEqual(['button', 'app-footer']);
+            uebernahmenAbhaken(ablage, { person: 'Andere', datum: '08.12.2026', module, punkte });
+            const haken = { modul: 'Registry', aenderung: '0.15.0/button', erledigtAm: P.datum, erledigtVon: P.person };
+            expect((ablage.holen('button') as Rec).uebernahmen).toEqual([haken]); // Datum und Person bleiben
+            uebernahmenAbhaken(ablage, { ...P, module, punkte: [punkte[0]], erledigt: false });
+            expect(ablage.holen('button').uebernahmen).toEqual([]);
+            expect(ablage.holen('app-footer').uebernahmen).toHaveLength(1);
+            // Ein ungültiger Punkt ändert nichts
+            for (const falsch of [{ ...punkte[0], modul: 'X' }, { ...punkte[0], aenderung: '<b>' }, { ...punkte[0], key: '../x' }, null])
+                expect(() => uebernahmenAbhaken(ablage, { ...P, module, punkte: [punkte[0], falsch] })).toThrow();
+            expect(() => uebernahmenAbhaken(ablage, { ...P, module, punkte: [] })).toThrow(/Keine Änderung/);
+            expect(ablage.holen('button').uebernahmen).toEqual([]);
+        } finally {
+            ablage.schliessen();
+            rmSync(ordner, { recursive: true, force: true });
+        }
     });
 
     it('SQLite: leerer Speicher übernimmt stand.json, Daten bleiben nach erneutem Öffnen', async () => {
@@ -110,14 +134,13 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
             ablage.speichern('button', statusWechseln(ausgangslage(), { ...P, aktion: 'pruefen' }));
             ablage.speichern('fertig', statusWechseln(statusWechseln(ausgangslage(), { ...P, aktion: 'pruefen' }), { ...P, aktion: 'freigeben' }));
             const r: { stand: Record<string, Rec>; fehler: { key: string; text: string }[] } = mehrereFreigeben(ablage, {
-                ...P, bausteine: ['button', 'neu', 'fertig', 'neu'], bemerkung: 'Abnahme', verwendung: { button: [{ modul: 'Glossary', seite: 'a.tsx' }] },
+                ...P, bausteine: ['button', 'neu', 'fertig', 'neu'], bemerkung: 'Abnahme',
             });
             expect(Object.keys(r.stand)).toEqual(['button', 'neu']);
             expect(r.fehler).toEqual([{ key: 'fertig', text: 'Keine offene Version.' }]);
             const neu: Rec = ablage.holen('neu');
             expect(neu.versionen[0].status).toBe('freigegeben');
             expect(neu.versionen[0].verlauf).toEqual(['pruefung', 'freigegeben'].map((status) => ({ ...P, status, bemerkung: 'Abnahme' })));
-            expect(ablage.holen('button').ueberarbeiten).toHaveLength(1);
             expect(ablage.holen('button').versionen[0].verlauf).toHaveLength(2);
             expect(() => mehrereFreigeben(ablage, { ...P, bausteine: [] })).toThrow(/Kein Baustein/);
             expect(() => mehrereFreigeben(ablage, { ...P, bausteine: ['ok', '../x'] })).toThrow(/Ungültig/);
@@ -138,7 +161,7 @@ describe('GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6)', () => {
 });
 
 // @ts-expect-error – .mjs ohne Typen
-import { exporteLesen, importeFinden, lucideFinden, lucideName } from '../scripts/verwendung.mjs';
+import { exporteLesen, importeFinden, lucideFinden, lucideName, modulStand, paketversion } from '../scripts/verwendung.mjs';
 import INDEX from '../src/index.ts?raw';
 
 describe('Verwendet in (#134)', () => {
@@ -151,6 +174,30 @@ describe('Verwendet in (#134)', () => {
     it('findet Importe, ohne «import type» und mit Umbenennung', () => {
         const code = `import { Button, Field as F } from '@eduksx/ui';\nimport type { ButtonProps } from '@eduksx/ui';\nimport { type TableProps, Table } from "@eduksx/ui";\nimport { x } from './y';`;
         expect(importeFinden(code).sort()).toEqual(['Button', 'Field', 'Table']);
+    });
+
+    it('hält je Modul die Paketversion fest und seit wann ein neuer Baustein verwendet wird (#420)', () => {
+        const nutzt = (...module: string[]) => module.map((modul) => ({ modul, seite: 'a.tsx' }));
+        const vorher = { button: nutzt('A'), dialog: nutzt('A'), karten: nutzt('A') };
+        const stand = { A: { version: '0.14.0', seit: { karten: '0.13.0', dialog: '0.12.0' } } };
+        const jetzt = { button: nutzt('A', 'Neu'), karten: nutzt('A'), tabellen: nutzt('A') };
+        expect(modulStand({ Neu: null, A: '0.16.0' }, jetzt, vorher, stand)).toEqual({
+            A: { version: '0.16.0', seit: { karten: '0.13.0', tabellen: '0.16.0' } },
+            Neu: { version: null, seit: {} },
+        });
+    });
+
+    it('liest die Paketversion aus dem Lockfile, sonst aus package.json (#420)', () => {
+        const ordner = mkdtempSync(join(tmpdir(), 'modul-'));
+        try {
+            expect(paketversion(ordner)).toBeNull();
+            writeFileSync(join(ordner, 'package.json'), JSON.stringify({ dependencies: { '@eduksx/ui': '^0.15.0' } }));
+            expect(paketversion(ordner)).toBe('0.15.0');
+            writeFileSync(join(ordner, 'package-lock.json'), JSON.stringify({ packages: { 'node_modules/@eduksx/ui': { version: '0.15.2' } } }));
+            expect(paketversion(ordner)).toBe('0.15.2');
+        } finally {
+            rmSync(ordner, { recursive: true, force: true });
+        }
     });
 });
 

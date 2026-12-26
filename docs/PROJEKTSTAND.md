@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 26.12.2026 (0.17.0 in Arbeit): Überarbeitung nur bei «Übernahme nötig», ein Punkt je Modul und Änderung, je Modul
+> gesammelt abhakbar (#420, KONZEPT-BAUSTEINE §6.4). Status: Im Test.
+>
 > Stand 26.12.2026 (0.17.0 in Arbeit): 14 Punkte aus dem Registry-Cockpit (#413–#416): vier Fehler, Eintrag, Kennzahl, Avatar,
 > Diagramme und Menü oben erweitert (KONZEPT-BAUSTEINE §2.17b, §2.37–2.42). Status: Erledigt.
 >

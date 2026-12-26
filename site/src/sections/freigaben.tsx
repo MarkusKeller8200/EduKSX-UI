@@ -6,7 +6,9 @@ import { AlertDialog } from '../../../src/components/dialog';
 import { Checkbox, Field, Textarea } from '../../../src/components/field';
 import { verzeichnis } from '../menue';
 import { ENTRIES, hatLebenszyklus, titelMitCode } from '../registry';
+import { uebernahmen, type Punkt } from '../uebernahmen';
 import { GITHUB_TEXTE, stand, standName, standNachGithub, usePrototypen, VERSION_STATUS_LABELS, type ProtoDaten, type Version } from '../versionen';
+import { UebernahmenModule } from './uebernahmen';
 
 type Zeile = DataRow & {
     titel: string;
@@ -30,7 +32,7 @@ const sortDatum = (text: string) => /(\d\d)\.(\d\d)\.(\d{4})/.exec(text)?.slice(
 /** In der Tabelle nur das Datum, der Spaltentitel sagt den Rest. */
 const kurz = (v: Version) => standName(v).replace('Stand vom ', '');
 
-function zeileVon({ entry, nummer, bereich, untergruppe }: ReturnType<typeof verzeichnis>[number], daten: ProtoDaten): Zeile {
+function zeileVon({ entry, nummer, bereich, untergruppe }: ReturnType<typeof verzeichnis>[number], daten: ProtoDaten, offen: Punkt[]): Zeile {
     const s = stand(entry.id, daten);
     return {
         id: entry.id,
@@ -43,7 +45,7 @@ function zeileVon({ entry, nummer, bereich, untergruppe }: ReturnType<typeof ver
         status: VERSION_STATUS_LABELS[(s.offen ?? s.verbindlich)?.status ?? 'entwicklung'],
         verbindlich: s.verbindlich ? kurz(s.verbindlich) : '–',
         inArbeit: s.offen ? `${kurz(s.offen)} · ${VERSION_STATUS_LABELS[s.offen.status]}` : '–',
-        ueberarbeitung: s.ueberarbeiten.filter((u) => !u.erledigt).length,
+        ueberarbeitung: offen.filter((p) => p.bausteine.includes(entry.id)).length,
         wuensche: s.wuensche.filter((w) => !w.version).length,
         offen: Boolean(s.offen),
     };
@@ -87,9 +89,10 @@ export function FreigabenSeite() {
     const [fehler, setFehler] = useState('');
     const [laeuft, setLaeuft] = useState(false);
     const [antwort, setAntwort] = useState<{ ok: boolean; text: string; url?: string } | null>(null);
+    const offenePunkte = uebernahmen(daten).filter((p) => !p.erledigt);
     const zeilen = verzeichnis()
         .filter((v) => hatLebenszyklus(v.entry))
-        .map((v) => zeileVon(v, daten));
+        .map((v) => zeileVon(v, daten, offenePunkte));
     const offene = zeilen.filter((z) => z.offen).map((z) => z.id);
     const gewaehlt = offene.filter((id) => auswahl.has(id));
     const umschalten = (id: string) => {
@@ -192,7 +195,7 @@ export function FreigabenSeite() {
                 onOpenChange={setRueckfrage}
                 tone="default"
                 title={`${anzahlText(gewaehlt.length)} freigeben?`}
-                description="Der offene Stand wird verbindlich, der bisherige abgelöst. Modulseiten, die einen der Bausteine verwenden, werden zur Überarbeitung vorgemerkt."
+                description="Der offene Stand wird verbindlich, der bisherige abgelöst."
                 confirmLabel="Freigeben"
                 onConfirm={auswahlFreigeben}
             >
@@ -205,6 +208,8 @@ export function FreigabenSeite() {
                     </Alert>
                 )}
             </AlertDialog>
+            <UebernahmenModule />
+            <h2 className="typo-h2">Alle Bausteine</h2>
             {/* Neu aufbauen, sobald der Server antwortet: erst dann gibt es die Spalte «Auswahl». Die Breadcrumbs (44 px) kleben unter der Kopfzeile. */}
             <div style={{ '--tabelle-oben': 'calc(var(--kopf-hoehe, 0px) + 44px)' } as CSSProperties}>
                 <DataTable

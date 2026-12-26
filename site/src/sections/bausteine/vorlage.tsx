@@ -8,6 +8,7 @@ import { Tabs } from '../../tabs';
 import { Block, IssueLinks, REPO, Table } from '../../ui';
 import { ART_LABELS, GITHUB_TEXTE, stand, standName, standNameVon, usePrototypen, VERSION_STATUS_LABELS, type Schrittart, type VersionStatus } from '../../versionen';
 import { GeaendertIn } from '../aenderungen';
+import { UebernahmenBaustein } from '../uebernahmen';
 
 /** Status einer Version mit Text (nie nur Farbe). */
 export function VersionBadge({ status }: { status: VersionStatus }) {
@@ -208,50 +209,6 @@ function Versionen({ id }: { id: string }) {
     );
 }
 
-function Ueberarbeitung({ id }: { id: string }) {
-    const { daten, los, laeuft, rueckmeldung } = useSchritt();
-    const { ueberarbeiten, verbindlich } = stand(id, daten);
-    return (
-        <div className="space-y-4">
-            <p className="max-w-prose">
-                Nach einer Freigabe werden alle Seiten der Module, die den Baustein verwenden, als «zu überarbeiten» vorgemerkt,
-                einzeln angepasst und abgehakt. Eine neue Freigabe ersetzt die Liste.
-            </p>
-            {ueberarbeiten.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                    {verbindlich ? 'Keine offenen Überarbeitungen.' : 'Noch keine Freigabe – nichts vorgemerkt.'}
-                </p>
-            ) : (
-                <Table head={['Modul', 'Seite', 'Version', 'Stand']} caption="Zu überarbeiten">
-                    {ueberarbeiten.map((u) => (
-                        <tr key={`${u.modul}-${u.seite}`}>
-                            <td>{u.modul}</td>
-                            <td className="break-all">{u.seite}</td>
-                            <td className="whitespace-nowrap">{u.version ? standNameVon(id, u.version, daten) : '–'}</td>
-                            <td>
-                                {daten.schreiben ? (
-                                    <Checkbox
-                                        label={u.erledigt ? `erledigt${u.erledigtAm ? ` ${u.erledigtAm}` : ''}` : 'offen'}
-                                        aria-label={`${u.modul} ${u.seite} überarbeitet`}
-                                        checked={u.erledigt}
-                                        disabled={laeuft}
-                                        onChange={(e) => los(id, 'ueberarbeitung', { modul: u.modul, seite: u.seite, erledigt: e.target.checked }, e.target.checked ? 'Als erledigt abgehakt.' : 'Wieder offen.')}
-                                    />
-                                ) : u.erledigt ? (
-                                    `erledigt${u.erledigtAm ? ` ${u.erledigtAm}` : ''}`
-                                ) : (
-                                    'offen'
-                                )}
-                            </td>
-                        </tr>
-                    ))}
-                </Table>
-            )}
-            {rueckmeldung}
-        </div>
-    );
-}
-
 /** Reiter «Verwendet in» (#134): Modulseiten, die den Baustein heute importieren, unabhängig von einer Freigabe. */
 function VerwendetIn({ id }: { id: string }) {
     const { daten } = usePrototypen();
@@ -260,8 +217,7 @@ function VerwendetIn({ id }: { id: string }) {
     return (
         <div className="space-y-4">
             <p className="max-w-prose">
-                Seiten der Module, die den Baustein aus <code>@eduksx/ui</code> importieren. Nach einer Freigabe werden sie zur
-                Überarbeitung vorgemerkt. Der Stand kommt wöchentlich aus den Modul-Repos (Workflow «Verwendet in»).
+                Seiten der Module, die den Baustein aus <code>@eduksx/ui</code> importieren. Der Stand kommt wöchentlich aus den Modul-Repos (Workflow «Verwendet in»).
             </p>
             {verwendung.length === 0 ? (
                 <p className="text-sm text-muted-foreground">Noch in keinem Modul verwendet.</p>
@@ -374,7 +330,7 @@ export function BausteinSeite({ beispiele, code, pruefen }: { beispiele: ReactNo
             tabs={[
                 { id: 'beispiele', title: 'Beispiele', content: beispielTeil },
                 { id: 'versionen', title: 'Status & Verlauf', content: <Versionen id={id} /> },
-                { id: 'ueberarbeitung', title: 'Überarbeitung', content: <Ueberarbeitung id={id} /> },
+                { id: 'ueberarbeitung', title: 'Überarbeitung', content: <UebernahmenBaustein id={id} /> },
                 { id: 'verwendet', title: 'Verwendet in', content: <VerwendetIn id={id} /> },
                 { id: 'wuensche', title: 'Wünsche', content: <Wuensche id={id} title={title} /> },
             ]}

@@ -22,8 +22,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "ablage": {
     "versionen": [
@@ -48,8 +47,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "akkordeon": {
     "versionen": [
@@ -74,15 +72,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/verwaltung.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "anmeldung": {
     "versionen": [
@@ -107,8 +97,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "ansicht": {
     "versionen": [
@@ -133,75 +122,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Glossary",
-        "seite": "resources/js/components/view-width-tabs.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/header-tools.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/registry-footer.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/test-mode-bar.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/view-width-tabs.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/hooks/use-view-width.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/info-layout.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/parent-layout.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/sidebar-shell.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/transition-layout.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "antraege": {
     "versionen": [
@@ -226,8 +147,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "app-footer": {
     "versionen": [
@@ -252,15 +172,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/registry-footer.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "app-header": {
     "versionen": [
@@ -293,33 +205,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/info-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/parent-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/transition-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "arbeitsflaeche": {
     "versionen": [
@@ -344,8 +230,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "aufgabeneingang": {
     "versionen": [
@@ -370,8 +255,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "auswahl-suche": {
     "versionen": [
@@ -396,8 +280,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "badges": {
     "versionen": [
@@ -422,381 +305,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Glossary",
-        "seite": "resources/js/components/version-label.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/mail-placeholders.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-info-section.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/second-talk-request.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/slot-section.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/index.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/show.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/system.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/umgebung.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/vorlage.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/statistik.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/uebersicht.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/angaben.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/rueckmeldung.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/termin.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/uebersicht.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/schritte.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/gemeinde.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kind.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kinder.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/klassen.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/start.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/sitemap.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/code.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/eltern.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/kind.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/klasse.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/rueckseite.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/create.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ablauf.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/sek-klassen/liste.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "banner": {
     "versionen": [
@@ -821,8 +330,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "begriff": {
     "versionen": [
@@ -847,8 +355,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "brand-wordmark": {
     "versionen": [
@@ -881,45 +388,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Glossary",
-        "seite": "resources/js/components/mobile-menu.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Glossary",
-        "seite": "resources/js/components/site-footer.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Glossary",
-        "seite": "resources/js/components/site-header.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/auth-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/sidebar-shell.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "button": {
     "versionen": [
@@ -952,585 +421,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/board-hearing.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/calendar-sources.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/career-measures.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/delete-learner-button.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/demo-tour.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/escola-login.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/mail-routes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/mail-step-up.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/municipality-deliveries.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/onsite-signature.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-decision-mail.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-info-section.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-wishes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/placement-wishes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/role-request-table.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/second-talk-appointment.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/second-talk-request.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/slot-calendar.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/slot-section.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/step-nav.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/test-mode-bar.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/info-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/parent-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/transition-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/bestaetigen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/system.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/verbindungen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/vorlage.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/login.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/passwort-setzen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/recovery-codes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/two-factor-challenge.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/two-factor-setup.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/interesse.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/mail.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/postfach.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/adresse.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/angaben.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/code.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/rueckmeldung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/termin.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/fehler.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/hilfe.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/primarschulverwaltung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/schritte.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/gemeinde.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kinder.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/code.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/eltern.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/klasse.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/rueckseite.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/create.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/importprofil.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/auskunft.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/sek-klassen/liste.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "codeblock": {
     "versionen": [
@@ -1555,8 +446,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "core-mail": {
     "versionen": [
@@ -1581,21 +471,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Glossary",
-        "seite": "resources/js/pages/admin/system.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/verbindungen.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "datei-hochladen": {
     "versionen": [
@@ -1620,8 +496,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "datumsauswahl": {
     "versionen": [
@@ -1646,8 +521,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "diagramme": {
     "versionen": [
@@ -1672,8 +546,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "dialog": {
     "versionen": [
@@ -1706,261 +579,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/board-hearing.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/career-measures.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/delete-learner-button.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/municipality-deliveries.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/onsite-signature.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-decision-mail.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-wishes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/placement-wishes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/slot-section.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/parent-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/angaben.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/termin.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/gemeinde.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kinder.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/eltern.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "drag-drop": {
     "versionen": [
@@ -1985,8 +604,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "dropdown": {
     "versionen": [
@@ -2011,8 +629,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "eduksx-icon": {
     "versionen": [
@@ -2046,27 +663,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Glossary",
-        "seite": "resources/js/components/glossary-icon.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/sidebar-shell.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "eingabegruppe": {
     "versionen": [
@@ -2091,15 +688,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/sitemap.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "einladungen": {
     "versionen": [
@@ -2124,8 +713,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "einmalcode": {
     "versionen": [
@@ -2150,8 +738,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "eintrag": {
     "versionen": [
@@ -2176,8 +763,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "entwicklermodus": {
     "versionen": [
@@ -2202,8 +788,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "erscheinungsbild": {
     "versionen": [
@@ -2228,15 +813,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/header-tools.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "farbschema": {
     "versionen": [
@@ -2261,27 +838,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Glossary",
-        "seite": "resources/js/components/appearance-tabs.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/app.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/header-tools.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "formularfelder": {
     "versionen": [
@@ -2314,447 +871,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/board-hearing.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/calendar-sources.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/career-event-fields.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/career-measures.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/delete-learner-button.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/demo-tour.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/escola-login.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/mail-routes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/municipality-deliveries.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/onsite-signature.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-decision-mail.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-info-section.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/placement-wishes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/round-form.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/second-talk-appointment.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/second-talk-request.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/slot-calendar.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/slot-section.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/step-nav.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/test-mode-bar.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/bestaetigen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/umgebung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/verbindungen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/vorlage.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/statistik.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/login.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/passwort-setzen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/two-factor-challenge.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/two-factor-setup.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/interesse.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/angaben.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/code.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/schritte.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/gemeinde.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kinder.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/code.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/rueckseite.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/create.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ablauf.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/importprofil.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/auskunft.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "fortschritt": {
     "versionen": [
@@ -2779,8 +896,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "fragebogen": {
     "versionen": [
@@ -2805,8 +921,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "freigabeweg": {
     "versionen": [
@@ -2831,8 +946,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "funktionendiagramm": {
     "versionen": [
@@ -2857,8 +971,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "geraetevorschau": {
     "versionen": [
@@ -2883,8 +996,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "geteilte-ansicht": {
     "versionen": [
@@ -2909,8 +1021,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "hinweisbox": {
     "versionen": [
@@ -2944,537 +1055,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/board-hearing.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/calendar-sources.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/career-measures.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/demo-hint.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/escola-login.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/legal-basis.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/mail-routes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/mail-step-up.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/onsite-signature.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-decision-mail.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-info-section.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/parent-wishes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/placement-wishes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/second-talk-appointment.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/second-talk-request.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/slot-calendar.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/teacher-guide.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/auth-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/parent-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/sidebar-shell.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/transition-layout.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/system.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/verbindungen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/vorlage.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/rollenantraege.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/statistik.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/uebersicht.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/recovery-codes.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/auth/two-factor-setup.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/interesse.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/postfach.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/adresse.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/angaben.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/code.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/termin.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/uebersicht.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/lehrpersonen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/primarschulverwaltung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/verwaltung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/gemeinde.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kinder.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/code.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/eltern.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/klasse.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/rueckseite.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/create.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ablauf.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/auskunft.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/loeschvorschlag.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "history-list": {
     "versionen": [
@@ -3508,8 +1089,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "kalender": {
     "versionen": [
@@ -3534,8 +1114,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "karten": {
     "versionen": [
@@ -3560,27 +1139,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/transition-timeline.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/schritte.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "ki-datenschutz": {
     "versionen": [
@@ -3605,8 +1164,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "ki-nachvollziehbarkeit": {
     "versionen": [
@@ -3631,8 +1189,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "ki-unterhaltung": {
     "versionen": [
@@ -3657,8 +1214,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "kleinzahl": {
     "versionen": [
@@ -3683,21 +1239,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/statistik.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/uebersicht.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "knopfgruppe": {
     "versionen": [
@@ -3722,8 +1264,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "kontextmenue": {
     "versionen": [
@@ -3748,8 +1289,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "kurzbezeichnung": {
     "versionen": [
@@ -3774,8 +1314,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "ladezustaende": {
     "versionen": [
@@ -3800,8 +1339,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "listenvergleich": {
     "versionen": [
@@ -3826,8 +1364,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "loeschen": {
     "versionen": [
@@ -3852,8 +1389,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "markdown": {
     "versionen": [
@@ -3878,8 +1414,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "mehrfachauswahl": {
     "versionen": [
@@ -3904,8 +1439,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "meldungen": {
     "versionen": [
@@ -3930,8 +1464,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "menue": {
     "versionen": [
@@ -3956,21 +1489,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/page-trail.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/layouts/sidebar-shell.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "module-switcher": {
     "versionen": [
@@ -4004,8 +1523,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "neue-version": {
     "versionen": [
@@ -4030,8 +1548,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "optionsfelder": {
     "versionen": [
@@ -4056,27 +1573,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/eltern/rueckmeldung.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/auskunft.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "popover": {
     "versionen": [
@@ -4101,8 +1598,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "pruefergebnis": {
     "versionen": [
@@ -4127,8 +1623,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "recht": {
     "versionen": [
@@ -4153,8 +1648,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "rechteuebersicht": {
     "versionen": [
@@ -4179,8 +1673,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "reiter": {
     "versionen": [
@@ -4205,8 +1698,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "rollenvergabe": {
     "versionen": [
@@ -4231,8 +1723,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "rollenzuordnung": {
     "versionen": [
@@ -4257,8 +1748,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "schalter": {
     "versionen": [
@@ -4283,8 +1773,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "schieberegler": {
     "versionen": [
@@ -4309,8 +1798,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "schrittanzeige": {
     "versionen": [
@@ -4335,15 +1823,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/schritte.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "scrollbereich": {
     "versionen": [
@@ -4368,8 +1848,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "seitenpanel": {
     "versionen": [
@@ -4394,8 +1873,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "seitenweise": {
     "versionen": [
@@ -4420,8 +1898,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "sitemap": {
     "versionen": [
@@ -4446,8 +1923,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "soll-ist": {
     "versionen": [
@@ -4472,8 +1948,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "startseite": {
     "versionen": [
@@ -4498,21 +1973,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/index.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "stil": {
     "versionen": [
@@ -4537,8 +1998,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "stundenplan": {
     "versionen": [
@@ -4563,8 +2023,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "suche": {
     "versionen": [
@@ -4589,15 +2048,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/header-tools.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "tabelle": {
     "versionen": [
@@ -4630,315 +2081,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/career-measures.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/legal-basis.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/municipality-deliveries.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/role-request-table.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/slot-section.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/components/teacher-guide.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/benutzer/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/system.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/einstellungen/umgebung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/protokoll.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/mail/vorlagen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/statistik.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/admin/uebersicht.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/demo/postfach.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/primarschulverwaltung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/info/verwaltung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/gemeinde.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/kinder.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/primar/start.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/eltern.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/klasse.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/kind.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/loeschvorschlag.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/show.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/schullaufbahn/uebernahme.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/sek-klassen/liste.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      },
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx",
-        "version": "1.0.0",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "tabellen": {
     "versionen": [
@@ -4963,8 +2106,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "termine": {
     "versionen": [
@@ -4989,8 +2131,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "text": {
     "versionen": [
@@ -5015,15 +2156,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/start.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "tooltip": {
     "versionen": [
@@ -5056,8 +2189,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "ueberpruefung": {
     "versionen": [
@@ -5082,8 +2214,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "umschalter": {
     "versionen": [
@@ -5108,15 +2239,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": [
-      {
-        "modul": "Registry",
-        "seite": "resources/js/pages/sitemap.tsx",
-        "version": "stand-1",
-        "erledigt": false
-      }
-    ]
+    "wuensche": []
   },
   "vorschaukarte": {
     "versionen": [
@@ -5141,8 +2264,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "wartungsseite": {
     "versionen": [
@@ -5167,8 +2289,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "zeitleiste": {
     "versionen": [
@@ -5193,8 +2314,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "zeitstrahl": {
     "versionen": [
@@ -5219,8 +2339,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "zugehoerigkeiten": {
     "versionen": [
@@ -5245,8 +2364,7 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   },
   "zweiter-faktor": {
     "versionen": [
@@ -5271,7 +2389,6 @@
         ]
       }
     ],
-    "wuensche": [],
-    "ueberarbeiten": []
+    "wuensche": []
   }
 }

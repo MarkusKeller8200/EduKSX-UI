@@ -2,7 +2,9 @@
 /**
  * «Verwendet in» (#134, KONZEPT-BAUSTEINE §6.2): sucht in den Modul-Repos alle Dateien, die Bausteine aus
  * `@eduksx/ui` importieren, und schreibt je Baustein die Liste der Seiten nach `site/src/verwendung.json`.
- * Nach einer Freigabe wird daraus die Liste «zu überarbeiten» (gui-tester/lib/prototypen.mjs).
+ * Daraus und aus dem CHANGELOG leitet die App ab, wo eine Übernahme nötig ist (#420, site/src/uebernahmen.ts). Dafür
+ * hält `site/src/modul-stand.json` je Modul die verwendete Paketversion fest und, bei später dazugekommenen Bausteinen,
+ * seit welcher Version das Modul sie verwendet: Ältere Änderungen betreffen es dort nicht.
  *
  * Lucide-Bediensymbole (#195, DS35, KONZEPT-MARKE §6.2): erfasst zusätzlich je Modul, welche Symbole aus
  * `@eduksx/ui/lucide` (Weg «ui») oder noch direkt aus `lucide-react` (Weg «direkt», umzustellen) importiert werden,
@@ -243,6 +245,40 @@ export function verwendungErmitteln(module, namen) {
     return Object.fromEntries(Object.keys(ergebnis).sort().map((id) => [id, ergebnis[id]]));
 }
 
+/** Paketversion von `@eduksx/ui` im Modul: aus dem Lockfile, sonst aus package.json (ohne `^`), sonst null. */
+export function paketversion(ordner) {
+    const lesen = (name) => {
+        const pfad = join(ordner, name);
+        return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : {};
+    };
+    const gesperrt = lesen('package-lock.json').packages?.['node_modules/@eduksx/ui']?.version;
+    const pkg = lesen('package.json');
+    const angabe = gesperrt ?? pkg.dependencies?.['@eduksx/ui'] ?? pkg.devDependencies?.['@eduksx/ui'] ?? '';
+    return /\d+\.\d+\.\d+/.exec(angabe)?.[0] ?? null;
+}
+
+/**
+ * Stand je Modul (#420). `seit` nennt nur Bausteine, die seit dem letzten Lauf dazugekommen sind; fehlt ein Eintrag, gilt
+ * jede Änderung. Verwendet das Modul einen Baustein nicht mehr, entfällt sein Eintrag.
+ * @param versionen { [modul]: string | null }
+ */
+export function modulStand(versionen, verwendung, vorherVerwendung = {}, vorherStand = {}) {
+    const nutzt = (liste, modul) => (liste ?? []).some((v) => v.modul === modul);
+    return Object.fromEntries(
+        Object.keys(versionen)
+            .sort()
+            .map((modul) => {
+                const version = versionen[modul];
+                const seit = {};
+                for (const id of Object.keys(verwendung).filter((k) => nutzt(verwendung[k], modul)).sort()) {
+                    const wert = nutzt(vorherVerwendung[id], modul) ? vorherStand[modul]?.seit?.[id] : version;
+                    if (wert) seit[id] = wert;
+                }
+                return [modul, { version, seit }];
+            }),
+    );
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const args = process.argv.slice(2);
     const module = args.length
@@ -258,6 +294,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     const namen = exporteLesen(readFileSync(join(REPO, 'src', 'index.ts'), 'utf8'));
     const ergebnis = verwendungErmitteln(module, namen);
+    const vorher = (name) => {
+        const pfad = join(REPO, 'site', 'src', name);
+        return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : {};
+    };
+    const staende = modulStand(Object.fromEntries(module.map((m) => [m.modul, paketversion(m.ordner)])), ergebnis, vorher('verwendung.json'), vorher('modul-stand.json'));
+    writeFileSync(join(REPO, 'site', 'src', 'modul-stand.json'), `${JSON.stringify(staende, null, 2)}\n`);
+    for (const [modul, s] of Object.entries(staende)) console.log(`${modul}: @eduksx/ui ${s.version ?? 'nicht gefunden'} → site/src/modul-stand.json`);
     writeFileSync(join(REPO, 'site', 'src', 'verwendung.json'), `${JSON.stringify(ergebnis, null, 2)}\n`);
     const anzahl = Object.values(ergebnis).reduce((n, l) => n + l.length, 0);
     console.log(`Verwendet in: ${anzahl} Seiten in ${module.length} Modulen, ${Object.keys(ergebnis).length} Bausteine → site/src/verwendung.json`);

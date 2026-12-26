@@ -2,8 +2,9 @@
  * GUI-Prototypen (#132, KONZEPT-BAUSTEINE §6, DS13/DS25): Versionen, Status, Wünsche und Überarbeitung je Baustein.
  *
  * Ablauf je Version: Entwicklung → Prüfung → Freigegeben (Prüfung kann mit Bemerkung zurück an Entwicklung).
- * Höchstens eine offene Version; bei einer Freigabe wird die vorher freigegebene «abgelöst» und alle Seiten aus
- * «Verwendet in» werden als «zu überarbeiten» vorgemerkt (ersetzt die Liste der vorherigen Freigabe).
+ * Höchstens eine offene Version; bei einer Freigabe wird die vorher freigegebene «abgelöst». Zu überarbeiten ist ein
+ * Modul nur bei «Übernahme nötig» (#420): Die Punkte leitet die App aus dem CHANGELOG ab (site/src/uebernahmen.ts),
+ * gespeichert wird nur, was abgehakt ist (`uebernahmen`).
  *
  * Gespeichert wird je Baustein ein Datensatz (gleiche Form wie site/src/stand.json) in einer SQLite-Datei. Ein leerer
  * Speicher übernimmt beim ersten Start die Ausgangslage aus stand.json.
@@ -57,12 +58,11 @@ export function ausgangslage() {
     return {
         versionen: [{ version: 'stand-1', status: 'entwicklung', aenderungen: 'Ausgangslage: bestehender Baustein.', issues: [], verlauf: [] }],
         wuensche: [],
-        ueberarbeiten: [],
     };
 }
 
 function vollstaendig(r) {
-    return { versionen: [], wuensche: [], ueberarbeiten: [], ...structuredClone(r) };
+    return { versionen: [], wuensche: [], ...structuredClone(r) };
 }
 
 export const offeneVersion = (r) => r.versionen.find((v) => v.status === 'entwicklung' || v.status === 'pruefung');
@@ -89,7 +89,7 @@ export function versionAnlegen(record, { art, aenderungen, wuensche = [], issues
 }
 
 /** Status der offenen Version: pruefen (→ Prüfung), zurueck (→ Entwicklung, Bemerkung Pflicht), freigeben. */
-export function statusWechseln(record, { aktion, bemerkung, person, datum = heute(), verwendung = [] }) {
+export function statusWechseln(record, { aktion, bemerkung, person, datum = heute() }) {
     const r = vollstaendig(record);
     const schritt = AKTIONEN[aktion];
     if (!schritt) throw new Hinweis('Unbekannter Schritt.');
@@ -100,7 +100,6 @@ export function statusWechseln(record, { aktion, bemerkung, person, datum = heut
     const b = text(bemerkung, 'Bemerkung', { pflicht: aktion === 'zurueck' });
     if (aktion === 'freigeben') {
         for (const alt of r.versionen) if (alt.status === 'freigegeben') alt.status = 'abgeloest';
-        r.ueberarbeiten = verwendung.map((u) => ({ modul: String(u.modul), seite: String(u.seite), version: v.version, erledigt: false }));
     }
     v.status = schritt[1];
     v.verlauf.push({ datum, person, status: schritt[1], bemerkung: b });
@@ -111,7 +110,7 @@ export function statusWechseln(record, { aktion, bemerkung, person, datum = heut
  * Sammelfreigabe (#351): gibt den offenen Stand mehrerer Bausteine frei. Wer noch in «Entwicklung» ist, geht zuerst zur
  * Prüfung; beide Schritte stehen im Verlauf. Ein Baustein, der nicht freigegeben werden kann, hält die anderen nicht auf.
  */
-export function mehrereFreigeben(ablage, { bausteine, bemerkung, person, datum = heute(), verwendung = {} }) {
+export function mehrereFreigeben(ablage, { bausteine, bemerkung, person, datum = heute() }) {
     if (!Array.isArray(bausteine) || bausteine.length === 0) throw new Hinweis('Kein Baustein gewählt.');
     if (bausteine.length > MAX_DATENSAETZE) throw new Hinweis('Zu viele Bausteine.');
     const keys = [...new Set(bausteine.map(schluesselPruefen))];
@@ -122,7 +121,7 @@ export function mehrereFreigeben(ablage, { bausteine, bemerkung, person, datum =
         try {
             let r = ablage.holen(key);
             if (offeneVersion(r)?.status === 'entwicklung') r = statusWechseln(r, { aktion: 'pruefen', bemerkung: b, person, datum });
-            r = statusWechseln(r, { aktion: 'freigeben', bemerkung: b, person, datum, verwendung: verwendung[key] ?? [] });
+            r = statusWechseln(r, { aktion: 'freigeben', bemerkung: b, person, datum });
             stand[key] = ablage.speichern(key, r);
         } catch (e) {
             if (!(e instanceof Hinweis)) throw e;
@@ -138,15 +137,34 @@ export function wunschErfassen(record, { text: wunsch, person, datum = heute(), 
     return r;
 }
 
-export function ueberarbeitungAbhaken(record, { modul, seite, erledigt = true, person, datum = heute() }) {
-    const r = vollstaendig(record);
-    const u = r.ueberarbeiten.find((x) => x.modul === modul && x.seite === seite);
-    if (!u) throw new Hinweis('Diese Seite ist nicht zur Überarbeitung vorgemerkt.');
-    Object.assign(u, erledigt ? { erledigt: true, erledigtAm: datum, erledigtVon: person } : { erledigt: false, erledigtAm: undefined, erledigtVon: undefined });
-    return r;
+/** Schlüssel einer Änderung mit «Übernahme nötig»: Paketversion und Baustein (site/src/uebernahmen.ts). */
+const AENDERUNG = /^\d+\.\d+\.\d+\/[a-z0-9][a-z0-9-]{0,63}$/;
+const MAX_PUNKTE = 200;
+
+/**
+ * Übernahmen abhaken oder wieder öffnen (#420), einzeln oder gesammelt: `punkte` = [{ key, modul, aenderung }].
+ * Zuerst wird alles geprüft, dann gespeichert; ein ungültiger Punkt ändert nichts. Schon Abgehaktes behält Datum und Person.
+ * @returns { [key]: Datensatz } – nur die betroffenen Bausteine
+ */
+export function uebernahmenAbhaken(ablage, { punkte, erledigt = true, person, datum = heute(), module = [] }) {
+    if (!Array.isArray(punkte) || punkte.length === 0) throw new Hinweis('Keine Änderung gewählt.');
+    if (punkte.length > MAX_PUNKTE) throw new Hinweis('Zu viele Änderungen auf einmal.');
+    const stand = {};
+    for (const p of punkte) {
+        const key = schluesselPruefen(p?.key);
+        if (!module.includes(p.modul)) throw new Hinweis('Unbekanntes Modul.');
+        if (typeof p.aenderung !== 'string' || !AENDERUNG.test(p.aenderung)) throw new Hinweis('Ungültige Änderung.');
+        const r = (stand[key] ??= vollstaendig(ablage.holen(key)));
+        const liste = r.uebernahmen ?? [];
+        const gleich = (u) => u.modul === p.modul && u.aenderung === p.aenderung;
+        if (!erledigt) r.uebernahmen = liste.filter((u) => !gleich(u));
+        else if (!liste.some(gleich)) r.uebernahmen = [...liste, { modul: p.modul, aenderung: p.aenderung, erledigtAm: datum, erledigtVon: person }];
+    }
+    for (const [key, r] of Object.entries(stand)) ablage.speichern(key, r);
+    return stand;
 }
 
-/** «Verwendet in» je Baustein (site/src/verwendung.json, #134); fehlt die Datei, ist die Liste leer. */
+/** JSON-Datei aus dem Repo, z. B. «Verwendet in» je Baustein (site/src/verwendung.json, #134); fehlt sie, ist das Ergebnis leer. */
 export function verwendungLaden(datei) {
     if (!datei || !existsSync(datei)) return {};
     try {
@@ -188,6 +206,8 @@ export async function ablageOeffnen(datei, startDatei) {
         const neu = db.prepare('INSERT INTO stand (key, daten, geaendert) VALUES (?, ?, ?)');
         for (const [key, r] of Object.entries(start)) if (SCHLUESSEL.test(key)) neu.run(key, JSON.stringify(r), new Date().toISOString());
     }
+    // Bis #420 merkte jede Freigabe alle Moduldateien vor; diese Liste entfällt (nachlesbar in der Git-Historie von stand.json).
+    db.exec("UPDATE stand SET daten = json_remove(daten, '$.ueberarbeiten') WHERE json_type(daten, '$.ueberarbeiten') IS NOT NULL");
     const lesen = db.prepare('SELECT daten FROM stand WHERE key = ?');
     const schreiben = db.prepare('INSERT INTO stand (key, daten, geaendert) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET daten = excluded.daten, geaendert = excluded.geaendert');
     return {
