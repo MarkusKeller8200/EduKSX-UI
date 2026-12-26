@@ -1,10 +1,32 @@
 {
   "Glossary": {
     "version": "0.16.0",
-    "seit": {}
+    "seit": {
+      "app-footer": "0.16.0",
+      "app-header": "0.16.0",
+      "banner": "0.16.0",
+      "button": "0.16.0",
+      "dialog": "0.16.0",
+      "erscheinungsbild": "0.16.0",
+      "formularfelder": "0.16.0",
+      "hinweisbox": "0.16.0",
+      "karten": "0.16.0",
+      "menue": "0.16.0",
+      "popover": "0.16.0",
+      "sitemap": "0.16.0",
+      "suche": "0.16.0",
+      "tabellen": "0.16.0",
+      "tooltip": "0.16.0",
+      "umschalter": "0.16.0"
+    }
   },
   "Registry": {
-    "version": null,
-    "seit": {}
+    "version": "0.16.0",
+    "seit": {
+      "druck": "0.16.0",
+      "meldungen": "0.16.0",
+      "muster-formular": "0.16.0",
+      "neue-version": "0.16.0"
+    }
   }
 }

@@ -32,7 +32,11 @@
     ],
     "BookOpenText": [
       {
-        "seite": "resources/js/components/mobile-menu.tsx",
+        "seite": "resources/js/components/site-search.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/lib/website-nav.ts",
         "weg": "ui"
       }
     ],
@@ -44,10 +48,6 @@
     ],
     "Check": [
       {
-        "seite": "resources/js/components/ui/checkbox.tsx",
-        "weg": "ui"
-      },
-      {
         "seite": "resources/js/components/ui/dropdown-menu.tsx",
         "weg": "ui"
       }
@@ -55,10 +55,6 @@
     "ChevronDown": [
       {
         "seite": "resources/js/components/export-menu.tsx",
-        "weg": "ui"
-      },
-      {
-        "seite": "resources/js/components/ui/native-select.tsx",
         "weg": "ui"
       },
       {
@@ -73,12 +69,6 @@
       },
       {
         "seite": "resources/js/components/ui/dropdown-menu.tsx",
-        "weg": "ui"
-      }
-    ],
-    "ChevronUp": [
-      {
-        "seite": "resources/js/components/site-footer.tsx",
         "weg": "ui"
       }
     ],
@@ -106,11 +96,11 @@
     ],
     "CodeXml": [
       {
-        "seite": "resources/js/components/mobile-menu.tsx",
+        "seite": "resources/js/lib/admin-nav.ts",
         "weg": "ui"
       },
       {
-        "seite": "resources/js/lib/admin-nav.ts",
+        "seite": "resources/js/lib/website-nav.ts",
         "weg": "ui"
       }
     ],
@@ -196,6 +186,10 @@
       {
         "seite": "resources/js/components/export-menu.tsx",
         "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/site-search.tsx",
+        "weg": "ui"
       }
     ],
     "FileUp": [
@@ -252,7 +246,7 @@
     ],
     "LifeBuoy": [
       {
-        "seite": "resources/js/components/mobile-menu.tsx",
+        "seite": "resources/js/lib/website-nav.ts",
         "weg": "ui"
       }
     ],
@@ -306,12 +300,6 @@
         "weg": "ui"
       }
     ],
-    "Menu": [
-      {
-        "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "ui"
-      }
-    ],
     "MessageSquarePlus": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
@@ -327,6 +315,12 @@
     "Minus": [
       {
         "seite": "resources/js/components/er-diagram.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Palette": [
+      {
+        "seite": "resources/js/components/erscheinungsbild.tsx",
         "weg": "ui"
       }
     ],
@@ -372,7 +366,7 @@
     ],
     "RotateCcwClock": [
       {
-        "seite": "resources/js/components/mobile-menu.tsx",
+        "seite": "resources/js/lib/website-nav.ts",
         "weg": "ui"
       }
     ],
@@ -384,13 +378,21 @@
     ],
     "ScanText": [
       {
-        "seite": "resources/js/components/mobile-menu.tsx",
+        "seite": "resources/js/lib/website-nav.ts",
         "weg": "ui"
       }
     ],
     "Search": [
       {
         "seite": "resources/js/components/manual-panel.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/site-search.tsx",
         "weg": "ui"
       }
     ],
@@ -458,6 +460,12 @@
         "weg": "ui"
       }
     ],
+    "SquareDashed": [
+      {
+        "seite": "resources/js/components/mobile-menu.tsx",
+        "weg": "ui"
+      }
+    ],
     "Table2": [
       {
         "seite": "resources/js/pages/home.tsx",
@@ -506,20 +514,18 @@
         "weg": "ui"
       },
       {
-        "seite": "resources/js/components/mobile-menu.tsx",
-        "weg": "ui"
-      },
-      {
-        "seite": "resources/js/components/ui/dialog.tsx",
-        "weg": "ui"
-      },
-      {
         "seite": "resources/js/pages/term.tsx",
         "weg": "ui"
       }
     ]
   },
   "Registry": {
+    "Archive": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
     "ArrowRightLeft": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
@@ -527,6 +533,12 @@
       }
     ],
     "Building2": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "CalendarDays": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
         "weg": "ui"
@@ -563,6 +575,18 @@
       }
     ],
     "FileCheck": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "FileDown": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "FileSignature": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
         "weg": "ui"
