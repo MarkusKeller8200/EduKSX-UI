@@ -68,6 +68,7 @@ export const DATEI_ZU_BAUSTEIN = {
     sortable: 'drag-drop',
     questionnaire: 'fragebogen',
     'data-table': 'tabellen',
+    'data-table-parts': 'tabellen',
     typography: 'text',
     item: 'eintrag',
     card: 'karten',

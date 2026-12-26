@@ -13,6 +13,8 @@ export function shiftIntoView(left: number, right: number, min: number, max: num
 /** Sichtbarer Bereich: Fenster, eingeschränkt durch Vorfahren, die abschneiden oder scrollen (z. B. Seitenleiste). */
 export function sichtbarerBereich(el: HTMLElement) {
     const b = { left: 0, right: document.documentElement.clientWidth, top: 0, bottom: window.innerHeight };
+    // Ein Fenster in der obersten Ebene (`data-top-layer`) schneidet kein Vorfahre ab
+    if (el.closest('[data-top-layer]')) return b;
     for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
         const s = getComputedStyle(p);
         if (!/(auto|scroll|hidden|clip)/.test(`${s.overflowX} ${s.overflowY}`)) continue;

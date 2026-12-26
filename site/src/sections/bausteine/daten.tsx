@@ -6,12 +6,12 @@ import { Button, IconButton } from '../../../../src/components/button';
 import { Card, CardContent, CardFooter, CardHeader, EmptyState, Metric, PageHeader } from '../../../../src/components/card';
 import { BarChart, DonutChart, LineChart } from '../../../../src/components/charts';
 import { CodeBlock } from '../../../../src/components/code-block';
-import { DataTable, type DataColumn, type DataRow, type DataTableLayout, type SortRule } from '../../../../src/components/data-table';
+import { DataTable, type DataColumn, type DataRow, type DataTableLayout, type DataView, type SortRule } from '../../../../src/components/data-table';
 import { Item, ItemList } from '../../../../src/components/item';
 import { MeterBar, Progress } from '../../../../src/components/progress';
 import { ScrollArea } from '../../../../src/components/scroll-area';
 import { Switch } from '../../../../src/components/switch';
-import { EllipsisSymbol, FileSymbol, SearchSymbol } from '../../../../src/components/symbols';
+import { EllipsisSymbol, FileSymbol, SearchSymbol, SendSymbol } from '../../../../src/components/symbols';
 import { GlossaryProvider, Term, TermText, useTermHighlight, type TermEntry } from '../../../../src/components/term';
 import { Timeline } from '../../../../src/components/timeline';
 import { Blockquote, Heading, InlineCode, KbdGroup, Lead, Separator, Text } from '../../../../src/components/typography';
@@ -132,6 +132,57 @@ function Benutzerliste() {
     );
 }
 
+type Ausleihe = DataRow & { geraet: string; person: string; art: string; zubehoer: string[]; von: string | null; bis: string | null; kaution: number | null };
+
+const ZUBEHOER = ['Ladegerät', 'Hülle', 'Maus', 'Stift'];
+const AUSLEIHEN: Ausleihe[] = (
+    [
+        ['Laptop 02', 'Anna Muster', 'Laptop', ['Ladegerät', 'Hülle'], '2027-03-01', '2027-03-19', 50],
+        ['Laptop 05', 'Ben Beispiel', 'Laptop', ['Ladegerät'], '2027-03-08', '2027-03-26', 50],
+        ['Tablet 11', 'Chiara Rossi', 'Tablet', ['Stift', 'Hülle'], '2027-03-10', null, null],
+        ['Beamer 01', 'Dario Keller', 'Beamer', [], '2027-03-12', '2027-03-12', 0],
+        ['Tablet 07', 'Elif Yilmaz', 'Tablet', ['Stift'], '2027-02-22', '2027-04-02', 20],
+        ['Drucker 03', 'Fabienne Müller', 'Drucker', [], '2027-01-11', null, null],
+    ] as const
+).map(([geraet, person, art, zubehoer, von, bis, kaution], i) => ({ id: `a${i}`, geraet, person, art, zubehoer: [...zubehoer], von, bis, kaution }));
+
+const AUSLEIHE_SPALTEN: DataColumn<Ausleihe>[] = [
+    { key: 'geraet', label: 'Gerät' },
+    { key: 'person', label: 'Person' },
+    { key: 'art', label: 'Art', type: 'select', options: ARTEN },
+    { key: 'zubehoer', label: 'Zubehör', type: 'multi', options: ZUBEHOER, colors: { Ladegerät: 'amber', Hülle: 'sky', Maus: 'violet', Stift: 'emerald' } },
+    { key: 'von', label: 'Von', type: 'date' },
+    { key: 'bis', label: 'Rückgabe', type: 'date' },
+    { key: 'kaution', label: 'Kaution CHF', type: 'number' },
+];
+
+function WieExcel() {
+    const [rows, setRows] = useState(AUSLEIHEN);
+    const [views, setViews] = useState<DataView[]>([{ id: 'offen', label: 'Ohne Rückgabe', conditions: [{ key: 'bis', op: 'empty' }] }]);
+    const [gemahnt, setGemahnt] = useState('');
+    return (
+        <div className="grid gap-2">
+            <DataTable
+                caption="Ausleihen (erfundene Beispieldaten)"
+                columns={AUSLEIHE_SPALTEN}
+                rows={rows}
+                onRowsChange={setRows}
+                createRow={() => ({ id: `n${Date.now()}`, geraet: '', person: '', art: '', zubehoer: [], von: null, bis: null, kaution: null })}
+                filterBuilder
+                reorderable
+                resizable
+                views={views}
+                onViewsChange={setViews}
+                rowMenu={(r) => [{ id: 'mahnen', label: 'Erinnerung senden', icon: <SendSymbol />, onSelect: () => setGemahnt(`Beispiel: Erinnerung an ${r.person || 'niemanden'}, nichts gesendet`) }]}
+                exportName="ausleihen"
+            />
+            <p role="status" className="min-h-5 text-sm text-muted-foreground">
+                {gemahnt}
+            </p>
+        </div>
+    );
+}
+
 const DARSTELLUNGEN = [
     { value: 'table', label: 'Tabelle' },
     { value: 'list', label: 'Liste' },
@@ -178,6 +229,9 @@ export function TabellenSeite() {
                         ]}
                     />
                 </Example>
+                <Example label="Bearbeiten wie in Excel">
+                    <WieExcel />
+                </Example>
                 <Example label="Gruppen, Spaltenbreiten und stehende Spalten">
                     <DataTable
                         caption="Geräte (erfundene Beispieldaten)"
@@ -212,6 +266,14 @@ const spalten: DataColumn<Person>[] = [
 ];
 <DataTable caption="Personen" columns={spalten} rows={rows} onRowsChange={setRows} selectable views={ansichten} />
 
+// Wie in Excel: Bereiche kopieren und einfügen geht immer; dazu nach Bedarf neue Zeilen, Filter, Spalten verschieben, eigene Ansichten
+const ausleihen: DataColumn<Ausleihe>[] = [
+  { key: 'zubehoer', label: 'Zubehör', type: 'multi', options: ZUBEHOER },  // Wert: string[]
+  { key: 'bis', label: 'Rückgabe', type: 'date' },                          // Wert: 'JJJJ-MM-TT' oder null
+];
+<DataTable caption="Ausleihen" columns={ausleihen} rows={rows} onRowsChange={setRows} createRow={leereZeile}
+  filterBuilder reorderable views={ansichten} onViewsChange={ansichtenSpeichern} rowMenu={(r) => [{ id: 'mahnen', label: 'Erinnerung senden', onSelect: () => mahnen(r) }]} />
+
 const geraete: DataColumn<Geraet>[] = [
   { key: 'nr', label: 'Gerät', pin: 'left', cell: (g) => <Link href={g.url}>{g.nr}</Link> },
   { key: 'alter', label: 'Alter', type: 'number', sortValue: (g) => alter(g), cell: (g) => alterText(g) },
@@ -229,6 +291,10 @@ const geraete: DataColumn<Geraet>[] = [
                 'Suche und Filter je Spalte (Zahl auch «>50»), Anzahl Zeilen wird angesagt',
                 'Klick sortiert auf/ab/aus, Umschalt+Klick fügt Stufen hinzu (Nummer neben dem Pfeil)',
                 'Zelle mit Pfeiltasten wählen, lostippen oder Enter bearbeitet, Enter/Tab speichert, Esc bricht ab, Ctrl+Z',
+                'Ausleihen: Bereich mit Maus oder Umschalt+Pfeil wählen, Ctrl+C, in Excel einfügen und zurück; ein Wert füllt den ganzen Bereich',
+                'Ausleihen: Ctrl+Z und Ctrl+Y, Entf leert den Bereich, Ctrl+D füllt nach unten; «Nächste Woche» als Datum einfügen wird gemeldet',
+                'Ausleihen: Rechtsklick auf Zelle und Spaltenkopf, Spalte ziehen, fixieren, eigene Ansicht speichern und löschen',
+                'Ausleihen: Filter «Rückgabe ist leer» ODER «Kaution liegt zwischen 10 und 30» zeigt drei Zeilen',
                 'Spalten ein-/ausblenden, Ansicht wählen, Export als CSV öffnet in Excel richtig',
                 'Spalte mit Maus und Pfeiltasten breiter ziehen, neu laden: Breite und Sortierung bleiben; Doppelklick passt an den Inhalt an',
                 'Schmales Fenster, seitlich scrollen: erste und letzte Spalte bleiben sichtbar (Handy: nur die erste)',

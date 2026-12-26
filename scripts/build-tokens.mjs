@@ -190,7 +190,7 @@ const printCss =
     '    [data-slot="dock"], [role="switch"], [role="toolbar"], [data-slot="data-table"] input, [data-slot="data-table"] select,\n' +
     '    button:not([data-accordion-trigger]):not(th button), dialog:not([open]) {\n        display: none !important;\n    }\n' +
     '    [data-print="only"] {\n        display: block !important;\n    }\n' +
-    '    [data-slot="scroll-area"], [data-slot="table-container"], [data-slot="data-table"] > div {\n        max-height: none !important;\n        overflow: visible !important;\n    }\n' +
+    '    [data-slot="scroll-area"], [data-slot="table-container"], [data-slot="data-table"] > div, [data-slot="data-table"] [role="region"] {\n        max-height: none !important;\n        overflow: visible !important;\n    }\n' +
     '    thead {\n        display: table-header-group;\n    }\n' +
     '    tr, img, figure, [data-slot="card"], [data-slot="metric"], [data-slot="item"], [data-slot="chart"], [data-slot="code-block"] {\n        break-inside: avoid;\n    }\n' +
     '    h1, h2, h3, h4 {\n        break-after: avoid;\n    }\n' +

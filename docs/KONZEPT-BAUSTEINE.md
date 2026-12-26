@@ -110,7 +110,7 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
   Auswahl genau («Alle» = kein Filter).
 - **Sortieren:** Klick im Kopf auf → ab → aus; Umschalt+Klick fügt eine Stufe hinzu (höchstens drei, Nummer neben
   dem Pfeil); `aria-sort` am Kopf. Zahlen numerisch, Text nach de-CH.
-- **Bearbeiten wie in Excel** (mit `onRowsChange`): Tabelle als `grid`, eine Zelle im Tab-Ablauf (roving tabindex).
+- **Bearbeiten** (mit `onRowsChange`): Tabelle als `grid`, eine Zelle im Tab-Ablauf (roving tabindex).
   Pfeile, Pos1/Ende (mit Ctrl ganz oben/unten) wählen; Enter, F2, Doppelklick oder direkt lostippen bearbeitet;
   Enter speichert und geht nach unten (Umschalt nach oben), Tab nach rechts, Esc bricht ab; Entf leert; Ctrl/⌘ Z
   macht die letzten 50 Änderungen rückgängig. Spalten mit `editable: false` sind gesperrt.
@@ -142,11 +142,24 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
 - **Stehende Spalten** (`pin: 'left' | 'right'`): Schlüsselspalte links, Aktionen rechts; auf dem Handy nur links.
 - **Freier Inhalt** (`cell`), eigener Wert zum Sortieren (`sortValue`), Knopfspalte (`action`: ohne Sortieren, Filter,
   Suche und Export). **Viele Zeilen:** die ersten 80 sofort, der Rest in Schritten.
-- **Aus dem INTRANET noch offen** (nach Bedarf, je eigene Version): Kopieren/Einfügen von Bereichen (auch aus Excel),
-  Bereiche mit Umschalt wählen, Ctrl+Y, Gruppieren nach Mehrfachwerten, Spalten verschieben (Einrastpunkt),
-  Kontextmenü (Rechtsklick, Menütaste, Umschalt+F10) für Zelle,
-  Zeile, Tabelle und Kopf mit eigenen Zeilen-Einträgen, «Neue Zeile», eigene Exporte, Editoren für Mehrfachauswahl
-  (Häkchen-Liste) und Datum (Kalender, Leeren, Heute), Sortieren-Dialog mit drei Stufen.
+- **Bereiche wie in Excel** (#382, in jeder bearbeitbaren Tabelle): Ziehen, Umschalt+Klick, Umschalt+Pfeile oder Ctrl/⌘ A
+  wählen; Ctrl/⌘ C und V kopieren und einfügen, auch von und nach Excel. Ein Wert füllt den ganzen Bereich, ein Block
+  wiederholt sich, wenn er mehrfach hineinpasst. Ctrl/⌘ D füllt nach unten, Entf leert, Ctrl/⌘ Y wiederholt. Was
+  nicht in die Spalte passt (kein Datum, unbekannte Auswahl), bleibt weg und wird gezählt gemeldet (`role="status"`).
+- **Datum und Mehrfachauswahl** (`type: 'date' | 'multi'`, #382): Datum eintippen oder mit Alt+Pfeil runter im Kalender wählen,
+  Mehrfachauswahl als Liste mit Häkchen. Werte: `JJJJ-MM-TT` oder `null` und `string[]`.
+- **Neue Zeile** (`createRow`): Knopf und Kontextmenü; sie hebt Suche und Filter auf, damit die leere Zeile sichtbar ist.
+  Einfügen über das Ende hinaus hängt Zeilen an.
+- **Filter mit Bedingungen** (`filterBuilder`): je Bedingung Spalte, Vergleich und Wert, verknüpft mit UND oder ODER. Leer,
+  zwischen, heute, diese Woche (ab Montag), dieser und letzter Monat, dieses Jahr. Unvollständige Bedingungen zählen nicht.
+- **Spalten verschieben und fixieren** (`reorderable`): Kopf ziehen, Alt+Pfeil links/rechts, Kontextmenü oder Knöpfe unter
+  «Spalten». Reihenfolge und Fixierung werden mit `storageKey` gemerkt.
+- **Eigene Ansichten** (`onViewsChange`): Name vergeben, wählen, löschen (mit Rückfrage). Das Modul speichert sie auf dem
+  Server bei der Person, nicht im Browser: Filter können Personendaten enthalten.
+- **Kontextmenü** (2.23): Rechtsklick, langes Drücken, Umschalt+F10 oder Menütaste auf Zelle und Spaltenkopf; eigene Einträge
+  mit `rowMenu`. Dieselben Aktionen stehen immer auch sichtbar zur Verfügung (Knöpfe, «Spalten», `MoreMenu` in der Zeile).
+- **Aus dem INTRANET noch offen** (nach Bedarf): Gruppieren nach Mehrfachwerten (#359), eigene Exporte, Sortieren-Dialog mit
+  drei Stufen (Umschalt+Klick kann dasselbe).
 
 ### 2.5 Dialog (4.1) – `Dialog`
 

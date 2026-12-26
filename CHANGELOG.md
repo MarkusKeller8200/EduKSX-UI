@@ -38,6 +38,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Anhang (#381):** `Attachment` zeigt mit `onRetry` bei einem Fehler «Nochmals versuchen». `EDX-UI:datei-hochladen`
 - **Seitenkopf (#381):** `PageHeader` mit `inline` stellt die Knöpfe auf die Titelzeile. `EDX-UI:karten`
 - **Knopfgruppe (#381):** `ButtonGroup` mit `orientation="vertical"`. `EDX-UI:knopfgruppe`
+- **Tabelle wie in Excel (#382, KONZEPT-BAUSTEINE §2.4a):** In jeder bearbeitbaren `DataTable` lassen sich Bereiche wählen,
+  kopieren, einfügen, ausfüllen und leeren, auch von und nach Excel; Ctrl+Y wiederholt. Neue Spaltentypen `date` und
+  `multi`. Nach Bedarf: `createRow`, `filterBuilder`, `reorderable`, `onViewsChange`, `rowMenu`. `EDX-UI:tabellen`
 
 ### Geändert
 
