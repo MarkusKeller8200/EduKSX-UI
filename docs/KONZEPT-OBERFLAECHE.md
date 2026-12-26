@@ -145,7 +145,7 @@ Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, w
 | Ohne Anmeldung nachschlagen | Öffentliche Startseite mit Suche (§3.18) | `PublicHero`, `SearchField`, `AlphabetBar`, `Item`, `EmptyState` | Startbild kurz, Suche danach |
 | Daten hinein und hinaus | Import/Export (§3.15) | `Wizard`, `FileDrop`, `ColumnMapping`, `Table`, `AlertDialog` | Zuordnung als Liste, Vorschau scrollt |
 
-**Ansicht wechseln (Auftrag vom 26.12.2026, UI-Review A15, #396):** Beim Wechsel zwischen Ansichten derselben Daten (Liste,
+**Ansicht wechseln (Auftrag vom 26.12.2026, UI-Review A14, #396):** Beim Wechsel zwischen Ansichten derselben Daten (Liste,
 Karten, Kalender, Zeitstrahl, Dichte) bleiben **Auswahl, Suche, Filter, Sortierung und nicht gespeicherte Eingaben** erhalten.
 Lässt sich etwas in der neuen Ansicht nicht zeigen, sagt ein Hinweis, was fehlt. Status: Im Test.
 
