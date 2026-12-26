@@ -93,6 +93,8 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     antraege: 'Anträge mit zweiter Person',
     ueberpruefung: 'Überprüfung der Zuweisungen',
     einladungen: 'Einladungen',
+    einmalcode: 'Einmalcode (OneTimeCodeInput)',
     listenvergleich: 'Mit Liste vergleichen',
     rollenzuordnung: 'Rollen und Zuordnung',
+    'zweiter-faktor': 'Zweiten Faktor einrichten (TwoFactorSetup)',
 };

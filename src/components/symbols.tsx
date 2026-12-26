@@ -618,3 +618,11 @@ export const PinSymbol = make(
 export const ListFilterSymbol = make(<path d="M2 5h20M6 12h12M9 19h6" />);
 
 export const BookmarkPlusSymbol = make(<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16zM12 7v6M15 10H9" />);
+
+/** Lucide `KeyRound` – Passkey, Schlüssel */
+export const KeySymbol = make(
+    <>
+        <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+        <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+    </>,
+);

@@ -223,7 +223,7 @@ export type { FormError, ErrorSummaryProps, FormActionsProps } from './component
 export { ColumnMapping, guessMapping, missingTargets, parseCsv } from './components/column-mapping';
 export type { ImportTarget, ColumnMap, ColumnMappingProps } from './components/column-mapping';
 export { AuthLayout, LoginForm } from './components/auth';
-export type { AuthLayoutProps, LoginFormProps, LoginValues } from './components/auth';
+export type { AuthLayoutProps, LoginFormProps, LoginProvider, LoginValues } from './components/auth';
 // Planner (#150–#153, KONZEPT-BAUSTEINE 2.53–2.56)
 export {
     MONTHS_DE, WEEKDAYS_DE, WEEKDAYS_SHORT_DE, todayIso, isoDate, dateParts, addDays, addMonths, weekday, startOfWeek, daysBetween, isoWeek, isWeekend, eachDay, monthWeeks,

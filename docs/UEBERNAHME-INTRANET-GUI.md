@@ -535,7 +535,7 @@ Bausteine aus shadcn/ui, die bewusst noch nicht umgesetzt werden.
 | Seitenverhältnis (Aspect Ratio)       | Bilder und Videos in festem Format.                              | niedrige Priorität              |
 | Karussell (Carousel)                  | Bilder zum Durchblättern, z. B. Pinnwand oder Startseite.        | niedrige Priorität              |
 | Menüleiste (Menubar)                  | Menüleiste wie in Programmen.                                    | niedrige Priorität              |
-| Einmal-Code (Input OTP)               | Eingabe von Codes in Feldern pro Ziffer.                         | niedrige Priorität (SSO)        |
+| Einmal-Code (Input OTP)               | Eingabe von Codes in Feldern pro Ziffer.                         | gebaut (#374), `OneTimeCodeInput` |
 | Schreibrichtung (Direction)           | Schrift von rechts nach links.                                   | nicht nötig (Deutsch, Englisch) |
 | Chat-Blase (Bubble)                   | Nachricht in einer Unterhaltung mit Reaktionen.                  | Chat / KI – später              |
 | Nachricht (Message)                   | Nachricht mit Avatar, Kopf und Fuss.                             | Chat / KI – später              |

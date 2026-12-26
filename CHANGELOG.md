@@ -42,6 +42,16 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   kopieren, einfügen, ausfüllen und leeren, auch von und nach Excel; Ctrl+Y wiederholt. Neue Spaltentypen `date` und
   `multi`. Nach Bedarf: `createRow`, `filterBuilder`, `reorderable`, `onViewsChange`, `rowMenu`. `EDX-UI:tabellen`
 
+- **Anmeldung für alle Module (#374, KONZEPT-BAUSTEINE §2.47):** `LoginForm` kennt neu Passkey (`onPasskey`), eingeschaltete
+  Anbieter (`providers`: Ident, Microsoft, Google, Edulog, weitere), `identifier` (Benutzername, E-Mail oder beides),
+  «Passwort vergessen?» und «Konto erstellen». Ident, Microsoft und Google mit Logo; für Google muss die CSP des
+  Moduls `img-src data:` erlauben. Ohne diese Angaben bleibt alles wie bisher. Der zweite Schritt
+  `OneTimeCodeForm` steht in `@eduksx/ui/experimental`. `EDX-UI:anmeldung`
+- **Einmalcode (#374, §2.80):** `OneTimeCodeInput` in `@eduksx/ui/experimental`, Feld mit sechs Stellen, Einfügen und
+  Vorschlag aus dem Passwort-Tresor. `EDX-UI:einmalcode`
+- **Zweiten Faktor einrichten (#374, §2.81):** `TwoFactorSetup` mit QR-Code, Schlüssel zum Kopieren, Link in den
+  Passwort-Tresor und Passkey, dazu `RecoveryCodes` und `QrCode`, alle in `@eduksx/ui/experimental`. `EDX-UI:zweiter-faktor`
+
 ### Geändert
 
 - **Ansicht ohne «Mobil» (#365, KONZEPT-TOKENS §4.3):** `ViewWidthToggle` bietet Darstellungsoptimiert, Breit und Voll an; ein

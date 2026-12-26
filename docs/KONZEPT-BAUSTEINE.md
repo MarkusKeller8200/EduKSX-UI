@@ -629,8 +629,22 @@ Kopfzeile, keine Navigation.
 - **Nach der Anmeldung** zurück zur Seite, die aufgerufen wurde (nur Pfade derselben Seite, nie eine fremde Adresse).
 - **Prüfen auf dem Server:** Passwort nur als Hash (scrypt o. ä.), Sitzung als Cookie `HttpOnly`, `Secure`,
   `SameSite=Lax`; Anmelden und Abmelden nur als JSON derselben Herkunft; Sperre nach Fehlversuchen.
-- Abmelden steht in der Kopfzeile ganz rechts (Person, GUIDELINE §4). Die spätere Anmeldung über EduKSX-Ident nutzt
-  dieselbe Seite (mit Knopf «Mit Schulkonto anmelden»).
+- Abmelden steht in der Kopfzeile ganz rechts (Person, GUIDELINE §4).
+- **Womit anmelden** (`identifier`, #374): Benutzername, E-Mail oder beides; bestimmt Beschriftung und Handy-Tastatur.
+- **Reihenfolge** (#374): Passwort, «oder», Passkey, Anbieter. Mit Passkey-Pflicht (EduKSX-Architektur,
+  KONZEPT-ANMELDUNG §3d) `password={false}`: Der Passkey ist dann der Hauptknopf, ohne Angabe eines Kontos.
+- **Passkey** (`onPasskey`): Den Ablauf (WebAuthn) macht das Modul. Bricht die Person ab, erscheint ein deutscher Satz statt
+  der Meldung des Browsers. Kann der Browser keine Passkeys, fehlt der Knopf; ist er der einzige Weg, steht ein Hinweis.
+- **Anbieter** (`providers`): nur die eingeschalteten, in der Reihenfolge des Moduls. Ident, Microsoft, Google und Edulog
+  bringen ihren Text mit, weitere brauchen `label`. Jeder Knopf ist ein Link im Modul (volle Navigation, kein `fetch`).
+- **Logos der Anbieter** (Kachel vom 26.12.2026): Ident, Microsoft und Google bringen ihr Logo mit, unverändert aus der
+  offiziellen Quelle. Das «G» steht immer auf weissem Grund, auch dunkel und beim Überfahren, wie Google es verlangt. Kein
+  Anbieter ist auffälliger als ein anderer. Status: Im Test.
+- **Edulog ohne Logo:** Das Handbuch «Edulog: Die Marke» erlaubt es nur Teilnehmenden der Föderation; das Recht kommt mit
+  dem Teilnahmevertrag (Art. 17). Bis dahin steht nur der Text, danach nimmt `icon` die Datei auf. Status: Offen.
+- **Schritt 2** (`OneTimeCodeForm`, experimentell): erst nach geprüftem Passwort. Zeigt das Konto, das Feld Einmalcode
+  (§2.80) und den Wechsel zum Wiederherstellungscode. `recovery={false}` bei Konten unter der Passkey-Pflicht, dort meldet
+  ein solcher Code nicht an (KONZEPT-ANMELDUNG §3d PP3). Meldungen bleiben allgemein.
 - Auf DEV ersetzt diese Anmeldung Basic Auth (gui-tester/README.md › Anmeldung).
 ### 2.48 Neue Version (#162, DS30) – `NewVersionNotice`, `NewVersionBanner`, `useNewVersion`
 
@@ -1186,6 +1200,46 @@ Browser. Experimenteller Einstieg `@eduksx/ui/experimental`. Status: Im Test.
 import { DevicePreview } from '@eduksx/ui/experimental';
 
 <AppHeader product="Glossary" brandActions={darfEntwickeln && <DevicePreview allowed />} />
+```
+
+### 2.80 Einmalcode (#374) – `OneTimeCodeInput`
+
+Kennung `EDX-UI:einmalcode`. Feld für Codes aus Ziffern (Input OTP), Vorgabe sechs Stellen. Experimenteller Einstieg
+`@eduksx/ui/experimental`. Auftrag vom 26.12.2026. Status: Im Test.
+
+- **Ein echtes Eingabefeld**, die Kästchen sind nur Anzeige. Bildschirmleser lesen ein Feld, nicht sechs.
+- **Einfügen** geht auch mit Leerzeichen («123 456»); alles ausser Ziffern entfällt.
+- `autocomplete="one-time-code"` und Zifferntastatur auf dem Handy: Der Passwort-Tresor schlägt den Code vor.
+- **Kein Absenden von selbst** nach der letzten Ziffer (WCAG 3.2.2); Enter genügt.
+- Beschriftung, Hinweis und Fehler kommen vom `Field` darum herum.
+
+### 2.81 Zweiten Faktor einrichten (#374) – `TwoFactorSetup`, `RecoveryCodes`, `QrCode`
+
+Kennung `EDX-UI:zweiter-faktor`. Ein Ablauf für alle Module, nach EduKSX-Architektur KONZEPT-ANMELDUNG §3, §3a und §3d.
+Experimenteller Einstieg `@eduksx/ui/experimental`. Auftrag vom 26.12.2026. Status: Im Test.
+
+1. **Passkey anbieten** (`onPasskey`), als empfohlenen Weg zuoberst. Dazu zwei Hinweise: nicht auf geteilten Geräten
+   speichern (PP4); synchronisierte Passkeys liegen beim Anbieter, biometrische Daten bleiben auf dem Gerät (PK3).
+2. **Einmalcode:** immer mit QR-Code, dazu der Schlüssel als Text (Gruppen zu vier Zeichen, kopiert ohne Leerzeichen) und
+   der Link «Im Tresor öffnen» (`otpauth://`, öffnet den eingerichteten Tresor oder die App des Geräts).
+3. **Bestätigen** mit einem Einmalcode. Erst dann schaltet der Server den zweiten Faktor ein.
+4. **Wiederherstellungscodes:** «Alle Codes kopieren» legt je Zeile einen Code in die Zwischenablage, passend für eine Notiz im
+   Passwort-Tresor. «Fertig» wird frei, wenn die Person bestätigt, dass sie gespeichert sind. Der Server gibt sie einmal aus und
+   speichert nur den Hash.
+
+- **Geheimnisse bleiben im Modul:** Der QR-Code entsteht im Browser (`src/lib/qr.ts`), nie über einen fremden Dienst. Der
+  Baustein speichert und protokolliert nichts. Das Modul liefert die Seite mit `Cache-Control: no-store` aus.
+- **«Kopiert»** steht nur, wenn es gelungen ist; sonst wird der Text markiert und die Tastenkombination genannt.
+- **QR-Code immer Schwarz auf Weiss** mit Ruhezone, auch dunkel und in jedem Theme: Ausnahme von DS34, weil viele Kameras
+  umgekehrte Codes nicht lesen.
+- **Neue Codes später** (z. B. in den Kontoeinstellungen): `RecoveryCodes` allein.
+- **Nicht im Baustein:** WebAuthn-Ablauf, Prüfung, Begrenzung der Versuche, Liste der eingerichteten Passkeys.
+
+```tsx
+// EDX-UI:zweiter-faktor
+import { TwoFactorSetup } from '@eduksx/ui/experimental';
+
+<TwoFactorSetup uri={uri} secret={schluessel} onConfirm={bestaetigen} onPasskey={passkeyEinrichten} onDone={weiter} />
 ```
 
 ## 3. Technik und Tokens

@@ -44,6 +44,30 @@
       "url": "https://lucide.dev"
     },
     {
+      "id": "qr-nayuki",
+      "group": "laufzeit",
+      "name": "QR Code generator library (Project Nayuki)",
+      "use": "Aufbau und Tabellen der QR-Code-Erzeugung in src/lib/qr.ts (#374), übertragen, ohne Paket",
+      "license": "MIT",
+      "url": "https://www.nayuki.io/page/qr-code-generator-library"
+    },
+    {
+      "id": "logo-microsoft",
+      "group": "laufzeit",
+      "name": "Logo Microsoft (Anmeldeknopf)",
+      "use": "Knopf «Mit Microsoft anmelden» (#374), unverändert, src/components/provider-logos.data.ts",
+      "license": "Marke von Microsoft, nicht unter MIT; Vorgaben für Anmeldeknöpfe",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-branding-in-apps"
+    },
+    {
+      "id": "logo-google",
+      "group": "laufzeit",
+      "name": "Logo Google (Anmeldeknopf)",
+      "use": "Knopf «Mit Google anmelden» (#374), aus signin-assets.zip gerastert, src/components/provider-logos.data.ts",
+      "license": "Marke von Google, nicht unter MIT; Vorgaben für Anmeldeknöpfe",
+      "url": "https://developers.google.com/identity/branding-guidelines"
+    },
+    {
       "id": "lucide-react",
       "group": "laufzeit",
       "name": "Lucide (lucide-react)",
