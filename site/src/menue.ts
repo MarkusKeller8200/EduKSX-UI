@@ -44,7 +44,7 @@ export const MENUE: MenueGruppe[] = [
         symbol: Compass,
         text: 'Wie man sich in einem Modul bewegt und wie eine Seite aufgebaut ist.',
         kurz: 'Navigation',
-        seiten: ['menue', 'sitemap', 'seitenpanel', 'reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht'],
+        seiten: ['menue', 'sitemap', 'seitenpanel', 'reiter', 'datensatz-reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht', 'alphabet-leiste'],
     },
     {
         id: 'eingabe',
@@ -52,7 +52,7 @@ export const MENUE: MenueGruppe[] = [
         symbol: TextCursorInput,
         text: 'Wie Angaben erfasst, gewählt und Dateien übergeben werden.',
         unter: [
-            { titel: 'Knöpfe', seiten: ['button', 'knopfgruppe', 'loeschen'] },
+            { titel: 'Knöpfe', seiten: ['button', 'knopfgruppe', 'export-menue', 'loeschen'] },
             { titel: 'Felder', seiten: ['formularfelder', 'eingabegruppe', 'einmalcode', 'dropdown', 'optionsfelder', 'schalter', 'schieberegler'] },
             { titel: 'Auswahl', seiten: ['auswahl-suche', 'mehrfachauswahl', 'datumsauswahl'] },
             { titel: 'Weitere', seiten: ['datei-hochladen', 'drag-drop', 'fragebogen'] },
@@ -65,13 +65,13 @@ export const MENUE: MenueGruppe[] = [
         text: 'Wie Listen, Kennzahlen und Verläufe dargestellt werden.',
         kurz: 'Daten',
         unter: [
-            { titel: 'Tabellen', seiten: ['tabelle', 'tabellen'] },
-            { titel: 'Text und Einträge', seiten: ['text', 'eintrag', 'karten', 'begriff', 'codeblock', 'markdown', 'kurzbezeichnung'] },
+            { titel: 'Tabellen und Listen', seiten: ['tabelle', 'tabellen', 'aktive-filter', 'auswahlleiste'] },
+            { titel: 'Text und Einträge', seiten: ['text', 'eintrag', 'karten', 'begriff', 'codeblock', 'markdown', 'kurzbezeichnung', 'geschuetzter-wert'] },
             { titel: 'Kennzahlen', seiten: ['badges', 'kleinzahl', 'fortschritt', 'diagramme'] },
             { titel: 'Verlauf und Gliederung', seiten: ['zeitleiste', 'history-list', 'akkordeon', 'scrollbereich'] },
         ],
     },
-    { id: 'rueckmeldung', titel: 'Rückmeldung', symbol: MessageSquareWarning, text: 'Wie ein Modul antwortet: Meldungen, Rückfragen, Laden und Hinweise.', kurz: 'Meldungen', seiten: ['tooltip', 'popover', 'vorschaukarte', 'hinweisbox', 'banner', 'meldungen', 'dialog', 'ladezustaende', 'wartungsseite'] },
+    { id: 'rueckmeldung', titel: 'Rückmeldung', symbol: MessageSquareWarning, text: 'Wie ein Modul antwortet: Meldungen, Rückfragen, Laden und Hinweise.', kurz: 'Meldungen', seiten: ['tooltip', 'popover', 'vorschaukarte', 'hinweisbox', 'banner', 'meldungen', 'dialog', 'ladezustaende', 'wartungsseite', 'fehlerseiten'] },
     {
         id: 'fach',
         titel: 'Fachbausteine',
@@ -93,7 +93,7 @@ export const MENUE: MenueGruppe[] = [
         symbol: LayoutTemplate,
         text: 'Ganze Seiten als Vorlage, aus den Bausteinen zusammengesetzt.',
         kurz: 'Muster',
-        seiten: ['muster-liste', 'muster-detail', 'muster-liste-detail', 'muster-formular', 'muster-assistent', 'muster-einstellungen', 'muster-suchtreffer', 'muster-import-export', 'muster-entwickler', 'muster-versionen'],
+        seiten: ['muster-liste', 'muster-detail', 'muster-liste-detail', 'muster-formular', 'muster-assistent', 'muster-einstellungen', 'muster-suchtreffer', 'muster-import-export', 'muster-entwickler', 'muster-versionen', 'muster-cockpit', 'muster-oeffentlich'],
     },
     { id: 'werkzeuge', titel: 'Werkzeuge & Prüfung', symbol: Wrench, text: 'Hilfen zum Prüfen, Freigeben und Entwickeln, nicht Teil eines Moduls.', kurz: 'Werkzeuge', seiten: ['freigaben', 'entwicklermodus', 'geraetevorschau', 'gui-tester', 'aenderungen', 'schriftgewichte'] },
 ];

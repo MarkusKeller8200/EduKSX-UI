@@ -3,7 +3,7 @@ import { cn } from '../lib/cn';
 import { Button, IconButton } from './button';
 import { Textarea } from './field';
 import type { MenuItem } from './menu';
-import { CopySymbol, RefreshSymbol, SendSymbol, SparklesSymbol, StopSymbol, ThumbsDownSymbol, ThumbsUpSymbol, UserSymbol } from './symbols';
+import { ArrowDownSymbol, CopySymbol, RefreshSymbol, SendSymbol, SparklesSymbol, StopSymbol, ThumbsDownSymbol, ThumbsUpSymbol, UserSymbol } from './symbols';
 
 /*
  * Baustein «KI-Unterhaltung» (KI, KONZEPT-BAUSTEINE 2.57, #154): `ChatThread` (Verlauf), `ChatMessage` (Nachricht als
@@ -27,16 +27,55 @@ export type ChatThreadProps = {
     className?: string;
 };
 
-/** Verlauf: scrollt zur neuesten Nachricht, Ansage nur bei fertigen Nachrichten. */
+/** So nah am Ende (px) gilt der Verlauf als «unten» und folgt der neuesten Nachricht. */
+const NAH_AM_ENDE = 32;
+
+/**
+ * Verlauf: folgt der neuesten Nachricht, solange die Person unten ist. Liest sie weiter oben, bleibt die Stelle stehen und
+ * ein Knopf führt ans Ende; eine eigene neue Nachricht springt immer dorthin. Ansage nur bei fertigen Nachrichten.
+ */
 export function ChatThread({ label, busy = false, children, className }: ChatThreadProps) {
     const ref = useRef<HTMLDivElement>(null);
-    useEffect(() => {
+    const folgen = useRef(true);
+    const anzahl = useRef(0);
+    const [oben, setOben] = useState(false);
+    const ansEnde = () => {
         const el = ref.current;
-        if (el) el.scrollTop = el.scrollHeight;
+        if (!el) return;
+        el.scrollTop = el.scrollHeight;
+        folgen.current = true;
+        setOben(false);
+    };
+    useEffect(() => {
+        const nachrichten = Array.from(ref.current?.querySelectorAll<HTMLElement>('[data-slot="chat-message"]') ?? []);
+        const eigene = nachrichten.slice(anzahl.current).some((n) => n.dataset.role === 'user');
+        anzahl.current = nachrichten.length;
+        if (folgen.current || eigene) ansEnde();
     });
     return (
-        <div data-edx="ki-unterhaltung" ref={ref} role="log" aria-label={label} aria-live="polite" aria-busy={busy} tabIndex={0} data-slot="chat-thread" className={cn('flex flex-col gap-4 overflow-y-auto p-1 focus-visible:outline-2 focus-visible:outline-ring', className)}>
+        <div data-edx="ki-unterhaltung" ref={ref} role="log" aria-label={label} aria-live="polite" aria-busy={busy} tabIndex={0} data-slot="chat-thread"
+            onScroll={(e) => {
+                const el = e.currentTarget;
+                folgen.current = el.scrollHeight - el.scrollTop - el.clientHeight <= NAH_AM_ENDE;
+                setOben(!folgen.current);
+            }}
+            className={cn('flex flex-col gap-4 overflow-y-auto p-1 focus-visible:outline-2 focus-visible:outline-ring', className)}>
             {children}
+            {oben && (
+                <div aria-live="off" className="pointer-events-none sticky bottom-1 -mt-4 flex h-0 shrink-0 items-end justify-center">
+                    <Button
+                        size="sm"
+                        variant="outline"
+                        className="pointer-events-auto shadow-md"
+                        onClick={() => {
+                            ansEnde();
+                            ref.current?.focus({ preventScroll: true });
+                        }}
+                    >
+                        <ArrowDownSymbol /> Zur neuesten Nachricht
+                    </Button>
+                </div>
+            )}
         </div>
     );
 }

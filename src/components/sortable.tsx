@@ -1,8 +1,10 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { Alert } from './alert';
 import { IconButton } from './button';
+import { Spinner } from './loading';
 import { DropdownMenu } from './menu';
-import { ArrowDownSymbol, ArrowUpSymbol, GripVerticalSymbol } from './symbols';
+import { ArrowDownSymbol, ArrowUpSymbol, GripVerticalSymbol, LockSymbol } from './symbols';
 
 /*
  * Baustein «Drag & Drop» (Eingabe, KONZEPT-BAUSTEINE 2.34): Ziehen und Ablegen – Liste umsortieren, Zuordnen
@@ -120,80 +122,171 @@ export function SortableList({ items, onReorder, label, className }: SortableLis
     );
 }
 
-export type BoardColumn = { id: string; title: string };
-export type BoardItem = { id: string; column: string; label: ReactNode; text?: string };
+export type BoardColumn = {
+    id: string;
+    title: string;
+    /** Plätze; eine volle Spalte nimmt nichts mehr an, ausser mit `overbook` */
+    capacity?: number;
+    /** Darf über die Plätze hinaus belegt werden (wird als «1 zu viel» gezeigt) */
+    overbook?: boolean;
+    /** Grund, warum die Spalte nichts annimmt, z. B. «Anmeldung geschlossen» */
+    locked?: string;
+};
+export type BoardItem = {
+    id: string;
+    column: string;
+    label: ReactNode;
+    text?: string;
+    /** Grund, warum diese Karte nicht verschoben werden kann, z. B. «Von der Schulleitung fixiert» */
+    locked?: string;
+};
 
 export type AssignBoardProps = {
     columns: BoardColumn[];
     items: BoardItem[];
-    onMove: (itemId: string, columnId: string) => void;
+    /**
+     * Verschiebt eine Karte. Mit einem Promise bestätigt das Modul: Die Karte zeigt so lange «Wird verschoben», danach
+     * übergibt das Modul die neuen `items`. `{ error }` oder ein Fehler lässt sie am alten Ort und zeigt den Grund.
+     */
+    onMove: (itemId: string, columnId: string) => void | Promise<void | { error: string }>;
     /** Name der Tafel, z. B. «Einteilung in Gruppen» */
     label: string;
+    /** Nur ansehen: ohne Ziehen und ohne «Nach …» */
+    readOnly?: boolean;
     className?: string;
 };
 
 /** Zuordnen und Kanban: Karten in Spalten ziehen oder mit «Nach …» verschieben. */
-export function AssignBoard({ columns, items, onMove, label, className }: AssignBoardProps) {
+export function AssignBoard({ columns, items, onMove, label, readOnly = false, className }: AssignBoardProps) {
     const [ueber, setUeber] = useState<string | null>(null);
+    const [zieht, setZieht] = useState(false);
+    const [laufend, setLaufend] = useState<string[]>([]);
     const [ansage, setAnsage] = useState('');
+    const [fehler, setFehler] = useState<string | null>(null);
     const name = (it: BoardItem) => it.text ?? (typeof it.label === 'string' ? it.label : it.id);
-    const bewegen = (it: BoardItem, spalte: BoardColumn) => {
-        onMove(it.id, spalte.id);
-        setAnsage(`${name(it)} nach «${spalte.title}» verschoben`);
+    const anzahl = (c: BoardColumn) => items.filter((i) => i.column === c.id).length;
+    /** Grund, warum die Spalte nichts annimmt */
+    const sperre = (c: BoardColumn) => c.locked ?? (c.capacity !== undefined && !c.overbook && anzahl(c) >= c.capacity ? 'voll' : undefined);
+    const bewegen = async (it: BoardItem, spalte: BoardColumn) => {
+        setFehler(null);
+        const antwort = onMove(it.id, spalte.id);
+        if (!(antwort instanceof Promise)) {
+            setAnsage(`${name(it)} nach «${spalte.title}» verschoben`);
+            return;
+        }
+        setLaufend((l) => [...l, it.id]);
+        setAnsage(`${name(it)} wird verschoben`);
+        let grund: string | undefined;
+        try {
+            grund = (await antwort)?.error;
+        } catch {
+            grund = 'Bitte nochmals versuchen.';
+        }
+        setLaufend((l) => l.filter((x) => x !== it.id));
+        setAnsage(grund ? '' : `${name(it)} nach «${spalte.title}» verschoben`);
+        if (grund) setFehler(`${name(it)} bleibt am bisherigen Ort. ${grund}`);
     };
     return (
-        <section data-edx="drag-drop" aria-label={label} data-slot="assign-board" className={cn('grid gap-3 sm:grid-flow-col sm:auto-cols-fr', className)}>
-            {columns.map((c) => {
-                const karten = items.filter((i) => i.column === c.id);
-                return (
-                    <div
-                        key={c.id}
-                        onDragOver={(e) => {
-                            e.preventDefault();
-                            setUeber(c.id);
-                        }}
-                        onDragLeave={() => setUeber(null)}
-                        data-drop-target={ueber === c.id || undefined}
-                        onDrop={(e) => {
-                            e.preventDefault();
-                            setUeber(null);
-                            const it = items.find((i) => i.id === e.dataTransfer.getData('text/plain'));
-                            if (it && it.column !== c.id) bewegen(it, c);
-                        }}
-                        className={cn('grid min-h-32 content-start gap-2 rounded-lg border border-border bg-muted p-2', ueber === c.id && 'border-dashed border-ring bg-accent')}
-                    >
-                        <h3 className="flex items-center justify-between px-1 text-sm font-semibold">
-                            {c.title}
-                            <span className="text-xs font-normal text-muted-foreground">{karten.length}</span>
-                        </h3>
-                        <ul aria-label={c.title} className="grid gap-2">
-                            {karten.map((it) => (
-                                <li
-                                    key={it.id}
-                                    draggable
-                                    onDragStart={(e) => {
-                                        e.dataTransfer.effectAllowed = 'move';
-                                        e.dataTransfer.setData('text/plain', it.id);
-                                    }}
-                                    className="flex cursor-grab items-center gap-2 rounded-md border border-border bg-card p-2 text-sm shadow-xs"
-                                >
-                                    <GripVerticalSymbol className="size-4 shrink-0 text-muted-foreground" />
-                                    <span className="min-w-0 flex-1">{it.label}</span>
-                                    <DropdownMenu
-                                        trigger="Nach …"
-                                        label={`${name(it)} verschieben nach`}
-                                        align="end"
-                                        triggerClassName="h-7 px-2 text-xs"
-                                        items={columns
-                                            .filter((z) => z.id !== c.id)
-                                            .map((z) => ({ id: z.id, label: z.title, onSelect: () => bewegen(it, z) }))}
-                                    />
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                );
-            })}
+        <section data-edx="drag-drop" aria-label={label} data-slot="assign-board" className={cn('grid gap-3', className)}>
+            {fehler && (
+                <Alert variant="destructive" announce onDismiss={() => setFehler(null)}>
+                    {fehler}
+                </Alert>
+            )}
+            <div className="grid gap-3 sm:grid-flow-col sm:auto-cols-fr">
+                {columns.map((c) => {
+                    const karten = items.filter((i) => i.column === c.id);
+                    const zu = sperre(c);
+                    const zuViel = c.capacity === undefined ? 0 : karten.length - c.capacity;
+                    return (
+                        <div
+                            key={c.id}
+                            onDragOver={(e) => {
+                                // Ohne preventDefault zeigt der Browser «nicht erlaubt» und nimmt nichts an
+                                if (readOnly || zu) return;
+                                e.preventDefault();
+                                setUeber(c.id);
+                            }}
+                            onDragLeave={() => setUeber(null)}
+                            data-drop-target={ueber === c.id || undefined}
+                            data-locked={zu ? true : undefined}
+                            onDrop={(e) => {
+                                if (readOnly || zu) return;
+                                e.preventDefault();
+                                setUeber(null);
+                                const it = items.find((i) => i.id === e.dataTransfer.getData('text/plain'));
+                                if (it && it.column !== c.id && !it.locked && !laufend.includes(it.id)) void bewegen(it, c);
+                            }}
+                            className={cn(
+                                'grid min-h-32 min-w-0 content-start gap-2 rounded-lg border border-border bg-muted p-2',
+                                ueber === c.id && 'border-dashed border-ring bg-accent',
+                                zieht && zu && 'opacity-60',
+                            )}
+                        >
+                            <div className="px-1">
+                                <h3 className="flex items-center justify-between gap-2 text-sm font-semibold">
+                                    {c.title}
+                                    <span className={cn('text-xs font-normal text-muted-foreground tabular-nums', zuViel > 0 && 'font-medium text-destructive-foreground')}>
+                                        {c.capacity === undefined ? karten.length : `${karten.length} von ${c.capacity}${zuViel > 0 ? ` (${zuViel} zu viel)` : zuViel === 0 ? ' (voll)' : ''}`}
+                                    </span>
+                                </h3>
+                                {c.locked && (
+                                    <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                                        <LockSymbol className="size-3 shrink-0" />
+                                        {c.locked}
+                                    </p>
+                                )}
+                            </div>
+                            <ul aria-label={c.title} className="grid gap-2">
+                                {karten.map((it) => {
+                                    const laeuft = laufend.includes(it.id);
+                                    const fest = readOnly || Boolean(it.locked) || laeuft;
+                                    return (
+                                        <li
+                                            key={it.id}
+                                            draggable={!fest}
+                                            aria-busy={laeuft || undefined}
+                                            onDragStart={(e) => {
+                                                e.dataTransfer.effectAllowed = 'move';
+                                                e.dataTransfer.setData('text/plain', it.id);
+                                                setZieht(true);
+                                            }}
+                                            onDragEnd={() => setZieht(false)}
+                                            className={cn('flex flex-wrap items-center gap-2 rounded-md border border-border bg-card p-2 text-sm shadow-xs', !fest && 'cursor-grab')}
+                                        >
+                                            {!fest && <GripVerticalSymbol className="size-4 shrink-0 text-muted-foreground" />}
+                                            <span className="min-w-20 flex-1 break-words">
+                                                {it.label}
+                                                {it.locked && (
+                                                    <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                                                        <LockSymbol className="size-3 shrink-0" />
+                                                        {it.locked}
+                                                    </span>
+                                                )}
+                                            </span>
+                                            {laeuft && <Spinner aria-hidden="true" label="Wird verschoben" size="sm" />}
+                                            {!fest && (
+                                                <DropdownMenu
+                                                    trigger="Nach …"
+                                                    label={`${name(it)} verschieben nach`}
+                                                    align="end"
+                                                    triggerClassName="h-7 px-2 text-xs"
+                                                    items={columns
+                                                        .filter((z) => z.id !== c.id)
+                                                        .map((z) => {
+                                                            const grund = sperre(z);
+                                                            return { id: z.id, label: grund ? `${z.title} (${grund})` : z.title, disabled: Boolean(grund), onSelect: () => void bewegen(it, z) };
+                                                        })}
+                                                />
+                                            )}
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+                    );
+                })}
+            </div>
             <p className="sr-only" aria-live="polite">
                 {ansage}
             </p>

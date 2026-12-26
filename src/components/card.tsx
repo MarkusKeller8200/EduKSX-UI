@@ -5,7 +5,7 @@ import { cn } from '../lib/cn';
  * Baustein «Karten & Seitenkopf» (Daten anzeigen, KONZEPT-BAUSTEINE 2.38). Seitenkopf: ein H1 je Seite, Beschreibung
  * in einem Satz, Hauptaktion rechts (auf dem Handy darunter). Karte: Kopf (Titel, Beschreibung, Aktion), Inhalt, Fuss;
  * Überschriftenebene passt sich der Seite an (`level`). Kennzahl: Wert gross, Bezeichnung darüber, Veränderung mit
- * Vorzeichen und Text (nicht nur Farbe). Leerer Zustand: sagt, warum nichts da ist, und bietet den nächsten Schritt.
+ * Vorzeichen und Text (nicht nur Farbe), auf Wunsch getönt (`tone`) und als Link zum Ziel (`href`). Leerer Zustand: sagt, warum nichts da ist, und bietet den nächsten Schritt.
  * Kacheln der Startseite bleiben `Tile` (K2), Karten sind für Inhalte innerhalb einer Seite.
  */
 
@@ -84,15 +84,45 @@ export type MetricProps = {
     /** ob ein Anstieg gut ist (grün) oder schlecht (rot), Vorgabe gut */
     higherIsBetter?: boolean;
     icon?: ReactNode;
+    /** getönte Fläche, nur zur Gliederung; ein Status braucht zusätzlich Text */
+    tone?: MetricTone;
+    /** Ziel, z. B. die gefilterte Liste; die ganze Fläche ist dann der Link */
+    href?: string;
     className?: string;
 };
 
-export function Metric({ label, value, change, changeUnit = '%', changeText, higherIsBetter = true, icon, className }: MetricProps) {
+export type MetricTone = 'default' | 'orange' | 'violet' | 'blue' | 'teal';
+
+const TON: Record<MetricTone, string> = {
+    default: 'border-border bg-card',
+    orange: 'border-value-orange-border bg-value-orange-soft',
+    violet: 'border-value-ci-violet-border bg-value-ci-violet-soft',
+    blue: 'border-value-ci-blue-border bg-value-ci-blue-soft',
+    teal: 'border-value-teal-border bg-value-teal-soft',
+};
+
+export function Metric({ label, value, change, changeUnit = '%', changeText, higherIsBetter = true, icon, tone = 'default', href, className }: MetricProps) {
     const good = change === undefined || change === 0 ? undefined : change > 0 === higherIsBetter;
     return (
-        <div data-edx="karten" data-slot="metric" className={cn('grid gap-1 rounded-xl border border-border bg-card p-4 shadow-flat', className)}>
+        <div
+            data-edx="karten"
+            data-slot="metric"
+            data-tone={tone === 'default' ? undefined : tone}
+            className={cn(
+                'relative grid gap-1 rounded-xl border p-4 shadow-flat',
+                TON[tone],
+                href && 'transition-colors hover:border-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring',
+                className,
+            )}
+        >
             <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
-                <span>{label}</span>
+                {href ? (
+                    <a href={href} className="outline-none after:absolute after:inset-0 after:content-['']">
+                        {label}
+                    </a>
+                ) : (
+                    <span>{label}</span>
+                )}
                 {icon && <span className="[&_svg]:size-4" aria-hidden="true">{icon}</span>}
             </div>
             <div className="text-2xl font-semibold tabular-nums text-foreground">{value}</div>

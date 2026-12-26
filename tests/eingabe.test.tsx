@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { acceptsFile, Attachment, checkFiles, Combobox, DatePicker, filterOptions, formatBytes, formatDate, moveItem, MultiSelect, normalizeSearch, parseDate, Questionnaire, RadioGroup, SearchField, Slider, SortableList, Switch, type SortableItem } from '../src';
+import { acceptsFile, Attachment, checkFiles, Combobox, DatePicker, Field, filterOptions, formatBytes, formatDate, moveItem, MultiSelect, normalizeSearch, parseDate, Questionnaire, RadioGroup, SearchField, Slider, SortableList, Switch, type ComboboxOption, type SortableItem } from '../src';
+import { expectAccessible } from './a11y';
 
 describe('Eingabe aus dem INTRANET (#137)', () => {
     it('Suche ohne Akzente und Gross/Klein', () => {
@@ -28,11 +29,72 @@ describe('Eingabe aus dem INTRANET (#137)', () => {
         }
         const user = userEvent.setup();
         render(<T />);
-        await user.click(screen.getByRole('button', { name: /Auswählen/ }));
+        await user.click(screen.getByRole('combobox', { name: 'Klassen' }));
         await user.click(screen.getByRole('button', { name: 'Alle' }));
         expect(screen.getByRole('list', { name: 'Gewählte Klassen' })).toHaveTextContent('1a1b');
         await user.click(screen.getByRole('button', { name: '1a entfernen' }));
         expect(screen.getByRole('list', { name: 'Gewählte Klassen' })).not.toHaveTextContent('1a');
+    });
+
+    it('Mehrfachauswahl im Field: Pflicht, Fehler, gesperrt (#388)', async () => {
+        const feld = (p: { error?: string; disabled?: boolean }) => (
+            <Field label="Klassen" hint="Mindestens eine" required {...p}>
+                <MultiSelect label="Klassen" options={[{ value: '1a', label: '1a' }]} value={['1a']} onChange={() => undefined} />
+            </Field>
+        );
+        const { container, rerender } = render(feld({ error: 'Wähle mindestens eine Klasse.' }));
+        const knopf = screen.getByRole('combobox', { name: /Klassen/ });
+        expect(knopf).toBeRequired();
+        expect(knopf).toBeInvalid();
+        expect(knopf).toHaveAccessibleDescription(/Mindestens eine.*Wähle mindestens eine Klasse/);
+        await expectAccessible(container);
+        rerender(feld({ disabled: true }));
+        expect(screen.getByRole('combobox')).toBeDisabled();
+        expect(screen.queryByRole('button', { name: '1a entfernen' })).toBeNull();
+    });
+
+    it('Treffer vom Server: ab zwei Zeichen, laden, Fehler mit neuem Versuch, überholte Antwort verfällt (#388)', async () => {
+        const user = userEvent.setup();
+        const alle = ['Anna', 'Anja', 'Ben'].map((n) => ({ value: n.toLowerCase(), label: n }));
+        const offen: { q: string; ok: () => void; nein: () => void }[] = [];
+        const suche = vi.fn((q: string) => new Promise<ComboboxOption[]>((ja, nein) => offen.push({ q, ok: () => ja(filterOptions(alle, q)), nein: () => nein(new Error('x')) })));
+        function T() {
+            const [v, setV] = useState<string | null>(null);
+            return <Combobox aria-label="Person" onSearch={suche} value={v} onChange={setV} />;
+        }
+        const { container } = render(<T />);
+        const box = screen.getByRole('combobox');
+        await user.type(box, 'a');
+        expect(screen.getByText('Mindestens 2 Zeichen eingeben.')).toBeInTheDocument();
+        expect(suche).not.toHaveBeenCalled();
+        await user.type(box, 'n');
+        await waitFor(() => expect(offen).toHaveLength(1));
+        expect(screen.getByText('Wird gesucht …')).toBeInTheDocument();
+        await user.type(box, 'j');
+        await waitFor(() => expect(offen).toHaveLength(2));
+        offen[0].ok();
+        offen[1].nein();
+        await user.click(await screen.findByRole('button', { name: 'Nochmals versuchen' }));
+        await waitFor(() => expect(offen).toHaveLength(3));
+        offen[2].ok();
+        expect((await screen.findAllByRole('option')).map((o) => o.textContent)).toEqual(['Anja']);
+        await expectAccessible(container);
+        await user.keyboard('{Enter}');
+        expect(box).toHaveValue('Anja');
+    });
+
+    it('Mehrfachauswahl mit Treffern vom Server behält frühere Wahl und nennt sie (#388)', async () => {
+        const user = userEvent.setup();
+        function T() {
+            const [v, setV] = useState<string[]>(['p1']);
+            return <MultiSelect label="Personen" selected={[{ value: 'p1', label: 'Anna Muster' }]} onSearch={async () => [{ value: 'p2', label: 'Ben Beispiel' }]} value={v} onChange={setV} />;
+        }
+        render(<T />);
+        await user.click(screen.getByRole('combobox', { name: 'Personen' }));
+        expect(screen.queryByRole('button', { name: 'Alle' })).toBeNull();
+        await user.type(screen.getByRole('searchbox'), 'be');
+        await user.click(await screen.findByRole('checkbox', { name: 'Ben Beispiel' }));
+        expect(screen.getByRole('list', { name: 'Gewählte Personen' })).toHaveTextContent('Anna MusterBen Beispiel');
     });
 
     it('Datum: eintippen, prüfen, Kalender mit Montag zuerst', async () => {
@@ -181,10 +243,10 @@ describe('Eingabe aus dem INTRANET (#137)', () => {
                         <DatePicker aria-label="Frist" value="2027-03-15" onChange={() => undefined} />
                     </>,
                 );
-                await user.click(screen.getByRole('combobox'));
+                await user.click(screen.getByRole('combobox', { name: 'Person' }));
                 expect(screen.getByRole('listbox').dataset.side).toBe(seite);
-                await user.click(screen.getByRole('button', { name: 'Auswählen …' }));
-                expect(screen.getByRole('group', { name: 'Klassen' }).dataset.side).toBe(seite);
+                await user.click(screen.getByRole('combobox', { name: 'Klassen' }));
+                expect(screen.getByRole('dialog', { name: 'Klassen' }).dataset.side).toBe(seite);
                 expect(screen.getByRole('searchbox', { name: 'Klassen durchsuchen' })).toHaveFocus();
                 await user.click(screen.getByRole('button', { name: 'Kalender öffnen' }));
                 expect(screen.getByRole('dialog').dataset.side).toBe(seite);

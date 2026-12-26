@@ -1,6 +1,6 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
     AiApproval,
     AiDiff,
@@ -92,6 +92,38 @@ describe('KI-Unterhaltung (#154)', () => {
         screen.getByRole('textbox').focus();
         await user.keyboard('{Escape}');
         expect(onStop).toHaveBeenCalled();
+    });
+
+    it('Verlauf folgt nur, wenn die Person unten ist; Knopf und eigene Nachricht führen ans Ende (#386)', async () => {
+        const user = userEvent.setup();
+        const verlauf = (n: ReactNode) => (
+            <ChatThread label="U">
+                <ChatMessage role="assistant">Erste</ChatMessage>
+                {n}
+            </ChatThread>
+        );
+        const { rerender } = render(verlauf(null));
+        const log = screen.getByRole('log');
+        Object.defineProperties(log, { scrollHeight: { configurable: true, value: 1000 }, clientHeight: { configurable: true, value: 200 } });
+        log.scrollTop = 100;
+        fireEvent.scroll(log);
+        rerender(verlauf(<ChatMessage role="assistant">Zweite</ChatMessage>));
+        expect(log.scrollTop).toBe(100);
+        await user.click(screen.getByRole('button', { name: 'Zur neuesten Nachricht' }));
+        expect(log.scrollTop).toBe(1000);
+        expect(log).toHaveFocus();
+        expect(screen.queryByRole('button', { name: 'Zur neuesten Nachricht' })).toBeNull();
+        log.scrollTop = 100;
+        fireEvent.scroll(log);
+        rerender(
+            verlauf(
+                <>
+                    <ChatMessage role="assistant">Zweite</ChatMessage>
+                    <ChatMessage role="user">Dritte</ChatMessage>
+                </>,
+            ),
+        );
+        expect(log.scrollTop).toBe(1000);
     });
 
     it('Antwort entsteht: «Abbrechen», Verlauf aria-busy', () => {

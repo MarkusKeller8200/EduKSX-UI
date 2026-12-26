@@ -44,6 +44,7 @@
     "./theme.css": "./dist/theme.css",
     "./eduksx.css": "./dist/eduksx.css",
     "./wartungsseite.html": "./dist/wartungsseite.html",
+    "./fehlerseiten/*": "./dist/fehlerseiten/*",
     "./tokens.json": "./tokens/tokens.json",
     "./icons/*": "./icons/*"
   },

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '../../../../src/components/button';
 import { ButtonGroup } from '../../../../src/components/button-group';
-import { Combobox, MultiSelect, type ComboboxOption } from '../../../../src/components/combobox';
+import { Combobox, MultiSelect, filterOptions, normalizeSearch, type ComboboxOption } from '../../../../src/components/combobox';
 import { DatePicker, formatDate } from '../../../../src/components/date-picker';
 import { Checkbox, Field, NativeSelect } from '../../../../src/components/field';
 import { Attachment, FileDrop } from '../../../../src/components/file-upload';
@@ -231,11 +231,17 @@ import { Switch } from '@eduksx/ui';
     );
 }
 
+/** Erfundener Server: antwortet nach kurzer Zeit, bei «fehler» gar nicht. */
+const personenSuchen = (q: string) =>
+    new Promise<ComboboxOption[]>((ja, nein) => window.setTimeout(() => (normalizeSearch(q) === 'fehler' ? nein(new Error('Beispiel')) : ja(filterOptions(PERSONEN, q))), 600));
+
 export function AuswahlSucheSeite() {
     const [person, setPerson] = useState<string | null>(null);
+    const [fern, setFern] = useState<string | null>(null);
     return (
         <BausteinSeite
             beispiele={
+                <div className="grid gap-4">
                 <Example label="Auswahl mit Suche" className="grid max-w-md gap-3">
                     <Field label="Person" hint="Tippen filtert, auch ohne Akzente: «zurcher» findet «Zürcher».">
                         <Combobox options={PERSONEN} value={person} onChange={setPerson} placeholder="Name eingeben …" />
@@ -244,35 +250,64 @@ export function AuswahlSucheSeite() {
                         Gewählt: {PERSONEN.find((p) => p.value === person)?.label ?? 'niemand'}
                     </p>
                 </Example>
+                <Example label="Treffer vom Server" className="grid max-w-md gap-3">
+                    <Field label="Person suchen" hint="Ab zwei Zeichen. «fehler» zeigt eine fehlgeschlagene Suche.">
+                        <Combobox onSearch={personenSuchen} value={fern} onChange={setFern} placeholder="Name eingeben …" />
+                    </Field>
+                </Example>
+                </div>
             }
             code={`
 import { Combobox } from '@eduksx/ui';
 
 <Field label="Person"><Combobox options={personen} value={id} onChange={setId} /></Field>
+
+// lange Personenlisten: Treffer vom Server, nie die ganze Liste im Browser
+<Field label="Person">
+  <Combobox onSearch={(q, signal) => api.personen(q, { signal })} selected={person} value={person?.value ?? null} onChange={setId} />
+</Field>
 `}
-            pruefen={['Tippen filtert ohne Akzente und Gross/Klein', 'Zusatzangabe je Eintrag (z. B. Klasse)', 'Pfeiltasten, Enter wählt, Esc schliesst', 'Anzahl Treffer wird angesagt']}
+            pruefen={['Tippen filtert ohne Akzente und Gross/Klein', 'Zusatzangabe je Eintrag (z. B. Klasse)', 'Pfeiltasten, Enter wählt, Esc schliesst', 'Anzahl Treffer wird angesagt', 'Vom Server: ab zwei Zeichen, «Wird gesucht», Fehler mit «Nochmals versuchen»']}
         />
     );
 }
 
 export function MehrfachauswahlSeite() {
     const [klassen, setKlassen] = useState<string[]>(['1a', '2b']);
+    const [pflicht, setPflicht] = useState<string[]>([]);
+    const [personen, setPersonen] = useState<string[]>([]);
     return (
         <BausteinSeite
             beispiele={
-                <Example label="Mehrfachauswahl" className="grid max-w-md gap-3">
-                    <div className="grid gap-1.5">
-                        <p className="text-sm font-medium">Klassen</p>
-                        <MultiSelect label="Klassen" options={KLASSEN} value={klassen} onChange={setKlassen} placeholder="Klassen wählen …" />
-                    </div>
-                </Example>
+                <div className="grid gap-4">
+                    <Example label="Mehrfachauswahl" className="grid max-w-md gap-3">
+                        <Field label="Klassen">
+                            <MultiSelect label="Klassen" options={KLASSEN} value={klassen} onChange={setKlassen} placeholder="Klassen wählen …" />
+                        </Field>
+                    </Example>
+                    <Example label="Pflicht, Fehler und gesperrt" className="grid max-w-md gap-5">
+                        <Field label="Zielgruppen" required error={pflicht.length === 0 ? 'Wähle mindestens eine Klasse.' : undefined}>
+                            <MultiSelect label="Zielgruppen" options={KLASSEN} value={pflicht} onChange={setPflicht} />
+                        </Field>
+                        <Field label="Klassen vom Vorjahr" hint="Abgeschlossen, nicht mehr änderbar." disabled>
+                            <MultiSelect label="Klassen vom Vorjahr" options={KLASSEN} value={['3a', '3b']} onChange={() => undefined} />
+                        </Field>
+                    </Example>
+                    <Example label="Personen vom Server" className="grid max-w-md gap-3">
+                        <Field label="Personen" hint="Ab zwei Zeichen.">
+                            <MultiSelect label="Personen" onSearch={personenSuchen} value={personen} onChange={setPersonen} placeholder="Personen suchen …" />
+                        </Field>
+                    </Example>
+                </div>
             }
             code={`
 import { MultiSelect } from '@eduksx/ui';
 
-<MultiSelect label="Klassen" options={klassen} value={gewaehlt} onChange={setGewaehlt} />
+<Field label="Klassen" required error={fehler}>
+  <MultiSelect label="Klassen" options={klassen} value={gewaehlt} onChange={setGewaehlt} />
+</Field>
 `}
-            pruefen={['Suche in der Liste', '«Alle» / «Keine» (bei Suche nur für die Treffer)', 'Gewählte Werte als Kennzeichen, einzeln entfernbar (24 px)', 'Esc schliesst, Fokus zurück an den Knopf']}
+            pruefen={['Suche in der Liste', '«Alle» / «Keine» (bei Suche nur für die Treffer)', 'Gewählte Werte als Kennzeichen, einzeln entfernbar (24 px)', 'Esc schliesst, Fokus zurück an den Knopf', 'Pflicht, Fehler und gesperrt wie bei den anderen Feldern']}
         />
     );
 }
@@ -353,6 +388,13 @@ import { Slider } from '@eduksx/ui';
     );
 }
 
+const WAHLFAECHER = [
+    { id: 'offen', title: 'Nicht zugeteilt' },
+    { id: 'kochen', title: 'Kochen', capacity: 2 },
+    { id: 'theater', title: 'Theater', capacity: 3 },
+    { id: 'robotik', title: 'Robotik', locked: 'Anmeldung geschlossen' },
+];
+
 export function DragDropSeite() {
     const [liste, setListe] = useState<SortableItem[]>(['Begrüssung', 'Rückblick', 'Planung Frühling', 'Verschiedenes'].map((t, i) => ({ id: `t${i}`, label: t })));
     const [karten, setKarten] = useState<BoardItem[]>([
@@ -365,6 +407,13 @@ export function DragDropSeite() {
         { id: 't1', column: 'neu', label: 'Beamer Zimmer 12' },
         { id: 't2', column: 'arbeit', label: 'Laptop-Akku' },
         { id: 't3', column: 'erledigt', label: 'Drucker Lehrerzimmer' },
+    ]);
+    const [wahl, setWahl] = useState<BoardItem[]>([
+        { id: 'w1', column: 'offen', label: 'Anna Muster' },
+        { id: 'w2', column: 'offen', label: 'Ben Beispiel' },
+        { id: 'w3', column: 'kochen', label: 'Chiara Rossi' },
+        { id: 'w4', column: 'kochen', label: 'Dario Keller', locked: 'Fest zugeteilt' },
+        { id: 'w5', column: 'theater', label: 'Elin Graf' },
     ]);
     return (
         <BausteinSeite
@@ -397,6 +446,21 @@ export function DragDropSeite() {
                             onMove={(id, col) => setTickets((k) => k.map((x) => (x.id === id ? { ...x, column: col } : x)))}
                         />
                     </Example>
+                    <Example label="Plätze, gesperrte Ziele und Bestätigung">
+                        <AssignBoard
+                            label="Wahlfächer"
+                            columns={WAHLFAECHER}
+                            items={wahl}
+                            onMove={async (id, col) => {
+                                await new Promise((r) => window.setTimeout(r, 800));
+                                if (col === 'theater') return { error: 'Theater ist inzwischen voll belegt.' };
+                                setWahl((k) => k.map((x) => (x.id === id ? { ...x, column: col } : x)));
+                            }}
+                        />
+                    </Example>
+                    <Example label="Nur ansehen">
+                        <AssignBoard label="Wahlfächer, nur ansehen" columns={WAHLFAECHER} items={wahl} onMove={() => undefined} readOnly />
+                    </Example>
                 </div>
             }
             code={`
@@ -404,10 +468,21 @@ import { SortableList, AssignBoard } from '@eduksx/ui';
 
 <SortableList label="Traktanden" items={liste} onReorder={setListe} />
 <AssignBoard label="Einteilung" columns={gruppen} items={karten} onMove={(id, spalte) => …} />
+
+// Plätze, gesperrte Ziele und Bestätigung durch den Server
+<AssignBoard
+  label="Wahlfächer"
+  columns={[{ id: 'kochen', title: 'Kochen', capacity: 12 }, { id: 'robotik', title: 'Robotik', locked: 'Anmeldung geschlossen' }]}
+  items={karten}
+  onMove={async (id, spalte) => { const r = await api.zuteilen(id, spalte); if (!r.ok) return { error: r.grund }; neuLaden(); }}
+  readOnly={!darfZuteilen}
+/>
 `}
             pruefen={[
                 'Alles geht auch ohne Ziehen: Griff + Leertaste/Pfeile/Leertaste, Esc bricht ab; Knöpfe «Nach oben/unten»',
                 'Zuordnen und Kanban: Karte ziehen oder «Nach …» wählen',
+                'Volle und gesperrte Spalten nehmen nichts an, der Grund steht dabei',
+                'Lehnt der Server ab, bleibt die Karte am alten Ort und der Grund erscheint',
                 'Jede Änderung wird angesagt',
                 'Dateien: Datei hochladen; Tabellen-Spalten: Spaltenmenü',
             ]}

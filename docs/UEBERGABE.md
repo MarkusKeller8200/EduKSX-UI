@@ -5,28 +5,41 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Externes UI-Review umgesetzt (#386–#388, #390–#396)
+
+- Auftrag vom 26.12.2026: das Review-Papier vollständig umsetzen, Rückfragen gesammelt stellen. Status: Im Test nach dem Merge.
+- Fehler: doppelte Diagrammfarben in Blau und Violett, Überbelegung bei `MeterBar`, Springen im `ChatThread` (#386). Status: Im Test.
+- Campus: weichere Schatten für Menüs und Dialoge, kräftigerer Seitenverlauf, Kennzahlen mit Ton und Ziel (#387). Status: Im Test.
+- Neu: `FilterChips`, `SelectionBar`, `ExportMenu`, `RecordTabs`, `ProtectedValue`, `AlphabetBar`, `ErrorPage` und die
+  Seitenmuster Cockpit und Öffentliche Startseite. Erweitert: `Combobox`, `MultiSelect`, `AssignBoard`. Status: Im Test.
+- Tabelle mit Daten vom Server (#389) kam mit PR #383. Status: Im Test.
+- Campus in einem echten Modul erproben: EduKSX-Glossary#915. Status: Offen.
+- Rollen und Protokollfrist zu `ProtectedValue` legt jedes Modul mit dem Datenschutz fest. Status: Offen.
+- Nicht geprüft: Screenreader, echtes Handy (Fahren über die A–Z-Leiste), Einbau in einem Modul. Status: Offen.
+
 ## Nachtrag 26.12.2026 – Lücken aus dem Vergleich mit dem INTRANET (#379–#382)
 
 - Auftrag vom 26.12.2026: Vor dem Ausbau der alten Prototypen-Übersicht im INTRANET Soll und Ist verglichen, alle 40
   Bausteine sind da, acht Lücken ergänzen (Kachel «Alles jetzt, auch die Tabelle»).
 - #379 Benutzermenü mit Kopf und Profilbild, #380 Seitenmuster «Versionen», #381 Seitenkopf, Anhang, Datumsauswahl und
-  Knopfgruppe: PR #383, Referenzbilder der betroffenen Seiten neu. Status: Im Test nach dem Merge.
+  Knopfgruppe: PR #383 gemergt (079d879), Referenzbilder der betroffenen Seiten neu. Status: Im Test.
 - #382 Tabelle bearbeiten wie in Excel und #389 Laden, Fehler, Seite für Seite (Review-Punkt A17), ebenfalls PR #383.
-  Status: Im Test nach dem Merge.
-- Nicht geprüft: Screenreader, Einfügen aus einem echten Excel unter Windows, Safari und Firefox. Status: Offen.
-- Ausbau im INTRANET als eigenes Issue dort, erst wenn #382 fertig ist. Vorher offene Wünsche auf dem Server des INTRANET
-  durchsehen. Status: Offen.
+  Status: Im Test.
+- Nicht geprüft: Screenreader, Einfügen aus einem echten Excel unter Windows, Safari und Firefox (#398,
+  `triage`). Status: Offen.
+- Wünsche auf dem Server des INTRANET am 26.12.2026 durchgesehen: keine offen. Status: Erledigt.
+- Ausbau im INTRANET als Issue 251 im dortigen Repository. Status: In Arbeit.
 
 ## Nachtrag 26.12.2026 – Übersicht als Inhaltsverzeichnis (#372)
 
 - Auftrag vom 26.12.2026 (Kachel «Ganzer Vorschlag», anhand von Bildern): nummeriertes Inhaltsverzeichnis, deutsche Namen
   mit Code-Name daneben, «Freigaben & Status» als eigene Seite, Untergruppe «Personen & Rechte» in den Fachbausteinen.
   PR #373 gemergt. Status: Im Test.
-- #375 (Auftrag vom 26.12.2026): «Freigaben & Status» gruppiert, nummeriert und sortierbar mit `DataTable`. Status: Im Test
-  nach dem Merge.
-- #378 (Kachel vom 26.12.2026): Icon je Seite im Menü und im Inhaltsverzeichnis (`site/src/seiten-icons.ts`). Status: Im
-  Test nach dem Merge.
-- Nicht geprüft: Screenreader. Status: Offen.
+- #375 (Auftrag vom 26.12.2026): «Freigaben & Status» gruppiert, nummeriert und sortierbar mit `DataTable`.
+  PR #376 gemergt (04eb3d1). Status: Im Test.
+- #378 (Kachel vom 26.12.2026): Icon je Seite im Menü und im Inhaltsverzeichnis (`site/src/seiten-icons.ts`),
+  ebenfalls PR #376. Status: Im Test.
+- Nicht geprüft: Screenreader (#398, `triage`). Status: Offen.
 
 ## Nachtrag 26.12.2026 – Anmeldung, Einmalcode und zweiter Faktor (#374)
 

@@ -176,6 +176,7 @@ export { Switch } from './components/switch';
 export type { SwitchProps } from './components/switch';
 export { Combobox, MultiSelect, normalizeSearch, filterOptions } from './components/combobox';
 export type { ComboboxOption, ComboboxProps, MultiSelectProps } from './components/combobox';
+export type { OptionSearch } from './lib/option-search';
 export { DatePicker, parseDate, formatDate } from './components/date-picker';
 export type { DatePickerProps } from './components/date-picker';
 export { FileDrop, Attachment, checkFiles, acceptsFile, formatBytes } from './components/file-upload';
@@ -195,8 +196,7 @@ export { Heading, Lead, Text, Blockquote, InlineCode, Kbd, KbdGroup, Separator, 
 export { Item, ItemList, ItemGroup } from './components/item';
 export type { ItemProps } from './components/item';
 export { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptyState, formatChange } from './components/card';
-export type { PageHeaderProps } from './components/card';
-export type { MetricProps } from './components/card';
+export type { MetricProps, MetricTone, PageHeaderProps } from './components/card';
 export { StageBadge, versionWithStage } from './components/badge';
 export type { ReleaseStage } from './components/badge';
 export { Badge, PendingBadge, ValueBadge, CountBadge, Avatar, AvatarGroup, initials, countText, VALUE_COLORS, VALUE_COLOR_CLASSES } from './components/badge';

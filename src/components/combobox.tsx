@@ -1,8 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { useOptionSearch, type OptionSearch } from '../lib/option-search';
 import { OPEN_UP_CLASSES, useOpenUpwards } from '../lib/placement';
 import { Button, IconButton } from './button';
 import { FIELD_CONTROL_CLASSES, useFieldControl } from './field';
+import { Spinner } from './loading';
 import { CheckSymbol, ChevronDownSymbol, SearchSymbol, XSymbol } from './symbols';
 
 /*
@@ -12,6 +14,9 @@ import { CheckSymbol, ChevronDownSymbol, SearchSymbol, XSymbol } from './symbols
  *   (eine Person aus 500, ein Gerät); bis etwa 15 Einträge genügt das Dropdown (NativeSelect).
  * - MultiSelect: mehrere Werte (Klassen, Zielgruppen) mit Suche, «Alle»/«Keine» und den gewählten Werten als
  *   Kennzeichen, die sich einzeln entfernen lassen. Die Liste besteht aus Kontrollkästchen (Tastatur wie gewohnt).
+ *   Im `Field` übernimmt sie Beschriftung, Hinweis, Fehler, Pflicht und Gesperrt wie jedes andere Feld (#388).
+ * - `onSearch` lädt die Treffer beim Tippen vom Server, statt alle Einträge in den Browser zu geben (#388): Pflicht bei
+ *   langen Personenlisten (Datenminimierung). `selected` nennt dann die Beschriftung der bereits gewählten Werte.
  */
 
 export type ComboboxOption = { value: string; label: string; hint?: string; disabled?: boolean };
@@ -31,8 +36,42 @@ export function filterOptions(options: ComboboxOption[], query: string): Combobo
     });
 }
 
-export type ComboboxProps = {
-    options: ComboboxOption[];
+/** Angaben für Treffer vom Server (#388) */
+type ServerSearchProps = {
+    /** lädt die Treffer beim Tippen; `options` entfällt dann */
+    onSearch?: OptionSearch;
+    /** ab so vielen Zeichen wird gesucht (Vorgabe 2) */
+    minChars?: number;
+};
+
+/** Zeile in der Liste, solange der Server keine Treffer liefert. */
+function SuchHinweis({ zustand, minChars, onRetry }: { zustand: 'kurz' | 'laedt' | 'fehler'; minChars: number; onRetry: () => void }) {
+    if (zustand === 'kurz') return <>Mindestens {minChars} Zeichen eingeben.</>;
+    if (zustand === 'laedt')
+        return (
+            <span className="inline-flex items-center gap-2">
+                <Spinner /> Wird gesucht …
+            </span>
+        );
+    return (
+        <span className="grid justify-items-center gap-2">
+            Die Suche ist fehlgeschlagen.
+            <Button size="sm" variant="outline" onMouseDown={(e) => e.preventDefault()} onClick={onRetry}>
+                Nochmals versuchen
+            </Button>
+        </span>
+    );
+}
+
+const ansageServer = (zustand: 'kurz' | 'laedt' | 'fehler' | 'bereit', anzahl: number) => (zustand === 'laedt' ? 'Wird gesucht' : zustand === 'fehler' ? 'Die Suche ist fehlgeschlagen' : zustand === 'bereit' ? `${anzahl} Treffer` : '');
+
+const LISTE = cn('absolute top-full right-0 left-0 z-(--layer-dropdown) mt-1 max-h-64 overflow-auto rounded-md border border-border bg-popover text-sm text-popover-foreground shadow-lg', OPEN_UP_CLASSES);
+
+export type ComboboxProps = ServerSearchProps & {
+    /** alle Einträge; mit `onSearch` weglassen */
+    options?: ComboboxOption[];
+    /** gewählter Eintrag, wenn er nicht in `options` steht (mit `onSearch`) */
+    selected?: ComboboxOption | null;
     value: string | null;
     onChange: (value: string | null) => void;
     placeholder?: string;
@@ -47,18 +86,25 @@ export type ComboboxProps = {
     className?: string;
 };
 
-export function Combobox({ options, value, onChange, placeholder = 'Suchen …', emptyText = 'Nichts gefunden.', limit = 50, className, ...rest }: ComboboxProps) {
+export function Combobox({ options = [], selected, onSearch, minChars = 2, value, onChange, placeholder = 'Suchen …', emptyText = 'Nichts gefunden.', limit = 50, className, ...rest }: ComboboxProps) {
     const p = useFieldControl(rest);
     const listId = useId();
-    const gewaehlt = options.find((o) => o.value === value) ?? null;
+    const [gemerkt, setGemerkt] = useState<ComboboxOption | null>(null);
+    const gewaehlt = [...options, selected, gemerkt].find((o) => o && o.value === value) ?? null;
     const [text, setText] = useState(gewaehlt?.label ?? '');
     const [offen, setOffen] = useState(false);
     const [aktiv, setAktiv] = useState(0);
     const rahmen = useRef<HTMLDivElement>(null);
     const feld = useRef<HTMLInputElement>(null);
     const liste = useRef<HTMLUListElement>(null);
-    const treffer = useMemo(() => filterOptions(options, offen && text !== gewaehlt?.label ? text : '').slice(0, limit), [options, text, offen, gewaehlt, limit]);
+    const suchtext = offen && text !== gewaehlt?.label ? text : '';
+    const server = useOptionSearch(onSearch, suchtext, offen, minChars);
+    const lokal = useMemo(() => (onSearch ? [] : filterOptions(options, suchtext).slice(0, limit)), [onSearch, options, suchtext, limit]);
+    const treffer = onSearch ? server.treffer.slice(0, limit) : lokal;
+    const zustand = onSearch ? server.zustand : 'bereit';
+    const hinweis = useRef<HTMLDivElement>(null);
     useOpenUpwards(liste, offen, treffer.length);
+    useOpenUpwards(hinweis, offen && zustand !== 'bereit', treffer.length);
 
     useEffect(() => {
         if (!offen) setText(gewaehlt?.label ?? '');
@@ -74,6 +120,7 @@ export function Combobox({ options, value, onChange, placeholder = 'Suchen …',
 
     const waehlen = (o: ComboboxOption) => {
         if (o.disabled) return;
+        setGemerkt(o);
         onChange(o.value);
         setText(o.label);
         setOffen(false);
@@ -108,13 +155,14 @@ export function Combobox({ options, value, onChange, placeholder = 'Suchen …',
                     if (e.key === 'ArrowDown') {
                         e.preventDefault();
                         if (!offen) setOffen(true);
-                        else setAktiv((a) => Math.min(a + 1, treffer.length - 1));
+                        else setAktiv((a) => Math.min(a + 1, Math.max(treffer.length - 1, 0)));
                     } else if (e.key === 'ArrowUp') {
                         e.preventDefault();
                         setAktiv((a) => Math.max(a - 1, 0));
                     } else if (e.key === 'Enter' && offen) {
                         e.preventDefault();
-                        if (treffer[aktiv]) waehlen(treffer[aktiv]);
+                        if (zustand === 'fehler') server.nochmals();
+                        else if (treffer[aktiv]) waehlen(treffer[aktiv]);
                     } else if (e.key === 'Escape') {
                         if (offen) {
                             e.preventDefault();
@@ -128,12 +176,18 @@ export function Combobox({ options, value, onChange, placeholder = 'Suchen …',
                 className={cn(FIELD_CONTROL_CLASSES, 'h-9 py-1 pr-9 pl-9')}
             />
             <ChevronDownSymbol className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            {offen && (
+            {offen && zustand !== 'bereit' && (
+                <div ref={hinweis} data-edx="auswahl-suche" data-slot="combobox-status" className={cn(LISTE, 'px-2 py-3 text-center text-muted-foreground')}>
+                    <ul id={listId} role="listbox" aria-busy={zustand === 'laedt' || undefined} />
+                    <SuchHinweis zustand={zustand} minChars={minChars} onRetry={server.nochmals} />
+                </div>
+            )}
+            {offen && zustand === 'bereit' && (
                 <ul
                     ref={liste}
                     id={listId}
                     role="listbox"
-                    className={cn('absolute top-full right-0 left-0 z-(--layer-dropdown) mt-1 max-h-64 overflow-auto rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg', OPEN_UP_CLASSES)}
+                    className={cn(LISTE, 'p-1')}
                 >
                     {treffer.length === 0 && (
                         <li role="presentation" className="px-2 py-3 text-center text-muted-foreground">
@@ -164,37 +218,56 @@ export function Combobox({ options, value, onChange, placeholder = 'Suchen …',
                 </ul>
             )}
             <span className="sr-only" aria-live="polite">
-                {offen ? `${treffer.length} ${treffer.length === 1 ? 'Treffer' : 'Treffer'}` : ''}
+                {offen ? ansageServer(zustand, treffer.length) : ''}
             </span>
         </div>
     );
 }
 
-export type MultiSelectProps = {
-    options: ComboboxOption[];
+export type MultiSelectProps = ServerSearchProps & {
+    /** alle Einträge; mit `onSearch` weglassen */
+    options?: ComboboxOption[];
+    /** bereits gewählte Einträge, wenn sie nicht in `options` stehen (mit `onSearch`) */
+    selected?: ComboboxOption[];
     value: string[];
     onChange: (value: string[]) => void;
     /** Name der Auswahl, z. B. «Klassen» (für Knopf, Liste und Kennzeichen) */
     label: string;
     placeholder?: string;
+    id?: string;
+    disabled?: boolean;
+    required?: boolean;
+    'aria-describedby'?: string;
+    'aria-invalid'?: boolean;
     className?: string;
 };
 
-export function MultiSelect({ options, value, onChange, label, placeholder = 'Auswählen …', className }: MultiSelectProps) {
+export function MultiSelect({ options = [], selected = [], onSearch, minChars = 2, value, onChange, label, placeholder = 'Auswählen …', className, ...rest }: MultiSelectProps) {
+    // Ein Knopf kennt weder Pflicht noch Ungültig; die Rolle «combobox» mit Fenster schon (ARIA 1.2).
+    const { required, disabled, ...feld } = useFieldControl(rest);
+    const [gemerkt, setGemerkt] = useState<ComboboxOption[]>([]);
     const [offen, setOffen] = useState(false);
     const [suche, setSuche] = useState('');
     const panelId = useId();
     const rahmen = useRef<HTMLDivElement>(null);
     const flaeche = useRef<HTMLDivElement>(null);
     const suchfeld = useRef<HTMLInputElement>(null);
-    const treffer = filterOptions(options, suche);
+    const server = useOptionSearch(onSearch, suche, offen, minChars);
+    const treffer = onSearch ? server.treffer : filterOptions(options, suche);
+    const zustand = onSearch ? server.zustand : 'bereit';
     useOpenUpwards(flaeche, offen, treffer.length);
     // Erst nach dem Platzieren fokussieren; nach oben geöffnet ist die Liste schon ganz sichtbar, Scrollen würde das Feld verschieben
     useEffect(() => {
         if (offen) suchfeld.current?.focus({ preventScroll: flaeche.current?.dataset.side === 'top' });
     }, [offen]);
-    const gewaehlt = options.filter((o) => value.includes(o.value));
-    const umschalten = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : options.filter((o) => o.value === v || value.includes(o.value)).map((o) => o.value));
+    // Reihenfolge der Liste; mit Treffern vom Server in der Reihenfolge der Wahl
+    const bekannt = [...options, ...selected, ...gemerkt];
+    const gewaehlt = onSearch ? value.flatMap((v) => bekannt.find((o) => o.value === v) ?? []) : options.filter((o) => value.includes(o.value));
+    const umschalten = (o: ComboboxOption) => {
+        if (onSearch) setGemerkt((g) => [...g.filter((x) => x.value !== o.value), o]);
+        if (value.includes(o.value)) onChange(value.filter((x) => x !== o.value));
+        else onChange(onSearch ? [...value, o.value] : options.filter((x) => x.value === o.value || value.includes(x.value)).map((x) => x.value));
+    };
     useEffect(() => {
         if (!offen) return;
         const klick = (e: MouseEvent) => {
@@ -206,7 +279,13 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
     return (
         <div data-edx="mehrfachauswahl" ref={rahmen} className={cn('relative grid gap-2', className)} data-slot="multi-select">
             <button
+                {...feld}
                 type="button"
+                role="combobox"
+                aria-haspopup="dialog"
+                aria-label={feld.id ? undefined : label}
+                aria-required={required || undefined}
+                disabled={disabled}
                 aria-expanded={offen}
                 data-state={offen ? 'open' : 'closed'}
                 aria-controls={panelId}
@@ -222,7 +301,7 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
                 <div
                     ref={flaeche}
                     id={panelId}
-                    role="group"
+                    role="dialog"
                     aria-label={label}
                     onKeyDown={(e) => {
                         if (e.key === 'Escape') {
@@ -246,33 +325,40 @@ export function MultiSelect({ options, value, onChange, label, placeholder = 'Au
                         />
                     </div>
                     <div className="flex gap-2">
-                        <Button size="sm" variant="ghost" onClick={() => onChange([...new Set([...value, ...treffer.filter((o) => !o.disabled).map((o) => o.value)])])}>
-                            Alle
-                        </Button>
-                        <Button size="sm" variant="ghost" onClick={() => onChange(suche ? value.filter((v) => !treffer.some((o) => o.value === v)) : [])}>
+                        {!onSearch && (
+                            <Button size="sm" variant="ghost" onClick={() => onChange([...new Set([...value, ...treffer.filter((o) => !o.disabled).map((o) => o.value)])])}>
+                                Alle
+                            </Button>
+                        )}
+                        <Button size="sm" variant="ghost" onClick={() => onChange(suche && !onSearch ? value.filter((v) => !treffer.some((o) => o.value === v)) : [])}>
                             Keine
                         </Button>
                     </div>
-                    <ul className="max-h-56 overflow-auto">
-                        {treffer.length === 0 && <li className="px-2 py-3 text-center text-muted-foreground">Nichts gefunden.</li>}
+                    <ul className="max-h-56 overflow-auto" aria-busy={zustand === 'laedt' || undefined}>
+                        {treffer.length === 0 && <li className="px-2 py-3 text-center text-muted-foreground">{zustand === 'bereit' ? 'Nichts gefunden.' : <SuchHinweis zustand={zustand} minChars={minChars} onRetry={server.nochmals} />}</li>}
                         {treffer.map((o) => (
                             <li key={o.value}>
                                 <label className={cn('flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent', o.disabled && 'cursor-not-allowed opacity-50')}>
-                                    <input type="checkbox" className="size-4 accent-primary-mark" checked={value.includes(o.value)} disabled={o.disabled} onChange={() => umschalten(o.value)} />
+                                    <input type="checkbox" className="size-4 accent-primary-mark" checked={value.includes(o.value)} disabled={o.disabled} onChange={() => umschalten(o)} />
                                     <span className="flex-1">{o.label}</span>
                                     {o.hint && <span className="text-xs text-muted-foreground">{o.hint}</span>}
                                 </label>
                             </li>
                         ))}
                     </ul>
+                    {onSearch && (
+                        <span className="sr-only" aria-live="polite">
+                            {ansageServer(zustand, treffer.length)}
+                        </span>
+                    )}
                 </div>
             )}
             {gewaehlt.length > 0 && (
                 <ul aria-label={`Gewählte ${label}`} className="flex flex-wrap gap-1.5">
                     {gewaehlt.map((o) => (
-                        <li key={o.value} className="inline-flex items-center gap-0.5 rounded-full border border-border bg-muted py-0.5 pr-0.5 pl-2.5 text-xs font-medium">
+                        <li key={o.value} className={cn('inline-flex items-center gap-0.5 rounded-full border border-border bg-muted py-0.5 pl-2.5 text-xs font-medium', disabled ? 'min-h-7 pr-2.5' : 'pr-0.5')}>
                             {o.label}
-                            <RemoveChip label={`${o.label} entfernen`} onRemove={() => onChange(value.filter((v) => v !== o.value))} />
+                            {!disabled && <RemoveChip label={`${o.label} entfernen`} onRemove={() => onChange(value.filter((v) => v !== o.value))} />}
                         </li>
                     ))}
                 </ul>

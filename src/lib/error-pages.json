@@ -1,0 +1,30 @@
+{
+    "forbidden": {
+        "code": 403,
+        "title": "Kein Zugriff",
+        "text": "Du bist angemeldet, hast für diese Seite aber keine Berechtigung. Wende dich an die Person, die das Modul an deiner Schule verwaltet.",
+        "titleEn": "No access",
+        "textEn": "You are signed in but not allowed to see this page. Please contact the person who manages this module at your school."
+    },
+    "not-found": {
+        "code": 404,
+        "title": "Seite nicht gefunden",
+        "text": "Die Adresse stimmt nicht, oder der Inhalt wurde verschoben oder gelöscht.",
+        "titleEn": "Page not found",
+        "textEn": "The address is wrong, or the content has been moved or deleted."
+    },
+    "expired": {
+        "code": 419,
+        "title": "Sitzung abgelaufen",
+        "text": "Du warst längere Zeit nicht aktiv. Melde dich neu an, danach geht es weiter. Nicht gespeicherte Eingaben sind möglicherweise verloren.",
+        "titleEn": "Session expired",
+        "textEn": "You have been inactive for a while. Please sign in again to continue. Unsaved input may be lost."
+    },
+    "server": {
+        "code": 500,
+        "title": "Etwas ist schiefgelaufen",
+        "text": "Der Fehler liegt bei uns, nicht bei dir. Versuche es in ein paar Minuten nochmals.",
+        "titleEn": "Something went wrong",
+        "textEn": "The error is on our side, not yours. Please try again in a few minutes."
+    }
+}

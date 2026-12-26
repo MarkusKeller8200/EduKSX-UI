@@ -232,7 +232,8 @@ Kompakt nur ab `desk`), «Animationen reduzieren» (`eduksx:bewegung`, setzt `--
 
 Je Stil ein Satz Werte in `tokens/stile.json` (Titelschrift, Radien, Schatten, Seitenfläche, Startbild), ausgegeben als
 `[data-stil="…"]` in `tokens.css`. Keine Farb-Tokens. Neue Tokens `font.title`, `radius.button`, `shadow.card`,
-`shadow.flat`. Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Status: Im Test.
+`shadow.flat`. Campus setzt auch `shadow.md` und `shadow.lg` weicher und grösser, damit Menüs und Dialoge zu den Karten passen (#387,
+Status: Im Test). Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Status: Erledigt (0.16.0).
 
 ## 5. Animation (#26, BESCHLOSSEN 22.11.2026)
 

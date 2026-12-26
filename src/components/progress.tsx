@@ -5,7 +5,7 @@ import { cn } from '../lib/cn';
  * Baustein «Fortschritt» (Daten anzeigen, KONZEPT-BAUSTEINE 2.41): Fortschrittsbalken für Import, Versand oder Abgabe.
  * Bestimmt mit Prozent (Wert steht als Text daneben) oder unbestimmt (`value` weglassen, Dauer unbekannt; ohne
  * aria-valuenow). Kennzahl mit Balken: «38 von 50 Lizenzen» – Zahl als Text, Balken nur zusätzlich; ab `warnAt`
- * Warnfarbe, ab 100 % Fehlerfarbe (immer mit Text). Ringe im Cockpit bleiben `ProgressRing`.
+ * Warnfarbe, ab 100 % Fehlerfarbe (immer mit Text: «voll», darüber «1 zu viel»). Ringe im Cockpit bleiben `ProgressRing`.
  */
 
 export function percentOf(value: number, max: number): number {
@@ -57,7 +57,8 @@ export function Progress({ label, value, max = 100, showValue = true, hint, tone
 }
 
 export function MeterBar({ label, value, max, unit = '', warnAt = 0.9, className }: { label: ReactNode; value: number; max: number; unit?: string; warnAt?: number; className?: string }) {
-    const ratio = max > 0 ? value / max : 0;
+    const ratio = max > 0 ? value / max : value > 0 ? 1 : 0;
+    const zuViel = value > max ? value - max : 0;
     const tone = ratio >= 1 ? 'destructive' : ratio >= warnAt ? 'warning' : 'default';
     const fmt = (n: number) => n.toLocaleString('de-CH');
     return (
@@ -69,10 +70,10 @@ export function MeterBar({ label, value, max, unit = '', warnAt = 0.9, className
                         <span className="font-semibold text-foreground">{fmt(value)}</span> von {fmt(max)}
                         {unit && ` ${unit}`}
                     </span>
-                    {tone === 'destructive' && <span className="text-destructive-foreground"> (voll)</span>}
+                    {tone === 'destructive' && <span className="text-destructive-foreground"> ({zuViel > 0 ? `${fmt(zuViel)} zu viel` : 'voll'})</span>}
                 </span>
             </div>
-            <div role="meter" aria-label={typeof label === 'string' ? label : undefined} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} className="h-2 overflow-hidden rounded-full bg-muted">
+            <div role="meter" aria-label={typeof label === 'string' ? label : undefined} aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(value, max)} aria-valuetext={zuViel > 0 ? `${fmt(value)} von ${fmt(max)}${unit ? ` ${unit}` : ''}, ${fmt(zuViel)} zu viel` : undefined} className="h-2 overflow-hidden rounded-full bg-muted">
                 <div className={cn('h-full rounded-full', TONE[tone])} style={{ width: `${percentOf(value, max)}%` }} />
             </div>
         </div>
