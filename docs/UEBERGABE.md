@@ -12,10 +12,22 @@ nachführen.
 - Campus: weichere Schatten für Menüs und Dialoge, kräftigerer Seitenverlauf, Kennzahlen mit Ton und Ziel (#387). Status: Im Test.
 - Neu: `FilterChips`, `SelectionBar`, `ExportMenu`, `RecordTabs`, `ProtectedValue`, `AlphabetBar`, `ErrorPage` und die
   Seitenmuster Cockpit und Öffentliche Startseite. Erweitert: `Combobox`, `MultiSelect`, `AssignBoard`. Status: Im Test.
-- Tabelle mit Daten vom Server (#389) läuft im Pull Request zu #379–#382. Status: In Arbeit.
+- Tabelle mit Daten vom Server (#389) kam mit PR #383. Status: Im Test.
 - Campus in einem echten Modul erproben: EduKSX-Glossary#915. Status: Offen.
 - Rollen und Protokollfrist zu `ProtectedValue` legt jedes Modul mit dem Datenschutz fest. Status: Offen.
 - Nicht geprüft: Screenreader, echtes Handy (Fahren über die A–Z-Leiste), Einbau in einem Modul. Status: Offen.
+
+## Nachtrag 26.12.2026 – Lücken aus dem Vergleich mit dem INTRANET (#379–#382)
+
+- Auftrag vom 26.12.2026: Vor dem Ausbau der alten Prototypen-Übersicht im INTRANET Soll und Ist verglichen, alle 40
+  Bausteine sind da, acht Lücken ergänzen (Kachel «Alles jetzt, auch die Tabelle»).
+- #379 Benutzermenü mit Kopf und Profilbild, #380 Seitenmuster «Versionen», #381 Seitenkopf, Anhang, Datumsauswahl und
+  Knopfgruppe: PR #383, Referenzbilder der betroffenen Seiten neu. Status: Im Test nach dem Merge.
+- #382 Tabelle bearbeiten wie in Excel und #389 Laden, Fehler, Seite für Seite (Review-Punkt A17), ebenfalls PR #383.
+  Status: Im Test nach dem Merge.
+- Nicht geprüft: Screenreader, Einfügen aus einem echten Excel unter Windows, Safari und Firefox. Status: Offen.
+- Ausbau im INTRANET als eigenes Issue dort, erst wenn #382 fertig ist. Vorher offene Wünsche auf dem Server des INTRANET
+  durchsehen. Status: Offen.
 
 ## Nachtrag 26.12.2026 – Übersicht als Inhaltsverzeichnis (#372)
 

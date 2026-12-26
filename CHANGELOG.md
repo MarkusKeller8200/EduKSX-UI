@@ -29,6 +29,20 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Einheitlicher Einstieg für lokales Docker (#367):** `docker/lokal.sh` baut und startet den Container `eduksx-ui` über
   Compose, `--nur-bauen` baut nur das Abbild. `docker-lokal.ps1` und `aktualisieren.ps1` rufen ihn auf. Prototypen und
   Berichte bleiben erhalten. `EDX-UI:allgemein`
+- **Seitenmuster «Versionen» (#380, KONZEPT-OBERFLAECHE §3.17):** installierte Version mit Stufe und Build, Fehler melden, Idee
+  vorschlagen und die Neuerungen je Version. `EDX-UI:muster-versionen`
+- **Benutzermenü (#379, KONZEPT-BAUSTEINE §2.17a):** `SideNavUser` zeigt mit `image` das Profilbild und beginnt das Menü mit
+  Bild, Name, E-Mail und Rolle (`email`, `role`); `DropdownMenu` kennt dafür `header`. `EDX-UI:menue`
+- **Avatar (#379):** `initials` ersetzt die Initialen aus dem Namen. `EDX-UI:badges`
+- **Datumsauswahl (#381):** Monat und Jahr lassen sich direkt wählen. `EDX-UI:datumsauswahl`
+- **Anhang (#381):** `Attachment` zeigt mit `onRetry` bei einem Fehler «Nochmals versuchen». `EDX-UI:datei-hochladen`
+- **Seitenkopf (#381):** `PageHeader` mit `inline` stellt die Knöpfe auf die Titelzeile. `EDX-UI:karten`
+- **Knopfgruppe (#381):** `ButtonGroup` mit `orientation="vertical"`. `EDX-UI:knopfgruppe`
+- **Tabelle wie in Excel (#382, KONZEPT-BAUSTEINE §2.4a):** In jeder bearbeitbaren `DataTable` lassen sich Bereiche wählen,
+  kopieren, einfügen, ausfüllen und leeren, auch von und nach Excel; Ctrl+Y wiederholt. Neue Spaltentypen `date` und
+  `multi`. Nach Bedarf: `createRow`, `filterBuilder`, `reorderable`, `onViewsChange`, `rowMenu`. `EDX-UI:tabellen`
+- **Tabelle lädt vom Server (#389, KONZEPT-BAUSTEINE §2.4a):** `DataTable` zeigt «Lädt» (`loading`) und Fehler (`error`,
+  `onRetry`) und holt grosse Listen Seite für Seite (`server`). `EDX-UI:tabellen`
 
 - **Anmeldung für alle Module (#374, KONZEPT-BAUSTEINE §2.47):** `LoginForm` kennt neu Passkey (`onPasskey`), eingeschaltete
   Anbieter (`providers`: Ident, Microsoft, Google, Edulog, weitere), `identifier` (Benutzername, E-Mail oder beides),
@@ -50,7 +64,7 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `EDX-UI:alphabet-leiste`
 - **Fehlerseiten (#395, §2.88):** `ErrorPage` in `@eduksx/ui/experimental` und fertige Dateien `@eduksx/ui/fehlerseiten/403.html`,
   `404.html`, `419.html`, `500.html`. `EDX-UI:fehlerseiten`
-- **Seitenmuster Cockpit und Öffentliche Startseite mit Suche (#394, KONZEPT-OBERFLAECHE §3.17, §3.18).**
+- **Seitenmuster Cockpit und Öffentliche Startseite mit Suche (#394, KONZEPT-OBERFLAECHE §3.18, §3.19).**
   `EDX-UI:muster-cockpit` `EDX-UI:muster-oeffentlich`
 - **Treffer vom Server (#388, §2.30, §2.31):** `Combobox` und `MultiSelect` kennen `onSearch`, mit «Wird gesucht …», Fehler und
   neuem Versuch. `EDX-UI:auswahl-suche` `EDX-UI:mehrfachauswahl`

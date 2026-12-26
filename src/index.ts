@@ -188,13 +188,15 @@ export type { SortableItem, SortableListProps, BoardColumn, BoardItem, AssignBoa
 export { Questionnaire, isAnswered, answerText } from './components/questionnaire';
 export type { Question, Answers, QuestionnaireProps } from './components/questionnaire';
 // Daten anzeigen aus dem INTRANET (#138, KONZEPT-BAUSTEINE 2.4a, 2.36–2.46)
-export { DataTable, filterRows, sortRows, nextSort, matchesFilter, toCsv, cellText } from './components/data-table';
-export type { DataColumn, DataColumnType, DataRow, DataView, SortRule, DataTableProps } from './components/data-table';
+export { DataTable, filterRows, sortRows, nextSort, matchesFilter, toCsv, cellText, orderColumns } from './components/data-table';
+export { applyConditions, matchesCondition, dateRange, parseTsv, toTsv, parseCell, plainText, FILTER_OPS, FILTER_OP_LABELS } from './components/data-table-tools';
+export type { FilterCondition, FilterLogic, FilterOp } from './components/data-table-tools';
+export type { DataColumn, DataColumnType, DataRow, DataView, SortRule, DataTableProps, DataTableQuery, DataTableServer } from './components/data-table';
 export { Heading, Lead, Text, Blockquote, InlineCode, Kbd, KbdGroup, Separator, Prose } from './components/typography';
 export { Item, ItemList, ItemGroup } from './components/item';
 export type { ItemProps } from './components/item';
 export { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptyState, formatChange } from './components/card';
-export type { MetricProps, MetricTone } from './components/card';
+export type { MetricProps, MetricTone, PageHeaderProps } from './components/card';
 export { StageBadge, versionWithStage } from './components/badge';
 export type { ReleaseStage } from './components/badge';
 export { Badge, PendingBadge, ValueBadge, CountBadge, Avatar, AvatarGroup, initials, countText, VALUE_COLORS, VALUE_COLOR_CLASSES } from './components/badge';

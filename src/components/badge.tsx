@@ -181,8 +181,9 @@ export function initials(name: string): string {
 
 const AVATAR_SIZE = { sm: 'size-6 text-2xs', default: 'size-8 text-xs', lg: 'size-10 text-sm' } as const;
 
-export function Avatar({ name, src, size = 'default', className }: { name: string; src?: string; size?: keyof typeof AVATAR_SIZE; className?: string }) {
-    const [failed, setFailed] = useState(false);
+export function Avatar({ name, src, initials: eigene, size = 'default', className }: { name: string; src?: string; /** Vorgabe: aus dem Namen */ initials?: string; size?: keyof typeof AVATAR_SIZE; className?: string }) {
+    // je Adresse gemerkt, damit ein neues Bild wieder versucht wird
+    const [failed, setFailed] = useState<string | null>(null);
     return (
         <span
             data-edx="badges"
@@ -192,7 +193,7 @@ export function Avatar({ name, src, size = 'default', className }: { name: strin
             title={name}
             className={cn('relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted font-semibold text-muted-foreground', AVATAR_SIZE[size], className)}
         >
-            {src && !failed ? <img src={src} alt="" className="size-full object-cover" onError={() => setFailed(true)} /> : <span aria-hidden="true">{initials(name)}</span>}
+            {src && failed !== src ? <img src={src} alt="" className="size-full object-cover" onError={() => setFailed(src)} /> : <span aria-hidden="true">{eigene ?? initials(name)}</span>}
         </span>
     );
 }

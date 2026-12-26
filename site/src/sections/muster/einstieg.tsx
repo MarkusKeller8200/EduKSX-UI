@@ -13,7 +13,7 @@ import { PublicHero } from '../../../../src/components/public-hero';
 import { SearchSymbol } from '../../../../src/components/symbols';
 import { MusterSeite } from './muster-seite';
 
-/* Seitenmuster Cockpit und Öffentliche Startseite mit Suche (KONZEPT-OBERFLAECHE 3.17, 3.18, #394). Erfundene Daten. */
+/* Seitenmuster Cockpit und Öffentliche Startseite mit Suche (KONZEPT-OBERFLAECHE 3.18, 3.19, #394). Erfundene Daten. */
 
 const ZIEL = '#/muster-liste';
 
@@ -22,7 +22,7 @@ export function MusterCockpitSeite() {
     const nord = ort === 'nord';
     return (
         <MusterSeite
-            abschnitt="§3.17"
+            abschnitt="§3.18"
             beispiel={
                 <div className="grid gap-6">
                     <PageHeader
@@ -105,7 +105,7 @@ export function MusterOeffentlichSeite() {
     const treffer = EINTRAEGE.filter((e) => normalizeSearch(`${e.name} ${e.text}`).includes(n) && (!buchstabe || letterOf(e.name) === buchstabe));
     return (
         <MusterSeite
-            abschnitt="§3.18"
+            abschnitt="§3.19"
             beispiel={
                 <div className="grid gap-8">
                     <PublicHero

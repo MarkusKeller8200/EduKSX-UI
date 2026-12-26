@@ -141,8 +141,8 @@ Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, w
 | Ablauf in Schritten | Assistent (§3.12) | `Wizard` (mit `Stepper`) | Schritte untereinander |
 | Einstellungen | Einstellungen (§3.13) | `SettingRow`, `Switch`, `FieldGroup`, `FormActions`, `Toast` | Gruppen untereinander |
 | Suchen über alles | Suchtreffer (§3.14) | `SearchField`, `ToggleGroup`, `Item`, `Pagination` | Filter als Auswahl über der Liste |
-| Überblick für den Tag | Cockpit (§3.17) | `PageHeader`, `ItemList`, `Metric`, `TrendLine`, `MeterBar` | untereinander: Zu erledigen, Kennzahlen, Diagramme |
-| Ohne Anmeldung nachschlagen | Öffentliche Startseite mit Suche (§3.18) | `PublicHero`, `SearchField`, `AlphabetBar`, `Item`, `EmptyState` | Startbild kurz, Suche danach |
+| Überblick für den Tag | Cockpit (§3.18) | `PageHeader`, `ItemList`, `Metric`, `TrendLine`, `MeterBar` | untereinander: Zu erledigen, Kennzahlen, Diagramme |
+| Ohne Anmeldung nachschlagen | Öffentliche Startseite mit Suche (§3.19) | `PublicHero`, `SearchField`, `AlphabetBar`, `Item`, `EmptyState` | Startbild kurz, Suche danach |
 | Daten hinein und hinaus | Import/Export (§3.15) | `Wizard`, `FileDrop`, `ColumnMapping`, `Table`, `AlertDialog` | Zuordnung als Liste, Vorschau scrollt |
 
 **Ansicht wechseln (Auftrag vom 26.12.2026, UI-Review A14, #396):** Beim Wechsel zwischen Ansichten derselben Daten (Liste,
@@ -317,7 +317,21 @@ Betrieb, hinter der Anmeldung mit passender Rolle.
   Berechtigung, Parametern und Beispielen (nur erfundene Daten, kopierbar).
 - Eine interaktive Referenz (Scalar, Swagger UI) darf das Modul zusätzlich einbinden; sie gehört nicht in `@eduksx/ui`.
 
-### 3.17 Cockpit (#394)
+### 3.17 Versionen (#380)
+
+Jedes Modul hat eine Seite **Versionen**. Sie ist das Ziel der Versionsnummer in der Fusszeile (`AppFooter`) und der
+Version-Box in der Seitenleiste (`SideNavVersion`).
+
+- **Installierte Version** zuoberst: Nummer, Stufe (`StageBadge`), Build und Datum; bei Vorabversionen dazu die Zahl der
+  Änderungen seit der letzten Version und das Ziel.
+- **«Fehler melden»** und **«Idee vorschlagen»** öffnen das Formular des Moduls mit eingetragener Version. Es überträgt
+  keine Personendaten in ein öffentliches Repository.
+- **«Neuerungen als Mitteilung»** (Schalter, nur Verwaltung, gilt sofort): Nach einem Release erscheinen die Punkte «Für
+  Mitarbeitende» einmal als Mitteilung; Punkte mit einem Recht nur für Personen mit diesem Recht.
+- **Je Version eine Karte**, neueste zuerst, mit Datum und Abschnitten aus dem CHANGELOG (`Markdown`, ohne HTML). Die
+  laufende Version trägt «aktuell», Unveröffentlichtes heisst «In Entwicklung (Ziel x.y.z)».
+
+### 3.18 Cockpit (#394)
 
 Übersicht für den Tag, ergänzt §3.2. Auftrag vom 26.12.2026 (UI-Review, A13). Status: Im Test.
 
@@ -326,7 +340,7 @@ Betrieb, hinter der Anmeldung mit passender Rolle.
 - Ein Filter für die ganze Seite oben rechts; der Stand der Daten steht im Seitenkopf.
 - Nichts offen: «Nichts offen» statt einer leeren Fläche. Personen-Statistiken nur mit `StatCount` (DS17).
 
-### 3.18 Öffentliche Startseite mit Suche (#394)
+### 3.19 Öffentliche Startseite mit Suche (#394)
 
 Einstieg ohne Anmeldung, z. B. Glossary oder Codex. Auftrag vom 26.12.2026 (UI-Review, A13). Status: Im Test.
 
@@ -369,13 +383,15 @@ Einstieg ohne Anmeldung, z. B. Glossary oder Codex. Auftrag vom 26.12.2026 (UI-R
 | #148 | Seitenmuster Formular und Assistent | 0.8.0 |
 | #149 | Seitenmuster Einstellungen, Suchtreffer, Import/Export | 0.8.0 |
 | #152 | Zeitstrahl als Baustein (§3.3) | 0.9.0 |
+| #380 | Seitenmuster Versionen (§3.17) | 0.17.0 |
 | #391 | Dossier: Datensatz-Reiter und geschützter Wert (§3.5) | 0.17.0 |
-| #394 | Seitenmuster Cockpit und Öffentliche Startseite (§3.17, §3.18) | 0.17.0 |
+| #394 | Seitenmuster Cockpit und Öffentliche Startseite (§3.18, §3.19) | 0.17.0 |
 | #396 | Regel zum Wechsel der Ansicht, Status §2.1a | 0.17.0 |
 
 ## 6. Verlauf
 
-- 2026-12-26: §3.17 Cockpit, §3.18 Öffentliche Startseite, Regel zum Wechsel der Ansicht, §3.5 mit Bausteinen; §2.1a auf dem Stand von 0.16.0, Campus nachgeschärft (#387, #391, #394, #396).
+- 2026-12-26: §3.18 Cockpit, §3.19 Öffentliche Startseite, Regel zum Wechsel der Ansicht, §3.5 mit Bausteinen; §2.1a auf dem Stand von 0.16.0, Campus nachgeschärft (#387, #391, #394, #396).
+- 2026-12-26: Seitenmuster Versionen §3.17 (#380).
 - 2026-12-25: §2.1a Stil, Modul-Symbole und Startbild umgesetzt (#287, DS20); Rangfolge §2.4 ergänzt.
 - 2026-12-07: Seitenmuster §3.8–§3.15 (DS28, #146–#149), Entscheide O11–O15; Bausteine `Wizard`, `ErrorSummary`, `FormActions`, `ColumnMapping`; Testseite Gruppe «Seitenmuster».
 - 2026-12-07: Baustein `Workspace` für die Arbeitsfläche (#111), Testseite «Workspace (Arbeitsfläche)».

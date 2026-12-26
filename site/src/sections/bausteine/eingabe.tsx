@@ -12,7 +12,7 @@ import { RadioGroup } from '../../../../src/components/radio-group';
 import { Slider } from '../../../../src/components/slider';
 import { AssignBoard, SortableList, type BoardItem, type SortableItem } from '../../../../src/components/sortable';
 import { Switch } from '../../../../src/components/switch';
-import { LayoutGridSymbol, MenuSymbol } from '../../../../src/components/symbols';
+import { LayoutGridSymbol, MenuSymbol, MinusSymbol, PlusSymbol } from '../../../../src/components/symbols';
 import { Example } from '../../ui';
 import { BausteinSeite } from './vorlage';
 
@@ -54,6 +54,14 @@ export function KnopfgruppeSeite() {
                             <span className="italic">K</span>
                         </Button>
                     </ButtonGroup>
+                    <ButtonGroup label="Zoom" orientation="vertical">
+                        <Button variant="outline" size="icon" aria-label="Vergrössern">
+                            <PlusSymbol />
+                        </Button>
+                        <Button variant="outline" size="icon" aria-label="Verkleinern">
+                            <MinusSymbol />
+                        </Button>
+                    </ButtonGroup>
                 </Example>
             }
             code={`
@@ -61,6 +69,7 @@ import { ButtonGroup, Button } from '@eduksx/ui';
 
 <ButtonGroup label="Exportieren"><Button variant="outline">CSV</Button><Button variant="outline">Excel</Button></ButtonGroup>
 <ButtonGroup label="Ansicht"><Button variant="outline" aria-pressed={liste}>Liste</Button>…</ButtonGroup>
+<ButtonGroup label="Zoom" orientation="vertical">…</ButtonGroup>
 `}
             pruefen={['Knöpfe ohne Abstand, gemeinsamer Rahmen, Fokus vollständig sichtbar', 'Gruppe benannt (role="group")', 'Auswahl und Ein/Aus mit aria-pressed', 'Höchstens drei bis vier Knöpfe, sonst Menü «Weitere»']}
         />
@@ -342,6 +351,7 @@ export function DateiHochladenSeite() {
                         <p className="text-sm font-medium">Anhänge (Beispiele)</p>
                         <Attachment file={{ name: 'Geraeteliste.xlsx', size: 48_200 }} onRemove={() => undefined} />
                         <Attachment file={{ name: 'Quittung.pdf', size: 1_250_000 }} progress={45} />
+                        <Attachment file={{ name: 'Bericht.pdf', size: 820_000 }} error="Verbindung unterbrochen." onRetry={() => undefined} onRemove={() => undefined} />
                         <Attachment file={{ name: 'Foto.heic', size: 3_800_000 }} error="Dateityp nicht erlaubt (erlaubt: JPG, PNG)." onRemove={() => undefined} />
                     </div>
                 </Example>
@@ -350,8 +360,9 @@ export function DateiHochladenSeite() {
 import { FileDrop, Attachment } from '@eduksx/ui';
 
 <FileDrop files={dateien} onFilesChange={setDateien} accept=".csv,.xlsx" typeLabel="CSV oder Excel" maxSize={5_000_000} multiple />
+<Attachment file={datei} error="Verbindung unterbrochen." onRetry={nochmals} onRemove={entfernen} />
 `}
-            pruefen={['Hineinziehen oder anklicken (Enter/Leertaste)', 'Typ und Grösse werden im Browser geprüft, Fehler mit Dateiname', 'Liste mit Entfernen; Dateien bleiben bis zum Senden im Browser', 'Anhang mit Vorschaubild, Fortschritt und Fehler']}
+            pruefen={['Hineinziehen oder anklicken (Enter/Leertaste)', 'Typ und Grösse werden im Browser geprüft, Fehler mit Dateiname', 'Liste mit Entfernen; Dateien bleiben bis zum Senden im Browser', 'Anhang mit Vorschaubild, Fortschritt und Fehler, «Nochmals versuchen» bei Übertragungsfehlern']}
         />
     );
 }

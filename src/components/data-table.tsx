@@ -1,12 +1,18 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { useHandy } from '../lib/use-handy';
+import { Alert } from './alert';
 import { ValueBadge, type ValueColor } from './badge';
-import { Button } from './button';
+import { Button, IconButton } from './button';
+import { DateEditor, FilterBuilder, MultiEditor, ViewManager } from './data-table-parts';
+import { applyConditions, isComplete, parseCell, parseTsv, plainText, toTsv, type FilterCondition, type FilterLogic } from './data-table-tools';
 import { Checkbox } from './field';
+import { Skeleton } from './loading';
+import { ContextMenu, type MenuItem } from './menu';
+import { Pagination } from './pagination';
 import { Popover } from './popover';
 import { Sheet } from './sheet';
-import { ArrowDownSymbol, ArrowUpSymbol, ChevronDownSymbol, ChevronsUpDownSymbol, ColumnsSymbol, DownloadSymbol, ListCollapseSymbol, SearchSymbol, SlidersSymbol, UndoSymbol } from './symbols';
+import { ArrowDownSymbol, ArrowUpSymbol, BookmarkPlusSymbol, ChevronDownSymbol, ChevronsUpDownSymbol, ColumnsSymbol, CopySymbol, DownloadSymbol, EyeOffSymbol, ListCollapseSymbol, ListFilterSymbol, PinSymbol, PlusSymbol, RedoSymbol, RefreshSymbol, SearchSymbol, SlidersSymbol, UndoSymbol } from './symbols';
 
 /*
  * Baustein «Tabellen», Teil «Bearbeitbare Tabelle» (Daten anzeigen, KONZEPT-BAUSTEINE 2.4a). Grundlage: Personenliste.
@@ -22,17 +28,22 @@ import { ArrowDownSymbol, ArrowUpSymbol, ChevronDownSymbol, ChevronsUpDownSymbol
  *   (`pin`), freier Zellinhalt (`cell`, `sortValue`), viele Zeilen in Schritten.
  * - Auf dem Handy (#304) erscheint jede Zeile als Karte, die Werkzeuge liegen hinter einem Knopf. Bearbeitbare Tabellen
  *   bleiben Tabelle. Karten oder Liste gibt es auch auf dem PC (`layout`, #312).
- * Noch nicht enthalten (folgt nach Bedarf): Kopieren/Einfügen aus Excel, Spalten verschieben, Kontextmenü, Editoren für Mehrfachauswahl und Datum.
+ * - Bereiche (#382): Umschalt+Pfeile, Umschalt+Klick oder Ziehen; Ctrl/⌘ C und V auch von und nach Excel, Ctrl D füllt nach
+ *   unten, Entf leert, Ctrl Y wiederholt. Typen `date` und `multi`. Nach Bedarf: Spalten verschieben und fixieren
+ *   (`reorderable`), neue Zeile (`createRow`), Filter mit Bedingungen (`filterBuilder`), eigene Ansichten (`onViewsChange`),
+ *   eigene Einträge im Kontextmenü (`rowMenu`). Laden, Fehler und Seite für Seite vom Server (#389): `loading`, `error`,
+ *   `server`. Rechenteil in data-table-tools.ts, Editoren und Fenster in data-table-parts.tsx.
  */
 
-export type DataColumnType = 'text' | 'number' | 'select';
+/** `date`: JJJJ-MM-TT; `multi`: Liste von Werten aus `options` */
+export type DataColumnType = 'text' | 'number' | 'select' | 'multi' | 'date';
 
 export type DataColumn<T> = {
     /** Feld der Zeile; für Spalten ohne eigenes Feld (z. B. «Aktionen») ein freier Name */
     key: (keyof T & string) | (string & {});
     label: string;
     type?: DataColumnType;
-    /** Werte für Auswahl-Spalten (Filter und Bearbeiten) */
+    /** Werte für Auswahl-Spalten, auch Mehrfachauswahl (Filter und Bearbeiten) */
     options?: string[];
     /** Farbe je Wert aus dem Farbkonzept (Auswahl-Spalten) */
     colors?: Record<string, ValueColor>;
@@ -55,10 +66,27 @@ export type DataColumn<T> = {
 
 export type DataRow = { id: string } & Record<string, unknown>;
 export type SortRule = { key: string; dir: 'asc' | 'desc' };
-export type DataView = { id: string; label: string; columns?: string[]; sort?: SortRule[]; filters?: Record<string, string> };
+export type DataView = {
+    id: string;
+    label: string;
+    columns?: string[];
+    sort?: SortRule[];
+    filters?: Record<string, string>;
+    /** Reihenfolge aller Spalten (`reorderable`) */
+    order?: string[];
+    /** Von Hand fixierte (`left`, `right`) oder gelöste (`null`) Spalten */
+    pins?: Record<string, 'left' | 'right' | null>;
+    group?: string;
+    conditions?: FilterCondition[];
+    logic?: FilterLogic;
+    /** Von der Person gespeichert, sie kann die Ansicht löschen */
+    own?: boolean;
+};
 
-export function cellText(v: unknown): string {
+export function cellText(v: unknown, type?: DataColumnType): string {
     if (v === null || v === undefined) return '';
+    if (Array.isArray(v)) return v.join(', ');
+    if (type === 'date') return plainText(v, type);
     if (typeof v === 'number') return v.toLocaleString('de-CH');
     return String(v);
 }
@@ -90,8 +118,9 @@ export function matchesFilter(value: unknown, filter: string, type: DataColumnTy
             }
         }
     }
+    if (type === 'multi' && Array.isArray(value)) return value.includes(f);
     if (type === 'select') return cellText(value) === f;
-    return norm(cellText(value)).includes(norm(f));
+    return norm(cellText(value, type)).includes(norm(f));
 }
 
 export function filterRows<T extends DataRow>(rows: T[], columns: DataColumn<T>[], search: string, filters: Record<string, string>): T[] {
@@ -99,7 +128,7 @@ export function filterRows<T extends DataRow>(rows: T[], columns: DataColumn<T>[
     return rows.filter((r) => {
         for (const c of columns) if (filters[c.key] && !matchesFilter(wert(r, c), filters[c.key]!, c.type)) return false;
         if (q === '') return true;
-        return columns.some((c) => !c.action && norm(cellText(wert(r, c))).includes(q));
+        return columns.some((c) => !c.action && norm(cellText(wert(r, c), c.type)).includes(q));
     });
 }
 
@@ -137,7 +166,7 @@ function csvCell(s: string) {
 export function toCsv<T extends DataRow>(rows: T[], columns: DataColumn<T>[]): string {
     const mit = columns.filter((c) => !c.action);
     const head = mit.map((c) => csvCell(c.label)).join(';');
-    const body = rows.map((r) => mit.map((c) => csvCell(String(wert(r, c) ?? ''))).join(';'));
+    const body = rows.map((r) => mit.map((c) => csvCell(plainText(wert(r, c), c.type))).join(';'));
     return [head, ...body].join('\r\n');
 }
 
@@ -147,7 +176,7 @@ export type RowGroup<T> = { key: string; label: string; rows: T[] };
 export function groupRows<T extends DataRow>(rows: T[], column: DataColumn<T>, dir: SortRule['dir'] = 'asc'): RowGroup<T>[] {
     const map = new Map<string, T[]>();
     for (const row of rows) {
-        const k = cellText(wert(row, column));
+        const k = cellText(wert(row, column), column.type);
         const liste = map.get(k);
         if (liste) liste.push(row);
         else map.set(k, [row]);
@@ -170,10 +199,11 @@ const FELD = 'rounded-md border border-input bg-background focus-visible:outline
 /** Beschriftung, die bei wenig Platz nur noch für Bildschirmleser da ist */
 const BESCHRIFTUNG = 'group-data-kompakt/leiste:sr-only';
 
-type Gemerkt = { widths: Record<string, number>; sort: SortRule[]; group?: string };
+type Pins = NonNullable<DataView['pins']>;
+type Gemerkt = { widths: Record<string, number>; sort: SortRule[]; group?: string; order: string[]; pins: Pins };
 
 function gemerktLesen(key: string | undefined): Gemerkt {
-    const leer: Gemerkt = { widths: {}, sort: [] };
+    const leer: Gemerkt = { widths: {}, sort: [], order: [], pins: {} };
     if (!key || typeof window === 'undefined') return leer;
     try {
         const roh = JSON.parse(window.localStorage.getItem(`eduksx:tabelle:${key}`) ?? '{}') as Partial<Gemerkt> | null;
@@ -181,6 +211,8 @@ function gemerktLesen(key: string | undefined): Gemerkt {
             widths: Object.fromEntries(Object.entries(roh?.widths ?? {}).filter(([, w]) => typeof w === 'number' && Number.isFinite(w)).map(([k, w]) => [k, w === 0 ? 0 : breite(w)])),
             sort: Array.isArray(roh?.sort) ? roh.sort.filter((x) => typeof x?.key === 'string' && (x.dir === 'asc' || x.dir === 'desc')).slice(0, 3) : [],
             group: typeof roh?.group === 'string' ? roh.group : undefined,
+            order: Array.isArray(roh?.order) ? roh.order.filter((k) => typeof k === 'string') : [],
+            pins: Object.fromEntries(Object.entries(roh?.pins ?? {}).filter(([, p]) => p === 'left' || p === 'right' || p === null)),
         };
     } catch {
         return leer;
@@ -199,8 +231,45 @@ function coerce(raw: string, type: DataColumnType = 'text'): unknown {
 const AUSGEWAEHLT = 'bg-[color-mix(in_srgb,var(--color-accent)_60%,var(--color-background))]';
 
 type Change = { id: string; key: string; before: unknown; after: unknown };
+/** Ein Schritt für Rückgängig und Wiederholen: geänderte Zellen und angefügte Zeilen */
+type Schritt<T> = { changes: Change[]; added: T[] };
+type Stelle = { r: number; c: number };
+
+/** Spalten in eigener Reihenfolge; neue Spalten bleiben hinter ihrer Vorgängerin aus der Vorgabe. */
+export function orderColumns<C extends { key: string }>(columns: C[], order: string[]): C[] {
+    const liste = order.flatMap((k) => columns.find((c) => c.key === k) ?? []);
+    columns.forEach((c, i) => {
+        if (order.includes(c.key)) return;
+        const vor = i === 0 ? -1 : liste.indexOf(columns[i - 1]!);
+        liste.splice(vor + 1, 0, c);
+    });
+    return liste;
+}
 
 export type DataTableLayout = 'table' | 'list' | 'cards';
+
+/** Was die Tabelle mit `server` vom Modul braucht. Filtertexte wie eingegeben, z. B. «>5» oder «03.2027». */
+export type DataTableQuery = {
+    /** Seite ab 1 */
+    page: number;
+    pageSize: number;
+    search: string;
+    /** Filter je Spalte, nur gesetzte */
+    filters: Record<string, string>;
+    sort: SortRule[];
+    /** Vollständige Bedingungen aus `filterBuilder` */
+    conditions: FilterCondition[];
+    logic: FilterLogic;
+};
+
+export type DataTableServer = {
+    /** Anzahl Treffer über alle Seiten */
+    total: number;
+    /** Zeilen je Seite (Vorgabe 50) */
+    pageSize?: number;
+    /** Beim Start und bei jeder Änderung. Das Modul verwirft Antworten, die von einer neueren Anfrage überholt sind. */
+    onQuery: (query: DataTableQuery) => void;
+};
 
 export type DataTableProps<T extends DataRow> = {
     caption: string;
@@ -241,6 +310,27 @@ export type DataTableProps<T extends DataRow> = {
     resizable?: boolean;
     /** Merkt Breiten, Sortierung und die Spalte der Gruppierung im Browser, je Tabelle ein eigener Name */
     storageKey?: string;
+    /** Spalten verschieben und fixieren: Kopf ziehen, Alt+Pfeil links/rechts, Kontextmenü oder «Spalten» */
+    reorderable?: boolean;
+    /** Liefert eine leere Zeile mit eigener `id`; zeigt «Neue Zeile» und erlaubt, unten mehr Zeilen einzufügen, als da sind */
+    createRow?: () => T;
+    /** Knopf «Filter» mit Bedingungen (leer, zwischen, diese Woche …), verknüpft mit UND oder ODER */
+    filterBuilder?: boolean;
+    /** Eigene Ansichten speichern und löschen; das Modul legt sie ab und gibt sie über `views` zurück. Filter können Personendaten enthalten. */
+    onViewsChange?: (views: DataView[]) => void;
+    /** Weitere Einträge im Kontextmenü einer Zeile; dieselben Aktionen immer auch sichtbar anbieten, z. B. mit `MoreMenu` */
+    rowMenu?: (row: T) => MenuItem[];
+    /** Daten werden geladen: Platzhalter, solange keine Zeilen da sind; sonst bleiben die Zeilen stehen */
+    loading?: boolean;
+    /** Fehler beim Laden, in Worten für die Person; schon geladene Zeilen bleiben sichtbar */
+    error?: ReactNode;
+    /** «Nochmals versuchen» bei `error`; mit `server` ohne Angabe die letzte Anfrage */
+    onRetry?: () => void;
+    /**
+     * Seite für Seite vom Server: `rows` ist nur die sichtbare Seite, Suche, Filter und Sortierung laufen auf dem Server.
+     * Ohne Gruppen und Export, weil beides alle Zeilen braucht.
+     */
+    server?: DataTableServer;
     className?: string;
 };
 
@@ -254,7 +344,7 @@ export function DataTable<T extends DataRow>({
     selected: selectedProp,
     onSelectedChange,
     exportName = 'tabelle',
-    exportable = true,
+    exportable: exportableProp = true,
     toolbarStart,
     toolbar,
     layout = 'table',
@@ -264,13 +354,24 @@ export function DataTable<T extends DataRow>({
     sort: sortProp,
     onSortChange,
     scroll = 'area',
-    groupKeys = [],
+    groupKeys: groupKeysProp = [],
     defaultGroupBy = '',
     groupsCollapsed = false,
     resizable = false,
     storageKey,
+    reorderable = false,
+    createRow,
+    filterBuilder = false,
+    onViewsChange,
+    rowMenu,
+    loading = false,
+    error,
+    onRetry,
+    server,
     className,
 }: DataTableProps<T>) {
+    const exportable = exportableProp && !server;
+    const groupKeys = server ? [] : groupKeysProp;
     const [search, setSearch] = useState('');
     const [filters, setFilters] = useState<Record<string, string>>({});
     const [sortOwn, setSortOwn] = useState<SortRule[]>(() => gemerktLesen(storageKey).sort.filter((x) => columns.some((c) => c.key === x.key)));
@@ -307,17 +408,81 @@ export function DataTable<T extends DataRow>({
     const [selOwn, setSelOwn] = useState<string[]>([]);
     const selected = selectedProp ?? selOwn;
     const setSelected = (ids: string[]) => (onSelectedChange ? onSelectedChange(ids) : setSelOwn(ids));
-    const [active, setActive] = useState<{ r: number; c: number }>({ r: 0, c: 0 });
+    const [active, setActive] = useState<Stelle>({ r: 0, c: 0 });
+    // Gegenüberliegende Ecke des gewählten Bereichs; ohne sie ist nur die aktive Zelle gewählt
+    const [ende, setEnde] = useState<Stelle | null>(null);
+    const zieht = useRef(false);
+    const [order, setOrder] = useState<string[]>(() => (reorderable ? gemerktLesen(storageKey).order : []));
+    const [pins, setPins] = useState<Pins>(() => (reorderable ? gemerktLesen(storageKey).pins : {}));
+    const [zug, setZug] = useState<{ key: string; ziel?: string; nach?: boolean } | null>(null);
+    const [conditions, setConditions] = useState<FilterCondition[]>([]);
+    const [logic, setLogic] = useState<FilterLogic>('and');
+    const [ansage, setAnsage] = useState('');
+    // Grösse des Bereichs steht nur, solange er gewählt ist
+    const meldung = ansage || (ende ? `${Math.abs(ende.r - active.r) + 1} × ${Math.abs(ende.c - active.c) + 1} Zellen gewählt` : '');
+    const [menueZiel, setMenueZiel] = useState<Stelle | { spalte: string } | null>(null);
+    const neueId = useRef<string | null>(null);
     const [editing, setEditing] = useState<{ value: string } | null>(null);
-    const [undo, setUndo] = useState<Change[]>([]);
+    const [undo, setUndo] = useState<Schritt<T>[]>([]);
+    const [redo, setRedo] = useState<Schritt<T>[]>([]);
     const tableRef = useRef<HTMLTableElement>(null);
 
+    const geordnet = useMemo(() => orderColumns(columns, order).map((c) => (c.key in pins ? { ...c, pin: pins[c.key] ?? undefined } : c)), [columns, order, pins]);
     const cols = useMemo(() => {
-        const an = columns.filter((c) => visible.includes(c.key));
+        const an = geordnet.filter((c) => visible.includes(c.key));
         return [...an.filter((c) => c.pin === 'left'), ...an.filter((c) => !c.pin), ...an.filter((c) => c.pin === 'right')];
-    }, [columns, visible]);
-    const gefiltert = useMemo(() => sortRows(filterRows(rows, cols, search, filters), sort, columns), [rows, cols, columns, search, filters, sort]);
-    const gruppenSpalte = columns.find((c) => c.key === groupBy);
+    }, [geordnet, visible]);
+    const vomServer = server !== undefined;
+    const gefiltert = useMemo(
+        () => (vomServer ? rows : sortRows(applyConditions(filterRows(rows, cols, search, filters), columns, conditions, logic), sort, columns)),
+        [vomServer, rows, cols, columns, search, filters, conditions, logic, sort],
+    );
+    // Anfrage an den Server: Tippen wartet kurz, jede neue Auswahl beginnt auf Seite 1
+    const [seite, setSeite] = useState({ kriterien: '', page: 1 });
+    const pageSize = server?.pageSize ?? 50;
+    const kriterien = JSON.stringify({
+        search: search.trim(),
+        filters: Object.fromEntries(Object.entries(filters).filter(([, v]) => v.trim() !== '')),
+        sort,
+        conditions: conditions.filter(isComplete),
+        logic,
+    } satisfies Omit<DataTableQuery, 'page' | 'pageSize'>);
+    const page = seite.kriterien === kriterien ? seite.page : 1;
+    const seiten = Math.max(1, Math.ceil((server?.total ?? 0) / pageSize));
+    const anfragen = () => server?.onQuery({ ...(JSON.parse(kriterien) as Omit<DataTableQuery, 'page' | 'pageSize'>), page, pageSize });
+    const anfrage = useRef(anfragen);
+    useEffect(() => {
+        anfrage.current = anfragen;
+    });
+    const getippt = `${search}|${JSON.stringify(filters)}|${JSON.stringify(conditions)}`;
+    const zuletztGetippt = useRef(getippt);
+    useEffect(() => {
+        if (!vomServer) return;
+        const warten = zuletztGetippt.current !== getippt;
+        zuletztGetippt.current = getippt;
+        if (!warten) return anfrage.current();
+        const t = window.setTimeout(() => anfrage.current(), 300);
+        return () => window.clearTimeout(t);
+    }, [vomServer, kriterien, page, pageSize]); // eslint-disable-line react-hooks/exhaustive-deps
+    const nochmals = onRetry ?? (server ? anfragen : undefined);
+    const fehler = error ? (
+        <Alert
+            variant="destructive"
+            announce
+            title="Die Daten konnten nicht geladen werden"
+            action={
+                nochmals && (
+                    <Button variant="outline" size="sm" onClick={nochmals} disabled={loading}>
+                        <RefreshSymbol /> Nochmals versuchen
+                    </Button>
+                )
+            }
+        >
+            {error}
+        </Alert>
+    ) : null;
+    const ersteLadung = loading && rows.length === 0;
+    const gruppenSpalte = server ? undefined : columns.find((c) => c.key === groupBy);
     const gruppen = useMemo(() => (gruppenSpalte ? groupRows(gefiltert, gruppenSpalte, sort.find((x) => x.key === gruppenSpalte.key)?.dir) : null), [gefiltert, gruppenSpalte, sort]);
     // Sichtbare Zeilen in der Reihenfolge der Anzeige, ohne zugeklappte Gruppen
     const shown = useMemo(() => (gruppen ? gruppen.flatMap((g) => (istZu(g.key) ? [] : g.rows)) : gefiltert), [gruppen, gefiltert, umgeklappt, groupsCollapsed]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -333,12 +498,12 @@ export function DataTable<T extends DataRow>({
         try {
             const key = `eduksx:tabelle:${storageKey}`;
             const gruppe = groupBy === defaultGroupBy ? undefined : groupBy;
-            if (sortOwn.length === 0 && Object.keys(widths).length === 0 && gruppe === undefined) window.localStorage.removeItem(key);
-            else window.localStorage.setItem(key, JSON.stringify({ widths, sort: sortOwn, group: gruppe }));
+            if (sortOwn.length === 0 && Object.keys(widths).length === 0 && gruppe === undefined && order.length === 0 && Object.keys(pins).length === 0) window.localStorage.removeItem(key);
+            else window.localStorage.setItem(key, JSON.stringify({ widths, sort: sortOwn, group: gruppe, order: order.length ? order : undefined, pins: Object.keys(pins).length ? pins : undefined }));
         } catch {
             /* ohne Speicher */
         }
-    }, [storageKey, sortOwn, widths, groupBy, defaultGroupBy]);
+    }, [storageKey, sortOwn, widths, groupBy, defaultGroupBy, order, pins]);
 
     // Reicht die Breite nicht für alle Beschriftungen, zeigt die Werkzeugleiste nur Symbole; erst danach bricht sie um
     useLayoutEffect(() => {
@@ -451,50 +616,306 @@ export function DataTable<T extends DataRow>({
             setVisible(columns.filter((c) => !c.hidden).map((c) => c.key));
             setSort([]);
             setFilters({});
+            setConditions([]);
+            setOrder([]);
+            setPins({});
             return;
         }
         setVisible(v.columns ?? columns.map((c) => c.key));
         setSort(v.sort ?? []);
         setFilters(v.filters ?? {});
+        setConditions(v.conditions ?? []);
+        setLogic(v.logic ?? 'and');
+        setOrder(v.order ?? []);
+        setPins(v.pins ?? {});
+        if (v.group !== undefined) gruppierenNach(v.group);
+    };
+
+    const ansichtSpeichern = (label: string) => {
+        const alt = views.find((v) => v.own && v.label === label);
+        const neu: DataView = {
+            id: alt?.id ?? `eigen-${Date.now().toString(36)}`,
+            label,
+            own: true,
+            columns: visible,
+            sort,
+            filters,
+            conditions: conditions.filter(isComplete),
+            logic,
+            order,
+            pins,
+            group: groupKeys.length > 0 ? groupBy : undefined,
+        };
+        onViewsChange?.(alt ? views.map((v) => (v.id === alt.id ? neu : v)) : [...views, neu]);
+        setView(neu.id);
+        setAnsage(`Ansicht «${label}» gespeichert`);
+    };
+    const ansichtLoeschen = (id: string) => {
+        onViewsChange?.(views.filter((v) => v.id !== id));
+        if (view === id) applyView('');
+    };
+
+    /** Verschiebt eine Spalte vor oder hinter eine andere sichtbare Spalte im selben Bereich (stehend links, frei, stehend rechts). */
+    const spalteSetzen = (key: string, ziel: string, nach: boolean) => {
+        const von = cols.find((c) => c.key === key);
+        const zu = cols.find((c) => c.key === ziel);
+        if (!von || !zu || key === ziel || von.pin !== zu.pin) return;
+        const liste = geordnet.map((c) => c.key as string).filter((k) => k !== key);
+        liste.splice(liste.indexOf(ziel) + (nach ? 1 : 0), 0, key);
+        setOrder(liste);
+        const nr = cols.map((c) => c.key).filter((k) => k !== key).indexOf(ziel) + (nach ? 2 : 1);
+        setAnsage(`Spalte ${von.label} an Stelle ${nr} von ${cols.length}`);
+    };
+    const nachbar = (key: string, schritt: -1 | 1) => {
+        const i = cols.findIndex((c) => c.key === key);
+        const n = cols[i + schritt];
+        return i >= 0 && n && n.pin === cols[i]!.pin ? n.key : undefined;
+    };
+    const spalteSchieben = (key: string, schritt: -1 | 1) => {
+        const ziel = nachbar(key, schritt);
+        if (ziel) spalteSetzen(key, ziel, schritt === 1);
+    };
+    const fixieren = (key: string, pin: 'left' | 'right' | null) => {
+        setPins({ ...pins, [key]: pin });
+        setAnsage(`Spalte ${columns.find((c) => c.key === key)?.label ?? ''} ${pin ? 'fixiert' : 'gelöst'}`);
     };
 
     const focusCell = (r: number, c: number) => {
         const rr = Math.max(0, Math.min(r, shown.length - 1));
         const cc = Math.max(0, Math.min(c, cols.length - 1));
         setActive({ r: rr, c: cc });
+        setEnde(null);
         if (rr >= grenze) setGrenze(rr + ERSTE_ZEILEN);
         window.setTimeout(() => tableRef.current?.querySelector<HTMLElement>(`[data-cell="${rr}-${cc}"]`)?.focus(), 0);
+    };
+
+    const bereichVon = ende ?? active;
+    const auswahl = { r0: Math.min(active.r, bereichVon.r), r1: Math.min(shown.length - 1, Math.max(active.r, bereichVon.r)), c0: Math.min(active.c, bereichVon.c), c1: Math.min(cols.length - 1, Math.max(active.c, bereichVon.c)) };
+    const imBereich = (r: number, c: number) => ende !== null && r >= auswahl.r0 && r <= auswahl.r1 && c >= auswahl.c0 && c <= auswahl.c1;
+    const bereichBis = (r: number, c: number) => {
+        const ziel = { r: Math.max(0, Math.min(r, shown.length - 1)), c: Math.max(0, Math.min(c, cols.length - 1)) };
+        setEnde(ziel);
+        if (ziel.r >= grenze) setGrenze(ziel.r + ERSTE_ZEILEN);
+        setAnsage('');
+        window.setTimeout(() => tableRef.current?.querySelector<HTMLElement>(`[data-cell="${ziel.r}-${ziel.c}"]`)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }), 0);
+    };
+    // Andere Zeilen oder Spalten: der alte Bereich träfe andere Zellen
+    useEffect(() => setEnde(null), [search, filters, conditions, logic, sort, groupBy, order, pins, visible]);
+
+    const darf = (col: DataColumn<T>) => editable && col.editable !== false && !col.action;
+
+    /** Einziger Weg, Zeilen zu ändern: ein Schritt für Rückgängig, auch bei vielen Zellen. */
+    const anwenden = (changes: Change[], added: T[] = []) => {
+        if (!onRowsChange || (changes.length === 0 && added.length === 0)) return;
+        setUndo((u) => [...u.slice(-49), { changes, added }]);
+        setRedo([]);
+        onRowsChange([...mitWerten(rows, changes, 'after'), ...added]);
+    };
+    const mitWerten = (liste: T[], changes: Change[], welcher: 'before' | 'after') => {
+        const je = new Map<string, Record<string, unknown>>();
+        for (const x of changes) je.set(x.id, { ...je.get(x.id), [x.key]: x[welcher] });
+        return liste.map((x) => (je.has(x.id) ? { ...x, ...je.get(x.id) } : x));
+    };
+    const aenderung = (row: T, col: DataColumn<T>, after: unknown): Change[] => {
+        const before = row[col.key];
+        return after === before || plainText(after) === plainText(before) ? [] : [{ id: row.id, key: col.key, before, after }];
     };
 
     const commit = (r: number, c: number, raw: string) => {
         const row = shown[r];
         const col = cols[c];
         if (!row || !col || !onRowsChange) return;
-        const after = coerce(raw, col.type);
-        const before = row[col.key];
-        if (after === before) return;
-        setUndo((u) => [...u.slice(-49), { id: row.id, key: col.key, before, after }]);
-        onRowsChange(rows.map((x) => (x.id === row.id ? { ...x, [col.key]: after } : x)));
+        const after = col.type === 'date' || col.type === 'multi' ? parseCell(raw, col) : coerce(raw, col.type);
+        if (after === undefined) return setAnsage(`«${raw}» passt nicht in ${col.label} und wurde nicht übernommen`);
+        setAnsage('');
+        anwenden(aenderung(row, col, after));
+    };
+
+    const leeren = () => {
+        const changes: Change[] = [];
+        for (let r = auswahl.r0; r <= auswahl.r1; r++) for (let c = auswahl.c0; c <= auswahl.c1; c++) if (darf(cols[c]!)) changes.push(...aenderung(shown[r]!, cols[c]!, cols[c]!.type === 'date' || cols[c]!.type === 'multi' ? parseCell('', cols[c]!) : coerce('', cols[c]!.type)));
+        anwenden(changes);
+    };
+
+    const bereichText = () => toTsv(shown.slice(auswahl.r0, auswahl.r1 + 1).map((row) => cols.slice(auswahl.c0, auswahl.c1 + 1).map((col) => (col.action ? '' : plainText(wert(row, col), col.type)))));
+
+    /** Setzt Text aus der Zwischenablage ab der oberen linken Ecke ein; passt er mehrfach in den Bereich, füllt er ihn aus. */
+    const einfuegen = (text: string) => {
+        const quelle = parseTsv(text);
+        const hoehe = quelle.length;
+        const breit = Math.max(...quelle.map((z) => z.length));
+        const zeilen = auswahl.r1 - auswahl.r0 + 1;
+        const spalten = auswahl.c1 - auswahl.c0 + 1;
+        const h = zeilen % hoehe === 0 ? zeilen : hoehe;
+        const b = spalten % breit === 0 ? spalten : breit;
+        const changes: Change[] = [];
+        const neue: T[] = [];
+        let falsch = 0;
+        let gesperrt = 0;
+        for (let i = 0; i < h; i++) {
+            let row: T | undefined = shown[auswahl.r0 + i];
+            const neu = !row && createRow ? createRow() : undefined;
+            if (neu) neue.push(neu);
+            row ??= neu;
+            for (let j = 0; j < b; j++) {
+                const col = cols[auswahl.c0 + j];
+                const roh = quelle[i % hoehe]![j % breit];
+                if (roh === undefined) continue;
+                if (!row || !col || !darf(col)) {
+                    gesperrt++;
+                    continue;
+                }
+                const after = parseCell(roh, col);
+                if (after === undefined) falsch++;
+                else if (neu) (neu as Record<string, unknown>)[col.key] = after;
+                else changes.push(...aenderung(row, col, after));
+            }
+        }
+        anwenden(changes, neue);
+        if (h > 1 || b > 1) setEnde({ r: Math.min(shown.length - 1, auswahl.r0 + h - 1), c: Math.min(cols.length - 1, auswahl.c0 + b - 1) });
+        if (active.r !== auswahl.r0 || active.c !== auswahl.c0) setActive({ r: auswahl.r0, c: auswahl.c0 });
+        setAnsage(
+            [`${h * b - falsch - gesperrt} ${h * b - falsch - gesperrt === 1 ? 'Wert' : 'Werte'} eingefügt`, falsch > 0 && `${falsch} ${falsch === 1 ? 'passt' : 'passen'} nicht zur Spalte`, gesperrt > 0 && `${gesperrt} ohne bearbeitbare Zelle`].filter(Boolean).join(', '),
+        );
+    };
+
+    /** Nur wenn eine Zelle den Fokus hat; in Feldern und bei markiertem Text gilt der Browser */
+    const zelleHatFokus = (e: ClipboardEvent<HTMLElement>) => editable && !editing && (e.target as HTMLElement).dataset.cell !== undefined;
+    const kopieren = (e: ClipboardEvent<HTMLElement>) => {
+        if (!zelleHatFokus(e)) return;
+        e.preventDefault();
+        e.clipboardData.setData('text/plain', bereichText());
+        setAnsage('Kopiert');
+    };
+    const eingefuegt = (e: ClipboardEvent<HTMLElement>) => {
+        if (!zelleHatFokus(e)) return;
+        e.preventDefault();
+        const text = e.clipboardData.getData('text/plain');
+        if (text) einfuegen(text);
+    };
+
+    const nachUnten = () => {
+        const changes: Change[] = [];
+        for (let c = auswahl.c0; c <= auswahl.c1; c++) if (darf(cols[c]!)) for (let r = auswahl.r0 + 1; r <= auswahl.r1; r++) changes.push(...aenderung(shown[r]!, cols[c]!, shown[auswahl.r0]![cols[c]!.key]));
+        anwenden(changes);
     };
 
     const doUndo = () => {
         const last = undo[undo.length - 1];
         if (!last || !onRowsChange) return;
         setUndo(undo.slice(0, -1));
-        onRowsChange(rows.map((x) => (x.id === last.id ? { ...x, [last.key]: last.before } : x)));
+        setRedo([...redo, last]);
+        const weg = new Set(last.added.map((x) => x.id));
+        onRowsChange(mitWerten(rows, last.changes, 'before').filter((x) => !weg.has(x.id)));
+    };
+    const doRedo = () => {
+        const next = redo[redo.length - 1];
+        if (!next || !onRowsChange) return;
+        setRedo(redo.slice(0, -1));
+        setUndo([...undo, next]);
+        onRowsChange([...mitWerten(rows, next.changes, 'after'), ...next.added]);
+    };
+
+    const neueZeile = () => {
+        if (!createRow) return;
+        const row = createRow();
+        neueId.current = row.id;
+        // sonst wäre die leere Zeile gleich wieder weggefiltert
+        setSearch('');
+        setFilters({});
+        setConditions([]);
+        anwenden([], [row]);
+        setAnsage('Neue Zeile angefügt');
+    };
+    useEffect(() => {
+        const r = neueId.current ? shown.findIndex((x) => x.id === neueId.current) : -1;
+        if (r < 0) return;
+        neueId.current = null;
+        focusCell(r, Math.max(0, cols.findIndex((c) => darf(c))));
+    }, [shown]); // eslint-disable-line react-hooks/exhaustive-deps
+
+    const zellText = (r: number, c: number) => plainText(shown[r]?.[cols[c]!.key], cols[c]!.type);
+
+    // Kontextmenü: Einträge zur Zelle bzw. Spalte, auf die gezeigt wurde. Alles gibt es auch per Taste oder Knopf.
+    const mitMenue = editable || reorderable || rowMenu !== undefined;
+    const menueEintraege = (): MenuItem[] => {
+        if (!menueZiel) return [];
+        if ('spalte' in menueZiel) {
+            const key = menueZiel.spalte;
+            const col = cols.find((c) => c.key === key);
+            if (!col) return [];
+            return [
+                ...(col.action
+                    ? []
+                    : [
+                          { id: 'auf', label: 'Aufsteigend sortieren', icon: <ArrowUpSymbol />, onSelect: () => setSort([{ key, dir: 'asc' }]) },
+                          { id: 'ab', label: 'Absteigend sortieren', icon: <ArrowDownSymbol />, onSelect: () => setSort([{ key, dir: 'desc' }]) },
+                      ]),
+                { id: 'links', label: 'Nach links verschieben', shortcut: 'Alt+←', separatorBefore: !col.action, disabled: !nachbar(key, -1), onSelect: () => spalteSchieben(key, -1) },
+                { id: 'rechts', label: 'Nach rechts verschieben', shortcut: 'Alt+→', disabled: !nachbar(key, 1), onSelect: () => spalteSchieben(key, 1) },
+                ...(col.pin ? [{ id: 'loesen', label: 'Fixierung lösen', icon: <PinSymbol />, onSelect: () => fixieren(key, null) }] : [
+                    { id: 'fix-links', label: 'Links fixieren', icon: <PinSymbol />, onSelect: () => fixieren(key, 'left') },
+                    { id: 'fix-rechts', label: 'Rechts fixieren', onSelect: () => fixieren(key, 'right') },
+                ]),
+                { id: 'aus', label: 'Spalte ausblenden', icon: <EyeOffSymbol />, separatorBefore: true, disabled: visible.length === 1, onSelect: () => setVisible(visible.filter((k) => k !== key)) },
+            ];
+        }
+        const { r, c } = menueZiel;
+        const row = shown[r];
+        const col = cols[c];
+        if (!row || !col) return [];
+        const eigene = rowMenu?.(row) ?? [];
+        const v = wert(row, col);
+        return [
+            ...(editable
+                ? [
+                      {
+                          id: 'kopieren',
+                          label: 'Kopieren',
+                          icon: <CopySymbol />,
+                          shortcut: 'Ctrl+C',
+                          onSelect: () => void navigator.clipboard?.writeText(bereichText()).then(() => setAnsage('Kopiert')).catch(() => setAnsage('Kopieren mit Ctrl+C')),
+                      },
+                      {
+                          id: 'einfuegen',
+                          label: 'Einfügen',
+                          shortcut: 'Ctrl+V',
+                          disabled: !darf(col),
+                          // Der Browser fragt nach oder lehnt ab; die Taste geht immer
+                          onSelect: () => void (navigator.clipboard?.readText?.() ?? Promise.reject(new Error())).then(einfuegen).catch(() => setAnsage('Der Browser erlaubt das hier nicht. Einfügen mit Ctrl+V.')),
+                      },
+                      { id: 'leeren', label: 'Leeren', shortcut: 'Entf', disabled: !darf(col), onSelect: leeren },
+                  ]
+                : []),
+            ...(filterBuilder && !col.action && !Array.isArray(v) && plainText(v) !== ''
+                ? [{ id: 'filtern', label: `Nach «${cellText(v, col.type)}» filtern`, icon: <ListFilterSymbol />, separatorBefore: editable, onSelect: () => setConditions([...conditions, { key: col.key, op: 'equals', value: String(v) }]) }]
+                : []),
+            ...(createRow ? [{ id: 'neu', label: 'Neue Zeile', icon: <PlusSymbol />, separatorBefore: true, onSelect: neueZeile }] : []),
+            ...eigene.map((e, i) => (i === 0 && editable ? { ...e, separatorBefore: true } : e)),
+        ];
     };
 
     const onCellKey = (e: KeyboardEvent<HTMLTableCellElement>, r: number, c: number) => {
         // Tasten in Links und Knöpfen der Zelle gehören diesen
         if (e.target !== e.currentTarget) return;
         const col = cols[c]!;
-        const canEdit = editable && col.editable !== false && !col.action;
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        const canEdit = darf(col);
+        if ((e.shiftKey && e.key === 'F10') || e.key === 'ContextMenu') return setMenueZiel({ r, c });
+        const taste = (e.ctrlKey || e.metaKey) && !e.altKey ? e.key.toLowerCase() : '';
+        const befehl = { z: e.shiftKey ? doRedo : doUndo, y: doRedo, d: nachUnten, a: () => (setActive({ r: 0, c: 0 }), setEnde({ r: shown.length - 1, c: cols.length - 1 }), setAnsage(''), window.setTimeout(() => tableRef.current?.querySelector<HTMLElement>('[data-cell="0-0"]')?.focus({ preventScroll: true }))) }[taste];
+        if (befehl) {
             e.preventDefault();
-            doUndo();
+            befehl();
+            return;
+        }
+        if (e.shiftKey && e.key.startsWith('Arrow')) {
+            e.preventDefault();
+            const von = ende ?? active;
+            bereichBis(von.r + (e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0), von.c + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0));
             return;
         }
         switch (e.key) {
+            case 'Escape': if (ende) { e.preventDefault(); setEnde(null); setAnsage(''); } return;
             case 'ArrowDown': e.preventDefault(); focusCell(r + 1, c); return;
             case 'ArrowUp': e.preventDefault(); focusCell(r - 1, c); return;
             case 'ArrowRight': e.preventDefault(); focusCell(r, c + 1); return;
@@ -505,31 +926,31 @@ export function DataTable<T extends DataRow>({
             case 'F2':
                 if (canEdit) {
                     e.preventDefault();
-                    setEditing({ value: shown[r]![col.key] === null || shown[r]![col.key] === undefined ? '' : String(shown[r]![col.key]) });
+                    setEnde(null);
+                    setEditing({ value: zellText(r, c) });
                 }
                 return;
             case 'Delete':
             case 'Backspace':
-                if (canEdit) {
-                    e.preventDefault();
-                    commit(r, c, '');
-                }
+                e.preventDefault();
+                leeren();
                 return;
         }
-        if (canEdit && col.type !== 'select' && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (canEdit && col.type !== 'select' && col.type !== 'multi' && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
             e.preventDefault();
+            setEnde(null);
             setEditing({ value: e.key });
         }
     };
 
-    const onEditorKey = (e: KeyboardEvent<HTMLInputElement | HTMLSelectElement>, r: number, c: number) => {
+    const onEditorKey = (e: KeyboardEvent<HTMLElement>, r: number, c: number, value = (e.currentTarget as HTMLInputElement).value) => {
         if (e.key === 'Escape') {
             e.preventDefault();
             setEditing(null);
             focusCell(r, c);
         } else if (e.key === 'Enter' || e.key === 'Tab') {
             e.preventDefault();
-            commit(r, c, (e.currentTarget as HTMLInputElement).value);
+            commit(r, c, value);
             setEditing(null);
             if (e.key === 'Enter') focusCell(r + (e.shiftKey ? -1 : 1), c);
             else focusCell(r, c + (e.shiftKey ? -1 : 1));
@@ -557,7 +978,7 @@ export function DataTable<T extends DataRow>({
                     <td className={cn('px-2', linksFest && 'sticky left-0', linksFest && (isSel ? AUSGEWAEHLT : 'bg-background'))}>
                         <input
                             type="checkbox"
-                            aria-label={`Zeile ${cellText(wert(row, cols[0]!))} auswählen`}
+                            aria-label={`Zeile ${cellText(wert(row, cols[0]!), cols[0]!.type)} auswählen`}
                             checked={isSel}
                             onChange={() => setSelected(isSel ? selected.filter((id) => id !== row.id) : [...selected, row.id])}
                             className="block size-4 accent-[var(--color-primary)]"
@@ -575,12 +996,35 @@ export function DataTable<T extends DataRow>({
                             data-cell={`${r}-${c}`}
                             role={editable ? 'gridcell' : undefined}
                             tabIndex={editable ? (isActive ? 0 : -1) : undefined}
-                            onClick={() => editable && setActive({ r, c })}
-                            onDoubleClick={() => editable && col.editable !== false && !col.action && setEditing({ value: v === null || v === undefined ? '' : String(v) })}
+                            aria-selected={ende ? imBereich(r, c) : undefined}
+                            onClick={(e) => editable && !e.shiftKey && !isActive && setActive({ r, c })}
+                            onDoubleClick={() => darf(col) && !isEditing && setEditing({ value: zellText(r, c) })}
+                            onMouseDown={(e) => editable && e.shiftKey && !isEditing && e.preventDefault()}
+                            onPointerDown={(e) => {
+                                if (!editable || isEditing || e.button !== 0 || e.pointerType === 'touch' || (e.target as HTMLElement).closest('a, button, input, select, label')) return;
+                                if (e.shiftKey) {
+                                    bereichBis(r, c);
+                                    tableRef.current?.querySelector<HTMLElement>(`[data-cell="${active.r}-${active.c}"]`)?.focus({ preventScroll: true });
+                                    return;
+                                }
+                                setActive({ r, c });
+                                setEnde(null);
+                                zieht.current = true;
+                                window.addEventListener('pointerup', () => (zieht.current = false), { once: true });
+                            }}
+                            onPointerEnter={() => zieht.current && (ende !== null || r !== active.r || c !== active.c) && bereichBis(r, c)}
+                            onContextMenu={(e) => {
+                                if (!hatMenue(e.target)) return;
+                                setMenueZiel({ r, c });
+                                if (!imBereich(r, c)) {
+                                    setActive({ r, c });
+                                    setEnde(null);
+                                }
+                            }}
                             onKeyDown={editable && !isEditing ? (e) => onCellKey(e, r, c) : undefined}
-                            className={cn('h-9 px-2 whitespace-nowrap', col.type === 'number' && 'text-right tabular-nums', editable && 'focus:outline-2 focus:-outline-offset-2 focus:outline-ring', isEditing && 'p-0', fest.className, col.pin && (isSel ? AUSGEWAEHLT : 'bg-background'))}
-                                    style={fest.style}
-                                    title={!col.cell && eigeneBreite(col) > 0 ? cellText(v) || undefined : undefined}
+                            className={cn('h-9 px-2 whitespace-nowrap', col.type === 'number' && 'text-right tabular-nums', editable && 'select-none focus:outline-2 focus:-outline-offset-2 focus:outline-ring', isEditing && 'p-0', fest.className, imBereich(r, c) ? AUSGEWAEHLT : col.pin && (isSel ? AUSGEWAEHLT : 'bg-background'))}
+                            style={fest.style}
+                            title={!col.cell && eigeneBreite(col) > 0 ? cellText(v, col.type) || undefined : undefined}
                         >
                             {isEditing ? (
                                 col.type === 'select' ? (
@@ -599,6 +1043,20 @@ export function DataTable<T extends DataRow>({
                                             <option key={o}>{o}</option>
                                         ))}
                                     </select>
+                                ) : col.type === 'date' || col.type === 'multi' ? (
+                                    (() => {
+                                        const editor = {
+                                            label: col.label,
+                                            initial: editing!.value,
+                                            onKey: (e: KeyboardEvent<HTMLElement>, value: string) => onEditorKey(e, r, c, value),
+                                            onCommit: (value: string, stay?: boolean) => {
+                                                commit(r, c, value);
+                                                setEditing(null);
+                                                if (stay) focusCell(r, c);
+                                            },
+                                        };
+                                        return col.type === 'date' ? <DateEditor {...editor} /> : <MultiEditor {...editor} options={col.options ?? []} />;
+                                    })()
                                 ) : (
                                     <input
                                         autoFocus
@@ -624,7 +1082,7 @@ export function DataTable<T extends DataRow>({
     };
 
     const filterFeld = (c: DataColumn<T>, klassen: string) =>
-        c.type === 'select' ? (
+        c.type === 'select' || c.type === 'multi' ? (
             <select aria-label={`Filter ${c.label}`} value={filters[c.key] ?? ''} onChange={(e) => setFilters({ ...filters, [c.key]: e.target.value })} className={cn('w-full', FELD, klassen)}>
                 <option value="">Alle</option>
                 {c.options?.map((o) => (
@@ -637,7 +1095,7 @@ export function DataTable<T extends DataRow>({
                 size={1}
                 value={filters[c.key] ?? ''}
                 onChange={(e) => setFilters({ ...filters, [c.key]: e.target.value })}
-                placeholder={c.type === 'number' ? 'z. B. >5' : 'Filter'}
+                placeholder={c.type === 'number' ? 'z. B. >5' : c.type === 'date' ? 'z. B. 03.2027' : 'Filter'}
                 className={cn('w-full', FELD, klassen, c.type === 'number' && !handy && 'text-right')}
             />
         );
@@ -679,7 +1137,17 @@ export function DataTable<T extends DataRow>({
     const zelle = (row: T, col: DataColumn<T>): ReactNode => {
         if (col.cell) return col.cell(row);
         const v = wert(row, col);
-        return col.colors && typeof v === 'string' && v ? <ValueBadge color={col.colors[v] ?? 'slate'}>{v}</ValueBadge> : cellText(v);
+        if (col.colors && Array.isArray(v))
+            return (
+                <span className="inline-flex gap-1">
+                    {v.map((x: string) => (
+                        <ValueBadge key={x} color={col.colors![x] ?? 'slate'}>
+                            {x}
+                        </ValueBadge>
+                    ))}
+                </span>
+            );
+        return col.colors && typeof v === 'string' && v ? <ValueBadge color={col.colors[v] ?? 'slate'}>{v}</ValueBadge> : cellText(v, col.type);
     };
     /** Leere Felder fallen weg; bei eigenem Inhalt entscheidet die Anwendung. */
     const gefuellt = (row: T) => feldSpalten.filter((c) => c.cell || cellText(wert(row, c)) !== '');
@@ -709,7 +1177,7 @@ export function DataTable<T extends DataRow>({
                     <label className="-m-1 flex shrink-0 p-1.5">
                         <input
                             type="checkbox"
-                            aria-label={`Zeile ${titelSpalte ? cellText(wert(row, titelSpalte)) : row.id} auswählen`}
+                            aria-label={`Zeile ${titelSpalte ? cellText(wert(row, titelSpalte), titelSpalte.type) : row.id} auswählen`}
                             checked={isSel}
                             onChange={() => setSelected(isSel ? selected.filter((id) => id !== row.id) : [...selected, row.id])}
                             className="size-4 accent-[var(--color-primary)]"
@@ -773,14 +1241,21 @@ export function DataTable<T extends DataRow>({
     };
 
     const ohneTabelle = (
-        <div ref={stapel} className={cn('grid gap-3', scroll === 'area' && !handy && 'max-h-[32rem] overflow-y-auto p-0.5 [scrollbar-width:thin]')} role="region" aria-label={caption} tabIndex={scroll === 'area' && !handy ? 0 : -1}>
+        <div ref={stapel} className={cn('grid gap-3', scroll === 'area' && !handy && 'max-h-[32rem] overflow-y-auto p-0.5 [scrollbar-width:thin]')} role="region" aria-label={caption} aria-busy={loading || undefined} tabIndex={scroll === 'area' && !handy ? 0 : -1}>
             {selectable && shown.length > 0 && (
                 <label className="flex min-h-6 w-fit items-center gap-2 text-sm">
                     {alleKasten}
                     Alle auswählen
                 </label>
             )}
-            {gefiltert.length === 0 && (
+            {ersteLadung &&
+                Array.from({ length: 3 }, (_, i) => (
+                    <div key={i} aria-hidden="true" data-edx="tabellen" data-slot="table-loading" className="grid gap-2 rounded-md border border-border p-4">
+                        <Skeleton className="h-4 w-1/2" />
+                        <Skeleton className="h-4 w-3/4" />
+                    </div>
+                ))}
+            {gefiltert.length === 0 && !loading && !error && (
                 <p data-edx="tabellen" data-slot="table-empty" className="rounded-md border border-border p-6 text-center text-sm text-muted-foreground">
                     {LEER}
                 </p>
@@ -838,19 +1313,40 @@ export function DataTable<T extends DataRow>({
         <>
             <fieldset className="grid gap-2">
                 <legend className="mb-1 text-sm font-medium">{darstellung === 'table' ? 'Sichtbare Spalten' : 'Sichtbare Felder'}</legend>
-                {columns.map((c) => (
-                    <Checkbox
-                        key={c.key}
-                        label={c.label}
-                        checked={visible.includes(c.key)}
-                        disabled={visible.length === 1 && visible.includes(c.key)}
-                        onChange={(e) => setVisible(e.target.checked ? columns.map((x) => x.key).filter((k) => k === c.key || visible.includes(k)) : visible.filter((k) => k !== c.key))}
-                    />
-                ))}
+                {(reorderable ? [...cols, ...geordnet.filter((c) => !visible.includes(c.key))] : columns).map((c) => {
+                    const an = visible.includes(c.key);
+                    const kasten = (
+                        <Checkbox
+                            key={c.key}
+                            label={c.label}
+                            checked={an}
+                            disabled={visible.length === 1 && an}
+                            onChange={(e) => setVisible(e.target.checked ? columns.map((x) => x.key).filter((k) => k === c.key || visible.includes(k)) : visible.filter((k) => k !== c.key))}
+                        />
+                    );
+                    if (!reorderable) return kasten;
+                    return (
+                        <div key={c.key} className="flex items-center justify-between gap-2">
+                            {kasten}
+                            {an && (
+                                <span className="flex shrink-0">
+                                    <IconButton label={`${c.label} nach vorne`} icon={<ArrowUpSymbol />} size="icon-sm" disabled={!nachbar(c.key, -1)} onClick={() => spalteSchieben(c.key, -1)} />
+                                    <IconButton label={`${c.label} nach hinten`} icon={<ArrowDownSymbol />} size="icon-sm" disabled={!nachbar(c.key, 1)} onClick={() => spalteSchieben(c.key, 1)} />
+                                    {darstellung === 'table' && <IconButton label={`${c.label} fixieren`} icon={<PinSymbol />} size="icon-sm" pressed={Boolean(c.pin)} onClick={() => fixieren(c.key, c.pin ? null : 'left')} />}
+                                </span>
+                            )}
+                        </div>
+                    );
+                })}
             </fieldset>
             {resizable && darstellung === 'table' && !handy && (
                 <Button variant="ghost" size="sm" className="mt-2" disabled={Object.keys(widths).length === 0} onClick={() => setWidths({})}>
                     Breiten zurücksetzen
+                </Button>
+            )}
+            {reorderable && (
+                <Button variant="ghost" size="sm" className="mt-2" disabled={order.length === 0 && Object.keys(pins).length === 0} onClick={() => (setOrder([]), setPins({}))}>
+                    Reihenfolge zurücksetzen
                 </Button>
             )}
         </>
@@ -865,9 +1361,36 @@ export function DataTable<T extends DataRow>({
             <UndoSymbol /> <span className={BESCHRIFTUNG}>Rückgängig</span>
         </Button>
     );
+    const wiederholenKnopf = editable && <IconButton label="Wiederholen" icon={<RedoSymbol />} size="icon-sm" onClick={doRedo} disabled={redo.length === 0} aria-keyshortcuts="Control+Y" />;
+    const neuKnopf = createRow && editable && (
+        <Button variant="outline" size="sm" onClick={neueZeile} title="Neue Zeile">
+            <PlusSymbol /> <span className={BESCHRIFTUNG}>Neue Zeile</span>
+        </Button>
+    );
+    const bedingungen = filterBuilder && (
+        <FilterBuilder
+            columns={columns.filter((c) => !c.action)}
+            conditions={conditions}
+            logic={logic}
+            onChange={(c, l) => {
+                setConditions(c);
+                setLogic(l);
+            }}
+        />
+    );
+    const gesetzt = conditions.filter(isComplete).length;
+    const ansichtenVerwalten = onViewsChange && <ViewManager views={views} onSave={ansichtSpeichern} onDelete={ansichtLoeschen} />;
     const anzahl = (
         <p className={cn('text-xs whitespace-nowrap text-muted-foreground tabular-nums', !handy && 'ml-auto')} aria-live="polite">
-            {gefiltert.length === rows.length ? `${rows.length} Zeilen` : `${gefiltert.length} von ${rows.length} Zeilen`}
+            {loading
+                ? 'Wird geladen …'
+                : server
+                  ? `${server.total} Zeilen`
+                  : error && rows.length === 0
+                    ? ''
+                    : gefiltert.length === rows.length
+                      ? `${rows.length} Zeilen`
+                      : `${gefiltert.length} von ${rows.length} Zeilen`}
             {selectable && selected.length > 0 && `, ${selected.length} ausgewählt`}
         </p>
     );
@@ -875,7 +1398,7 @@ export function DataTable<T extends DataRow>({
     // Ohne Spaltenköpfe (Karten, Liste, Handy) stehen Sortieren und Filter in diesem Bereich
     const sortierbar = columns.filter((c) => !c.action);
     const erste = sort[0];
-    const aktiveFilter = columns.filter((c) => (filters[c.key] ?? '').trim() !== '').length;
+    const aktiveFilter = columns.filter((c) => (filters[c.key] ?? '').trim() !== '').length + (handy ? conditions.filter(isComplete).length : 0);
     const mitAnzeige = handy || darstellung !== 'table';
     const anzeigeKnopf = mitAnzeige && (
         <Button variant="outline" size={handy ? 'default' : 'sm'} aria-haspopup="dialog" aria-expanded={anzeige} onClick={() => setAnzeige(true)} className={handy ? 'px-3' : undefined}>
@@ -899,6 +1422,7 @@ export function DataTable<T extends DataRow>({
         <div className="grid gap-5">
             {handy && toolbarStart !== undefined && <div className="flex flex-wrap items-center gap-2">{toolbarStart}</div>}
             {handy && views.length > 0 && beschriftet('Ansicht', ansichtWahl)}
+            {handy && ansichtenVerwalten}
             {beschriftet(
                 'Sortieren',
                 <span className="flex gap-2">
@@ -933,15 +1457,31 @@ export function DataTable<T extends DataRow>({
                     Filter leeren
                 </Button>
             </fieldset>
+            {handy && bedingungen}
             {handy && spaltenWahl}
             {handy && (exportable || editable || toolbar !== undefined) && (
                 <div className="flex flex-wrap items-center gap-2">
                     {exportKnopf}
                     {rueckgaengigKnopf}
+                    {wiederholenKnopf}
                     {toolbar}
                 </div>
             )}
         </div>
+    );
+
+    const hatMenue = (ziel: EventTarget): typeof menueZiel => {
+        const el = (ziel as HTMLElement).closest<HTMLElement>('[data-cell], th[data-spalte]');
+        if (el?.dataset.cell && !editing && (editable || rowMenu)) {
+            const [r, c] = el.dataset.cell.split('-').map(Number);
+            return { r: r!, c: c! };
+        }
+        return reorderable && el?.dataset.spalte && el.dataset.spalte !== KASTEN ? { spalte: el.dataset.spalte } : null;
+    };
+    const rahmenMenue = (tabelle: ReactNode) => (
+        <ContextMenu label={menueZiel && 'spalte' in menueZiel ? 'Aktionen zur Spalte' : 'Aktionen zur Zelle'} items={menueEintraege()} className="min-w-0">
+            {tabelle}
+        </ContextMenu>
     );
 
     return (
@@ -951,6 +1491,7 @@ export function DataTable<T extends DataRow>({
                     <div className="flex items-center gap-2">
                         {suche}
                         {anzeigeKnopf}
+                        {neuKnopf}
                     </div>
                     {anzahl}
                 </div>
@@ -965,6 +1506,36 @@ export function DataTable<T extends DataRow>({
                             </span>
                             {ansichtWahl}
                         </span>
+                    )}
+                    {ansichtenVerwalten && (
+                        <Popover
+                            label="Ansicht speichern"
+                            trigger={
+                                <Button variant="outline" size="sm" title="Ansicht speichern">
+                                    <BookmarkPlusSymbol /> <span className={BESCHRIFTUNG}>Ansicht speichern</span>
+                                </Button>
+                            }
+                        >
+                            {ansichtenVerwalten}
+                        </Popover>
+                    )}
+                    {bedingungen && (
+                        <Popover
+                            label="Filter"
+                            className="w-96"
+                            trigger={
+                                <Button variant="outline" size="sm" title="Filter mit Bedingungen">
+                                    <ListFilterSymbol /> <span className={BESCHRIFTUNG}>Filter</span>
+                                    {gesetzt > 0 && (
+                                        <span className="tabular-nums">
+                                            ({gesetzt} <span className="sr-only">aktiv</span>)
+                                        </span>
+                                    )}
+                                </Button>
+                            }
+                        >
+                            {bedingungen}
+                        </Popover>
                     )}
                     {groupKeys.length > 0 && (
                         <span className="flex items-center gap-2 text-sm" title="Gruppieren">
@@ -989,6 +1560,8 @@ export function DataTable<T extends DataRow>({
                     </Popover>
                     {exportKnopf}
                     {rueckgaengigKnopf}
+                    {wiederholenKnopf}
+                    {neuKnopf}
                     {toolbar}
                     {anzahl}
                 </div>
@@ -998,20 +1571,30 @@ export function DataTable<T extends DataRow>({
                     {anzeigeInhalt}
                 </Sheet>
             )}
-            {darstellung !== 'table' ? (
+            {fehler}
+            {error && rows.length === 0 ? null : darstellung !== 'table' ? (
                 ohneTabelle
             ) : (
+                (mitMenue ? rahmenMenue : (x: ReactNode) => x)(
                 <div
                     ref={bereich}
                     className={cn('relative rounded-md border border-border [container-type:inline-size] [scrollbar-width:thin]', scroll === 'area' ? 'max-h-[32rem] overflow-auto' : breiter ? 'overflow-x-auto' : 'overflow-x-clip')}
                     role="region"
                     aria-label={caption}
                     tabIndex={-1}
+                    // Kontextmenü nur an Zellen und Spaltenköpfen; Filter, Kästchen und Gruppen behalten das Menü des Browsers
+                    onContextMenu={(e) => !hatMenue(e.target) && e.stopPropagation()}
+                    onPointerDown={(e) => {
+                        if (e.pointerType !== 'touch') return;
+                        const ziel = hatMenue(e.target);
+                        if (!ziel) return e.stopPropagation();
+                        setMenueZiel(ziel);
+                    }}
                 >
-                <table ref={tableRef} role={editable ? 'grid' : undefined} aria-rowcount={rows.length + (handy ? 1 : 2)} className={cn('border-collapse text-sm', festeBreiten ? 'w-max' : 'w-full')}>
+                <table ref={tableRef} aria-busy={loading || undefined} role={editable ? 'grid' : undefined} aria-multiselectable={editable || undefined} onCopy={kopieren} onPaste={eingefuegt} aria-rowcount={(server?.total ?? rows.length) + (handy ? 1 : 2)} className={cn('border-collapse text-sm', festeBreiten ? 'w-max' : 'w-full')}>
                     <caption className="sr-only">
                         {caption}
-                        {editable && '. Zelle mit Pfeiltasten wählen, Enter bearbeitet, Esc bricht ab.'}
+                        {editable && '. Zelle mit Pfeiltasten wählen, mit Umschalt einen Bereich; Enter bearbeitet, Esc bricht ab.'}
                     </caption>
                     <thead className={cn('sticky z-(--layer-raised) bg-background shadow-[0_1px_0_var(--color-border)]', scroll === 'page' && !breiter ? 'top-(--tabelle-oben,var(--kopf-hoehe,0px))' : 'top-0')}>
                         <tr>
@@ -1030,14 +1613,45 @@ export function DataTable<T extends DataRow>({
                                         key={c.key}
                                         scope="col"
                                         data-spalte={c.key}
+                                        draggable={reorderable && !handy ? true : undefined}
+                                        onDragStart={(e) => {
+                                            if (!reorderable) return;
+                                            e.dataTransfer.effectAllowed = 'move';
+                                            e.dataTransfer.setData('text/plain', c.label);
+                                            setZug({ key: c.key });
+                                        }}
+                                        onDragOver={(e) => {
+                                            if (!zug || cols.find((x) => x.key === zug.key)?.pin !== c.pin) return;
+                                            e.preventDefault();
+                                            const b = e.currentTarget.getBoundingClientRect();
+                                            const nach = e.clientX > b.left + b.width / 2;
+                                            if (zug.ziel !== c.key || zug.nach !== nach) setZug({ ...zug, ziel: c.key, nach });
+                                        }}
+                                        onDrop={(e) => {
+                                            e.preventDefault();
+                                            if (zug) spalteSetzen(zug.key, c.key, Boolean(zug.nach));
+                                            setZug(null);
+                                        }}
+                                        onDragEnd={() => setZug(null)}
+                                        onContextMenu={() => setMenueZiel({ spalte: c.key })}
+                                        onKeyDown={(e) => {
+                                            if ((e.shiftKey && e.key === 'F10') || e.key === 'ContextMenu') {
+                                                if (reorderable) setMenueZiel({ spalte: c.key });
+                                                else e.stopPropagation();
+                                            } else if (reorderable && e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+                                                e.preventDefault();
+                                                spalteSchieben(c.key, e.key === 'ArrowLeft' ? -1 : 1);
+                                            }
+                                        }}
                                         aria-sort={c.action ? undefined : rule ? SORT_ARIA[rule.dir] : 'none'}
                                         style={fest.style}
-                                        className={cn('h-10 px-2 font-medium whitespace-nowrap', c.type === 'number' ? 'text-right' : 'text-left', resizable && !c.pin && 'relative', c.pin && 'z-(--layer-raised) bg-background', fest.className)}
+                                        className={cn('h-10 px-2 font-medium whitespace-nowrap', c.type === 'number' ? 'text-right' : 'text-left', resizable && !c.pin && 'relative', c.pin && 'z-(--layer-raised) bg-background', fest.className, zug?.key === c.key && 'opacity-50', zug?.ziel === c.key && zug.key !== c.key && (zug.nach ? 'border-r-2 border-r-ring' : 'border-l-2 border-l-ring'))}
                                     >
                                         {c.action ? c.label : <button
                                             type="button"
                                             onClick={(e: MouseEvent) => setSort(nextSort(sort, c.key, e.shiftKey))}
-                                            title="Klick sortiert, Umschalt+Klick fügt eine Stufe hinzu"
+                                            title={`Klick sortiert, Umschalt+Klick fügt eine Stufe hinzu${reorderable ? ', Alt+Pfeil verschiebt die Spalte' : ''}`}
+                                            aria-keyshortcuts={reorderable ? 'Alt+ArrowLeft Alt+ArrowRight' : undefined}
                                             className={cn('-mx-1 inline-flex items-center gap-1 rounded-sm px-1 py-0.5 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring', c.type === 'number' && 'flex-row-reverse')}
                                         >
                                             {c.label}
@@ -1054,6 +1668,11 @@ export function DataTable<T extends DataRow>({
                                                 aria-valuenow={breite(widths[c.key] || masse[c.key] || COLUMN_WIDTH.min)}
                                                 aria-valuetext={`${widths[c.key] || masse[c.key] || COLUMN_WIDTH.min} Pixel`}
                                                 tabIndex={0}
+                                                draggable={reorderable || undefined}
+                                                onDragStart={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                }}
                                                 title="Ziehen oder Pfeiltasten ändern die Breite, Doppelklick oder Enter passt an den Inhalt an"
                                                 onPointerDown={(e) => ziehen(e, c.key)}
                                                 onDoubleClick={() => breiteSetzen(c.key, 0)}
@@ -1070,14 +1689,25 @@ export function DataTable<T extends DataRow>({
                                 {selectable && <td className={linksFest ? 'sticky left-0 bg-background' : undefined} />}
                                 {cols.map((c, i) => (
                                     <td key={c.key} style={stand(c, i).style} className={cn('px-2 pb-2', c.pin && 'bg-background', stand(c, i).className)}>
-                                        {c.action ? null : filterFeld(c, cn('h-8 px-1.5 text-xs font-normal', eigeneBreite(c) > 0 ? 'min-w-0' : c.type === 'select' ? 'min-w-24' : 'min-w-20'))}
+                                        {c.action ? null : filterFeld(c, cn('h-8 px-1.5 text-xs font-normal', eigeneBreite(c) > 0 ? 'min-w-0' : c.type === 'select' || c.type === 'multi' ? 'min-w-24' : 'min-w-20'))}
                                     </td>
                                 ))}
                             </tr>
                         )}
                     </thead>
                     <tbody>
-                        {gefiltert.length === 0 && (
+                        {ersteLadung &&
+                            Array.from({ length: 5 }, (_, i) => (
+                                <tr key={i} aria-hidden="true" data-edx="tabellen" data-slot="table-loading" className="border-t border-border">
+                                    {selectable && <td className="px-2" />}
+                                    {cols.map((c) => (
+                                        <td key={c.key} className="h-9 px-2">
+                                            <Skeleton className="h-4 w-full max-w-32" />
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))}
+                        {gefiltert.length === 0 && !loading && !error && (
                             <tr data-edx="tabellen" data-slot="table-empty">
                                 <td colSpan={cols.length + (selectable ? 1 : 0)} className="p-0">
                                     {/* so breit wie der sichtbare Bereich, damit der Hinweis nie daneben steht */}
@@ -1103,7 +1733,14 @@ export function DataTable<T extends DataRow>({
                             : shown.slice(0, grenze).map(zeile)}
                     </tbody>
                 </table>
-                </div>
+                </div>,
+                )
+            )}
+            {server && <Pagination page={Math.min(page, seiten)} pageCount={seiten} onPageChange={(p) => setSeite({ kriterien, page: p })} label={`Seiten: ${caption}`} />}
+            {mitMenue && (
+                <p role="status" className={meldung ? 'text-xs text-muted-foreground' : 'sr-only'}>
+                    {meldung}
+                </p>
             )}
         </div>
     );

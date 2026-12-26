@@ -10,6 +10,7 @@ import { CalendarSymbol, ChevronLeftSymbol, ChevronRightSymbol } from './symbols
  * Die Woche beginnt am Montag, der Bereich lässt sich einschränken (frühestes/spätestes Datum). Werte als ISO-Text
  * `JJJJ-MM-TT` (ohne Zeitzone). Kalender als Raster (ARIA «Date Picker Dialog»): Pfeile ±1 Tag/Woche, Bild auf/ab
  * ±1 Monat (mit Shift ±1 Jahr), Pos1/Ende Wochenanfang/-ende, Enter wählt, Esc schliesst; Fokus zurück an den Knopf.
+ * Monat und Jahr sind Auswahlfelder, damit z. B. ein Geburtsjahr mit einer Wahl erreicht ist.
  */
 
 export const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -67,6 +68,8 @@ const heute = () => {
     return iso({ j: d.getFullYear(), m: d.getMonth() + 1, t: d.getDate() });
 };
 
+const KOPFWAHL = 'h-8 cursor-pointer rounded-md border border-input bg-popover px-1 text-popover-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring';
+
 export type DatePickerProps = {
     value: string | null;
     onChange: (value: string | null) => void;
@@ -84,6 +87,150 @@ export type DatePickerProps = {
     className?: string;
 };
 
+const inGrenzen = (s: string, min?: string, max?: string) => (!min || s >= min) && (!max || s <= max);
+
+export type KalenderProps = { value: string | null; min?: string; max?: string; onPick: (value: string) => void; onClose: () => void };
+
+/** Fenster mit dem Monatsraster; auch in der Datumszelle der bearbeitbaren Tabelle. Liegt unter seinem Elternteil (`relative`). */
+export function Kalender({ value, min, max, onPick, onClose }: KalenderProps) {
+    const imBereich = (s: string) => inGrenzen(s, min, max);
+    const begrenzen = (d: string) => (min && d < min ? min : max && d > max ? max : d);
+    const [fokus, setFokus] = useState(() => begrenzen(value ?? heute()));
+    const raster = useRef<HTMLTableElement>(null);
+    const fenster = useRef<HTMLDivElement>(null);
+    const titelId = useId();
+    // Monat/Jahr gewählt oder geblättert: Der Fokus bleibt dort, statt ins Raster zu springen
+    const fokusBehalten = useRef(false);
+
+    const { j, m } = ausIso(fokus);
+    const springen = (monate: number) => {
+        const ziel = begrenzen(plusMonate(fokus, monate));
+        if (ziel === fokus) return;
+        fokusBehalten.current = true;
+        setFokus(ziel);
+    };
+    const jahrHeute = ausIso(heute()).j;
+    const vonJahr = min ? ausIso(min).j : Math.min(j, jahrHeute - 100);
+    const bisJahr = max ? ausIso(max).j : Math.max(j, jahrHeute + 20);
+    const monatErlaubt = (n: number) => (!min || iso({ j, m: n, t: 31 }) >= min) && (!max || iso({ j, m: n, t: 1 }) <= max);
+    const erster = iso({ j, m, t: 1 });
+    const start = plusTage(erster, -wochentag(erster));
+    const wochen: string[][] = [];
+    for (let w = 0; w < 6; w++) {
+        const reihe = Array.from({ length: 7 }, (_, i) => plusTage(start, w * 7 + i));
+        if (w > 3 && ausIso(reihe[0]).m !== m) break;
+        wochen.push(reihe);
+    }
+    useOpenUpwards(fenster, true, wochen.length);
+    // nach dem Platzieren, damit die Seite beim Fokussieren nicht springt
+    useEffect(() => {
+        if (fokusBehalten.current) fokusBehalten.current = false;
+        else raster.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus({ preventScroll: fenster.current?.dataset.side === 'top' });
+    }, [fokus]);
+
+    return (
+        <div
+            data-edx="datumsauswahl"
+            ref={fenster}
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby={titelId}
+            onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onClose();
+                }
+            }}
+            className={cn('absolute top-11 left-0 z-(--layer-dropdown) w-72 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg', OPEN_UP_CLASSES)}
+        >
+            <div className="mb-2 flex items-center justify-between">
+                <IconButton label="Vorheriger Monat" icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => springen(-1)} />
+                <h2 id={titelId} aria-live="polite" className="sr-only">
+                    {MONATE[m - 1]} {j}
+                </h2>
+                <span className="flex items-center gap-1 text-sm font-semibold">
+                    <select aria-label="Monat" value={m} onChange={(e) => springen(Number(e.target.value) - m)} className={KOPFWAHL}>
+                        {MONATE.map((name, i) => (
+                            <option key={name} value={i + 1} disabled={!monatErlaubt(i + 1)}>
+                                {name}
+                            </option>
+                        ))}
+                    </select>
+                    <select aria-label="Jahr" value={j} onChange={(e) => springen((Number(e.target.value) - j) * 12)} className={cn(KOPFWAHL, 'tabular-nums')}>
+                        {Array.from({ length: bisJahr - vonJahr + 1 }, (_, i) => vonJahr + i).map((jahr) => (
+                            <option key={jahr} value={jahr}>
+                                {jahr}
+                            </option>
+                        ))}
+                    </select>
+                </span>
+                <IconButton label="Nächster Monat" icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => springen(1)} />
+            </div>
+            <table ref={raster} role="grid" aria-labelledby={titelId} className="w-full table-fixed border-collapse text-center text-sm">
+                <thead>
+                    <tr>
+                        {WOCHENTAGE.map((w, i) => (
+                            <th key={w} scope="col" abbr={WOCHENTAGE_LANG[i]} className="pb-1 text-xs font-medium text-muted-foreground">
+                                {w}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {wochen.map((reihe) => (
+                        <tr key={reihe[0]}>
+                            {reihe.map((d) => {
+                                const t = ausIso(d);
+                                const fremd = t.m !== m;
+                                const gesperrt = !imBereich(d);
+                                const gewaehlt = d === value;
+                                return (
+                                    <td key={d} role="gridcell" aria-selected={gewaehlt || undefined} className="p-0.5">
+                                        <button
+                                            type="button"
+                                            tabIndex={d === fokus ? 0 : -1}
+                                            aria-label={`${WOCHENTAGE_LANG[wochentag(d)]}, ${t.t}. ${MONATE[t.m - 1]} ${t.j}`}
+                                            aria-current={d === heute() ? 'date' : undefined}
+                                            aria-disabled={gesperrt || undefined}
+                                            onClick={() => !gesperrt && onPick(d)}
+                                            onKeyDown={(e) => {
+                                                const z: Record<string, () => string> = {
+                                                    ArrowLeft: () => plusTage(d, -1),
+                                                    ArrowRight: () => plusTage(d, 1),
+                                                    ArrowUp: () => plusTage(d, -7),
+                                                    ArrowDown: () => plusTage(d, 7),
+                                                    PageUp: () => plusMonate(d, e.shiftKey ? -12 : -1),
+                                                    PageDown: () => plusMonate(d, e.shiftKey ? 12 : 1),
+                                                    Home: () => plusTage(d, -wochentag(d)),
+                                                    End: () => plusTage(d, 6 - wochentag(d)),
+                                                };
+                                                if (z[e.key]) {
+                                                    e.preventDefault();
+                                                    setFokus(begrenzen(z[e.key]()));
+                                                }
+                                            }}
+                                            className={cn(
+                                                'h-9 w-full cursor-pointer rounded-md tabular-nums hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring',
+                                                fremd && 'text-muted-foreground',
+                                                d === heute() && 'font-semibold underline underline-offset-4',
+                                                gewaehlt && 'bg-primary text-primary-foreground hover:bg-primary',
+                                                gesperrt && 'cursor-not-allowed opacity-40 hover:bg-transparent',
+                                            )}
+                                        >
+                                            {t.t}
+                                        </button>
+                                    </td>
+                                );
+                            })}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
 export function DatePicker({ value, onChange, min, max, onValidityChange, className, ...rest }: DatePickerProps) {
     const p = useFieldControl(rest);
     const [text, setText] = useState(value ? formatDate(value) : '');
@@ -91,11 +238,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
     const gemeldet = useRef<string | null>(null);
     const eingabe = useRef<HTMLInputElement>(null);
     const [offen, setOffen] = useState(false);
-    const [fokus, setFokus] = useState(value ?? heute());
     const rahmen = useRef<HTMLDivElement>(null);
-    const raster = useRef<HTMLTableElement>(null);
-    const fenster = useRef<HTMLDivElement>(null);
-    const titelId = useId();
     const fehlerId = useId();
 
     const setFehler = (f: string | null) => {
@@ -111,9 +254,6 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [value]);
     useEffect(() => {
-        if (offen) raster.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus({ preventScroll: fenster.current?.dataset.side === 'top' });
-    }, [offen, fokus]);
-    useEffect(() => {
         if (!offen) return;
         const klick = (e: MouseEvent) => {
             if (rahmen.current && !rahmen.current.contains(e.target as Node)) setOffen(false);
@@ -122,7 +262,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
         return () => document.removeEventListener('mousedown', klick);
     }, [offen]);
 
-    const imBereich = (s: string) => (!min || s >= min) && (!max || s <= max);
+    const imBereich = (s: string) => inGrenzen(s, min, max);
     const knopfFokus = () => rahmen.current?.querySelector<HTMLElement>('[data-slot="date-picker-button"] button, button[data-slot="date-picker-button"]')?.focus();
     /** Meldung zu einer Eingabe oder `null`; leer ist gültig (Pflicht prüft `required`) */
     const pruefen = (s: string): string | null => {
@@ -154,18 +294,6 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
         setOffen(false);
         knopfFokus();
     };
-    const begrenzen = (d: string) => (min && d < min ? min : max && d > max ? max : d);
-
-    const { j, m } = ausIso(fokus);
-    const erster = iso({ j, m, t: 1 });
-    const start = plusTage(erster, -wochentag(erster));
-    const wochen: string[][] = [];
-    for (let w = 0; w < 6; w++) {
-        const reihe = Array.from({ length: 7 }, (_, i) => plusTage(start, w * 7 + i));
-        if (w > 3 && ausIso(reihe[0]).m !== m) break;
-        wochen.push(reihe);
-    }
-    useOpenUpwards(fenster, offen, wochen.length);
     const describedBy = [p['aria-describedby'], fehler ? fehlerId : undefined].filter(Boolean).join(' ') || undefined;
 
     return (
@@ -196,10 +324,7 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
                         aria-haspopup="dialog"
                         aria-expanded={offen}
                         data-state={offen ? 'open' : 'closed'}
-                        onClick={() => {
-                            setFokus(begrenzen(value ?? heute()));
-                            setOffen(!offen);
-                        }}
+                        onClick={() => setOffen(!offen)}
                     />
                 </span>
             </div>
@@ -209,88 +334,16 @@ export function DatePicker({ value, onChange, min, max, onValidityChange, classN
                 </p>
             )}
             {offen && (
-                <div
-                    ref={fenster}
-                    role="dialog"
-                    aria-modal="false"
-                    aria-labelledby={titelId}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Escape') {
-                            e.preventDefault();
-                            setOffen(false);
-                            knopfFokus();
-                        }
+                <Kalender
+                    value={value}
+                    min={min}
+                    max={max}
+                    onPick={waehlen}
+                    onClose={() => {
+                        setOffen(false);
+                        knopfFokus();
                     }}
-                    className={cn('absolute top-11 left-0 z-(--layer-dropdown) w-72 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg', OPEN_UP_CLASSES)}
-                >
-                    <div className="mb-2 flex items-center justify-between">
-                        <IconButton label="Vorheriger Monat" icon={<ChevronLeftSymbol />} size="icon-sm" onClick={() => setFokus(begrenzen(plusMonate(fokus, -1)))} />
-                        <h2 id={titelId} aria-live="polite" className="text-sm font-semibold">
-                            {MONATE[m - 1]} {j}
-                        </h2>
-                        <IconButton label="Nächster Monat" icon={<ChevronRightSymbol />} size="icon-sm" onClick={() => setFokus(begrenzen(plusMonate(fokus, 1)))} />
-                    </div>
-                    <table ref={raster} role="grid" aria-labelledby={titelId} className="w-full table-fixed border-collapse text-center text-sm">
-                        <thead>
-                            <tr>
-                                {WOCHENTAGE.map((w, i) => (
-                                    <th key={w} scope="col" abbr={WOCHENTAGE_LANG[i]} className="pb-1 text-xs font-medium text-muted-foreground">
-                                        {w}
-                                    </th>
-                                ))}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {wochen.map((reihe) => (
-                                <tr key={reihe[0]}>
-                                    {reihe.map((d) => {
-                                        const t = ausIso(d);
-                                        const fremd = t.m !== m;
-                                        const gesperrt = !imBereich(d);
-                                        const gewaehlt = d === value;
-                                        return (
-                                            <td key={d} role="gridcell" aria-selected={gewaehlt || undefined} className="p-0.5">
-                                                <button
-                                                    type="button"
-                                                    tabIndex={d === fokus ? 0 : -1}
-                                                    aria-label={`${WOCHENTAGE_LANG[wochentag(d)]}, ${t.t}. ${MONATE[t.m - 1]} ${t.j}`}
-                                                    aria-current={d === heute() ? 'date' : undefined}
-                                                    aria-disabled={gesperrt || undefined}
-                                                    onClick={() => waehlen(d)}
-                                                    onKeyDown={(e) => {
-                                                        const z: Record<string, () => string> = {
-                                                            ArrowLeft: () => plusTage(d, -1),
-                                                            ArrowRight: () => plusTage(d, 1),
-                                                            ArrowUp: () => plusTage(d, -7),
-                                                            ArrowDown: () => plusTage(d, 7),
-                                                            PageUp: () => plusMonate(d, e.shiftKey ? -12 : -1),
-                                                            PageDown: () => plusMonate(d, e.shiftKey ? 12 : 1),
-                                                            Home: () => plusTage(d, -wochentag(d)),
-                                                            End: () => plusTage(d, 6 - wochentag(d)),
-                                                        };
-                                                        if (z[e.key]) {
-                                                            e.preventDefault();
-                                                            setFokus(begrenzen(z[e.key]()));
-                                                        }
-                                                    }}
-                                                    className={cn(
-                                                        'h-9 w-full cursor-pointer rounded-md tabular-nums hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring',
-                                                        fremd && 'text-muted-foreground',
-                                                        d === heute() && 'font-semibold underline underline-offset-4',
-                                                        gewaehlt && 'bg-primary text-primary-foreground hover:bg-primary',
-                                                        gesperrt && 'cursor-not-allowed opacity-40 hover:bg-transparent',
-                                                    )}
-                                                >
-                                                    {t.t}
-                                                </button>
-                                            </td>
-                                        );
-                                    })}
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+                />
             )}
         </div>
     );
