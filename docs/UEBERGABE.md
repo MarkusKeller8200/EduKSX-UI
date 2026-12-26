@@ -7,7 +7,7 @@ nachführen.
 
 ## Nachtrag 26.12.2026 – Restliche Punkte (#359, #385, #398, #400)
 
-- Auftrag vom 26.12.2026: alles Offene in EduKSX-UI erledigen, Punkte anderer Repositorys nur als Issue festhalten.
+- Auftrag vom 26.12.2026: alles Offene in EduKSX-UI erledigen, Punkte anderer Repositorys nur als Issue festhalten (PR #402).
 - Bausteine auf Englisch und Züritüütsch (#400, KONZEPT-BAUSTEINE §2.89), auf der Testseite umschaltbar. Neuer Text im Baustein:
   mit `tr('…')` und im selben Commit in beide Kataloge unter `src/languages/`. Status: Im Test.
 - Tabelle von aussen steuern (#359, §2.4a) und Kopierfeld. Status: Im Test.
