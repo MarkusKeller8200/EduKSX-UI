@@ -198,6 +198,8 @@ Zum Ausrollen braucht es in GitHub keine Variablen und keine Secrets.
 
 Optional für den Abgleich der Freigaben (#133): fein eingeschränktes Token nur für EduKSX-UI (Contents und Pull
 requests lesen/schreiben) **auf dem Server** in `.env` als `GUI_PROTOTYP_GITHUB_TOKEN` – nie in GitHub oder im Chat.
+Wirksam wird es erst, wenn der Container neu angelegt wird (in Komodo den Stack `eduksx-dev-eduksx-ui` ausrollen; ein
+blosser Neustart liest `.env` nicht neu).
 
 ### Erstes Ausrollen
 

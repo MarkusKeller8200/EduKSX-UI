@@ -15,7 +15,9 @@ nachführen.
 - Firefox 162 geprüft (#398): alle Seiten ohne Fehler. Kopieren und Einfügen in der Tabelle ging dort nicht, ist behoben.
   Status: Im Test.
 - Nicht geprüft, braucht echte Geräte: Excel unter Windows, Safari, Screenreader, Handy, Authenticator-App (#368, #398, #399). Status: Offen.
-- Token auf dem DEV-Server (#358) und Docker-Skripte unter Windows (#370) macht die Projektverantwortung. Status: Offen.
+- Docker-Skripte unter Windows (#370) macht die Projektverantwortung. Status: Offen.
+- Token auf dem DEV-Server eingetragen (#358), «Stand nach GitHub» getestet: PR #405 gemergt. Es gilt ein Jahr, bis
+  26.12.2027; erneuern nach `gui-tester/README.md`. Status: Erledigt.
 
 ## Nachtrag 26.12.2026 – Externes UI-Review umgesetzt (#386–#388, #390–#396)
 
@@ -98,8 +100,8 @@ nachführen.
   der CI. Beispiele mit dem heutigen Datum brauchen keine Änderung, der Lauf stellt die Uhr fest. Status: Erledigt.
 - #356 (Kachel 25.12.2026): Namen in Funktionendiagramm, Stundenplan und Zeitstrahl enthalten den sichtbaren Text;
   `gui-tester/bildvergleich/axe-bekannt.json` ist leer. Status: Erledigt.
-- #358 (triage): GitHub-Token auf dem DEV-Server, damit Freigaben auf ui-dev als Pull Request ankommen. Umsetzung erst nach
-  Freigabe, das Token trägt Projektverantwortliche:r selbst ein. Status: Offen.
+- #358: GitHub-Token auf dem DEV-Server, damit Freigaben auf ui-dev als Pull Request ankommen. Am 26.12.2026
+  eingetragen. Status: Erledigt.
 
 ## Nachtrag 25.12.2026 – Gerätevorschau in der Kopfzeile und in den Modulen (#365)
 
@@ -202,7 +204,7 @@ nachführen.
     25.12.2026 als abgenommen gemeldet. Status: Erledigt.
   - Der Stand kam nicht als Pull Request auf GitHub (vermutlich kein `GUI_PROTOTYP_GITHUB_TOKEN` auf dem Server). Per Kachel vom
     25.12.2026 sind die 88 Freigaben in `site/src/stand.json` nachgetragen. Status: Erledigt.
-  - GitHub-Token auf dem DEV-Server eintragen, damit Freigaben selbst einen Pull Request öffnen (#358). Status: Offen.
+  - GitHub-Token auf dem DEV-Server eintragen, damit Freigaben selbst einen Pull Request öffnen (#358). Status: Erledigt.
   - #299 bis #344 auf Anweisung vom 25.12.2026 abgehakt und geschlossen. Status: Erledigt.
 - Version 0.16.0 «Stile und geprüfte Bausteine» (Titel per Kachel 25.12.2026): am 25.12.2026 veröffentlicht (PR #353).
   Status: Erledigt. Paket auf npm freigeben (Projektverantwortliche:r). Status: Erledigt.
