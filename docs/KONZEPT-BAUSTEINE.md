@@ -1241,7 +1241,8 @@ Jede Baustein-Seite der App (Testseite, GUI-Tester, Prüfseiten) hat die Reiter:
 | **Wünsche** | Verbesserungswünsche mit Text, Person, Datum und Version, in die sie eingeflossen sind |
 
 Die Seite «Freigaben & Status» (Werkzeuge & Prüfung, #372) zeigt je Baustein verbindliche Version, Version in Arbeit, offene
-Überarbeitungen und offene Wünsche.
+Überarbeitungen und offene Wünsche. Sie ist nach Bereich gruppiert, trägt dieselben Nummern wie das Inhaltsverzeichnis und
+lässt sich nach jeder Spalte sortieren (#375).
 
 ### 6.3 Status und Versionen
 
@@ -1396,4 +1397,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-25: 2.76 ganze Liste einladen und mit einer Liste vergleichen (#293).
 - 2026-12-25: 2.17a dritte Variante «Schlicht» der Seitenleiste, Vorgabe der Testseite statt der Liste; eingeklappt ein
   Eintrag je Hauptmenü, mit Kurzwort oder nur Symbole (#362).
-- 2026-12-26: §6.2 «Freigaben & Status» als eigene Seite der Testseite (#372).
+- 2026-12-26: §6.2 «Freigaben & Status» als eigene Seite der Testseite (#372), gruppiert und sortierbar (#375).
