@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { readdirSync, readFileSync } from 'node:fs';
 // @ts-expect-error – .mjs ohne Typen
 import { DATEI_ZU_BAUSTEIN } from '../scripts/verwendung.mjs';
-import { ENTRIES } from '../site/src/registry';
+import { ENTRIES, titelMitCode } from '../site/src/registry';
 import { Button } from '../src/components/button';
 import { Dialog } from '../src/components/dialog';
 import { DEVELOPER_MODE_EVENT, DEVELOPER_MODE_KEY, DeveloperMode, developerModeCommands } from '../src/components/developer-mode';
@@ -70,7 +70,10 @@ describe('Kennung an den Bausteinen (#280, DS39)', () => {
     });
 
     it('die Namen der Anzeige stimmen mit der Testseite überein und decken jede Kennung ab', () => {
-        for (const [id, titel] of Object.entries(BAUSTEIN_TITEL)) expect(ENTRIES.find((e) => e.id === id)?.title, id).toBe(titel);
+        for (const [id, titel] of Object.entries(BAUSTEIN_TITEL)) {
+            const e = ENTRIES.find((x) => x.id === id);
+            expect(e && titelMitCode(e), id).toBe(titel);
+        }
         const genutzt = new Set(QUELLEN.flatMap(([, q]) => [...q.matchAll(/data-edx="([^"]*)"/g)].map((m) => m[1])));
         expect([...genutzt].filter((id) => !(id in BAUSTEIN_TITEL))).toEqual([]);
     });

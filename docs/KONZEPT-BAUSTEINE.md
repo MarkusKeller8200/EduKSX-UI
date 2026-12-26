@@ -1240,7 +1240,7 @@ Jede Baustein-Seite der App (Testseite, GUI-Tester, Prüfseiten) hat die Reiter:
 | **Verwendet in** | Modulseiten, die den Baustein heute importieren, unabhängig von einer Freigabe; `site/src/verwendung.json`, wöchentlich per Workflow aus den Modul-Repos (#134) |
 | **Wünsche** | Verbesserungswünsche mit Text, Person, Datum und Version, in die sie eingeflossen sind |
 
-Die Übersicht «Freigaben & Status» im Hauptmenü zeigt je Baustein verbindliche Version, Version in Arbeit, offene
+Die Seite «Freigaben & Status» (Werkzeuge & Prüfung, #372) zeigt je Baustein verbindliche Version, Version in Arbeit, offene
 Überarbeitungen und offene Wünsche.
 
 ### 6.3 Status und Versionen
@@ -1396,3 +1396,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-25: 2.76 ganze Liste einladen und mit einer Liste vergleichen (#293).
 - 2026-12-25: 2.17a dritte Variante «Schlicht» der Seitenleiste, Vorgabe der Testseite statt der Liste; eingeklappt ein
   Eintrag je Hauptmenü, mit Kurzwort oder nur Symbole (#362).
+- 2026-12-26: §6.2 «Freigaben & Status» als eigene Seite der Testseite (#372).

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AppWindow, Blocks, Columns2, Compass, House, Layers, LayoutTemplate, List, MessageSquareWarning, Palette, PanelLeft, PanelLeftDashed, Sun, Table2, TextCursorInput, Wrench } from 'lucide-react';
+import { Columns2, House, List, PanelLeft, PanelLeftDashed, Sun } from 'lucide-react';
 import { Breadcrumbs } from '../../src/components/menu';
 import { SideNav, SideNavVersion, SidebarLayout, type NavGroup } from '../../src/components/side-nav';
 import pkg from '../../package.json';
@@ -37,22 +37,10 @@ import { AenderungenListe, GeaendertIn } from './sections/aenderungen';
 const START = 'uebersicht';
 
 /** Seitenleiste der Testseite (#179): Hauptmenüs nach MENUE mit Farbe aus Token und Symbol, Untergruppen als dritte Ebene. */
-const MENUE_SYMBOL: Record<string, typeof Layers> = {
-    grundlagen: Layers,
-    marke: Palette,
-    'app-rahmen': AppWindow,
-    navigation: Compass,
-    eingabe: TextCursorInput,
-    daten: Table2,
-    rueckmeldung: MessageSquareWarning,
-    fach: Blocks,
-    seitenmuster: LayoutTemplate,
-    werkzeuge: Wrench,
-};
 const SEITENLEISTE: NavGroup[] = [
-    { id: START, label: 'Hauptmenü', short: 'Start', href: `#/${START}`, icon: <House /> },
+    { id: START, label: 'Inhaltsverzeichnis', short: 'Start', href: `#/${START}`, icon: <House /> },
     ...MENUE.map((g, i) => {
-        const Symbol = MENUE_SYMBOL[g.id] ?? Layers;
+        const Symbol = g.symbol;
         const link = (e: Entry) => ({ id: e.id, label: e.title, href: `#/${e.id}` });
         return {
             id: `menue-${g.id}`,
@@ -67,7 +55,7 @@ const SEITENLEISTE: NavGroup[] = [
 
 /** Pfad einer Seite: Hauptmenü, Untergruppe, Seite. */
 function pfadVon(entry?: Entry) {
-    if (!entry) return [{ label: 'Hauptmenü' }];
+    if (!entry) return [{ label: 'Inhaltsverzeichnis' }];
     const ort = ortVon(entry.id);
     return [...(ort.haupt ? [{ label: ort.haupt }] : []), ...(ort.unter ? [{ label: ort.unter }] : []), { label: entry.title }];
 }
@@ -76,7 +64,7 @@ function pfadVon(entry?: Entry) {
 function useTestseiteBefehle(): CommandItem[] {
     return useMemo(
         () => [
-            ...ENTRIES.map((e) => ({ id: `seite-${e.id}`, group: 'Seiten', label: e.title, hint: [ortVon(e.id).haupt, ortVon(e.id).unter].filter(Boolean).join(' › '), keywords: e.summary, onSelect: () => (window.location.hash = `/${e.id}`) })),
+            ...ENTRIES.map((e) => ({ id: `seite-${e.id}`, group: 'Seiten', label: e.title, hint: [ortVon(e.id).haupt, ortVon(e.id).unter].filter(Boolean).join(' › '), keywords: `${e.code ?? ''} ${e.summary}`, onSelect: () => (window.location.hash = `/${e.id}`) })),
             ...(['hell', 'dunkel', 'system'] as Schema[]).map((v) => ({
                 id: `schema-${v}`,
                 group: 'Einstellungen',
@@ -94,7 +82,7 @@ function useTestseiteBefehle(): CommandItem[] {
             APPEARANCE_COMMAND,
             // Testseite ohne Personendaten und ohne Anmeldung: Entwicklermodus immer freigegeben (#281)
             ...developerModeCommands(true),
-            { id: 'start', group: 'Seiten', label: 'Hauptmenü', suggested: true, onSelect: () => (window.location.hash = '/uebersicht') },
+            { id: 'start', group: 'Seiten', label: 'Inhaltsverzeichnis', suggested: true, onSelect: () => (window.location.hash = '/uebersicht') },
         ],
         [],
     );
@@ -227,7 +215,10 @@ function conceptHref(path: string) {
 function PageHead({ entry }: { entry: Entry }) {
     return (
         <header className="space-y-3 border-b border-border pb-6">
-            <h1 className="typo-h1">{entry.title}</h1>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h1 className="typo-h1">{entry.title}</h1>
+                {entry.code && <code className="font-mono text-sm text-muted-foreground">{entry.code}</code>}
+            </div>
             <p className="typo-lead max-w-prose text-muted-foreground">{entry.summary}</p>
             <dl className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                 <div className="flex items-center gap-2">
@@ -304,7 +295,7 @@ function Content() {
     // Neue Seite: nach oben, Fokus auf den Inhalt (Tastatur und Bildschirmleser).
     useEffect(() => {
         window.scrollTo(0, 0);
-        document.title = `${entry?.title ?? 'Hauptmenü'} – EduKSX-UI Testseite`;
+        document.title = `${entry?.title ?? 'Inhaltsverzeichnis'} – EduKSX-UI Testseite`;
     }, [route, entry]);
 
     // Höhe der klebenden Fusszeile als --fuss-hoehe, damit die Seitenleiste nicht darunter verschwindet (#179)

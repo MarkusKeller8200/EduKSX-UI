@@ -5,6 +5,13 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 26.12.2026 – Übersicht als Inhaltsverzeichnis (#372)
+
+- Auftrag vom 26.12.2026 (Kachel «Ganzer Vorschlag», anhand von Bildern): nummeriertes Inhaltsverzeichnis, deutsche Namen
+  mit Code-Name daneben, «Freigaben & Status» als eigene Seite, Untergruppe «Personen & Rechte» in den Fachbausteinen.
+  Status: Im Test nach dem Merge.
+- Nicht geprüft: Screenreader. Status: Offen.
+
 ## Nachtrag 26.12.2026 – Einheitlicher Einstieg für lokales Docker (#367)
 
 - `docker/lokal.sh` und `docker/compose.lokal.yaml` nach dem Vertrag des Blueprints (§6 «Lokal in Docker»), damit neue Stände
@@ -21,6 +28,7 @@ nachführen.
   Hauptmenü, Vorgabe mit Kurzwort, nur Symbole mit `collapsedText={false}` (Kachel vom 25.12.2026). Status: Im Test nach dem Merge.
 - Übernahme nach dem Release 0.17.0: Module mit Seitenleiste setzen je Hauptmenü ein eigenes `icon` und ein Kurzwort
   `short`. Referenzbilder der Seite «Menü» neu (4 Bilder), alle anderen Seiten unverändert. Status: Offen.
+- #362 am 26.12.2026 abgenommen und geschlossen. Status: Erledigt.
 - Architektur DS31 nennt noch zwei Varianten, nachführen (EduKSX-Architektur#453). Status: Offen.
 - Nicht geprüft: Screenreader. Status: Offen.
 

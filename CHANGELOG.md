@@ -52,6 +52,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Seitenleiste beim Scrollen (#362):** Über den Klapp-Symbolen blitzt kein Menütext mehr durch. `EDX-UI:menue`
 - **Seitenleiste bei «Kontrast erhöht» (#362):** Die aktuelle Seite ist wieder mit einem Balken links markiert.
   `EDX-UI:menue`
+- **Testseite (#372):** Die Übersicht ist ein nummeriertes Inhaltsverzeichnis mit Sprungleiste und Erklärung je Bereich.
+  Bausteine heissen deutsch, der Code-Name steht daneben, auch im Entwicklermodus. «Freigaben & Status» ist eine eigene
+  Seite, Rollen und Rechte stehen unter Fachbausteine › Personen & Rechte. Kennungen bleiben. `EDX-UI:allgemein`
 - **Testseite (#362):** Die lange Menüliste ist durch die Seitenleiste «Schlicht» ersetzt. `EDX-UI:allgemein`
 
 ### Behoben
