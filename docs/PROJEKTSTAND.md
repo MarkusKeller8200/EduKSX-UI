@@ -1,13 +1,13 @@
 # EduKSX-UI – Projektstand
 
 > Stand 26.12.2026 (0.17.0 in Arbeit): 14 Punkte aus dem Registry-Cockpit (#413–#416): vier Fehler, Eintrag, Kennzahl, Avatar,
-> Diagramme und Menü oben erweitert (KONZEPT-BAUSTEINE §2.17b, §2.37–2.42). Status: Im Test.
+> Diagramme und Menü oben erweitert (KONZEPT-BAUSTEINE §2.17b, §2.37–2.42). Status: Erledigt.
 >
 > Stand 26.12.2026 (0.17.0 in Arbeit): Lokaler Docker ohne Datenbank, Freigaben aus dem Repo nur zum Ansehen (#406).
 > Status: Erledigt.
 >
 > Stand 26.12.2026 (0.17.0 in Arbeit): Bausteine auf Deutsch, Englisch und Züritüütsch (#400), Tabelle von aussen steuerbar (#359),
-> Kopieren und Einfügen in der Tabelle auch in Firefox (#398). Status: Im Test.
+> Kopieren und Einfügen in der Tabelle auch in Firefox (#398). Status: Erledigt.
 >
 > Stand 26.12.2026 (0.17.0 in Arbeit): Punkte aus dem externen UI-Review umgesetzt (#386–#388, #390–#396): neun neue Seiten
 > auf der Testseite (KONZEPT-BAUSTEINE §2.82–2.88, KONZEPT-OBERFLAECHE §3.18–3.19), Campus nachgeschärft. Status: Erledigt.
