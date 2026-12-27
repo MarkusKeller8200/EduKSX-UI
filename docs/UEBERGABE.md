@@ -5,6 +5,12 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 27.12.2026 – Gerätevorschau: zwei Fehler (#432, #433)
+
+- Meldung aus EduKSX-Registry, Auftrag vom 27.12.2026 (Kachel «Beide jetzt für 0.18.0 beheben»). Tab führt nicht mehr durch die
+  verdeckte Seitenleiste (#432). Status: Im Test.
+- Unter 640 px blendet sich die Vorschau mit dem Umschalter aus und kommt beim Verbreitern zurück (#433). Status: Im Test.
+
 ## Nachtrag 27.12.2026 – Stil Clay (#430)
 
 - Auftrag vom 27.12.2026: Clay in der Variante «ruhiger» als vierter Stil, dazu Modul-Symbole aus «Bühne flach» mit Knet-Effekt.

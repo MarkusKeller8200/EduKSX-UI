@@ -26,6 +26,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   einer Kopie von `colorSchemeInitScript()` im HTML übernehmen den neuen Text, und `defaults.moduleSymbols: 'campus-3d'`
   wird `'campus-2d'`. `EDX-UI:erscheinungsbild`
 
+### Behoben
+
+- **Gerätevorschau, Tabulatortaste (#432):** Bei offener Vorschau führt Tab nicht mehr durch die verdeckte Seitenleiste und die
+  Leiste mit den Breadcrumbs von `SidebarLayout`. `EDX-UI:geraetevorschau`
+- **Gerätevorschau im schmalen Fenster (#433):** Unter 640 px blendet sich die Vorschau zusammen mit dem Umschalter aus und kommt
+  beim Verbreitern zurück. Vorher liess sie sich dort nicht beenden. `EDX-UI:geraetevorschau`
+
 ## [0.17.0] – 2026-12-26
 
 **In Kürze:** Tabellen lassen sich jetzt bearbeiten wie in Excel und laden grosse Listen vom Server. Für die Anmeldung gibt es
