@@ -6,10 +6,11 @@
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-[Startseite lokal öffnen](http://127.0.0.1:8080/designlabor/chatgpt/). GitHub zeigt die HTML-Dateien als Quelltext. Die Vorschauen brauchen weder einen Paketbau noch eine Anmeldung. Externe Links führen auf echte Angebote.
+[Startseite lokal öffnen](http://127.0.0.1:8080/designlabor/chatgpt/). GitHub zeigt die HTML-Dateien als Quelltext. Für die neue Glossary-Studie ist einmalig ein lokaler Build erforderlich. Externe Links führen auf echte Angebote.
 
 | Studie | Stand |
 | --- | --- |
+| [Glossary · UI 0.17.0](prototypes/glossary-campus/README.md) | Lokal bauen und mit Testrollen ausprobieren. |
 | [Registry-Cockpit](prototypes/cockpit/README.md) | Original, Klassisch und Campus im [Onlinevergleich](https://markuskeller8200.github.io/EduKSX-UI/designlabor/chatgpt/prototypes/cockpit/Registry-Cockpit.html). Für eine lokale Kopie die Anleitung beachten. |
 | [Registry Experience](prototypes/experience/index.html) | Lokaler Prototyp mit vier Designs, fünf Bedienkonzepten und Direktvergleich. [Anleitung](prototypes/experience/README.md) |
 | [EduKSX](prototypes/eduksx/index.html) | Entwurf für die neue Homepage mit Campus V4 und Farbwechsel |
