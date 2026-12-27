@@ -19,6 +19,7 @@ import { GlossaryProvider, Term, TermText, useTermHighlight, type TermEntry } fr
 import { Timeline } from '../../../../src/components/timeline';
 import { Blockquote, Heading, InlineCode, KbdGroup, Lead, Separator, Text } from '../../../../src/components/typography';
 import { Example } from '../../ui';
+import { AnzahlBeispiel, KennzahlFilterBeispiel, OhneTrefferBeispiel, StatusBeispiel } from './registry-runde-2';
 import { PROFILBILD } from './profilbild';
 import { BausteinSeite } from './vorlage';
 
@@ -308,6 +309,7 @@ export function TabellenSeite() {
                 <Example label="Laden Seite für Seite">
                     <VomServer />
                 </Example>
+                <OhneTrefferBeispiel />
                 <Example label="Gruppen, Spaltenbreiten und stehende Spalten">
                     <DataTable
                         caption="Geräte (erfundene Beispieldaten)"
@@ -546,6 +548,7 @@ export function KartenSeite() {
                         <Metric label="Klassen" value="12" tone="blue" href="#/karten" />
                         <Metric label="Bestätigt" value="32" tone="teal" />
                     </Example>
+                    <KennzahlFilterBeispiel />
                     <Example label="Kennzahlen mit grossem Symbol" className="grid gap-3 sm:grid-cols-3">
                         <Metric label="Lernende" value="1’248" tone="violet" symbol={<ModuleSymbol name="registry" size={48} />} href="#/karten" />
                         <Metric label="Begriffe" value="412" symbol={<ModuleSymbol name="glossary" size={48} />} change={12} changeUnit="" changeText="seit Vormonat" />
@@ -566,6 +569,7 @@ import { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptySta
 <Metric label="Lizenzen" value="412" change={12} changeText="seit Vormonat" />
 <Metric label="Zuteilung offen" value="4" tone="orange" href="/zuteilung?status=offen" />
 <Metric label="Lernende" value="1’248" symbol={<ModuleSymbol name="registry" size={48} />} />
+<MetricGroup label="Nach Stand filtern"><Metric label="Offen" value={2} pressed={offen} onPressedChange={setOffen} /></MetricGroup>  // MetricGroup: @eduksx/ui/experimental
 <EmptyState title="Noch keine Geräte" description="…" action={…} />
 `}
             pruefen={['Ein H1 je Seite im Seitenkopf, Aktion auf dem Handy unter dem Titel', 'Veränderung mit Vorzeichen und Text, nicht nur Farbe', 'Kennzahl mit Ziel: die ganze Fläche ist der Link, Fokus sichtbar', 'Leerer Zustand sagt warum und bietet den nächsten Schritt']}
@@ -609,6 +613,7 @@ export function BadgesSeite() {
                         <Badge variant="info" colored>Hinweis</Badge>
                         <Badge variant="destructive" colored>Fehler</Badge>
                     </Example>
+                    <StatusBeispiel />
                     <Example label="Kennzeichen mit Erklärung" className="flex flex-wrap items-center gap-2">
                         <ValueBadge color="sky" hint="Datenschutzbeauftragte Person der Schule">DSB</ValueBadge>
                         <Badge variant="warning" colored hint="Die Redaktion hat den Eintrag noch nicht geprüft.">zu prüfen</Badge>
@@ -633,6 +638,7 @@ import { Badge, ValueBadge, CountBadge, Avatar, AvatarGroup } from '@eduksx/ui';
 
 <Badge variant="success">Freigegeben</Badge>
 <Badge variant="success" colored>aktuell</Badge>        {/* Status in Rand, Fläche und Schrift farbig */}
+<StatusBadge status="active" icon={<CircleHelp />}>Mit Rückfrage</StatusBadge>   {/* @eduksx/ui/experimental */}
 <ValueBadge color="ci-blue" hint="Datenschutzbeauftragte Person">DSB</ValueBadge>
 <ValueBadge color={farben[wert]}>{wert}</ValueBadge>   {/* Farbe aus den Einstellungen des Moduls */}
 <CountBadge count={3} label="ungelesen" />
@@ -704,6 +710,7 @@ export function FortschrittSeite() {
                         <MeterBar label="Speicher" value={100} max={100} unit="GB" />
                         <MeterBar label="Plätze Klasse 1a" value={11} max={10} />
                     </Example>
+                    <AnzahlBeispiel />
                 </div>
             }
             code={`
@@ -712,8 +719,12 @@ import { Progress, MeterBar } from '@eduksx/ui';
 <Progress label="Import" value={45} />
 <Progress label="Versand wird vorbereitet" />   {/* unbestimmt */}
 <MeterBar label="Lizenzen" value={38} max={50} />
+
+// Erledigtes: voll ist grün, nie rot
+import { CountProgress, CountProgressList } from '@eduksx/ui/experimental';
+<CountProgressList label="Stand nach Schulhaus"><CountProgress label="Schulhaus Nord" value={180} max={240} showPercent /></CountProgressList>
 `}
-            pruefen={['Prozent oder «von» als Text neben dem Balken', 'Unbestimmt ohne Wert; bei «Bewegung reduzieren» ruhig', 'Ab 90 % Warnfarbe, voll mit Text «(voll)»']}
+            pruefen={['Erledigte: voll ist grün mit Häkchen, Zeilen stehen in gleichen Spalten', 'Prozent oder «von» als Text neben dem Balken', 'Unbestimmt ohne Wert; bei «Bewegung reduzieren» ruhig', 'Ab 90 % Warnfarbe, voll mit Text «(voll)»']}
         />
     );
 }

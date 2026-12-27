@@ -1,5 +1,9 @@
 # EduKSX-UI – Projektstand
 
+> Stand 27.12.2026 (nach 0.17.0): Zweite Runde aus Registry (#448–#458): Wochen- und Monatskalender zum Planen, einheitlicher Bearbeitungsstand
+> (GUIDELINE §2.1), Auswahl mit Tasten, Kennzahl als Filter, Liste abarbeiten (KONZEPT-BAUSTEINE §2.90), Hilfe im Seitenpanel.
+> Status: Im Test, sobald der PR gemergt ist.
+
 > Stand 27.12.2026 (nach 0.17.0): Drei Fehler (#429, #436, #438) und neun Wünsche aus Registry (#437, #439–#446) umgesetzt: Grund bei
 > gesperrten Menüeinträgen, Anzahl in der Seitenleiste, `SaveButton`, `EditSheet`, `TextButton`, `ButtonRow`, `PictureHeader`,
 > vier Regeln in der Guideline (§3.1). Status: Im Test, sobald der PR gemergt ist.

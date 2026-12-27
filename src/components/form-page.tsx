@@ -124,7 +124,7 @@ export type FormActionsProps = {
     /** ohne `onSave` ist «Speichern» ein Absende-Knopf (`type="submit"`) des umgebenden Formulars */
     onSave?: () => void;
     onCancel?: () => void;
-    /** am unteren Rand angeheftet (lange Formulare) */
+    /** am unteren Rand angeheftet (lange Formulare), über einer klebenden `AppFooter` (#448) */
     sticky?: boolean;
     /** weitere Knöpfe links, z. B. «Löschen» */
     extra?: ReactNode;
@@ -141,7 +141,7 @@ export function FormActions({ dirty, saving = false, saveLabel = tr('Speichern')
             data-dirty={dirty || undefined}
             className={cn(
                 'flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4',
-                sticky && 'sticky bottom-0 z-(--layer-raised) -mx-4 bg-background/95 px-4 pb-4 backdrop-blur-sm',
+                sticky && 'sticky bottom-[var(--app-footer-height,0px)] z-(--layer-raised) -mx-4 bg-background/95 px-4 pb-4 backdrop-blur-sm',
                 className,
             )}
         >

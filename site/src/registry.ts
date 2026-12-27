@@ -22,6 +22,7 @@ import { ModuleSwitcherSeite } from './sections/bausteine/module-switcher';
 import { HistoryListSeite } from './sections/bausteine/history-list';
 import { ColorSchemeToggleSeite } from './sections/bausteine/color-scheme-toggle';
 import { ViewWidthToggleSeite } from './sections/bausteine/view-width-toggle';
+import { AbarbeitenSeite } from './sections/bausteine/registry-runde-2';
 import { ButtonSeite } from './sections/bausteine/button';
 import { TooltipSeite } from './sections/bausteine/tooltip';
 import { FieldSeite } from './sections/bausteine/field';
@@ -167,6 +168,7 @@ export const ENTRIES: Entry[] = [
     { id: 'umschalter', title: 'Umschalter und Aufklappen', group: 'Bausteine', status: 'entwicklung', summary: 'Umschaltgruppe, Ein/Aus-Knopf (Toggle) und aufklappbarer Bereich (Collapsible).', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.22' }, issues: [136], Page: UmschalterSeite },
     { id: 'kontextmenue', title: 'Kontextmenü', code: 'ContextMenu', group: 'Bausteine', status: 'entwicklung', summary: 'Aktionen mit Rechtsklick, langem Drücken oder Shift+F10 – immer auch als Knopf «…».', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.23' }, issues: [136], Page: KontextmenueSeite },
     { id: 'geteilte-ansicht', title: 'Geteilte Ansicht', code: 'SplitView', group: 'Bausteine', status: 'entwicklung', summary: 'Zwei Bereiche mit verschiebbarer Trennlinie, z. B. Liste und Details.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.24' }, issues: [136], Page: GeteilteAnsichtSeite },
+    { id: 'abarbeiten', title: 'Liste abarbeiten', code: 'WorklistBar', group: 'Bausteine', status: 'entwicklung', summary: 'Eintrag um Eintrag prüfen: Stand, «Überspringen» und «… und nächster Eintrag», ohne zurück zur Liste.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.90' }, issues: [457], Page: AbarbeitenSeite },
     { id: 'meldungen', title: 'Kurze Meldungen', code: 'Toast', group: 'Bausteine', status: 'entwicklung', summary: 'Kurze Meldung nach einer Aktion, mit «Rückgängig»; verschwindet nach 6 s, Fehler bleiben.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.16' }, issues: [139], Page: ToastSeite },
     { id: 'popover', title: 'Popover', group: 'Bausteine', status: 'entwicklung', summary: 'Kleines Fenster an einem Knopf für Hilfe, Filter oder kurze Auswahl.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.14' }, issues: [139], Page: PopoverSeite },
     { id: 'vorschaukarte', title: 'Vorschaukarte', code: 'HoverCard', group: 'Bausteine', status: 'entwicklung', summary: 'Vorschau beim Darüberfahren oder Fokussieren eines Links, nur Zusatzinformation.', concept: { path: 'docs/KONZEPT-BAUSTEINE.md', label: 'KONZEPT-BAUSTEINE §2.15' }, issues: [139], Page: VorschaukarteSeite },

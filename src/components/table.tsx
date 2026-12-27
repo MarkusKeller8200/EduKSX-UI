@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode, TdHTMLAttributes, ThHTMLAttributes } from 'react';
 import { cn } from '../lib/cn';
+import { Button } from './button';
 import { ArrowDownSymbol, ArrowUpSymbol, ChevronsUpDownSymbol } from './symbols';
 import { tr, useUiLanguage } from '../lib/i18n';
 
@@ -119,13 +120,23 @@ export function TableCell({ className, numeric, ...rest }: TableCellProps) {
     return <td data-edx="tabelle" data-slot="table-cell" className={cn('p-2 align-middle', numeric && 'text-right tabular-nums', className)} {...rest} />;
 }
 
-/** Leere Tabelle: eine Zeile über alle Spalten mit Hinweis. */
-export function TableEmpty({ colSpan, children = tr('Keine Einträge.') }: { colSpan: number; children?: ReactNode }) {
+/**
+ * Leere Tabelle: eine Zeile über alle Spalten mit Hinweis. `onReset` nur übergeben, wenn Suche oder Filter der Grund sind;
+ * das Modul setzt danach den Fokus ins Suchfeld, weil der Knopf mit der Zeile verschwindet.
+ */
+export function TableEmpty({ colSpan, children, onReset }: { colSpan: number; children?: ReactNode; onReset?: () => void }) {
     useUiLanguage();
     return (
         <tr data-edx="tabelle" data-slot="table-empty" data-empty="">
             <td colSpan={colSpan} className="p-6 text-center text-sm text-muted-foreground">
-                {children}
+                {children ?? (onReset ? tr('Keine Treffer für diese Suche oder Filter.') : tr('Keine Einträge.'))}
+                {onReset && (
+                    <div className="mt-3">
+                        <Button variant="outline" size="sm" onClick={onReset}>
+                            {tr('Suche und Filter zurücksetzen')}
+                        </Button>
+                    </div>
+                )}
             </td>
         </tr>
     );

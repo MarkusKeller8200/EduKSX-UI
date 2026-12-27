@@ -168,3 +168,20 @@ export type { ButtonRowProps } from './components/button-row';
 export { PictureHeader } from './components/picture-header';
 export type { PictureHeaderProps } from './components/picture-header';
 export { useTabParam } from './lib/tab-param';
+
+// Wünsche aus EduKSX-Registry, Runde 2 (#451–#458, KONZEPT-BAUSTEINE 2.18b, 2.22a, 2.38, 2.39a, 2.41, 2.53, 2.90)
+export { calendarDragProps } from './components/calendar';
+export type { CalendarBusy, CalendarCategory, CalendarDrop, CalendarMove, CalendarSlot } from './components/calendar';
+export { StatusBadge, WORK_STATUS_LABELS } from './components/status-badge';
+export type { StatusBadgeProps, WorkStatus } from './components/status-badge';
+export { CountProgress, CountProgressList } from './components/progress';
+export type { CountProgressProps } from './components/progress';
+export { ChoiceButtons, ChoiceButtonsHint } from './components/choice-buttons';
+export type { ChoiceButtonsProps, ChoiceOption } from './components/choice-buttons';
+export { MetricGroup } from './components/card';
+export { WorklistBar, WorklistItem } from './components/worklist';
+export type { WorklistBarProps, WorklistItemProps } from './components/worklist';
+export { useWorklist, worklistStep } from './lib/worklist';
+export type { Worklist, WorklistStep } from './lib/worklist';
+export { HelpSheet } from './components/help-sheet';
+export type { HelpSheetProps } from './components/help-sheet';

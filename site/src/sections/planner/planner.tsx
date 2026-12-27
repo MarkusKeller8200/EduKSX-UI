@@ -10,6 +10,7 @@ import { Timetable, TIMETABLE_VIEW_LABELS, timetableFor, timetableKeys, type Tim
 import { ToggleGroup } from '../../../../src/components/toggle';
 import { addDays, formatDayLong, startOfWeek, toRRule } from '../../../../src/lib/calendar';
 import { Example } from '../../ui';
+import { KategorienBeispiel, PlanenBeispiel } from '../bausteine/registry-runde-2';
 import { BausteinSeite } from '../bausteine/vorlage';
 import { AUFGABEN, BAHNEN, BUCHUNGEN, HEUTE, JETZT, LEKTIONEN, MARKEN, RESSOURCEN, STUNDENPLAN, TERMINE } from './beispieldaten';
 
@@ -54,6 +55,8 @@ export function KalenderSeite() {
                         />
                         {meldung}
                     </Example>
+                    <PlanenBeispiel />
+                    <KategorienBeispiel />
                     <div className="grid gap-4 lg:grid-cols-[auto_1fr]">
                         <Example label="Mini-Kalender">
                             <MiniCalendar value={mini} onChange={setMini} eventDays={tageMitTermin} marks={MARKEN} today={HEUTE} />
@@ -70,6 +73,10 @@ import { CalendarView, MiniCalendar, Agenda } from '@eduksx/ui';
 <CalendarView view={ansicht} onViewChange={setAnsicht} date={tag} onDateChange={setTag}
   events={termine} marks={ferienUndFeiertage} onEventSelect={(o) => oeffnen(o.event)}
   actions={<Button><PlusSymbol /> Neuer Termin</Button>} />
+// Planen: Klick, Ziehen und immer auch ein Formular
+<CalendarView … categories={kategorien} busy={belegt} onSlotSelect={(s) => formular(s)} onEventSelect={(o) => formular(o.event)}
+  onEventMove={verschieben} onExternalDrop={setzen} />
+<li {...calendarDragProps({ id, title, minutes: 45 })}>…</li>   // @eduksx/ui/experimental
 <MiniCalendar value={tag} onChange={setTag} eventDays={tageMitTermin} marks={ferienUndFeiertage} />
 <Agenda events={termine} from={tag} days={14} marks={ferienUndFeiertage} />
 `}
@@ -78,6 +85,8 @@ import { CalendarView, MiniCalendar, Agenda } from '@eduksx/ui';
                 'Woche beginnt am Montag, Kalenderwoche links; Wochenende ruhiger, Ferien/Feiertage mit Fläche und Text',
                 'Monat: Pfeile, Bild auf/ab, Pos1/Ende bewegen den Tag, Enter öffnet den Tag',
                 'Woche und Tag: Termine nach Zeit, Überschneidungen nebeneinander, Jetzt-Linie rot',
+                'Woche planen: Klick in eine freie Stelle nennt die Zeit, Ziehen zeigt sie gestrichelt, «+» und Termin öffnen dasselbe Formular',
+                'Monat: mehrtägige Termine als Balken, Fortsetzung mit Pfeil, Kategorien mit Symbol in der Legende',
                 'Auf dem Handy zeigt «Woche» eine Liste nach Tagen',
             ]}
         />
