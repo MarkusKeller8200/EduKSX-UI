@@ -31,7 +31,7 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 | Kontrast (DS19) | aus / an | `eduksx:kontrast` | `data-kontrast="an"` | Kopfzeile | Person |
 | Theme = Akzent (DS11, DS20) | EduKSX - Orange (Vorgabe), - Blau, - Violett, - Neutral, Themes der Organisation | `eduksx:theme` (neu, #107) | `data-theme` | Fenster «Erscheinungsbild» | Organisation gibt frei, Person wählt daraus |
 | Stil (DS20, #287) | Klassisch (Vorgabe) / Campus / Bühne | `eduksx:stil` (`klassisch`/`campus`/`buehne`) | `data-stil` | Fenster «Erscheinungsbild» | Modul oder Organisation gibt vor und frei, Person wählt daraus |
-| Modul-Symbole (#287) | Wie Stil (Vorgabe) / Klar / Campus 2D / Campus 3D | `eduksx:modul-symbole` (`stil`/`klar`/`campus-2d`/`campus-3d`) | `data-symbole` | Fenster «Erscheinungsbild» | Person |
+| Modul-Symbole (#287) | Wie Stil (Vorgabe) / Klar / Campus 2D / Bühne | `eduksx:modul-symbole` (`stil`/`klar`/`campus-2d`/`buehne-flach`) | `data-symbole` | Fenster «Erscheinungsbild» | Person |
 | Dichte (DS21) | Kompakt / Normal (Vorgabe) / Komfortabel | `eduksx:dichte` | `data-dichte` | Fenster «Erscheinungsbild» | Person |
 | Animationen reduzieren (DS22) | aus / an | `eduksx:bewegung` = `aus` | `data-bewegung="aus"` | Fenster «Erscheinungsbild» | Person |
 | Transparenz deaktivieren (DS22) | aus / an | `eduksx:transparenz` = `aus` | `data-transparenz="aus"` | Fenster «Erscheinungsbild» | Person |
@@ -62,7 +62,9 @@ Theme = Farbe. Stil = Formen, Flächen, Schatten, Titelschrift und Bildsprache. 
 | Bühne | Space Grotesk für Titel, grössere Seitentitel, runde Knöpfe, ruhige graue Seite | Erledigt (0.16.0) |
 | Seitenfläche | Der Stil färbt `body`. Module mit einer eigenen deckenden Fläche über der ganzen Seite entfernen sie, sonst ist der Verlauf nicht sichtbar | Erledigt (0.16.0) |
 | Schrift | Module liefern Space Grotesk selbst aus (M6). Fehlt sie, erscheint Inter | Erledigt (0.16.0) |
-| Modul-Symbole | `ModuleSymbol` folgt der Wahl der Person. «Wie Stil» heisst im Stil Campus Campus 2D, sonst Klar. Der Modulwechsel zeigt für Module aus dem Icon-Set das Symbol im gewählten Set, hell und dunkel (#299); für andere das Bild aus S7. Die Sets werden erst geladen, wenn sie gebraucht werden; als `data:`-Bild, die CSP des Moduls muss `img-src data:` erlauben | Erledigt (0.16.0) |
+| Modul-Symbole | `ModuleSymbol` folgt der Wahl der Person. «Wie Stil» heisst im Stil Campus Campus 2D, im Stil Bühne die flachen Bühne-Symbole, sonst Klar. Der Modulwechsel zeigt für Module aus dem Icon-Set das Symbol im gewählten Set, hell und dunkel (#299); für andere das Bild aus S7. Die Sets werden erst geladen, wenn sie gebraucht werden; als `data:`-Bild, die CSP des Moduls muss `img-src data:` erlauben | Erledigt (0.16.0) |
+| Ein Set je Stil | Wählbar sind genau vier Kacheln: Wie Stil, Klar, Campus 2D, Bühne (#427, Entscheid 27.12.2026). Ein gespeichertes «Campus 3D» wird zu Campus 2D | Im Test |
+| Plastische Symbole | Campus 3D und Bühne Podest sind nicht wählbar. Sie dürfen auf Internet- und Produktseiten fest gesetzt werden (`<ModuleSymbol set="campus-3d" />`, `set="buehne-podest"`), Podest ab etwa 64 px | Im Test |
 | Startbild | `PublicHero`: Text und Knöpfe in jedem Stil gleich; Bild Klassisch = Liste der Module, Campus = vier Kacheln mit Symbolen, Bühne = Bausteine in den Markenfarben | Erledigt (0.16.0) |
 | Vorgabe | `defaults.stil` (Modul oder Organisation), `styles` = freigegebene Stile; die Person darf wechseln. Mit nur einem Stil entfällt die Auswahl | Erledigt (0.16.0) |
 | Kontrast vor Stil | Im Kontrastmodus keine Verläufe und Schatten; «Wie Stil» zeigt Klar, eine ausdrückliche Wahl der Symbole bleibt | Erledigt (0.16.0) |

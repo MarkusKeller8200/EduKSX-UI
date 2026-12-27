@@ -9,6 +9,19 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Modul-Symbole für den Stil Bühne (#427, KONZEPT-MARKE §6):** 30 Motive aus vollen Flächen, hell und dunkel. «Wie Stil»
+  zeigt sie im Stil Bühne. Dazu «Bühne Podest» für Internet- und Produktseiten, fest über `ModuleSymbol set="buehne-podest"`.
+  `EDX-UI:stil`
+
+### Geändert
+
+- **Übernahme nötig:** Unter «Erscheinungsbild» ist je Stil nur noch ein Satz Modul-Symbole wählbar: Wie Stil, Klar, Campus 2D, Bühne
+  (#427). Campus 3D bleibt für Internet- und Produktseiten; eine gespeicherte Wahl wird zu Campus 2D. Module mit
+  einer Kopie von `colorSchemeInitScript()` im HTML übernehmen den neuen Text, und `defaults.moduleSymbols: 'campus-3d'`
+  wird `'campus-2d'`. `EDX-UI:erscheinungsbild`
+
 ## [0.17.0] – 2026-12-26
 
 **In Kürze:** Tabellen lassen sich jetzt bearbeiten wie in Excel und laden grosse Listen vom Server. Für die Anmeldung gibt es

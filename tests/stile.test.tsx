@@ -84,7 +84,10 @@ describe('Stile', () => {
         window.localStorage.setItem('eduksx:modul-symbole', 'campus-3d');
         new Function(colorSchemeInitScript())();
         expect(root).toHaveAttribute('data-stil', 'campus');
-        expect(root).toHaveAttribute('data-symbole', 'campus-3d');
+        expect(root).toHaveAttribute('data-symbole', 'campus-2d'); // früher wählbar
+        window.localStorage.setItem('eduksx:modul-symbole', 'buehne-flach');
+        new Function(colorSchemeInitScript())();
+        expect(root).toHaveAttribute('data-symbole', 'buehne-flach');
         leeren();
         window.localStorage.setItem('eduksx:stil', 'x"onload');
         new Function(colorSchemeInitScript())();
@@ -96,18 +99,41 @@ describe('Modul-Symbole', () => {
     beforeEach(leeren);
     afterEach(leeren);
 
-    it('«Wie Stil» löst auf: Campus 2D nur im Stil Campus und nicht im Kontrastmodus', () => {
+    it('«Wie Stil» löst auf: je Stil ein Set, im Kontrastmodus Klar', () => {
         expect(resolveModuleSymbols('stil', 'klassisch')).toBe('klar');
         expect(resolveModuleSymbols('stil', 'campus')).toBe('campus-2d');
         expect(resolveModuleSymbols('stil', 'campus', true)).toBe('klar');
-        expect(resolveModuleSymbols('campus-3d', 'klassisch', true)).toBe('campus-3d');
+        expect(resolveModuleSymbols('stil', 'buehne')).toBe('buehne-flach');
+        expect(resolveModuleSymbols('stil', 'buehne', true)).toBe('klar');
+        expect(resolveModuleSymbols('campus-2d', 'klassisch', true)).toBe('campus-2d');
         expect(moduleSymbolName('glossary')).toBe('glossary');
         expect(moduleSymbolName('gibt-es-nicht')).toBeUndefined();
     });
 
-    it('alle 30 Symbole gibt es in Campus 2D und 3D, hell und dunkel', async () => {
+    it('zeigt genau vier Kacheln; ein gespeichertes Campus 3D wird zu Campus 2D', () => {
+        window.localStorage.setItem('eduksx:modul-symbole', 'campus-3d');
+        expect(readAppearance().moduleSymbols).toBe('campus-2d');
+        render(<AppearanceButton />);
+        fireEvent.click(screen.getByRole('button', { name: 'Erscheinungsbild' }));
+        const wahl = within(screen.getByRole('group', { name: 'Modul-Symbole' })).getAllByRole('radio');
+        expect(wahl.map((r) => r.getAttribute('aria-label'))).toEqual(['Wie Stil', 'Klar', 'Campus 2D', 'Bühne']);
+        expect(wahl[2]).toBeChecked();
+    });
+
+    it('Campus 3D und Bühne Podest lassen sich für Internetseiten fest setzen', async () => {
+        render(
+            <>
+                <ModuleSymbol name="codex" title="A" set="campus-3d" />
+                <ModuleSymbol name="codex" title="B" set="buehne-podest" />
+            </>,
+        );
+        await waitFor(() => expect(screen.getByRole('img', { name: 'A' })).toHaveAttribute('data-set', 'campus-3d'));
+        await waitFor(() => expect(screen.getByRole('img', { name: 'B' })).toHaveAttribute('data-set', 'buehne-podest'));
+    });
+
+    it('alle 30 Symbole gibt es in Campus und Bühne, hell und dunkel', async () => {
         const { EDUKSX_ICON_NAMES } = await import('../src');
-        for (const set of [await import('../src/generated/campus-2d'), await import('../src/generated/campus-3d')]) {
+        for (const set of [await import('../src/generated/campus-2d'), await import('../src/generated/campus-3d'), await import('../src/generated/buehne-flach'), await import('../src/generated/buehne-podest')]) {
             for (const f of [set.hell, set.dunkel]) {
                 expect(Object.keys(f).sort()).toEqual([...EDUKSX_ICON_NAMES].sort());
                 for (const svg of Object.values(f)) expect(svg).not.toMatch(/<script|<image|\son\w+=|href="(?!#)|url\((?!#)/i);

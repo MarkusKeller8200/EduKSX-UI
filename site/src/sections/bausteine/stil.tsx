@@ -84,12 +84,12 @@ export function StilSeite() {
                             <Anwendung stil={s.key} />
                         </Example>
                     ))}
-                    {(['klar', 'campus-2d', 'campus-3d'] as ModuleSymbolSet[]).map((set) => (
+                    {(['klar', 'campus-2d', 'buehne-flach', 'campus-3d', 'buehne-podest'] as ModuleSymbolSet[]).map((set) => (
                         <Example key={set} label={`Modul-Symbole ${MODULE_SYMBOLS_LABELS[set].name}`}>
                             <ul className="grid grid-cols-3 gap-4 text-center text-xs sm:grid-cols-6 lg:grid-cols-10">
                                 {EDUKSX_ICON_NAMES.map((n) => (
                                     <li key={n} className="grid justify-items-center gap-1">
-                                        <ModuleSymbol name={n} size={48} set={set} />
+                                        <ModuleSymbol name={n} size={set === 'buehne-podest' ? 72 : 48} set={set} />
                                         <span className="max-w-full break-words">{eduksxIcons[n].name.replace('EduKSX-', '')}</span>
                                     </li>
                                 ))}
@@ -108,8 +108,11 @@ import { ModuleSymbol, PublicHero } from '@eduksx/ui/experimental';
     styles={APPEARANCE_STYLES}        // freigegebene Stile; nur einer = keine Auswahl
 />
 
-// Symbol eines Moduls im gewählten Set (Klar, Campus 2D, Campus 3D)
+// Symbol eines Moduls im gewählten Set (Klar, Campus 2D, Bühne)
 <ModuleSymbol name="glossary" size={32} />
+
+// Internet- und Produktseiten: plastische Symbole fest setzen, nicht wählbar
+<ModuleSymbol name="glossary" size={96} set="buehne-podest" />
 
 // Startbild einer öffentlichen Seite, folgt dem Stil der Seite
 <PublicHero title="Schule, die" highlight="verbindet." description="…" actions={<Button>Module ansehen</Button>}
@@ -120,7 +123,8 @@ import { ModuleSymbol, PublicHero } from '@eduksx/ui/experimental';
 `}
             pruefen={[
                 'Oben im Fenster «Erscheinungsbild» den Stil wechseln: Theme, Inhalt und Bedienung bleiben gleich',
-                'Modul-Symbole unabhängig vom Stil wechseln; «Wie Stil» zeigt im Stil Campus die 2D-Symbole',
+                'Modul-Symbole unabhängig vom Stil wechseln; «Wie Stil» zeigt im Stil Campus die 2D-Symbole und im Stil Bühne die flachen Bühne-Symbole',
+                'Fenster «Erscheinungsbild»: genau vier Kacheln (Wie Stil, Klar, Campus 2D, Bühne); Campus 3D und Bühne Podest nur hier unten',
                 'Alle drei Stile hell, dunkel und mit erhöhtem Kontrast; im Kontrastmodus ohne Verlauf und Schatten',
                 'Campus und Bühne: Titel in Space Grotesk, Fliesstext, Bedienung und Wortmarke in Inter',
                 'Startbild auf dem Handy: Text zuerst, Bild darunter, nichts läuft seitlich hinaus',

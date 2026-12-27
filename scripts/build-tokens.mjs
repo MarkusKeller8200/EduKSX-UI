@@ -360,17 +360,17 @@ const generated =
     `/** Wählbare Stile (DS20, #287) mit den Flächen für die Kontrastprüfung */\n` +
     `export const STYLES = ${JSON.stringify(stile.map(({ key, name, description, page, hero }) => ({ key, name, description, page, hero })), null, 4)} as const;\n`;
 
-// Modul-Symbole Campus (#287): SVG-Text je Variante, im Paket eigene Dateien, die erst bei Bedarf geladen werden.
-const symbole = (variante) => {
+// Modul-Symbole Campus (#287) und Bühne: SVG-Text je Variante, im Paket eigene Dateien, die erst bei Bedarf geladen werden.
+const symbole = (familie, variante) => {
     const lesen = (ordner) =>
         Object.fromEntries(
-            readdirSync(join(root, 'icons/campus', ordner))
+            readdirSync(join(root, 'icons', familie, ordner))
                 .filter((f) => f.endsWith('-color.svg'))
                 .sort()
-                .map((f) => [f.replace(/^eduksx-/, '').replace(/-?color\.svg$/, '') || 'eduksx', readFileSync(join(root, 'icons/campus', ordner, f), 'utf8').trim()]),
+                .map((f) => [f.replace(/^eduksx-/, '').replace(/-?color\.svg$/, '') || 'eduksx', readFileSync(join(root, 'icons', familie, ordner, f), 'utf8').trim()]),
         );
     return (
-        '// Erzeugt aus icons/campus/ – nicht von Hand ändern (npm run tokens).\n' +
+        `// Erzeugt aus icons/${familie}/ – nicht von Hand ändern (npm run tokens).\n` +
         `export const hell: Record<string, string> = ${JSON.stringify(lesen(variante))};\n` +
         `export const dunkel: Record<string, string> = ${JSON.stringify(lesen(`${variante}-dark`))};\n`
     );
@@ -382,7 +382,7 @@ writeFileSync(join(root, 'dist/tokens.css'), tokensCss);
 writeFileSync(join(root, 'dist/theme.css'), themeCss);
 writeFileSync(join(root, 'dist/eduksx.css'), eduksxCss);
 writeFileSync(join(root, 'src/generated/tokens.ts'), generated);
-for (const v of ['2d', '3d']) writeFileSync(join(root, `src/generated/campus-${v}.ts`), symbole(v));
+for (const [f, v] of [['campus', '2d'], ['campus', '3d'], ['buehne', 'flach'], ['buehne', 'podest']]) writeFileSync(join(root, `src/generated/${f}-${v}.ts`), symbole(f, v));
 // Nur für die Tests: erzeugte CSS als Text (wird nicht aus src/index.ts exportiert).
 writeFileSync(
     join(root, 'src/generated/css.ts'),

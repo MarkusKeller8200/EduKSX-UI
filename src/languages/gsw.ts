@@ -690,6 +690,7 @@ export const gsw: UiCatalog = {
         'Kopieren ist nicht möglich. Der Text ist markiert: mit Strg+C oder Cmd+C kopieren.': 'Kopiere isch nöd möglich. De Text isch markiert: mit Strg+C oder Cmd+C kopiere.',
         'Kopieren mit Ctrl+C': 'Kopiere mit Ctrl+C',
         'Kopiert': 'Kopiert',
+        'kräftige Flächen': 'chräftigi Fläche',
         'KW': 'KW',
         'KW {0} · {1}. {2} – {3}. {4} {5}': 'KW {0} · {1}. {2} – {3}. {4} {5}',
         'Längere Abwesenheit': 'Längeri Abwäseheit',

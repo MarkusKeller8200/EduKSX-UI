@@ -30,7 +30,7 @@ describe('Kataloge (#400)', () => {
     });
 
     it('jeder Text in den exportierten XXX_LABELS ist übersetzt (ausser Namen)', () => {
-        const NAMEN = /^(API|GitHub Pages|Ko-fi|Edulog|Passkey|Campus [23]D|SMTP|SSL\/TLS|STARTTLS|Microsoft 365 \(Graph\)|Google Workspace \(Gmail-API\)|Client-Secret)$/;
+        const NAMEN = /^(API|GitHub Pages|Ko-fi|Edulog|Passkey|Campus [23]D|Bühne( Podest)?|SMTP|SSL\/TLS|STARTTLS|Microsoft 365 \(Graph\)|Google Workspace \(Gmail-API\)|Client-Secret)$/;
         const blaetter = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(blaetter) : []);
         const alle = Object.entries({ ...stabil, ...experimentell }).flatMap(([name, v]) => (/_LABELS$/.test(name) ? blaetter(v) : []));
         expect(alle.length).toBeGreaterThan(300);

@@ -26,9 +26,16 @@ ticket, booking, checklist, absence, ai, registry, healthcare.
 
 ## Campus 2D und 3D (#287)
 
-`campus/2d`, `campus/2d-dark`, `campus/3d`, `campus/3d-dark`: alle 30 Motive als wählbare Modul-Symbole, übernommen aus
+`campus/2d`, `campus/2d-dark`, `campus/3d`, `campus/3d-dark`: alle 30 Motive als Modul-Symbole (in der Oberfläche wählbar ist 2D), übernommen aus
 dem Designlabor (Campus V4). Freigegeben am 25.12.2026 durch die projektverantwortliche Person. Nur in der Oberfläche über `ModuleSymbol`;
 App-Icons, Favicons und Logo bleiben im Set oben. `npm run tokens` macht daraus die nachladbaren Dateien des Pakets.
+
+## Bühne flach und Podest
+
+`buehne/flach`, `buehne/flach-dark`, `buehne/podest`, `buehne/podest-dark`: alle 30 Motive aus vollen Flächen ohne
+Verlauf. Freigegeben am 27.12.2026 durch die projektverantwortliche Person. «Flach» ist in der Oberfläche wählbar,
+«Podest» und Campus 3D sind nur für Internet- und Produktseiten (`<ModuleSymbol set="buehne-podest" />`). Quelle ist
+`buehne/build.py` (braucht `pip install shapely`), danach `npm run tokens`.
 
 ## Gestaltung
 

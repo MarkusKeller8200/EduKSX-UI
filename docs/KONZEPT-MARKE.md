@@ -278,6 +278,9 @@ Signatur.
 - 25.12.2026 (#287): **Campus 2D und Campus 3D** sind als wählbare Modul-Symbole freigegeben (`icons/campus/`,
   Baustein `ModuleSymbol`). Sie erscheinen nur in der Oberfläche und nur, wenn die Person oder der Stil Campus sie
   wählt. App-Icons, Favicons, Logo und Bediensymbole bleiben unverändert. Status: Im Test.
+- 27.12.2026 (#427): **Bühne** hat eigene Modul-Symbole (`icons/buehne/`, alle 30 Motive): «flach» für die Oberfläche, «Podest»
+  für Internet- und Produktseiten, dort wie Campus 3D fest gesetzt. In der Oberfläche ist je Stil nur noch ein Set
+  wählbar (Klar, Campus 2D, Bühne); Campus 3D entfällt in der Auswahl. Status: Im Test.
 
 ### 6.1 Dateien und Baustein (BESCHLOSSEN 22.11.2026)
 
