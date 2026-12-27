@@ -1,7 +1,7 @@
 import { cn } from '../../../../src/lib/cn';
 import { useState } from 'react';
 import { Button } from '../../../../src/components/button';
-import { BookOpen, Building2, CalendarDays, CircleQuestionMark, FlaskConical, Landmark, ListChecks, LogOut, MonitorSmartphone, Network, Settings, ShoppingCart, SunMoon, User, Users } from 'lucide-react';
+import { BookOpen, Building2, CalendarDays, CircleQuestionMark, FlaskConical, Landmark, ListChecks, LogOut, MonitorSmartphone, Network, Printer, Settings, ShoppingCart, SunMoon, User, Users } from 'lucide-react';
 import { BrandWordmark } from '../../../../src/components/brand-wordmark';
 import { Breadcrumbs, ContextMenu, DropdownMenu, MoreMenu, NavMenu, type MenuItem } from '../../../../src/components/menu';
 import {
@@ -18,13 +18,16 @@ import {
     type SideNavVariant,
     type SidebarOverlay,
 } from '../../../../src/components/side-nav';
+import { EditSheet } from '../../../../src/components/edit-sheet';
+import { Field, Input } from '../../../../src/components/field';
 import { Pagination } from '../../../../src/components/pagination';
 import { Sheet, type SheetSide } from '../../../../src/components/sheet';
 import { SplitView } from '../../../../src/components/split-view';
 import { Stepper } from '../../../../src/components/stepper';
 import { CheckSymbol, InfoSymbol, LayoutGridSymbol, MenuSymbol } from '../../../../src/components/symbols';
-import { Tabs } from '../../../../src/components/tabs';
+import { Tabs, type TabItem } from '../../../../src/components/tabs';
 import { Collapsible, Toggle, ToggleGroup } from '../../../../src/components/toggle';
+import { useTabParam } from '../../../../src/lib/tab-param';
 import { Example } from '../../ui';
 import { PROFILBILD } from './profilbild';
 import { BausteinSeite } from './vorlage';
@@ -152,6 +155,24 @@ const SPRACHEN = [
 
 const VARIANTEN: Record<SideNavVariant, string> = { schlicht: 'Schlicht', flaeche: 'Fläche', balken: 'Balken' };
 
+/** Anzahl offener Einträge (#446): zugeklappt steht die Summe am Hauptmenü */
+const MIT_ANZAHL: NavGroup[] = [
+    {
+        id: 'a-schule',
+        label: 'Schule',
+        icon: <User />,
+        color: 'var(--chart-1)',
+        items: [
+            { id: 'a-klassen', label: 'Klassen' },
+            { id: 'a-rueck', label: 'Rückmeldungen der Eltern und Erziehungsberechtigten', count: 3 },
+            { id: 'a-antraege', label: 'Anträge', count: 120 },
+            { id: 'a-leer', label: 'Mahnungen', count: 0 },
+        ],
+    },
+    { id: 'a-admin', label: 'Verwaltung', icon: <Settings />, color: 'var(--chart-2)', items: [{ id: 'a-import', label: 'Importe', count: 4 }, { id: 'a-konten', label: 'Konten', count: 2 }] },
+    { id: 'a-hilfe', label: 'Hilfe', icon: <CircleQuestionMark />, color: 'var(--chart-3)', href: '#/menue', count: 1, countLabel: 'neu' },
+];
+
 function Leiste({ variant }: { variant: SideNavVariant }) {
     // Eigenständig: folgt nicht der Seitenleiste der Testseite (eingeklappt), Fläche wie ausserhalb von `SidebarLayout`
     return <SideNav groups={LEISTE} current="u-plan" variant={variant} iconOnly={false} className="rounded-lg bg-sidebar p-2" label={`Hauptmenü, Variante ${VARIANTEN[variant]}`} />;
@@ -224,6 +245,19 @@ export function MenueSeite() {
                             <Leiste variant="balken" />
                         </div>
                     </Example>
+                    <Example label="Seitenleiste mit Anzahl" className="flex flex-wrap items-start gap-6">
+                        {(['schlicht', 'flaeche', 'balken'] as const).map((v) => (
+                            <div key={v} className="w-64 max-w-full">
+                                <SideNav groups={MIT_ANZAHL} current="a-klassen" variant={v} iconOnly={false} label={`Hauptmenü mit Anzahl, ${VARIANTEN[v]}`} className="rounded-lg bg-sidebar p-2" />
+                            </div>
+                        ))}
+                        <div className="w-24">
+                            <SideNav groups={MIT_ANZAHL} current="a-klassen" variant="schlicht" iconOnly label="Hauptmenü mit Anzahl, eingeklappt" className="rounded-lg bg-sidebar p-1.5" />
+                        </div>
+                        <div className="w-14">
+                            <SideNav groups={MIT_ANZAHL} current="a-klassen" variant="flaeche" iconOnly iconText={false} label="Hauptmenü mit Anzahl, nur Symbole" className="rounded-lg bg-sidebar p-1.5" />
+                        </div>
+                    </Example>
                     <Example label="Eingeklappt mit Text und nur Symbole" className="flex flex-wrap gap-6">
                         {(['schlicht', 'flaeche', 'balken'] as const).flatMap((v) =>
                             [true, false].map((text) => (
@@ -293,6 +327,18 @@ export function MenueSeite() {
                             <MoreMenu items={aktionen(melden)} label="Weitere Aktionen zu «Lernziel»" />
                         </div>
                     </Example>
+                    <Example label="Gesperrte Aktion mit Grund und Symbolknopf" className="flex flex-wrap items-center gap-3">
+                        <DropdownMenu
+                            trigger="Klasse 1a"
+                            label="Aktionen zur Klasse 1a"
+                            items={[
+                                { id: 'oeffnen', label: 'Öffnen', onSelect: () => melden('«Öffnen» gewählt') },
+                                { id: 'abschliessen', label: 'Abschliessen', disabled: true, disabledReason: 'Zuerst alle Kinder zuteilen', onSelect: () => melden('darf nicht erscheinen') },
+                                { id: 'archiv', label: 'Archivieren', disabled: true, onSelect: () => undefined },
+                            ]}
+                        />
+                        <DropdownMenu trigger={<Printer />} label="Drucken" chevron={false} items={[{ id: 'liste', label: 'Klassenliste', onSelect: () => melden('«Klassenliste» gewählt') }, { id: 'etiketten', label: 'Etiketten', onSelect: () => melden('«Etiketten» gewählt') }]} />
+                    </Example>
                     <Example label="Navigationsmenü oben">
                         <NavMenu groups={MENUE} current="konten" />
                     </Example>
@@ -343,87 +389,147 @@ import { SidebarLayout, SideNav, SideNavHeader, SideNavVersion, SideNavLanguage,
     );
 }
 
+function BearbeitenBeispiel() {
+    const [offen, setOffen] = useState(false);
+    const [gespeichert, setGespeichert] = useState('Klasse 1a');
+    const [name, setName] = useState(gespeichert);
+    const [speichert, setSpeichert] = useState(false);
+    return (
+        <Example label="Bearbeiten mit Rückfrage" className="flex flex-wrap items-center gap-3">
+            <Button variant="outline" onClick={() => (setName(gespeichert), setOffen(true))}>
+                {gespeichert} bearbeiten
+            </Button>
+            <EditSheet
+                open={offen}
+                onOpenChange={setOffen}
+                title="Klasse bearbeiten"
+                description="Die Seite dahinter bleibt im Blick."
+                dirty={name !== gespeichert}
+                saving={speichert}
+                onDiscard={() => setName(gespeichert)}
+                onSave={() => {
+                    setSpeichert(true);
+                    window.setTimeout(() => {
+                        setSpeichert(false);
+                        setGespeichert(name);
+                        setOffen(false);
+                    }, 800);
+                }}
+            >
+                <Field label="Name der Klasse">
+                    <Input value={name} onChange={(e) => setName(e.target.value)} />
+                </Field>
+            </EditSheet>
+        </Example>
+    );
+}
+
 export function SeitenpanelSeite() {
     const [seite, setSeite] = useState<SheetSide | null>(null);
     return (
         <BausteinSeite
             beispiele={
-                <Example label="Seitenpanel" className="flex flex-wrap gap-3">
-                    <Button variant="outline" onClick={() => setSeite('right')}>
-                        Details von rechts
-                    </Button>
-                    <Button variant="outline" onClick={() => setSeite('left')}>
-                        <MenuSymbol /> Menü von links
-                    </Button>
-                    <Button variant="outline" onClick={() => setSeite('bottom')}>
-                        Aktionen von unten
-                    </Button>
-                    <Sheet
-                        open={seite !== null}
-                        onOpenChange={(o) => !o && setSeite(null)}
-                        side={seite ?? 'right'}
-                        title={seite === 'left' ? 'Menü' : seite === 'bottom' ? 'Aktionen' : 'Begriff «Lernziel»'}
-                        description={seite === 'right' ? 'Zuletzt geändert am 3. Dezember durch Anna Muster.' : undefined}
-                        footer={
-                            seite === 'right' ? (
-                                <>
-                                    <Button variant="outline" onClick={() => setSeite(null)}>
-                                        Abbrechen
-                                    </Button>
-                                    <Button onClick={() => setSeite(null)}>Speichern</Button>
-                                </>
-                            ) : undefined
-                        }
-                    >
-                        {seite === 'left' ? (
-                            <SideNav groups={MENUE} current="start" iconOnly={false} className="bg-transparent p-0" />
-                        ) : seite === 'bottom' ? (
-                            <div className="grid gap-2">
-                                {['Teilen', 'Kopieren', 'Archivieren'].map((a) => (
-                                    <Button key={a} variant="ghost" className="justify-start" onClick={() => setSeite(null)}>
-                                        {a}
-                                    </Button>
-                                ))}
-                            </div>
-                        ) : (
-                            <p className="text-sm">Ein Lernziel beschreibt, was die Lernenden am Ende einer Einheit können. Beispieltext ohne echte Daten.</p>
-                        )}
-                    </Sheet>
-                </Example>
+                <div className="space-y-4">
+                    <Example label="Seitenpanel" className="flex flex-wrap gap-3">
+                        <Button variant="outline" onClick={() => setSeite('right')}>
+                            Details von rechts
+                        </Button>
+                        <Button variant="outline" onClick={() => setSeite('left')}>
+                            <MenuSymbol /> Menü von links
+                        </Button>
+                        <Button variant="outline" onClick={() => setSeite('bottom')}>
+                            Aktionen von unten
+                        </Button>
+                        <Sheet
+                            open={seite !== null}
+                            onOpenChange={(o) => !o && setSeite(null)}
+                            side={seite ?? 'right'}
+                            title={seite === 'left' ? 'Menü' : seite === 'bottom' ? 'Aktionen' : 'Begriff «Lernziel»'}
+                            description={seite === 'right' ? 'Zuletzt geändert am 3. Dezember durch Anna Muster.' : undefined}
+                            footer={
+                                seite === 'right' ? (
+                                    <>
+                                        <Button variant="outline" onClick={() => setSeite(null)}>
+                                            Abbrechen
+                                        </Button>
+                                        <Button onClick={() => setSeite(null)}>Speichern</Button>
+                                    </>
+                                ) : undefined
+                            }
+                        >
+                            {seite === 'left' ? (
+                                <SideNav groups={MENUE} current="start" iconOnly={false} className="bg-transparent p-0" />
+                            ) : seite === 'bottom' ? (
+                                <div className="grid gap-2">
+                                    {['Teilen', 'Kopieren', 'Archivieren'].map((a) => (
+                                        <Button key={a} variant="ghost" className="justify-start" onClick={() => setSeite(null)}>
+                                            {a}
+                                        </Button>
+                                    ))}
+                                </div>
+                            ) : (
+                                <p className="text-sm">Ein Lernziel beschreibt, was die Lernenden am Ende einer Einheit können. Beispieltext ohne echte Daten.</p>
+                            )}
+                        </Sheet>
+                    </Example>
+                    <BearbeitenBeispiel />
+                </div>
             }
             code={`
 import { Sheet } from '@eduksx/ui';
 
 <Sheet open={offen} onOpenChange={setOffen} side="right" title="Begriff" footer={<Button>Speichern</Button>}>…</Sheet>
+
+// Bearbeiten: Fuss, Eingabetaste und Rückfrage «Änderungen verwerfen?» sind dabei
+import { EditSheet } from '@eduksx/ui/experimental';
+<EditSheet open={offen} onOpenChange={setOffen} title="Klasse bearbeiten" dirty={dirty} saving={speichert} onSave={speichern} onDiscard={zuruecksetzen}>…</EditSheet>
 `}
             pruefen={['Esc, Klick daneben und «Schliessen» schliessen; Fokus zurück an den Knopf', 'Fokus bleibt im Panel, Seite dahinter gesperrt', 'Rechts Details/Bearbeiten, links Menü (Handy), unten Aktionen (Handy)']}
         />
     );
 }
 
+const SEITE_REITER: TabItem[] = [
+    { id: 'angaben', title: 'Angaben', hint: 'Angaben fehlen', content: <p className="text-sm">Die Telefonnummer fehlt noch.</p> },
+    { id: 'kinder', title: 'Kinder', content: <p className="text-sm">24 Kinder in dieser Klasse.</p> },
+    { id: 'dokumente', title: 'Dokumente', content: <p className="text-sm">Noch keine Dokumente.</p> },
+];
+
 export function ReiterSeite() {
+    const [reiter, setReiter] = useTabParam(SEITE_REITER, 'reiter');
     return (
         <BausteinSeite
             beispiele={
-                <Example label="Reiter">
-                    <Tabs
-                        label="Bereiche des Begriffs"
-                        tabs={[
-                            { id: 'uebersicht', title: 'Übersicht', icon: <InfoSymbol />, content: <p className="text-sm">Kurzbeschreibung und Status.</p> },
-                            { id: 'verlauf', title: 'Verlauf', icon: <LayoutGridSymbol />, content: <p className="text-sm">Änderungen der letzten 30 Tage.</p> },
-                            { id: 'pruefung', title: 'Prüfung', disabled: true, content: null },
-                            { id: 'notizen', title: 'Notizen', content: <p className="text-sm">Keine Notizen.</p> },
-                        ]}
-                    />
-                    <p className="mt-4 text-xs text-muted-foreground">«Prüfung» ist gesperrt, bis der Begriff erfasst ist.</p>
-                </Example>
+                <div className="space-y-4">
+                    <Example label="Reiter">
+                        <Tabs
+                            label="Bereiche des Begriffs"
+                            tabs={[
+                                { id: 'uebersicht', title: 'Übersicht', icon: <InfoSymbol />, content: <p className="text-sm">Kurzbeschreibung und Status.</p> },
+                                { id: 'verlauf', title: 'Verlauf', icon: <LayoutGridSymbol />, content: <p className="text-sm">Änderungen der letzten 30 Tage.</p> },
+                                { id: 'pruefung', title: 'Prüfung', disabled: true, content: null },
+                                { id: 'notizen', title: 'Notizen', content: <p className="text-sm">Keine Notizen.</p> },
+                            ]}
+                        />
+                        <p className="mt-4 text-xs text-muted-foreground">«Prüfung» ist gesperrt, bis der Begriff erfasst ist.</p>
+                    </Example>
+                    <Example label="Reiter einer Seite mit Hinweis">
+                        <Tabs label="Bereiche der Klasse" size="lg" tabs={SEITE_REITER} value={reiter} onValueChange={setReiter} />
+                        <p className="mt-4 text-xs text-muted-foreground">Der Punkt heisst «Angaben fehlen». Die Wahl steht in der Adresse und bleibt nach dem Neuladen.</p>
+                    </Example>
+                </div>
             }
             code={`
 import { Tabs } from '@eduksx/ui';
 
 <Tabs label="Bereiche" tabs={[{ id: 'a', title: 'Übersicht', icon: <Info />, content: … }, { id: 'b', title: 'Prüfung', disabled: true, content: … }]} />
+
+// Reiter einer Seite: Hinweis auf Offenes, Wahl in der Adresse (?tab=…)
+import { useTabParam } from '@eduksx/ui/experimental';
+const [reiter, setReiter] = useTabParam(tabs);
+<Tabs label="Bereiche der Klasse" size="lg" tabs={[{ id: 'angaben', title: 'Angaben', hint: 'Angaben fehlen', content: … }]} value={reiter} onValueChange={setReiter} />
 `}
-            pruefen={['Pfeiltasten wechseln sofort, gesperrte Reiter werden übersprungen', 'Pos1/Ende springen an Anfang und Ende', 'Nur der gewählte Reiter ist mit Tab erreichbar, dann der Inhalt']}
+            pruefen={['Pfeiltasten wechseln sofort, gesperrte Reiter werden übersprungen', 'Pos1/Ende springen an Anfang und Ende', 'Nur der gewählte Reiter ist mit Tab erreichbar, dann der Inhalt', 'Neu laden öffnet denselben Reiter der Seite, unbekannte Werte den ersten']}
         />
     );
 }

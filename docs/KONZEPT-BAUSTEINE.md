@@ -49,6 +49,17 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
   `ColorSchemeToggle`, `FullscreenButton`, `ContrastToggle`, Knöpfe `default`).
 - **Links, die wie Knöpfe aussehen:** `<a className={buttonClasses({ variant: 'outline' })}>`.
 
+**Je nach Breite ausblenden (#439, Status: Im Test):** `className="hidden sm:inline-flex"` wirkt direkt am Baustein, eine Hülle
+ist nicht nötig. `cn` lässt dafür die Anzeigeart des Bausteins weg, sobald in einer späteren Angabe `hidden` steht; bei
+`IconButton` geht die Klasse an die Hülle des Tooltips, damit keine Lücke bleibt. Gilt für alle Bausteine, die `className` mit `cn` übernehmen.
+
+### 2.1a Textaktion (#443) – `TextButton`, `textButtonClasses()`
+
+Ergänzt Fehlendes direkt neben der Angabe («Zuweisen», «Ergänzen»). Unterstrichen ist nur der Text, nicht das Symbol;
+mindestens 32 px hoch, sichtbarer Fokus. Links, auch mit dem Link-Baustein eines Routers, erhalten dieselbe Gestalt mit
+`textButtonClasses()`. Eigener Baustein statt Änderung an `Button variant="link"`, damit bestehende Links im Text ihre
+Höhe behalten. Experimenteller Einstieg. Status: Im Test.
+
 ### 2.2 Tooltip (4.1) – `Tooltip`
 
 - Erscheint beim Darüberfahren (nach 300 ms) und sofort beim Fokussieren; bleibt, solange die Maus darauf liegt;
@@ -308,6 +319,12 @@ Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nic
   (Disclosure, keine `role="menu"`, weil es Links sind); Esc und Klick daneben schliessen. Wann erlaubt: 2.17b.
 - Die Kopfzeile (`AppHeader`, `ModuleSwitcher`) bleibt unverändert; das Hauptmenü eines Moduls ist die Seitenleiste.
 
+**Grund bei gesperrten Einträgen (#437, Status: Im Test):** `disabledReason` steht unter der Bezeichnung und wird mit ihr
+vorgelesen. Solche Einträge sind mit Pfeiltasten, Pos1/Ende und Anfangsbuchstabe erreichbar, lösen aber nichts aus. Gesperrte
+Einträge ohne Grund werden weiter übersprungen. Gilt für `DropdownMenu`, `MoreMenu` und `ContextMenu`.
+**Knopf nur mit Symbol (#438, Status: Im Test):** Enthält `trigger` keinen Text, wird `label` der Name des Knopfs; `chevron={false}`
+lässt den Pfeil weg.
+
 ### 2.17a Seitenleiste im Detail (aus dem INTRANET, BESCHLOSSEN 08.12.2026, DS31, #174)
 
 Bausteine: `SideNav` (Menüs, `variant`, `storageKey`), `SidebarLayout` (Rahmen mit `header`, `nav`, `footer`,
@@ -382,6 +399,10 @@ von rechts nach links schliesst (mindestens 60 px waagrecht, schneller als 0,7 s
 Bereichen, die selbst waagrecht scrollen (Tabellen), und nicht in Eingabefeldern; ein Bereich kann sich mit
 `data-no-swipe` ausnehmen. Wischen ist nie der einzige Weg (Menü-Knopf, erster Eintrag der Breadcrumbs).
 
+**Anzahl offener Einträge (#446, Kachel vom 27.12.2026, Status: Im Test):** `count` an `NavLink` und `NavGroup` steht rechts im Eintrag, ab
+100 «99+», bei 0 nichts; Bildschirmleser lesen «3 offen» (`countLabel`, Vorgabe «offen»). Zugeklappt zeigt das Hauptmenü die
+Summe seiner Seiten, in der eingeklappten Leiste klein am Symbol. Pfad, Suche und Sitemap verwenden nur `label`.
+
 ### 2.17b Menü oben oder Seitenleiste (BESCHLOSSEN 26.12.2026, ergänzt DS31, #416)
 
 - **Vorgabe ist die Seitenleiste.** Das Menü oben (`NavMenu`, zweite Zeile der Kopfzeile, `secondRow`) ist erlaubt, wenn ein Modul
@@ -408,12 +429,25 @@ Schriftzug der Anwendung («Menü» nur für Bildschirmleser), unten `mobileMenu
 Funktion bekommt der Inhalt `close`; `close(sucheOeffnen)` öffnet die Suche erst nach dem Schliessen. Den Bereich neben dem
 Schriftzug, z. B. «Administration», setzt `area` (#313), auf dem Handy ausgeblendet.
 
-### 2.19 Reiter (#136) – `Tabs`
+### 2.18a Bearbeiten im Seitenpanel (#441) – `EditSheet`
+
+`Sheet` mit Formular, im Fuss «Abbrechen» und «Speichern» (`SaveButton`, 2.51); die Eingabetaste speichert. Solange `dirty` gilt, fragt jeder
+Weg hinaus «Änderungen verwerfen?»: Esc, Klick daneben, «Schliessen», «Abbrechen». Während `saving` bleibt das Panel offen.
+Schliesst der Browser es von sich aus (Zurück-Geste), öffnet `Sheet` es wieder, solange `open` gilt.
+Nach dem Verwerfen setzt das Modul die Eingaben in `onDiscard` zurück. Danach steht der Fokus wieder auf dem auslösenden
+Knopf. Experimenteller Einstieg. Status: Im Test.
+
+### 2.19 Reiter (#136) – `Tabs`, `useTabParam`
 
 Teilt eine Seite in Bereiche, von denen immer einer sichtbar ist (ARIA «Tabs»). Pfeiltasten links/rechts wechseln
 sofort, **Pos1/Ende** an Anfang und Ende, gesperrte Reiter werden übersprungen; nur der gewählte Reiter ist mit Tab
 erreichbar. Reiter mit oder ohne Symbol (16 px, immer mit Text). Ein **gesperrter Reiter** bleibt sichtbar
 (`aria-disabled`), der Grund steht in der Nähe. Reiter nicht für Schritte eines Ablaufs (dafür 2.21).
+
+**Reiter einer Seite (#442, Status: Im Test):** `hint` zeigt einen Punkt am Reiter, der Text («Angaben fehlen») wird vorgelesen; im Reiter
+selbst steht er zusätzlich sichtbar. `size="lg"` für die Reiter einer ganzen Seite. `useTabParam(tabs)` (experimentell) hält die Wahl
+in der Adresse (`?tab=…`), ohne einen Router vorauszusetzen; unbekannte Werte ergeben den ersten Reiter.
+Ein Link des Routers auf einen anderen Reiter wirkt sofort, wo der Browser ihn meldet (Navigation API), sonst ab dem nächsten Rendern der Seite.
 
 ### 2.20 Seitenweise Anzeige (#136) – `Pagination`
 
@@ -463,6 +497,11 @@ Auswahl der Ansicht (Liste / Kacheln, `aria-pressed`) und Ein/Aus-Knöpfe (Fett,
 (`role="group"`), der Fokus liegt sichtbar über den Nachbarn. Höchstens drei bis vier Knöpfe, sonst Menü «Weitere».
 Für eine Auswahl aus Optionen in der Kopfzeile gilt die Umschaltgruppe (2.22). `orientation="vertical"` (#381) stellt die
 Knöpfe untereinander, z. B. Vergrössern und Verkleinern am Rand einer Zeichenfläche.
+
+### 2.25a Knopfreihe (#445, GUIDELINE §3.1) – `ButtonRow`
+
+Knöpfe nebeneinander, gleich breit und gleich hoch; auf dem Handy untereinander, die Hauptaktion (zuletzt im Code) oben. In
+Tabellen `stack={false}` und `minWidth`, damit die Knöpfe über die Zeilen fluchten. Experimenteller Einstieg. Status: Im Test.
 
 ### 2.26 Eingabegruppe (#137) – `InputGroup`, `SearchField`, `CopyField`
 
@@ -585,6 +624,13 @@ nächsten Schritt. **Kennzahl mit Ton und Ziel (#387, Status: Erledigt):** `tone
 Status braucht Text; `href` macht die ganze Fläche zum Link auf die Liste dahinter. Kacheln der Startseite bleiben `Tile` (K2, 2.11).
 **Grosses Symbol** (`symbol`, #414, Status: Erledigt): rechts über beide Zeilen, z. B. `ModuleSymbol` mit 40 bis 64 px, reiner Schmuck.
 `icon` bleibt das kleine Zeichen neben der Bezeichnung. Der Wert steht in `text-3xl`, in jedem Stil in Inter (DS20).
+
+### 2.38a Seitenkopf mit Bild (#444) – `PictureHeader`
+
+Rücksprung, Überzeile, Titel, Kennzeichen, eine Aktion, Werkzeuge oben rechts. Jede Zeile hält ihren Platz frei, auch leer: Der
+Kopf bleibt beim Seitenwechsel gleich hoch und der Titel an derselben Stelle; ein längerer Titel vergrössert ihn. Das Bild ist
+Schmuck (leerer Alternativtext), läuft hinter dem Text aus und steht unter 1024 px darüber. Text liegt nie auf dem deckenden Teil
+des Bilds. **Klassisch zeigt kein Bild** (Kachel vom 27.12.2026). Die Bilder liefert das Modul. Experimenteller Einstieg. Status: Im Test.
 
 ### 2.39 Badges, Status & Avatar (#138) – `Badge`, `ValueBadge`, `CountBadge`, `Avatar`, `AvatarGroup`
 
@@ -737,11 +783,16 @@ Schritt prüft sich mit `validate` (Fehlermeldung oder nichts). Mit `summary` fo
 korrigieren» und je Fehler ein Link aufs Feld (`field` = id des Felds); Klick setzt den Fokus ins Feld. Bekommt beim
 Erscheinen und bei jedem neuen Versuch (`attempt`) den Fokus, `role="alert"`.
 
-### 2.51 Speichern-Leiste (#148) – `FormActions`, `useUnsavedChanges`
+### 2.51 Speichern-Leiste (#148) – `FormActions`, `SaveButton`, `useUnsavedChanges`
 
 «Speichern» rechts als Hauptknopf, «Abbrechen» daneben, links Platz für weitere Knöpfe; Hinweis «Ungespeicherte
 Änderungen» mit Punkt und Text (`dirty`). `sticky` heftet die Leiste für lange Formulare unten an. `useUnsavedChanges(dirty)`
 lässt den Browser beim Schliessen oder Neuladen warnen; innerhalb des Moduls fragt das Modul mit `AlertDialog`.
+
+**«Speichern» erst bei Änderungen (#440, Kachel vom 27.12.2026, Status: Im Test):** Sobald ein Modul `dirty` übergibt, ist «Speichern» bei
+`dirty={false}` inaktiv und «Keine Änderungen zum Speichern» steht daneben; ohne `dirty` bleibt der Knopf aktiv. `aria-disabled`
+statt `disabled`: Der Fokus bleibt nach dem Speichern, die Eingabetaste sendet nichts. `SaveButton` (experimentell) ist derselbe
+Knopf für Dialoge und Seitenpanels. `dirty` mit dem vergleichen, was gesendet wurde, nicht mit dem Stand beim Antworten.
 
 ### 2.52 Spaltenzuordnung (#149) – `ColumnMapping`, `parseCsv`, `guessMapping`
 
@@ -1329,6 +1380,7 @@ Kennung `EDX-UI:export-menue`, aus EduKSX-Glossary. Ein Knopf «Export», jeder 
 sichtbare Zeilen»). Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A20). Status: Erledigt.
 
 - Während des Exports gesperrt mit «Export läuft …»; ein Fehler erscheint als Text ohne technische Angaben.
+- Einträge, die zuerst einen Dialog öffnen, melden nicht «Export bereit» (`opensDialog`, Vorgabe bei «…» am Ende, #429). Status: Im Test.
 - Ohne Recht bleibt der Knopf sichtbar und gesperrt, der Grund steht daneben (`unavailable`).
 - **Datenschutz:** Der Server prüft das Recht und protokolliert Exporte mit Personendaten. Vorgabe ist der kleinere Umfang
   (sichtbare Zeilen und Spalten), «alle Daten» steht getrennt darunter.
@@ -1686,3 +1738,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-26: 2.17b Menü oben oder Seitenleiste; 2.37, 2.38, 2.39 und 2.42 aus dem Registry-Cockpit ergänzt (#413–#416).
 - 2026-12-26: §6.4 Überarbeitung nur bei «Übernahme nötig», je Modul gesammelt abhaken (#420).
 - 2026-12-27: 2.79 schmales Fenster und gesperrte Seitenleiste ergänzt (#432, #433).
+- 2026-12-27: 2.1, 2.17, 2.17a, 2.19, 2.51 und 2.84 ergänzt, neu 2.1a, 2.18a, 2.25a und 2.38a (#429, #436–#446).

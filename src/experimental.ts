@@ -155,3 +155,16 @@ export type { ErrorPageKind } from './lib/error-pages';
 // Sprache der Bausteintexte (#400, KONZEPT-BAUSTEINE 2.89); Kataloge: @eduksx/ui/languages/en und /gsw
 export { setUiLanguage, tr as uiText, UI_LANGUAGES, uiLanguage, useUiLanguage } from './lib/i18n';
 export type { UiCatalog } from './lib/i18n';
+
+// Wünsche aus EduKSX-Registry (#440–#445, KONZEPT-BAUSTEINE 2.1a, 2.18a, 2.19, 2.25a, 2.38a, 2.51)
+export { SaveButton } from './components/form-page';
+export type { SaveButtonProps } from './components/form-page';
+export { EditSheet } from './components/edit-sheet';
+export type { EditSheetProps } from './components/edit-sheet';
+export { TextButton, textButtonClasses } from './components/text-button';
+export type { TextButtonProps } from './components/text-button';
+export { ButtonRow } from './components/button-row';
+export type { ButtonRowProps } from './components/button-row';
+export { PictureHeader } from './components/picture-header';
+export type { PictureHeaderProps } from './components/picture-header';
+export { useTabParam } from './lib/tab-param';

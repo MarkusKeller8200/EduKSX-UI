@@ -6,9 +6,6 @@
 @source '../../src';
 @source '.';
 
-/* Dunkelmodus über die Klasse .dark (wie in allen Modulen), nicht über die Systemeinstellung allein. */
-@custom-variant dark (&:where(.dark, .dark *));
-
 @layer base {
     html {
         font-family: var(--font-sans);

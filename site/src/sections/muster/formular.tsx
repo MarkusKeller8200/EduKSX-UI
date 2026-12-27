@@ -252,7 +252,7 @@ useUnsavedChanges(dirty);
   <FormActions dirty={dirty} saving={speichert} onCancel={abbrechen} />
 </form>
 `}
-            pruefen={['Name und Standort leeren, «Speichern»: Fehlerübersicht bekommt den Fokus, Link springt ins Feld', 'Ändern zeigt «Ungespeicherte Änderungen»; «Abbrechen» fragt nach', 'Fehler verschwinden beim Korrigieren']}
+            pruefen={['Name und Standort leeren, «Speichern»: Fehlerübersicht bekommt den Fokus, Link springt ins Feld', 'Ohne Änderung ist «Speichern» inaktiv und der Grund steht daneben; auch die Eingabetaste sendet nichts', 'Ändern zeigt «Ungespeicherte Änderungen»; «Abbrechen» fragt nach', 'Fehler verschwinden beim Korrigieren']}
         />
     );
 }

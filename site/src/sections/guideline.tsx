@@ -3,6 +3,11 @@ import type { ReactNode } from 'react';
 import { Alert } from '../../../src/components/alert';
 import { Button } from '../../../src/components/button';
 import { Field, Input } from '../../../src/components/field';
+import { ButtonRow } from '../../../src/components/button-row';
+import { EmptyState } from '../../../src/components/card';
+import { DropdownMenu } from '../../../src/components/menu';
+import { PublicHero } from '../../../src/components/public-hero';
+import { TextButton } from '../../../src/components/text-button';
 import { cn } from '../../../src/lib/cn';
 import { Block, Code, docUrl, Example, Table } from '../ui';
 
@@ -137,6 +142,66 @@ export function Guideline() {
                     }
                     schlechtText="Unklar, was gelöscht wird; «Ja/Nein» statt Verb; Gefahr nicht erkennbar."
                 />
+            </Block>
+
+            <Block title="Regeln aus den Modulen" note="Guideline §3.1: gelten in jedem Stil und in jedem Modul.">
+                <Vergleich
+                    thema="Knöpfe nebeneinander"
+                    gut={
+                        <ButtonRow>
+                            <Button variant="outline">Abbrechen</Button>
+                            <Button variant="outline">Als Entwurf speichern</Button>
+                            <Button>Senden</Button>
+                        </ButtonRow>
+                    }
+                    gutText="Gleich breit und gleich hoch; auf dem Handy untereinander, Hauptaktion oben."
+                    schlecht={
+                        <div className="flex flex-wrap items-end gap-2">
+                            <Button variant="outline" size="sm">
+                                Abbrechen
+                            </Button>
+                            <Button variant="outline">Als Entwurf speichern</Button>
+                            <Button size="lg">Senden</Button>
+                        </div>
+                    }
+                    schlechtText="Verschieden gross, die Knöpfe fluchten nicht."
+                />
+                <Vergleich
+                    thema="Was nicht geht"
+                    gut={
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Button aria-disabled="true" aria-describedby="gl-grund">
+                                Abschliessen
+                            </Button>
+                            <span id="gl-grund" className="text-sm text-muted-foreground">
+                                Zuerst alle Kinder zuteilen
+                            </span>
+                            <DropdownMenu trigger="Aktionen" label="Aktionen zur Klasse" items={[{ id: 'a', label: 'Abschliessen', disabled: true, disabledReason: 'Zuerst alle Kinder zuteilen', onSelect: () => undefined }]} />
+                        </div>
+                    }
+                    gutText="Sichtbar und inaktiv, der Grund steht als Text dabei und ist mit dem Knopf verknüpft."
+                    schlecht={<Button disabled>Abschliessen</Button>}
+                    schlechtText="Ohne Grund weiss niemand, was zuerst zu tun ist."
+                />
+                <Vergleich
+                    thema="Fehlendes ergänzen"
+                    gut={
+                        <div className="space-y-3">
+                            <p className="flex flex-wrap items-center gap-x-3 text-sm">
+                                Klassenlehrperson: noch offen <TextButton>Zuweisen</TextButton>
+                            </p>
+                            <EmptyState title="Noch keine Kinder" description="Die Verwaltung importiert die Kinder vor dem Schuljahr." action={<Button size="sm">Kinder importieren</Button>} />
+                        </div>
+                    }
+                    gutText="Die Aktion steht dort, wo etwas fehlt; leere Seiten sagen, wer was tut."
+                    schlecht={<p className="text-sm">Klassenlehrperson: –</p>}
+                    schlechtText="Man muss suchen, wo sich das ergänzen lässt."
+                />
+                <Example label="Stile unterscheiden sich nur in der Darstellung" className="grid gap-4 md:grid-cols-2">
+                    {(['klassisch', 'campus'] as const).map((s) => (
+                        <PublicHero key={s} stil={s} level={3} eyebrow="Schule Musterdorf" title="Begriffe einfach" highlight="nachschlagen" actions={<Button>Begriff suchen</Button>} />
+                    ))}
+                </Example>
             </Block>
 
             <Block title="Seitenaufbau" note="Guideline §4: Kopfzeile, Seitenkopf mit einer h1 und Hauptaktion, Abstände im 4-px-Raster.">

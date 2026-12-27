@@ -5,6 +5,21 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 27.12.2026 – Fehler und Wünsche aus Registry (#429, #436–#446)
+
+- Auftrag vom 27.12.2026 (Kachel «Fehler und alle Registry-Wünsche»), alles in PR #447. Status: In Arbeit bis zum Merge, danach Im Test.
+- Entschieden (Kacheln vom 27.12.2026): «Speichern» ist inaktiv, sobald ein Modul `dirty={false}` meldet (#440); zugeklappt steht die
+  Summe am Hauptmenü (#446); der Seitenkopf mit Bild zeigt in Klassisch kein Bild (#444); eigene Knopfreihe `ButtonRow` (#445). Status: Erledigt.
+- Selbst gewählt, weil technisch: `TextButton` als eigener Baustein statt Änderung an `variant="link"` (#443); `cn` lässt die Anzeigeart
+  weg, wenn später `hidden` steht (#439). Regel 4 der Guideline gilt für alle vier Stile. Status: Im Test.
+- Referenzbilder erneuert: 28 Bilder auf sieben Seiten (Button, Karten, Menü, Reiter, Seitenpanel, Muster Einstellungen und Formular).
+  In den zwei Mustern zeigt sich nur das gesperrte «Speichern» mit Grund. Status: Erledigt.
+- Code-Review vor dem Merge: sechs Fehler behoben (Seitenpanel nach Schliessen durch den Browser und bei Eingabemethoden, Zahl der
+  Untergruppe, `ButtonRow` mit `hidden` und `minWidth`, `useTabParam` bei Links des Routers). Status: Im Test.
+- Neue Bausteine im experimentellen Einstieg: `SaveButton`, `EditSheet`, `TextButton`, `ButtonRow`, `PictureHeader`, `useTabParam`.
+- Übernahme in Registry und Glossary mit dem nächsten Release; `FormActions` ist «Übernahme nötig». Status: Offen.
+- Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox (#399). Status: Offen.
+
 ## Nachtrag 27.12.2026 – Gerätevorschau: zwei Fehler (#432, #433)
 
 - Meldung aus EduKSX-Registry, Auftrag vom 27.12.2026 (Kachel «Beide jetzt für 0.18.0 beheben»). Tab führt nicht mehr durch die

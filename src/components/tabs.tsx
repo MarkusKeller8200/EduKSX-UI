@@ -14,6 +14,8 @@ export type TabItem = {
     icon?: ReactNode;
     /** gesperrt: sichtbar, aber nicht wählbar (Grund in der Nähe erklären) */
     disabled?: boolean;
+    /** Hinweis auf Offenes in diesem Reiter, z. B. «Angaben fehlen»: Punkt am Titel, Text wird vorgelesen (#442) */
+    hint?: string;
     content: ReactNode;
 };
 
@@ -25,10 +27,12 @@ export type TabsProps = {
     value?: string;
     defaultValue?: string;
     onValueChange?: (id: string) => void;
+    /** `lg` für die Reiter einer ganzen Seite: grössere Schrift und Fläche (#442) */
+    size?: 'default' | 'lg';
     className?: string;
 };
 
-export function Tabs({ label, tabs, value, defaultValue, onValueChange, className }: TabsProps) {
+export function Tabs({ label, tabs, value, defaultValue, onValueChange, size = 'default', className }: TabsProps) {
     const erster = tabs.find((t) => !t.disabled)?.id;
     const [eigen, setEigen] = useState(defaultValue ?? erster);
     const active = value ?? eigen;
@@ -73,13 +77,21 @@ export function Tabs({ label, tabs, value, defaultValue, onValueChange, classNam
                             onClick={() => !t.disabled && waehlen(t.id)}
                             onKeyDown={(e) => onKey(e, i)}
                             className={cn(
-                                '-mb-px inline-flex items-center gap-2 rounded-t-md border-b-2 px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0',
+                                '-mb-px inline-flex items-center gap-2 rounded-t-md border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0',
+                                size === 'lg' ? 'px-4 py-3 text-base' : 'px-3 py-2 text-sm',
                                 on ? 'border-primary-mark font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
                                 t.disabled && 'cursor-not-allowed opacity-50 hover:text-muted-foreground',
                             )}
                         >
                             {t.icon && <span aria-hidden="true" className="contents">{t.icon}</span>}
                             {t.title}
+                            {t.hint && ' '}
+                            {t.hint && (
+                                <span data-edx="reiter" data-slot="tab-hint" title={t.hint} className="inline-flex shrink-0 items-center">
+                                    <span aria-hidden="true" className="size-2 rounded-full bg-warning [:root[data-kontrast=an]_&]:bg-foreground" />
+                                    <span className="sr-only">({t.hint})</span>
+                                </span>
+                            )}
                         </button>
                     );
                 })}

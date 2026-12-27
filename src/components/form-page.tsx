@@ -1,6 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
-import { Button } from './button';
+import { Button, type ButtonProps } from './button';
 import { ErrorSymbol } from './symbols';
 import { tr, useUiLanguage } from '../lib/i18n';
 
@@ -9,7 +9,9 @@ import { tr, useUiLanguage } from '../lib/i18n';
  * - `ErrorSummary`: Fehlerübersicht über dem Formular nach «Speichern». Bekommt den Fokus, nennt die Anzahl und
  *   verlinkt jedes Feld; ein Klick setzt den Fokus ins Feld (WCAG 3.3.1, 3.3.3).
  * - `FormActions`: Leiste mit «Speichern» (rechts) und «Abbrechen», dazu der Hinweis «Ungespeicherte Änderungen»
- *   (mit Symbol und Text, nie nur Farbe). Wahlweise am unteren Rand angeheftet (`sticky`) für lange Formulare.
+ *   (mit Symbol und Text, nie nur Farbe). Übergibt das Modul `dirty`, ist «Speichern» ohne Änderung inaktiv und der Grund
+ *   steht daneben (#440). Wahlweise am unteren Rand angeheftet (`sticky`) für lange Formulare.
+ * - `SaveButton`: derselbe Knopf mit Grund für Dialoge und Seitenpanels.
  * - `useUnsavedChanges`: warnt beim Schliessen oder Neuladen des Tabs, solange `dirty` gilt. Wechsel innerhalb des
  *   Moduls fragt das Modul selbst mit der Rückfrage (`AlertDialog`) «Änderungen verwerfen?».
  */
@@ -71,8 +73,50 @@ export function ErrorSummary({ errors, title, autoFocus = true, attempt = 0, cla
     );
 }
 
+export type SaveButtonProps = Omit<ButtonProps, 'loading' | 'disabled'> & {
+    /**
+     * Gibt es Änderungen? `false` sperrt den Knopf und nennt den Grund, ohne Angabe bleibt er aktiv. Mit dem vergleichen, was
+     * zuletzt gesendet wurde: Wer während des Speicherns weitertippt, hat danach wieder Änderungen.
+     */
+    dirty?: boolean;
+    saving?: boolean;
+    /** Grund ohne Änderung, Vorgabe «Keine Änderungen zum Speichern» */
+    reason?: string;
+    /** id eines Textes, der den Grund schon zeigt; der Knopf zeigt dann keinen eigenen */
+    reasonId?: string;
+};
+
+/**
+ * «Speichern», inaktiv ohne Änderungen (#440). `aria-disabled` statt `disabled`: Der Knopf bleibt mit der Tastatur erreichbar
+ * und behält nach dem Speichern den Fokus. Auch die Eingabetaste im Formular sendet dann nichts, weil der Browser dafür
+ * den Absende-Knopf klickt.
+ */
+export function SaveButton({ dirty, saving = false, reason = tr('Keine Änderungen zum Speichern'), reasonId, type = 'submit', onClick, children = tr('Speichern'), ...rest }: SaveButtonProps) {
+    useUiLanguage();
+    const eigen = useId();
+    const gesperrt = dirty === false && !saving;
+    const klick = (e: MouseEvent<HTMLButtonElement>) => {
+        if (gesperrt) e.preventDefault();
+        else onClick?.(e);
+    };
+    const knopf = (
+        <Button {...rest} type={type} loading={saving} onClick={klick} aria-disabled={gesperrt || saving || undefined} aria-describedby={[rest['aria-describedby'], gesperrt && (reasonId ?? eigen)].filter(Boolean).join(' ') || undefined}>
+            {children}
+        </Button>
+    );
+    if (reasonId) return knopf;
+    return (
+        <span data-edx="muster-formular" data-slot="save-button" className="inline-flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+            <span id={eigen} role="status" className="text-sm text-muted-foreground">
+                {gesperrt && reason}
+            </span>
+            {knopf}
+        </span>
+    );
+}
+
 export type FormActionsProps = {
-    /** Es gibt Änderungen, die noch nicht gespeichert sind */
+    /** Gibt es Änderungen, die noch nicht gespeichert sind? `false` sperrt «Speichern» mit Grund, ohne Angabe bleibt es aktiv (#440) */
     dirty?: boolean;
     saving?: boolean;
     saveLabel?: string;
@@ -87,8 +131,9 @@ export type FormActionsProps = {
     className?: string;
 };
 
-export function FormActions({ dirty = false, saving = false, saveLabel = tr('Speichern'), cancelLabel = tr('Abbrechen'), onSave, onCancel, sticky = false, extra, className }: FormActionsProps) {
+export function FormActions({ dirty, saving = false, saveLabel = tr('Speichern'), cancelLabel = tr('Abbrechen'), onSave, onCancel, sticky = false, extra, className }: FormActionsProps) {
     useUiLanguage();
+    const grund = useId();
     return (
         <div
             data-edx="muster-formular"
@@ -102,22 +147,23 @@ export function FormActions({ dirty = false, saving = false, saveLabel = tr('Spe
         >
             <div className="flex flex-wrap items-center gap-2">{extra}</div>
             <div className="flex flex-wrap items-center gap-3">
-                <p role="status" className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                <p id={grund} role="status" className="flex items-center gap-1.5 text-sm text-muted-foreground">
                     {dirty && (
                         <>
                             <span aria-hidden="true" className="size-2 rounded-full bg-warning" />
                             {tr('Ungespeicherte Änderungen')}
                         </>
                     )}
+                    {dirty === false && !saving && tr('Keine Änderungen zum Speichern')}
                 </p>
                 {onCancel && (
                     <Button variant="outline" onClick={onCancel} disabled={saving}>
                         {cancelLabel}
                     </Button>
                 )}
-                <Button type={onSave ? 'button' : 'submit'} onClick={onSave} loading={saving}>
+                <SaveButton type={onSave ? 'button' : 'submit'} onClick={onSave} dirty={dirty} saving={saving} reasonId={grund}>
                     {saveLabel}
-                </Button>
+                </SaveButton>
             </div>
         </div>
     );

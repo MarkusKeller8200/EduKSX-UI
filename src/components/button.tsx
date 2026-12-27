@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react';
-import { cn } from '../lib/cn';
+import { cn, splitVisibility } from '../lib/cn';
 import { SpinnerSymbol } from './symbols';
 import { Tooltip } from './tooltip';
 
@@ -107,10 +107,11 @@ export type IconButtonProps = Omit<ButtonProps, 'children' | 'icon' | 'aria-labe
 };
 
 /** Knopf nur mit Symbol: immer mit `aria-label` und Tooltip mit demselben Text. Vorgabe Variante `ghost`. */
-export function IconButton({ label, icon, pressed, variant = 'ghost', size = 'icon', tooltipSide = 'top', loading, ...rest }: IconButtonProps) {
+export function IconButton({ label, icon, pressed, variant = 'ghost', size = 'icon', tooltipSide = 'top', loading, className, ...rest }: IconButtonProps) {
+    const { visibility, rest: klassen } = splitVisibility(className);
     return (
-        <Tooltip content={label} side={tooltipSide} describe={false}>
-            <Button variant={variant} size={size} aria-label={label} aria-pressed={pressed} loading={loading} {...rest}>
+        <Tooltip content={label} side={tooltipSide} describe={false} wrapperClassName={visibility}>
+            <Button variant={variant} size={size} aria-label={label} aria-pressed={pressed} loading={loading} className={klassen} {...rest}>
                 {!loading && (
                     <span aria-hidden="true" className="contents">
                         {icon}

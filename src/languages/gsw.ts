@@ -1321,5 +1321,9 @@ export const gsw: UiCatalog = {
         '– zur Startseite': '– zur Startsiite',
         '↑↓ wählen · Enter ausführen · Esc schliessen · Öffnen mit Ctrl/⌘ K oder /': '↑↓ wähle · Enter usfüere · Esc schlüüsse · Ufmache mit Ctrl/⌘ K oder /',
         '⚠ Abhängigkeit': '⚠ Abhängigkeit',
+        'Keine Änderungen zum Speichern': 'Kei Änderige zum Spichere',
+        'Änderungen verwerfen?': 'Änderige verwärfe?',
+        'Die Änderungen sind noch nicht gespeichert.': 'D Änderige sind nanig gspicheret.',
+        'Weiter bearbeiten': 'Wiiter bearbeite',
     },
 };
