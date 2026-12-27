@@ -107,7 +107,6 @@ export function ChoiceButtons<T extends string>({ label, options, value, onChang
                 const warum = grund(o);
                 const knopf = (
                     <button
-                        key={o.value}
                         type="button"
                         role="radio"
                         aria-checked={an}
@@ -127,17 +126,18 @@ export function ChoiceButtons<T extends string>({ label, options, value, onChang
                         {warum && <LockSymbol className="size-3 shrink-0" />}
                     </button>
                 );
-                return warum ? (
+                // Immer gleich aufgebaut: Wird ein Knopf mit Fokus gesperrt oder frei, bleibt der Fokus
+                return (
                     <span key={o.value} className="inline-flex">
                         <Tooltip content={warum} describe={false}>
                             {knopf}
                         </Tooltip>
-                        <span id={`${id}-${o.value}`} hidden>
-                            {tr('Gesperrt: {0}', warum)}
-                        </span>
+                        {warum && (
+                            <span id={`${id}-${o.value}`} hidden>
+                                {tr('Gesperrt: {0}', warum)}
+                            </span>
+                        )}
                     </span>
-                ) : (
-                    knopf
                 );
             })}
         </div>

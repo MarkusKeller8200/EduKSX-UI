@@ -5,15 +5,30 @@ const EVENT = 'eduksx:tab-param';
 // Navigation API: meldet auch `pushState` eines Routers. Ältere Browser kennen sie nicht, dort gilt die neue Adresse ab dem nächsten Rendern.
 const navigation = () => (window as { navigation?: EventTarget }).navigation;
 
+/** Zurück und Vor zeigen, was in der Adresse steht: ohne Reiter wieder den ersten. */
+function vergessen() {
+    const suche = new URLSearchParams(window.location.search);
+    for (const [schluessel, eintrag] of gemerkt) {
+        const [pfad, param = ''] = schluessel.split('\n');
+        if (pfad === window.location.pathname && !suche.get(param)) eintrag.id = undefined;
+    }
+}
+
 function subscribe(cb: () => void) {
     // Verzögert, weil Router die Adresse auch während eines Effekts wechseln
-    const spaeter = () => queueMicrotask(cb);
+    const spaeter = (e: Event) => {
+        if ((e as Event & { navigationType?: string }).navigationType === 'traverse') vergessen();
+        queueMicrotask(cb);
+    };
     const nav = navigation();
     nav?.addEventListener('currententrychange', spaeter);
+    // Capture: vor dem Router, der die Seite sonst noch mit dem gemerkten Reiter zeichnet
+    window.addEventListener('popstate', vergessen, true);
     window.addEventListener('popstate', cb);
     window.addEventListener(EVENT, cb);
     return () => {
         nav?.removeEventListener('currententrychange', spaeter);
+        window.removeEventListener('popstate', vergessen, true);
         window.removeEventListener('popstate', cb);
         window.removeEventListener(EVENT, cb);
     };
@@ -29,6 +44,7 @@ const gemerkt = new Map<string, { id?: string; benutzer: number }>();
  * Hält den gewählten Reiter in der Adresse (`?tab=verlauf`), damit Neuladen und Lesezeichen denselben Reiter öffnen (#442).
  * Braucht keinen bestimmten Router: ersetzt nur den aktuellen Eintrag im Browserverlauf und behält dessen Zustand.
  * Fehlt der Reiter nach einer Umleitung auf dieselbe Seite, bleibt er offen und steht danach wieder in der Adresse (#449).
+ * Zurück und Vor im Browser gelten nicht als Umleitung. Ein Link, der den ersten Reiter öffnen soll, nennt ihn in der Adresse.
  * Unbekannte und gesperrte Werte ergeben den ersten freien Reiter. Zwei Reiterleisten auf einer Seite brauchen verschiedene `param`.
  */
 export function useTabParam(tabs: readonly { id: string; disabled?: boolean }[], param = 'tab'): [string | undefined, (id: string) => void] {

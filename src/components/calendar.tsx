@@ -834,8 +834,9 @@ function Zeitraster({
     };
     const stelle = (e: MouseEvent<HTMLElement>) => Math.min(Math.max(minuteBei(e), h0 * 60), h1 * 60 - raster);
     const ziel = (e: DragEvent<HTMLElement>, z: Zug) => {
-        const von = Math.max(h0 * 60, Math.min(minuteBei(e, z.griff - raster / 2), h1 * 60 - z.dauer));
-        return { von, bis: Math.min(von + z.dauer, 24 * 60) };
+        const von = Math.max(h0 * 60, Math.min(minuteBei(e, z.griff - raster / 2), Math.floor((h1 * 60 - z.dauer) / raster) * raster));
+        // «24:00» ist in Zeitfeldern ungültig: Ein Termin endet spätestens um 23:59
+        return { von, bis: Math.min(von + z.dauer, 24 * 60 - 1) };
     };
     const nimmtAn = (z: Zug | null): z is Zug => z !== null && (z.occ ? z.quelle === rasterId && onEventMove !== undefined : onExternalDrop !== undefined);
     const spaltenEreignisse = (d: IsoDate) => ({

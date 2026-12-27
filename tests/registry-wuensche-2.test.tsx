@@ -72,6 +72,26 @@ describe('Reiter bleibt nach dem Speichern offen (#449)', () => {
     });
 });
 
+describe('Zurück im Browser (#449)', () => {
+    it('zeigt ohne Reiter in der Adresse wieder den ersten', async () => {
+        function Seite() {
+            return <p data-testid="wert">{useTabParam([{ id: 'a' }, { id: 'b' }])[0]}</p>;
+        }
+        window.history.replaceState(null, '', '/klasse');
+        const { rerender } = render(<Seite />);
+        window.history.pushState(null, '', '/klasse?tab=b');
+        rerender(<Seite />);
+        expect(screen.getByTestId('wert')).toHaveTextContent('b');
+        await act(async () => {
+            window.history.back();
+            await new Promise((r) => window.addEventListener('popstate', r, { once: true }));
+        });
+        expect(screen.getByTestId('wert')).toHaveTextContent('a');
+        expect(window.location.search).toBe('');
+        window.history.replaceState(null, '', '/');
+    });
+});
+
 describe('Ohne Treffer zurücksetzen (#450)', () => {
     const SPALTEN = [{ key: 'name', label: 'Name' }];
     const ZEILEN = [{ id: '1', name: 'Anna' }, { id: '2', name: 'Ben' }];
@@ -162,6 +182,15 @@ describe('Wochenkalender planen (#451)', () => {
         ziehen('dragStart', screen.getByTestId('aussen'));
         ziehen('drop', spalte(container), 48);
         expect(abgelegt).toHaveBeenCalledWith({ id: 'x', date: TAG, start: '08:00', end: '09:00' });
+    });
+
+    it('ganz unten abgelegt endet spätestens um 23:59', () => {
+        const bewegt = vi.fn();
+        const spaet = { ...T, start: '23:00', end: '23:45' };
+        const { container } = render(<Kalender events={[spaet]} onEventMove={bewegt} />);
+        ziehen('dragStart', container.querySelector<HTMLElement>('[data-slot="calendar-event"]')!);
+        ziehen('drop', spalte(container), 5000);
+        expect(bewegt).toHaveBeenCalledWith(expect.objectContaining({ start: '23:15', end: '23:59' }));
     });
 
     it('Termin ausserhalb der Stunden erweitert das Raster', () => {
@@ -285,6 +314,18 @@ describe('Auswahl als Knöpfe (#455)', () => {
         expect(radio('Anna', 'B')).not.toBeChecked();
     });
 
+    it('wird die Gruppe nach der Wahl gesperrt, bleibt der Fokus', async () => {
+        function Zeile() {
+            const [w, setW] = useState<'A' | 'B' | 'C' | null>(null);
+            return <ChoiceButtons label="Anna" options={O} value={w} onChange={setW} disabledReason={w ? 'Abgeschlossen' : undefined} />;
+        }
+        render(<Zeile />);
+        await userEvent.tab();
+        await userEvent.keyboard('a');
+        expect(radio('Anna', 'A')).toHaveAttribute('aria-disabled', 'true');
+        expect(radio('Anna', 'A')).toHaveFocus();
+    });
+
     it('advance springt nach der Taste zur nächsten Zeile', async () => {
         sichtbar();
         render(<Liste advance />);
@@ -304,7 +345,7 @@ describe('Liste abarbeiten (#457)', () => {
 
     function Seite({ gemeldet }: { gemeldet: (id: string) => void }) {
         const l = useWorklist();
-        if (!l.currentId) return <button onClick={() => l.start(['a', 'b'])}>Start</button>;
+        if (!l.currentId) return <button onClick={() => l.start(['a', 'b', 'c'])}>Start</button>;
         return (
             <>
                 <WorklistItem itemId={l.currentId} title={`Kind ${l.currentId}`}><input aria-label="Bemerkung" /></WorklistItem>
@@ -318,17 +359,29 @@ describe('Liste abarbeiten (#457)', () => {
         const gemeldet = vi.fn();
         render(<Seite gemeldet={gemeldet} />);
         await userEvent.click(screen.getByText('Start'));
+        expect(screen.getByRole('heading', { name: 'Kind a' })).toHaveFocus();
         await userEvent.type(screen.getByLabelText('Bemerkung'), 'nur für a');
         await userEvent.dblClick(screen.getByRole('button', { name: 'Erledigt und nächster Eintrag' }));
         expect(gemeldet.mock.calls).toEqual([['a']]);
         expect(screen.getByRole('heading', { name: 'Kind b' })).toHaveFocus();
         expect(screen.getByLabelText('Bemerkung')).toHaveValue('');
-        expect(screen.getByText('Noch 1 zu prüfen')).toBeInTheDocument();
+        expect(screen.getByText('Noch 2 zu prüfen')).toBeInTheDocument();
         jetzt.mockReturnValue(102_000);
+        await userEvent.dblClick(screen.getByRole('button', { name: 'Überspringen' }));
+        expect(screen.getByRole('heading', { name: 'Kind c' })).toHaveFocus();
+        jetzt.mockReturnValue(104_000);
         await userEvent.click(screen.getByRole('button', { name: 'Erledigt und zur Liste' }));
         expect(gemeldet).toHaveBeenCalledTimes(2);
         expect(screen.getByText('Start')).toBeInTheDocument();
         jetzt.mockRestore();
+    });
+
+    it('Speichern fehlgeschlagen: Meldung in der Leiste, Eintrag bleibt', async () => {
+        const gemeldet = vi.fn();
+        render(<WorklistBar itemId="a" remaining={2} last={false} onDone={() => Promise.reject(new Error('500'))} onError={gemeldet} onSkip={() => undefined} onList={() => undefined} />);
+        await userEvent.click(screen.getByRole('button', { name: /Erledigt/ }));
+        expect(await screen.findByRole('alert')).toHaveTextContent('Speichern fehlgeschlagen. Bitte nochmals versuchen.');
+        expect(gemeldet).toHaveBeenCalledOnce();
     });
 
     it('gesperrt, bis das Speichern fertig ist', async () => {

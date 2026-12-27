@@ -465,6 +465,7 @@ Ein Link des Routers auf einen anderen Reiter wirkt sofort, wo der Browser ihn m
 **Nach dem Speichern (#449, Status: Im Test):** Leitet der Server auf dieselbe Seite ohne Reiter um, bleibt der gewählte offen und `useTabParam` trägt ihn wieder
 in die Adresse ein. «Dieselbe Seite» heisst gleicher Pfad, die übrigen Angaben in der Adresse zählen nicht. Auf einer anderen Seite
 wird nichts eingetragen; wer später zurückkommt, beginnt beim ersten Reiter. Das gilt für jeden Router, Module passen nichts an.
+Zurück und Vor im Browser gelten nicht als Umleitung. Ein Link, der den ersten Reiter öffnen soll, nennt ihn in der Adresse.
 
 ### 2.20 Seitenweise Anzeige (#136) – `Pagination`
 
@@ -840,6 +841,7 @@ Knopf für Dialoge und Seitenpanels. `dirty` mit dem vergleichen, was gesendet w
 
 **Leisten unten (#448, Status: Im Test):** Jede Leiste, die unten klebt (`FormActions`, `SelectionBar`, `WorklistBar`, eigene im Modul), setzt über der Fusszeile auf:
 `bottom: var(--app-footer-height, 0px)`. `AppFooter` misst ihre Höhe selbst und setzt den Wert nur, solange sie klebt; sonst liegt die Leiste ganz unten.
+`Dialog` und `Sheet` setzen den Wert auf 0. Ein eigener Scrollbereich im Modul, der nicht bis zur Fusszeile reicht, setzt `--app-footer-height: 0px` selbst.
 
 ### 2.52 Spaltenzuordnung (#149) – `ColumnMapping`, `parseCsv`, `guessMapping`
 
@@ -874,6 +876,7 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
   ein gestrichelter Rahmen zeigt die neue Zeit. Ob sie passt, prüft das Modul, auch bei belegten Zeiten.
 - **Ohne Ziehen** (Pflicht, WCAG 2.5.7): «+» je Tag, auf dem Handy «Termin hinzufügen», und ein Klick auf den Termin öffnen das Formular des Moduls. Ziehen
   gibt es auf Touchgeräten nicht. Wer `onEventMove` nutzt, muss darum auch `onEventSelect` anbieten. Mehrtägige Termine sind nicht ziehbar.
+  Ein abgelegter Termin endet spätestens um 23:59, weil Zeitfelder «24:00» nicht kennen.
 - **Belegte Zeiten** (`busy`): schraffiert, ohne Grund, für Bildschirmleser «Belegt, 08:00–11:45». Der Server liefert den Grund gar nicht erst mit
   (Datenminimierung).
 - **Stunden:** Liegt ein Termin ausserhalb von `hours`, erweitert sich das Raster.
@@ -1545,8 +1548,9 @@ Status: Im Test.
   klebt über der Fusszeile (2.51). Auf dem Handy stehen die Knöpfe untereinander, die Hauptaktion oben.
 - **Reihenfolge** nach Filter und Sortierung beim Start (`start(ids)`), danach fest: Erledigte fallen oft aus dem Filter. Übersprungene zählen
   weiter als offen. Hat jeder Eintrag eine eigene Adresse, merkt sich das Modul die Reihenfolge und rechnet mit `worklistStep`.
-- **Doppelklick:** Nach Klick und Wechsel ist die Hauptaktion 0,9 Sekunden gesperrt; gibt `onDone` ein Promise zurück, bis es fertig ist.
-- **Eingaben wandern nicht mit:** `WorklistItem` baut den Inhalt je Eintrag neu auf und setzt den Fokus auf den Titel. Was das Modul ausserhalb hält,
+- **Doppelklick:** Nach Klick und Wechsel sind Hauptaktion und «Überspringen» 0,9 Sekunden gesperrt; gibt `onDone` ein Promise zurück, bis es fertig ist.
+- **Fehler:** Lehnt das Promise ab, steht «Speichern fehlgeschlagen» in der Leiste und der Eintrag bleibt offen. `onError` meldet ihn dem Modul.
+- **Eingaben wandern nicht mit:** `WorklistItem` baut den Inhalt je Eintrag neu auf und setzt den Fokus auf den Titel, auch beim ersten Eintrag. Was das Modul ausserhalb hält,
   setzt es selbst zurück.
 
 ## 3. Technik und Tokens
