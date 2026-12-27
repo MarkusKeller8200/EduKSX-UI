@@ -1243,6 +1243,10 @@ Browser. Experimenteller Einstieg `@eduksx/ui/experimental`. Status: Erledigt.
 
 - **Ort:** Kopfzeile, direkt neben dem Modulnamen (`brandActions` von `AppHeader`): Desktop, Handy, Tablet, dazu
   «Querformat». Auf dem Handy selbst fehlt der Umschalter.
+- **Schmales Fenster:** Unter «desk» (640 px) blendet sich die Vorschau mit dem Umschalter aus, die Wahl bleibt gemerkt und
+  gilt beim Verbreitern wieder (#433).
+- **Tastatur:** Alles, was die Vorschau überdeckt, ist gesperrt (`inert`): Inhalt, Fusszeile, Seitenleiste und Kopfleiste
+  von `SidebarLayout`. Kopfzeile und Vorschau bleiben bedienbar (#432).
 - **Freigabe** wie beim Entwicklermodus (§2.75): Der Server entscheidet, nur DEV und TEST, nur mit `system.develop`.
 - **Echte Umbrüche:** Die Seite läuft ein zweites Mal in einem `iframe` in Gerätegrösse (Handy 390 × 844, Tablet
   820 × 1180), mit derselben Sitzung. Passt das Gerät nicht ins Fenster, wird es verkleinert (Angabe in Prozent).
@@ -1681,3 +1685,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-26: §6.6 eigener Rechner ohne Datenbank, Stand nur zum Ansehen (#406).
 - 2026-12-26: 2.17b Menü oben oder Seitenleiste; 2.37, 2.38, 2.39 und 2.42 aus dem Registry-Cockpit ergänzt (#413–#416).
 - 2026-12-26: §6.4 Überarbeitung nur bei «Übernahme nötig», je Modul gesammelt abhaken (#420).
+- 2026-12-27: 2.79 schmales Fenster und gesperrte Seitenleiste ergänzt (#432, #433).

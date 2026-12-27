@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AppHeader } from '../src';
+import { AppHeader, SidebarLayout } from '../src';
 import { DEVICE_PREVIEW_KEY, DevicePreview, isDevicePreview } from '../src/components/device-preview';
 
 const buehne = () => screen.queryByRole('region', { name: /^Gerätevorschau/ });
@@ -16,13 +16,38 @@ function Modul({ allowed = true }: { allowed?: boolean }) {
     );
 }
 
+/** Fensterbreite nachstellen: `true` = ab «desk»; die zurückgegebene Funktion wechselt sie im laufenden Betrieb. */
+function fenster(desk: boolean) {
+    let matches = desk;
+    const hoerer = new Set<() => void>();
+    vi.stubGlobal('matchMedia', () => ({
+        get matches() {
+            return matches;
+        },
+        addEventListener: (_: string, cb: () => void) => hoerer.add(cb),
+        removeEventListener: (_: string, cb: () => void) => hoerer.delete(cb),
+    }));
+    return (neu: boolean) =>
+        act(() => {
+            matches = neu;
+            hoerer.forEach((cb) => cb());
+        });
+}
+
+/** Element oder ein Vorfahre gesperrt? jsdom kennt `inert` nur als Eigenschaft, nicht als Attribut. */
+function istGesperrt(e: HTMLElement | null): boolean {
+    return !!e && (e.inert === true || istGesperrt(e.parentElement));
+}
+
 describe('Gerätevorschau (#365)', () => {
     beforeEach(() => {
+        fenster(true);
         window.sessionStorage.clear();
         window.location.hash = '';
     });
     afterEach(() => {
         window.name = '';
+        vi.unstubAllGlobals();
         vi.restoreAllMocks();
     });
 
@@ -56,6 +81,48 @@ describe('Gerätevorschau (#365)', () => {
         expect(container.querySelector('main')!.inert).toBe(false);
         expect(document.documentElement.style.overflow).toBe('');
         expect(window.sessionStorage.getItem(DEVICE_PREVIEW_KEY)).toBeNull();
+    });
+
+    it('sperrt auch Seitenleiste und Kopfleiste, die sie überdeckt (#432)', async () => {
+        const user = userEvent.setup();
+        const { container } = render(
+            <>
+                <AppHeader product="Registry" brandActions={<DevicePreview allowed />} />
+                <SidebarLayout nav={<a href="#/klassen">Klassen</a>} topbar="Pfad">
+                    <main>Inhalt</main>
+                </SidebarLayout>
+            </>,
+        );
+        const gesperrt = () => ['sidebar', 'sidebar-topbar'].map((s) => istGesperrt(container.querySelector<HTMLElement>(`[data-slot="${s}"]`)));
+        await user.click(screen.getByRole('button', { name: 'Handy' }));
+        expect(gesperrt()).toEqual([true, true]);
+        expect(istGesperrt(screen.getByRole('button', { name: 'Desktop' }))).toBe(false);
+        await user.click(screen.getByRole('button', { name: 'Desktop' }));
+        expect(gesperrt()).toEqual([false, false]);
+    });
+
+    it('Kopfzeile im Rahmen der Seitenleiste bleibt bedienbar (#432)', async () => {
+        const { container } = render(
+            <SidebarLayout nav={<a href="#/klassen">Klassen</a>} topbar="Pfad">
+                <AppHeader product="Registry" brandActions={<DevicePreview allowed />} />
+                <main>Inhalt</main>
+            </SidebarLayout>,
+        );
+        await userEvent.click(screen.getByRole('button', { name: 'Handy' }));
+        expect(container.querySelector<HTMLElement>('[data-slot="sidebar"]')!.inert).toBe(true);
+        expect(istGesperrt(screen.getByRole('button', { name: 'Desktop' }))).toBe(false);
+    });
+
+    it('unter «desk» ohne Umschalter ist auch die Vorschau weg, beim Verbreitern kommt sie zurück (#433)', async () => {
+        const breite = fenster(true);
+        const { container } = render(<Modul />);
+        await userEvent.click(screen.getByRole('button', { name: 'Handy' }));
+        breite(false);
+        expect(buehne()).toBeNull();
+        expect(container.querySelector('main')!.inert).toBe(false);
+        expect(document.documentElement.style.overflow).toBe('');
+        breite(true);
+        expect(buehne()).toHaveTextContent('Handy hoch');
     });
 
     it('merkt die Wahl im Tab', () => {

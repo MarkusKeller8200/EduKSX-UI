@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
 import { IconButton, TOGGLE_GROUP_CLASSES } from './button';
 import { MonitorSymbol, RectangleHorizontalSymbol, RefreshSymbol, SmartphoneSymbol, TabletSymbol } from './symbols';
+import { useDesk } from './workspace';
 import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /*
@@ -23,6 +24,8 @@ export const PREVIEW_DEVICE_SIZES: Record<PreviewDevice, { width: number; height
 export const DEVICE_PREVIEW_KEY = 'eduksx:geraetevorschau';
 const FRAME_NAME = 'eduksx-geraetevorschau';
 const RAHMEN = 16;
+/** Was die Vorschau überdeckt: Inhalt, Fusszeile und der Rahmen mit Seitenleiste und Kopfleiste (#432) */
+const VERDECKT = 'main, footer, [data-slot="sidebar-layout"], [data-slot="sidebar"], [data-slot="sidebar-topbar"]';
 
 type Wahl = { device: PreviewDevice; quer: boolean };
 
@@ -78,6 +81,8 @@ export function DevicePreview({ allowed, className }: DevicePreviewProps) {
     const leiste = useRef<HTMLDivElement>(null);
     const frame = useRef<HTMLIFrameElement>(null);
     const aktiv = allowed && !isDevicePreview();
+    // Unter «desk» blendet die Kopfzeile den Umschalter aus, die Vorschau liesse sich nicht mehr beenden (#433)
+    const desk = useDesk();
 
     useEffect(() => setWahl(aktiv ? lesen() : null), [aktiv]);
 
@@ -121,7 +126,7 @@ export function DevicePreview({ allowed, className }: DevicePreviewProps) {
                     onClick={() => waehlen({ ...wahl, quer: !wahl.quer })}
                 />
             )}
-            {wahl && createPortal(<Buehne wahl={wahl} leiste={leiste} frame={frame} />, document.body)}
+            {wahl && desk && createPortal(<Buehne wahl={wahl} leiste={leiste} frame={frame} />, document.body)}
         </div>
     );
 }
@@ -161,14 +166,15 @@ function Buehne({ wahl, leiste, frame }: { wahl: Wahl; leiste: RefObject<HTMLDiv
     useEffect(() => {
         const wurzel = document.documentElement;
         const vorher = wurzel.style.overflow;
-        const dahinter = [...document.querySelectorAll<HTMLElement>('main, footer')].filter((e) => !e.inert);
+        // Steht die Kopfzeile selbst im Rahmen, bleibt dieser bedienbar; Seitenleiste und Kopfleiste sind einzeln gesperrt
+        const dahinter = [...document.querySelectorAll<HTMLElement>(VERDECKT)].filter((e) => !e.inert && !e.contains(leiste.current));
         wurzel.style.overflow = 'hidden';
         dahinter.forEach((e) => (e.inert = true));
         return () => {
             wurzel.style.overflow = vorher;
             dahinter.forEach((e) => (e.inert = false));
         };
-    }, []);
+    }, [leiste]);
 
     // Wechselt das Modul über Kopfzeile oder Suche die Seite, folgt die Vorschau
     const folgen = useCallback(() => {
