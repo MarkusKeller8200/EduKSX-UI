@@ -182,7 +182,7 @@ export function MusterOeffentlichSeite() {
 <AlphabetBar available={buchstaben} current={buchstabe} onSelect={setBuchstabe} />
 <ItemList label="Begriffe">…</ItemList>
 `}
-            pruefen={['Suche ohne Anmeldung und ohne Umweg', 'Alle drei Stile: Klassisch, Campus, Bühne', 'Handy: Suchfeld ohne Scrollen sichtbar oder nach einem Wisch']}
+            pruefen={['Suche ohne Anmeldung und ohne Umweg', 'Alle vier Stile: Klassisch, Campus, Bühne, Clay', 'Handy: Suchfeld ohne Scrollen sichtbar oder nach einem Wisch']}
         />
     );
 }

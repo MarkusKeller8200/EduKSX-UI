@@ -5,6 +5,15 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 27.12.2026 – Stil Clay (#430)
+
+- Auftrag vom 27.12.2026: Clay in der Variante «ruhiger» als vierter Stil, dazu Modul-Symbole aus «Bühne flach» mit Knet-Effekt.
+  Status: Im Test.
+- Gegenüber den Ansichtsbildern: Seite hell etwas heller (Kontrastprüfung), dunkel dunklere Seite mit den Kartenfarben des
+  Farbschemas, weil ein Stil keine Farb-Tokens setzt. Status: Im Test.
+- Glas ist nicht verworfen, bleibt vorgemerkt. Status: Offen.
+- Übernahme in die Module mit dem nächsten Release, zusammen mit #427 (Text von `colorSchemeInitScript()`). Status: Offen.
+
 ## Nachtrag 27.12.2026 – Modul-Symbole: ein Satz je Stil (#427)
 
 - Auftrag vom 27.12.2026: Unter «Erscheinungsbild» vier Kacheln (Wie Stil, Klar, Campus 2D, Bühne). Neue Symbole für den
@@ -196,7 +205,7 @@ nachführen.
   Klar, Campus 2D, Campus 3D; Startbild `PublicHero`. Werte in `tokens/stile.json`. Status: Erledigt.
 - Nicht geprüft: Screenreader, Einbau in einem Modul (Schrift, CSP `img-src data:`, eigene Seitenfläche). Status: Offen.
 - Architektur DS20: Technik, Modul-Symbole und Vorgabe dort noch als «OFFEN» geführt, nachführen (Issue EduKSX-Architektur#450). Status: Offen.
-- Clay und Glas: später, je mit eigener Freigabe. Status: Offen.
+- Clay: umgesetzt, siehe Nachtrag 27.12.2026. Status: Im Test. Glas: vorgemerkt, eigene Freigabe. Status: Offen.
 - #260 (PR #261, Registry im Designlabor): Testliste im Browser durchgegangen, 20 Kombinationen hell und dunkel, Handy
   und Desktop, ohne Befund. Gemergt am 25.12.2026. Status: Erledigt.
 

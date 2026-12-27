@@ -1,5 +1,5 @@
 {
-  "$description": "Wählbare Stile (DS20, #287): Formensprache neben dem Theme, data-stil am Wurzelelement oder an einem Bereich. Nur Abweichungen von tokens.json (Klassisch). Ein Stil setzt keine Farb-Tokens: Theme, Farbschema und Kontrast bleiben unabhängig. page = Seitenfläche hinter dem Inhalt (Verlauf aus page.stops), hero = Fläche des Startbilds; jeder Wert muss mit jedem Theme die Kontrastprüfung bestehen (tests/stile.test.tsx). Im Kontrastmodus und im Druck entfallen Verläufe und Schatten.",
+  "$description": "Wählbare Stile (DS20, #287): Formensprache neben dem Theme, data-stil am Wurzelelement oder an einem Bereich. Nur Abweichungen von tokens.json (Klassisch). Ein Stil setzt keine Farb-Tokens: Theme, Farbschema und Kontrast bleiben unabhängig. page = Seitenfläche hinter dem Inhalt (Verlauf aus page.stops), hero = Fläche des Startbilds; jeder Wert muss mit jedem Theme die Kontrastprüfung bestehen (tests/stile.test.tsx). raised = plastische Karten: Rand durch Schatten ersetzt, Kopf-, Fuss- und Seitenleiste in der Seitenfläche. Schatten mit inset liegen innen. Im Kontrastmodus und im Druck entfallen Verläufe und Schatten.",
   "stile": {
     "klassisch": {
       "name": "Klassisch",
@@ -218,6 +218,208 @@
         ],
         "dark": [
           "#0b0f15"
+        ]
+      }
+    },
+    "clay": {
+      "name": "Clay",
+      "description": "weich und plastisch",
+      "radius": {
+        "sm": "0.5rem",
+        "md": "0.625rem",
+        "lg": "1rem",
+        "xl": "1rem",
+        "button": "0.625rem"
+      },
+      "shadow": {
+        "card": {
+          "light": [
+            {
+              "color": "#545c9629",
+              "offsetX": "0",
+              "offsetY": "8px",
+              "blur": "22px",
+              "spread": "0"
+            },
+            {
+              "color": "#545c9614",
+              "offsetX": "-3px",
+              "offsetY": "-4px",
+              "blur": "8px",
+              "spread": "0",
+              "inset": true
+            },
+            {
+              "color": "#ffffffe6",
+              "offsetX": "3px",
+              "offsetY": "3px",
+              "blur": "6px",
+              "spread": "0",
+              "inset": true
+            }
+          ],
+          "dark": [
+            {
+              "color": "#00000080",
+              "offsetX": "0",
+              "offsetY": "10px",
+              "blur": "24px",
+              "spread": "0"
+            },
+            {
+              "color": "#00000038",
+              "offsetX": "-3px",
+              "offsetY": "-4px",
+              "blur": "8px",
+              "spread": "0",
+              "inset": true
+            },
+            {
+              "color": "#ffffff1f",
+              "offsetX": "2px",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "0",
+              "inset": true
+            }
+          ]
+        },
+        "flat": {
+          "light": [
+            {
+              "color": "#545c9629",
+              "offsetX": "0",
+              "offsetY": "8px",
+              "blur": "22px",
+              "spread": "0"
+            },
+            {
+              "color": "#545c9614",
+              "offsetX": "-3px",
+              "offsetY": "-4px",
+              "blur": "8px",
+              "spread": "0",
+              "inset": true
+            },
+            {
+              "color": "#ffffffe6",
+              "offsetX": "3px",
+              "offsetY": "3px",
+              "blur": "6px",
+              "spread": "0",
+              "inset": true
+            }
+          ],
+          "dark": [
+            {
+              "color": "#00000080",
+              "offsetX": "0",
+              "offsetY": "10px",
+              "blur": "24px",
+              "spread": "0"
+            },
+            {
+              "color": "#00000038",
+              "offsetX": "-3px",
+              "offsetY": "-4px",
+              "blur": "8px",
+              "spread": "0",
+              "inset": true
+            },
+            {
+              "color": "#ffffff1f",
+              "offsetX": "2px",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "0",
+              "inset": true
+            }
+          ]
+        },
+        "md": {
+          "light": [
+            {
+              "color": "#545c961a",
+              "offsetX": "0",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "-1px"
+            },
+            {
+              "color": "#545c963d",
+              "offsetX": "0",
+              "offsetY": "12px",
+              "blur": "28px",
+              "spread": "-6px"
+            }
+          ],
+          "dark": [
+            {
+              "color": "#00000066",
+              "offsetX": "0",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "-1px"
+            },
+            {
+              "color": "#00000099",
+              "offsetX": "0",
+              "offsetY": "12px",
+              "blur": "28px",
+              "spread": "-6px"
+            }
+          ]
+        },
+        "lg": {
+          "light": [
+            {
+              "color": "#545c961f",
+              "offsetX": "0",
+              "offsetY": "4px",
+              "blur": "8px",
+              "spread": "-2px"
+            },
+            {
+              "color": "#545c9652",
+              "offsetX": "0",
+              "offsetY": "24px",
+              "blur": "48px",
+              "spread": "-12px"
+            }
+          ],
+          "dark": [
+            {
+              "color": "#00000080",
+              "offsetX": "0",
+              "offsetY": "4px",
+              "blur": "8px",
+              "spread": "-2px"
+            },
+            {
+              "color": "#000000b3",
+              "offsetX": "0",
+              "offsetY": "24px",
+              "blur": "48px",
+              "spread": "-12px"
+            }
+          ]
+        }
+      },
+      "raised": true,
+      "page": {
+        "light": [
+          "#f3f6ff"
+        ],
+        "dark": [
+          "#10141d"
+        ]
+      },
+      "hero": {
+        "light": [
+          "#eef0fa"
+        ],
+        "dark": [
+          "#0d1119"
         ]
       }
     }

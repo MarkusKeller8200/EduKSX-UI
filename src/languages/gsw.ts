@@ -1127,6 +1127,7 @@ export const gsw: UiCatalog = {
         'Werte als Text': 'Wert als Text',
         'Widerrufen': 'Widerrüefe',
         'widerrufen': 'widerrüeft',
+        'wie aus Knete': 'wie us Chnätti',
         'Wie Stil': 'Wie Stil',
         'Wie System': 'Wie s System',
         'wie Zeile {n}': 'wie Ziile {n}',

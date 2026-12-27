@@ -4,12 +4,12 @@ import { useSyncExternalStore } from 'react';
  * Stil (DS20, #287): Formensprache neben dem Theme – Formen, Schatten, Titelschrift, Seitenfläche und Bildsprache.
  * Werte in `tokens/stile.json`, Attribut `data-stil` am Wurzelelement oder an einem Bereich.
  */
-export type Stil = 'klassisch' | 'campus' | 'buehne';
-export const STILE: Stil[] = ['klassisch', 'campus', 'buehne'];
+export type Stil = 'klassisch' | 'campus' | 'buehne' | 'clay';
+export const STILE: Stil[] = ['klassisch', 'campus', 'buehne', 'clay'];
 
-/** Wählbare Modul-Symbole: `stil` = wie der Stil, sonst genau ein Set je Stil (Klar, Campus 2D, Bühne flach). */
-export type ModuleSymbols = 'stil' | 'klar' | 'campus-2d' | 'buehne-flach';
-export const MODULE_SYMBOLS: ModuleSymbols[] = ['stil', 'klar', 'campus-2d', 'buehne-flach'];
+/** Wählbare Modul-Symbole: `stil` = wie der Stil, sonst genau ein Set je Stil (Klar, Campus 2D, Bühne flach, Clay). */
+export type ModuleSymbols = 'stil' | 'klar' | 'campus-2d' | 'buehne-flach' | 'clay';
+export const MODULE_SYMBOLS: ModuleSymbols[] = ['stil', 'klar', 'campus-2d', 'buehne-flach', 'clay'];
 
 /**
  * Aufgelöstes Set, ohne «wie Stil». `campus-3d` und `buehne-podest` sind nicht wählbar, sondern fest für Internet- und
@@ -23,14 +23,16 @@ export function parseModuleSymbols(wert: string | null | undefined): ModuleSymbo
     return (MODULE_SYMBOLS as (string | null | undefined)[]).includes(wert) ? (wert as ModuleSymbols) : undefined;
 }
 
+const SET_JE_STIL: Record<Stil, ModuleSymbolSet> = { klassisch: 'klar', campus: 'campus-2d', buehne: 'buehne-flach', clay: 'clay' };
+
 /**
- * «Wie Stil» auflösen: Campus zeigt Campus 2D, Bühne die flachen Bühne-Symbole, Klassisch Klar. Im Kontrastmodus zeigt «Wie Stil» immer Klar (Kontrast vor
+ * «Wie Stil» auflösen: Campus zeigt Campus 2D, Bühne die flachen Bühne-Symbole, Clay die Clay-Symbole, Klassisch Klar. Im Kontrastmodus zeigt «Wie Stil» immer Klar (Kontrast vor
  * Stil); eine ausdrückliche Wahl der Person bleibt.
  */
 export function resolveModuleSymbols(symbols: ModuleSymbols, stil: Stil, contrast = false): ModuleSymbolSet {
     if (symbols !== 'stil') return symbols;
     if (contrast) return 'klar';
-    return stil === 'campus' ? 'campus-2d' : stil === 'buehne' ? 'buehne-flach' : 'klar';
+    return SET_JE_STIL[stil];
 }
 
 const ATTRIBUTE = ['data-stil', 'data-symbole', 'data-kontrast'];

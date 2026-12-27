@@ -1219,7 +1219,7 @@ Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Experimenteller Einstieg `@eduksx/ui/
   oder wenn es nicht geladen werden kann, steht das klare Symbol in derselben Grösse da. Ohne `title` dekorativ.
   `AppHeader`, `SideNavHeader` (`module`) und der Modulwechsel nutzen es von selbst (#361).
 - `PublicHero` (`eyebrow`, `title`, `highlight`, `description`, `actions`, `modules`, `level`, `stil`): Kopfbereich einer
-  öffentlichen Seite. Das Bild ist in Campus und Bühne reiner Schmuck; Inhalte stehen immer auch als Text auf der Seite.
+  öffentlichen Seite. Das Bild ist in Campus, Bühne und Clay reiner Schmuck; Inhalte stehen immer auch als Text auf der Seite.
 
 ### 2.78 Wartungsseite (#324) – `@eduksx/ui/wartungsseite.html`
 

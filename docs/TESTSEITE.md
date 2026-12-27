@@ -48,7 +48,7 @@ Signatur. Seit #365 steht die **Vorschau** in derselben Zeile direkt neben dem M
 | Kopfzeile | Ansicht (Desktop) | `ViewWidthToggle` Darstellungsoptimiert, Breit, Voll, dazu `FullscreenButton` | Idee #19, DS15 |
 | Kopfzeile | Farbschema | `ColorSchemeToggle` Hell, Dunkel, Wie System | Idee #17, DS16 |
 | Kopfzeile | Kontrast | `ContrastToggle`, `data-kontrast="an"`, gespeichert unter `eduksx:kontrast` | DS19 |
-| Kopfzeile | Erscheinungsbild | `AppearanceButton`: Stil (Klassisch, Campus, Bühne), Modul-Symbole, Theme (EduKSX - Orange, Blau, Violett, Neutral), Dichte, Animationen, Transparenz | DS11, DS20 |
+| Kopfzeile | Erscheinungsbild | `AppearanceButton`: Stil (Klassisch, Campus, Bühne, Clay), Modul-Symbole, Theme (EduKSX - Orange, Blau, Violett, Neutral), Dichte, Animationen, Transparenz | DS11, DS20 |
 | Neben dem Modulnamen | Gerätevorschau | `DevicePreview`: Desktop, Handy, Tablet, dazu «Querformat» | Idee #19, #365 |
 | Neben dem Modulnamen | Vergleich | Beispiele hell und dunkel nebeneinander (`Columns2`); die Seite bleibt dabei hell | #15 |
 

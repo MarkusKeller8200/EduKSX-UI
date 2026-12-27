@@ -21,7 +21,7 @@ export type AppHeaderProps = {
     homeUrl?: string;
     /**
      * Symbol vor dem Schriftzug, auch im Menü auf dem Handy. Vorgabe (#361): das Modul-Icon zu `currentModule` bzw. `product`
-     * in der gewählten Fassung (Klar, Campus 2D, Bühne), ohne eigenes Icon «EduKSX». Nur setzen, wenn das Set kein
+     * in der gewählten Fassung (Klar, Campus 2D, Bühne, Clay), ohne eigenes Icon «EduKSX». Nur setzen, wenn das Set kein
      * passendes Icon hat; ein übergebenes `EduksxIcon` folgt der Wahl der Person nicht.
      */
     icon?: ReactNode;
