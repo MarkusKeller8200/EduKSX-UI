@@ -9,6 +9,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.18.0] – 2026-12-27
+
+**In Kürze:** Im Wochenkalender lassen sich Termine jetzt planen und ziehen, im Monat laufen lange Termine als Balken. Beim
+Bearbeiten gibt es neue Hilfen: Speichern erst bei Änderungen, eine Rückfrage vor dem Verwerfen und Hilfe neben dem Formular.
+Listen lassen sich Eintrag für Eintrag abarbeiten. Neu ist der Stil «Clay» mit eigenen Symbolen. In einigen Modulen ist beim
+Umstieg etwas anzupassen, das steht bei «Übernahme nötig».
+
 ### Hinzugefügt
 
 - **Modul-Symbole für den Stil Bühne (#427, KONZEPT-MARKE §6):** 30 Motive aus vollen Flächen, hell und dunkel. «Wie Stil»

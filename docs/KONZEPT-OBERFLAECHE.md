@@ -44,7 +44,7 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
   «Auf Vorgabe zurücksetzen». Alles wirkt sofort. Öffnet über einen Knopf in der Kopfzeile und über die Suche (§3.1).
 - **Stil** (Formensprache neben dem Theme, Entscheid 25.12.2026, ändert DS20): Start mit **Klassisch** (heute),
   **Campus** (Vorgabe Modul-Symbole Campus 2D) und **Bühne**; dazu **Clay** (freigegeben 27.12.2026, Variante «ruhiger»); Glas bleibt vorgemerkt; Papier ist nicht vorgesehen.
-  Status: Im Test (Umsetzung freigegeben 25.12.2026, «Alles auf einmal»), Regeln in §2.1a. Bausteine verwenden nur Tokens
+  Status: Erledigt (Umsetzung freigegeben 25.12.2026, «Alles auf einmal»), Regeln in §2.1a. Bausteine verwenden nur Tokens
   (Flächen, Schatten, Rundung, Abstände). Ein Stil darf nie den Farbschema-Schalter sperren («immer dunkel»), die Schrift
   nur bei Titeln ändern (M6) und muss die Kontrastprüfung bestehen.
 - **Kein Grün und kein Rot als Hauptfarbe:** verwechselbar mit Erfolg und Fehler.
@@ -63,13 +63,13 @@ Theme = Farbe. Stil = Formen, Flächen, Schatten, Titelschrift und Bildsprache. 
 | Seitenfläche | Der Stil färbt `body`. Module mit einer eigenen deckenden Fläche über der ganzen Seite entfernen sie, sonst ist der Verlauf nicht sichtbar | Erledigt (0.16.0) |
 | Schrift | Module liefern Space Grotesk selbst aus (M6). Fehlt sie, erscheint Inter | Erledigt (0.16.0) |
 | Modul-Symbole | `ModuleSymbol` folgt der Wahl der Person. «Wie Stil» heisst im Stil Campus Campus 2D, im Stil Bühne die flachen Bühne-Symbole, im Stil Clay die Clay-Symbole, sonst Klar. Der Modulwechsel zeigt für Module aus dem Icon-Set das Symbol im gewählten Set, hell und dunkel (#299); für andere das Bild aus S7. Die Sets werden erst geladen, wenn sie gebraucht werden; als `data:`-Bild, die CSP des Moduls muss `img-src data:` erlauben | Erledigt (0.16.0) |
-| Ein Set je Stil | Wählbar sind genau fünf Kacheln: Wie Stil, Klar, Campus 2D, Bühne, Clay (#427, Entscheide 27.12.2026). Ein gespeichertes «Campus 3D» wird zu Campus 2D | Im Test |
-| Plastische Symbole | Campus 3D und Bühne Podest sind nicht wählbar. Sie dürfen auf Internet- und Produktseiten fest gesetzt werden (`<ModuleSymbol set="campus-3d" />`, `set="buehne-podest"`), Podest ab etwa 64 px | Im Test |
+| Ein Set je Stil | Wählbar sind genau fünf Kacheln: Wie Stil, Klar, Campus 2D, Bühne, Clay (#427, Entscheide 27.12.2026). Ein gespeichertes «Campus 3D» wird zu Campus 2D | Erledigt |
+| Plastische Symbole | Campus 3D und Bühne Podest sind nicht wählbar. Sie dürfen auf Internet- und Produktseiten fest gesetzt werden (`<ModuleSymbol set="campus-3d" />`, `set="buehne-podest"`), Podest ab etwa 64 px | Erledigt |
 | Startbild | `PublicHero`: Text und Knöpfe in jedem Stil gleich; Bild Klassisch = Liste der Module, Campus = vier Kacheln mit Symbolen, Bühne = Bausteine in den Markenfarben, Clay = vier plastische Kacheln mit Symbolen | Erledigt (0.16.0) |
 | Vorgabe | `defaults.stil` (Modul oder Organisation), `styles` = freigegebene Stile; die Person darf wechseln. Mit nur einem Stil entfällt die Auswahl | Erledigt (0.16.0) |
 | Kontrast vor Stil | Im Kontrastmodus keine Verläufe und Schatten; «Wie Stil» zeigt Klar, eine ausdrückliche Wahl der Symbole bleibt | Erledigt (0.16.0) |
 | Prüfung | Jede Fläche mit jedem Theme hell und dunkel in der Kontrastprüfung (`tests/stile.test.tsx`), Testseite `EDX-UI:stil` im Bildvergleich hell, dunkel, Kontrast und Handy | Erledigt (0.16.0) |
-| Clay | Variante «ruhiger»: Karten, Kacheln, Kennzahlen und Tabellen (`DataTable`) plastisch (Schatten aussen und innen, kein Rand), Felder, Knöpfe und Kennzeichen ohne Effekt; Ecken 16 px; Kopf-, Fuss- und Seitenleiste in der Seitenfläche; Schrift bleibt Inter. Auch dunkel keine eigenen Kartenfarben: Die Seite ist dunkler, damit sich die Karten abheben. Im Kontrastmodus und im Druck mit Rand | Im Test |
+| Clay | Variante «ruhiger»: Karten, Kacheln, Kennzahlen und Tabellen (`DataTable`) plastisch (Schatten aussen und innen, kein Rand), Felder, Knöpfe und Kennzeichen ohne Effekt; Ecken 16 px; Kopf-, Fuss- und Seitenleiste in der Seitenfläche; Schrift bleibt Inter. Auch dunkel keine eigenen Kartenfarben: Die Seite ist dunkler, damit sich die Karten abheben. Im Kontrastmodus und im Druck mit Rand | Erledigt |
 | Glas | nicht verworfen, bleibt vorgemerkt («vielleicht», Entscheid 27.12.2026); eigene Freigabe nötig. Bekannt: Graue Schrift und Links direkt auf dem hellen Verlauf bestehen die Kontrastprüfung teils nicht | Offen |
 
 ### 2.2 Dichte (DS21)

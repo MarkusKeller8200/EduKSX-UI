@@ -1,24 +1,27 @@
 # EduKSX-UI – Projektstand
 
-> Stand 27.12.2026 (nach 0.17.0): Zweite Runde aus Registry (#448–#458): Wochen- und Monatskalender zum Planen, einheitlicher Bearbeitungsstand
+> Stand 28.12.2026 (0.18.0): Version 0.18.0 «Kalender, Bearbeiten und Stil Clay», alle Issues abgehakt und geschlossen. Status: In
+> Arbeit bis zum Merge des Release-PR. Prüfungen mit echten Geräten (#368, #398, #399) sind in 0.19.0. Status: Offen.
+
+> Stand 27.12.2026 (0.18.0): Zweite Runde aus Registry (#448–#458): Wochen- und Monatskalender zum Planen, einheitlicher Bearbeitungsstand
 > (GUIDELINE §2.1), Auswahl mit Tasten, Kennzahl als Filter, Liste abarbeiten (KONZEPT-BAUSTEINE §2.90), Hilfe im Seitenpanel.
-> Status: Im Test, sobald der PR gemergt ist.
+> Status: Erledigt.
 
-> Stand 27.12.2026 (nach 0.17.0): Drei Fehler (#429, #436, #438) und neun Wünsche aus Registry (#437, #439–#446) umgesetzt: Grund bei
+> Stand 27.12.2026 (0.18.0): Drei Fehler (#429, #436, #438) und neun Wünsche aus Registry (#437, #439–#446) umgesetzt: Grund bei
 > gesperrten Menüeinträgen, Anzahl in der Seitenleiste, `SaveButton`, `EditSheet`, `TextButton`, `ButtonRow`, `PictureHeader`,
-> vier Regeln in der Guideline (§3.1). Status: Im Test, sobald der PR gemergt ist.
+> vier Regeln in der Guideline (§3.1). Status: Erledigt.
 
-> Stand 27.12.2026 (nach 0.17.0): Gerätevorschau sperrt auch die verdeckte Seitenleiste und blendet sich im schmalen Fenster
+> Stand 27.12.2026 (0.18.0): Gerätevorschau sperrt auch die verdeckte Seitenleiste und blendet sich im schmalen Fenster
 > aus (#432, #433). Status: Erledigt.
 
-> Stand 27.12.2026 (nach 0.17.0): Vierter Stil «Clay» mit eigenen Modul-Symbolen (#430). Glas bleibt vorgemerkt. Status: Im Test.
+> Stand 27.12.2026 (0.18.0): Vierter Stil «Clay» mit eigenen Modul-Symbolen (#430). Glas bleibt vorgemerkt. Status: Erledigt.
 
-> Stand 27.12.2026 (nach 0.17.0): Modul-Symbole mit einem Satz je Stil (Wie Stil, Klar, Campus 2D, Bühne), neue Symbole
+> Stand 27.12.2026 (0.18.0): Modul-Symbole mit einem Satz je Stil (Wie Stil, Klar, Campus 2D, Bühne), neue Symbole
 > für Bühne; Campus 3D und Bühne Podest nur für Internet- und Produktseiten (#427). Referenzbilder der Seite «Stil» neu.
-> Status: Im Test.
+> Status: Erledigt.
 
 > Stand 26.12.2026 (0.17.0): Version 0.17.0 «Tabelle, Anmeldung und Sprachen» veröffentlicht, auch auf npm. Status: Erledigt.
-> Prüfungen mit echten Geräten (#368, #398, #399) sind in 0.18.0. Status: Offen.
+> Prüfungen mit echten Geräten (#368, #398, #399) sind in 0.19.0. Status: Offen.
 >
 > Stand 26.12.2026 (0.17.0): Überarbeitung nur bei «Übernahme nötig», ein Punkt je Modul und Änderung, je Modul
 > gesammelt abhakbar (#420, KONZEPT-BAUSTEINE §6.4). Status: Erledigt.

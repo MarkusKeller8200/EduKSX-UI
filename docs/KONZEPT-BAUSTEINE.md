@@ -49,7 +49,7 @@ Jedes Element trägt `data-slot` (z. B. `data-slot="button"`), damit Musterseite
   `ColorSchemeToggle`, `FullscreenButton`, `ContrastToggle`, Knöpfe `default`).
 - **Links, die wie Knöpfe aussehen:** `<a className={buttonClasses({ variant: 'outline' })}>`.
 
-**Je nach Breite ausblenden (#439, Status: Im Test):** `className="hidden sm:inline-flex"` wirkt direkt am Baustein, eine Hülle
+**Je nach Breite ausblenden (#439, Status: Erledigt):** `className="hidden sm:inline-flex"` wirkt direkt am Baustein, eine Hülle
 ist nicht nötig. `cn` lässt dafür die Anzeigeart des Bausteins weg, sobald in einer späteren Angabe `hidden` steht; bei
 `IconButton` geht die Klasse an die Hülle des Tooltips, damit keine Lücke bleibt. Gilt für alle Bausteine, die `className` mit `cn` übernehmen.
 
@@ -58,7 +58,7 @@ ist nicht nötig. `cn` lässt dafür die Anzeigeart des Bausteins weg, sobald in
 Ergänzt Fehlendes direkt neben der Angabe («Zuweisen», «Ergänzen»). Unterstrichen ist nur der Text, nicht das Symbol;
 mindestens 32 px hoch, sichtbarer Fokus. Links, auch mit dem Link-Baustein eines Routers, erhalten dieselbe Gestalt mit
 `textButtonClasses()`. Eigener Baustein statt Änderung an `Button variant="link"`, damit bestehende Links im Text ihre
-Höhe behalten. Experimenteller Einstieg. Status: Im Test.
+Höhe behalten. Experimenteller Einstieg. Status: Erledigt.
 
 ### 2.2 Tooltip (4.1) – `Tooltip`
 
@@ -110,7 +110,7 @@ Höhe behalten. Experimenteller Einstieg. Status: Im Test.
   plus Balken links (nicht nur Farbe). **Leer:** `TableEmpty` mit «Keine Einträge.».
 - Schrift 14 px (T1), Zeilen ohne feste Höhe (Text darf umbrechen).
 
-**Ohne Treffer (#450, Status: Im Test):** `TableEmpty onReset` zeigt «Suche und Filter zurücksetzen». Nur übergeben, wenn Suche oder Filter der Grund
+**Ohne Treffer (#450, Status: Erledigt):** `TableEmpty onReset` zeigt «Suche und Filter zurücksetzen». Nur übergeben, wenn Suche oder Filter der Grund
 sind; danach setzt das Modul den Fokus ins Suchfeld.
 
 ### 2.4a Bearbeitbare Tabelle (3.1, #138) – `DataTable`
@@ -186,7 +186,7 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
   jede Zeile einmal.
 - **Umbruch** (`wrap` je Spalte, #359): Lange Texte brechen in der Zelle um, statt mit «…» zu enden.
 - **Aus dem INTRANET noch offen** (nach Bedarf): Sortieren-Dialog mit drei Stufen (Umschalt+Klick kann dasselbe).
-- **Ohne Treffer** (#450, Status: Im Test): «Suche und Filter zurücksetzen» unter dem Text, sobald Suche, Filter oder Bedingungen gesetzt sind; ohne sie
+- **Ohne Treffer** (#450, Status: Erledigt): «Suche und Filter zurücksetzen» unter dem Text, sobald Suche, Filter oder Bedingungen gesetzt sind; ohne sie
   steht «Keine Einträge.» ohne Knopf. Schränkt die Seite selbst ein, übergibt sie `filtered` und `onResetFilters`. Der Fokus
   geht ins Suchfeld, ohne Suchfeld auf die Tabelle.
 
@@ -325,10 +325,10 @@ Die **Rückfrage** (2.6) erfüllt die Regeln des INTRANET bereits: schliesst nic
   (Disclosure, keine `role="menu"`, weil es Links sind); Esc und Klick daneben schliessen. Wann erlaubt: 2.17b.
 - Die Kopfzeile (`AppHeader`, `ModuleSwitcher`) bleibt unverändert; das Hauptmenü eines Moduls ist die Seitenleiste.
 
-**Grund bei gesperrten Einträgen (#437, Status: Im Test):** `disabledReason` steht unter der Bezeichnung und wird mit ihr
+**Grund bei gesperrten Einträgen (#437, Status: Erledigt):** `disabledReason` steht unter der Bezeichnung und wird mit ihr
 vorgelesen. Solche Einträge sind mit Pfeiltasten, Pos1/Ende und Anfangsbuchstabe erreichbar, lösen aber nichts aus. Gesperrte
 Einträge ohne Grund werden weiter übersprungen. Gilt für `DropdownMenu`, `MoreMenu` und `ContextMenu`.
-**Knopf nur mit Symbol (#438, Status: Im Test):** Enthält `trigger` keinen Text, wird `label` der Name des Knopfs; `chevron={false}`
+**Knopf nur mit Symbol (#438, Status: Erledigt):** Enthält `trigger` keinen Text, wird `label` der Name des Knopfs; `chevron={false}`
 lässt den Pfeil weg.
 
 ### 2.17a Seitenleiste im Detail (aus dem INTRANET, BESCHLOSSEN 08.12.2026, DS31, #174)
@@ -405,7 +405,7 @@ von rechts nach links schliesst (mindestens 60 px waagrecht, schneller als 0,7 s
 Bereichen, die selbst waagrecht scrollen (Tabellen), und nicht in Eingabefeldern; ein Bereich kann sich mit
 `data-no-swipe` ausnehmen. Wischen ist nie der einzige Weg (Menü-Knopf, erster Eintrag der Breadcrumbs).
 
-**Anzahl offener Einträge (#446, Kachel vom 27.12.2026, Status: Im Test):** `count` an `NavLink` und `NavGroup` steht rechts im Eintrag, ab
+**Anzahl offener Einträge (#446, Kachel vom 27.12.2026, Status: Erledigt):** `count` an `NavLink` und `NavGroup` steht rechts im Eintrag, ab
 100 «99+», bei 0 nichts; Bildschirmleser lesen «3 offen» (`countLabel`, Vorgabe «offen»). Zugeklappt zeigt das Hauptmenü die
 Summe seiner Seiten, in der eingeklappten Leiste klein am Symbol. Pfad, Suche und Sitemap verwenden nur `label`.
 
@@ -441,14 +441,14 @@ Schriftzug, z. B. «Administration», setzt `area` (#313), auf dem Handy ausgebl
 Weg hinaus «Änderungen verwerfen?»: Esc, Klick daneben, «Schliessen», «Abbrechen». Während `saving` bleibt das Panel offen.
 Schliesst der Browser es von sich aus (Zurück-Geste), öffnet `Sheet` es wieder, solange `open` gilt.
 Nach dem Verwerfen setzt das Modul die Eingaben in `onDiscard` zurück. Danach steht der Fokus wieder auf dem auslösenden
-Knopf. Experimenteller Einstieg. Status: Im Test.
+Knopf. Experimenteller Einstieg. Status: Erledigt.
 
 ### 2.18b Hilfe im Seitenpanel (#458) – `HelpSheet`
 
 Hilfesymbol neben einem Feld oder Titel, das ein Kapitel der Anleitung im `Sheet` zeigt. Die Seite dahinter bleibt stehen, Eingaben
 bleiben erhalten, der Fokus kehrt zum Hilfesymbol zurück. `label` sagt, was erscheint («Beurteilungskriterien anzeigen»). Mit `href` steht
 im Fuss ein Link zur ganzen Anleitung mit dem Hinweis «(neuer Tab)». Neben das Label setzen, nicht hinein. Den Inhalt liefert
-das Modul. Experimenteller Einstieg. Status: Im Test.
+das Modul. Experimenteller Einstieg. Status: Erledigt.
 
 ### 2.19 Reiter (#136) – `Tabs`, `useTabParam`
 
@@ -457,12 +457,12 @@ sofort, **Pos1/Ende** an Anfang und Ende, gesperrte Reiter werden übersprungen;
 erreichbar. Reiter mit oder ohne Symbol (16 px, immer mit Text). Ein **gesperrter Reiter** bleibt sichtbar
 (`aria-disabled`), der Grund steht in der Nähe. Reiter nicht für Schritte eines Ablaufs (dafür 2.21).
 
-**Reiter einer Seite (#442, Status: Im Test):** `hint` zeigt einen Punkt am Reiter, der Text («Angaben fehlen») wird vorgelesen; im Reiter
+**Reiter einer Seite (#442, Status: Erledigt):** `hint` zeigt einen Punkt am Reiter, der Text («Angaben fehlen») wird vorgelesen; im Reiter
 selbst steht er zusätzlich sichtbar. `size="lg"` für die Reiter einer ganzen Seite. `useTabParam(tabs)` (experimentell) hält die Wahl
 in der Adresse (`?tab=…`), ohne einen Router vorauszusetzen; unbekannte Werte ergeben den ersten Reiter.
 Ein Link des Routers auf einen anderen Reiter wirkt sofort, wo der Browser ihn meldet (Navigation API), sonst ab dem nächsten Rendern der Seite.
 
-**Nach dem Speichern (#449, Status: Im Test):** Leitet der Server auf dieselbe Seite ohne Reiter um, bleibt der gewählte offen und `useTabParam` trägt ihn wieder
+**Nach dem Speichern (#449, Status: Erledigt):** Leitet der Server auf dieselbe Seite ohne Reiter um, bleibt der gewählte offen und `useTabParam` trägt ihn wieder
 in die Adresse ein. «Dieselbe Seite» heisst gleicher Pfad, die übrigen Angaben in der Adresse zählen nicht. Auf einer anderen Seite
 wird nichts eingetragen; wer später zurückkommt, beginnt beim ersten Reiter. Das gilt für jeden Router, Module passen nichts an.
 Zurück und Vor im Browser gelten nicht als Umleitung. Ein Link, der den ersten Reiter öffnen soll, nennt ihn in der Adresse.
@@ -495,7 +495,7 @@ untereinander**. «Zurück»/«Weiter» stehen darunter (Hauptaktion rechts, im 
 ### 2.22a Auswahl als Knöpfe (#455) – `ChoiceButtons`, `ChoiceButtonsHint`
 
 Eine von wenigen Möglichkeiten je Zeile, z. B. A, B oder C. Optionsfelder (`radiogroup`) mit einem Tabstopp je Gruppe. Experimenteller Einstieg.
-Status: Im Test.
+Status: Erledigt.
 
 - **Tasten** (Kachel vom 27.12.2026): links und rechts ändern die Wahl, auf und ab wechseln die Zeile (Gruppen mit gleichem `set`), das erste
   Zeichen wählt direkt, Entf leert (`clearable`). Mit `advance` springt der Fokus nach dem Buchstaben zur nächsten Zeile. Weil auf und ab
@@ -530,7 +530,7 @@ Knöpfe untereinander, z. B. Vergrössern und Verkleinern am Rand einer Zeichenf
 ### 2.25a Knopfreihe (#445, GUIDELINE §3.1) – `ButtonRow`
 
 Knöpfe nebeneinander, gleich breit und gleich hoch; auf dem Handy untereinander, die Hauptaktion (zuletzt im Code) oben. In
-Tabellen `stack={false}` und `minWidth`, damit die Knöpfe über die Zeilen fluchten. Experimenteller Einstieg. Status: Im Test.
+Tabellen `stack={false}` und `minWidth`, damit die Knöpfe über die Zeilen fluchten. Experimenteller Einstieg. Status: Erledigt.
 
 ### 2.26 Eingabegruppe (#137) – `InputGroup`, `SearchField`, `CopyField`
 
@@ -654,7 +654,7 @@ Status braucht Text; `href` macht die ganze Fläche zum Link auf die Liste dahin
 **Grosses Symbol** (`symbol`, #414, Status: Erledigt): rechts über beide Zeilen, z. B. `ModuleSymbol` mit 40 bis 64 px, reiner Schmuck.
 `icon` bleibt das kleine Zeichen neben der Bezeichnung. Der Wert steht in `text-3xl`, in jedem Stil in Inter (DS20).
 
-**Kennzahl als Filter (#456, Status: Im Test):** `Metric` mit `pressed` und `onPressedChange` ist ein Schalter für die Liste darunter: ein Klick filtert, ein
+**Kennzahl als Filter (#456, Status: Erledigt):** `Metric` mit `pressed` und `onPressedChange` ist ein Schalter für die Liste darunter: ein Klick filtert, ein
 zweiter hebt auf. Gewählt zeigt sie Rand und Häkchen. `MetricGroup` (experimentell) fasst mehrere als benannte Gruppe zusammen, alle gleich
 gross. Derselbe Filter steht in `FilterChips` (2.82) und lässt sich dort entfernen. Mit `href` bleibt sie ein Link.
 
@@ -663,7 +663,7 @@ gross. Derselbe Filter steht in `FilterChips` (2.82) und lässt sich dort entfer
 Rücksprung, Überzeile, Titel, Kennzeichen, eine Aktion, Werkzeuge oben rechts. Jede Zeile hält ihren Platz frei, auch leer: Der
 Kopf bleibt beim Seitenwechsel gleich hoch und der Titel an derselben Stelle; ein längerer Titel vergrössert ihn. Das Bild ist
 Schmuck (leerer Alternativtext), läuft hinter dem Text aus und steht unter 1024 px darüber. Text liegt nie auf dem deckenden Teil
-des Bilds. **Klassisch zeigt kein Bild** (Kachel vom 27.12.2026). Die Bilder liefert das Modul. Experimenteller Einstieg. Status: Im Test.
+des Bilds. **Klassisch zeigt kein Bild** (Kachel vom 27.12.2026). Die Bilder liefert das Modul. Experimenteller Einstieg. Status: Erledigt.
 
 ### 2.39 Badges, Status & Avatar (#138) – `Badge`, `ValueBadge`, `CountBadge`, `Avatar`, `AvatarGroup`
 
@@ -684,7 +684,7 @@ hat die Fläche eine von vier Farben, fest je Name; sie hilft beim Wiederfinden 
 Farbe und Symbol gibt die Bedeutung vor, den Text das Modul: `open` grau, `planned` gestrichelt, `active` blau, `done` grün, `due` orange, `overdue` rot.
 Fachliche Stände werden der passenden Bedeutung zugeordnet und erhalten mit `icon` ein eigenes Symbol, «Mit Rückfrage» ist `active` mit
 Fragezeichen (Kachel vom 27.12.2026). Jede Bedeutung hat ein anderes Symbol, damit sie auch in Graustufen erkennbar ist. Experimenteller Einstieg.
-Status: Im Test.
+Status: Erledigt.
 
 ### 2.40 Akkordeon (#138) – `Accordion`
 
@@ -701,7 +701,7 @@ Balken** (`MeterBar`, z. B. Lizenzen): «38 von 50» als Text, ab 90 % Warnfarbe
 darüber «(1 zu viel)» (#386).
 Ringe im Cockpit bleiben `ProgressRing`.
 
-**Erledigtes (#454, Status: Im Test):** `CountProgress` zeigt «180 von 240», wahlweise mit Prozent. Voll ist grün mit Häkchen (oder neutral mit `fullTone`), nie rot; 100 %
+**Erledigtes (#454, Status: Erledigt):** `CountProgress` zeigt «180 von 240», wahlweise mit Prozent. Voll ist grün mit Häkchen (oder neutral mit `fullTone`), nie rot; 100 %
 steht erst da, wenn alles erledigt ist. Bildschirmleser hören «180 von 240». `CountProgressList` richtet mehrere Zeilen in gleichen Spalten
 aus, auf dem Handy steht der Balken darunter. Für Kontingente (Lizenzen, Speicher) bleibt `MeterBar`. Experimenteller Einstieg.
 
@@ -834,12 +834,12 @@ Erscheinen und bei jedem neuen Versuch (`attempt`) den Fokus, `role="alert"`.
 Änderungen» mit Punkt und Text (`dirty`). `sticky` heftet die Leiste für lange Formulare unten an. `useUnsavedChanges(dirty)`
 lässt den Browser beim Schliessen oder Neuladen warnen; innerhalb des Moduls fragt das Modul mit `AlertDialog`.
 
-**«Speichern» erst bei Änderungen (#440, Kachel vom 27.12.2026, Status: Im Test):** Sobald ein Modul `dirty` übergibt, ist «Speichern» bei
+**«Speichern» erst bei Änderungen (#440, Kachel vom 27.12.2026, Status: Erledigt):** Sobald ein Modul `dirty` übergibt, ist «Speichern» bei
 `dirty={false}` inaktiv und «Keine Änderungen zum Speichern» steht daneben; ohne `dirty` bleibt der Knopf aktiv. `aria-disabled`
 statt `disabled`: Der Fokus bleibt nach dem Speichern, die Eingabetaste sendet nichts. `SaveButton` (experimentell) ist derselbe
 Knopf für Dialoge und Seitenpanels. `dirty` mit dem vergleichen, was gesendet wurde, nicht mit dem Stand beim Antworten.
 
-**Leisten unten (#448, Status: Im Test):** Jede Leiste, die unten klebt (`FormActions`, `SelectionBar`, `WorklistBar`, eigene im Modul), setzt über der Fusszeile auf:
+**Leisten unten (#448, Status: Erledigt):** Jede Leiste, die unten klebt (`FormActions`, `SelectionBar`, `WorklistBar`, eigene im Modul), setzt über der Fusszeile auf:
 `bottom: var(--app-footer-height, 0px)`. `AppFooter` misst ihre Höhe selbst und setzt den Wert nur, solange sie klebt; sonst liegt die Leiste ganz unten.
 `Dialog` und `Sheet` setzen den Wert auf 0. Ein eigener Scrollbereich im Modul, der nicht bis zur Fusszeile reicht, setzt `--app-footer-height: 0px` selbst.
 
@@ -871,7 +871,7 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
 - **Schmal** (unter `md`): «Woche» zeigt die `Agenda` (Liste nach Tagen); Monat scrollt waagrecht.
 - `Agenda`: Liste nach Tagen, leere Tage fallen weg, Feiertage und schulfreie Tage bleiben («Keine Termine.»).
 - Datumshilfen ohne Abhängigkeit in `src/lib/calendar.ts` (`addDays`, `isoWeek`, `monthWeeks`, `formatDayLong` …).
-- **Planen in Woche und Tag** (#451, Status: Im Test): `onSlotSelect` meldet Tag und Uhrzeit einer freien Stelle, eingerastet auf `slotMinutes` (Vorgabe 15).
+- **Planen in Woche und Tag** (#451, Status: Erledigt): `onSlotSelect` meldet Tag und Uhrzeit einer freien Stelle, eingerastet auf `slotMinutes` (Vorgabe 15).
   Termine mit `draggable` lassen sich ziehen (`onEventMove`), Einträge von ausserhalb mit `calendarDragProps` (experimentell, `onExternalDrop`);
   ein gestrichelter Rahmen zeigt die neue Zeit. Ob sie passt, prüft das Modul, auch bei belegten Zeiten.
 - **Ohne Ziehen** (Pflicht, WCAG 2.5.7): «+» je Tag, auf dem Handy «Termin hinzufügen», und ein Klick auf den Termin öffnen das Formular des Moduls. Ziehen
@@ -880,7 +880,7 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
 - **Belegte Zeiten** (`busy`): schraffiert, ohne Grund, für Bildschirmleser «Belegt, 08:00–11:45». Der Server liefert den Grund gar nicht erst mit
   (Datenminimierung).
 - **Stunden:** Liegt ein Termin ausserhalb von `hours`, erweitert sich das Raster.
-- **Kategorien** (`categories`, #452, Status: Im Test): Farbe, Symbol und Name, auch in der Legende. Die Reihenfolge bestimmt das Modul (Kachel vom 27.12.2026): Die erste ist
+- **Kategorien** (`categories`, #452, Status: Erledigt): Farbe, Symbol und Name, auch in der Legende. Die Reihenfolge bestimmt das Modul (Kachel vom 27.12.2026): Die erste ist
   die wichtigste und färbt in der Jahresansicht den Tag; der Text nennt alle.
 - **Balken im Monat** (#452): durchgehend über die Woche, Pfeile zeigen die Fortsetzung. Balken und Termine eines Tages teilen sich drei Plätze, der Rest
   steht als «+2 weitere».
@@ -1231,10 +1231,10 @@ heute bereitsteht. Stand 25.12.2026.
 | Eigene Rollen und Rechte der Person | VS15 | `RightsOverview` (§2.73, experimentell) | Erledigt |
 | Stand einer Freigabe mit zweiter Person | VS8 | `AccessRequests` (Etappe 2, freigegeben 25.12.2026, experimentell); `ApprovalFlow` zeigt weiterhin nur Stufen | Erledigt |
 | Überprüfung der Zuweisungen (bestätigen, nicht bestätigen, Frist) | VS9 | `AccessReview` (Etappe 2, freigegeben 25.12.2026, experimentell). Die Sichtung nach VM13 ist nicht enthalten | Erledigt |
-| Rollen und Zuordnung (welche Rolle woraus folgt) | VS2 | `RoleMapping` (Etappe 3, freigegeben 25.12.2026, experimentell); `ResponsibilityMatrix` bleibt ein Funktionendiagramm, keine Rollenverwaltung | Im Test |
+| Rollen und Zuordnung (welche Rolle woraus folgt) | VS2 | `RoleMapping` (Etappe 3, freigegeben 25.12.2026, experimentell); `ResponsibilityMatrix` bleibt ein Funktionendiagramm, keine Rollenverwaltung | Erledigt |
 | Zugehörigkeiten bestätigen, ablehnen, entziehen | VS7 | `Memberships` (Etappe 1, freigegeben 24.12.2026, experimentell) | Erledigt |
 | Übersicht der Organisation (Zugehörigkeit, Rollen, seit, bis, durch wen) | VS9, VS10 | `Memberships`, Teil «Personen der Schule», ohne Export | Erledigt |
-| Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | `Invitations` (Etappe 4, freigegeben 25.12.2026, experimentell) | Im Test |
+| Einladungen (aussprechen, widerrufen, Stand) | EL1–EL13 | `Invitations` (Etappe 4, freigegeben 25.12.2026, experimentell) | Erledigt |
 | Ganze Liste einladen | SL1–SL3, SL5 | `Invitations` mit `data.list` und `onCheckList` (#293, freigegeben 25.12.2026, experimentell); die Grenzen liefert Ident | Erledigt |
 | Mit einer neuen Liste vergleichen | SL4 | `MembershipComparison` (#293, experimentell) | Erledigt |
 
@@ -1326,7 +1326,7 @@ Einbau in EduKSX-Ident ist nicht geprüft. Jede Etappe des Portals braucht im Ko
 
 ### 2.77 Modul-Symbol und Startbild (#287, DS20) – `ModuleSymbol`, `PublicHero`
 
-Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Experimenteller Einstieg `@eduksx/ui/experimental`. Status: Im Test.
+Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Experimenteller Einstieg `@eduksx/ui/experimental`. Status: Erledigt.
 
 - `ModuleSymbol` (`name`, `size`, `set`, `title`): Symbol eines Moduls im gewählten Set. Bis das Campus-Set geladen ist
   oder wenn es nicht geladen werden kann, steht das klare Symbol in derselben Grösse da. Ohne `title` dekorativ.
@@ -1337,7 +1337,7 @@ Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Experimenteller Einstieg `@eduksx/ui/
 ### 2.78 Wartungsseite (#324) – `@eduksx/ui/wartungsseite.html`
 
 Seite «Im Moment nicht erreichbar» für alle Module. Sie erscheint, wenn ein Modul gewartet wird oder nicht antwortet, und
-kommt darum als **fertige HTML-Datei** statt als React-Baustein. Aussehen: Entscheid Markus 25.12.2026. Status: Im Test.
+kommt darum als **fertige HTML-Datei** statt als React-Baustein. Aussehen: Entscheid Markus 25.12.2026. Status: Erledigt.
 
 - **Erzeugt aus den Tokens:** `scripts/build-wartungsseite.mjs` (Teil von `npm run tokens`) schreibt `dist/wartungsseite.html`
   aus `tokens/tokens.json` und `tokens/kontrast.json`. Die Datei wird nie von Hand geändert.
@@ -1442,7 +1442,7 @@ Kennung `EDX-UI:export-menue`, aus EduKSX-Glossary. Ein Knopf «Export», jeder 
 sichtbare Zeilen»). Experimenteller Einstieg. Auftrag vom 26.12.2026 (UI-Review, A20). Status: Erledigt.
 
 - Während des Exports gesperrt mit «Export läuft …»; ein Fehler erscheint als Text ohne technische Angaben.
-- Einträge, die zuerst einen Dialog öffnen, melden nicht «Export bereit» (`opensDialog`, Vorgabe bei «…» am Ende, #429). Status: Im Test.
+- Einträge, die zuerst einen Dialog öffnen, melden nicht «Export bereit» (`opensDialog`, Vorgabe bei «…» am Ende, #429). Status: Erledigt.
 - Ohne Recht bleibt der Knopf sichtbar und gesperrt, der Grund steht daneben (`unavailable`).
 - **Datenschutz:** Der Server prüft das Recht und protokolliert Exporte mit Personendaten. Vorgabe ist der kleinere Umfang
   (sichtbare Zeilen und Spalten), «alle Daten» steht getrennt darunter.
@@ -1542,7 +1542,7 @@ Komponente beim Wechsel neu. `XXX_LABELS` erst beim Zeichnen lesen, nicht beim L
 ### 2.90 Liste abarbeiten (#457) – `WorklistBar`, `WorklistItem`, `useWorklist`, `worklistStep`
 
 Kennung `EDX-UI:abarbeiten`. Einträge nacheinander prüfen, ohne zurück zur Liste. Gebaut nach der Beschreibung im Issue. Experimenteller Einstieg.
-Status: Im Test.
+Status: Erledigt.
 
 - **Leiste:** «Noch 12 zu prüfen», «Zur Liste», «Überspringen» und die Hauptaktion «Bestätigen und nächster Eintrag», beim letzten «… und zur Liste». Sie
   klebt über der Fusszeile (2.51). Auf dem Handy stehen die Knöpfe untereinander, die Hauptaktion oben.
@@ -1601,8 +1601,8 @@ Status: Im Test.
 | #154–#156 | KI: Unterhaltung, Nachvollziehbarkeit, Datenschutz und Freigabe (2.57–2.59) | Meilenstein 0.9.0 |
 | #183–#187 | Fachbausteine aus den Prototypen und Rest INTRANET (2.60–2.71) | Meilenstein 0.10.0 |
 | #206 | Sitemap aus den Menüdaten (2.72) | Meilenstein 0.14.0 |
-| #262 | Rechteübersicht der Person (2.73) | Im Test |
-| #264 | Rollen im Modul vergeben (2.74), Ergänzung der Rechteübersicht (2.73) | Im Test |
+| #262 | Rechteübersicht der Person (2.73) | Erledigt |
+| #264 | Rollen im Modul vergeben (2.74), Ergänzung der Rechteübersicht (2.73) | Erledigt |
 | #386–#388 | UI-Review: Fehler, Campus und Kennzahl, Treffer vom Server und Feldzustände (2.30, 2.31, 2.38, 2.41, 2.57) | Erledigt |
 | #390 | Aktive Filter, Leiste für die Auswahl, Export-Menü (2.82–2.84) | Erledigt |
 | #391 | Datensatz-Reiter und geschützter Wert (2.85, 2.86) | Erledigt |
@@ -1668,7 +1668,7 @@ lässt sich nach jeder Spalte sortieren (#375).
 
 ### 6.4 Überarbeitung in den Modulen (#420)
 
-Entscheid vom 26.12.2026 (Kachel «Nur bei Übernahme nötig»). Status: Im Test.
+Entscheid vom 26.12.2026 (Kachel «Nur bei Übernahme nötig»). Status: Erledigt.
 
 - **Wann ein Punkt entsteht:** wenn ein veröffentlichter Eintrag im CHANGELOG **«Übernahme nötig»** sagt (§6.10) und einen
   Baustein nennt, den das Modul laut «Verwendet in» importiert. Es gibt **einen Punkt je Modul und Änderung**, nicht je

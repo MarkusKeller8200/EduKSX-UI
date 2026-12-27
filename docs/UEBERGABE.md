@@ -5,27 +5,39 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 28.12.2026 – Version 0.18.0 «Kalender, Bearbeiten und Stil Clay»
+
+- Auftrag vom 28.12.2026: alle 26 Issues im Test abgehakt und geschlossen, alle im Meilenstein 0.18.0 (vorher «Prüfung mit echten
+  Geräten»). Status: Erledigt.
+- Release 0.18.0 mit den Dependabot-Updates #460 und #461 (Kachel «Ja, mit Dependabot-Updates»). Status: In Arbeit bis zum Merge.
+- Danach das Paket auf npm freigeben (projektverantwortliche Person). Status: Offen.
+- Nächste Version «0.19.0 – Prüfung mit echten Geräten»: #368, #398, #399 (`triage`). Screenreader und echtes Handy für die neuen
+  Bausteine aus Registry stehen neu in #399. Status: Offen.
+- Idee Switch edu-ID (#384) verworfen, als «Nicht geplant» geschlossen. Status: Erledigt.
+- Übernahme in Registry und Glossary (Glossary#942): `colorSchemeInitScript()`, `campus-3d` und `FormActions` sind «Übernahme
+  nötig». Status: Offen.
+
 ## Nachtrag 27.12.2026 – Registry-Wünsche, Runde 2 (#448–#458)
 
-- Auftrag vom 27.12.2026 (Kachel «Alle elf wie vorgeschlagen»), alles in einem PR. Status: In Arbeit bis zum Merge, danach Im Test.
+- Auftrag vom 27.12.2026 (Kachel «Alle elf wie vorgeschlagen»), alles in einem PR. PR #459 gemergt. Status: Erledigt.
 - Entschieden mit derselben Kachel: Reiter merkt sich der Hook (#449), das Modul ordnet die Kategorien (#452), fachliche Stände erhalten eine der sechs
   Bedeutungen (#453), links/rechts Wahl und auf/ab Zeile (#455), #457 nach der Beschreibung im Issue. Status: Erledigt.
-- Neu, experimentell: `StatusBadge`, `CountProgress`, `ChoiceButtons`, `MetricGroup`, `WorklistBar`, `HelpSheet`, `calendarDragProps`. Status: Im Test.
-- Sichtbar ohne Anpassung im Modul: Balken im Monat, erweitertes Stundenraster, Knopf bei null Treffern. Status: Im Test.
+- Neu, experimentell: `StatusBadge`, `CountProgress`, `ChoiceButtons`, `MetricGroup`, `WorklistBar`, `HelpSheet`, `calendarDragProps`. Status: Erledigt.
+- Sichtbar ohne Anpassung im Modul: Balken im Monat, erweitertes Stundenraster, Knopf bei null Treffern. Status: Erledigt.
 - #457 mit dem Stand in Registry vergleichen, dieses Repository sieht den Code dort nicht. Status: Offen.
 - Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox (#399). Status: Offen.
 
 ## Nachtrag 27.12.2026 – Fehler und Wünsche aus Registry (#429, #436–#446)
 
-- Auftrag vom 27.12.2026 (Kachel «Fehler und alle Registry-Wünsche»), PR #447 gemergt (b3c4bf6). Status: Im Test.
+- Auftrag vom 27.12.2026 (Kachel «Fehler und alle Registry-Wünsche»), PR #447 gemergt (b3c4bf6). Status: Erledigt.
 - Entschieden (Kacheln vom 27.12.2026): «Speichern» ist inaktiv, sobald ein Modul `dirty={false}` meldet (#440); zugeklappt steht die
   Summe am Hauptmenü (#446); der Seitenkopf mit Bild zeigt in Klassisch kein Bild (#444); eigene Knopfreihe `ButtonRow` (#445). Status: Erledigt.
 - Selbst gewählt, weil technisch: `TextButton` als eigener Baustein statt Änderung an `variant="link"` (#443); `cn` lässt die Anzeigeart
-  weg, wenn später `hidden` steht (#439). Regel 4 der Guideline gilt für alle vier Stile. Status: Im Test.
+  weg, wenn später `hidden` steht (#439). Regel 4 der Guideline gilt für alle vier Stile. Status: Erledigt.
 - Referenzbilder erneuert: 28 Bilder auf sieben Seiten (Button, Karten, Menü, Reiter, Seitenpanel, Muster Einstellungen und Formular).
   In den zwei Mustern zeigt sich nur das gesperrte «Speichern» mit Grund. Status: Erledigt.
 - Code-Review vor dem Merge: sechs Fehler behoben (Seitenpanel nach Schliessen durch den Browser und bei Eingabemethoden, Zahl der
-  Untergruppe, `ButtonRow` mit `hidden` und `minWidth`, `useTabParam` bei Links des Routers). Status: Im Test.
+  Untergruppe, `ButtonRow` mit `hidden` und `minWidth`, `useTabParam` bei Links des Routers). Status: Erledigt.
 - Neue Bausteine im experimentellen Einstieg: `SaveButton`, `EditSheet`, `TextButton`, `ButtonRow`, `PictureHeader`, `useTabParam`.
 - Übernahme in Registry und Glossary mit dem nächsten Release; `FormActions` ist «Übernahme nötig». Status: Offen.
 - Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox (#399). Status: Offen.
@@ -41,24 +53,24 @@ nachführen.
 ## Nachtrag 27.12.2026 – Stil Clay (#430)
 
 - Auftrag vom 27.12.2026: Clay in der Variante «ruhiger» als vierter Stil, dazu Modul-Symbole aus «Bühne flach» mit Knet-Effekt.
-  Status: Im Test.
+  Status: Erledigt.
 - Gegenüber den Ansichtsbildern: Seite hell etwas heller (Kontrastprüfung), dunkel dunklere Seite mit den Kartenfarben des
-  Farbschemas, weil ein Stil keine Farb-Tokens setzt. Status: Im Test.
+  Farbschemas, weil ein Stil keine Farb-Tokens setzt. Status: Erledigt.
 - Glas ist nicht verworfen, bleibt vorgemerkt. Status: Offen.
 - Übernahme in die Module mit dem nächsten Release, zusammen mit #427 (Text von `colorSchemeInitScript()`). Status: Offen.
 
 ## Nachtrag 27.12.2026 – Modul-Symbole: ein Satz je Stil (#427)
 
 - Auftrag vom 27.12.2026: Unter «Erscheinungsbild» vier Kacheln (Wie Stil, Klar, Campus 2D, Bühne). Neue Symbole für den
-  Stil Bühne, alle 30 Motive. Status: Im Test.
-- Campus 3D und Bühne Podest sind nicht mehr wählbar, nur fest für Internet- und Produktseiten. Status: Im Test.
+  Stil Bühne, alle 30 Motive. Status: Erledigt.
+- Campus 3D und Bühne Podest sind nicht mehr wählbar, nur fest für Internet- und Produktseiten. Status: Erledigt.
 - Übernahme in die Module mit dem nächsten Release (Text von `colorSchemeInitScript()` hat sich geändert). Status: Offen.
 
 ## Nachtrag 26.12.2026 – Version 0.17.0 «Tabelle, Anmeldung und Sprachen»
 
 - Auftrag vom 26.12.2026: Release 0.17.0, restliche Issues in die nächste Version. Die Nummer bleibt (neue Funktionen, vor 1.0
   auch mit «Übernahme nötig» eine Minor-Version), der Meilenstein hiess vorher «Einladungen per Liste». Status: Erledigt.
-- #368, #398 und #399 (`triage`) sind im Meilenstein «0.18.0 – Prüfung mit echten Geräten». Status: Offen.
+- #368, #398 und #399 (`triage`) sind seit dem 28.12.2026 im Meilenstein «0.19.0 – Prüfung mit echten Geräten». Status: Offen.
 - Am 26.12.2026 veröffentlicht (PR #423, dazu die Freigaben vom DEV-Server, PR #411). Status: Erledigt.
 - Paket auf npm freigegeben, `latest` ist 0.17.0. Status: Erledigt.
 - Als Nächstes Übernahme in die Module, siehe «Übernahme nach dem Release 0.17.0» in den Abschnitten unten. Status: Offen.
@@ -99,7 +111,7 @@ nachführen.
   #359, #385 und #400 am 26.12.2026 abgehakt und geschlossen, ebenso der Vergleich im Designlabor (#403, #409). Status: Erledigt.
 - Bausteine auf Englisch und Züritüütsch (#400, KONZEPT-BAUSTEINE §2.89), auf der Testseite umschaltbar. Neuer Text im Baustein:
   mit `tr('…')` und im selben Commit in beide Kataloge unter `src/languages/`. Status: Erledigt.
-- Tabelle von aussen steuern (#359, §2.4a). Status: Erledigt. Kopierfeld meldet nur Erfolg. Status: Im Test.
+- Tabelle von aussen steuern (#359, §2.4a). Status: Erledigt. Kopierfeld meldet nur Erfolg. Status: Erledigt.
 - Lizenzübersicht neu erzeugt (#385). Status: Erledigt.
 - Firefox 162 geprüft (#398): alle Seiten ohne Fehler. Kopieren und Einfügen in der Tabelle ging dort nicht, ist behoben.
   Status: Erledigt.
@@ -156,7 +168,7 @@ nachführen.
 - Logos (Kachel vom 26.12.2026): Microsoft und Google sind dabei. Status: Erledigt. Edulog erst mit Teilnahmevertrag und
   Logodatei der Geschäftsstelle. Status: Offen.
 - Übernahme in die Module nach dem Release 0.17.0, je Modul ein Issue. Status: Offen.
-- `CopyField` meldet «Kopiert» nur noch, wenn das Kopieren gelungen ist. Status: Im Test.
+- `CopyField` meldet «Kopiert» nur noch, wenn das Kopieren gelungen ist. Status: Erledigt.
 - Nicht geprüft: Screenreader, echte Authenticator-App, echter Passwort-Tresor, Einbau in einem Modul (#399, `triage`).
   Status: Offen.
 
@@ -238,7 +250,7 @@ nachführen.
   Klar, Campus 2D, Campus 3D; Startbild `PublicHero`. Werte in `tokens/stile.json`. Status: Erledigt.
 - Nicht geprüft: Screenreader, Einbau in einem Modul (Schrift, CSP `img-src data:`, eigene Seitenfläche). Status: Offen.
 - Architektur DS20: Technik, Modul-Symbole und Vorgabe dort noch als «OFFEN» geführt, nachführen (Issue EduKSX-Architektur#450). Status: Offen.
-- Clay: umgesetzt, siehe Nachtrag 27.12.2026. Status: Im Test. Glas: vorgemerkt, eigene Freigabe. Status: Offen.
+- Clay: umgesetzt, siehe Nachtrag 27.12.2026. Status: Erledigt. Glas: vorgemerkt, eigene Freigabe. Status: Offen.
 - #260 (PR #261, Registry im Designlabor): Testliste im Browser durchgegangen, 20 Kombinationen hell und dunkel, Handy
   und Desktop, ohne Befund. Gemergt am 25.12.2026. Status: Erledigt.
 
