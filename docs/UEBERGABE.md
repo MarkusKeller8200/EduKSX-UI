@@ -8,8 +8,10 @@ nachführen.
 ## Nachtrag 27.12.2026 – Gerätevorschau: zwei Fehler (#432, #433)
 
 - Meldung aus EduKSX-Registry, Auftrag vom 27.12.2026 (Kachel «Beide jetzt für 0.18.0 beheben»). Tab führt nicht mehr durch die
-  verdeckte Seitenleiste (#432). Status: Im Test.
-- Unter 640 px blendet sich die Vorschau mit dem Umschalter aus und kommt beim Verbreitern zurück (#433). Status: Im Test.
+  verdeckte Seitenleiste (#432). Status: Erledigt.
+- Unter 640 px blendet sich die Vorschau mit dem Umschalter aus und kommt beim Verbreitern zurück (#433). Status: Erledigt.
+- PR #434 gemergt, #432 und #433 am 27.12.2026 abgehakt und geschlossen. Die Module erhalten die Korrektur mit dem nächsten
+  Release, ohne Anpassung. Status: Erledigt.
 
 ## Nachtrag 27.12.2026 – Stil Clay (#430)
 

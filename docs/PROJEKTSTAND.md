@@ -1,7 +1,7 @@
 # EduKSX-UI – Projektstand
 
 > Stand 27.12.2026 (nach 0.17.0): Gerätevorschau sperrt auch die verdeckte Seitenleiste und blendet sich im schmalen Fenster
-> aus (#432, #433). Status: Im Test.
+> aus (#432, #433). Status: Erledigt.
 
 > Stand 27.12.2026 (nach 0.17.0): Vierter Stil «Clay» mit eigenen Modul-Symbolen (#430). Glas bleibt vorgemerkt. Status: Im Test.
 
