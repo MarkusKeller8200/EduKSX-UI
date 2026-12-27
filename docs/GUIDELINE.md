@@ -50,7 +50,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 
 ### 2.1 Farben für den Bearbeitungsstand (BESCHLOSSEN 27.12.2026, #453)
 
-Eine Farbe bedeutet in allen Modulen dasselbe. Immer Farbe, Symbol **und** Text; Baustein `StatusBadge`. Status: Im Test.
+Eine Farbe bedeutet in allen Modulen dasselbe. Immer Farbe, Symbol **und** Text; Baustein `StatusBadge`. Status: Erledigt.
 
 | Bedeutung | Farbe | `status` | Beispiele für den Text |
 | --- | --- | --- | --- |
