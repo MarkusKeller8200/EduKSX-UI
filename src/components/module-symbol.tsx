@@ -4,17 +4,19 @@ import { useModuleSymbols, type ModuleSymbolSet } from '../lib/stil';
 import { EDUKSX_ICON_NAMES, EduksxIcon } from './eduksx-icon';
 import type { EduksxIconName } from './eduksx-icons.data';
 
-type Campus = Exclude<ModuleSymbolSet, 'klar'>;
+type Nachladbar = Exclude<ModuleSymbolSet, 'klar'>;
 type Fassungen = { hell: Record<string, string>; dunkel: Record<string, string> };
 
 /** Je Set eine eigene Datei, erst geladen, wenn ein Symbol daraus gezeigt wird. */
-const LADEN: Record<Campus, () => Promise<Fassungen>> = {
+const LADEN: Record<Nachladbar, () => Promise<Fassungen>> = {
     'campus-2d': () => import('../generated/campus-2d'),
     'campus-3d': () => import('../generated/campus-3d'),
+    'buehne-flach': () => import('../generated/buehne-flach'),
+    'buehne-podest': () => import('../generated/buehne-podest'),
 };
-const geladen: Partial<Record<Campus, Fassungen>> = {};
+const geladen: Partial<Record<Nachladbar, Fassungen>> = {};
 
-function useCampus(set: ModuleSymbolSet): Fassungen | undefined {
+function useSet(set: ModuleSymbolSet): Fassungen | undefined {
     const [, neu] = useState(0);
     useEffect(() => {
         if (set === 'klar') return;
@@ -55,12 +57,12 @@ export type ModuleSymbolProps = {
 
 /**
  * Symbol eines Moduls im gewählten Set (#287, KONZEPT-MARKE §6): Klar (freigegebenes Set, `EduksxIcon`), Campus 2D oder
- * Campus 3D. Bis das Campus-Set geladen ist, steht das klare Symbol in derselben Grösse da.
+ * Bühne. Campus 3D und Bühne Podest gibt es nur fest über `set`, für Internet- und Produktseiten. Bis das Set geladen ist, steht das klare Symbol in derselben Grösse da.
  */
 export function ModuleSymbol({ name, size = 24, set, title, className }: ModuleSymbolProps) {
     const gewaehlt = useModuleSymbols();
     const aktiv = set ?? gewaehlt;
-    const f = useCampus(aktiv);
+    const f = useSet(aktiv);
     if (!f?.hell[name]) return <EduksxIcon data-edx="stil" name={name} size={size} title={title} className={className} />;
     return (
         <span

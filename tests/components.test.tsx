@@ -119,7 +119,7 @@ describe('Modul-Icon links oben (#361)', () => {
     it('folgt der Wahl der Person sofort', async () => {
         render(<AppHeader product="Glossary" />);
         expect(symbol()?.querySelector('svg')).not.toBeNull();
-        for (const set of ['campus-2d', 'campus-3d']) {
+        for (const set of ['campus-2d', 'buehne-flach']) {
             act(() => wurzel.setAttribute('data-symbole', set));
             await waitFor(() => expect(symbol()?.querySelector(`[data-set="${set}"]`)).not.toBeNull());
         }

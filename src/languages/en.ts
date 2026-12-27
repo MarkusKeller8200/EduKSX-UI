@@ -690,6 +690,7 @@ export const en: UiCatalog = {
         'Kopieren ist nicht möglich. Der Text ist markiert: mit Strg+C oder Cmd+C kopieren.': 'Copying is not possible. The text is selected: copy it with Ctrl+C or Cmd+C.',
         'Kopieren mit Ctrl+C': 'Copy with Ctrl+C',
         'Kopiert': 'Copied',
+        'kräftige Flächen': 'bold solid shapes',
         'KW': 'Wk',
         'KW {0} · {1}. {2} – {3}. {4} {5}': 'Week {0} · {1} {2} – {3} {4} {5}',
         'Längere Abwesenheit': 'Longer absence',

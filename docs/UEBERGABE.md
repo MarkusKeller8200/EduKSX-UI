@@ -5,6 +5,13 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 27.12.2026 – Modul-Symbole: ein Satz je Stil (#427)
+
+- Auftrag vom 27.12.2026: Unter «Erscheinungsbild» vier Kacheln (Wie Stil, Klar, Campus 2D, Bühne). Neue Symbole für den
+  Stil Bühne, alle 30 Motive. Status: Im Test.
+- Campus 3D und Bühne Podest sind nicht mehr wählbar, nur fest für Internet- und Produktseiten. Status: Im Test.
+- Übernahme in die Module mit dem nächsten Release (Text von `colorSchemeInitScript()` hat sich geändert). Status: Offen.
+
 ## Nachtrag 26.12.2026 – Version 0.17.0 «Tabelle, Anmeldung und Sprachen»
 
 - Auftrag vom 26.12.2026: Release 0.17.0, restliche Issues in die nächste Version. Die Nummer bleibt (neue Funktionen, vor 1.0

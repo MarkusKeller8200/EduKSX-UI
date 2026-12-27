@@ -7,20 +7,30 @@ import { useSyncExternalStore } from 'react';
 export type Stil = 'klassisch' | 'campus' | 'buehne';
 export const STILE: Stil[] = ['klassisch', 'campus', 'buehne'];
 
-/** Modul-Symbole: `stil` = wie der Stil, `klar` = freigegebenes Set, dazu Campus 2D und Campus 3D. */
-export type ModuleSymbols = 'stil' | 'klar' | 'campus-2d' | 'campus-3d';
-export const MODULE_SYMBOLS: ModuleSymbols[] = ['stil', 'klar', 'campus-2d', 'campus-3d'];
-
-/** Aufgelöstes Set, ohne «wie Stil». */
-export type ModuleSymbolSet = Exclude<ModuleSymbols, 'stil'>;
+/** Wählbare Modul-Symbole: `stil` = wie der Stil, sonst genau ein Set je Stil (Klar, Campus 2D, Bühne flach). */
+export type ModuleSymbols = 'stil' | 'klar' | 'campus-2d' | 'buehne-flach';
+export const MODULE_SYMBOLS: ModuleSymbols[] = ['stil', 'klar', 'campus-2d', 'buehne-flach'];
 
 /**
- * «Wie Stil» auflösen: Campus zeigt Campus 2D, sonst Klar. Im Kontrastmodus zeigt «Wie Stil» immer Klar (Kontrast vor
+ * Aufgelöstes Set, ohne «wie Stil». `campus-3d` und `buehne-podest` sind nicht wählbar, sondern fest für Internet- und
+ * Produktseiten (`<ModuleSymbol set="…" />`).
+ */
+export type ModuleSymbolSet = Exclude<ModuleSymbols, 'stil'> | 'campus-3d' | 'buehne-podest';
+
+/** Gespeicherte Wahl lesen: das frühere «Campus 3D» wird zu Campus 2D, Unbekanntes zu `undefined`. */
+export function parseModuleSymbols(wert: string | null | undefined): ModuleSymbols | undefined {
+    if (wert === 'campus-3d') return 'campus-2d';
+    return (MODULE_SYMBOLS as (string | null | undefined)[]).includes(wert) ? (wert as ModuleSymbols) : undefined;
+}
+
+/**
+ * «Wie Stil» auflösen: Campus zeigt Campus 2D, Bühne die flachen Bühne-Symbole, Klassisch Klar. Im Kontrastmodus zeigt «Wie Stil» immer Klar (Kontrast vor
  * Stil); eine ausdrückliche Wahl der Person bleibt.
  */
 export function resolveModuleSymbols(symbols: ModuleSymbols, stil: Stil, contrast = false): ModuleSymbolSet {
     if (symbols !== 'stil') return symbols;
-    return stil === 'campus' && !contrast ? 'campus-2d' : 'klar';
+    if (contrast) return 'klar';
+    return stil === 'campus' ? 'campus-2d' : stil === 'buehne' ? 'buehne-flach' : 'klar';
 }
 
 const ATTRIBUTE = ['data-stil', 'data-symbole', 'data-kontrast'];
@@ -58,7 +68,7 @@ export function useModuleSymbols(): ModuleSymbolSet {
         abonnieren,
         () =>
             resolveModuleSymbols(
-                attribut('data-symbole', MODULE_SYMBOLS, 'stil'),
+                parseModuleSymbols(document.documentElement.getAttribute('data-symbole')) ?? 'stil',
                 attribut('data-stil', STILE, 'klassisch'),
                 document.documentElement.getAttribute('data-kontrast') === 'an',
             ),

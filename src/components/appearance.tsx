@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 import { BUILTIN_THEMES, STYLES, TOKENS } from '../generated/tokens';
 import { cn } from '../lib/cn';
-import { MODULE_SYMBOLS, STILE, resolveModuleSymbols, type ModuleSymbols, type Stil } from '../lib/stil';
+import { MODULE_SYMBOLS, STILE, parseModuleSymbols, resolveModuleSymbols, type ModuleSymbols, type ModuleSymbolSet, type Stil } from '../lib/stil';
 import { Button, IconButton } from './button';
 import { Dialog } from './dialog';
 import { Checkbox } from './field';
@@ -56,11 +56,14 @@ export type StilOption = { key: Stil; name: string; description: string };
 /** Mitgelieferte Stile (DS20): Klassisch, Campus, Bühne. */
 export const APPEARANCE_STYLES: StilOption[] = STYLES.map((s) => ({ key: s.key, name: s.name, description: s.description }));
 
-export const MODULE_SYMBOLS_LABELS: Record<ModuleSymbols, { name: string; description: string }> = texts({
+export const MODULE_SYMBOLS_LABELS: Record<ModuleSymbols | ModuleSymbolSet, { name: string; description: string }> = texts({
     stil: { name: 'Wie Stil', description: 'Vorgabe des Stils' },
     klar: { name: 'Klar', description: 'heutige Symbole' },
     'campus-2d': { name: 'Campus 2D', description: 'flach mit Verlauf' },
+    'buehne-flach': { name: 'Bühne', description: 'kräftige Flächen' },
+    // nicht wählbar, nur für Internet- und Produktseiten
     'campus-3d': { name: 'Campus 3D', description: 'plastisch' },
+    'buehne-podest': { name: 'Bühne Podest', description: 'plastisch' },
 });
 
 const THEME_KEY = /^[a-z0-9-]{1,40}$/;
@@ -88,7 +91,7 @@ export function readAppearance(defaults: Appearance = APPEARANCE_DEFAULTS, theme
         reduceMotion: m === null ? defaults.reduceMotion : m === 'aus',
         reduceTransparency: tr === null ? defaults.reduceTransparency : tr === 'aus',
         stil: st && (STILE as string[]).includes(st) && styles.some((x) => x.key === st) ? (st as Stil) : (defaults.stil ?? 'klassisch'),
-        moduleSymbols: sy && (MODULE_SYMBOLS as string[]).includes(sy) ? (sy as ModuleSymbols) : (defaults.moduleSymbols ?? 'stil'),
+        moduleSymbols: parseModuleSymbols(sy) ?? parseModuleSymbols(defaults.moduleSymbols) ?? 'stil',
     };
 }
 
