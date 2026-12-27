@@ -18,6 +18,7 @@ const QUELLEN: [string, string][] = readdirSync(ORDNER)
 /** Sichtbare Bausteine ohne eigenes `data-edx`, mit Grund. Neue Bausteine gehören nicht hierher, sondern erhalten eine Kennung. */
 const OHNE_KENNUNG: Record<string, string> = {
     PendingBadge: 'ist ein Badge und trägt dessen Kennung',
+    StatusBadge: 'ist ein ValueBadge und trägt dessen Kennung',
     SearchField: 'ist eine InputGroup und trägt deren Kennung',
     MoreMenu: 'ist ein DropdownMenu und trägt dessen Kennung',
     IconButton: 'ist ein Button mit Tooltip und trägt deren Kennungen',

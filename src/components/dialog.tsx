@@ -45,7 +45,7 @@ export function useModal(open: boolean) {
 }
 
 const PANEL =
-    'm-auto w-[calc(100%-2rem)] max-h-[calc(100%-2rem)] overflow-y-auto rounded-lg border border-border bg-popover p-0 text-popover-foreground shadow-lg ' +
+    '[--app-footer-height:0px] m-auto w-[calc(100%-2rem)] max-h-[calc(100%-2rem)] overflow-y-auto rounded-lg border border-border bg-popover p-0 text-popover-foreground shadow-lg ' +
     'backdrop:bg-[color-mix(in_srgb,black_50%,transparent)]';
 
 export type DialogProps = DialogBaseProps & {

@@ -1,5 +1,6 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useId, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { CheckSymbol } from './symbols';
 import { useUiLanguage } from '../lib/i18n';
 
 /*
@@ -93,6 +94,10 @@ export type MetricProps = {
     tone?: MetricTone;
     /** Ziel, z. B. die gefilterte Liste; die ganze Fläche ist dann der Link */
     href?: string;
+    /** Kennzahl als Filter der Liste darunter (#456): gewählt oder nicht; nicht zusammen mit `href` */
+    pressed?: boolean;
+    /** Klick auf die Kennzahl; ein zweiter Klick hebt den Filter auf (`false`) */
+    onPressedChange?: (pressed: boolean) => void;
     className?: string;
 };
 
@@ -106,17 +111,22 @@ const TON: Record<MetricTone, string> = {
     teal: 'border-value-teal-border bg-value-teal-soft',
 };
 
-export function Metric({ label, value, change, changeUnit = '%', changeText, higherIsBetter = true, icon, symbol, tone = 'default', href, className }: MetricProps) {
+export function Metric({ label, value, change, changeUnit = '%', changeText, higherIsBetter = true, icon, symbol, tone = 'default', href, pressed = false, onPressedChange, className }: MetricProps) {
+    const id = useId();
+    const schalter = !href && onPressedChange !== undefined;
     const good = change === undefined || change === 0 ? undefined : change > 0 === higherIsBetter;
     return (
         <div
             data-edx="karten"
             data-slot="metric"
             data-tone={tone === 'default' ? undefined : tone}
+            data-pressed={(schalter && pressed) || undefined}
             className={cn(
                 'relative grid gap-1 rounded-xl border p-4 shadow-flat',
                 Boolean(symbol) && 'grid-cols-[minmax(0,1fr)_auto] gap-x-3',
-                TON[tone],
+                schalter && pressed ? TON[tone].replace(/\bborder-\S+/, '') : TON[tone],
+                schalter && 'cursor-pointer transition-colors has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-2 has-[button:focus-visible]:outline-ring',
+                schalter && (pressed ? 'border-primary-mark ring-1 ring-primary-mark' : 'hover:border-muted-foreground'),
                 href && 'transition-colors hover:border-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring',
                 className,
             )}
@@ -126,8 +136,17 @@ export function Metric({ label, value, change, changeUnit = '%', changeText, hig
                     <a href={href} className="outline-none after:absolute after:inset-0 after:content-['']">
                         {label}
                     </a>
+                ) : schalter ? (
+                    <button type="button" aria-pressed={pressed} aria-labelledby={`${id}-name ${id}-wert`} onClick={() => onPressedChange?.(!pressed)} className="cursor-pointer text-left outline-none after:absolute after:inset-0 after:content-['']">
+                        <span id={`${id}-name`}>{label}</span>
+                    </button>
                 ) : (
                     <span>{label}</span>
+                )}
+                {schalter && pressed && (
+                    <span data-edx="karten" data-slot="metric-check" className="ml-auto grid size-5 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground [&_svg]:size-3.5" aria-hidden="true">
+                        <CheckSymbol />
+                    </span>
                 )}
                 {icon && <span className="[&_svg:not([data-edx=stil])]:size-4" aria-hidden="true">{icon}</span>}
             </div>
@@ -136,13 +155,22 @@ export function Metric({ label, value, change, changeUnit = '%', changeText, hig
                     {symbol}
                 </span>
             )}
-            <div className="text-3xl leading-tight font-semibold tabular-nums text-foreground">{value}</div>
+            <div id={schalter ? `${id}-wert` : undefined} className="text-3xl leading-tight font-semibold tabular-nums text-foreground">{value}</div>
             {change !== undefined && (
                 <div className={cn('text-xs tabular-nums', good === undefined ? 'text-muted-foreground' : good ? 'text-success' : 'text-destructive-foreground')}>
                     {formatChange(change, changeUnit)}
                     {changeText && <span className="text-muted-foreground"> {changeText}</span>}
                 </div>
             )}
+        </div>
+    );
+}
+
+/** Mehrere Kennzahlen als benannte Gruppe, alle gleich gross (#456), z. B. als Filter über einer Liste. */
+export function MetricGroup({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+    return (
+        <div data-edx="karten" data-slot="metric-group" role="group" aria-label={label} className={cn('grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3', className)}>
+            {children}
         </div>
     );
 }

@@ -119,11 +119,13 @@ export const VALUE_COLOR_CLASSES: Record<ValueColor, { badge: string; dot: strin
 export type ValueBadgeProps = Omit<HTMLAttributes<HTMLSpanElement>, 'color'> & {
     color?: ValueColor;
     dot?: boolean;
+    /** Symbol vor dem Text (12 px), nur Zierde; der Text sagt dasselbe (#453) */
+    icon?: ReactNode;
     /** Kurze Erklärung als Tooltip; das Kennzeichen ist dann mit der Tastatur erreichbar */
     hint?: ReactNode;
 };
 
-export function ValueBadge({ color = 'slate', dot = false, hint, children, className, ...rest }: ValueBadgeProps) {
+export function ValueBadge({ color = 'slate', dot = false, icon, hint, children, className, ...rest }: ValueBadgeProps) {
     const c = VALUE_COLOR_CLASSES[color] ?? VALUE_COLOR_CLASSES.slate;
     return mitErklaerung(
         hint,
@@ -132,13 +134,14 @@ export function ValueBadge({ color = 'slate', dot = false, hint, children, class
             data-slot="value-badge"
             data-color={color}
             className={cn(
-                'inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium',
+                'inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium [&_svg]:size-3 [&_svg]:shrink-0',
                 dot ? 'border-border bg-transparent text-foreground' : c.badge,
                 className,
             )}
             {...rest}
         >
             {dot && <span className={cn('size-2 rounded-full', c.dot)} aria-hidden="true" />}
+            {icon && <span className="contents" aria-hidden="true">{icon}</span>}
             {children}
         </span>,
     );

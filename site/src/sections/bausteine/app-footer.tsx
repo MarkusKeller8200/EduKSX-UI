@@ -1,5 +1,6 @@
 import { AppFooter } from '../../../../src/components/app-footer';
 import { Example } from '../../ui';
+import { LeisteFusszeileBeispiel } from './registry-runde-2';
 import { BausteinSeite } from './vorlage';
 
 // Erfundene Adressen (AGENTS.md: keine echten Daten in Beispielen).
@@ -36,6 +37,7 @@ export function AppFooterSeite() {
                             links={[{ label: 'Text prüfen', href: '#/app-footer' }, { label: 'Administration', href: '#/app-footer' }]}
                         />
                     </Example>
+                    <LeisteFusszeileBeispiel />
                     <Example label="AppFooter auf einer langen Seite (sticky)" className="p-0">
                         <div className="h-56 overflow-y-auto" tabIndex={0} aria-label="Lange Beispielseite">
                             <div className="space-y-3 p-4">

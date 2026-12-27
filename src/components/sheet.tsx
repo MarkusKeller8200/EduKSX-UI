@@ -90,7 +90,8 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
             onKeyDown={onKeyDown}
             onClick={onClick}
             className={cn(
-                'fixed inset-0 border-border p-0 shadow-lg',
+                // Die Fusszeile der Seite liegt dahinter: Leisten im Panel setzen ganz unten auf (#448)
+                'fixed inset-0 border-border p-0 shadow-lg [--app-footer-height:0px]',
                 menu ? 'overflow-hidden bg-background text-foreground' : 'overflow-y-auto bg-popover text-popover-foreground',
                 'backdrop:bg-[color-mix(in_srgb,black_50%,transparent)]',
                 menu ? MENU[side] : SIDE[side],

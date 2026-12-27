@@ -44,7 +44,7 @@ export const MENUE: MenueGruppe[] = [
         symbol: Compass,
         text: 'Wie man sich in einem Modul bewegt und wie eine Seite aufgebaut ist.',
         kurz: 'Navigation',
-        seiten: ['menue', 'sitemap', 'seitenpanel', 'reiter', 'datensatz-reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht', 'alphabet-leiste'],
+        seiten: ['menue', 'sitemap', 'seitenpanel', 'reiter', 'datensatz-reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht', 'abarbeiten', 'alphabet-leiste'],
     },
     {
         id: 'eingabe',

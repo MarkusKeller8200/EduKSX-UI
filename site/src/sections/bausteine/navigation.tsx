@@ -27,6 +27,7 @@ import { Stepper } from '../../../../src/components/stepper';
 import { CheckSymbol, InfoSymbol, LayoutGridSymbol, MenuSymbol } from '../../../../src/components/symbols';
 import { Tabs, type TabItem } from '../../../../src/components/tabs';
 import { Collapsible, Toggle, ToggleGroup } from '../../../../src/components/toggle';
+import { AuswahlKnoepfeBeispiel, HilfeBeispiel } from './registry-runde-2';
 import { useTabParam } from '../../../../src/lib/tab-param';
 import { Example } from '../../ui';
 import { PROFILBILD } from './profilbild';
@@ -473,6 +474,7 @@ export function SeitenpanelSeite() {
                         </Sheet>
                     </Example>
                     <BearbeitenBeispiel />
+                    <HilfeBeispiel />
                 </div>
             }
             code={`
@@ -483,6 +485,10 @@ import { Sheet } from '@eduksx/ui';
 // Bearbeiten: Fuss, Eingabetaste und Rückfrage «Änderungen verwerfen?» sind dabei
 import { EditSheet } from '@eduksx/ui/experimental';
 <EditSheet open={offen} onOpenChange={setOffen} title="Klasse bearbeiten" dirty={dirty} saving={speichert} onSave={speichern} onDiscard={zuruecksetzen}>…</EditSheet>
+
+// Hilfesymbol neben dem Feld
+import { HelpSheet } from '@eduksx/ui/experimental';
+<HelpSheet label="Beurteilungskriterien anzeigen" title="Beurteilungskriterien" href="/anleitung">…</HelpSheet>
 `}
             pruefen={['Esc, Klick daneben und «Schliessen» schliessen; Fokus zurück an den Knopf', 'Fokus bleibt im Panel, Seite dahinter gesperrt', 'Rechts Details/Bearbeiten, links Menü (Handy), unten Aktionen (Handy)']}
         />
@@ -599,6 +605,7 @@ export function UmschalterSeite() {
     return (
         <BausteinSeite
             beispiele={
+                <div className="space-y-4">
                 <Example label="Umschalter und Aufklappen" className="space-y-6">
                     <div className="flex flex-wrap items-center gap-4">
                         <ToggleGroup
@@ -632,6 +639,8 @@ export function UmschalterSeite() {
                         <p>Weitere Filter: Bereich, Status, geändert seit. Beispieltext.</p>
                     </Collapsible>
                 </Example>
+                <AuswahlKnoepfeBeispiel />
+                </div>
             }
             code={`
 import { ToggleGroup, Toggle, Collapsible } from '@eduksx/ui';
@@ -639,8 +648,12 @@ import { ToggleGroup, Toggle, Collapsible } from '@eduksx/ui';
 <ToggleGroup label="Ansicht" value={ansicht} onChange={setAnsicht} options={[{ value: 'liste', label: 'Liste' }, …]} />
 <Toggle pressed={nurMeine} onPressedChange={setNurMeine}>Nur meine</Toggle>
 <Collapsible title="Erweiterte Suche">…</Collapsible>
+
+// Je Zeile A, B oder C, mit Tasten
+import { ChoiceButtons } from '@eduksx/ui/experimental';
+<ChoiceButtons label="Einteilung für Anna Muster" set="einteilung" clearable value={wahl} onChange={setWahl} options={[{ value: 'A', label: 'A' }, …]} />
 `}
-            pruefen={['Umschaltgruppe: genau eine Option gewählt, aria-pressed; Symbol-Knöpfe mit Tooltip', 'Toggle: aria-pressed, Zustand auch sichtbar ohne Farbe', 'Collapsible: aria-expanded, Inhalt bleibt im Fluss der Seite']}
+            pruefen={['Auswahl als Knöpfe: A, B, C und Entf, links/rechts ändert die Wahl, auf/ab wechselt die Zeile, Gesperrtes nennt den Grund', 'Umschaltgruppe: genau eine Option gewählt, aria-pressed; Symbol-Knöpfe mit Tooltip', 'Toggle: aria-pressed, Zustand auch sichtbar ohne Farbe', 'Collapsible: aria-expanded, Inhalt bleibt im Fluss der Seite']}
         />
     );
 }

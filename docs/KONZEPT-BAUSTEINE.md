@@ -110,6 +110,9 @@ Höhe behalten. Experimenteller Einstieg. Status: Im Test.
   plus Balken links (nicht nur Farbe). **Leer:** `TableEmpty` mit «Keine Einträge.».
 - Schrift 14 px (T1), Zeilen ohne feste Höhe (Text darf umbrechen).
 
+**Ohne Treffer (#450, Status: Im Test):** `TableEmpty onReset` zeigt «Suche und Filter zurücksetzen». Nur übergeben, wenn Suche oder Filter der Grund
+sind; danach setzt das Modul den Fokus ins Suchfeld.
+
 ### 2.4a Bearbeitbare Tabelle (3.1, #138) – `DataTable`
 
 Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Listen ohne Bearbeiten.
@@ -183,6 +186,9 @@ Grundlage ist die Personenliste. Die einfache `Table` (2.4) bleibt für kurze Li
   jede Zeile einmal.
 - **Umbruch** (`wrap` je Spalte, #359): Lange Texte brechen in der Zelle um, statt mit «…» zu enden.
 - **Aus dem INTRANET noch offen** (nach Bedarf): Sortieren-Dialog mit drei Stufen (Umschalt+Klick kann dasselbe).
+- **Ohne Treffer** (#450, Status: Im Test): «Suche und Filter zurücksetzen» unter dem Text, sobald Suche, Filter oder Bedingungen gesetzt sind; ohne sie
+  steht «Keine Einträge.» ohne Knopf. Schränkt die Seite selbst ein, übergibt sie `filtered` und `onResetFilters`. Der Fokus
+  geht ins Suchfeld, ohne Suchfeld auf die Tabelle.
 
 ### 2.5 Dialog (4.1) – `Dialog`
 
@@ -437,6 +443,13 @@ Schliesst der Browser es von sich aus (Zurück-Geste), öffnet `Sheet` es wieder
 Nach dem Verwerfen setzt das Modul die Eingaben in `onDiscard` zurück. Danach steht der Fokus wieder auf dem auslösenden
 Knopf. Experimenteller Einstieg. Status: Im Test.
 
+### 2.18b Hilfe im Seitenpanel (#458) – `HelpSheet`
+
+Hilfesymbol neben einem Feld oder Titel, das ein Kapitel der Anleitung im `Sheet` zeigt. Die Seite dahinter bleibt stehen, Eingaben
+bleiben erhalten, der Fokus kehrt zum Hilfesymbol zurück. `label` sagt, was erscheint («Beurteilungskriterien anzeigen»). Mit `href` steht
+im Fuss ein Link zur ganzen Anleitung mit dem Hinweis «(neuer Tab)». Neben das Label setzen, nicht hinein. Den Inhalt liefert
+das Modul. Experimenteller Einstieg. Status: Im Test.
+
 ### 2.19 Reiter (#136) – `Tabs`, `useTabParam`
 
 Teilt eine Seite in Bereiche, von denen immer einer sichtbar ist (ARIA «Tabs»). Pfeiltasten links/rechts wechseln
@@ -448,6 +461,11 @@ erreichbar. Reiter mit oder ohne Symbol (16 px, immer mit Text). Ein **gesperrte
 selbst steht er zusätzlich sichtbar. `size="lg"` für die Reiter einer ganzen Seite. `useTabParam(tabs)` (experimentell) hält die Wahl
 in der Adresse (`?tab=…`), ohne einen Router vorauszusetzen; unbekannte Werte ergeben den ersten Reiter.
 Ein Link des Routers auf einen anderen Reiter wirkt sofort, wo der Browser ihn meldet (Navigation API), sonst ab dem nächsten Rendern der Seite.
+
+**Nach dem Speichern (#449, Status: Im Test):** Leitet der Server auf dieselbe Seite ohne Reiter um, bleibt der gewählte offen und `useTabParam` trägt ihn wieder
+in die Adresse ein. «Dieselbe Seite» heisst gleicher Pfad, die übrigen Angaben in der Adresse zählen nicht. Auf einer anderen Seite
+wird nichts eingetragen; wer später zurückkommt, beginnt beim ersten Reiter. Das gilt für jeden Router, Module passen nichts an.
+Zurück und Vor im Browser gelten nicht als Umleitung. Ein Link, der den ersten Reiter öffnen soll, nennt ihn in der Adresse.
 
 ### 2.20 Seitenweise Anzeige (#136) – `Pagination`
 
@@ -473,6 +491,17 @@ untereinander**. «Zurück»/«Weiter» stehen darunter (Hauptaktion rechts, im 
   ohne Farbe erkennbar (Rahmen, Haken). In Formularen mit «Speichern» stattdessen Checkbox oder Schalter.
 - **Aufklappbarer Bereich** (`Collapsible`): Knopf mit `aria-expanded` und Pfeil, Inhalt bleibt im Fluss der Seite
   (kein Überlagern), z. B. «Erweiterte Suche». Für mehrere gleichartige Bereiche untereinander.
+
+### 2.22a Auswahl als Knöpfe (#455) – `ChoiceButtons`, `ChoiceButtonsHint`
+
+Eine von wenigen Möglichkeiten je Zeile, z. B. A, B oder C. Optionsfelder (`radiogroup`) mit einem Tabstopp je Gruppe. Experimenteller Einstieg.
+Status: Im Test.
+
+- **Tasten** (Kachel vom 27.12.2026): links und rechts ändern die Wahl, auf und ab wechseln die Zeile (Gruppen mit gleichem `set`), das erste
+  Zeichen wählt direkt, Entf leert (`clearable`). Mit `advance` springt der Fokus nach dem Buchstaben zur nächsten Zeile. Weil auf und ab
+  sonst die Wahl ändern, steht `ChoiceButtonsHint` einmal über der Liste.
+- **Gesperrt** (`disabledReason` je Knopf oder für die Gruppe): Schloss und gestrichelter Rand; der Knopf erhält den Fokus und nennt den Grund.
+- 44 px hoch auf dem Handy, ab `md` 32 px. Zum Umschalten einer Ansicht bleibt `ToggleGroup`, für längere Texte `RadioGroup`.
 
 ### 2.23 Kontextmenü (#136) – `ContextMenu` mit `MoreMenu`
 
@@ -625,6 +654,10 @@ Status braucht Text; `href` macht die ganze Fläche zum Link auf die Liste dahin
 **Grosses Symbol** (`symbol`, #414, Status: Erledigt): rechts über beide Zeilen, z. B. `ModuleSymbol` mit 40 bis 64 px, reiner Schmuck.
 `icon` bleibt das kleine Zeichen neben der Bezeichnung. Der Wert steht in `text-3xl`, in jedem Stil in Inter (DS20).
 
+**Kennzahl als Filter (#456, Status: Im Test):** `Metric` mit `pressed` und `onPressedChange` ist ein Schalter für die Liste darunter: ein Klick filtert, ein
+zweiter hebt auf. Gewählt zeigt sie Rand und Häkchen. `MetricGroup` (experimentell) fasst mehrere als benannte Gruppe zusammen, alle gleich
+gross. Derselbe Filter steht in `FilterChips` (2.82) und lässt sich dort entfernen. Mit `href` bleibt sie ein Link.
+
 ### 2.38a Seitenkopf mit Bild (#444) – `PictureHeader`
 
 Rücksprung, Überzeile, Titel, Kennzeichen, eine Aktion, Werkzeuge oben rechts. Jede Zeile hält ihren Platz frei, auch leer: Der
@@ -644,6 +677,14 @@ Tooltip mit Maus, Tastatur und Antippen, statt `title`, das auf dem Handy fehlt.
 Bezeichnung («3 ungelesen»). **Avatar:** Bild oder Initialen (erster und letzter Namensteil); nie Fotos von
 Schülerinnen und Schülern. Gruppe überlappend mit «+n». Mit `colored` (#414, Status: Erledigt)
 hat die Fläche eine von vier Farben, fest je Name; sie hilft beim Wiederfinden und bedeutet nichts. Kein Rot, das wirkt wie ein Fehler.
+`ValueBadge` kennt `icon` für ein Symbol vor dem Text (#453).
+
+### 2.39a Bearbeitungsstand (#453, GUIDELINE §2.1) – `StatusBadge`
+
+Farbe und Symbol gibt die Bedeutung vor, den Text das Modul: `open` grau, `planned` gestrichelt, `active` blau, `done` grün, `due` orange, `overdue` rot.
+Fachliche Stände werden der passenden Bedeutung zugeordnet und erhalten mit `icon` ein eigenes Symbol, «Mit Rückfrage» ist `active` mit
+Fragezeichen (Kachel vom 27.12.2026). Jede Bedeutung hat ein anderes Symbol, damit sie auch in Graustufen erkennbar ist. Experimenteller Einstieg.
+Status: Im Test.
 
 ### 2.40 Akkordeon (#138) – `Accordion`
 
@@ -659,6 +700,10 @@ Balken für Import, Versand oder Abgabe: **bestimmt** mit Prozent als Text (und 
 Balken** (`MeterBar`, z. B. Lizenzen): «38 von 50» als Text, ab 90 % Warnfarbe, voll mit Fehlerfarbe und «(voll)»,
 darüber «(1 zu viel)» (#386).
 Ringe im Cockpit bleiben `ProgressRing`.
+
+**Erledigtes (#454, Status: Im Test):** `CountProgress` zeigt «180 von 240», wahlweise mit Prozent. Voll ist grün mit Häkchen (oder neutral mit `fullTone`), nie rot; 100 %
+steht erst da, wenn alles erledigt ist. Bildschirmleser hören «180 von 240». `CountProgressList` richtet mehrere Zeilen in gleichen Spalten
+aus, auf dem Handy steht der Balken darunter. Für Kontingente (Lizenzen, Speicher) bleibt `MeterBar`. Experimenteller Einstieg.
 
 ### 2.42 Diagramme (#138) – `BarChart`, `LineChart`, `DonutChart`
 
@@ -794,6 +839,10 @@ lässt den Browser beim Schliessen oder Neuladen warnen; innerhalb des Moduls fr
 statt `disabled`: Der Fokus bleibt nach dem Speichern, die Eingabetaste sendet nichts. `SaveButton` (experimentell) ist derselbe
 Knopf für Dialoge und Seitenpanels. `dirty` mit dem vergleichen, was gesendet wurde, nicht mit dem Stand beim Antworten.
 
+**Leisten unten (#448, Status: Im Test):** Jede Leiste, die unten klebt (`FormActions`, `SelectionBar`, `WorklistBar`, eigene im Modul), setzt über der Fusszeile auf:
+`bottom: var(--app-footer-height, 0px)`. `AppFooter` misst ihre Höhe selbst und setzt den Wert nur, solange sie klebt; sonst liegt die Leiste ganz unten.
+`Dialog` und `Sheet` setzen den Wert auf 0. Ein eigener Scrollbereich im Modul, der nicht bis zur Fusszeile reicht, setzt `--app-footer-height: 0px` selbst.
+
 ### 2.52 Spaltenzuordnung (#149) – `ColumnMapping`, `parseCsv`, `guessMapping`
 
 Für den Import (KONZEPT-OBERFLAECHE 3.15): Tabelle «Feld – Spalte der Datei – Beispiel», je Zielfeld eine Auswahl;
@@ -814,7 +863,7 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
   Bildschirmleser, Legende unter dem Kalender). Die Daten liefert das Modul (Einstellung des Admins, Import .ics); das
   Paket kennt keine kantonalen Feiertage.
 - Termine in der Farbe aus dem Farbkonzept (`ValueColor`, je Kategorie), provisorische gestrichelt mit Text,
-  Wiederholung mit Symbol. Mehrtägige Termine erscheinen an jedem Tag.
+  Wiederholung mit Symbol. Mehrtägige Termine laufen im Monat als Balken, in Woche, Tag und Agenda stehen sie an jedem Tag.
 - **Tastatur** im Monat und im Mini-Kalender wie in der Datumsauswahl (2.32): Pfeile ±1 Tag/Woche, Bild auf/ab ±1 Monat
   (Shift ±1 Jahr), Pos1/Ende, Enter öffnet den Tag. Termine im Monat öffnen sich per Maus oder über die Tagesansicht.
 - **Heute** hat in allen Ansichten die Fläche `primary`, in der `Agenda` das Wort «heute» (#273). Der Name von Terminen
@@ -822,6 +871,19 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
 - **Schmal** (unter `md`): «Woche» zeigt die `Agenda` (Liste nach Tagen); Monat scrollt waagrecht.
 - `Agenda`: Liste nach Tagen, leere Tage fallen weg, Feiertage und schulfreie Tage bleiben («Keine Termine.»).
 - Datumshilfen ohne Abhängigkeit in `src/lib/calendar.ts` (`addDays`, `isoWeek`, `monthWeeks`, `formatDayLong` …).
+- **Planen in Woche und Tag** (#451, Status: Im Test): `onSlotSelect` meldet Tag und Uhrzeit einer freien Stelle, eingerastet auf `slotMinutes` (Vorgabe 15).
+  Termine mit `draggable` lassen sich ziehen (`onEventMove`), Einträge von ausserhalb mit `calendarDragProps` (experimentell, `onExternalDrop`);
+  ein gestrichelter Rahmen zeigt die neue Zeit. Ob sie passt, prüft das Modul, auch bei belegten Zeiten.
+- **Ohne Ziehen** (Pflicht, WCAG 2.5.7): «+» je Tag, auf dem Handy «Termin hinzufügen», und ein Klick auf den Termin öffnen das Formular des Moduls. Ziehen
+  gibt es auf Touchgeräten nicht. Wer `onEventMove` nutzt, muss darum auch `onEventSelect` anbieten. Mehrtägige Termine sind nicht ziehbar.
+  Ein abgelegter Termin endet spätestens um 23:59, weil Zeitfelder «24:00» nicht kennen.
+- **Belegte Zeiten** (`busy`): schraffiert, ohne Grund, für Bildschirmleser «Belegt, 08:00–11:45». Der Server liefert den Grund gar nicht erst mit
+  (Datenminimierung).
+- **Stunden:** Liegt ein Termin ausserhalb von `hours`, erweitert sich das Raster.
+- **Kategorien** (`categories`, #452, Status: Im Test): Farbe, Symbol und Name, auch in der Legende. Die Reihenfolge bestimmt das Modul (Kachel vom 27.12.2026): Die erste ist
+  die wichtigste und färbt in der Jahresansicht den Tag; der Text nennt alle.
+- **Balken im Monat** (#452): durchgehend über die Woche, Pfeile zeigen die Fortsetzung. Balken und Termine eines Tages teilen sich drei Plätze, der Rest
+  steht als «+2 weitere».
 
 ### 2.54 Termine bearbeiten (#151) – `EventCard`, `EventEditor`, `RecurrenceEditor`, `SlotPicker`, `Availability`
 
@@ -1476,6 +1538,20 @@ document.documentElement.lang = sprache;
 
 Ruft ein Modul Hilfsfunktionen mit Text selbst auf (z. B. `formatDayLong`, `describeRecurrence`), zeichnet `useUiLanguage()` die
 Komponente beim Wechsel neu. `XXX_LABELS` erst beim Zeichnen lesen, nicht beim Laden der Datei kopieren.
+
+### 2.90 Liste abarbeiten (#457) – `WorklistBar`, `WorklistItem`, `useWorklist`, `worklistStep`
+
+Kennung `EDX-UI:abarbeiten`. Einträge nacheinander prüfen, ohne zurück zur Liste. Gebaut nach der Beschreibung im Issue. Experimenteller Einstieg.
+Status: Im Test.
+
+- **Leiste:** «Noch 12 zu prüfen», «Zur Liste», «Überspringen» und die Hauptaktion «Bestätigen und nächster Eintrag», beim letzten «… und zur Liste». Sie
+  klebt über der Fusszeile (2.51). Auf dem Handy stehen die Knöpfe untereinander, die Hauptaktion oben.
+- **Reihenfolge** nach Filter und Sortierung beim Start (`start(ids)`), danach fest: Erledigte fallen oft aus dem Filter. Übersprungene zählen
+  weiter als offen. Hat jeder Eintrag eine eigene Adresse, merkt sich das Modul die Reihenfolge und rechnet mit `worklistStep`.
+- **Doppelklick:** Nach Klick und Wechsel sind Hauptaktion und «Überspringen» 0,9 Sekunden gesperrt; gibt `onDone` ein Promise zurück, bis es fertig ist.
+- **Fehler:** Lehnt das Promise ab, steht «Speichern fehlgeschlagen» in der Leiste und der Eintrag bleibt offen. `onError` meldet ihn dem Modul.
+- **Eingaben wandern nicht mit:** `WorklistItem` baut den Inhalt je Eintrag neu auf und setzt den Fokus auf den Titel, auch beim ersten Eintrag. Was das Modul ausserhalb hält,
+  setzt es selbst zurück.
 
 ## 3. Technik und Tokens
 

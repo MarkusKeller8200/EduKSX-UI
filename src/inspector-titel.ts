@@ -49,6 +49,7 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     geraetevorschau: 'Gerätevorschau',
     'geschuetzter-wert': 'Geschützter Wert (ProtectedValue)',
     'geteilte-ansicht': 'Geteilte Ansicht (SplitView)',
+    abarbeiten: 'Liste abarbeiten (WorklistBar)',
     hinweisbox: 'Hinweisbox',
     'history-list': 'Änderungsverlauf (HistoryList)',
     kalender: 'Kalenderansichten',

@@ -30,6 +30,17 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Seitenkopf mit Bild (#444):** `PictureHeader`, auf jeder Seite gleich hoch, im Stil Klassisch ohne Bild. `EDX-UI:karten`
 - **Vier Regeln in der Guideline (#445, GUIDELINE §3.1):** Knöpfe gleich gross, Gesperrtes mit Grund, Fehlendes direkt ergänzen,
   Stile nur in der Darstellung verschieden. `EDX-UI:allgemein`
+- **Wochenkalender planen (#451):** `CalendarView` meldet freie Stellen (`onSlotSelect`), Termine und Einträge von ausserhalb lassen sich ziehen
+  (`onEventMove`, `onExternalDrop`, `calendarDragProps`), belegte Zeiten sind schraffiert (`busy`). `EDX-UI:kalender`
+- **Kategorien im Kalender (#452):** `categories` mit Farbe, Symbol und Name, auch in Legende und Jahresansicht. `EDX-UI:kalender`
+- **Bearbeitungsstand (#453, GUIDELINE §2.1):** `StatusBadge` mit einheitlichen Farben und Symbolen; `ValueBadge` kennt `icon`. `EDX-UI:badges`
+- **Fortschritt mit Anzahl (#454):** `CountProgress` und `CountProgressList`, voll ist grün statt rot. `EDX-UI:fortschritt`
+- **Auswahl als Knöpfe (#455):** `ChoiceButtons` mit Tasten, Leeren und gesperrten Möglichkeiten mit Grund. `EDX-UI:umschalter`
+- **Kennzahl als Filter (#456):** `Metric` kennt `pressed` und `onPressedChange`, `MetricGroup` fasst mehrere zusammen. `EDX-UI:karten`
+- **Liste abarbeiten (#457):** `WorklistBar`, `WorklistItem`, `useWorklist` und `worklistStep`. `EDX-UI:abarbeiten`
+- **Hilfe im Seitenpanel (#458):** `HelpSheet`. `EDX-UI:seitenpanel`
+- **Ohne Treffer zurücksetzen (#450):** `DataTable` und `TableEmpty` bieten «Suche und Filter zurücksetzen» an; für Filter der Seite `filtered` und
+  `onResetFilters`. `EDX-UI:tabellen`, `EDX-UI:tabelle`
 
 ### Geändert
 
@@ -39,9 +50,14 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   wird `'campus-2d'`. `EDX-UI:erscheinungsbild`
 - **Übernahme nötig:** `FormActions` sperrt «Speichern» bei `dirty={false}` und nennt den Grund (#440). Formulare, die ohne
   Änderung gesendet werden dürfen, übergeben `dirty` nicht. `EDX-UI:muster-formular`
+- **Mehrtägige Termine im Monat (#452):** laufen als durchgehender Balken statt an jedem Tag einzeln. `EDX-UI:kalender`
+- **Stunden im Kalender (#451):** Termine ausserhalb von `hours` erweitern das Raster von Woche und Tag. `EDX-UI:kalender`
+- **Leere Tabelle ohne Filter (#450):** zeigt «Keine Einträge.» statt des Hinweises auf Suche und Filter. `EDX-UI:tabellen`
 
 ### Behoben
 
+- **Angeheftete Speichern-Leiste (#448):** `FormActions sticky` liegt über der Fusszeile statt darauf. `EDX-UI:muster-formular`
+- **Reiter nach dem Speichern (#449):** `useTabParam` behält den Reiter, wenn der Server auf dieselbe Seite ohne Reiter umleitet. `EDX-UI:reiter`
 - **`dark:` folgt dem Farbschema-Schalter (#436):** `theme.css` liefert die Variante mit, gebunden an `.dark`. Eine eigene Zeile
   `@custom-variant dark` im Modul kann entfallen. `EDX-UI:allgemein`
 - **Symbolknopf mit Menü (#438):** `DropdownMenu` gibt einem Knopf ohne Text den Namen aus `label`; `chevron={false}` lässt den Pfeil

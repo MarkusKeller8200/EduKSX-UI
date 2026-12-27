@@ -5,9 +5,19 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 27.12.2026 – Registry-Wünsche, Runde 2 (#448–#458)
+
+- Auftrag vom 27.12.2026 (Kachel «Alle elf wie vorgeschlagen»), alles in einem PR. Status: In Arbeit bis zum Merge, danach Im Test.
+- Entschieden mit derselben Kachel: Reiter merkt sich der Hook (#449), das Modul ordnet die Kategorien (#452), fachliche Stände erhalten eine der sechs
+  Bedeutungen (#453), links/rechts Wahl und auf/ab Zeile (#455), #457 nach der Beschreibung im Issue. Status: Erledigt.
+- Neu, experimentell: `StatusBadge`, `CountProgress`, `ChoiceButtons`, `MetricGroup`, `WorklistBar`, `HelpSheet`, `calendarDragProps`. Status: Im Test.
+- Sichtbar ohne Anpassung im Modul: Balken im Monat, erweitertes Stundenraster, Knopf bei null Treffern. Status: Im Test.
+- #457 mit dem Stand in Registry vergleichen, dieses Repository sieht den Code dort nicht. Status: Offen.
+- Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox (#399). Status: Offen.
+
 ## Nachtrag 27.12.2026 – Fehler und Wünsche aus Registry (#429, #436–#446)
 
-- Auftrag vom 27.12.2026 (Kachel «Fehler und alle Registry-Wünsche»), alles in PR #447. Status: In Arbeit bis zum Merge, danach Im Test.
+- Auftrag vom 27.12.2026 (Kachel «Fehler und alle Registry-Wünsche»), PR #447 gemergt (b3c4bf6). Status: Im Test.
 - Entschieden (Kacheln vom 27.12.2026): «Speichern» ist inaktiv, sobald ein Modul `dirty={false}` meldet (#440); zugeklappt steht die
   Summe am Hauptmenü (#446); der Seitenkopf mit Bild zeigt in Klassisch kein Bild (#444); eigene Knopfreihe `ButtonRow` (#445). Status: Erledigt.
 - Selbst gewählt, weil technisch: `TextButton` als eigener Baustein statt Änderung an `variant="link"` (#443); `cn` lässt die Anzeigeart

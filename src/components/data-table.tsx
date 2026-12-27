@@ -360,6 +360,10 @@ export type DataTableProps<T extends DataRow> = {
      * Ohne Gruppen (auch ohne `groups`) und Export, weil beides alle Zeilen braucht.
      */
     server?: DataTableServer;
+    /** Die Seite schränkt `rows` selbst schon ein (eigene Filter, `toolbarStart`, Kennzahlen); mit `onResetFilters` erscheint bei null Treffern der Knopf zum Zurücksetzen (#450) */
+    filtered?: boolean;
+    /** «Suche und Filter zurücksetzen»: setzt die eigenen Filter der Seite zurück; die der Tabelle und `search` (über `onSearchChange`) setzt sie selbst zurück */
+    onResetFilters?: () => void;
     className?: string;
 };
 
@@ -404,6 +408,8 @@ export function DataTable<T extends DataRow>({
     error,
     onRetry,
     server,
+    filtered = false,
+    onResetFilters,
     className,
 }: DataTableProps<T>) {
     const sprache = useUiLanguage();
@@ -524,6 +530,34 @@ export function DataTable<T extends DataRow>({
             {error}
         </Alert>
     ) : null;
+    // Null Treffer: Der Knopf erscheint nur, wenn etwas zurückzusetzen ist (#450)
+    const suchtSelbst = search.trim() !== '' && (searchProp === undefined || onSearchChange !== undefined);
+    const eingeschraenkt = search.trim() !== '' || Object.values(filters).some((v) => v.trim() !== '') || conditions.some(isComplete) || filtered;
+    const ruecksetzbar = suchtSelbst || Object.values(filters).some((v) => v.trim() !== '') || conditions.some(isComplete) || (filtered && onResetFilters !== undefined);
+    const huelle = useRef<HTMLDivElement>(null);
+    const zuruecksetzen = () => {
+        // Der Knopf verschwindet mit der leeren Zeile; das Suchfeld bleibt, sonst die Tabelle selbst
+        const ziel = huelle.current?.querySelector<HTMLElement>('input[type="search"]') ?? huelle.current;
+        if (ziel === huelle.current) ziel?.setAttribute('tabindex', '-1');
+        ziel?.focus();
+        setSearch('');
+        setFilters({});
+        setConditions([]);
+        onResetFilters?.();
+        setAnsage(tr('Suche und Filter zurückgesetzt'));
+    };
+    const leer = (
+        <>
+            {eingeschraenkt ? tr(LEER) : tr('Keine Einträge.')}
+            {ruecksetzbar && (
+                <div className="mt-3">
+                    <Button variant="outline" size="sm" onClick={zuruecksetzen}>
+                        {tr('Suche und Filter zurücksetzen')}
+                    </Button>
+                </div>
+            )}
+        </>
+    );
     const ersteLadung = loading && rows.length === 0;
     const gruppenSpalte = server || groups ? undefined : columns.find((c) => c.key === groupBy);
     const gruppen = useMemo(
@@ -1333,9 +1367,9 @@ export function DataTable<T extends DataRow>({
                     </div>
                 ))}
             {gefiltert.length === 0 && !loading && !error && (
-                <p data-edx="tabellen" data-slot="table-empty" className="rounded-md border border-border p-6 text-center text-sm text-muted-foreground">
-                    {tr(LEER)}
-                </p>
+                <div data-edx="tabellen" data-slot="table-empty" className="rounded-md border border-border p-6 text-center text-sm text-muted-foreground">
+                    {leer}
+                </div>
             )}
             {gruppen
                 ? gruppen.map((g, i) => {
@@ -1562,7 +1596,7 @@ export function DataTable<T extends DataRow>({
     );
 
     return (
-        <div data-edx="tabellen" data-slot="data-table" data-layout={darstellung} data-empty={shown.length === 0 || undefined} className={cn('grid grid-cols-[minmax(0,1fr)] gap-3', className)}>
+        <div ref={huelle} data-edx="tabellen" data-slot="data-table" data-layout={darstellung} data-empty={shown.length === 0 || undefined} className={cn('grid grid-cols-[minmax(0,1fr)] gap-3 outline-none', className)}>
             {handy ? (
                 <div className="grid gap-2">
                     <div className="flex items-center gap-2">
@@ -1788,7 +1822,7 @@ export function DataTable<T extends DataRow>({
                             <tr data-edx="tabellen" data-slot="table-empty">
                                 <td colSpan={cols.length + (selectable ? 1 : 0)} className="p-0">
                                     {/* so breit wie der sichtbare Bereich, damit der Hinweis nie daneben steht */}
-                                    <div className="sticky left-0 w-[100cqw] max-w-full p-6 text-center text-muted-foreground">{tr(LEER)}</div>
+                                    <div className="sticky left-0 w-[100cqw] max-w-full p-6 text-center text-muted-foreground">{leer}</div>
                                 </td>
                             </tr>
                         )}

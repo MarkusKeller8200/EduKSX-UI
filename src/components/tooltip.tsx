@@ -3,7 +3,7 @@ import { cn } from '../lib/cn';
 import { RAND, shiftIntoView, sichtbarerBereich } from '../lib/placement';
 
 export type TooltipProps = {
-    /** Text des Tooltips (kurz, ohne Bedienelemente darin) */
+    /** Text des Tooltips (kurz, ohne Bedienelemente darin); leer erscheint keiner */
     content: ReactNode;
     /** Genau ein fokussierbares Element, z. B. ein Knopf */
     children: ReactElement<{ 'aria-describedby'?: string }>;
@@ -90,7 +90,7 @@ export function Tooltip({ content, children, side = 'top', delay = 300, describe
             data-slot="tooltip-trigger"
         >
             {cloneElement(children, { 'aria-describedby': describedBy || undefined })}
-            {open && (
+            {open && content != null && (
                 <span
                     ref={blase}
                     id={id}
