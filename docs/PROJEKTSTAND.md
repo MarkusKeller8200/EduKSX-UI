@@ -1,5 +1,9 @@
 # EduKSX-UI – Projektstand
 
+> Stand 27.12.2026 (nach 0.17.0): Modul-Symbole mit einem Satz je Stil (Wie Stil, Klar, Campus 2D, Bühne), neue Symbole
+> für Bühne; Campus 3D und Bühne Podest nur für Internet- und Produktseiten (#427). Referenzbilder der Seite «Stil» neu.
+> Status: Im Test.
+
 > Stand 26.12.2026 (0.17.0): Version 0.17.0 «Tabelle, Anmeldung und Sprachen» veröffentlicht, auch auf npm. Status: Erledigt.
 > Prüfungen mit echten Geräten (#368, #398, #399) sind in 0.18.0. Status: Offen.
 >
