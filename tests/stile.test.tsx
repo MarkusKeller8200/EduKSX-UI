@@ -11,13 +11,13 @@ const leeren = () => {
     ['data-stil', 'data-symbole', 'data-kontrast', 'data-theme'].forEach((a) => root.removeAttribute(a));
 };
 
-// Stile neben dem Theme (DS20, #287): Klassisch, Campus, Bühne; Modul-Symbole und Startbild.
+// Stile neben dem Theme (DS20, #287): Klassisch, Campus, Bühne, Clay; Modul-Symbole und Startbild.
 describe('Stile', () => {
     beforeEach(leeren);
     afterEach(leeren);
 
-    it('sind Klassisch, Campus und Bühne', () => {
-        expect(APPEARANCE_STYLES.map((s) => s.name)).toEqual(['Klassisch', 'Campus', 'Bühne']);
+    it('sind Klassisch, Campus, Bühne und Clay', () => {
+        expect(APPEARANCE_STYLES.map((s) => s.name)).toEqual(['Klassisch', 'Campus', 'Bühne', 'Clay']);
     });
 
     const themes = [{ name: 'EduKSX - Orange', light: {}, dark: {} }, ...BUILTIN_THEMES];
@@ -43,6 +43,14 @@ describe('Stile', () => {
         expect(TOKENS_CSS).toMatch(/:root \{[^}]*--font-title: Inter, system-ui, sans-serif;/);
         expect(THEME_CSS).toContain('@utility typo-h1 {\n    font-family: var(--font-title);');
         expect(THEME_CSS).toContain('@utility typo-body {\n    font-family: var(--font-sans);');
+    });
+
+    it('Clay: Karten mit Schatten innen statt Rand, im Kontrastmodus und im Druck mit Rand', () => {
+        expect(TOKENS_CSS).toMatch(/\[data-stil="clay"\] \{[^}]*--shadow-card: 0 8px 22px 0 [^;]*, inset -3px -4px 8px 0 /);
+        const regeln = TOKENS_CSS.split('/* Plastisch:')[1].split('\n}\n')[0];
+        expect(regeln).toContain('@media screen {');
+        for (const r of regeln.match(/^ {4}:root.*\{$/gm)!) expect(r).toContain(':not([data-kontrast="an"])');
+        expect(TOKENS_CSS.match(/\/\* Plastisch:/g)).toHaveLength(1);
     });
 
     it('Fenster wechselt Stil und Symbole unabhängig vom Theme und setzt auf die Vorgabe des Moduls zurück', async () => {
@@ -88,6 +96,11 @@ describe('Stile', () => {
         window.localStorage.setItem('eduksx:modul-symbole', 'buehne-flach');
         new Function(colorSchemeInitScript())();
         expect(root).toHaveAttribute('data-symbole', 'buehne-flach');
+        window.localStorage.setItem('eduksx:stil', 'clay');
+        window.localStorage.setItem('eduksx:modul-symbole', 'clay');
+        new Function(colorSchemeInitScript())();
+        expect(root).toHaveAttribute('data-stil', 'clay');
+        expect(root).toHaveAttribute('data-symbole', 'clay');
         leeren();
         window.localStorage.setItem('eduksx:stil', 'x"onload');
         new Function(colorSchemeInitScript())();
@@ -105,18 +118,20 @@ describe('Modul-Symbole', () => {
         expect(resolveModuleSymbols('stil', 'campus', true)).toBe('klar');
         expect(resolveModuleSymbols('stil', 'buehne')).toBe('buehne-flach');
         expect(resolveModuleSymbols('stil', 'buehne', true)).toBe('klar');
+        expect(resolveModuleSymbols('stil', 'clay')).toBe('clay');
+        expect(resolveModuleSymbols('stil', 'clay', true)).toBe('klar');
         expect(resolveModuleSymbols('campus-2d', 'klassisch', true)).toBe('campus-2d');
         expect(moduleSymbolName('glossary')).toBe('glossary');
         expect(moduleSymbolName('gibt-es-nicht')).toBeUndefined();
     });
 
-    it('zeigt genau vier Kacheln; ein gespeichertes Campus 3D wird zu Campus 2D', () => {
+    it('zeigt genau fünf Kacheln; ein gespeichertes Campus 3D wird zu Campus 2D', () => {
         window.localStorage.setItem('eduksx:modul-symbole', 'campus-3d');
         expect(readAppearance().moduleSymbols).toBe('campus-2d');
         render(<AppearanceButton />);
         fireEvent.click(screen.getByRole('button', { name: 'Erscheinungsbild' }));
         const wahl = within(screen.getByRole('group', { name: 'Modul-Symbole' })).getAllByRole('radio');
-        expect(wahl.map((r) => r.getAttribute('aria-label'))).toEqual(['Wie Stil', 'Klar', 'Campus 2D', 'Bühne']);
+        expect(wahl.map((r) => r.getAttribute('aria-label'))).toEqual(['Wie Stil', 'Klar', 'Campus 2D', 'Bühne', 'Clay']);
         expect(wahl[2]).toBeChecked();
     });
 
@@ -131,9 +146,9 @@ describe('Modul-Symbole', () => {
         await waitFor(() => expect(screen.getByRole('img', { name: 'B' })).toHaveAttribute('data-set', 'buehne-podest'));
     });
 
-    it('alle 30 Symbole gibt es in Campus und Bühne, hell und dunkel', async () => {
+    it('alle 30 Symbole gibt es in Campus, Bühne und Clay, hell und dunkel', async () => {
         const { EDUKSX_ICON_NAMES } = await import('../src');
-        for (const set of [await import('../src/generated/campus-2d'), await import('../src/generated/campus-3d'), await import('../src/generated/buehne-flach'), await import('../src/generated/buehne-podest')]) {
+        for (const set of [await import('../src/generated/campus-2d'), await import('../src/generated/campus-3d'), await import('../src/generated/buehne-flach'), await import('../src/generated/buehne-podest'), await import('../src/generated/clay-2d')]) {
             for (const f of [set.hell, set.dunkel]) {
                 expect(Object.keys(f).sort()).toEqual([...EDUKSX_ICON_NAMES].sort());
                 for (const svg of Object.values(f)) expect(svg).not.toMatch(/<script|<image|\son\w+=|href="(?!#)|url\((?!#)/i);
@@ -160,7 +175,7 @@ describe('Modul-Symbole', () => {
 });
 
 describe('Startbild (PublicHero)', () => {
-    it.each(['klassisch', 'campus', 'buehne'] as const)('%s: gleicher Text, ein H1, ohne Befund', async (stil) => {
+    it.each(['klassisch', 'campus', 'buehne', 'clay'] as const)('%s: gleicher Text, ein H1, ohne Befund', async (stil) => {
         const { container } = render(
             <main>
                 <PublicHero stil={stil} title="Schule, die" highlight="verbindet." description="Text" actions={<Button>Los</Button>} modules={[{ icon: 'glossary', name: 'Glossary', description: 'Begriffe' }]} />

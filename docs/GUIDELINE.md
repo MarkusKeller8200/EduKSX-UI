@@ -91,7 +91,7 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
   Zugänge für Externe haben dieselben Umschalter für Ansicht und Farbschema (#71). PDFs bleiben immer hell.
   Module mit Seitenleiste: schlankere Kopfzeile nach §4.2.
 - **Modul-Icon links oben (Pflicht, #361):** Jedes Modul zeigt sein Icon vor der Wortmarke, immer in der Fassung, die
-  unter «Erscheinungsbild» gilt (Klar, Campus 2D, Bühne; «Wie Stil» nach KONZEPT-OBERFLAECHE §2.1a). `AppHeader` macht
+  unter «Erscheinungsbild» gilt (Klar, Campus 2D, Bühne, Clay; «Wie Stil» nach KONZEPT-OBERFLAECHE §2.1a). `AppHeader` macht
   das von selbst aus `currentModule` bzw. `product`; kein eigenes `icon` übergeben. Ohne eigenes Icon im Set steht das
   Icon «EduKSX». Unter 360 px Breite entfällt es in der Kopfzeile mit Handy-Menü und steht oben im Menü.
   Module ohne Seitenleiste (#275): `sticky`, auf dem Handy eine Zeile mit Menü links (`mobileMenu`) und Symbolen rechts

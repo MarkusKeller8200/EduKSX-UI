@@ -84,7 +84,7 @@ export function StilSeite() {
                             <Anwendung stil={s.key} />
                         </Example>
                     ))}
-                    {(['klar', 'campus-2d', 'buehne-flach', 'campus-3d', 'buehne-podest'] as ModuleSymbolSet[]).map((set) => (
+                    {(['klar', 'campus-2d', 'buehne-flach', 'clay', 'campus-3d', 'buehne-podest'] as ModuleSymbolSet[]).map((set) => (
                         <Example key={set} label={`Modul-Symbole ${MODULE_SYMBOLS_LABELS[set].name}`}>
                             <ul className="grid grid-cols-3 gap-4 text-center text-xs sm:grid-cols-6 lg:grid-cols-10">
                                 {EDUKSX_ICON_NAMES.map((n) => (
@@ -108,7 +108,7 @@ import { ModuleSymbol, PublicHero } from '@eduksx/ui/experimental';
     styles={APPEARANCE_STYLES}        // freigegebene Stile; nur einer = keine Auswahl
 />
 
-// Symbol eines Moduls im gewählten Set (Klar, Campus 2D, Bühne)
+// Symbol eines Moduls im gewählten Set (Klar, Campus 2D, Bühne, Clay)
 <ModuleSymbol name="glossary" size={32} />
 
 // Internet- und Produktseiten: plastische Symbole fest setzen, nicht wählbar
@@ -123,9 +123,10 @@ import { ModuleSymbol, PublicHero } from '@eduksx/ui/experimental';
 `}
             pruefen={[
                 'Oben im Fenster «Erscheinungsbild» den Stil wechseln: Theme, Inhalt und Bedienung bleiben gleich',
-                'Modul-Symbole unabhängig vom Stil wechseln; «Wie Stil» zeigt im Stil Campus die 2D-Symbole und im Stil Bühne die flachen Bühne-Symbole',
-                'Fenster «Erscheinungsbild»: genau vier Kacheln (Wie Stil, Klar, Campus 2D, Bühne); Campus 3D und Bühne Podest nur hier unten',
-                'Alle drei Stile hell, dunkel und mit erhöhtem Kontrast; im Kontrastmodus ohne Verlauf und Schatten',
+                'Modul-Symbole unabhängig vom Stil wechseln; «Wie Stil» zeigt im Stil Campus die 2D-Symbole im Stil Bühne die flachen Bühne-Symbole und im Stil Clay die Clay-Symbole',
+                'Fenster «Erscheinungsbild»: genau fünf Kacheln (Wie Stil, Klar, Campus 2D, Bühne, Clay); Campus 3D und Bühne Podest nur hier unten',
+                'Clay: Karten, Kacheln und Kennzahlen wirken plastisch ohne Rand, Felder und Knöpfe bleiben ruhig; Kopf- und Fusszeile in der Farbe der Seite',
+                'Alle vier Stile hell, dunkel und mit erhöhtem Kontrast; im Kontrastmodus ohne Verlauf und Schatten',
                 'Campus und Bühne: Titel in Space Grotesk, Fliesstext, Bedienung und Wortmarke in Inter',
                 'Startbild auf dem Handy: Text zuerst, Bild darunter, nichts läuft seitlich hinaus',
                 'Neu laden behält Stil und Symbole ohne Aufblitzen',

@@ -53,7 +53,7 @@ export const APPEARANCE_THEMES: ThemeOption[] = [
 ];
 
 export type StilOption = { key: Stil; name: string; description: string };
-/** Mitgelieferte Stile (DS20): Klassisch, Campus, Bühne. */
+/** Mitgelieferte Stile (DS20): Klassisch, Campus, Bühne, Clay. */
 export const APPEARANCE_STYLES: StilOption[] = STYLES.map((s) => ({ key: s.key, name: s.name, description: s.description }));
 
 export const MODULE_SYMBOLS_LABELS: Record<ModuleSymbols | ModuleSymbolSet, { name: string; description: string }> = texts({
@@ -61,6 +61,7 @@ export const MODULE_SYMBOLS_LABELS: Record<ModuleSymbols | ModuleSymbolSet, { na
     klar: { name: 'Klar', description: 'heutige Symbole' },
     'campus-2d': { name: 'Campus 2D', description: 'flach mit Verlauf' },
     'buehne-flach': { name: 'Bühne', description: 'kräftige Flächen' },
+    clay: { name: 'Clay', description: 'wie aus Knete' },
     // nicht wählbar, nur für Internet- und Produktseiten
     'campus-3d': { name: 'Campus 3D', description: 'plastisch' },
     'buehne-podest': { name: 'Bühne Podest', description: 'plastisch' },
@@ -238,7 +239,7 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
                 {styles.length > 1 && (
                     <fieldset className="grid gap-2">
                         <legend className="mb-2 text-sm font-semibold text-foreground">{tr('Stil')}</legend>
-                        <div className="grid gap-2 sm:grid-cols-3">
+                        <div className={cn('grid gap-2', styles.length % 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}>
                             {styles.map((s) => (
                                 <label key={s.key} className={cn(OPTION, 'flex-col items-stretch')}>
                                     <StilMuster stil={s.key} />

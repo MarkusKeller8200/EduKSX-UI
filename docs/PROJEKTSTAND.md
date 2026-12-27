@@ -1,5 +1,7 @@
 # EduKSX-UI – Projektstand
 
+> Stand 27.12.2026 (nach 0.17.0): Vierter Stil «Clay» mit eigenen Modul-Symbolen (#430). Glas bleibt vorgemerkt. Status: Im Test.
+
 > Stand 27.12.2026 (nach 0.17.0): Modul-Symbole mit einem Satz je Stil (Wie Stil, Klar, Campus 2D, Bühne), neue Symbole
 > für Bühne; Campus 3D und Bühne Podest nur für Internet- und Produktseiten (#427). Referenzbilder der Seite «Stil» neu.
 > Status: Im Test.

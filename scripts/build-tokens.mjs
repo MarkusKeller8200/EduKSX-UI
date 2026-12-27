@@ -102,7 +102,7 @@ const rgba = (hex) => {
     const [r, g, b, a] = [1, 3, 5, 7].map((i) => parseInt(hex.slice(i, i + 2), 16));
     return `rgb(${r} ${g} ${b} / ${Math.round((a / 255) * 100) / 100})`;
 };
-const shadowCss = (layers) => layers.map((l) => `${l.offsetX} ${l.offsetY} ${l.blur} ${l.spread} ${rgba(l.color)}`).join(', ');
+const shadowCss = (layers) => layers.map((l) => `${l.inset ? 'inset ' : ''}${l.offsetX} ${l.offsetY} ${l.blur} ${l.spread} ${rgba(l.color)}`).join(', ');
 const shadows = entries(tokens.shadow).map(([name, t]) => ({
     name,
     light: shadowCss(t.$value),
@@ -123,7 +123,7 @@ const flaeche = (stops) => {
 };
 const stile = Object.entries(stilFile).map(([key, s]) => {
     if (!/^[a-z0-9-]+$/.test(key)) throw new Error(`Stil ${key}: Schlüssel nur a-z, 0-9, -`);
-    for (const k of Object.keys(s)) if (!['name', 'description', 'font', 'radius', 'shadow', 'page', 'hero', 'titleSize'].includes(k)) throw new Error(`Stil ${key}: unbekannter Abschnitt ${k}`);
+    for (const k of Object.keys(s)) if (!['name', 'description', 'font', 'radius', 'shadow', 'page', 'hero', 'titleSize', 'raised'].includes(k)) throw new Error(`Stil ${key}: unbekannter Abschnitt ${k}`);
     for (const k of Object.keys(s.radius ?? {})) if (!radii.some((r) => r.name === k)) throw new Error(`Stil ${key}: unbekannte Rundung ${k}`);
     for (const k of Object.keys(s.shadow ?? {})) if (!shadows.some((x) => x.name === k)) throw new Error(`Stil ${key}: unbekannter Schatten ${k}`);
     const flaechen = (mode) =>
@@ -139,6 +139,7 @@ const stile = Object.entries(stilFile).map(([key, s]) => {
         page: s.page ?? null,
         hero: s.hero ?? null,
         titleSize: s.titleSize ?? null,
+        raised: s.raised === true,
         // Volles Set, damit ein Bereich nie Werte eines äusseren Stils erbt.
         light: [['font-title', s.font?.title ? fontStack({ $value: s.font.title }) : fontTitle], ...radii.map((r) => [`radius-${r.name}`, s.radius?.[r.name] ?? r.value]), ...schatten('light'), ...flaechen('light')],
         dark: [...schatten('dark'), ...flaechen('dark')],
@@ -235,12 +236,21 @@ const tokensCss = mitPrimaryShade(
             /* Ein Bereich mit anderem Stil behält seine eigene Titelgrösse (#303) */
             const titel = `${sel} [data-slot="page-header"] h1:not(${sel} [data-stil]:not(${sel}) *)`;
             const vars = (list) => lines(list.map(([n, v]) => `    --${n}: ${v};`));
+            /* Nur in diesem Stil, nicht in einem Bereich mit anderem Stil; am Wurzelelement oder darunter */
+            const nurHier = (ziel) => `:root:not([data-kontrast="an"]) :is(${sel}, ${sel} *):is(${ziel}):not(${sel} [data-stil]:not(${sel}) *)`;
             return (
                 `/* Stil «${s.name}» */\n${sel} {\n${vars(s.light)}\n}\n\n` +
                 `.dark${sel},\n.dark ${sel},\n${sel} .dark {\n${vars(s.dark)}\n}\n\n` +
                 (s.titleSize
                     ? `${titel} {\n    font-size: ${s.titleSize.mobile};\n    line-height: ${tokens.font.leading.tight.$value};\n}\n\n` +
                       `@media (min-width: ${mdBreakpoint}) {\n    ${titel} {\n        font-size: ${s.titleSize.desk};\n    }\n}\n\n`
+                    : '') +
+                (s.raised
+                    ? '/* Plastisch: der Schatten zeigt den Rand, die Leisten gehören zur Seite. Im Kontrastmodus und im Druck bleibt der Rand. */\n' +
+                      `@media screen {\n    ${nurHier('.shadow-card.border-border, .shadow-flat')} {\n        border-color: transparent;\n    }\n\n` +
+                      /* DataTable: eine Fläche wie die fixierten Spalten, plastisch wie eine Karte, ausser sie steht schon in einer */
+                      `    ${nurHier('[data-slot="data-table"] > .border')}:not(.shadow-card *) {\n        border-color: transparent;\n        background-color: var(--background);\n        box-shadow: var(--shadow-card);\n    }\n\n` +
+                      `    ${nurHier('[data-slot="app-header"], [data-slot="app-footer"], [data-slot="sidebar"], [data-slot="sidebar-topbar"]')} {\n        background-color: var(--stil-page);\n    }\n}\n\n`
                     : '')
             );
         })
@@ -360,7 +370,7 @@ const generated =
     `/** Wählbare Stile (DS20, #287) mit den Flächen für die Kontrastprüfung */\n` +
     `export const STYLES = ${JSON.stringify(stile.map(({ key, name, description, page, hero }) => ({ key, name, description, page, hero })), null, 4)} as const;\n`;
 
-// Modul-Symbole Campus (#287) und Bühne: SVG-Text je Variante, im Paket eigene Dateien, die erst bei Bedarf geladen werden.
+// Modul-Symbole Campus (#287), Bühne und Clay: SVG-Text je Variante, im Paket eigene Dateien, die erst bei Bedarf geladen werden.
 const symbole = (familie, variante) => {
     const lesen = (ordner) =>
         Object.fromEntries(
@@ -382,7 +392,7 @@ writeFileSync(join(root, 'dist/tokens.css'), tokensCss);
 writeFileSync(join(root, 'dist/theme.css'), themeCss);
 writeFileSync(join(root, 'dist/eduksx.css'), eduksxCss);
 writeFileSync(join(root, 'src/generated/tokens.ts'), generated);
-for (const [f, v] of [['campus', '2d'], ['campus', '3d'], ['buehne', 'flach'], ['buehne', 'podest']]) writeFileSync(join(root, `src/generated/${f}-${v}.ts`), symbole(f, v));
+for (const [f, v] of [['campus', '2d'], ['campus', '3d'], ['buehne', 'flach'], ['buehne', 'podest'], ['clay', '2d']]) writeFileSync(join(root, `src/generated/${f}-${v}.ts`), symbole(f, v));
 // Nur für die Tests: erzeugte CSS als Text (wird nicht aus src/index.ts exportiert).
 writeFileSync(
     join(root, 'src/generated/css.ts'),

@@ -37,6 +37,12 @@ Verlauf. Freigegeben am 27.12.2026 durch die projektverantwortliche Person. «Fl
 «Podest» und Campus 3D sind nur für Internet- und Produktseiten (`<ModuleSymbol set="buehne-podest" />`). Quelle ist
 `buehne/build.py` (braucht `pip install shapely`), danach `npm run tokens`.
 
+## Clay
+
+`clay/2d`, `clay/2d-dark`: alle 30 Motive für den Stil Clay. Motive und Farben wie «Bühne flach», darüber Glanz und Schatten am Rand.
+Freigegeben am 27.12.2026 durch die projektverantwortliche Person. Quelle ist `clay/build.py`; nach einer Änderung an «Bühne flach»
+neu ausführen, danach `npm run tokens`.
+
 ## Gestaltung
 
 - 24er-Raster, Strichstärke 1,75, runde Enden und Ecken

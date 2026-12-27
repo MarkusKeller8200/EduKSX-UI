@@ -1127,6 +1127,7 @@ export const en: UiCatalog = {
         'Werte als Text': 'Values as text',
         'Widerrufen': 'Revoke',
         'widerrufen': 'revoked',
+        'wie aus Knete': 'like modelling clay',
         'Wie Stil': 'Same as style',
         'Wie System': 'Same as system',
         'wie Zeile {n}': 'same as row {n}',

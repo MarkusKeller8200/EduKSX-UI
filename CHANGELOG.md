@@ -15,9 +15,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   zeigt sie im Stil Bühne. Dazu «Bühne Podest» für Internet- und Produktseiten, fest über `ModuleSymbol set="buehne-podest"`.
   `EDX-UI:stil`
 
+- **Stil Clay mit eigenen Modul-Symbolen (#430):** Vierter Stil neben Klassisch, Campus und Bühne: Karten, Kacheln und Kennzahlen
+  wirken plastisch statt mit Rand, Felder und Knöpfe bleiben ruhig. Dazu 30 Modul-Symbole «Clay», hell und dunkel; «Wie Stil»
+  zeigt sie im Stil Clay (KONZEPT-OBERFLAECHE §2.1a). `EDX-UI:stil`
+
 ### Geändert
 
-- **Übernahme nötig:** Unter «Erscheinungsbild» ist je Stil nur noch ein Satz Modul-Symbole wählbar: Wie Stil, Klar, Campus 2D, Bühne
+- **Übernahme nötig:** Unter «Erscheinungsbild» ist je Stil nur noch ein Satz Modul-Symbole wählbar: Wie Stil, Klar, Campus 2D, Bühne, Clay
   (#427). Campus 3D bleibt für Internet- und Produktseiten; eine gespeicherte Wahl wird zu Campus 2D. Module mit
   einer Kopie von `colorSchemeInitScript()` im HTML übernehmen den neuen Text, und `defaults.moduleSymbols: 'campus-3d'`
   wird `'campus-2d'`. `EDX-UI:erscheinungsbild`

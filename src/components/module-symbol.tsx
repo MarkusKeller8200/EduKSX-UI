@@ -13,6 +13,7 @@ const LADEN: Record<Nachladbar, () => Promise<Fassungen>> = {
     'campus-3d': () => import('../generated/campus-3d'),
     'buehne-flach': () => import('../generated/buehne-flach'),
     'buehne-podest': () => import('../generated/buehne-podest'),
+    clay: () => import('../generated/clay-2d'),
 };
 const geladen: Partial<Record<Nachladbar, Fassungen>> = {};
 
@@ -56,8 +57,8 @@ export type ModuleSymbolProps = {
 };
 
 /**
- * Symbol eines Moduls im gewählten Set (#287, KONZEPT-MARKE §6): Klar (freigegebenes Set, `EduksxIcon`), Campus 2D oder
- * Bühne. Campus 3D und Bühne Podest gibt es nur fest über `set`, für Internet- und Produktseiten. Bis das Set geladen ist, steht das klare Symbol in derselben Grösse da.
+ * Symbol eines Moduls im gewählten Set (#287, KONZEPT-MARKE §6): Klar (freigegebenes Set, `EduksxIcon`), Campus 2D,
+ * Bühne oder Clay. Campus 3D und Bühne Podest gibt es nur fest über `set`, für Internet- und Produktseiten. Bis das Set geladen ist, steht das klare Symbol in derselben Grösse da.
  */
 export function ModuleSymbol({ name, size = 24, set, title, className }: ModuleSymbolProps) {
     const gewaehlt = useModuleSymbols();
