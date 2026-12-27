@@ -577,7 +577,10 @@ function Seitenliste({ items, current, farbe, label, onSelect, className }: { it
             {items.map((it) =>
                 it.items?.length ? (
                     <li key={it.id} className="pt-2">
-                        <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">{it.label}</p>
+                        <p className="flex items-center gap-2 px-2 pb-1 text-xs font-medium text-muted-foreground">
+                            <span className="flex-1">{it.label}</span>
+                            <Anzahl count={it.count} countLabel={it.countLabel} />
+                        </p>
                         <Seitenliste items={it.items} current={current} farbe={farbe} label={it.label} onSelect={onSelect} />
                     </li>
                 ) : (

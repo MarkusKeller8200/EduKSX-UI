@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '../lib/cn';
 
 /*
@@ -16,14 +16,19 @@ export type ButtonRowProps = {
 };
 
 export function ButtonRow({ children, stack = true, minWidth, className }: ButtonRowProps) {
+    // `hidden` von aussen: Die Anzeigeart je Breite muss auch weg, sonst erscheint die Reihe ab `sm` wieder
+    const versteckt = className?.split(/\s+/).includes('hidden');
     return (
         <div
             data-edx="button"
             data-slot="button-row"
-            style={{ gridAutoColumns: `minmax(${minWidth ?? 'max-content'}, 1fr)` }}
+            // Nie schmaler als die längste Beschriftung; `minWidth` gilt am Knopf, nicht an der Spalte
+            style={{ gridAutoColumns: 'minmax(max-content, 1fr)', '--knopf-min': minWidth } as CSSProperties}
             className={cn(
                 'gap-2 [&>*]:w-full',
-                stack ? 'flex w-full flex-col-reverse sm:inline-grid sm:w-auto sm:grid-flow-col' : 'inline-grid grid-flow-col',
+                stack ? 'w-full flex-col-reverse sm:w-auto sm:grid-flow-col' : 'grid-flow-col',
+                !versteckt && (stack ? 'flex sm:inline-grid' : 'inline-grid'),
+                minWidth && '[&>*]:min-w-(--knopf-min)',
                 className,
             )}
         >

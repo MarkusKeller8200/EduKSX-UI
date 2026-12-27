@@ -1,4 +1,4 @@
-import { useId, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { useEffect, useId, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { useModal } from './dialog';
@@ -51,13 +51,26 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
     const ref = useModal(open);
     const titleId = useId();
     const descId = useId();
+    // Der Browser kann das Panel ohne Rückfrage schliessen (Zurück-Geste, wiederholtes Esc). Bleibt `open` danach stehen, weil
+    // das Modul zuerst fragt oder speichert, wird es wieder geöffnet; sonst wären die Eingaben nicht mehr erreichbar (#441).
+    const [geschlossen, setGeschlossen] = useState(0);
+    useEffect(() => {
+        if (geschlossen > 0 && open && ref.current && !ref.current.open) ref.current.showModal();
+        // Nur nach einem Schliessen durch den Browser, nicht bei jeder Änderung von `open` (das macht `useModal`)
+    }, [geschlossen]); // eslint-disable-line react-hooks/exhaustive-deps
+    const onClose = () => {
+        if (!open) return;
+        onOpenChange(false);
+        setGeschlossen((n) => n + 1);
+    };
     const onCancel = (e: SyntheticEvent) => {
         e.preventDefault();
         onOpenChange(false);
     };
     // Esc selbst behandeln: Beim zweiten Mal schliesst der Browser sonst ohne Rückfrage (Schutz gegen gefangene Dialoge, #441)
     const onKeyDown = (e: KeyboardEvent<HTMLDialogElement>) => {
-        if (e.key !== 'Escape' || e.defaultPrevented || (e.target as Element).closest('dialog') !== e.currentTarget) return;
+        // Während einer Eingabemethode (z. B. «^» auf dem Mac) bricht Esc nur das angefangene Zeichen ab
+        if (e.key !== 'Escape' || e.nativeEvent.isComposing || e.defaultPrevented || (e.target as Element).closest('dialog') !== e.currentTarget) return;
         e.preventDefault();
         onOpenChange(false);
     };
@@ -73,7 +86,7 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
             aria-labelledby={titleId}
             aria-describedby={description ? descId : undefined}
             onCancel={onCancel}
-            onClose={() => open && onOpenChange(false)}
+            onClose={onClose}
             onKeyDown={onKeyDown}
             onClick={onClick}
             className={cn(

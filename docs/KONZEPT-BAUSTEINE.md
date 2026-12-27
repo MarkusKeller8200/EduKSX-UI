@@ -433,6 +433,7 @@ Schriftzug, z. B. «Administration», setzt `area` (#313), auf dem Handy ausgebl
 
 `Sheet` mit Formular, im Fuss «Abbrechen» und «Speichern» (`SaveButton`, 2.51); die Eingabetaste speichert. Solange `dirty` gilt, fragt jeder
 Weg hinaus «Änderungen verwerfen?»: Esc, Klick daneben, «Schliessen», «Abbrechen». Während `saving` bleibt das Panel offen.
+Schliesst der Browser es von sich aus (Zurück-Geste), öffnet `Sheet` es wieder, solange `open` gilt.
 Nach dem Verwerfen setzt das Modul die Eingaben in `onDiscard` zurück. Danach steht der Fokus wieder auf dem auslösenden
 Knopf. Experimenteller Einstieg. Status: Im Test.
 
@@ -446,6 +447,7 @@ erreichbar. Reiter mit oder ohne Symbol (16 px, immer mit Text). Ein **gesperrte
 **Reiter einer Seite (#442, Status: Im Test):** `hint` zeigt einen Punkt am Reiter, der Text («Angaben fehlen») wird vorgelesen; im Reiter
 selbst steht er zusätzlich sichtbar. `size="lg"` für die Reiter einer ganzen Seite. `useTabParam(tabs)` (experimentell) hält die Wahl
 in der Adresse (`?tab=…`), ohne einen Router vorauszusetzen; unbekannte Werte ergeben den ersten Reiter.
+Ein Link des Routers auf einen anderen Reiter wirkt sofort, wo der Browser ihn meldet (Navigation API), sonst ab dem nächsten Rendern der Seite.
 
 ### 2.20 Seitenweise Anzeige (#136) – `Pagination`
 

@@ -2,10 +2,18 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 const EVENT = 'eduksx:tab-param';
 
+// Navigation API: meldet auch `pushState` eines Routers. Ältere Browser kennen sie nicht, dort gilt die neue Adresse ab dem nächsten Rendern.
+const navigation = () => (window as { navigation?: EventTarget }).navigation;
+
 function subscribe(cb: () => void) {
+    // Verzögert, weil Router die Adresse auch während eines Effekts wechseln
+    const spaeter = () => queueMicrotask(cb);
+    const nav = navigation();
+    nav?.addEventListener('currententrychange', spaeter);
     window.addEventListener('popstate', cb);
     window.addEventListener(EVENT, cb);
     return () => {
+        nav?.removeEventListener('currententrychange', spaeter);
         window.removeEventListener('popstate', cb);
         window.removeEventListener(EVENT, cb);
     };

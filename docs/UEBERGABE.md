@@ -14,6 +14,8 @@ nachführen.
   weg, wenn später `hidden` steht (#439). Regel 4 der Guideline gilt für alle vier Stile. Status: Im Test.
 - Referenzbilder erneuert: 28 Bilder auf sieben Seiten (Button, Karten, Menü, Reiter, Seitenpanel, Muster Einstellungen und Formular).
   In den zwei Mustern zeigt sich nur das gesperrte «Speichern» mit Grund. Status: Erledigt.
+- Code-Review vor dem Merge: sechs Fehler behoben (Seitenpanel nach Schliessen durch den Browser und bei Eingabemethoden, Zahl der
+  Untergruppe, `ButtonRow` mit `hidden` und `minWidth`, `useTabParam` bei Links des Routers). Status: Im Test.
 - Neue Bausteine im experimentellen Einstieg: `SaveButton`, `EditSheet`, `TextButton`, `ButtonRow`, `PictureHeader`, `useTabParam`.
 - Übernahme in Registry und Glossary mit dem nächsten Release; `FormActions` ist «Übernahme nötig». Status: Offen.
 - Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox (#399). Status: Offen.
