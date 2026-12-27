@@ -1,4 +1,4 @@
-import { useId, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { useId, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton } from './button';
 import { useModal } from './dialog';
@@ -55,6 +55,12 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
         e.preventDefault();
         onOpenChange(false);
     };
+    // Esc selbst behandeln: Beim zweiten Mal schliesst der Browser sonst ohne Rückfrage (Schutz gegen gefangene Dialoge, #441)
+    const onKeyDown = (e: KeyboardEvent<HTMLDialogElement>) => {
+        if (e.key !== 'Escape' || e.defaultPrevented || (e.target as Element).closest('dialog') !== e.currentTarget) return;
+        e.preventDefault();
+        onOpenChange(false);
+    };
     const onClick = (e: MouseEvent<HTMLDialogElement>) => {
         if (e.target === e.currentTarget) onOpenChange(false);
     };
@@ -68,6 +74,7 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
             aria-describedby={description ? descId : undefined}
             onCancel={onCancel}
             onClose={() => open && onOpenChange(false)}
+            onKeyDown={onKeyDown}
             onClick={onClick}
             className={cn(
                 'fixed inset-0 border-border p-0 shadow-lg',

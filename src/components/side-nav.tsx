@@ -16,7 +16,7 @@ import {
     type ReactNode,
 } from 'react';
 import { cn } from '../lib/cn';
-import { Avatar } from './badge';
+import { Avatar, countText } from './badge';
 import { IconButton } from './button';
 import { DropdownMenu, type MenuItem } from './menu';
 import { ModuleSymbol, moduleSymbolName } from './module-symbol';
@@ -54,6 +54,10 @@ export type NavLink = {
     items?: NavLink[];
     /** Noch nicht umgesetzt: sichtbar, gedämpft, mit «geplant» */
     planned?: boolean;
+    /** Anzahl offener Einträge rechts, ab 100 «99+»; bei 0 steht nichts (#446) */
+    count?: number;
+    /** Text zur Anzahl für Bildschirmleser, Vorgabe «offen» («3 offen») */
+    countLabel?: string;
     /** Öffnet ausserhalb des Moduls: neuer Tab oder neues Fenster */
     external?: 'tab' | 'window';
     /** Grösse des neuen Fensters in Prozent des Bildschirms (Vorgabe 80 × 80) */
@@ -72,6 +76,9 @@ export type NavGroup = {
     color?: string;
     href?: string;
     items?: NavLink[];
+    /** Eigene Anzahl des Hauptmenüs; zugeklappt kommt die Summe seiner Seiten dazu (#446) */
+    count?: number;
+    countLabel?: string;
 };
 
 export type SideNavVariant = 'balken' | 'flaeche' | 'schlicht';
@@ -218,6 +225,28 @@ function enthaelt(link: NavLink, current?: string): boolean {
 function gruppeEnthaelt(g: NavGroup, current?: string): boolean {
     return g.id === current || (g.items ?? []).some((i) => enthaelt(i, current));
 }
+/** Anzahl eines Eintrags samt Unterseiten. Haben alle denselben Text, gilt er auch für die Summe, sonst «offen». */
+function anzahlVon(eintrag: NavLink | NavGroup): { count: number; countLabel?: string } {
+    const teile = [{ count: Math.max(0, eintrag.count ?? 0), countLabel: eintrag.countLabel }, ...(eintrag.items ?? []).map(anzahlVon)].filter((t) => t.count > 0);
+    const text = teile[0]?.countLabel;
+    return { count: teile.reduce((s, t) => s + t.count, 0), countLabel: teile.every((t) => t.countLabel === text) ? text : undefined };
+}
+
+/** Zahl rechts im Eintrag; Bildschirmleser lesen «, 3 offen» nach der Bezeichnung. */
+function Anzahl({ count = 0, countLabel, klein = false }: { count?: number; countLabel?: string; /** eingeklappte Leiste: klein an der Ecke, das Symbol bleibt frei */ klein?: boolean }) {
+    if (count <= 0) return null;
+    return (
+        <span data-edx="menue" data-slot="side-nav-count" className={klein ? 'absolute -top-1 -right-1' : 'inline-flex shrink-0'}>
+            <span aria-hidden="true" className={cn('inline-flex items-center justify-center rounded-full bg-primary text-2xs font-semibold tabular-nums text-primary-foreground', klein ? 'h-4 min-w-4 px-1' : 'h-5 min-w-5 px-1.5')}>
+                {countText(count)}
+            </span>
+            <span className="sr-only">
+                , {count} {countLabel ?? tr('offen')}
+            </span>
+        </span>
+    );
+}
+
 const ZIEL = 'focus-visible:outline-2 focus-visible:outline-ring';
 
 export function SideNav({ groups, current, variant = 'balken', storageKey, controls, iconOnly: iconOnlyProp, iconText, mobile: mobileProp, onNavigate, label = tr('Hauptmenü'), className }: SideNavProps) {
@@ -320,6 +349,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                                     {balken}
                                     {symbol}
                                     <span className="flex-1 truncate">{g.label}</span>
+                                    <Anzahl {...(auf ? { count: g.count, countLabel: g.countLabel } : anzahlVon(g))} />
                                     {!auf && mitAktuell && (
                                         <span data-edx="menue" data-slot="side-nav-dot" className="inline-flex shrink-0 items-center">
                                             <span aria-hidden="true" className="size-2 rounded-full bg-(--nav-punkt) [:root[data-kontrast=an]_&]:bg-sidebar-foreground" />
@@ -338,6 +368,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                                     {balken}
                                     {symbol}
                                     <span className="flex-1 truncate">{g.label}</span>
+                                    <Anzahl count={g.count} countLabel={g.countLabel} />
                                 </a>
                             )}
                             {g.items?.length && auf && schlicht ? (
@@ -359,6 +390,7 @@ export function SideNav({ groups, current, variant = 'balken', storageKey, contr
                                                         </span>
                                                     )}
                                                     <span className="flex-1 truncate">{it.label}</span>
+                                                    <Anzahl {...(unterOffen(it) ? { count: it.count, countLabel: it.countLabel } : anzahlVon(it))} />
                                                     <ChevronDownSymbol className={cn('opacity-70 transition-transform', unterOffen(it) && 'rotate-180')} />
                                                 </button>
                                                 {unterOffen(it) && (
@@ -482,6 +514,7 @@ function EingeklapptesMenu({ groups, current, variant, text, label, onSelect, cl
                             {text && <span className="max-w-full truncate">{kurz}</span>}
                             {/* Sichtbares Kurzwort bleibt Teil des Namens (WCAG 2.5.3) */}
                             {(!text || kurz !== g.label) && <span className="sr-only">{text ? ` – ${g.label}` : g.label}</span>}
+                            <Anzahl {...anzahlVon(g)} klein />
                         </>
                     );
                     return (
@@ -597,6 +630,7 @@ function EintragLink({ link, farbe, aktiv, onSelect }: { link: NavLink; farbe?: 
                 </span>
             )}
             <span className="flex-1 truncate">{link.label}</span>
+            <Anzahl count={link.count} countLabel={link.countLabel} />
             {link.planned && <span className="shrink-0 text-xs font-normal text-sidebar-foreground/70">{tr('geplant')}</span>}
             {extern && (
                 <>

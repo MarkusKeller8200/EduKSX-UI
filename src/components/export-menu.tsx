@@ -19,6 +19,8 @@ export type ExportFormat = {
     icon?: ReactNode;
     separatorBefore?: boolean;
     disabled?: boolean;
+    /** Eintrag öffnet zuerst einen Dialog: keine Meldung «Export bereit» (#429). Vorgabe: ja, wenn `label` mit «…» endet. */
+    opensDialog?: boolean;
     /** Startet den Export; solange das Promise läuft, ist der Knopf gesperrt. Ein Fehler wird als Meldung gezeigt. */
     onExport: () => void | Promise<unknown>;
 };
@@ -44,7 +46,7 @@ export function ExportMenu({ formats, scope, unavailable, align = 'end', label =
         setLaeuft(f.id);
         try {
             await f.onExport();
-            setMeldung({ fehler: false, text: tr('{0}: Export bereit', f.label) });
+            if (!(f.opensDialog ?? f.label.trimEnd().endsWith('…'))) setMeldung({ fehler: false, text: tr('{0}: Export bereit', f.label) });
         } catch {
             setMeldung({ fehler: true, text: tr('Der Export ist fehlgeschlagen. Bitte nochmals versuchen.') });
         } finally {

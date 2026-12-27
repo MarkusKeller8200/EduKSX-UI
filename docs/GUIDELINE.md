@@ -83,6 +83,17 @@ besser hier für alle Module geändert wird; bleibt sie, wird sie im Modul begr�
 - **Grössen:** Knöpfe `default` (36 px), in dichten Ansichten `sm` (32 px); Touch-Ziele nie unter 24 × 24 px.
   In einer Zeile haben alle Knöpfe dieselbe Höhe; die Kopfzeile verwendet durchgehend 36 px.
 
+### 3.1 Regeln aus den Modulen (BESCHLOSSEN 27.12.2026, #445)
+
+Aus EduKSX-Registry übernommen, sie gelten in allen Modulen.
+
+| Nr. | Regel | Baustein | Status |
+| --- | --- | --- | --- |
+| 1 | **Knöpfe nebeneinander sind gleich gross** und fluchten waagrecht und senkrecht, in Tabellen auch über die Zeilen. Auf dem Handy stehen sie untereinander, die Hauptaktion oben. Symbol-Knöpfe und Umschalter sind nicht gemeint. | `ButtonRow`, in Tabellen mit `stack={false}` und `minWidth` | Im Test |
+| 2 | **Was nicht geht, bleibt sichtbar und inaktiv, mit Grund.** Der Grund steht als Text dabei und ist mit dem Knopf verknüpft (`aria-describedby`), nicht nur im Tooltip. | `SaveButton`, `MenuItem.disabledReason`, `ExportMenu unavailable` | Im Test |
+| 3 | **Fehlendes steht dort, wo man es ergänzt**, mit direkter Aktion. Leere Seiten erklären, wer was tut, und führen zum nächsten Schritt. | `TextButton`, `TabItem.hint`, `EmptyState` | Im Test |
+| 4 | **Stile unterscheiden sich nur in der Darstellung.** Funktionen, Rechte und Texte sind in Klassisch, Campus, Bühne und Clay gleich (KONZEPT-OBERFLAECHE §2.1a). | alle | Im Test |
+
 ## 4. Seitenaufbau und Layout (BESCHLOSSEN, KONZEPT-DESIGN 6, KONZEPT-TOKENS §3–4)
 
 - **Kopfzeile** auf allen Seiten gleich, von links: Modul-Icon und Wortmarke des Moduls (oder Logo der Instanz, M3), für Entwickler
@@ -291,6 +302,7 @@ Testfälle (TS und PHP): 2027 → «SJ 27/28» / «Schuljahr 2027/28»; 2099 →
 
 ## 8. Verlauf
 
+- 27.12.2026: §3.1 vier Regeln aus den Modulen (#445).
 - 08.12.2026: §4.1 Version-Box in der Seitenleiste zusätzlich erlaubt; §4.2 Module mit Seitenleiste (#174, DS31).
 - 07.12.2026: §4.1 Beta-Stempel hinter der Version (`StageBadge`).
 - 24.12.2026: §4.1 Darstellung der Fusszeile im Glossary-Stil, kompakt, für alle Module (#277, Entscheid Markus).

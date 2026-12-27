@@ -27,6 +27,8 @@ export type MenuItem = {
     /** gefährlich (Löschen …): rot, gehört ans Ende */
     destructive?: boolean;
     disabled?: boolean;
+    /** Warum der Eintrag gesperrt ist (nur mit `disabled`): steht darunter, der Eintrag ist ansteuerbar, löst aber nichts aus (#437) */
+    disabledReason?: string;
     /** Trennlinie vor diesem Eintrag */
     separatorBefore?: boolean;
     onSelect: () => void;
@@ -44,7 +46,7 @@ function MenuList({ items, label, header, onClose, autoFocus, className, style, 
     const ref = listRef ?? eigen;
     const liste = orderMenuItems(items);
     const kopfId = useId();
-    const knoepfe = () => Array.from(ref.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? []);
+    const knoepfe = () => Array.from(ref.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]') ?? []).filter((k) => k.getAttribute('aria-disabled') !== 'true' || k.hasAttribute('data-reason'));
     useEffect(() => {
         const k = knoepfe();
         (autoFocus === 'first' ? k[0] : k[k.length - 1])?.focus();
@@ -89,32 +91,50 @@ function MenuList({ items, label, header, onClose, autoFocus, className, style, 
             style={header ? undefined : style}
             className={header ? undefined : cn(flaeche, className)}
         >
-            {liste.map((item) => (
-                <div key={item.id} role="none">
-                    {item.separatorBefore && <div role="separator" className="-mx-1 my-1 h-px bg-border" />}
-                    <button
-                        type="button"
-                        role="menuitem"
-                        tabIndex={-1}
-                        aria-disabled={item.disabled || undefined}
-                        onClick={() => {
-                            if (item.disabled) return;
-                            onClose(true);
-                            item.onSelect();
-                        }}
-                        className={cn(
-                            'flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left outline-none [&_svg]:size-4 [&_svg]:shrink-0',
-                            'hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
-                            item.destructive && 'text-destructive-foreground hover:text-destructive-foreground focus:text-destructive-foreground',
-                            item.disabled && 'cursor-not-allowed opacity-50',
-                        )}
-                    >
-                        {item.icon && <span aria-hidden="true" className="contents">{item.icon}</span>}
-                        <span className="flex-1">{item.label}</span>
-                        {item.shortcut && <kbd className="font-mono text-xs text-muted-foreground">{item.shortcut}</kbd>}
-                    </button>
-                </div>
-            ))}
+            {liste.map((item) => {
+                const grund = item.disabled ? item.disabledReason : undefined;
+                return (
+                    <div key={item.id} role="none">
+                        {item.separatorBefore && <div role="separator" className="-mx-1 my-1 h-px bg-border" />}
+                        <button
+                            type="button"
+                            role="menuitem"
+                            tabIndex={-1}
+                            aria-disabled={item.disabled || undefined}
+                            data-reason={grund ? '' : undefined}
+                            onClick={() => {
+                                if (item.disabled) return;
+                                onClose(true);
+                                item.onSelect();
+                            }}
+                            className={cn(
+                                'flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left outline-none [&_svg]:size-4 [&_svg]:shrink-0',
+                                'hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+                                item.destructive && 'text-destructive-foreground hover:text-destructive-foreground focus:text-destructive-foreground',
+                                item.disabled && 'cursor-not-allowed',
+                                item.disabled && !grund && 'opacity-50',
+                                grund && 'items-start',
+                            )}
+                        >
+                            {item.icon && <span aria-hidden="true" className={grund ? 'mt-0.5 inline-flex opacity-50' : 'contents'}>{item.icon}</span>}
+                            {grund ? (
+                                <span className="grid min-w-0 flex-1">
+                                    <span className="opacity-60">
+                                        {item.label}
+                                    </span>
+                                    <span className="sr-only"> – </span>
+                                    <span data-edx="menue" data-slot="menu-item-reason" className="max-w-64 text-xs">
+                                        {grund}
+                                    </span>
+                                </span>
+                            ) : (
+                                <span className="flex-1">{item.label}</span>
+                            )}
+                            {item.shortcut && <kbd className="font-mono text-xs text-muted-foreground">{item.shortcut}</kbd>}
+                        </button>
+                    </div>
+                );
+            })}
         </div>
     );
     if (!header) return menue;
@@ -149,18 +169,27 @@ export type DropdownMenuProps = {
     /** Inhalt über den Einträgen, z. B. wer angemeldet ist; nicht anklickbar */
     header?: ReactNode;
     align?: 'start' | 'end';
+    /** Pfeil am Knopf (Vorgabe: ja); bei einem Knopf nur mit Symbol abschaltbar (#438) */
+    chevron?: boolean;
     /** Klassen des Knopfs (Vorgabe: wie Button outline) */
     triggerClassName?: string;
     /** eigener Knopf statt `trigger` (bekommt die ARIA-Attribute) */
     renderTrigger?: (props: { 'aria-haspopup': 'menu'; 'aria-expanded': boolean; 'data-state': 'open' | 'closed'; 'aria-controls'?: string; onClick: () => void; onKeyDown: (e: KeyboardEvent) => void }) => ReactNode;
 };
 
-export function DropdownMenu({ trigger, label, items, header, align = 'start', triggerClassName, renderTrigger }: DropdownMenuProps) {
+export function DropdownMenu({ trigger, label, items, header, align = 'start', chevron = true, triggerClassName, renderTrigger }: DropdownMenuProps) {
     const [offen, setOffen] = useState<false | 'first' | 'last'>(false);
     const id = useId();
     const rahmen = useRef<HTMLSpanElement>(null);
     const flaeche = useRef<HTMLDivElement>(null);
     useShiftIntoView(flaeche, Boolean(offen));
+    // Ohne sichtbaren oder vorgelesenen Text im Knopf wird `label` sein Name (#438)
+    const knopf = useRef<HTMLButtonElement>(null);
+    const [ohneText, setOhneText] = useState(false);
+    useLayoutEffect(() => {
+        const el = knopf.current;
+        if (el) setOhneText(!el.textContent?.trim() && !el.querySelector('[aria-label], [aria-labelledby], img[alt]:not([alt=""]), svg title'));
+    }, [trigger]);
     const schliessen = (zurueck = true) => {
         setOffen(false);
         if (zurueck) rahmen.current?.querySelector<HTMLElement>('[aria-haspopup="menu"]')?.focus();
@@ -188,7 +217,10 @@ export function DropdownMenu({ trigger, label, items, header, align = 'start', t
                 renderTrigger(props)
             ) : (
                 <button
+                    ref={knopf}
                     type="button"
+                    aria-label={ohneText ? label : undefined}
+                    title={ohneText ? label : undefined}
                     {...props}
                     className={cn(
                         'inline-flex h-9 cursor-pointer items-center gap-2 rounded-button border border-input bg-background px-3 text-sm font-medium shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-4',
@@ -196,7 +228,7 @@ export function DropdownMenu({ trigger, label, items, header, align = 'start', t
                     )}
                 >
                     {trigger}
-                    <ChevronDownSymbol />
+                    {chevron && <ChevronDownSymbol />}
                 </button>
             )}
             {offen && (

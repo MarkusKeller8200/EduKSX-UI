@@ -17,13 +17,15 @@ export type TooltipProps = {
      */
     describe?: boolean;
     className?: string;
+    /** Klassen der Hülle um das Element, z. B. zum Ausblenden je nach Breite */
+    wrapperClassName?: string;
 };
 
 /**
  * Tooltip nach WCAG 1.4.13: erscheint bei Darüberfahren und Fokus, bleibt, solange die Maus darauf liegt,
  * und schliesst mit Esc, ohne dass der Fokus wandert. Am Rand verschiebt er sich, damit er ganz lesbar bleibt. Nur Zusatzinformation – nie der einzige Ort einer Angabe.
  */
-export function Tooltip({ content, children, side = 'top', delay = 300, describe = true, className }: TooltipProps) {
+export function Tooltip({ content, children, side = 'top', delay = 300, describe = true, className, wrapperClassName }: TooltipProps) {
     const [open, setOpen] = useState(false);
     const [platz, setPlatz] = useState<{ x: number; side: 'top' | 'bottom'; max?: number }>({ x: 0, side });
     const blase = useRef<HTMLSpanElement>(null);
@@ -80,7 +82,7 @@ export function Tooltip({ content, children, side = 'top', delay = 300, describe
     return (
         <span
             data-edx="tooltip"
-            className="relative inline-flex"
+            className={cn('relative inline-flex', wrapperClassName)}
             onMouseEnter={() => show(delay)}
             onMouseLeave={hide}
             onFocus={() => show(0)}

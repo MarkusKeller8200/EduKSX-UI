@@ -18,6 +18,18 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **Stil Clay mit eigenen Modul-Symbolen (#430):** Vierter Stil neben Klassisch, Campus und Bühne: Karten, Kacheln und Kennzahlen
   wirken plastisch statt mit Rand, Felder und Knöpfe bleiben ruhig. Dazu 30 Modul-Symbole «Clay», hell und dunkel; «Wie Stil»
   zeigt sie im Stil Clay (KONZEPT-OBERFLAECHE §2.1a). `EDX-UI:stil`
+- **Grund bei gesperrten Menüeinträgen (#437):** `MenuItem` kennt `disabledReason`, sichtbar unter der Bezeichnung und mit der
+  Tastatur erreichbar. `EDX-UI:menue`, `EDX-UI:kontextmenue`
+- **Anzahl in der Seitenleiste (#446):** `NavLink` und `NavGroup` kennen `count` und `countLabel`; zugeklappt steht die Summe am
+  Hauptmenü. `EDX-UI:menue`
+- **Reiter einer Seite (#442):** `TabItem` kennt `hint`, `Tabs` kennt `size="lg"`, `useTabParam` hält die Wahl in der Adresse. `EDX-UI:reiter`
+- **Speichern-Knopf (#440):** `SaveButton` für Dialoge und Seitenpanels, inaktiv ohne Änderungen und mit Grund. `EDX-UI:muster-formular`
+- **Bearbeiten im Seitenpanel (#441):** `EditSheet` mit Fuss, Eingabetaste und Rückfrage bei ungespeicherten Änderungen.
+  `EDX-UI:seitenpanel`
+- **Textaktion und Knopfreihe (#443, #445):** `TextButton`, `textButtonClasses()` und `ButtonRow`. `EDX-UI:button`
+- **Seitenkopf mit Bild (#444):** `PictureHeader`, auf jeder Seite gleich hoch, im Stil Klassisch ohne Bild. `EDX-UI:karten`
+- **Vier Regeln in der Guideline (#445, GUIDELINE §3.1):** Knöpfe gleich gross, Gesperrtes mit Grund, Fehlendes direkt ergänzen,
+  Stile nur in der Darstellung verschieden. `EDX-UI:allgemein`
 
 ### Geändert
 
@@ -25,9 +37,17 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   (#427). Campus 3D bleibt für Internet- und Produktseiten; eine gespeicherte Wahl wird zu Campus 2D. Module mit
   einer Kopie von `colorSchemeInitScript()` im HTML übernehmen den neuen Text, und `defaults.moduleSymbols: 'campus-3d'`
   wird `'campus-2d'`. `EDX-UI:erscheinungsbild`
+- **Übernahme nötig:** `FormActions` sperrt «Speichern» bei `dirty={false}` und nennt den Grund (#440). Formulare, die ohne
+  Änderung gesendet werden dürfen, übergeben `dirty` nicht. `EDX-UI:muster-formular`
 
 ### Behoben
 
+- **`dark:` folgt dem Farbschema-Schalter (#436):** `theme.css` liefert die Variante mit, gebunden an `.dark`. Eine eigene Zeile
+  `@custom-variant dark` im Modul kann entfallen. `EDX-UI:allgemein`
+- **Symbolknopf mit Menü (#438):** `DropdownMenu` gibt einem Knopf ohne Text den Namen aus `label`; `chevron={false}` lässt den Pfeil
+  weg. `EDX-UI:menue`
+- **Export-Menü (#429):** Einträge, die zuerst einen Dialog öffnen, melden nicht mehr «Export bereit». `EDX-UI:export-menue`
+- **`hidden` an Bausteinen (#439):** Ausblenden mit `className` wirkt zuverlässig, auch bei `IconButton`. `EDX-UI:allgemein`
 - **Gerätevorschau, Tabulatortaste (#432):** Bei offener Vorschau führt Tab nicht mehr durch die verdeckte Seitenleiste und die
   Leiste mit den Breadcrumbs von `SidebarLayout`. `EDX-UI:geraetevorschau`
 - **Gerätevorschau im schmalen Fenster (#433):** Unter 640 px blendet sich die Vorschau zusammen mit dem Umschalter aus und kommt

@@ -1321,5 +1321,9 @@ export const en: UiCatalog = {
         '– zur Startseite': '– to the home page',
         '↑↓ wählen · Enter ausführen · Esc schliessen · Öffnen mit Ctrl/⌘ K oder /': '↑↓ choose · Enter run · Esc close · Open with Ctrl/⌘ K or /',
         '⚠ Abhängigkeit': '⚠ Dependency',
+        'Keine Änderungen zum Speichern': 'No changes to save',
+        'Änderungen verwerfen?': 'Discard changes?',
+        'Die Änderungen sind noch nicht gespeichert.': 'The changes have not been saved yet.',
+        'Weiter bearbeiten': 'Keep editing',
     },
 };

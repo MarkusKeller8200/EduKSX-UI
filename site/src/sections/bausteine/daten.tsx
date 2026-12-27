@@ -13,7 +13,8 @@ import { Item, ItemList } from '../../../../src/components/item';
 import { MeterBar, Progress } from '../../../../src/components/progress';
 import { ScrollArea } from '../../../../src/components/scroll-area';
 import { Switch } from '../../../../src/components/switch';
-import { EllipsisSymbol, FileSymbol, SearchSymbol, SendSymbol } from '../../../../src/components/symbols';
+import { PictureHeader } from '../../../../src/components/picture-header';
+import { DownloadSymbol, EllipsisSymbol, FileSymbol, SearchSymbol, SendSymbol } from '../../../../src/components/symbols';
 import { GlossaryProvider, Term, TermText, useTermHighlight, type TermEntry } from '../../../../src/components/term';
 import { Timeline } from '../../../../src/components/timeline';
 import { Blockquote, Heading, InlineCode, KbdGroup, Lead, Separator, Text } from '../../../../src/components/typography';
@@ -478,6 +479,40 @@ import { Item, ItemList, Avatar } from '@eduksx/ui';
     );
 }
 
+/** Landschaft als Beispielbild, hell und dunkel; echte Bilder liefert das Modul. */
+const landschaft = (himmel: string, sonne: string, hinten: string, vorne: string) =>
+    `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><rect width="800" height="400" fill="${himmel}"/><circle cx="560" cy="120" r="52" fill="${sonne}"/><path d="M0 290 L180 150 L330 270 L500 130 L700 280 L800 210 V400 H0Z" fill="${hinten}"/><path d="M0 340 Q220 260 430 330 T800 310 V400 H0Z" fill="${vorne}"/></svg>`)}`;
+const BILD_HELL = landschaft('#dbeafe', '#fdba74', '#93b4d8', '#7fb08a');
+const BILD_DUNKEL = landschaft('#1e293b', '#fbbf24', '#334a66', '#2f4f3c');
+
+function KopfMitBild() {
+    const [voll, setVoll] = useState(true);
+    return (
+        <>
+            {(['campus', 'klassisch'] as const).map((stil) => (
+                <Example key={stil} label={stil === 'campus' ? 'Seitenkopf mit Bild' : 'Seitenkopf mit Bild im Stil Klassisch'} className="space-y-3">
+                    <PictureHeader
+                        stil={stil}
+                        image={BILD_HELL}
+                        imageDark={BILD_DUNKEL}
+                        title={voll ? 'Klasse 1a' : 'Klassen'}
+                        eyebrow={voll ? 'Schulhaus Nord' : undefined}
+                        back={voll ? <a href="#/karten">Zurück zu den Klassen</a> : undefined}
+                        badges={voll ? <Badge variant="success">Zuteilung vollständig</Badge> : undefined}
+                        action={voll ? <Button>Klasse bearbeiten</Button> : undefined}
+                        tools={voll ? <IconButton label="Herunterladen" icon={<DownloadSymbol />} /> : undefined}
+                    />
+                    {stil === 'campus' && (
+                        <Button variant="outline" size="sm" onClick={() => setVoll((v) => !v)}>
+                            {voll ? 'Mit wenig Inhalt zeigen' : 'Mit viel Inhalt zeigen'}
+                        </Button>
+                    )}
+                </Example>
+            ))}
+        </>
+    );
+}
+
 export function KartenSeite() {
     return (
         <BausteinSeite
@@ -489,6 +524,7 @@ export function KartenSeite() {
                     <Example label="Knöpfe auf der Titelzeile">
                         <PageHeader inline title="Ausleihen" description="Alle Ausleihen dieses Schuljahres. Überfällige stehen zuoberst, zurückgegebene Geräte verschwinden nach dreissig Tagen aus der Liste." actions={<Button size="sm">Erfassen</Button>} />
                     </Example>
+                    <KopfMitBild />
                     <Example label="Karte und Kennzahlen" className="grid gap-4 md:grid-cols-[2fr_1fr]">
                         <Card>
                             <CardHeader title="Offene Tickets" description="Stand heute, 08:00" action={<Button variant="ghost" size="sm">Alle</Button>} />
@@ -525,6 +561,7 @@ import { PageHeader, Card, CardHeader, CardContent, CardFooter, Metric, EmptySta
 
 <PageHeader title="Geräte" description="…" actions={<Button>Gerät erfassen</Button>} />
 <PageHeader inline title="Ausleihen" description="…" actions={<Button size="sm">Erfassen</Button>} />
+<PictureHeader title="Klasse 1a" eyebrow="Schulhaus Nord" back={<Link …>Zurück</Link>} action={…} image={bild} imageDark={bildDunkel} />  // @eduksx/ui/experimental, immer gleich hoch
 <Card><CardHeader title="Offene Tickets" /><CardContent>…</CardContent></Card>
 <Metric label="Lizenzen" value="412" change={12} changeText="seit Vormonat" />
 <Metric label="Zuteilung offen" value="4" tone="orange" href="/zuteilung?status=offen" />

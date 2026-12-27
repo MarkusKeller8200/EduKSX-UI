@@ -1,5 +1,9 @@
 # EduKSX-UI – Projektstand
 
+> Stand 27.12.2026 (nach 0.17.0): Drei Fehler (#429, #436, #438) und neun Wünsche aus Registry (#437, #439–#446) umgesetzt: Grund bei
+> gesperrten Menüeinträgen, Anzahl in der Seitenleiste, `SaveButton`, `EditSheet`, `TextButton`, `ButtonRow`, `PictureHeader`,
+> vier Regeln in der Guideline (§3.1). Status: Im Test, sobald der PR gemergt ist.
+
 > Stand 27.12.2026 (nach 0.17.0): Gerätevorschau sperrt auch die verdeckte Seitenleiste und blendet sich im schmalen Fenster
 > aus (#432, #433). Status: Erledigt.
 

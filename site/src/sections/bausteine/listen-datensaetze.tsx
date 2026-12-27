@@ -110,6 +110,7 @@ import { SelectionBar } from '@eduksx/ui/experimental';
 // ——— Export-Menü ———
 
 export function ExportMenueSeite() {
+    const [dialog, setDialog] = useState(false);
     return (
         <BausteinSeite
             beispiele={
@@ -121,6 +122,7 @@ export function ExportMenueSeite() {
                             formats={[
                                 { id: 'xlsx', label: 'Excel', onExport: () => warten(1200) },
                                 { id: 'csv', label: 'CSV', onExport: () => warten(400) },
+                                { id: 'pdf', label: 'PDF …', scope: 'öffnet zuerst einen Dialog', onExport: () => setDialog(true) },
                                 { id: 'alles', label: 'Excel', scope: 'alle Daten', separatorBefore: true, onExport: () => warten(1200) },
                                 {
                                     id: 'fehler',
@@ -134,6 +136,7 @@ export function ExportMenueSeite() {
                             ]}
                         />
                     </Example>
+                    <AlertDialog open={dialog} onOpenChange={setDialog} tone="default" title="PDF erstellen?" description="Beispiel: Hier wählt man Format und Umfang. Bis dahin ist nichts exportiert." confirmLabel="Erstellen" onConfirm={() => undefined} />
                     <Example label="Ohne Berechtigung">
                         <ExportMenu formats={[]} unavailable="Exportieren darf nur die Verwaltung." />
                     </Example>
@@ -151,7 +154,7 @@ import { ExportMenu } from '@eduksx/ui/experimental';
   unavailable={!darfExportieren && 'Exportieren darf nur die Verwaltung.'}
 />
 `}
-            pruefen={['Jeder Eintrag nennt Format und Umfang', 'Während des Exports gesperrt, Fehler mit Text', 'Ohne Recht steht der Grund sichtbar daneben', 'Der Server prüft das Recht und protokolliert Exporte mit Personendaten']}
+            pruefen={['Jeder Eintrag nennt Format und Umfang', 'Während des Exports gesperrt, Fehler mit Text', '«PDF …» öffnet zuerst einen Dialog und meldet nicht «Export bereit»', 'Ohne Recht steht der Grund sichtbar daneben', 'Der Server prüft das Recht und protokolliert Exporte mit Personendaten']}
         />
     );
 }

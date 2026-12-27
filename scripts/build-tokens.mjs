@@ -341,6 +341,8 @@ const themeCss =
     '   Übernommen aus EduKSX-Glossary (#253). */\n' +
     '@custom-variant desk {\n' +
     `    @media (min-width: ${tokens.breakpoint.sm.$value}) and (pointer: fine), (min-width: ${tokens.breakpoint.sm.$value}) and (min-height: 501px) {\n        @slot;\n    }\n}\n\n` +
+    '/* dark: folgt dem Farbschema-Schalter (Klasse .dark), nicht dem Betriebssystem (#436). Farben bleiben Tokens. */\n' +
+    '@custom-variant dark (&:where(.dark, .dark *));\n\n' +
     '/* Textrollen: typo-h1 … typo-small (Schrift, Grösse, Gewicht, Zeilenhöhe in einem). */\n' +
     roles
         .map(
