@@ -48,6 +48,10 @@ section a>img{width:72px}
 <footer>Designstudien zur Beurteilung · Keine Produktfreigabe<a href="../claude/index.html">Claude-Studien</a></footer>
 </main><script>
 if(location.protocol==='file:'){
+ const glossary=document.createElement('a')
+ glossary.href=new URL('Glossary.html',new URL('prototypes/glossary-campus/',location.href)).href
+ glossary.innerHTML='<img alt="" src="icons/campus/v4/3d-dark/eduksx-glossary-color.svg"><h2>Glossary · UI 0.17.0 ↗</h2><p>Nach lokalem Build mit 42 Beispielen Suche, Rückfragen und Freigabe testen.</p>'
+ document.querySelector('section').append(glossary)
  const link=document.createElement('a')
  link.href=new URL('index.html',new URL('prototypes/experience/',location.href)).href
  link.style.gridColumn='1 / -1'

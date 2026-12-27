@@ -26,4 +26,5 @@ for (const file of ['experience.css','experience.js','model.js','controller.js']
   assert.ok(existsSync(resolve(root,'prototypes/experience',file)),file);
 }
 await import('./prototypes/experience/test.mjs');
+await import('./prototypes/glossary-campus/pruefen.mjs');
 console.log('6 Seiten und 30 Motive mit Original, vier Campus-V4-Varianten und vorhandenen Studien geprüft.');
