@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 28.12.2026 (Unveröffentlicht): Eingabefenster öffnen auf grossen Bildschirmen beim Klick oder in der Mitte (#468), neue Liste mit
+> einfahrender Eingabe (#469, KONZEPT-BAUSTEINE §2.18, §2.24a). Status: Im Test.
+
 > Stand 28.12.2026 (0.18.0): Version 0.18.0 «Kalender, Bearbeiten und Stil Clay», alle Issues abgehakt und geschlossen. Status: In
 > Arbeit bis zum Merge des Release-PR. Prüfungen mit echten Geräten (#368, #398, #399) sind in 0.19.0. Status: Offen.
 

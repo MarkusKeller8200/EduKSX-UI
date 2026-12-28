@@ -435,7 +435,22 @@ Schriftzug der Anwendung («Menü» nur für Bildschirmleser), unten `mobileMenu
 Funktion bekommt der Inhalt `close`; `close(sucheOeffnen)` öffnet die Suche erst nach dem Schliessen. Den Bereich neben dem
 Schriftzug, z. B. «Administration», setzt `area` (#313), auf dem Handy ausgeblendet.
 
-### 2.18a Bearbeiten im Seitenpanel (#441) – `EditSheet`
+**Ort von Eingabefenstern (#468):** Auf grossen Bildschirmen ist der Weg vom Klick zum rechten Rand und zu «Speichern» ganz unten
+lang. Mit `placement="auto"` richtet sich der Ort ab **1280 px Fensterbreite** nach der Grösse; das Modul gibt nichts weiter an:
+
+| Fenster | Ort |
+| --- | --- |
+| Schmal (`sm`, `md`) | beim Auslöser: unterhalb und linksbündig; ohne Platz unten oberhalb, ohne Platz rechts rechtsbündig |
+| Schmal, aber weder unten noch oben Platz | in der Mitte |
+| Breit (`lg`) | in der Mitte |
+
+Das Fenster ist so hoch wie sein Inhalt, die Knöpfe stehen direkt unter den Feldern; ist der Inhalt höher als der Bildschirm,
+rollen nur die Felder. Es folgt dem Auslöser, wenn die Seite rollt, und bleibt ganz im Bild. Unter 1280 px bleibt es am rechten
+Rand. `EditSheet` (2.18a) verhält sich immer so, ein eigenes Formular im `Sheet` setzt `placement="auto"`. Details, Filter, Menü
+und Hilfe (2.18b) bleiben am Rand (`edge`, Vorgabe), weil man sie neben der Seite liest. Die Grenze von 1280 px und die Ableitung
+aus der Grösse sind ein Vorschlag aus der Umsetzung, die Bestätigung steht noch aus. Status: Im Test.
+
+### 2.18a Eingabefenster (#441, #468) – `EditSheet`
 
 `Sheet` mit Formular, im Fuss «Abbrechen» und «Speichern» (`SaveButton`, 2.51); die Eingabetaste speichert. Solange `dirty` gilt, fragt jeder
 Weg hinaus «Änderungen verwerfen?»: Esc, Klick daneben, «Schliessen», «Abbrechen». Während `saving` bleibt das Panel offen.
@@ -515,6 +530,24 @@ Zwei Bereiche nebeneinander mit verschiebbarer Trennlinie, z. B. Liste links und
 Splitter», `role="separator"` mit Wert in Prozent). **Ziehen mit Maus und Touch**, **Pfeiltasten** (2 %, mit Shift
 10 %), **Pos1/Ende** an die Grenzen, **Doppelklick** oder Enter zurück auf die Vorgabe. Grenzen für kleinste und
 grösste Breite (Vorgabe 20–80 %). Unter Tablet-Breite stehen die Bereiche untereinander, ohne Trennlinie.
+
+### 2.24a Liste mit einfahrender Eingabe (#469) – `SplitEditView`
+
+Für Listen, die man Eintrag für Eintrag bearbeitet. Ohne Auswahl nutzt die Liste die ganze Breite. Öffnet ein Eintrag, rückt sie auf
+zwei Drittel zusammen, und die Eingabe fährt von rechts ins letzte Drittel; bei «Bewegung aus» und `prefers-reduced-motion` ohne
+Animation. Fuss, Eingabetaste und Rückfrage wie `EditSheet`, die Knöpfe stehen direkt unter den Feldern.
+
+- **Liste bleibt bedienbar.** Der Wechsel zum nächsten Eintrag läuft über `leave` und fragt bei ungespeicherten Änderungen zuerst
+  nach. Der Fokus geht ins erste Feld (`entryKey`), beim Schliessen zurück zum Eintrag. Esc schliesst, solange der Fokus in der Eingabe ist.
+- **Trennlinie** wie 2.24, Liste 40–80 %. Die Breite gilt für **alle Seiten des Moduls** und liegt nur im Browser
+  (`localStorage`, `eduksx:geteilt:breite`), wie die Breite der Seitenleiste (2.17), ohne Personendaten.
+- **Scrollbalken:** Die Trennlinie hat eine eigene Spalte und liegt nie auf dem Balken. Balken schmal und ohne Hintergrund; der
+  Balken der Liste erscheint bei offener Eingabe erst mit Maus oder Fokus in der Liste.
+- **Ab 1000 px Platz** neben der Seitenleiste, sonst öffnet die Eingabe als `EditSheet`. In der Ansicht «Darstellungsoptimiert» reicht
+  der Platz oft nicht: solche Seiten für Breit und Voll anbieten. Felder gesteuert halten, damit Eingaben beim Wechsel bleiben.
+
+Die Grenze von 1000 px und die gemeinsame Breite sind ein Vorschlag aus der Umsetzung, die Bestätigung steht noch aus.
+Experimenteller Einstieg. Status: Im Test.
 
 **Befehlspalette** (#136 abgeglichen): `CommandPalette` (2.10, KONZEPT-OBERFLAECHE K1) erfüllt die Regeln des
 INTRANET bereits – Ctrl+K (Mac: Cmd+K) oder Knopf, Tippen filtert, Gruppen nach Art, Pfeiltasten und Enter.
@@ -1815,3 +1848,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-26: §6.4 Überarbeitung nur bei «Übernahme nötig», je Modul gesammelt abhaken (#420).
 - 2026-12-27: 2.79 schmales Fenster und gesperrte Seitenleiste ergänzt (#432, #433).
 - 2026-12-27: 2.1, 2.17, 2.17a, 2.19, 2.51 und 2.84 ergänzt, neu 2.1a, 2.18a, 2.25a und 2.38a (#429, #436–#446).
+- 2026-12-28: 2.18 Ort von Eingabefenstern auf grossen Bildschirmen (#468), neu 2.24a Liste mit einfahrender Eingabe (#469).

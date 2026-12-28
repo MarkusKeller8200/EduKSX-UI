@@ -161,6 +161,8 @@ export { SaveButton } from './components/form-page';
 export type { SaveButtonProps } from './components/form-page';
 export { EditSheet } from './components/edit-sheet';
 export type { EditSheetProps } from './components/edit-sheet';
+export { SPLIT_EDIT_KEY, SPLIT_EDIT_MIN_WIDTH, SplitEditView } from './components/split-edit-view';
+export type { SplitEditViewProps } from './components/split-edit-view';
 export { TextButton, textButtonClasses } from './components/text-button';
 export type { TextButtonProps } from './components/text-button';
 export { ButtonRow } from './components/button-row';

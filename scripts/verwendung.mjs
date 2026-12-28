@@ -59,6 +59,7 @@ export const DATEI_ZU_BAUSTEIN = {
     stepper: 'schrittanzeige',
     toggle: 'umschalter',
     'split-view': 'geteilte-ansicht',
+    'split-edit-view': 'geteilte-ansicht',
     worklist: 'abarbeiten',
     'choice-buttons': 'umschalter',
     'help-sheet': 'seitenpanel',
