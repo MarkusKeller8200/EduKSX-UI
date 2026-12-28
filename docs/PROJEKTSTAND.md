@@ -1,7 +1,7 @@
 # EduKSX-UI – Projektstand
 
-> Stand 28.12.2026 (0.18.0): Version 0.18.0 «Kalender, Bearbeiten und Stil Clay», alle Issues abgehakt und geschlossen. Status: In
-> Arbeit bis zum Merge des Release-PR. Prüfungen mit echten Geräten (#368, #398, #399) sind in 0.19.0. Status: Offen.
+> Stand 28.12.2026 (0.18.0): Version 0.18.0 «Kalender, Bearbeiten und Stil Clay», veröffentlicht, auch auf npm.
+> Status: Erledigt. Prüfungen mit echten Geräten (#368, #398, #399) sind in 0.19.0. Status: Offen.
 
 > Stand 27.12.2026 (0.18.0): Zweite Runde aus Registry (#448–#458): Wochen- und Monatskalender zum Planen, einheitlicher Bearbeitungsstand
 > (GUIDELINE §2.1), Auswahl mit Tasten, Kennzahl als Filter, Liste abarbeiten (KONZEPT-BAUSTEINE §2.90), Hilfe im Seitenpanel.
