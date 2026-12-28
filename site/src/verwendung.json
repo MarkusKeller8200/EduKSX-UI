@@ -12,7 +12,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/header-tools.tsx"
+      "seite": "resources/js/components/page-align-toggle.tsx"
     },
     {
       "modul": "Registry",
@@ -25,6 +25,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/components/view-width-tabs.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/hooks/use-page-align.ts"
     },
     {
       "modul": "Registry",
@@ -81,6 +85,44 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/start.tsx"
+    }
+  ],
+  "auswahl-suche": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-planner.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-access-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wish-panel.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/hooks/use-assignment-list.ts"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/hooks/use-board-cases.ts"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/lib/form-review.ts"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/lib/second-talk.ts"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/briefe/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/zuteilungswuensche.tsx"
     }
   ],
   "badges": [
@@ -174,11 +216,139 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/agreement-actions.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/allocation-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/appointment-week.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-campus.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/board-timeline.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/category-badge.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-access-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-header.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/classic-band.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/conversation-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/dashboard-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/deadline-badge.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/file-compare.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/guide-blocks.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-class-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-detail.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-rule-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/houses-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/import-row-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/import-runs.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/invitation-text.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/lead-invitations.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/letter-parts.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/mail-placeholders.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/parent-info-section.tsx"
+      "seite": "resources/js/components/month-calendar.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-accounts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/nav-count.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-access-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-contacts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-dates-card.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-messages-inbox.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planner-parts.tsx"
     },
     {
       "modul": "Registry",
@@ -186,11 +356,67 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/planning-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-settings.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-board.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-checks.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-detail-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/school-card.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-parts.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/second-talk-request.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/slot-section.tsx"
+      "seite": "resources/js/components/state-badge.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/statistics-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-task-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-workflow-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/template-versions.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wish-cards.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/workflow-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/year-overview.tsx"
     },
     {
       "modul": "Registry",
@@ -199,6 +425,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/benutzer/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/bestaetigungen.tsx"
     },
     {
       "modul": "Registry",
@@ -235,6 +465,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/eltern/angaben.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/eltern/gesuch.tsx"
     },
     {
       "modul": "Registry",
@@ -294,7 +528,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/ueberblick/terminplan.tsx"
+      "seite": "resources/js/pages/uebertritt/ablauf.tsx"
     },
     {
       "modul": "Registry",
@@ -314,7 +548,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/klasse.tsx"
+      "seite": "resources/js/pages/uebertritt/leitfaden.tsx"
     },
     {
       "modul": "Registry",
@@ -326,7 +560,19 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
+      "seite": "resources/js/pages/uebertritt/terminplan.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/unterschriften.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/versionen.tsx"
     },
     {
       "modul": "Registry",
@@ -334,7 +580,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/briefe.tsx"
+      "seite": "resources/js/pages/verwaltung/briefe/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/briefe/show.tsx"
     },
     {
       "modul": "Registry",
@@ -346,15 +596,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/import/create.tsx"
-    },
-    {
-      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/import/mapping.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/import/preview.tsx"
     },
     {
       "modul": "Registry",
@@ -374,15 +616,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx"
-    },
-    {
-      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassenbriefe.tsx"
     },
     {
       "modul": "Registry",
@@ -390,7 +628,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-varianten.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassenzuteilung-eltern.tsx"
     },
     {
       "modul": "Registry",
@@ -402,35 +644,19 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx"
-    },
-    {
-      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/show.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/unterschriebene-entscheide.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/vorschlaege.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/ze2.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/schulen/index.tsx"
     },
     {
       "modul": "Registry",
@@ -447,6 +673,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/sek-klassen/liste.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/uebertritt-zugaenge.tsx"
     },
     {
       "modul": "Registry",
@@ -488,6 +718,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/account-access-section.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/account-deletion-section.tsx"
     },
     {
@@ -504,15 +738,79 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/board-hearing.tsx"
+      "seite": "resources/js/components/allocation-classic.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/calendar-sources.tsx"
+      "seite": "resources/js/components/allocation-cockpit.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/appointment-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/appointment-week.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assign-students-button.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-campus.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/board-step-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/bulk-invitations.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-access-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-choice.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-closing.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-planner.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/classic-actions.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/closing-panel.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/conversation-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/dashboard-overview.tsx"
     },
     {
       "modul": "Registry",
@@ -532,11 +830,43 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/edit-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/empty-result.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/escola-login.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/components/form-actions.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/guide-help.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/guide-print.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-class-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-detail.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-rule-parts.tsx"
     },
     {
       "modul": "Registry",
@@ -548,7 +878,39 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/import-back.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/import-row-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/import-runs.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/initial-password-field.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/invitation-dispatch.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/lead-invitations.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/letter-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/letters-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/logo-fields.tsx"
     },
     {
       "modul": "Registry",
@@ -560,7 +922,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/municipality-classes.tsx"
+      "seite": "resources/js/components/municipality-accounts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-classic.tsx"
     },
     {
       "modul": "Registry",
@@ -568,7 +934,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/municipality-people.tsx"
+      "seite": "resources/js/components/municipality-overview.tsx"
     },
     {
       "modul": "Registry",
@@ -576,7 +942,47 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/own-calendar-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/own-picture-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/page-align-toggle.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/paper-camera.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/paper-intake.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-access-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-contacts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-dates-card.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/parent-decision-mail.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-messages-inbox.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-messages-tables.tsx"
     },
     {
       "modul": "Registry",
@@ -588,7 +994,47 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/planner-parts.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/planning-checklist.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-notices.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-settings.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/primary-school-heads.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-bar.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-municipality.tsx"
     },
     {
       "modul": "Registry",
@@ -600,6 +1046,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/round-picker.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/row-actions.tsx"
     },
     {
@@ -608,19 +1058,87 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/save-conflict.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/scan-intake.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/scan-review-dialog.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-board.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-checks.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-detail-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/schedule-print.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/school-logo-field.tsx"
+      "seite": "resources/js/components/schedule-subscription.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/slot-calendar.tsx"
+      "seite": "resources/js/components/school-appearance-button.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/slot-section.tsx"
+      "seite": "resources/js/components/school-card.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-notices.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-planning.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-requests.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-teachers.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/signature-reminder.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-draft-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-edit-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-series-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-week.tsx"
     },
     {
       "modul": "Registry",
@@ -632,11 +1150,67 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/talk-date-mail.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/task-details.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-schedule-print.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-steps.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-tasks.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-workflow-classic.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/template-tools.tsx"
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/template-versions.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/test-mode-bar.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/test-role-picker.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/transfer-files.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/variant-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wish-cards.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wish-panel.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wishes-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/workflow-board.tsx"
     },
     {
       "modul": "Registry",
@@ -672,11 +1246,23 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/bestaetigungen.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/admin/einstellungen/system.tsx"
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/admin/mail/briefpapier.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/admin/mail/dokument.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/mail/dokumente.tsx"
     },
     {
       "modul": "Registry",
@@ -720,6 +1306,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/auth/zweiter-faktor.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/demo/interesse.tsx"
     },
     {
@@ -749,6 +1339,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/eltern/einmalcode.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/eltern/gesuch.tsx"
     },
     {
       "modul": "Registry",
@@ -804,11 +1398,19 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/code.tsx"
+      "seite": "resources/js/pages/ueberblick/terminplan.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/eltern.tsx"
+      "seite": "resources/js/pages/uebertritt/ablauf.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/angaben.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/code.tsx"
     },
     {
       "modul": "Registry",
@@ -820,7 +1422,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/klasse.tsx"
+      "seite": "resources/js/pages/uebertritt/leitfaden.tsx"
     },
     {
       "modul": "Registry",
@@ -828,15 +1430,31 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/terminfenster.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/terminplan.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/unterschriften.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/abschluss.tsx"
+      "seite": "resources/js/pages/verwaltung/briefe/index.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/briefe.tsx"
+      "seite": "resources/js/pages/verwaltung/briefe/show.tsx"
     },
     {
       "modul": "Registry",
@@ -864,6 +1482,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/result.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/kinder/auskunft.tsx"
     },
     {
@@ -872,7 +1494,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx"
+      "seite": "resources/js/pages/verwaltung/klassen/show.tsx"
     },
     {
       "modul": "Registry",
@@ -888,19 +1510,19 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassenbriefe.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-varianten.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klassenzuteilung-eltern.tsx"
     },
     {
       "modul": "Registry",
@@ -916,15 +1538,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/unterschriebene-entscheide.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/vorschlaege.tsx"
     },
     {
       "modul": "Registry",
@@ -956,15 +1574,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx"
+      "seite": "resources/js/pages/verwaltung/uebertritt-zugaenge.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx"
+      "seite": "resources/js/request-notice.tsx"
     }
   ],
   "core-mail": [
@@ -975,6 +1589,16 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/mail/verbindungen.tsx"
+    }
+  ],
+  "datei-hochladen": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/scan-intake.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/create.tsx"
     }
   ],
   "dialog": [
@@ -992,6 +1616,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/account-access-section.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/account-deletion-section.tsx"
     },
     {
@@ -1004,11 +1632,43 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/appointment-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-campus.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-parts.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/board-hearing.tsx"
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/bulk-invitations.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-access-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/closing-panel.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/conversation-sheet.tsx"
     },
     {
       "modul": "Registry",
@@ -1024,6 +1684,18 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/edit-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-class-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-rule-parts.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/ident-link-section.tsx"
     },
     {
@@ -1032,7 +1704,23 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/municipality-classes.tsx"
+      "seite": "resources/js/components/import-back.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/lead-invitations.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/logo-fields.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-accounts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-classic.tsx"
     },
     {
       "modul": "Registry",
@@ -1040,11 +1728,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/municipality-people.tsx"
+      "seite": "resources/js/components/onsite-signature.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/onsite-signature.tsx"
+      "seite": "resources/js/components/own-picture-sheet.tsx"
     },
     {
       "modul": "Registry",
@@ -1060,15 +1748,63 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/planning-checklist.tsx"
+      "seite": "resources/js/components/primary-school-heads.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/slot-section.tsx"
+      "seite": "resources/js/components/scan-intake.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/scan-review-dialog.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-subscription.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-planning.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-teachers.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/signature-reminder.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-draft-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-edit-sheet.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/components/step-up-dialog.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/talk-date-mail.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/template-versions.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/variant-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/hooks/use-leave-guard.tsx"
     },
     {
       "modul": "Registry",
@@ -1084,7 +1820,19 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/bestaetigungen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/mail/dokumente.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/eltern/angaben.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/eltern/gesuch.tsx"
     },
     {
       "modul": "Registry",
@@ -1116,7 +1864,15 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/gespraeche.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/kind.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/terminfenster.tsx"
     },
     {
       "modul": "Registry",
@@ -1129,10 +1885,6 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/escola/sammellauf.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/import/preview.tsx"
     },
     {
       "modul": "Registry",
@@ -1152,15 +1904,19 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-varianten.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klassenzuteilung-eltern.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/schulpflege.tsx"
     },
     {
       "modul": "Registry",
@@ -1172,11 +1928,15 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/vorschlaege.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/ze2.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/zuteilungswuensche.tsx"
     },
     {
       "modul": "Registry",
@@ -1200,17 +1960,21 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx"
+      "seite": "resources/js/pages/verwaltung/uebertritt-zugaenge.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx"
+      "seite": "resources/js/request-notice.tsx"
     }
   ],
   "druck": [
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/benutzer/auskunft.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/angaben.tsx"
     },
     {
       "modul": "Registry",
@@ -1227,22 +1991,82 @@
   ],
   "eduksx-icon": [
     {
-      "modul": "Glossary",
-      "seite": "resources/js/components/glossary-icon.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/layouts/sidebar-shell.tsx"
-    },
-    {
       "modul": "Registry",
       "seite": "resources/js/pages/start.tsx"
     }
   ],
   "eingabegruppe": [
     {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/terms.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/home.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assign-students-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/board-cases-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/board-timeline.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-access-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-board.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-planning.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-requests.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wish-cards.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wishes-classic.tsx"
+    },
+    {
       "modul": "Registry",
       "seite": "resources/js/pages/sitemap.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/leitfaden.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/briefe/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schulen/index.tsx"
     }
   ],
   "erscheinungsbild": [
@@ -1252,7 +2076,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/header-tools.tsx"
+      "seite": "resources/js/components/school-appearance-button.tsx"
     }
   ],
   "farbschema": [
@@ -1292,11 +2116,31 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/board-hearing.tsx"
+      "seite": "resources/js/components/appointment-form.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/calendar-sources.tsx"
+      "seite": "resources/js/components/assign-students-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assign-teacher-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-campus.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/board-cases-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/board-step-form.tsx"
     },
     {
       "modul": "Registry",
@@ -1305,6 +2149,30 @@
     {
       "modul": "Registry",
       "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-access-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-checklist.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-closing.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-deadline-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-planner.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/conversation-sheet.tsx"
     },
     {
       "modul": "Registry",
@@ -1324,11 +2192,43 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/guide-blocks.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-class-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-rule-parts.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/ident-replacement.tsx"
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/import-row-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/initial-password-field.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/invitation-text.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/lead-invitations.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/letter-template-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/logo-fields.tsx"
     },
     {
       "modul": "Registry",
@@ -1344,7 +2244,15 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/municipality-classic.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/municipality-deliveries.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-details.tsx"
     },
     {
       "modul": "Registry",
@@ -1360,11 +2268,35 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/own-calendar-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/own-picture-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/paper-intake.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-access-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-contacts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-dates-card.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/parent-decision-mail.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/parent-info-section.tsx"
+      "seite": "resources/js/components/placement-parts.tsx"
     },
     {
       "modul": "Registry",
@@ -1376,11 +2308,31 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/primary-school-heads.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-list.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/round-form.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/school-logo-field.tsx"
+      "seite": "resources/js/components/scan-intake.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/scan-review-dialog.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-entry-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-subscription.tsx"
     },
     {
       "modul": "Registry",
@@ -1388,15 +2340,47 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/second-talk-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-planning.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/second-talk-request.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/slot-calendar.tsx"
+      "seite": "resources/js/components/second-talk-requests.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/slot-section.tsx"
+      "seite": "resources/js/components/second-talk-teachers.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-draft-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-edit-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-series-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-suggestion-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-week.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/statistics-classic.tsx"
     },
     {
       "modul": "Registry",
@@ -1408,7 +2392,31 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/test-mode-bar.tsx"
+      "seite": "resources/js/components/talk-date-mail.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/task-filters.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/test-role-picker.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/variant-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wish-panel.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/workflow-board.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/workflow-classic.tsx"
     },
     {
       "modul": "Registry",
@@ -1428,11 +2436,19 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/bestaetigungen.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/admin/einstellungen/index.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/einstellungen/umgebung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/mail/briefpapier.tsx"
     },
     {
       "modul": "Registry",
@@ -1449,10 +2465,6 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/mail/vorlagen.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/admin/statistik.tsx"
     },
     {
       "modul": "Registry",
@@ -1476,6 +2488,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/auth/zweiter-faktor.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/demo/interesse.tsx"
     },
     {
@@ -1493,6 +2509,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/eltern/einmalcode.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/eltern/gesuch.tsx"
     },
     {
       "modul": "Registry",
@@ -1516,6 +2536,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/terminplan.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/code.tsx"
     },
     {
@@ -1528,7 +2552,15 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/leitfaden.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/rueckseite.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/terminplan.tsx"
     },
     {
       "modul": "Registry",
@@ -1564,7 +2596,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ablauf.tsx"
+      "seite": "resources/js/pages/verwaltung/klassen/show.tsx"
     },
     {
       "modul": "Registry",
@@ -1572,23 +2604,19 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klassenbriefe.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-planer.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klassenzuteilung-eltern.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx"
     },
     {
       "modul": "Registry",
@@ -1596,11 +2624,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/zuteilungswuensche.tsx"
     },
     {
       "modul": "Registry",
@@ -1628,15 +2652,37 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx"
+      "seite": "resources/js/pages/verwaltung/uebertritt-zugaenge.tsx"
+    }
+  ],
+  "fortschritt": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-state.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx"
+      "seite": "resources/js/components/parent-contacts.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx"
+      "seite": "resources/js/components/scan-intake.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-task-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/unterschriften.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx"
     }
   ],
   "hinweisbox": [
@@ -1659,10 +2705,6 @@
     {
       "modul": "Glossary",
       "seite": "resources/js/pages/account/two-factor.tsx"
-    },
-    {
-      "modul": "Glossary",
-      "seite": "resources/js/pages/admin/dashboard.tsx"
     },
     {
       "modul": "Glossary",
@@ -1718,6 +2760,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/account-access-section.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/account-deletion-section.tsx"
     },
     {
@@ -1730,15 +2776,63 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/board-hearing.tsx"
+      "seite": "resources/js/components/appointment-form.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/calendar-sources.tsx"
+      "seite": "resources/js/components/archived-notice.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assign-students-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assign-teacher-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/board-step-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/bulk-invitations.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-access-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-choice.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-closing.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/closing-panel.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/conversation-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/dashboard-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/dashboard-overview.tsx"
     },
     {
       "modul": "Registry",
@@ -1754,11 +2848,47 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/guide-blocks.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-class-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-gaps.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-rule-parts.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/ident-link-section.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/components/ident-replacement.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/import-row-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/import-wizard.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/invitation-dispatch.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/invitation-text.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/lead-invitations.tsx"
     },
     {
       "modul": "Registry",
@@ -1774,7 +2904,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/municipality-classes.tsx"
+      "seite": "resources/js/components/missing-points.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/municipality-accounts.tsx"
     },
     {
       "modul": "Registry",
@@ -1782,11 +2916,19 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/parent-decision-mail.tsx"
+      "seite": "resources/js/components/own-calendar-sheet.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/parent-info-section.tsx"
+      "seite": "resources/js/components/paper-camera.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/paper-intake.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-decision-mail.tsx"
     },
     {
       "modul": "Registry",
@@ -1798,7 +2940,43 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/planning-checklist.tsx"
+      "seite": "resources/js/components/planning-notices.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/primary-school-heads.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-bar.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/save-conflict.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/scan-intake.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/scan-review-dialog.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-board.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-hints.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-subscription.tsx"
     },
     {
       "modul": "Registry",
@@ -1806,11 +2984,47 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/second-talk-parts.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/second-talk-request.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/slot-calendar.tsx"
+      "seite": "resources/js/components/second-talk-teachers.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/signature-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/signature-reminder.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-draft-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-edit-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-series-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-suggestion-form.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/statistics-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/statistics-scope.tsx"
     },
     {
       "modul": "Registry",
@@ -1818,7 +3032,27 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/teacher-guide.tsx"
+      "seite": "resources/js/components/talk-date-mail.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-task-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/template-versions.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/variant-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/workflow-archived.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/workflow-classic.tsx"
     },
     {
       "modul": "Registry",
@@ -1851,6 +3085,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/benutzer/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/admin/einstellungen/bestaetigungen.tsx"
     },
     {
       "modul": "Registry",
@@ -1890,6 +3128,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/api-docs.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/auth/ident-abgemeldet.tsx"
     },
     {
@@ -1907,6 +3149,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/auth/two-factor-setup.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/auth/zweiter-faktor.tsx"
     },
     {
       "modul": "Registry",
@@ -1942,11 +3188,19 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/eltern/gesuch.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/eltern/termin.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/eltern/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/impressum.tsx"
     },
     {
       "modul": "Registry",
@@ -1959,6 +3213,10 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/info/verwaltung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ki-hinweise.tsx"
     },
     {
       "modul": "Registry",
@@ -2022,11 +3280,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/kind.tsx"
+      "seite": "resources/js/pages/uebertritt/gespraeche.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/klasse.tsx"
+      "seite": "resources/js/pages/uebertritt/kind.tsx"
     },
     {
       "modul": "Registry",
@@ -2042,6 +3300,18 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/terminplan.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/unterschriften.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
     },
     {
@@ -2050,7 +3320,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/briefe.tsx"
+      "seite": "resources/js/pages/verwaltung/briefe/index.tsx"
     },
     {
       "modul": "Registry",
@@ -2102,7 +3372,23 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassenbriefe.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-planer.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-varianten.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassenzuteilung-eltern.tsx"
     },
     {
       "modul": "Registry",
@@ -2114,11 +3400,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/schulpflege.tsx"
     },
     {
       "modul": "Registry",
@@ -2126,19 +3412,19 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/show.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/unterschriebene-entscheide.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/vorschlaege.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/ze2.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/zuteilungswuensche.tsx"
     },
     {
       "modul": "Registry",
@@ -2154,6 +3440,10 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schullaufbahn/index.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/schullaufbahn/loeschvorschlag.tsx"
     },
     {
@@ -2166,15 +3456,11 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/uebertritt-zugaenge.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/papier.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx"
     }
   ],
   "karten": [
@@ -2195,8 +3481,88 @@
       "seite": "resources/js/pages/admin/roles.tsx"
     },
     {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/auth/login.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/home.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/term.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/allocation-cockpit.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-campus.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/figure-card.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/guide-blocks.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/icon-card.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/invitation-dispatch.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-contacts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-dates-card.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-checklist.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-settings.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-board.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/statistics-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-steps.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-tasks.tsx"
+    },
+    {
       "modul": "Registry",
       "seite": "resources/js/components/transition-timeline.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/variant-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/workflow-board.tsx"
     },
     {
       "modul": "Registry",
@@ -2205,24 +3571,114 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/start.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/terminplan.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/gespraeche.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/leitfaden.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/terminfenster.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/terminplan.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/unterschriften.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/briefe/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/briefe/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schulen/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schulen/show.tsx"
     }
   ],
   "kleinzahl": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/dashboard-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/dashboard-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/round-progress.tsx"
+    },
     {
       "modul": "Registry",
       "seite": "resources/js/components/stat-bars.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/admin/statistik.tsx"
+      "seite": "resources/js/components/statistics-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/statistics-overview.tsx"
     },
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/uebersicht.tsx"
+    }
+  ],
+  "ladezustaende": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assign-students-sheet.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/ueberblick/dashboard.tsx"
+      "seite": "resources/js/components/class-access-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/signature-reminder.tsx"
     }
   ],
   "meldungen": [
@@ -2237,8 +3693,16 @@
   ],
   "menue": [
     {
-      "modul": "Glossary",
-      "seite": "resources/js/components/export-menu.tsx"
+      "modul": "Registry",
+      "seite": "resources/js/components/assign-students-button.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/guide-print.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/letter-parts.tsx"
     },
     {
       "modul": "Registry",
@@ -2246,7 +3710,55 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/round-picker.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-print.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/school-card.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/season-control.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-schedule-print.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wish-cards.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/layouts/sidebar-shell.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/briefe/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/create.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/klassen/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/runden/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schulen/index.tsx"
     }
   ],
   "muster-formular": [
@@ -2264,6 +3776,10 @@
   "optionsfelder": [
     {
       "modul": "Registry",
+      "seite": "resources/js/components/account-access-section.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/account-deletion-section.tsx"
     },
     {
@@ -2272,7 +3788,15 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/logo-fields.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/admin/benutzer/index.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/eltern/gesuch.tsx"
     },
     {
       "modul": "Registry",
@@ -2297,10 +3821,54 @@
       "seite": "resources/js/components/view-menu.tsx"
     }
   ],
+  "reiter": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-access-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/page-tabs.tsx"
+    }
+  ],
+  "schalter": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-dates-card.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-week.tsx"
+    }
+  ],
   "schrittanzeige": [
     {
       "modul": "Registry",
+      "seite": "resources/js/components/import-wizard.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/info/schritte.tsx"
+    }
+  ],
+  "seitenpanel": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/guide-help.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/input-window.tsx"
+    }
+  ],
+  "seitenweise": [
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-campus.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-contacts.tsx"
     }
   ],
   "sitemap": [
@@ -2331,12 +3899,60 @@
     {
       "modul": "Registry",
       "seite": "resources/js/components/header-tools.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/school-appearance-button.tsx"
     }
   ],
   "tabelle": [
     {
       "modul": "Registry",
+      "seite": "resources/js/components/allocation-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-campus.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/assignment-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/board-cases-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/bulk-invitations.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/career-measures.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-checklist.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/class-choice.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/classes-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/classic-table.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/closing-panel.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/dashboard-classic.tsx"
     },
     {
       "modul": "Registry",
@@ -2344,7 +3960,35 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/file-compare.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/guide-blocks.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/house-detail.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/houses-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/import-row-sheet.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/components/import-runs.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/invitation-dispatch.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/lead-invitations.tsx"
     },
     {
       "modul": "Registry",
@@ -2352,15 +3996,59 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/municipality-classes.tsx"
+      "seite": "resources/js/components/letters-classic.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/municipality-deliveries.tsx"
+      "seite": "resources/js/components/municipality-classic.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/municipality-people.tsx"
+      "seite": "resources/js/components/municipality-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-access-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-contacts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-message-parts.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-messages-inbox.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/parent-messages-tables.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/placement-table.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-checklist.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/planning-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/primary-school-heads.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/review-list.tsx"
     },
     {
       "modul": "Registry",
@@ -2368,11 +4056,63 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/slot-section.tsx"
+      "seite": "resources/js/components/scan-intake.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/components/teacher-guide.tsx"
+      "seite": "resources/js/components/schedule-board.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-notices.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-planning.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-requests.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/second-talk-teachers.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/signature-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/signature-reminder.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/slot-list.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/statistics-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/statistics-overview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/teacher-workflow-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/transfer-files.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/wishes-classic.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/workflow-classic.tsx"
     },
     {
       "modul": "Registry",
@@ -2401,10 +4141,6 @@
     {
       "modul": "Registry",
       "seite": "resources/js/pages/admin/mail/vorlagen.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/admin/statistik.tsx"
     },
     {
       "modul": "Registry",
@@ -2448,19 +4184,19 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/eltern.tsx"
-    },
-    {
-      "modul": "Registry",
       "seite": "resources/js/pages/uebertritt/gespraeche.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/klasse.tsx"
+      "seite": "resources/js/pages/uebertritt/terminplan.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
+      "seite": "resources/js/pages/uebertritt/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/unterschriften.tsx"
     },
     {
       "modul": "Registry",
@@ -2484,10 +4220,6 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/elternmeldungen.tsx"
-    },
-    {
-      "modul": "Registry",
       "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx"
     },
     {
@@ -2496,7 +4228,7 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/klassen.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klassenbriefe.tsx"
     },
     {
       "modul": "Registry",
@@ -2504,19 +4236,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-varianten.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/pruefliste.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/pruefstand.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/rekurse-wuensche.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/klassenzuteilung-eltern.tsx"
     },
     {
       "modul": "Registry",
@@ -2524,27 +4248,11 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/unterschriebene-entscheide.tsx"
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/show.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-anfragen.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2-lehrpersonen.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/runden/ze2.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/schulen/index.tsx"
+      "seite": "resources/js/pages/verwaltung/runden/vorschlaege.tsx"
     },
     {
       "modul": "Registry",
@@ -2568,14 +4276,14 @@
     },
     {
       "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/index.tsx"
-    },
-    {
-      "modul": "Registry",
-      "seite": "resources/js/pages/verwaltung/zuteilung/scan.tsx"
+      "seite": "resources/js/pages/verwaltung/uebertritt-zugaenge.tsx"
     }
   ],
   "tabellen": [
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/admin/import-preview.tsx"
+    },
     {
       "modul": "Glossary",
       "seite": "resources/js/pages/admin/lists.tsx"
@@ -2602,7 +4310,15 @@
     },
     {
       "modul": "Glossary",
+      "seite": "resources/js/pages/admin/terms.tsx"
+    },
+    {
+      "modul": "Glossary",
       "seite": "resources/js/pages/admin/users.tsx"
+    },
+    {
+      "modul": "Glossary",
+      "seite": "resources/js/pages/home.tsx"
     }
   ],
   "text": [
@@ -2632,7 +4348,67 @@
     },
     {
       "modul": "Registry",
+      "seite": "resources/js/components/file-compare.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/schedule-board.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/components/task-filters.tsx"
+    },
+    {
+      "modul": "Registry",
       "seite": "resources/js/pages/sitemap.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/ueberblick/terminplan.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/ablauf.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/gespraeche.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/terminfenster.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/terminplan.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/uebersicht.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/unterschriften.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/uebertritt/zuteilung.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/mapping.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/import/preview.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/klassen/show.tsx"
+    },
+    {
+      "modul": "Registry",
+      "seite": "resources/js/pages/verwaltung/schulen/index.tsx"
     }
   ]
 }

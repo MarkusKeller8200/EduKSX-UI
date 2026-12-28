@@ -6,24 +6,6 @@
         "weg": "ui"
       }
     ],
-    "ArrowDown": [
-      {
-        "seite": "resources/js/components/data-grid.tsx",
-        "weg": "ui"
-      }
-    ],
-    "ArrowUp": [
-      {
-        "seite": "resources/js/components/data-grid.tsx",
-        "weg": "ui"
-      }
-    ],
-    "ArrowUpDown": [
-      {
-        "seite": "resources/js/components/data-grid.tsx",
-        "weg": "ui"
-      }
-    ],
     "BookOpen": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
@@ -38,17 +20,15 @@
       {
         "seite": "resources/js/lib/website-nav.ts",
         "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/admin/dashboard.tsx",
+        "weg": "ui"
       }
     ],
     "ChartColumn": [
       {
         "seite": "resources/js/lib/admin-nav.ts",
-        "weg": "ui"
-      }
-    ],
-    "Check": [
-      {
-        "seite": "resources/js/components/ui/dropdown-menu.tsx",
         "weg": "ui"
       }
     ],
@@ -59,22 +39,6 @@
       },
       {
         "seite": "resources/js/components/view-menu.tsx",
-        "weg": "ui"
-      }
-    ],
-    "ChevronRight": [
-      {
-        "seite": "resources/js/components/data-grid.tsx",
-        "weg": "ui"
-      },
-      {
-        "seite": "resources/js/components/ui/dropdown-menu.tsx",
-        "weg": "ui"
-      }
-    ],
-    "Circle": [
-      {
-        "seite": "resources/js/components/ui/dropdown-menu.tsx",
         "weg": "ui"
       }
     ],
@@ -214,6 +178,10 @@
       {
         "seite": "resources/js/components/mobile-menu.tsx",
         "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/admin/dashboard.tsx",
+        "weg": "ui"
       }
     ],
     "HardDriveDownload": [
@@ -229,6 +197,12 @@
       },
       {
         "seite": "resources/js/pages/admin/service-accounts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Landmark": [
+      {
+        "seite": "resources/js/pages/admin/dashboard.tsx",
         "weg": "ui"
       }
     ],
@@ -476,6 +450,10 @@
       {
         "seite": "resources/js/lib/admin-nav.ts",
         "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/admin/dashboard.tsx",
+        "weg": "ui"
       }
     ],
     "Trash": [
@@ -520,9 +498,153 @@
     ]
   },
   "Registry": {
+    "AlignHorizontalJustifyCenter": [
+      {
+        "seite": "resources/js/components/page-align-toggle.tsx",
+        "weg": "ui"
+      }
+    ],
+    "AlignStartVertical": [
+      {
+        "seite": "resources/js/components/page-align-toggle.tsx",
+        "weg": "ui"
+      }
+    ],
     "Archive": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "ArrowDown": [
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ArrowLeft": [
+      {
+        "seite": "resources/js/components/import-back.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/abschluss.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ArrowLeftRight": [
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ArrowRight": [
+      {
+        "seite": "resources/js/components/agreement-actions.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-choice.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/schedule-checks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-requests.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/task-details.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/teacher-steps.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/transfer-files.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/workflow-board.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/ablauf.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/unterschriften.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/create.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/result.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/elternzugaenge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
         "weg": "ui"
       }
     ],
@@ -532,39 +654,869 @@
         "weg": "ui"
       }
     ],
+    "BadgeCheck": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Ban": [
+      {
+        "seite": "resources/js/components/parent-access-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-state.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-teachers.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Bell": [
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      }
+    ],
+    "BellRing": [
+      {
+        "seite": "resources/js/components/class-access-sheet.tsx",
+        "weg": "ui"
+      }
+    ],
+    "BookOpen": [
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Brain": [
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      }
+    ],
     "Building2": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
         "weg": "ui"
       }
     ],
+    "CalendarCheck": [
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-dispatch.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/own-calendar-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-state.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CalendarCheck2": [
+      {
+        "seite": "resources/js/components/category-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CalendarClock": [
+      {
+        "seite": "resources/js/components/invitation-dispatch.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-edit-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "weg": "ui"
+      }
+    ],
     "CalendarDays": [
       {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/category-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/letter-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-checklist.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-settings.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/round-picker.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/schedule-board.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-requests.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/teacher-tasks.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/ueberblick/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/ablauf.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CalendarPlus": [
+      {
+        "seite": "resources/js/components/slot-series-form.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
         "weg": "ui"
       }
     ],
     "CalendarRange": [
       {
+        "seite": "resources/js/components/category-badge.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CalendarSearch": [
+      {
+        "seite": "resources/js/components/slot-series-form.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CalendarSync": [
+      {
+        "seite": "resources/js/components/schedule-subscription.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CalendarX": [
+      {
+        "seite": "resources/js/components/slot-look.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CalendarX2": [
+      {
+        "seite": "resources/js/components/schedule-checks.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Camera": [
+      {
+        "seite": "resources/js/components/paper-camera.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CameraOff": [
+      {
+        "seite": "resources/js/components/paper-camera.tsx",
         "weg": "ui"
       }
     ],
     "ChartColumn": [
       {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Check": [
+      {
+        "seite": "resources/js/components/class-state.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/intake-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-dispatch.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/paper-intake.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-access-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-message-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/placement-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-municipality.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/scan-intake.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-notices.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-state.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-teachers.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/step-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/task-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-varianten.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CheckCheck": [
+      {
+        "seite": "resources/js/components/second-talk-state.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ChevronDown": [
+      {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/assignment-campus.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/closing-panel.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/import-runs.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-municipality.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/rule-notes.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/school-card.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
         "weg": "ui"
       }
     ],
     "ChevronLeft": [
       {
+        "seite": "resources/js/components/appointment-week.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/classic-band.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/month-calendar.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/components/page-layout.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/picture-hero.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/scan-review-dialog.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/schedule-board.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-week.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ChevronRight": [
+      {
+        "seite": "resources/js/components/appointment-week.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/month-calendar.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/scan-review-dialog.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/schedule-board.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/signature-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-week.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/teacher-tasks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Circle": [
+      {
+        "seite": "resources/js/components/class-state.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/placement-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/step-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/task-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CircleAlert": [
+      {
+        "seite": "resources/js/components/closing-panel.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-look.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/task-status.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CircleCheck": [
+      {
+        "seite": "resources/js/components/agreement-actions.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/assignment-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/board-step-form.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/check-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-closing.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/closing-panel.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/intake-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/letter-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-checklist.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/scan-intake.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-look.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-cards.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-panel.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/result.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CircleDashed": [
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planner-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/step-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CircleDot": [
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CircleHelp": [
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CircleMinus": [
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CircleQuestionMark": [
+      {
+        "seite": "resources/js/components/guide-help.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CircleSlash": [
+      {
+        "seite": "resources/js/components/parent-access-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CircleX": [
+      {
+        "seite": "resources/js/components/intake-badge.tsx",
         "weg": "ui"
       }
     ],
     "ClipboardCheck": [
       {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/paper-intake.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "ClipboardList": [
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Clock": [
+      {
+        "seite": "resources/js/components/agreement-actions.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/category-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-access-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-state.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/deadline-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-dispatch.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-access-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-message-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-settings.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-notices.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-planning.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-look.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/step-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/task-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CloudAlert": [
+      {
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CloudCheck": [
+      {
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
+        "weg": "ui"
+      }
+    ],
+    "CloudUpload": [
+      {
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
         "weg": "ui"
       }
     ],
@@ -574,15 +1526,139 @@
         "weg": "ui"
       }
     ],
+    "Columns3": [
+      {
+        "seite": "resources/js/components/assignment-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Copy": [
+      {
+        "seite": "resources/js/components/intake-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/variant-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Database": [
+      {
+        "seite": "resources/js/components/transfer-files.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Download": [
+      {
+        "seite": "resources/js/components/agreement-actions.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/board-step-form.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/transfer-files.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/index.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/create.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/result.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klassenbriefe.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/unterschriebene-entscheide.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ExternalLink": [
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/guide-help.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Eye": [
+      {
+        "seite": "resources/js/components/slot-edit-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/index.tsx",
+        "weg": "ui"
+      }
+    ],
+    "EyeOff": [
+      {
+        "seite": "resources/js/components/closing-panel.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-look.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      }
+    ],
     "FileCheck": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
         "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
       }
     ],
-    "FileDown": [
+    "FileCheck2": [
       {
-        "seite": "resources/js/lib/registry-nav.ts",
+        "seite": "resources/js/components/transfer-files.tsx",
+        "weg": "ui"
+      }
+    ],
+    "FilePen": [
+      {
+        "seite": "resources/js/components/letter-parts.tsx",
         "weg": "ui"
       }
     ],
@@ -592,7 +1668,101 @@
         "weg": "ui"
       }
     ],
+    "FileSpreadsheet": [
+      {
+        "seite": "resources/js/pages/verwaltung/import/create.tsx",
+        "weg": "ui"
+      }
+    ],
     "FileText": [
+      {
+        "seite": "resources/js/components/agreement-actions.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/intake-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/letter-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-state.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/unterschriften.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/index.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/show.tsx",
+        "weg": "ui"
+      }
+    ],
+    "FileUser": [
+      {
+        "seite": "resources/js/components/letter-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Files": [
+      {
+        "seite": "resources/js/components/review-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/scan-intake.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Flag": [
+      {
+        "seite": "resources/js/components/closing-panel.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Flower2": [
+      {
+        "seite": "resources/js/components/season-control.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Folder": [
+      {
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "weg": "ui"
+      }
+    ],
+    "FolderSync": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
         "weg": "ui"
@@ -600,11 +1770,123 @@
     ],
     "Gavel": [
       {
+        "seite": "resources/js/components/assignment-campus.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/assignment-classic.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planner-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-state.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
         "weg": "ui"
       }
     ],
+    "Globe": [
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      }
+    ],
+    "GraduationCap": [
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-requests.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      }
+    ],
     "Grid3x3": [
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "GripVertical": [
+      {
+        "seite": "resources/js/components/planner-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-week.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Handshake": [
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Heart": [
+      {
+        "seite": "resources/js/components/planner-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      }
+    ],
+    "History": [
+      {
+        "seite": "resources/js/components/import-runs.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Hourglass": [
+      {
+        "seite": "resources/js/components/placement-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/step-status.tsx",
+        "weg": "ui"
+      }
+    ],
+    "House": [
+      {
+        "seite": "resources/js/components/assignment-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Image": [
+      {
+        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Images": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
         "weg": "ui"
@@ -618,13 +1900,109 @@
     ],
     "Inbox": [
       {
-        "seite": "resources/js/lib/registry-nav.ts",
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Info": [
+      {
+        "seite": "resources/js/components/board-step-form.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-closing.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/paper-intake.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-panel.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
         "weg": "ui"
       }
     ],
     "KeyRound": [
       {
+        "seite": "resources/js/components/class-access-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-access-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-settings.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Landmark": [
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Laptop": [
+      {
+        "seite": "resources/js/components/planning-checklist.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/unterschriften.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Layers": [
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-checklist.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-cards.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
         "weg": "ui"
       }
     ],
@@ -634,27 +2012,331 @@
         "weg": "ui"
       }
     ],
+    "LayoutGrid": [
+      {
+        "seite": "resources/js/pages/ueberblick/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "weg": "ui"
+      }
+    ],
     "LayoutList": [
       {
+        "seite": "resources/js/components/assignment-parts.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Leaf": [
+      {
+        "seite": "resources/js/components/season-control.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Lightbulb": [
+      {
+        "seite": "resources/js/components/assignment-campus.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planner-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Link": [
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Link2Off": [
+      {
+        "seite": "resources/js/components/class-access-sheet.tsx",
         "weg": "ui"
       }
     ],
     "List": [
       {
+        "seite": "resources/js/components/schedule-board.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/teacher-steps.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/ueberblick/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/ablauf.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
         "weg": "ui"
       }
     ],
     "ListChecks": [
       {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ListPlus": [
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ListTodo": [
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/index.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ListTree": [
+      {
+        "seite": "resources/js/components/schedule-board.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Lock": [
+      {
+        "seite": "resources/js/components/class-header.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-access-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/placement-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-look.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/ablauf.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/eltern.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
+        "weg": "ui"
+      }
+    ],
+    "LockKeyhole": [
+      {
+        "seite": "resources/js/components/planning-settings.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      }
+    ],
+    "LockOpen": [
+      {
+        "seite": "resources/js/components/parent-access-list.tsx",
         "weg": "ui"
       }
     ],
     "Mail": [
       {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/appointment-form.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-access-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-dispatch.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-text.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-checklist.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/signature-reminder.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/talk-date-mail.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-cards.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MailCheck": [
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MailOpen": [
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MailQuestion": [
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MailX": [
+      {
+        "seite": "resources/js/components/class-access-sheet.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MapPin": [
+      {
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MessageCircle": [
+      {
+        "seite": "resources/js/components/category-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-checklist.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/teacher-tasks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MessageCircleReply": [
+      {
+        "seite": "resources/js/components/review-badge.tsx",
         "weg": "ui"
       }
     ],
@@ -670,9 +2352,175 @@
         "weg": "ui"
       }
     ],
+    "MessagesSquare": [
+      {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-look.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Minus": [
+      {
+        "seite": "resources/js/components/closing-panel.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MinusCircle": [
+      {
+        "seite": "resources/js/components/class-state.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MousePointerClick": [
+      {
+        "seite": "resources/js/components/assignment-campus.tsx",
+        "weg": "ui"
+      }
+    ],
+    "MoveRight": [
+      {
+        "seite": "resources/js/components/planner-parts.tsx",
+        "weg": "ui"
+      }
+    ],
     "Network": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
+        "weg": "ui"
+      }
+    ],
+    "OctagonAlert": [
+      {
+        "seite": "resources/js/components/check-list.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Palette": [
+      {
+        "seite": "resources/js/components/school-appearance-button.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Pause": [
+      {
+        "seite": "resources/js/components/season-control.tsx",
+        "weg": "ui"
+      }
+    ],
+    "PenLine": [
+      {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Pencil": [
+      {
+        "seite": "resources/js/components/agreement-actions.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/assignment-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/house-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-text.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/letter-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-municipality.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/schedule-board.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/schedule-detail-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/school-card.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-cards.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/ueberblick/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
+        "weg": "ui"
+      }
+    ],
+    "PencilLine": [
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/placement-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planner-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Phone": [
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Play": [
+      {
+        "seite": "resources/js/components/season-control.tsx",
         "weg": "ui"
       }
     ],
@@ -682,9 +2530,131 @@
         "weg": "ui"
       }
     ],
+    "Plus": [
+      {
+        "seite": "resources/js/components/house-detail.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/house-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-accounts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/school-card.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-teachers.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-cards.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/admin/mail/dokumente.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/index.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/schulen/index.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Presentation": [
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Printer": [
+      {
+        "seite": "resources/js/components/guide-print.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-dispatch.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/schedule-print.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/teacher-schedule-print.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/unterschriften.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
+        "weg": "ui"
+      }
+    ],
     "QrCode": [
       {
-        "seite": "resources/js/lib/registry-nav.ts",
+        "seite": "resources/js/pages/verwaltung/zuteilung/dokumenteneingang.tsx",
+        "weg": "ui"
+      }
+    ],
+    "RefreshCw": [
+      {
+        "seite": "resources/js/components/invitation-dispatch.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-municipality.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-status.tsx",
+        "weg": "ui"
+      }
+    ],
+    "RotateCcw": [
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/paper-intake.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-notices.tsx",
         "weg": "ui"
       }
     ],
@@ -694,15 +2664,93 @@
         "weg": "ui"
       }
     ],
+    "Scale": [
+      {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/assignment-classic.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/assignment-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      }
+    ],
     "ScanLine": [
       {
+        "seite": "resources/js/components/paper-intake.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/zuteilung/dokumenteneingang.tsx",
         "weg": "ui"
       }
     ],
     "School": [
       {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/house-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/house-rule-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/school-card.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-requests.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/schulhaus-regeln.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/sek-klassen.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/schulen/show.tsx",
         "weg": "ui"
       }
     ],
@@ -712,9 +2760,67 @@
         "weg": "ui"
       }
     ],
+    "Search": [
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      }
+    ],
     "Send": [
       {
+        "seite": "resources/js/components/agreement-actions.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/board-step-form.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/bulk-invitations.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-access-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-dispatch.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-notices.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-state.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klassenzuteilung-eltern.tsx",
         "weg": "ui"
       }
     ],
@@ -730,33 +2836,437 @@
         "weg": "ui"
       }
     ],
+    "ShieldAlert": [
+      {
+        "seite": "resources/js/components/transfer-files.tsx",
+        "weg": "ui"
+      }
+    ],
+    "ShieldCheck": [
+      {
+        "seite": "resources/js/components/class-access-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/rule-notes.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/statistics-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/create.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Signature": [
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      }
+    ],
     "SlidersHorizontal": [
       {
+        "seite": "resources/js/components/assignment-campus.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Snowflake": [
+      {
+        "seite": "resources/js/components/season-control.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Sparkles": [
+      {
+        "seite": "resources/js/components/page-align-toggle.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/variant-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Sprout": [
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Square": [
+      {
+        "seite": "resources/js/components/variant-parts.tsx",
+        "weg": "ui"
+      }
+    ],
+    "SquareCheck": [
+      {
+        "seite": "resources/js/pages/uebertritt/ablauf.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Sun": [
+      {
+        "seite": "resources/js/components/season-control.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Table2": [
+      {
+        "seite": "resources/js/components/transfer-files.tsx",
+        "weg": "ui"
+      }
+    ],
+    "TableProperties": [
+      {
+        "seite": "resources/js/pages/verwaltung/abschluss.tsx",
         "weg": "ui"
       }
     ],
     "Trash2": [
       {
+        "seite": "resources/js/components/planning-settings.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/scan-intake.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-edit-sheet.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-cards.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "TreePalm": [
+      {
+        "seite": "resources/js/components/category-badge.tsx",
+        "weg": "ui"
+      }
+    ],
+    "TriangleAlert": [
+      {
+        "seite": "resources/js/components/agreement-actions.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/assignment-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/category-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/check-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-closing.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/class-state.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/house-class-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/house-rule-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/intake-badge.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/letter-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-checklist.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-municipality.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/school-card.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/step-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/task-status.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-cards.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/mapping.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/import/preview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-uebersicht.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klasseneinteilung-varianten.tsx",
+        "weg": "ui"
+      }
+    ],
+    "Undo2": [
+      {
+        "seite": "resources/js/components/class-planner.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/zuteilung.tsx",
         "weg": "ui"
       }
     ],
     "Upload": [
       {
+        "seite": "resources/js/components/own-calendar-sheet.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      }
+    ],
+    "User": [
+      {
+        "seite": "resources/js/pages/uebertritt/terminplan.tsx",
         "weg": "ui"
       }
     ],
     "UserCheck": [
       {
+        "seite": "resources/js/components/second-talk-state.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "UserPlus": [
+      {
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-state.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/ze2.tsx",
+        "weg": "ui"
+      }
+    ],
+    "UserRound": [
+      {
+        "seite": "resources/js/components/assignment-campus.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/house-detail.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/house-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-access-list.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-messages-inbox.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/review-municipality.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/school-card.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-requests.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-cards.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/klassen/show.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/verwaltung/runden/klassen.tsx",
+        "weg": "ui"
+      }
+    ],
+    "UserX": [
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
         "weg": "ui"
       }
     ],
     "Users": [
       {
+        "seite": "resources/js/components/allocation-cockpit.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/assignment-campus.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/assignment-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/dashboard-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/guide-blocks.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-dispatch.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/invitation-text.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/municipality-overview.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-contacts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-checklist.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/planning-settings.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/second-talk-requests.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      },
+      {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/leitfaden.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/terminfenster.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/uebersicht.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/unterschriften.tsx",
         "weg": "ui"
       }
     ],
@@ -769,6 +3279,46 @@
     "Workflow": [
       {
         "seite": "resources/js/lib/registry-nav.ts",
+        "weg": "ui"
+      }
+    ],
+    "Wrench": [
+      {
+        "seite": "resources/js/pages/verwaltung/briefe/show.tsx",
+        "weg": "ui"
+      }
+    ],
+    "X": [
+      {
+        "seite": "resources/js/components/board-timeline.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/house-detail.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/parent-message-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/placement-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/slot-series-form.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-panel.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/components/wish-parts.tsx",
+        "weg": "ui"
+      },
+      {
+        "seite": "resources/js/pages/uebertritt/gespraeche.tsx",
         "weg": "ui"
       }
     ]
