@@ -25,7 +25,6 @@ const daten = (lage: Lage): SystemStatusData => ({
     module: 'Beispielmodul',
     version: '1.4.0',
     core_version: '0.15.0',
-    php: '8.5.1',
     stage: 'test',
     checks: pruefungen(lage),
     update: lage === 'warnung' ? { enabled: true, latest: '1.5.0', newer: true, url: 'https://github.com/MarkusKeller8200/EduKSX-Core/releases' } : { enabled: lage === 'ok', latest: lage === 'ok' ? '1.4.0' : null, newer: false, url: null },
@@ -79,10 +78,10 @@ export function CoreSystemSeite() {
             code={`
 import { SystemStatus } from '@eduksx/ui/experimental';
 
-// Nur diese Felder an den Browser geben, nie die ganze Antwort des Core: keine Werte der Umgebung (ADS8).
+// Nur diese Felder an den Browser geben, im Core SystemOverview::page(), nie toArray(): keine Werte der Umgebung (ADS8).
 // Hinweise sind feste Texte ohne Hostname, Adresse oder Zugangsdaten. Die Seite braucht ein eigenes Recht (ADS1).
 <SystemStatus
-    data={{ module, version, core_version, php, stage, checks, update }}
+    data={{ module, version, core_version, stage, checks, update }}
     checkedAt="16.03.2027, 10:20"
     loadProblem={fehler}
     onRecheck={neuPruefen}

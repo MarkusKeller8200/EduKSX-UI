@@ -11,7 +11,6 @@ const DATEN: SystemStatusData = {
     module: 'Beispielmodul',
     version: '1.4.0',
     core_version: null,
-    php: '8.5.1',
     stage: 'prod',
     checks: [
         { area: 'Daten', name: 'Datenbank', status: 'ok', hint: 'db.intern.example' },
@@ -26,6 +25,7 @@ describe('SystemStatus (#479)', () => {
         for (const text of ['1.4.0', 'Produktion', 'unbekannt', '16.03.2027, 10:20', 'Testmail senden.']) expect(box).toHaveTextContent(text);
         expect(within(screen.getByRole('list', { name: 'Daten' })).getByText('In Ordnung')).toBeInTheDocument();
         expect(screen.getByRole('status')).toHaveTextContent('einzelne Punkte brauchen Aufmerksamkeit');
+        expect(box).not.toHaveTextContent('PHP');
         await expectAccessible(container);
     });
 

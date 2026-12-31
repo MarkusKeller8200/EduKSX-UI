@@ -1590,12 +1590,12 @@ Status: Erledigt.
 
 Kennung `EDX-UI:core-system`. Seite S1 aus EduKSX-Architektur KONZEPT-ADMINSEITEN, Daten aus EduKSX-Core (#603). Experimenteller Einstieg. Status: In Arbeit.
 
-- **Inhalt:** Version des Moduls und des Core, PHP, Umgebung, die Prüfungen je Bereich und auf Wunsch der Hinweis auf eine neue Version. Zuoberst
+- **Inhalt:** Version des Moduls und des Core, Umgebung (PHP nur, wenn der Server sie liefert), die Prüfungen je Bereich und auf Wunsch der Hinweis auf eine neue Version. Zuoberst
   steht der schlechteste Zustand. Zustand immer mit Text und Symbol; ein unbekannter Zustand gilt als Warnung.
 - **Nur lesen:** Einzige Aktion ist «Erneut prüfen». Der Baustein fragt nichts selbst ab.
 - **Keine Werte der Umgebung (ADS8):** Der Hinweis einer bestandenen Prüfung erscheint nicht. Den Hinweis bei Warnung und Fehler zeigt der Baustein
   ungeprüft als reinen Text; der Server liefert dort nur feste Texte.
-- **Pflicht für das Modul:** nur die Felder von `SystemStatusData` an den Browser geben, nie die ganze Antwort von `SystemOverview::toArray()`. Die
+- **Pflicht für das Modul:** nur die Felder von `SystemStatusData` an den Browser geben, im Core `SystemOverview::page()`, nie `toArray()`. Die
   Seite hat ein eigenes Recht, `administration.access` genügt nicht (ADS1).
 - **Einsatz in Modulen erst,** wenn EduKSX-Core die Daten ohne Werte der Umgebung liefert (EduKSX-Core#603). Status: Offen.
 

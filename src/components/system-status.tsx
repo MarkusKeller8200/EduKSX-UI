@@ -14,7 +14,7 @@ import { ErrorSymbol, RefreshSymbol, SuccessSymbol, WarningSymbol } from './symb
  * - Keine Werte der Umgebung (ADS8): Den Hinweis einer bestandenen Prüfung zeigt er nicht, weil dort Werte wie ein
  *   Hostname stehen können. Den Hinweis bei Warnung und Fehler zeigt er ungeprüft als reinen Text; der Server liefert
  *   dort nur feste Texte.
- * - Das Modul übergibt nur die Felder von `SystemStatusData`, nie die ganze Antwort von `SystemOverview::toArray()`:
+ * - Das Modul übergibt nur die Felder von `SystemStatusData`, aus `SystemOverview::page()`, nie `toArray()`:
  *   Was im Browser ankommt, ist lesbar, auch wenn es nicht gezeichnet wird.
  * - Die Seite braucht ein eigenes Recht; `administration.access` allein genügt nicht (ADS1).
  */
@@ -36,7 +36,8 @@ export type SystemStatusData = {
     module: string;
     version: string;
     core_version: string | null;
-    php: string;
+    /** Nur, wenn der Server sie liefert; die Seite des Core lässt sie weg (ADS8) */
+    php?: string | null;
     stage: SystemStage;
     checks: SystemStatusCheck[];
     /** Hinweis auf neuere Versionen; `enabled: false`, wenn der Betrieb die Abfrage nicht eingeschaltet hat */
@@ -189,7 +190,7 @@ export function SystemStatus({ data, loadProblem = false, checkedAt, onRecheck, 
                                 [t.version, shown.version],
                                 [t.stage, shown.stage === 'dev' || shown.stage === 'test' || shown.stage === 'prod' ? t[shown.stage] : t.unknown],
                                 [t.core, shown.core_version ?? t.unknown],
-                                [t.php, shown.php],
+                                ...(shown.php ? ([[t.php, shown.php]] as [string, ReactNode][]) : []),
                                 ...(checkedAt ? ([[t.checkedAt, checkedAt]] as [string, ReactNode][]) : []),
                             ]}
                         />
