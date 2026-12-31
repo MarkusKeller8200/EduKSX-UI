@@ -16,6 +16,9 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   In Modulen erst einsetzen, wenn EduKSX-Core#603 umgesetzt ist. Experimenteller Einstieg. `EDX-UI:core-system`
 - **Test-UI für den Core (#484):** Zwei neue Seiten in der Gruppe «Core» zum Bedienen mit Beispieldaten: «Systemzustand» und «Rechte und
   Rollen». Jede Core-Seite nennt, ob der Baustein für Module Pflicht ist. `EDX-UI:core-system`, `EDX-UI:core-rechte`
+- **Vier weitere Core-Seiten zum Bedienen (#484):** «Ablauf der Anmeldung», «Konten», «Einstellungen und ihre Herkunft» und «Historie und
+  Sicherheitsprotokoll», nur mit erfundenen Beispieldaten und ohne Felder für Zugangsdaten.
+  `EDX-UI:core-anmeldung`, `EDX-UI:core-konten`, `EDX-UI:core-einstellungen`, `EDX-UI:core-protokoll`
 - **Liste mit einfahrender Eingabe (#469):** `SplitEditView`: Die Eingabe fährt neben der Liste herein, die Breite bleibt im Browser
   gespeichert, der nächste Eintrag fragt bei ungespeicherten Änderungen nach. `EDX-UI:geteilte-ansicht`
 - **Ort des Seitenpanels (#468):** `Sheet` kennt `placement="auto"` für eigene Formulare. `EDX-UI:seitenpanel`

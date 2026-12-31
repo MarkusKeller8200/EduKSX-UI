@@ -1,6 +1,10 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { CoreAnmeldungSeite } from '../site/src/sections/core/anmeldung';
+import { CoreEinstellungenSeite } from '../site/src/sections/core/einstellungen';
+import { CoreKontenSeite } from '../site/src/sections/core/konten';
+import { CoreProtokollSeite } from '../site/src/sections/core/protokoll';
 import { CoreRechteSeite } from '../site/src/sections/core/rechte';
 import { SystemStatus, systemStatusOf, type SystemStatusData } from '../src/experimental';
 import { expectAccessible } from './a11y';
@@ -110,6 +114,161 @@ describe('Seite «Rechte und Rollen» (#484)', () => {
         const holen = vi.spyOn(globalThis, 'fetch');
         render(<CoreRechteSeite />);
         await user.selectOptions(screen.getByRole('combobox', { name: /Funktion für/ }), 'Schulleitung');
+        expect(setItem).not.toHaveBeenCalled();
+        expect(holen).not.toHaveBeenCalled();
+        vi.restoreAllMocks();
+    });
+});
+
+const klick = (user: ReturnType<typeof userEvent.setup>, name: string | RegExp) => user.click(screen.getByRole('button', { name }));
+
+describe('Seite «Ablauf der Anmeldung» (#484)', () => {
+    it('hat kein Eingabefeld: echte Zugangsdaten gehören nie auf die Testseite', async () => {
+        const user = userEvent.setup();
+        const { container } = render(<CoreAnmeldungSeite />);
+        expect(container.querySelectorAll('input, textarea')).toHaveLength(0);
+        await klick(user, 'Richtiges Passwort nachstellen');
+        expect(container.querySelectorAll('input, textarea')).toHaveLength(0);
+    });
+
+    it('sperrt nach fünf Fehlversuchen und lässt nach einer Minute wieder zu', async () => {
+        const user = userEvent.setup();
+        render(<CoreAnmeldungSeite />);
+        for (let i = 0; i < 4; i++) await klick(user, 'Falsches Passwort nachstellen');
+        expect(screen.getByText('Benutzername oder Passwort ist falsch.')).toBeInTheDocument();
+        await klick(user, 'Falsches Passwort nachstellen');
+        expect(screen.getByText(/Zu viele Versuche/)).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Passkey/ })).toBeNull();
+        await klick(user, 'Eine Minute vergehen lassen');
+        expect(screen.getByRole('button', { name: /Passkey/ })).toBeInTheDocument();
+    });
+
+    it('heikle Aktion: frisch ohne Rückfrage, später nur mit richtigem Code', async () => {
+        const user = userEvent.setup();
+        render(<CoreAnmeldungSeite />);
+        await klick(user, 'Richtiges Passwort nachstellen');
+        expect(screen.getByRole('heading', { name: 'Ablauf der Anmeldung' })).toHaveFocus();
+        await klick(user, 'Richtigen Code nachstellen');
+        await klick(user, 'Rolle vergeben');
+        expect(screen.getByText(/Aktion ausgeführt/)).toBeInTheDocument();
+        await klick(user, /Minuten vergehen lassen/);
+        await klick(user, 'Rolle vergeben');
+        const dialog = screen.getByRole('dialog');
+        await user.click(within(dialog).getByRole('button', { name: /Falschen Code/ }));
+        expect(screen.queryByText(/Aktion ausgeführt/)).toBeNull();
+        await user.click(within(dialog).getByRole('button', { name: /Richtigen Code/ }));
+        expect(screen.getByText(/Aktion ausgeführt/)).toBeInTheDocument();
+    });
+});
+
+describe('Seite «Konten» (#484)', () => {
+    const zeile = (text: string | RegExp) => screen.getByText(text, { selector: 'td' }).closest('tr')!;
+
+    it('Abschluss löscht die Adresse, ein freies Adressfeld gibt es nicht (RG6)', async () => {
+        const user = userEvent.setup();
+        const { container } = render(<CoreKontenSeite />);
+        expect(container.querySelector('input[type=email], input[type=text], textarea')).toBeNull();
+        await klick(user, /Annahme nachstellen: Einladung person-a/);
+        expect(screen.getByRole('group', { name: 'Liste der Anfragen' })).toHaveFocus();
+        expect(within(screen.getByRole('table')).queryByText(/person-a@/)).toBeNull();
+        await klick(user, /Ablehnen: Registrierung extern-a/);
+        expect(container).not.toHaveTextContent('extern-a@');
+    });
+
+    it('weitreichende Rolle wartet auf die zweite Person (RG1)', async () => {
+        const user = userEvent.setup();
+        render(<CoreKontenSeite />);
+        await user.selectOptions(screen.getByRole('combobox', { name: /Rolle der Einladung/ }), 'Administration');
+        await klick(user, 'Einladen');
+        expect(zeile(/person-b@/)).toHaveTextContent('wartet auf Freigabe');
+        await klick(user, /Als zweite Person bestätigen: Einladung person-b/);
+        expect(zeile(/person-b@/)).toHaveTextContent('Link versendet');
+    });
+
+    it('Registrierung: erst bestätigen, dann freigeben; Unbestätigte verfallen ganz (RG2, RG6)', async () => {
+        const user = userEvent.setup();
+        render(<CoreKontenSeite />);
+        await klick(user, 'Registrierung nachstellen');
+        expect(screen.queryByRole('button', { name: /Freigeben: Registrierung extern-b/ })).toBeNull();
+        await klick(user, /Adresse bestätigen .*extern-b/);
+        expect(screen.getByRole('button', { name: /Freigeben: Registrierung extern-b/ })).toBeInTheDocument();
+        await klick(user, 'Registrierung nachstellen');
+        expect(screen.getAllByRole('row')).toHaveLength(6);
+        await klick(user, 'Fristen ablaufen lassen');
+        expect(screen.getAllByRole('row')).toHaveLength(5);
+        expect(within(screen.getByRole('table')).queryByText(/@/)).toBeNull();
+    });
+
+    it('ohne Datenschutzhinweis bleibt die Registrierung aus (RG8)', async () => {
+        const user = userEvent.setup();
+        render(<CoreKontenSeite />);
+        await user.click(screen.getByRole('checkbox', { name: /Datenschutzhinweis/ }));
+        expect(screen.getByText('Registrierung ist aus')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Einladen' })).toBeNull();
+        // offene Anfragen lassen sich nur noch beenden
+        expect(screen.queryByRole('button', { name: /^(Freigeben|Annahme)/ })).toBeNull();
+        expect(screen.getByRole('button', { name: /^Ablehnen/ })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /^Widerrufen/ })).toBeInTheDocument();
+    });
+});
+
+describe('Seite «Einstellungen» (#484)', () => {
+    it('Herkunft wechselt mit der Änderung und zurück', async () => {
+        const user = userEvent.setup();
+        render(<CoreEinstellungenSeite />);
+        const zeile = () => screen.getAllByText('Kommentare')[0].closest('[data-slot=setting-row]')!;
+        expect(zeile()).toHaveTextContent('Vorgabe');
+        await user.click(screen.getByRole('switch', { name: /Kommentare/ }));
+        expect(zeile()).toHaveTextContent('Administration');
+        await klick(user, 'Auf Vorgabe zurücksetzen: Kommentare');
+        expect(zeile()).not.toHaveTextContent('Administration');
+        expect(screen.getByRole('switch', { name: /Kommentare/ })).toHaveFocus();
+    });
+
+    it('Umgebung und Geheimnis: gesperrt bzw. nur «gesetzt», kein Eingabefeld (ADS3, ADS8)', async () => {
+        const user = userEvent.setup();
+        const { container } = render(<CoreEinstellungenSeite />);
+        const umgebung = screen.getByText('Suche nach neuen Versionen').closest('[data-slot=setting-row]')!;
+        expect(umgebung.querySelector('button, select, input')).toBeNull();
+        expect(umgebung).not.toHaveTextContent(/true|false|ein$|aus$/);
+        expect(container.querySelector('input[type=password], input[type=text]')).toBeNull();
+        await klick(user, /^Entfernen: Schlüssel/);
+        expect(screen.getByText('nicht gesetzt')).toBeInTheDocument();
+    });
+});
+
+describe('Seite «Historie und Sicherheitsprotokoll» (#484)', () => {
+    it('Personendaten stehen in der Historie nur als «geändert»', async () => {
+        const user = userEvent.setup();
+        const { container } = render(<CoreProtokollSeite />);
+        await user.selectOptions(screen.getByRole('combobox', { name: /Kontaktadresse/ }), 'kontakt-b@schule.example');
+        await user.selectOptions(screen.getByRole('combobox', { name: /Raum/ }), 'Aula');
+        const verlauf = container.querySelector('[data-edx=history-list]')!;
+        expect(verlauf).toHaveTextContent('Aula');
+        expect(verlauf).toHaveTextContent('Wert wird nicht angezeigt');
+        expect(verlauf).not.toHaveTextContent('@');
+    });
+
+    it('Kette: stimmt nach neuen Einträgen und zeigt eine heimliche Änderung', async () => {
+        const user = userEvent.setup();
+        render(<CoreProtokollSeite />);
+        await klick(user, 'Export nachstellen');
+        await klick(user, 'Kette prüfen');
+        expect(screen.getByText(/Die Kette stimmt, 4 Einträge/)).toBeInTheDocument();
+        await klick(user, /heimlich ändern/);
+        await klick(user, 'Kette prüfen');
+        expect(screen.getByText(/Die Kette ist unterbrochen/)).toBeInTheDocument();
+        expect(screen.getByText(/16\.03\.2027.*10:21.*nachträglich verändert/)).toBeInTheDocument();
+    });
+});
+
+describe('Core-Seiten mit Beispieldaten (#484)', () => {
+    it.each([CoreAnmeldungSeite, CoreKontenSeite, CoreEinstellungenSeite, CoreProtokollSeite])('%o speichert nichts im Browser und fragt nichts ab', async (Seite) => {
+        const user = userEvent.setup();
+        const setItem = vi.spyOn(Storage.prototype, 'setItem');
+        const holen = vi.spyOn(globalThis, 'fetch');
+        const { container } = render(<Seite />);
+        for (const knopf of [...container.querySelectorAll<HTMLButtonElement>('[data-slot=baustein-beispiele] button[data-slot=button]')].slice(0, 6)) if (knopf.isConnected) await user.click(knopf);
         expect(setItem).not.toHaveBeenCalled();
         expect(holen).not.toHaveBeenCalled();
         vi.restoreAllMocks();

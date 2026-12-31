@@ -11,7 +11,8 @@ nachführen.
 - Neuer Baustein `SystemStatus` (KONZEPT-BAUSTEINE §2.91), experimentell. Status: Im Test.
 - Datenschutzprüfung vor dem Bau: unbedenklich mit Auflagen für die Testseite. Auflagen für die Oberfläche sind umgesetzt. Status: Erledigt.
 - `SystemStatus` erst in Modulen einsetzen, wenn EduKSX-Core#603 die Daten ohne Werte der Umgebung liefert. Status: Offen.
-- Seiten Anmeldung, Konten, Einstellungen sowie Historie und Sicherheitsprotokoll (#484, Nr. 3 bis 6) nochmals vorlegen. Status: Offen.
+- Seiten Anmeldung, Konten, Einstellungen sowie Historie und Sicherheitsprotokoll (#484, Nr. 3 bis 6) per Kachel «Alle vier bauen» freigegeben, in einem gemeinsamen Pull Request. Status: Im Test.
+- Datenschutzprüfung dieser vier Seiten vor und nach dem Bau: unbedenklich, Auflagen umgesetzt. Status: Erledigt.
 - Link von der Übersicht des Core auf diese Seiten (#484, Nr. 8), Arbeit in EduKSX-Core. Status: Offen.
 - Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox. Status: Offen.
 
