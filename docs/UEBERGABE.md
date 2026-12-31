@@ -9,7 +9,7 @@ nachführen.
 
 - Auftrag vom 31.12.2026: Meilensteine einheitlich benannt, alle offenen Issues in 0.19.0 und freigegeben, alles in einem Pull Request. Status: Im Test.
 - #463 Glas, #464, #466 und #467 Korrekturen, #465 Sitemap, #474–#478 und #480–#483 Bausteine (KONZEPT-BAUSTEINE §2.53, §2.72, §2.92–2.99). Status: Im Test.
-- #479 (Systemzustand) und #484 (Core auf der Testseite) macht ein anderer Thread in einem eigenen Pull Request (Kachel 31.12.2026). Status: Offen.
+- #479 (Systemzustand) und #484 (Core auf der Testseite) kamen in einem eigenen Pull Request (#485, Kachel 31.12.2026). Status: Im Test.
 - Datenschutz zu #476, #480, #481 und #482 unabhängig geprüft, nichts Blockierendes, drei Hinweise umgesetzt. Status: Erledigt.
 - Selbst gewählt, noch zu bestätigen. Status: Offen.
   - Glas nutzt die Symbole Campus 2D, Karten mit 65 % und Leisten mit 82 % Deckkraft.
@@ -24,6 +24,16 @@ nachführen.
   Passwort-Tresor. Status: Offen.
 - #398: Safari auf Mac und iPhone, dazu Firefox für die neuen Bausteine. Status: Offen.
 - DS-Entscheid zum Stil Glas in EduKSX-Architektur nachführen. Status: Offen.
+
+## Nachtrag 31.12.2026 – Test-UI für den Core (#484, #479)
+
+- Auftrag vom 31.12.2026 (Kachel «Freigeben, mit zwei Seiten beginnen»): zuerst «Systemzustand» und «Rechte und Rollen». Status: Im Test.
+- Neuer Baustein `SystemStatus` (KONZEPT-BAUSTEINE §2.91), experimentell. Status: Im Test.
+- Datenschutzprüfung vor dem Bau: unbedenklich mit Auflagen für die Testseite. Auflagen für die Oberfläche sind umgesetzt. Status: Erledigt.
+- `SystemStatus` erst in Modulen einsetzen, wenn EduKSX-Core#603 die Daten ohne Werte der Umgebung liefert. Status: Offen.
+- Seiten Anmeldung, Konten, Einstellungen sowie Historie und Sicherheitsprotokoll (#484, Nr. 3 bis 6) nochmals vorlegen. Status: Offen.
+- Link von der Übersicht des Core auf diese Seiten (#484, Nr. 8), Arbeit in EduKSX-Core. Status: Offen.
+- Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox. Status: Offen.
 
 ## Nachtrag 28.12.2026 – Eingabefenster und geteilte Ansicht (#468, #469)
 

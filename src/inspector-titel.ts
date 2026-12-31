@@ -24,6 +24,7 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     button: 'Button',
     codeblock: 'Codeblock (CodeBlock)',
     'core-mail': 'E-Mail-Versand (MailConnections)',
+    'core-system': 'Systemzustand (SystemStatus)',
     'datei-hochladen': 'Datei hochladen (FileDrop)',
     'datensatz-reiter': 'Datensatz-Reiter (RecordTabs)',
     datumsauswahl: 'Datumsauswahl (DatePicker)',

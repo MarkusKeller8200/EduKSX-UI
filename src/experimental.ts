@@ -188,6 +188,10 @@ export type { Worklist, WorklistStep } from './lib/worklist';
 export { HelpSheet } from './components/help-sheet';
 export type { HelpSheetProps } from './components/help-sheet';
 
+// Systemzustand aus EduKSX-Core (#479, KONZEPT-BAUSTEINE 2.91)
+export { SYSTEM_STATUS_LABELS, SystemStatus, systemStatusOf } from './components/system-status';
+export type { SystemCheckStatus, SystemStage, SystemStatusCheck, SystemStatusData, SystemStatusLabels, SystemStatusProps } from './components/system-status';
+
 // Bausteine für die Module, 0.19.0 (#474–#478, #480–#482, KONZEPT-BAUSTEINE 2.92–2.99)
 export { RouterLinks, routerLinkUrl } from './components/router-links';
 export type { RouterLinksProps } from './components/router-links';

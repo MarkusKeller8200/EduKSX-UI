@@ -66,8 +66,16 @@ Core hat keine eigene Oberfläche. Seine Bausteine mit Bedienung bekommen hier j
 Browser** (auch auf GitHub Pages) oder gegen den **Core-Testhost** der Testplattform (lokal, `/core/` → Testhost,
 EduKSX-Core `docs/TESTEN.md`). Erste Seite: «E-Mail-Versand» (`MailConnections`).
 
-Vorschlag für weitere Seiten (erst nach Freigabe): Einstellungen, Rollenanträge, Servicekonten, Mail- und
-Sicherheitsprotokoll, Archivangebote.
+| Seite | Inhalt | Status |
+| --- | --- | --- |
+| «E-Mail-Versand» (`core-mail`) | Beispieldaten oder Core-Testhost | Erledigt |
+| «Systemzustand» (`core-system`, #479) | nur Beispieldaten | Im Test |
+| «Rechte und Rollen» (`core-rechte`, #484) | nur Beispieldaten; Zuordnung, Matrix und Rechteübersicht am selben Stand | Im Test |
+| Anmeldung, Konten, Einstellungen, Historie und Sicherheitsprotokoll (#484) | erst nach Freigabe | Offen |
+
+Regeln für neue Core-Seiten: Der Stand bleibt nur im Arbeitsspeicher und ist nach dem Neuladen weg. Seiten zu Rechten nennen Funktionen und
+Rollen, nie Personen. Zuoberst steht mit `Verbindlichkeit`, ob der Baustein für Module Pflicht ist, gleich wie in der
+[Übersicht des Core](https://markuskeller8200.github.io/EduKSX-Core/bausteine.html).
 
 ## 3b. Gruppe «Seitenmuster» (#146–#149, DS28)
 
