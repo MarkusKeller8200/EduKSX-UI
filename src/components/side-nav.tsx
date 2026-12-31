@@ -949,7 +949,7 @@ export function SidebarLayout({ header, nav, footer, topbar, children, collapsed
     // Ctrl/⌘ B blendet das Menü ein und aus (nicht in Eingabefeldern)
     useEffect(() => {
         const onKey = (e: globalThis.KeyboardEvent) => {
-            if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'b') {
+            if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key?.toLowerCase() === 'b') {
                 const t = e.target;
                 if (t instanceof Element && t.closest('input, textarea, select, [contenteditable="true"]')) return;
                 e.preventDefault();

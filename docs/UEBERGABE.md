@@ -5,6 +5,26 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 31.12.2026 – Version 0.19.0 «Bausteine für die Module und Stil Glas»
+
+- Auftrag vom 31.12.2026: Meilensteine einheitlich benannt, alle offenen Issues in 0.19.0 und freigegeben, alles in einem Pull Request. Status: Im Test.
+- #463 Glas, #464, #466 und #467 Korrekturen, #465 Sitemap, #474–#478 und #480–#483 Bausteine (KONZEPT-BAUSTEINE §2.53, §2.72, §2.92–2.99). Status: Im Test.
+- #479 (Systemzustand) und #484 (Core auf der Testseite) macht ein anderer Thread in einem eigenen Pull Request (Kachel 31.12.2026). Status: Offen.
+- Datenschutz zu #476, #480, #481 und #482 unabhängig geprüft, nichts Blockierendes, drei Hinweise umgesetzt. Status: Erledigt.
+- Selbst gewählt, noch zu bestätigen. Status: Offen.
+  - Glas nutzt die Symbole Campus 2D, Karten mit 65 % und Leisten mit 82 % Deckkraft.
+  - Einstiegslinks in der Sitemap sind von selbst an.
+  - Das Datenbankschema zeichnet der Baustein ohne Mermaid, ohne Vollbild und Download.
+  - Termine ohne `onEventSelect` sind Text. Auf dem Handy stehen die Umschalter im Fenster «Darstellung».
+- Übernahme in die Module nach dem Release: `colorSchemeInitScript()` (Kopie oder CSP-Hash) ist «Übernahme nötig», `installBackGuard()` vor
+  dem Router aufrufen, eigene Lösungen durch §2.92–2.99 ersetzen. Status: Offen.
+- #368: Excel-Dateien im Format von Windows (Windows-1252, UTF-8 mit BOM, Unicode-Text) in Chromium richtig gelesen. Echtes Excel mit Kopieren und
+  Einfügen, Einbau in Ident. Status: Offen.
+- #399: axe-core und Namen für die Sprachsteuerung in Chromium geprüft. Echter Screenreader, echtes Handy, Authenticator-App und
+  Passwort-Tresor. Status: Offen.
+- #398: Safari auf Mac und iPhone, dazu Firefox für die neuen Bausteine. Status: Offen.
+- DS-Entscheid zum Stil Glas in EduKSX-Architektur nachführen. Status: Offen.
+
 ## Nachtrag 28.12.2026 – Eingabefenster und geteilte Ansicht (#468, #469)
 
 - Auftrag vom 28.12.2026 (Kachel «Umsetzen, UI führt»): Regel und Bausteine entstehen hier für alle Module. Status: Im Test.
@@ -262,7 +282,7 @@ nachführen.
   Klar, Campus 2D, Campus 3D; Startbild `PublicHero`. Werte in `tokens/stile.json`. Status: Erledigt.
 - Nicht geprüft: Screenreader, Einbau in einem Modul (Schrift, CSP `img-src data:`, eigene Seitenfläche). Status: Offen.
 - Architektur DS20: Technik, Modul-Symbole und Vorgabe dort noch als «OFFEN» geführt, nachführen (Issue EduKSX-Architektur#450). Status: Offen.
-- Clay: umgesetzt, siehe Nachtrag 27.12.2026. Status: Erledigt. Glas: vorgemerkt, eigene Freigabe. Status: Offen.
+- Clay: umgesetzt, siehe Nachtrag 27.12.2026. Status: Erledigt. Glas: umgesetzt, siehe Nachtrag 31.12.2026. Status: Im Test.
 - #260 (PR #261, Registry im Designlabor): Testliste im Browser durchgegangen, 20 Kombinationen hell und dunkel, Handy
   und Desktop, ohne Befund. Gemergt am 25.12.2026. Status: Erledigt.
 

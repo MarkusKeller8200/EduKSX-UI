@@ -94,7 +94,10 @@ describe('Sitemap (#206)', () => {
         render(<Sitemap sections={buildSitemap(MENUE, SEITEN)} />);
         expect(screen.getByRole('heading', { level: 2, name: 'Personen' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Klassen und Kinder' })).toHaveAttribute('href', '/klassen');
-        expect(screen.queryByRole('link', { name: 'Kind' })).not.toBeInTheDocument();
+        // Adresse mit Platzhalter: der Link führt auf den Menüpunkt davor und sagt es (#465)
+        const kind = screen.getByRole('link', { name: 'Kind' });
+        expect(kind).toHaveAttribute('href', '/klassen');
+        expect(kind).toHaveAccessibleDescription(expect.stringContaining('öffnet «Klassen und Kinder»'));
         expect(screen.getByText('über Seite')).toBeInTheDocument();
         expect(screen.getByText('Mail/Brief')).toBeInTheDocument();
         expect(screen.getByText('Ablauf')).toBeInTheDocument();

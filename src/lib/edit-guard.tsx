@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertDialog } from '../components/dialog';
 import { useUnsavedChanges } from '../components/form-page';
+import { useBackGuard } from './back-guard';
 import { tr } from './i18n';
 
 /**
@@ -30,6 +31,8 @@ export function useEditGuard({ open, dirty, saving, onDiscard }: { open: boolean
             setFrage(true);
         } else schritt();
     };
+    // «Zurück» und «Vor» des Browsers (#477): gleiche Rückfrage, danach geht es zum gewünschten Eintrag im Verlauf
+    useBackGuard(open && dirty, leave);
     const question = (
         <AlertDialog
             open={open && frage}
@@ -45,4 +48,22 @@ export function useEditGuard({ open, dirty, saving, onDiscard }: { open: boolean
         />
     );
     return { leave, question };
+}
+
+export type LeaveGuardOptions = {
+    /** ungespeicherte Änderungen */
+    dirty: boolean;
+    /** während des Speicherns bleibt die Seite stehen */
+    saving?: boolean;
+    /** nach «Verwerfen», bevor es weitergeht */
+    onDiscard?: () => void;
+};
+
+/**
+ * Rückfrage «Änderungen verwerfen?» für eine Formularseite (#477): `leave(schritt)` für eigene Links und «Abbrechen»; «Zurück»,
+ * «Vor», Schliessen und Neuladen des Tabs sind abgedeckt. `question` einmal in die Seite legen. `EditSheet` und
+ * `SplitEditView` haben das schon eingebaut.
+ */
+export function useLeaveGuard({ dirty, saving = false, onDiscard }: LeaveGuardOptions) {
+    return useEditGuard({ open: true, dirty, saving, onDiscard });
 }

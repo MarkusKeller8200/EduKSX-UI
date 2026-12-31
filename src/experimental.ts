@@ -187,3 +187,22 @@ export { useWorklist, worklistStep } from './lib/worklist';
 export type { Worklist, WorklistStep } from './lib/worklist';
 export { HelpSheet } from './components/help-sheet';
 export type { HelpSheetProps } from './components/help-sheet';
+
+// Bausteine für die Module, 0.19.0 (#474–#478, #480–#482, KONZEPT-BAUSTEINE 2.92–2.99)
+export { RouterLinks, routerLinkUrl } from './components/router-links';
+export type { RouterLinksProps } from './components/router-links';
+export { installBackGuard, useBackGuard } from './lib/back-guard';
+export { useLeaveGuard } from './lib/edit-guard';
+export type { LeaveGuardOptions } from './lib/edit-guard';
+export { EntrySwitch, neighbours } from './components/entry-switch';
+export type { EntrySwitchItem, EntrySwitchProps } from './components/entry-switch';
+export { StepUpDialog, useStepUp } from './components/step-up-dialog';
+export type { StepUp, StepUpAfter, StepUpDialogProps } from './components/step-up-dialog';
+export { HeaderTools, pagesFromNav } from './components/header-tools';
+export type { HeaderPage, HeaderTool, HeaderToolsProps } from './components/header-tools';
+export { EnvironmentVariables } from './components/environment-variables';
+export type { EnvironmentGroup, EnvironmentVariable, EnvironmentVariablesProps } from './components/environment-variables';
+export { DatabaseSchema } from './components/database-schema';
+export type { DatabaseSchemaProps, SchemaColumn, SchemaTable } from './components/database-schema';
+export { PageAccess } from './components/page-access';
+export type { PageAccessEntry, PageAccessProps } from './components/page-access';

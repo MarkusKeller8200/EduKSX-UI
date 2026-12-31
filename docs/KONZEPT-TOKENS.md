@@ -234,7 +234,8 @@ Je Stil ein Satz Werte in `tokens/stile.json` (Titelschrift, Radien, Schatten, S
 `[data-stil="…"]` in `tokens.css`. Keine Farb-Tokens. Neue Tokens `font.title`, `radius.button`, `shadow.card`,
 `shadow.flat`. Campus setzt auch `shadow.md` und `shadow.lg` weicher und grösser, damit Menüs und Dialoge zu den Karten passen (#387,
 Status: Erledigt). Clay setzt Schatten mit `inset` (innen) und `raised`: plastische Karten ohne Rand, Kopf-, Fuss- und Seitenleiste in
-der Seitenfläche (Status: Erledigt). Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Status: Erledigt (0.16.0).
+der Seitenfläche (Status: Erledigt). Glas setzt `glass`: durchscheinende Flächen mit Unschärfe, deckend ohne Transparenz, im Kontrastmodus und im
+Druck (#463, Status: Im Test). Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Status: Erledigt (0.16.0).
 
 ## 5. Animation (#26, BESCHLOSSEN 22.11.2026)
 

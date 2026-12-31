@@ -123,7 +123,7 @@ const flaeche = (stops) => {
 };
 const stile = Object.entries(stilFile).map(([key, s]) => {
     if (!/^[a-z0-9-]+$/.test(key)) throw new Error(`Stil ${key}: Schlüssel nur a-z, 0-9, -`);
-    for (const k of Object.keys(s)) if (!['name', 'description', 'font', 'radius', 'shadow', 'page', 'hero', 'titleSize', 'raised'].includes(k)) throw new Error(`Stil ${key}: unbekannter Abschnitt ${k}`);
+    for (const k of Object.keys(s)) if (!['name', 'description', 'font', 'radius', 'shadow', 'page', 'hero', 'titleSize', 'raised', 'glass'].includes(k)) throw new Error(`Stil ${key}: unbekannter Abschnitt ${k}`);
     for (const k of Object.keys(s.radius ?? {})) if (!radii.some((r) => r.name === k)) throw new Error(`Stil ${key}: unbekannte Rundung ${k}`);
     for (const k of Object.keys(s.shadow ?? {})) if (!shadows.some((x) => x.name === k)) throw new Error(`Stil ${key}: unbekannter Schatten ${k}`);
     const flaechen = (mode) =>
@@ -140,11 +140,14 @@ const stile = Object.entries(stilFile).map(([key, s]) => {
         hero: s.hero ?? null,
         titleSize: s.titleSize ?? null,
         raised: s.raised === true,
+        glass: s.glass === true,
         // Volles Set, damit ein Bereich nie Werte eines äusseren Stils erbt.
         light: [['font-title', s.font?.title ? fontStack({ $value: s.font.title }) : fontTitle], ...radii.map((r) => [`radius-${r.name}`, s.radius?.[r.name] ?? r.value]), ...schatten('light'), ...flaechen('light')],
         dark: [...schatten('dark'), ...flaechen('dark')],
     };
 });
+/** Deckkraft im Stil Glas in Prozent: Karten über dem ruhigen Verlauf, Leisten über rollendem Inhalt */
+const GLAS = { karte: 65, leiste: 82 };
 const spacing = tokens.size.spacing.$value;
 const mdBreakpoint = tokens.breakpoint.md.$value;
 
@@ -238,6 +241,7 @@ const tokensCss = mitPrimaryShade(
             const vars = (list) => lines(list.map(([n, v]) => `    --${n}: ${v};`));
             /* Nur in diesem Stil, nicht in einem Bereich mit anderem Stil; am Wurzelelement oder darunter */
             const nurHier = (ziel) => `:root:not([data-kontrast="an"]) :is(${sel}, ${sel} *):is(${ziel}):not(${sel} [data-stil]:not(${sel}) *)`;
+            const durchscheinend = (ziel) => nurHier(ziel).replace(':root', ':root:not([data-transparenz="aus"])');
             return (
                 `/* Stil «${s.name}» */\n${sel} {\n${vars(s.light)}\n}\n\n` +
                 `.dark${sel},\n.dark ${sel},\n${sel} .dark {\n${vars(s.dark)}\n}\n\n` +
@@ -251,6 +255,15 @@ const tokensCss = mitPrimaryShade(
                       /* DataTable: eine Fläche wie die fixierten Spalten, plastisch wie eine Karte, ausser sie steht schon in einer */
                       `    ${nurHier('[data-slot="data-table"] > .border')}:not(.shadow-card *) {\n        border-color: transparent;\n        background-color: var(--background);\n        box-shadow: var(--shadow-card);\n    }\n\n` +
                       `    ${nurHier('[data-slot="app-header"], [data-slot="app-footer"], [data-slot="sidebar"], [data-slot="sidebar-topbar"]')} {\n        background-color: var(--stil-page);\n    }\n}\n\n`
+                    : '') +
+                (s.glass
+                    ? '/* Glas: Flächen lassen die Seite durchscheinen. Weichgezeichnet wird nur, was über Inhalt steht (Kopf- und Pfad-Leiste), in einer eigenen\n' +
+                      '   Ebene (::before): Am Element selbst würde es fest platzierte Menüs darin verschieben. Deckend im Kontrastmodus, im Druck und ohne Transparenz. */\n' +
+                      `@media screen and (prefers-reduced-transparency: no-preference) {\n    ${durchscheinend('.bg-card.shadow-card:not([data-slot="selection-bar"], .transition-colors:hover)')} {\n        background-color: color-mix(in srgb, var(--card) ${GLAS.karte}%, transparent);\n    }\n\n` +
+                      `    ${durchscheinend('[data-slot="sidebar"]')} {\n        background-color: color-mix(in srgb, var(--sidebar) ${GLAS.karte}%, transparent);\n    }\n\n` +
+                      `    ${durchscheinend('[data-slot="app-header"], [data-slot="sidebar-topbar"]')} {\n        background-color: transparent;\n    }\n\n` +
+                      `    ${durchscheinend('[data-slot="app-header"], [data-slot="sidebar-topbar"]')}::before {\n        content: "";\n        position: absolute;\n        inset: 0;\n        z-index: -1;\n        background-color: color-mix(in srgb, var(--background) ${GLAS.leiste}%, transparent);\n        backdrop-filter: blur(16px);\n    }\n\n` +
+                      `    ${durchscheinend('[data-slot="app-header"]:not(.sticky)')} {\n        position: relative;\n        z-index: var(--layer-raised);\n    }\n}\n\n`
                     : '')
             );
         })

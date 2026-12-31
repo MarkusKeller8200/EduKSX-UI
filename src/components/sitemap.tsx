@@ -28,6 +28,8 @@ export type SitemapLabels = {
     planned: string;
     reach: Record<Exclude<SitemapReach, 'menu'>, string>;
     via: string;
+    /** steht neben dem Link einer Seite ohne feste Adresse (#465) */
+    opens: (label: string) => string;
 };
 
 export const SITEMAP_LABELS: SitemapLabels = texts({
@@ -44,10 +46,11 @@ export const SITEMAP_LABELS: SitemapLabels = texts({
     planned: 'geplant',
     reach: { link: 'über Seite', flow: 'Ablauf', mail: 'Mail/Brief' },
     via: 'Weg',
+    opens: (label) => tr('(öffnet «{0}»)', label),
 });
 
 /** Link-Baustein des Moduls (z. B. Inertia `Link`), damit Seitenwechsel ohne Neuladen gehen. */
-export type SitemapLinkComponent = ComponentType<{ href: string; className?: string; children: ReactNode }>;
+export type SitemapLinkComponent = ComponentType<{ href: string; className?: string; children: ReactNode; 'aria-describedby'?: string }>;
 
 export type SitemapProps = {
     /** aus `buildSitemap` plus eigene Abschnitte (z. B. «Öffentliche Seiten») */
@@ -67,13 +70,18 @@ const LINK = 'rounded-sm font-medium text-link underline underline-offset-4 hove
 function Knoten({ node, showPaths, l, Link }: { node: SitemapNode; showPaths: boolean; l: SitemapLabels; Link?: SitemapLinkComponent }) {
     const ohneMenue = node.reach !== 'menu';
     const adresse = node.path ?? node.href;
-    const name = node.href ? (
+    const id = useId();
+    const ziel = node.href ?? node.entry?.href;
+    const oeffnet = !node.href && node.entry ? l.opens(node.entry.label) : null;
+    // Weg und Ziel gehören zum Link (WCAG 2.4.4)
+    const beschreibung = ziel ? [oeffnet && `${id}-ziel`, node.via && `${id}-weg`].filter(Boolean).join(' ') || undefined : undefined;
+    const name = ziel ? (
         Link ? (
-            <Link href={node.href} className={LINK}>
+            <Link href={ziel} className={LINK} aria-describedby={beschreibung}>
                 {node.label}
             </Link>
         ) : (
-            <a href={node.href} className={LINK}>
+            <a href={ziel} className={LINK} aria-describedby={beschreibung}>
                 {node.label}
             </a>
         )
@@ -85,6 +93,11 @@ function Knoten({ node, showPaths, l, Link }: { node: SitemapNode; showPaths: bo
             <div className={cn('grid gap-x-4 gap-y-0.5 py-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,auto)]', ohneMenue && 'border-l-2 border-destructive ps-2')}>
                 <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                     {name}
+                    {oeffnet && (
+                        <span id={`${id}-ziel`} className="text-xs text-muted-foreground">
+                            {oeffnet}
+                        </span>
+                    )}
                     {ohneMenue && <Badge variant="destructive">{l.reach[node.reach as Exclude<SitemapReach, 'menu'>]}</Badge>}
                     {node.planned && <Badge variant="outline">{l.planned}</Badge>}
                 </div>
@@ -94,7 +107,7 @@ function Knoten({ node, showPaths, l, Link }: { node: SitemapNode; showPaths: bo
                     </code>
                 )}
                 {node.via && (
-                    <p className="text-xs text-muted-foreground sm:col-span-2">
+                    <p id={`${id}-weg`} className="text-xs text-muted-foreground sm:col-span-2">
                         <span className="sr-only">{l.via}: </span>
                         {node.via}
                     </p>

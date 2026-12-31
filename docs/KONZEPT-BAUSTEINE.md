@@ -917,6 +917,10 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
   die wichtigste und färbt in der Jahresansicht den Tag; der Text nennt alle.
 - **Balken im Monat** (#452): durchgehend über die Woche, Pfeile zeigen die Fortsetzung. Balken und Termine eines Tages teilen sich drei Plätze, der Rest
   steht als «+2 weitere».
+- **Eigene Umgebung** (#483, Status: Im Test): `views` begrenzt die Ansichten, `header={false}` lässt die Leiste weg, wenn das Modul eine eigene hat,
+  `hourHeight` bestimmt die Höhe einer Stunde, `weekend="auto"` blendet Samstag und Sonntag aus, wenn dort nichts steht, `monthEvents` bestimmt die Zahl der Plätze je Tag im Monat (`all` = alle).
+- **Nur ansehen** (#483, Status: Im Test): Ohne `onEventSelect` sind Termine Text und nicht mit Tab erreichbar. Ein Knopf ohne Wirkung ist nicht erlaubt.
+- **Nebeneinander** stehen nur Termine, die sich überschneiden; alle anderen nutzen die ganze Breite des Tages (#483, Status: Im Test).
 
 ### 2.54 Termine bearbeiten (#151) – `EventCard`, `EventEditor`, `RecurrenceEditor`, `SlotPicker`, `Availability`
 
@@ -1144,6 +1148,9 @@ KONZEPT-MODULVORLAGE §4.5, Regeln S1–S7) und baut sie mit diesem Baustein, oh
 - Leere Suche: «Keine Treffer.»; die Trefferzahl wird angesagt (`aria-live="polite"`). Hell, dunkel, hoher Kontrast;
   ganz mit Tastatur; Handy ohne waagrechtes Scrollen. `data-slot="sitemap"`, `sitemap-section`, `sitemap-node`. Texte
   Deutsch (`SITEMAP_LABELS`), alle übersteuerbar.
+- **Einstieg bei Adressen mit Platzhalter** (#465, Status: Im Test): Der Name führt auf den letzten Menüpunkt davor, der sich direkt
+  öffnen lässt, und nennt ihn («öffnet «Klassen»»). `entry` je Seite wählt einen anderen Menüpunkt, `entry: false` lässt den Link weg,
+  `entryLinks: false` gilt für alle. Nicht sichtbare und geplante Menüpunkte werden nie zum Einstieg.
 - **Nicht im Paket:** `sitemap.xml` und `robots.txt` entstehen auf dem Server des Moduls (Architektur S5/S6); UI liefert
   nur die Seite für Menschen.
 
@@ -1365,7 +1372,7 @@ Regeln in `KONZEPT-OBERFLAECHE.md` §2.1a. Experimenteller Einstieg `@eduksx/ui/
   oder wenn es nicht geladen werden kann, steht das klare Symbol in derselben Grösse da. Ohne `title` dekorativ.
   `AppHeader`, `SideNavHeader` (`module`) und der Modulwechsel nutzen es von selbst (#361).
 - `PublicHero` (`eyebrow`, `title`, `highlight`, `description`, `actions`, `modules`, `level`, `stil`): Kopfbereich einer
-  öffentlichen Seite. Das Bild ist in Campus, Bühne und Clay reiner Schmuck; Inhalte stehen immer auch als Text auf der Seite.
+  öffentlichen Seite. Das Bild ist in Campus, Bühne, Clay und Glas reiner Schmuck; Inhalte stehen immer auch als Text auf der Seite.
 
 ### 2.78 Wartungsseite (#324) – `@eduksx/ui/wartungsseite.html`
 
@@ -1586,6 +1593,84 @@ Status: Erledigt.
 - **Eingaben wandern nicht mit:** `WorklistItem` baut den Inhalt je Eintrag neu auf und setzt den Fokus auf den Titel, auch beim ersten Eintrag. Was das Modul ausserhalb hält,
   setzt es selbst zurück.
 
+### 2.92 Links ohne Neuladen (#474) – `RouterLinks`, `routerLinkUrl`
+
+Kennung `EDX-UI:links-ohne-neuladen`. Experimenteller Einstieg, wie alle Bausteine bis 2.99. Status: Im Test.
+
+- Einmal um den App-Rahmen legen: `<RouterLinks visit={(href) => router.visit(href)}>`. Danach öffnet der Router alle Links auf die
+  eigene Adresse, auch in Bausteinen, Fenstern und Seitenpanels. Einzelne Bausteine brauchen kein `linkComponent` mehr.
+- **Der Browser öffnet selbst:** neuer Tab (Ctrl, Cmd, Umschalt, mittlere Taste, `target`), Download, `rel="external"`, fremde Adressen
+  und was `ignore` nennt, z. B. `/api/docs`.
+- **Sprung auf derselben Seite** (`#…`): scrollt, setzt den Fokus auf das Ziel und legt keinen neuen Eintrag im Verlauf an.
+
+### 2.93 Rückfrage bei «Zurück» (#477) – `installBackGuard`, `useBackGuard`, `useLeaveGuard`
+
+Kennung `EDX-UI:zurueck-rueckfrage`. Status: Im Test.
+
+- **Pflicht im Modul:** `installBackGuard()` einmal **vor** dem Start des Routers aufrufen (bei Inertia vor `createInertiaApp`). Fehlt der Aufruf,
+  fragt der Browser nur beim Schliessen und Neuladen.
+- `EditSheet` und `SplitEditView` fragen danach von selbst. Formularseiten nutzen `useLeaveGuard({ dirty, saving, onDiscard })`: `leave(schritt)` für
+  eigene Links und «Abbrechen», `question` einmal in die Seite legen.
+- «Verwerfen» führt dorthin, wohin die Person wollte. Ohne Änderungen erscheint keine Rückfrage.
+- Ältere Browser ohne Navigation API: ein Schritt zurück geht richtig, grössere Sprünge gelten als ein Schritt zurück.
+
+### 2.94 Eintrag wechseln (#478) – `EntrySwitch`, `neighbours`
+
+Kennung `EDX-UI:eintrag-wechseln`. Status: Im Test.
+
+- Pfeile zum vorherigen und nächsten Eintrag, in der Mitte ein Knopf mit der Liste aller Einträge. Reihenfolge wie in der Liste, aus der man kommt.
+- Am Rand bleibt der Pfeil sichtbar, gesperrt und mit Grund («Kein nächster Eintrag»). Mit weniger als zwei Einträgen erscheint nichts.
+- **Abgrenzung:** `EntrySwitch` zum Blättern und Nachschlagen, `WorklistBar` (2.90) zum Abarbeiten mit Hauptaktion.
+
+### 2.95 Erneute Bestätigung (#476) – `StepUpDialog`, `useStepUp`
+
+Kennung `EDX-UI:erneute-bestaetigung`. Status: Im Test. Datenschutz: Status Erledigt (geprüft 31.12.2026).
+
+- Vor heiklen Aktionen (Rechte ändern, Export, Löschen) bestätigt die Person mit Einmalcode oder Passkey. Ob das nötig ist und ob der Code stimmt,
+  entscheidet immer der Server.
+- `run(aktion, needsStepUp)` führt die Aktion aus, fragt nur bei Bedarf und wiederholt sie danach genau einmal. `request()` fragt vorher; dann löst die
+  Person die Aktion selbst nochmals aus. Das Fenster sagt, was von beidem geschieht.
+- Esc, Klick daneben und Seite verlassen heissen abgebrochen: Es ändert sich nichts. Der Code wird nicht gespeichert.
+
+### 2.96 Werkzeuge der Kopfzeile (#475) – `HeaderTools`, `pagesFromNav`
+
+Kennung `EDX-UI:kopfzeilen-werkzeuge`. Status: Im Test.
+
+- Ein Baustein für Suche, Ansicht, Ausrichtung, Farbschema, Kontrast, Erscheinungsbild und Entwicklermodus, in der Reihenfolge der GUIDELINE §4.
+  Dieselben Umschalter stehen als Befehle in der Suche. `omit` lässt beides weg.
+- Die Seiten der Suche kommen aus dem Menü (`pagesFromNav`), also nur, was die Person sehen darf.
+- **Handy:** Suche und Erscheinungsbild als Symbole, der Rest im Fenster «Darstellung». Hat `AppHeader` ein `mobileMenu`, steht der
+  Baustein zweimal: `show="desktop"` als Inhalt, `show="mobile"` in `mobileActions`.
+
+### 2.97 Umgebungsvariablen (#480) – `EnvironmentVariables`
+
+Kennung `EDX-UI:umgebungsvariablen`. Status: Im Test. Datenschutz: Status Erledigt (geprüft 31.12.2026).
+
+- **Geheim als Vorgabe:** Ohne Angabe zeigt der Baustein nur «gesetzt» oder «nicht gesetzt». Einen Wert nimmt er nur mit `visible: true` an, das
+  Modul gibt das aus einer Positivliste auf dem Server. Der Typ verbietet `value` ohne `visible`.
+- Geheime Werte verlassen den Server nie, auch nicht gekürzt oder mit Sternen. Nur für Personen mit Systemrecht.
+- Gruppen, Suche, Filter «nicht gesetzt», Herkunft und Zweck je Variable.
+
+### 2.98 Datenbankschema (#481) – `DatabaseSchema`
+
+Kennung `EDX-UI:datenbankschema`. Status: Im Test. Datenschutz: Status Erledigt (geprüft 31.12.2026).
+
+- **Zwei Ansichten:** Diagramm mit Beziehungen und Tabellen als Liste; auf dem Handy zuerst die Liste. Eine Tabelle im Diagramm ist ein Knopf und
+  hebt ihre Beziehungen hervor.
+- **Ohne Mermaid:** Das Diagramm zeichnet der Baustein selbst. Mermaid wiegt rund 3 MB und seine Tabellen sind nicht mit der Tastatur bedienbar.
+- Nur Struktur, nie Inhalte. Verweise auf Tabellen ohne Freigabe gibt der Server als `{ hidden: true }`, so bleibt auch der Name auf dem Server.
+- Vollbild und Download als SVG oder PDF sind nicht enthalten. Status: Offen, bei Bedarf eigenes Issue.
+
+### 2.99 Zugriff je Seite (#482) – `PageAccess`
+
+Kennung `EDX-UI:zugriff-je-seite`. Status: Im Test. Datenschutz: Status Erledigt (geprüft 31.12.2026).
+
+- Tabelle mit Seite, Recht und Rollen, nach Bereich gruppiert, mit Filter nach Rolle. Die Daten liefert der Server aus Routen und Manifest,
+  das Modul pflegt keine Liste von Hand.
+- Rollen, nie Personen. Die Zahl der Personen je Rolle (`roleCounts`) nur mit dem Recht der Benutzerverwaltung.
+- Seiten ohne eigenes Recht sagen, wer hineinkommt: «Ohne Anmeldung» oder «Alle Angemeldeten». `otherWays` nennt weitere Wege zu denselben Daten wie
+  PDF oder Export.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -1645,6 +1730,10 @@ Status: Erledigt.
 | #359 | Tabelle: Suche, Gruppen und Export von aussen, Umbruch in der Zelle (2.4a) | Erledigt |
 | #400 | Sprache der Bausteine: Englisch und Züritüütsch (2.89) | Erledigt |
 | #413–#416 | Registry-Cockpit: Fehler, Eintrag, Kennzahl, Avatar, Diagramme, Menü oben (2.17b, 2.37–2.39, 2.42) | Erledigt |
+| #465 | Sitemap: Einstieg bei Adressen mit Platzhalter (2.72) | Im Test |
+| #474–#478 | Links ohne Neuladen, Kopfzeile, erneute Bestätigung, Rückfrage bei «Zurück», Eintrag wechseln (2.92–2.96) | Im Test |
+| #480–#482 | Umgebungsvariablen, Datenbankschema, Zugriff je Seite (2.97–2.99) | Im Test |
+| #483 | Kalender in der eigenen Umgebung (2.53) | Im Test |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 
@@ -1849,3 +1938,4 @@ erfahren, wenn sich ein Baustein ändert, und ob sie etwas anpassen müssen.
 - 2026-12-27: 2.79 schmales Fenster und gesperrte Seitenleiste ergänzt (#432, #433).
 - 2026-12-27: 2.1, 2.17, 2.17a, 2.19, 2.51 und 2.84 ergänzt, neu 2.1a, 2.18a, 2.25a und 2.38a (#429, #436–#446).
 - 2026-12-28: 2.18 Ort von Eingabefenstern auf grossen Bildschirmen (#468), neu 2.24a Liste mit einfahrender Eingabe (#469).
+- 2026-12-31: neu 2.92–2.99 Bausteine für die Module (#474–#478, #480–#482); 2.53 und 2.72 ergänzt (#483, #465).

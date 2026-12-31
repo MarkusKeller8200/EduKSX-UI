@@ -326,11 +326,15 @@ export type OneTimeCodeFormProps = {
     /** Adresse, um den zweiten Faktor zurückzusetzen, falls das Modul das anbietet */
     resetHref?: string;
     submitLabel?: string;
+    /** Symbol des Knopfs (Vorgabe: Anmelden) */
+    submitIcon?: ReactNode;
+    /** Text des Knopfs für den Passkey (Vorgabe «Mit Passkey anmelden») */
+    passkeyLabel?: string;
     className?: string;
 };
 
 /** Anmeldung, Schritt 2: Einmalcode oder Wiederherstellungscode. */
-export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery = true, onPasskey, resetHref, submitLabel = tr('Anmelden'), className }: OneTimeCodeFormProps) {
+export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery = true, onPasskey, resetHref, submitLabel = tr('Anmelden'), submitIcon = <LogInSymbol />, passkeyLabel = tr('Mit Passkey anmelden'), className }: OneTimeCodeFormProps) {
     useUiLanguage();
     const [method, setMethod] = useState<OneTimeCodeValues['method']>('totp');
     const [code, setCode] = useState('');
@@ -392,14 +396,14 @@ export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery =
             <form onSubmit={absenden} className="grid grid-cols-1 gap-4">
                 {totp ? (
                     <Field key="totp" label={tr('Einmalcode')} required hint={tr('Sechs Ziffern aus der Authenticator-App oder dem Passwort-Tresor.')}>
-                        <OneTimeCodeInput ref={feld} name="code" value={code} onValueChange={setCode} autoFocus />
+                        <OneTimeCodeInput ref={feld} name="code" value={code} onValueChange={setCode} autoFocus data-autofocus />
                     </Field>
                 ) : (
                     <Field key="recovery" label={tr('Wiederherstellungscode')} required hint={tr('Einer der Codes, die beim Einrichten angezeigt wurden. Jeder gilt nur einmal.')}>
                         <Input ref={feld} name="recovery-code" autoComplete="off" autoCapitalize="none" spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} className="font-mono" />
                     </Field>
                 )}
-                <Button type="submit" loading={laeuft === 'code'} icon={<LogInSymbol />} disabled={(totp ? code.length < 6 : !code.trim()) || laeuft === 'passkey'}>
+                <Button type="submit" loading={laeuft === 'code'} icon={submitIcon} disabled={(totp ? code.length < 6 : !code.trim()) || laeuft === 'passkey'}>
                     {submitLabel}
                 </Button>
             </form>
@@ -407,7 +411,7 @@ export function OneTimeCodeForm({ onSubmit, account, onChangeAccount, recovery =
                 <>
                     <OrDivider />
                     <Button variant="outline" loading={laeuft === 'passkey'} disabled={laeuft === 'code'} icon={<KeySymbol />} onClick={mitPasskey}>
-                        {tr('Mit Passkey anmelden')}
+                        {passkeyLabel}
                     </Button>
                 </>
             )}

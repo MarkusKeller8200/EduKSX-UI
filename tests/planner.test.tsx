@@ -93,7 +93,8 @@ describe('CalendarView, MiniCalendar, Agenda (#150)', () => {
         await user.click(screen.getByRole('button', { name: 'Woche' }));
         expect(screen.getByRole('heading', { name: /KW 11/ })).toBeInTheDocument();
         expect(container.querySelector('[data-slot="now-line"]')).not.toBeNull();
-        expect(screen.getAllByRole('button', { name: /^Schulleitung 14:00–15:00, Dienstag, 16\. März 2027/ }).length).toBeGreaterThan(0);
+        // ohne `onEventSelect` ist der Termin Text statt Knopf (#483)
+        expect([...container.querySelectorAll('[data-slot="calendar-event"]')].map((t) => t.textContent)).toContainEqual(expect.stringMatching(/Schulleitung.*14:00–15:00, Dienstag, 16\. März 2027/));
         await expectAccessible(container, 'CalendarView Woche');
         // Sichtbarer Text ist Teil des Namens (WCAG 2.5.3, #273)
         expect(screen.getByRole('button', { name: 'Di 16. März 2027, Tag öffnen' })).toBeInTheDocument();

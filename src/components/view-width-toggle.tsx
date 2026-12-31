@@ -140,23 +140,25 @@ export function viewAlignClass(align: ViewAlign, sideNav = false): string {
     return resolveViewAlign(align, sideNav) === 'start' ? 'ms-0 me-auto' : 'mx-auto';
 }
 
-function readAlign(key: string): ViewAlign {
+function readAlign(key: string, vorgabe: ViewAlign): ViewAlign {
     try {
         const raw = window.localStorage.getItem(key);
-        return raw && (VIEW_ALIGNS as string[]).includes(raw) ? (raw as ViewAlign) : 'auto';
+        return raw && (VIEW_ALIGNS as string[]).includes(raw) ? (raw as ViewAlign) : vorgabe;
     } catch {
-        return 'auto';
+        return vorgabe;
     }
 }
 
 /**
  * Gewählte Ausrichtung lesen und je Browser speichern (Vorgabe «Automatisch»). Folgt Änderungen an anderen Stellen
  * derselben Seite (z. B. Fenster «Erscheinungsbild») und in anderen Tabs. `null` löscht die Wahl (= Vorgabe).
+ * `defaultAlign` = Vorgabe des Moduls bzw. der Schule (#466), überall gleich mitgeben (Seite, Kopfzeile, Erscheinungsbild).
  */
-export function useViewAlign(storageKey: string = VIEW_ALIGN_STORAGE_KEY): [ViewAlign, (v: ViewAlign | null) => void] {
-    const [align, setState] = useState<ViewAlign>(() => (typeof window === 'undefined' ? 'auto' : readAlign(storageKey)));
+export function useViewAlign(storageKey: string = VIEW_ALIGN_STORAGE_KEY, defaultAlign: ViewAlign = 'auto'): [ViewAlign, (v: ViewAlign | null) => void] {
+    const [align, setState] = useState<ViewAlign>(() => (typeof window === 'undefined' ? defaultAlign : readAlign(storageKey, defaultAlign)));
     useEffect(() => {
-        const reread = () => setState(readAlign(storageKey));
+        const reread = () => setState(readAlign(storageKey, defaultAlign));
+        reread();
         const onStorage = (e: StorageEvent) => (e.key === null || e.key === storageKey) && reread();
         window.addEventListener('storage', onStorage);
         window.addEventListener(VIEW_ALIGN_EVENT, reread);
@@ -164,7 +166,7 @@ export function useViewAlign(storageKey: string = VIEW_ALIGN_STORAGE_KEY): [View
             window.removeEventListener('storage', onStorage);
             window.removeEventListener(VIEW_ALIGN_EVENT, reread);
         };
-    }, [storageKey]);
+    }, [storageKey, defaultAlign]);
     const set = useCallback(
         (v: ViewAlign | null) => {
             try {
@@ -173,33 +175,35 @@ export function useViewAlign(storageKey: string = VIEW_ALIGN_STORAGE_KEY): [View
             } catch {
                 /* privater Modus: gilt bis zum Neuladen */
             }
-            setState(v ?? 'auto');
+            setState(v ?? defaultAlign);
             window.dispatchEvent(new Event(VIEW_ALIGN_EVENT));
         },
-        [storageKey],
+        [storageKey, defaultAlign],
     );
     return [align, set];
 }
 
 /**
  * Ausrichtung zusätzlich in der Kopfzeile zeigen (#212): Schalter der Person im Fenster «Erscheinungsbild»,
- * gespeichert als `eduksx:ausrichtung-kopfzeile` = `an`. Vorgabe aus: die Ausrichtung steht nur im Erscheinungsbild.
+ * gespeichert als `eduksx:ausrichtung-kopfzeile` = `an` oder `aus`. Vorgabe aus: die Ausrichtung steht nur im Erscheinungsbild.
  */
 export const VIEW_ALIGN_HEADER_STORAGE_KEY = 'eduksx:ausrichtung-kopfzeile';
 
-function readAlignHeader(key: string): boolean {
+function readAlignHeader(key: string, vorgabe: boolean): boolean {
     try {
-        return window.localStorage.getItem(key) === 'an';
+        const raw = window.localStorage.getItem(key);
+        return raw === 'an' || (raw !== 'aus' && vorgabe);
     } catch {
-        return false;
+        return vorgabe;
     }
 }
 
-/** Ob die Person die Ausrichtung in der Kopfzeile sehen will; `null` löscht die Wahl (= aus). */
-export function useViewAlignInHeader(storageKey: string = VIEW_ALIGN_HEADER_STORAGE_KEY): [boolean, (v: boolean | null) => void] {
-    const [on, setState] = useState<boolean>(() => (typeof window === 'undefined' ? false : readAlignHeader(storageKey)));
+/** Ob die Person die Ausrichtung in der Kopfzeile sehen will; `null` löscht die Wahl (= Vorgabe `defaultOn`, #466). */
+export function useViewAlignInHeader(storageKey: string = VIEW_ALIGN_HEADER_STORAGE_KEY, defaultOn = false): [boolean, (v: boolean | null) => void] {
+    const [on, setState] = useState<boolean>(() => (typeof window === 'undefined' ? defaultOn : readAlignHeader(storageKey, defaultOn)));
     useEffect(() => {
-        const reread = () => setState(readAlignHeader(storageKey));
+        const reread = () => setState(readAlignHeader(storageKey, defaultOn));
+        reread();
         const onStorage = (e: StorageEvent) => (e.key === null || e.key === storageKey) && reread();
         window.addEventListener('storage', onStorage);
         window.addEventListener(VIEW_ALIGN_EVENT, reread);
@@ -207,19 +211,19 @@ export function useViewAlignInHeader(storageKey: string = VIEW_ALIGN_HEADER_STOR
             window.removeEventListener('storage', onStorage);
             window.removeEventListener(VIEW_ALIGN_EVENT, reread);
         };
-    }, [storageKey]);
+    }, [storageKey, defaultOn]);
     const set = useCallback(
         (v: boolean | null) => {
             try {
-                if (v) window.localStorage.setItem(storageKey, 'an');
-                else window.localStorage.removeItem(storageKey);
+                if (v === null) window.localStorage.removeItem(storageKey);
+                else window.localStorage.setItem(storageKey, v ? 'an' : 'aus');
             } catch {
                 /* privater Modus */
             }
-            setState(Boolean(v));
+            setState(v ?? defaultOn);
             window.dispatchEvent(new Event(VIEW_ALIGN_EVENT));
         },
-        [storageKey],
+        [storageKey, defaultOn],
     );
     return [on, set];
 }
@@ -235,6 +239,10 @@ export type ViewAlignToggleProps = {
     sideNav?: boolean;
     /** Immer zeigen, auch wenn die Person die Kopfzeilen-Anzeige nicht eingeschaltet hat (z. B. Testseite) */
     always?: boolean;
+    /** Vorgabe des Moduls bzw. der Schule (#466), gleich wie `defaults` von `AppearanceButton` */
+    defaultAlign?: ViewAlign;
+    /** Vorgabe, ob die Knöpfe ohne eigene Wahl erscheinen (#466) */
+    defaultInHeader?: boolean;
     label?: string;
     tooltipSide?: 'top' | 'bottom';
     className?: string;
@@ -245,10 +253,10 @@ export type ViewAlignToggleProps = {
  * Fenster «Erscheinungsbild» «Ausrichtung in der Kopfzeile zeigen» eingeschaltet hat; liest und speichert selbst
  * (`useViewAlign`), bleibt also mit dem Erscheinungsbild gleich.
  */
-export function ViewAlignToggle({ sideNav = false, always = false, label = tr('Ausrichtung'), tooltipSide = 'bottom', className }: ViewAlignToggleProps) {
+export function ViewAlignToggle({ sideNav = false, always = false, defaultAlign, defaultInHeader, label = tr('Ausrichtung'), tooltipSide = 'bottom', className }: ViewAlignToggleProps) {
     useUiLanguage();
-    const [align, setAlign] = useViewAlign();
-    const [inHeader] = useViewAlignInHeader();
+    const [align, setAlign] = useViewAlign(undefined, defaultAlign);
+    const [inHeader] = useViewAlignInHeader(undefined, defaultInHeader);
     if (!inHeader && !always) return null;
     return (
         <div data-edx="ansicht" role="group" aria-label={label} data-slot="toggle-group" className={cn(TOGGLE_GROUP_CLASSES, className)}>

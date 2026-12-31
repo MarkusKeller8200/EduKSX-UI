@@ -62,7 +62,7 @@ export {
     MOTION_STORAGE_KEY,
     TRANSPARENCY_STORAGE_KEY,
 } from './components/appearance';
-export type { Appearance, AppearanceButtonProps, AppearanceDialogProps, Density, StilOption, ThemeOption } from './components/appearance';
+export type { Appearance, AppearanceButtonProps, AppearanceDefaults, AppearanceDialogProps, Density, StilOption, ThemeOption } from './components/appearance';
 export { MODULE_SYMBOLS, STILE } from './lib/stil';
 export type { ModuleSymbols, Stil } from './lib/stil';
 export {
@@ -273,4 +273,4 @@ export type { HttpMethod, ApiParameter, ApiEndpointProps } from './components/ap
 export { Sitemap, SITEMAP_LABELS } from './components/sitemap';
 export type { SitemapProps, SitemapLabels, SitemapLinkComponent } from './components/sitemap';
 export { buildSitemap, countSitemap, filterSitemap, hasPlaceholder, sitemapSearchText } from './lib/sitemap';
-export type { SitemapReach, SitemapPage, SitemapNode, SitemapSection, SitemapFilter } from './lib/sitemap';
+export type { SitemapEntry, SitemapReach, SitemapPage, SitemapNode, SitemapSection, SitemapFilter } from './lib/sitemap';

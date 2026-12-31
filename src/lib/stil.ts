@@ -4,8 +4,8 @@ import { useSyncExternalStore } from 'react';
  * Stil (DS20, #287): Formensprache neben dem Theme – Formen, Schatten, Titelschrift, Seitenfläche und Bildsprache.
  * Werte in `tokens/stile.json`, Attribut `data-stil` am Wurzelelement oder an einem Bereich.
  */
-export type Stil = 'klassisch' | 'campus' | 'buehne' | 'clay';
-export const STILE: Stil[] = ['klassisch', 'campus', 'buehne', 'clay'];
+export type Stil = 'klassisch' | 'campus' | 'buehne' | 'clay' | 'glas';
+export const STILE: Stil[] = ['klassisch', 'campus', 'buehne', 'clay', 'glas'];
 
 /** Wählbare Modul-Symbole: `stil` = wie der Stil, sonst genau ein Set je Stil (Klar, Campus 2D, Bühne flach, Clay). */
 export type ModuleSymbols = 'stil' | 'klar' | 'campus-2d' | 'buehne-flach' | 'clay';
@@ -23,10 +23,10 @@ export function parseModuleSymbols(wert: string | null | undefined): ModuleSymbo
     return (MODULE_SYMBOLS as (string | null | undefined)[]).includes(wert) ? (wert as ModuleSymbols) : undefined;
 }
 
-const SET_JE_STIL: Record<Stil, ModuleSymbolSet> = { klassisch: 'klar', campus: 'campus-2d', buehne: 'buehne-flach', clay: 'clay' };
+const SET_JE_STIL: Record<Stil, ModuleSymbolSet> = { klassisch: 'klar', campus: 'campus-2d', buehne: 'buehne-flach', clay: 'clay', glas: 'campus-2d' };
 
 /**
- * «Wie Stil» auflösen: Campus zeigt Campus 2D, Bühne die flachen Bühne-Symbole, Clay die Clay-Symbole, Klassisch Klar. Im Kontrastmodus zeigt «Wie Stil» immer Klar (Kontrast vor
+ * «Wie Stil» auflösen: Campus und Glas zeigen Campus 2D, Bühne die flachen Bühne-Symbole, Clay die Clay-Symbole, Klassisch Klar. Im Kontrastmodus zeigt «Wie Stil» immer Klar (Kontrast vor
  * Stil); eine ausdrückliche Wahl der Person bleibt.
  */
 export function resolveModuleSymbols(symbols: ModuleSymbols, stil: Stil, contrast = false): ModuleSymbolSet {

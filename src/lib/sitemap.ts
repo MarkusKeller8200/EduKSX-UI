@@ -18,15 +18,25 @@ export type SitemapPage = {
     reach: SitemapReach;
     /** Weg dorthin als Text, z. B. 'Klassen und Kinder › Klasse' */
     via?: string;
+    /**
+     * Einstieg für Adressen mit Platzhalter (#465): Menü-ID, über die der Weg führt, wenn es nicht der eigene Menüpunkt
+     * ist. Nicht sichtbar oder geplant: es gilt der eigene. `false` = ohne Link.
+     */
+    entry?: string | false;
     /** strengeres Recht als der Menüpunkt: das Modul setzt `hidden`, die Seite fällt weg */
     hidden?: boolean;
 };
+
+/** Menüpunkt, den der Link einer Seite ohne feste Adresse öffnet. */
+export type SitemapEntry = { href: string; label: string };
 
 export type SitemapNode = {
     id: string;
     label: string;
     /** Link, nur wenn die Adresse keinen Platzhalter hat */
     href?: string;
+    /** Einstieg, wenn die Seite selbst keine feste Adresse hat: letzter Menüpunkt davor, der sich direkt öffnen lässt (#465) */
+    entry?: SitemapEntry;
     /** echte Adresse, falls anders als `href` oder mit Platzhalter */
     path?: string;
     reach: SitemapReach;
@@ -51,11 +61,28 @@ export function hasPlaceholder(path: string): boolean {
     return /[{}]/.test(path);
 }
 
-function seitenKnoten(parentId: string, p: SitemapPage, n: number): SitemapNode {
+/** Menüpunkte mit direkt aufrufbarer Adresse, je Menü-ID. */
+type Einstiege = Map<string, SitemapEntry>;
+
+function direkt(link: Pick<NavLink, 'label' | 'href' | 'planned'>): SitemapEntry | undefined {
+    return link.href && !link.planned && !hasPlaceholder(link.href) ? { href: link.href, label: link.label } : undefined;
+}
+
+function sammeln(links: Pick<NavLink, 'id' | 'label' | 'href' | 'planned' | 'items'>[], out: Einstiege) {
+    for (const l of links) {
+        const e = direkt(l);
+        if (e) out.set(l.id, e);
+        sammeln(l.items ?? [], out);
+    }
+}
+
+function seitenKnoten(parentId: string, p: SitemapPage, n: number, davor: SitemapEntry | undefined, alle: Einstiege | null): SitemapNode {
+    const entry = alle && p.entry !== false && hasPlaceholder(p.path) ? ((p.entry && alle.get(p.entry)) || davor) : undefined;
     return {
         id: `${parentId}~${n}`,
         label: p.label,
         href: hasPlaceholder(p.path) ? undefined : p.path,
+        ...(entry && { entry }),
         path: p.path,
         reach: p.reach,
         via: p.via,
@@ -63,7 +90,8 @@ function seitenKnoten(parentId: string, p: SitemapPage, n: number): SitemapNode 
     };
 }
 
-function menuKnoten(link: Pick<NavLink, 'id' | 'label' | 'href' | 'planned' | 'items'>, pages: Record<string, SitemapPage[]>): SitemapNode {
+function menuKnoten(link: Pick<NavLink, 'id' | 'label' | 'href' | 'planned' | 'items'>, pages: Record<string, SitemapPage[]>, davor: SitemapEntry | undefined, alle: Einstiege | null): SitemapNode {
+    const einstieg = direkt(link) ?? davor;
     const eigene = (pages[link.id] ?? []).filter((p) => !p.hidden);
     const echt = eigene.find((p) => p.reach === 'menu');
     const href = link.planned || !link.href || hasPlaceholder(link.href) ? undefined : link.href;
@@ -76,8 +104,8 @@ function menuKnoten(link: Pick<NavLink, 'id' | 'label' | 'href' | 'planned' | 'i
         reach: 'menu',
         planned: link.planned || undefined,
         children: [
-            ...(link.items ?? []).map((i) => menuKnoten(i, pages)),
-            ...eigene.filter((p) => p.reach !== 'menu').map((p, n) => seitenKnoten(link.id, p, n)),
+            ...(link.items ?? []).map((i) => menuKnoten(i, pages, einstieg, alle)),
+            ...eigene.filter((p) => p.reach !== 'menu').map((p, n) => seitenKnoten(link.id, p, n, einstieg, alle)),
         ],
     };
 }
@@ -85,13 +113,22 @@ function menuKnoten(link: Pick<NavLink, 'id' | 'label' | 'href' | 'planned' | 'i
 /**
  * Baum aus den Menüdaten (`NavGroup[]`, schon nach Rechten gefiltert) und den Seiten ohne Menüpunkt je Menü-ID.
  * Seiten unter einem nicht sichtbaren Menüpunkt fallen weg (Regel S3), ebenso Seiten mit `hidden`. Reihenfolge = Menü.
- * Eine Gruppe mit eigener Adresse wird selbst ein Knoten; ihre Untereinträge folgen danach.
+ * Eine Gruppe mit eigener Adresse wird selbst ein Knoten; ihre Untereinträge folgen danach. Seiten mit Platzhalter in
+ * der Adresse führen auf den letzten Menüpunkt davor (#465); `entryLinks: false` lässt sie ohne Link, z. B. für
+ * Abschnitte, die nur zur Orientierung dastehen.
  */
-export function buildSitemap(groups: NavGroup[], pages: Record<string, SitemapPage[]> = {}): SitemapSection[] {
+export function buildSitemap(groups: NavGroup[], pages: Record<string, SitemapPage[]> = {}, { entryLinks = true }: { entryLinks?: boolean } = {}): SitemapSection[] {
+    const alle: Einstiege | null = entryLinks ? new Map() : null;
+    if (alle)
+        for (const g of groups) {
+            const e = direkt(g);
+            if (e) alle.set(g.id, e);
+            sammeln(g.items ?? [], alle);
+        }
     return groups.map((g) => {
         const nodes: SitemapNode[] = [];
-        if (g.href || pages[g.id]?.length) nodes.push({ ...menuKnoten({ id: g.id, label: g.label, href: g.href }, pages) });
-        nodes.push(...(g.items ?? []).map((i) => menuKnoten(i, pages)));
+        if (g.href || pages[g.id]?.length) nodes.push({ ...menuKnoten({ id: g.id, label: g.label, href: g.href }, pages, undefined, alle) });
+        nodes.push(...(g.items ?? []).map((i) => menuKnoten(i, pages, direkt(g), alle)));
         return { id: g.id, label: g.label, color: g.color, nodes };
     });
 }

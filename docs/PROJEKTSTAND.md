@@ -1,5 +1,9 @@
 # EduKSX-UI – Projektstand
 
+> Stand 31.12.2026 (Unveröffentlicht): 0.19.0 «Bausteine für die Module und Stil Glas»: acht neue Bausteine (KONZEPT-BAUSTEINE §2.92–2.99),
+> Stil Glas (#463), Kalender und Sitemap erweitert (#483, #465), drei Korrekturen (#464, #466, #467). Status: Im Test.
+> #479 und #484 folgen in einem eigenen Pull Request, #368, #398 und #399 brauchen echte Geräte. Status: Offen.
+
 > Stand 28.12.2026 (Unveröffentlicht): Eingabefenster öffnen auf grossen Bildschirmen beim Klick oder in der Mitte (#468), neue Liste mit
 > einfahrender Eingabe (#469, KONZEPT-BAUSTEINE §2.18, §2.24a). Status: Im Test.
 

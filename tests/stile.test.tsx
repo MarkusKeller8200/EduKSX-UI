@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { AppearanceButton, APPEARANCE_STYLES, BUILTIN_THEMES, Button, ModuleSwitcher, checkTheme, colorSchemeInitScript, readAppearance } from '../src';
 import { ModuleSymbol, PublicHero, moduleSymbolName, resolveModuleSymbols } from '../src/experimental';
 import { THEME_CSS, TOKENS_CSS } from '../src/generated/css';
-import { STYLES } from '../src/generated/tokens';
+import { STYLES, TOKENS } from '../src/generated/tokens';
 import { checkA11y } from './a11y';
 
 const root = document.documentElement;
@@ -11,13 +11,13 @@ const leeren = () => {
     ['data-stil', 'data-symbole', 'data-kontrast', 'data-theme'].forEach((a) => root.removeAttribute(a));
 };
 
-// Stile neben dem Theme (DS20, #287): Klassisch, Campus, Bühne, Clay; Modul-Symbole und Startbild.
+// Stile neben dem Theme (DS20, #287): Klassisch, Campus, Bühne, Clay, Glas; Modul-Symbole und Startbild.
 describe('Stile', () => {
     beforeEach(leeren);
     afterEach(leeren);
 
-    it('sind Klassisch, Campus, Bühne und Clay', () => {
-        expect(APPEARANCE_STYLES.map((s) => s.name)).toEqual(['Klassisch', 'Campus', 'Bühne', 'Clay']);
+    it('sind Klassisch, Campus, Bühne, Clay und Glas', () => {
+        expect(APPEARANCE_STYLES.map((s) => s.name)).toEqual(['Klassisch', 'Campus', 'Bühne', 'Clay', 'Glas']);
     });
 
     const themes = [{ name: 'EduKSX - Orange', light: {}, dark: {} }, ...BUILTIN_THEMES];
@@ -51,6 +51,30 @@ describe('Stile', () => {
         expect(regeln).toContain('@media screen {');
         for (const r of regeln.match(/^ {4}:root.*\{$/gm)!) expect(r).toContain(':not([data-kontrast="an"])');
         expect(TOKENS_CSS.match(/\/\* Plastisch:/g)).toHaveLength(1);
+    });
+
+    it('Glas: Schrift auf durchscheinenden Karten und der Seitenleiste besteht über jeder Stelle des Verlaufs', () => {
+        const glas = STYLES.find((s) => s.key === 'glas')!;
+        const anteil = Number(TOKENS_CSS.match(/var\(--card\) (\d+)%, transparent/)![1]) / 100;
+        const mischen = (oben: string, unten: string) => `#${[1, 3, 5].map((i) => Math.round(parseInt(oben.slice(i, i + 2), 16) * anteil + parseInt(unten.slice(i, i + 2), 16) * (1 - anteil)).toString(16).padStart(2, '0')).join('')}`;
+        for (const t of themes)
+            for (const mode of ['light', 'dark'] as const)
+                for (const seite of glas.page![mode])
+                    for (const name of ['card', 'sidebar'] as const) {
+                        const voll = (t[mode] as Record<string, string>)[name] ?? TOKENS.find((x) => x.name === name)![mode];
+                        const funde = checkTheme({ [mode]: { ...t[mode], [name]: mischen(voll, seite) } }).filter((x) => x.mode === mode && x.background === name);
+                        expect(funde, `${t.name} ${mode} ${name} ${seite}`).toEqual([]);
+                    }
+    });
+
+    it('Glas ist deckend im Kontrastmodus, ohne Transparenz und im Druck', () => {
+        const regeln = TOKENS_CSS.split('/* Glas:')[1].split('\n}\n')[0];
+        expect(regeln).toContain('@media screen and (prefers-reduced-transparency: no-preference) {');
+        for (const r of regeln.match(/^ {4}:root.*\{$/gm)!) {
+            expect(r).toContain(':not([data-kontrast="an"])');
+            expect(r).toContain(':not([data-transparenz="aus"])');
+        }
+        expect(TOKENS_CSS.match(/\/\* Glas:/g)).toHaveLength(1);
     });
 
     it('Fenster wechselt Stil und Symbole unabhängig vom Theme und setzt auf die Vorgabe des Moduls zurück', async () => {
@@ -101,6 +125,9 @@ describe('Stile', () => {
         new Function(colorSchemeInitScript())();
         expect(root).toHaveAttribute('data-stil', 'clay');
         expect(root).toHaveAttribute('data-symbole', 'clay');
+        window.localStorage.setItem('eduksx:stil', 'glas');
+        new Function(colorSchemeInitScript())();
+        expect(root).toHaveAttribute('data-stil', 'glas');
         leeren();
         window.localStorage.setItem('eduksx:stil', 'x"onload');
         new Function(colorSchemeInitScript())();
@@ -120,6 +147,7 @@ describe('Modul-Symbole', () => {
         expect(resolveModuleSymbols('stil', 'buehne', true)).toBe('klar');
         expect(resolveModuleSymbols('stil', 'clay')).toBe('clay');
         expect(resolveModuleSymbols('stil', 'clay', true)).toBe('klar');
+        expect(resolveModuleSymbols('stil', 'glas')).toBe('campus-2d');
         expect(resolveModuleSymbols('campus-2d', 'klassisch', true)).toBe('campus-2d');
         expect(moduleSymbolName('glossary')).toBe('glossary');
         expect(moduleSymbolName('gibt-es-nicht')).toBeUndefined();
@@ -175,7 +203,7 @@ describe('Modul-Symbole', () => {
 });
 
 describe('Startbild (PublicHero)', () => {
-    it.each(['klassisch', 'campus', 'buehne', 'clay'] as const)('%s: gleicher Text, ein H1, ohne Befund', async (stil) => {
+    it.each(['klassisch', 'campus', 'buehne', 'clay', 'glas'] as const)('%s: gleicher Text, ein H1, ohne Befund', async (stil) => {
         const { container } = render(
             <main>
                 <PublicHero stil={stil} title="Schule, die" highlight="verbindet." description="Text" actions={<Button>Los</Button>} modules={[{ icon: 'glossary', name: 'Glossary', description: 'Begriffe' }]} />

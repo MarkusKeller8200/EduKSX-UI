@@ -20,7 +20,7 @@ export type PublicHeroProps = {
     description?: ReactNode;
     /** ein oder zwei Knöpfe bzw. Links */
     actions?: ReactNode;
-    /** Module im Startbild; Campus zeigt die ersten vier, Clay dieselben vier plastisch und gerade, Bühne ein Bild ohne Module */
+    /** Module im Startbild; Campus zeigt die ersten vier, Clay und Glas dieselben vier gerade, Bühne ein Bild ohne Module */
     modules?: PublicHeroModule[];
     /** Ebene des Titels, Vorgabe 1 (ein H1 je Seite) */
     level?: 1 | 2 | 3;
@@ -53,12 +53,12 @@ const KACHEL = [
     'bg-[color-mix(in_srgb,var(--brand-blue)_30%,var(--card))]',
 ];
 
-/** Campus: vier schräge Kacheln mit Modul-Symbolen; Clay: vier gerade, plastische Karten. Nur Schmuck, die Module stehen als Text auf der Seite. */
-function Kacheln({ modules, set, plastisch }: { modules: PublicHeroModule[]; set?: ModuleSymbolSet; plastisch?: boolean }) {
+/** Campus: vier schräge Kacheln mit Modul-Symbolen; Clay und Glas: vier gerade Karten in der Machart des Stils. Nur Schmuck, die Module stehen als Text auf der Seite. */
+function Kacheln({ modules, set, gerade }: { modules: PublicHeroModule[]; set?: ModuleSymbolSet; gerade?: boolean }) {
     return (
-        <div data-edx="stil" data-slot="hero-tiles" aria-hidden="true" className={cn('mx-auto grid w-fit grid-cols-2 p-6', plastisch ? 'gap-6' : '-rotate-12 gap-4')}>
+        <div data-edx="stil" data-slot="hero-tiles" aria-hidden="true" className={cn('mx-auto grid w-fit grid-cols-2 p-6', gerade ? 'gap-6' : '-rotate-12 gap-4')}>
             {modules.slice(0, 4).map((m, i) => (
-                <div key={m.name} className={cn('grid size-28 place-items-center rounded-xl shadow-card sm:size-32', plastisch ? 'bg-card' : KACHEL[i])}>
+                <div key={m.name} className={cn('grid size-28 place-items-center rounded-xl shadow-card sm:size-32', gerade ? 'bg-card' : KACHEL[i])}>
                     <ModuleSymbol name={m.icon} size={72} set={set} />
                 </div>
             ))}
@@ -124,7 +124,7 @@ export function PublicHero({ eyebrow, title, highlight, description, actions, mo
                     {description && <p className="max-w-prose text-lg text-muted-foreground text-pretty">{description}</p>}
                     {actions && <div className="mt-2 flex flex-wrap gap-3">{actions}</div>}
                 </div>
-                {s === 'buehne' ? <Bausteine /> : modules.length > 0 && (s === 'campus' || s === 'clay' ? <Kacheln modules={modules} set={set} plastisch={s === 'clay'} /> : <Liste modules={modules} set={set} />)}
+                {s === 'buehne' ? <Bausteine /> : modules.length > 0 && (s === 'campus' || s === 'clay' || s === 'glas' ? <Kacheln modules={modules} set={set} gerade={s !== 'campus'} /> : <Liste modules={modules} set={set} />)}
             </div>
         </section>
     );

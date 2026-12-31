@@ -115,6 +115,7 @@ const sideNav = true;                     // Modul mit Seitenleiste (SidebarLayo
                 'Seitenart: bei «Voll» bleibt die Info-Seite auf Breit, die Arbeitsseite wird ganz breit, die schmale Seite bleibt 1152 px',
                 'Erscheinungsbild › «Ausrichtung in der Kopfzeile zeigen» blendet die drei Knöpfe neben der Breite ein',
                 'Ausrichtung: Automatisch = links mit Seitenleiste, zentriert ohne; Zentriert und Links übersteuern',
+                'Vorgabe der Schule: Die Ausrichtung gilt, bis die Person selbst wählt; «Auf Vorgabe zurücksetzen» stellt sie wieder her',
                 'Vollbild startet, Knopf heisst danach «Vollbild beenden», Escape beendet',
                 'In der Kopfzeile: auf dem Handy ist die Ansicht ausgeblendet (desk:), Farbschema bleibt',
             ]}
