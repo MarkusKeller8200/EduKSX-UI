@@ -57,7 +57,7 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 - **Fehler bei Tastenereignissen ohne Taste (#464):** Autovervollständigen des Browsers löst in Befehlspalette und Seitenleiste
   keinen Fehler mehr aus. `EDX-UI:suche`, `EDX-UI:menue`
-- **Animationen und Transparenz beim Laden (#467):** «An» gilt schon vor dem ersten Zeichnen, auch wenn das Betriebssystem etwas anderes
+- **Animationen und Transparenz beim Laden (#467):** Die eigene Wahl «an» gilt schon vor dem ersten Zeichnen, auch wenn das Modul «aus»
   vorgibt. `EDX-UI:erscheinungsbild`
 
 ## [0.18.0] – 2026-12-27

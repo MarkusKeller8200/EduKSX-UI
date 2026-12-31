@@ -102,7 +102,17 @@ export function installBackGuard(): () => void {
 }
 
 /**
- * Fragt bei «Zurück» und «Vor», solange `dirty` gilt. `ask` zeigt die Rückfrage; `go` geht danach dorthin, wo die Person
+ * Schritt weg von der Seite: sofort, bei ungespeicherten Eingaben erst nach der Rückfrage der Seite. `RouterLinks` und die Suche
+ * von `HeaderTools` nutzen es von selbst; für eigene Aufrufe des Routers, z. B. `leavePage(() => router.visit('/klassen'))`.
+ */
+export function leavePage(go: () => void): void {
+    const guard = [...guards].reverse().find((g) => g.blocked());
+    if (guard) guard.ask(go);
+    else go();
+}
+
+/**
+ * Fragt bei «Zurück», «Vor» und `leavePage`, solange `dirty` gilt. `ask` zeigt die Rückfrage; `go` geht danach dorthin, wo die Person
  * hinwollte. Braucht `installBackGuard()`. Für Formulare reicht meist `useLeaveGuard`.
  */
 export function useBackGuard(dirty: boolean, ask: (go: () => void) => void): void {

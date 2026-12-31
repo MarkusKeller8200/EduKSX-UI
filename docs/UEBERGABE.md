@@ -24,6 +24,9 @@ nachführen.
   Passwort-Tresor. Status: Offen.
 - #398: Safari auf Mac und iPhone, dazu Firefox für die neuen Bausteine. Status: Offen.
 - DS-Entscheid zu Glas, Rückfrage bei «Zurück» und erneuter Bestätigung: EduKSX-Architektur#503 (`triage`). Status: Offen.
+- Code-Review vor dem Merge (Kachel 31.12.2026): sechs Fehler behoben. Suche in «Zugriff je Seite» und «Umgebungsvariablen», Glas in Safari und
+  Firefox, Balken im Monat mit `monthEvents="all"`, Rückfrage bei Links und Suche (`leavePage`), Anmeldung über Ident mit `RouterLinks`,
+  Menüs der Kopfzeile im Stil Glas. Status: Im Test.
 - PR #486. Referenzbilder: acht neue Seiten, dazu Kalender, Sitemap, Stil, Erscheinungsbild und Sprache neu (Termine beginnen oben im Kasten). Status: Im Test.
 
 ## Nachtrag 31.12.2026 – Test-UI für den Core (#484, #479)

@@ -126,7 +126,8 @@ export function LoginProviders({ providers, className }: { providers: LoginProvi
         <ul data-edx="anmeldung" data-slot="login-providers" className={cn('grid grid-cols-1 gap-2', className)}>
             {providers.map(({ id, label, href, icon }) => (
                 <li key={id}>
-                    <a href={href} className={buttonClasses({ variant: 'outline', className: 'h-auto! min-h-9 w-full py-1 whitespace-normal!' })}>
+                    {/* `external`: leitet zum Anbieter weiter, der Router eines Moduls darf es nicht abfangen (`RouterLinks`) */}
+                    <a href={href} rel="external" className={buttonClasses({ variant: 'outline', className: 'h-auto! min-h-9 w-full py-1 whitespace-normal!' })}>
                         {icon ?? LOGOS[id]}
                         {label ?? ANBIETER[id] ?? id}
                     </a>

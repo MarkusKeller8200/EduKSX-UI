@@ -55,7 +55,7 @@ describe('Stile', () => {
 
     it('Glas: Schrift auf durchscheinenden Karten und der Seitenleiste besteht über jeder Stelle des Verlaufs', () => {
         const glas = STYLES.find((s) => s.key === 'glas')!;
-        const anteil = Number(TOKENS_CSS.match(/var\(--card\) (\d+)%, transparent/)![1]) / 100;
+        const anteil = Number(TOKENS_CSS.match(/--glas-karte: (\d+)%/)![1]) / 100;
         const mischen = (oben: string, unten: string) => `#${[1, 3, 5].map((i) => Math.round(parseInt(oben.slice(i, i + 2), 16) * anteil + parseInt(unten.slice(i, i + 2), 16) * (1 - anteil)).toString(16).padStart(2, '0')).join('')}`;
         for (const t of themes)
             for (const mode of ['light', 'dark'] as const)
@@ -69,7 +69,12 @@ describe('Stile', () => {
 
     it('Glas ist deckend im Kontrastmodus, ohne Transparenz und im Druck', () => {
         const regeln = TOKENS_CSS.split('/* Glas:')[1].split('\n}\n')[0];
-        expect(regeln).toContain('@media screen and (prefers-reduced-transparency: no-preference) {');
+        expect(regeln).toContain('@media screen {');
+        // Safari und Firefox kennen die Abfrage nicht: Sie darf nur abschalten, nie Bedingung für das Glas sein
+        expect(TOKENS_CSS).not.toContain('prefers-reduced-transparency: no-preference');
+        expect(TOKENS_CSS).toMatch(/@media \(prefers-reduced-transparency: reduce\) \{\n {4}:root \{\n {8}--glas-karte: 100%;\n {8}--glas-leiste: 100%;/);
+        // Menüs der Kopfzeile liegen über der Pfad-Leiste
+        expect(regeln).toContain('z-index: var(--layer-header);');
         for (const r of regeln.match(/^ {4}:root.*\{$/gm)!) {
             expect(r).toContain(':not([data-kontrast="an"])');
             expect(r).toContain(':not([data-transparenz="aus"])');

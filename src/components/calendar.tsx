@@ -773,7 +773,8 @@ function Monatsansicht({
                                 const plaetze: (Balken | CalendarOccurrence | undefined)[] = [];
                                 for (const k of balken) if (k.a <= spalte && k.b >= spalte && k.spur < MAX) plaetze[k.spur] = k;
                                 for (const o of heute.filter((x) => !mehrtaegig(x.event))) {
-                                    let i = 0;
+                                    // Mit ganzem Titel wächst ein Termin über seinen Platz: dann nur unter den Balken
+                                    let i = MAX === Infinity ? plaetze.length : 0;
                                     while (plaetze[i]) i++;
                                     if (i >= MAX) break;
                                     plaetze[i] = o;

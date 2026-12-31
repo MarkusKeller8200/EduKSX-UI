@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import { leavePage } from '../lib/back-guard';
 import { tr, useUiLanguage } from '../lib/i18n';
 import { useHandy } from '../lib/use-handy';
 import { AppearanceButton, type AppearanceButtonProps } from './appearance';
@@ -77,7 +78,7 @@ function Werkzeuge({ pages = [], items = [], onNavigate, view, onViewChange, sid
     const eintraege = useMemo<CommandItem[]>(
         () => [
             ...items,
-            ...pages.map((p, i) => ({ id: `seite:${p.href}`, group: tr('Seiten'), label: p.label, hint: p.hint, suggested: i < 5, onSelect: () => (onNavigate ? onNavigate(p.href) : window.location.assign(p.href)) })),
+            ...pages.map((p, i) => ({ id: `seite:${p.href}`, group: tr('Seiten'), label: p.label, hint: p.hint, suggested: i < 5, onSelect: () => (onNavigate ? leavePage(() => onNavigate(p.href)) : window.location.assign(p.href)) })),
             ...(mitFarbe ? FARBSCHEMA.map((f) => ({ id: `farbschema:${f.key}`, group: tr('Einstellungen'), label: tr(f.label), keywords: f.keywords, onSelect: () => setSchema(f.key) })) : []),
             ...(mitKontrast ? [{ id: 'kontrast', group: tr('Einstellungen'), label: kontrast ? tr('Kontrastmodus ausschalten') : tr('Kontrastmodus einschalten'), keywords: 'kontrast hoher sehen barrierefrei', onSelect: () => setKontrast(!kontrast) }] : []),
             ...(mitBild ? [APPEARANCE_COMMAND] : []),

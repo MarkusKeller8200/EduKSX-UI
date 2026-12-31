@@ -76,7 +76,8 @@ export function PageAccess({ entries, roles, roleCounts, linkComponent: Link, ca
                 cell: (e) => (!e.href ? e.page : Link ? <Link href={e.href} className={LINK}>{e.page}</Link> : <a href={e.href} className={LINK}>{e.page}</a>),
             },
             {
-                key: 'permission',
+                // eigener Schlüssel: Steht er in der Zeile, sucht `DataTable` dort statt in `sortValue`
+                key: 'permissionText',
                 label: tr('Recht'),
                 sortValue: (e) => (e.permission === null ? offen(e) : `${e.permissionLabel ?? ''} ${e.permission}`.trim()),
                 cell: (e) =>
@@ -90,7 +91,7 @@ export function PageAccess({ entries, roles, roleCounts, linkComponent: Link, ca
                     ),
             },
             {
-                key: 'roles',
+                key: 'roleText',
                 label: tr('Rollen'),
                 wrap: true,
                 width: 280,
@@ -113,7 +114,7 @@ export function PageAccess({ entries, roles, roleCounts, linkComponent: Link, ca
             ...(mitWegen
                 ? [
                       {
-                          key: 'otherWays',
+                          key: 'otherWaysText',
                           label: tr('Weitere Wege'),
                           wrap: true,
                           width: 200,

@@ -259,11 +259,13 @@ const tokensCss = mitPrimaryShade(
                 (s.glass
                     ? '/* Glas: Flächen lassen die Seite durchscheinen. Weichgezeichnet wird nur, was über Inhalt steht (Kopf- und Pfad-Leiste), in einer eigenen\n' +
                       '   Ebene (::before): Am Element selbst würde es fest platzierte Menüs darin verschieben. Deckend im Kontrastmodus, im Druck und ohne Transparenz. */\n' +
-                      `@media screen and (prefers-reduced-transparency: no-preference) {\n    ${durchscheinend('.bg-card.shadow-card:not([data-slot="selection-bar"], .transition-colors:hover)')} {\n        background-color: color-mix(in srgb, var(--card) ${GLAS.karte}%, transparent);\n    }\n\n` +
-                      `    ${durchscheinend('[data-slot="sidebar"]')} {\n        background-color: color-mix(in srgb, var(--sidebar) ${GLAS.karte}%, transparent);\n    }\n\n` +
+                      `@media screen {\n    ${durchscheinend('.bg-card.shadow-card:not([data-slot="selection-bar"], .transition-colors:hover)')} {\n        background-color: color-mix(in srgb, var(--card) var(--glas-karte), transparent);\n    }\n\n` +
+                      `    ${durchscheinend('[data-slot="sidebar"]')} {\n        background-color: color-mix(in srgb, var(--sidebar) var(--glas-karte), transparent);\n    }\n\n` +
                       `    ${durchscheinend('[data-slot="app-header"], [data-slot="sidebar-topbar"]')} {\n        background-color: transparent;\n    }\n\n` +
-                      `    ${durchscheinend('[data-slot="app-header"], [data-slot="sidebar-topbar"]')}::before {\n        content: "";\n        position: absolute;\n        inset: 0;\n        z-index: -1;\n        background-color: color-mix(in srgb, var(--background) ${GLAS.leiste}%, transparent);\n        backdrop-filter: blur(16px);\n    }\n\n` +
-                      `    ${durchscheinend('[data-slot="app-header"]:not(.sticky)')} {\n        position: relative;\n        z-index: var(--layer-raised);\n    }\n}\n\n`
+                      `    ${durchscheinend('[data-slot="app-header"], [data-slot="sidebar-topbar"]')}::before {\n        content: "";\n        position: absolute;\n        inset: 0;\n        z-index: -1;\n        background-color: color-mix(in srgb, var(--background) var(--glas-leiste), transparent);\n        backdrop-filter: blur(16px);\n    }\n\n` +
+                      `    ${durchscheinend('[data-slot="app-header"]:not(.sticky)')} {\n        position: relative;\n        z-index: var(--layer-header);\n    }\n}\n\n` +
+                      /* Safari und Firefox kennen die Abfrage nicht: Sie schaltet nur ab, das Glas hängt nicht davon ab */
+                      `:root {\n    --glas-karte: ${GLAS.karte}%;\n    --glas-leiste: ${GLAS.leiste}%;\n}\n\n@media (prefers-reduced-transparency: reduce) {\n    :root {\n        --glas-karte: 100%;\n        --glas-leiste: 100%;\n    }\n}\n\n`
                     : '')
             );
         })

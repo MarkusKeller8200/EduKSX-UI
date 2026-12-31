@@ -9,6 +9,7 @@ import {
     EntrySwitch,
     EnvironmentVariables,
     HeaderTools,
+    LoginProviders,
     PageAccess,
     RouterLinks,
     StepUpDialog,
@@ -113,6 +114,22 @@ describe('Kalender: Wünsche aus dem Planner (#483)', () => {
         rerender(<CalendarView {...basis} view="monat" monthEvents="all" />);
         expect(screen.getAllByText(/Termin 5/)).not.toHaveLength(0);
     });
+    it('Monat mit allen Terminen: umbrechende Titel stehen unter den Balken, nicht dazwischen', () => {
+        const events: CalendarEvent[] = [
+            { id: 'A', title: 'Balken A', date: '2026-12-07', endDate: '2026-12-08' },
+            { id: 'B', title: 'Balken B', date: '2026-12-08', endDate: '2026-12-10' },
+            { id: 'L', title: 'Ein langer Titel', date: '2026-12-09', start: '08:00', end: '09:00' },
+        ];
+        const plaetze = (monthEvents?: 'all') => {
+            const { container, unmount } = render(<CalendarView {...basis} date="2026-12-09" view="monat" events={events} monthEvents={monthEvents} />);
+            const zelle = [...container.querySelectorAll('td')].find((z) => z.textContent?.includes('Ein langer Titel'))!;
+            const texte = [...zelle.querySelector('.space-y-0\\.5')!.children].map((x) => (x.textContent?.includes('langer') ? 'Termin' : x.textContent ? 'Balken' : 'leer'));
+            unmount();
+            return texte;
+        };
+        expect(plaetze()).toEqual(['Termin', 'Balken']);
+        expect(plaetze('all')).toEqual(['leer', 'Balken', 'Termin']);
+    });
     it('ohne `onEventSelect` sind Termine Text, keine Knöpfe', () => {
         render(<CalendarView {...basis} view="woche" />);
         expect(screen.queryByRole('button', { name: /Termin 1/ })).toBeNull();
@@ -177,6 +194,15 @@ describe('Links ohne Neuladen (#474)', () => {
         expect(browser(name, taste)).toBe(true);
         expect(visit).not.toHaveBeenCalled();
     });
+    it('Anmeldung über Ident und andere Anbieter bleibt beim Browser, weil sie nach aussen weiterleitet', () => {
+        render(
+            <RouterLinks visit={visit}>
+                <LoginProviders providers={[{ id: 'ident', label: 'Mit Ident anmelden', href: '/auth/ident' }]} />
+            </RouterLinks>,
+        );
+        expect(browser('Mit Ident anmelden')).toBe(true);
+        expect(visit).not.toHaveBeenCalled();
+    });
     it('springt auf derselben Seite ohne Aufruf und ohne neuen Eintrag im Verlauf, mit Fokus am Ziel', () => {
         seite();
         const gehoert = vi.fn();
@@ -218,6 +244,31 @@ describe('Rückfrage bei Zurück und Vor (#477)', () => {
             </>
         );
     }
+    it.each(['Link über RouterLinks', 'Suche der Kopfzeile'])('%s: fragt mit offenen Eingaben, danach geht es weiter', async (weg) => {
+        const visit = vi.fn();
+        const seite = (dirty: boolean) => (
+            <RouterLinks visit={visit}>
+                <a href="/klassen">Klassen</a>
+                <HeaderTools pages={[{ label: 'Klassen', href: '/klassen' }]} onNavigate={visit} />
+                <Formular dirty={dirty} />
+            </RouterLinks>
+        );
+        const los = async () => {
+            if (weg.startsWith('Link')) return userEvent.click(screen.getByRole('link', { name: 'Klassen' }));
+            await userEvent.click(screen.getByRole('button', { name: /Suchen/ }));
+            await userEvent.keyboard('klassen{Enter}');
+        };
+        const { rerender } = render(seite(true));
+        await los();
+        const frage = await screen.findByRole('alertdialog', { name: 'Änderungen verwerfen?' });
+        expect(visit).not.toHaveBeenCalled();
+        await userEvent.click(within(frage).getByRole('button', { name: 'Verwerfen' }));
+        await waitFor(() => expect(visit).toHaveBeenCalledExactlyOnceWith('/klassen'));
+        rerender(seite(false));
+        await los();
+        await waitFor(() => expect(visit).toHaveBeenCalledTimes(2));
+        expect(screen.queryByRole('alertdialog')).toBeNull();
+    });
     it('fragt mit offenen Eingaben und bleibt bis dahin auf der Seite', async () => {
         const verworfen = vi.fn();
         render(<Formular dirty onDiscard={verworfen} />);
@@ -432,6 +483,12 @@ describe('Umgebungsvariablen (#480)', () => {
         const falsch: EnvironmentVariable = { name: 'X', set: true, value: 'geheim' };
         expect(falsch).toBeDefined();
     });
+    it('Suche findet auch den Stand', async () => {
+        render(<EnvironmentVariables groups={gruppen} />);
+        await userEvent.type(screen.getByRole('searchbox'), 'nicht gesetzt');
+        await waitFor(() => expect(screen.queryByText('APP_NAME')).toBeNull());
+        expect(screen.getByText('MAIL_HOST')).toBeInTheDocument();
+    });
     it('Filter nach Stand, kein Export, axe ohne Befund', async () => {
         render(<EnvironmentVariables groups={gruppen} />);
         await expectAccessible();
@@ -501,6 +558,19 @@ describe('Zugriff je Seite (#482)', () => {
         await expectAccessible();
         rerender(<PageAccess entries={SEITEN} roleCounts={{ Verwaltung: 4 }} />);
         expect(screen.getByText('Verwaltung (4)')).toBeInTheDocument();
+    });
+    it.each([
+        ['ansehen', 'Klassen'],
+        ['classes.view', 'Klassen'],
+        ['classes.export', 'Klassen'],
+        ['verwaltung', 'Klassen'],
+        ['ohne anmeldung', 'Hilfe'],
+        ['object', null],
+    ])('Suche nach «%s» findet %s', async (suche, seite) => {
+        render(<PageAccess entries={SEITEN} />);
+        await userEvent.type(screen.getByRole('searchbox'), suche);
+        await waitFor(() => expect(screen.queryByText('System')).toBeNull());
+        for (const s of ['Klassen', 'Hilfe']) expect(screen.queryByText(s) !== null).toBe(s === seite);
     });
     it('Filter nach Rolle zeigt auch Seiten ohne eigenes Recht', async () => {
         render(<PageAccess entries={SEITEN} />);

@@ -1,4 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react';
+import { leavePage } from '../lib/back-guard';
 
 /*
  * Baustein «Links ohne Neuladen» (KONZEPT-BAUSTEINE 2.92, #474): Links der Bausteine (`<a href>`) öffnen über den Router des
@@ -56,7 +57,8 @@ export function RouterLinks({ visit, ignore, children, className }: RouterLinksP
         if (!url) return;
         e.preventDefault();
         if (url.hash && url.pathname + url.search === window.location.pathname + window.location.search) jump(url.hash);
-        else visit(url.pathname + url.search + url.hash);
+        // offene Eingaben: Ohne Neuladen warnt der Browser nicht mehr, darum fragt die Seite selbst
+        else leavePage(() => visit(url.pathname + url.search + url.hash));
     };
     // Die Klicks kommen von den Links darin; bedienbar bleiben die Links selbst (Enter löst dort einen Klick aus)
     return (

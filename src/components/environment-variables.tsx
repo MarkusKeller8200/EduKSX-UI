@@ -69,7 +69,8 @@ export function EnvironmentVariables({ groups, caption = tr('Umgebungsvariablen'
             { key: 'name', label: tr('Variable'), pin: 'left', card: 'title', cell: (z) => <code className="font-mono text-sm font-medium break-all">{z.name}</code> },
             { key: 'description', label: tr('Bedeutung'), wrap: true, width: 320 },
             { key: 'origin', label: tr('Herkunft') },
-            { key: 'wert', label: tr('Wert'), wrap: true, width: 280, sortValue: (z) => z.wert ?? (z.gesetzt ? tr('gesetzt') : tr('nicht gesetzt')), cell: (z) => <Wert zeile={z} /> },
+            // Schlüssel steht nicht in der Zeile, damit die Suche den angezeigten Stand findet
+            { key: 'anzeige', label: tr('Wert'), wrap: true, width: 280, sortValue: (z) => z.wert ?? (z.gesetzt ? tr('gesetzt') : tr('nicht gesetzt')), cell: (z) => <Wert zeile={z} /> },
         ],
         // `sprache`: Texte neu holen, wenn die Sprache wechselt
         [sprache],

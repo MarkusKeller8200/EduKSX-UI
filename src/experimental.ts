@@ -195,7 +195,7 @@ export type { SystemCheckStatus, SystemStage, SystemStatusCheck, SystemStatusDat
 // Bausteine für die Module, 0.19.0 (#474–#478, #480–#482, KONZEPT-BAUSTEINE 2.92–2.99)
 export { RouterLinks, routerLinkUrl } from './components/router-links';
 export type { RouterLinksProps } from './components/router-links';
-export { installBackGuard, useBackGuard } from './lib/back-guard';
+export { installBackGuard, leavePage, useBackGuard } from './lib/back-guard';
 export { useLeaveGuard } from './lib/edit-guard';
 export type { LeaveGuardOptions } from './lib/edit-guard';
 export { EntrySwitch, neighbours } from './components/entry-switch';

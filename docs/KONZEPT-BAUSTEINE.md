@@ -1613,10 +1613,12 @@ Kennung `EDX-UI:links-ohne-neuladen`. Experimenteller Einstieg, wie alle Baustei
 - Einmal um den App-Rahmen legen: `<RouterLinks visit={(href) => router.visit(href)}>`. Danach öffnet der Router alle Links auf die
   eigene Adresse, auch in Bausteinen, Fenstern und Seitenpanels. Einzelne Bausteine brauchen kein `linkComponent` mehr.
 - **Der Browser öffnet selbst:** neuer Tab (Ctrl, Cmd, Umschalt, mittlere Taste, `target`), Download, `rel="external"`, fremde Adressen
-  und was `ignore` nennt, z. B. `/api/docs`.
+  und was `ignore` nennt, z. B. `/api/docs`. **Pflicht im Modul:** Adressen, die nach aussen weiterleiten (Anmeldung über Ident), tragen
+  `rel="external"`; die Bausteine für Anmeldung und Rechte setzen es selbst.
+- **Offene Eingaben:** Vor dem Wechsel erscheint die Rückfrage der Seite (2.93).
 - **Sprung auf derselben Seite** (`#…`): scrollt, setzt den Fokus auf das Ziel und legt keinen neuen Eintrag im Verlauf an.
 
-### 2.93 Rückfrage bei «Zurück» (#477) – `installBackGuard`, `useBackGuard`, `useLeaveGuard`
+### 2.93 Rückfrage bei «Zurück» (#477) – `installBackGuard`, `useBackGuard`, `useLeaveGuard`, `leavePage`
 
 Kennung `EDX-UI:zurueck-rueckfrage`. Status: Im Test.
 
@@ -1624,6 +1626,8 @@ Kennung `EDX-UI:zurueck-rueckfrage`. Status: Im Test.
   fragt der Browser nur beim Schliessen und Neuladen.
 - `EditSheet` und `SplitEditView` fragen danach von selbst. Formularseiten nutzen `useLeaveGuard({ dirty, saving, onDiscard })`: `leave(schritt)` für
   eigene Links und «Abbrechen», `question` einmal in die Seite legen.
+- `RouterLinks` und die Suche von `HeaderTools` fragen von selbst. Ruft das Modul den Router direkt auf, dann über
+  `leavePage(() => router.visit(…))`. Der eigene Link des Frameworks (`Link` von Inertia) fragt nicht.
 - «Verwerfen» führt dorthin, wohin die Person wollte. Ohne Änderungen erscheint keine Rückfrage.
 - Ältere Browser ohne Navigation API: ein Schritt zurück geht richtig, grössere Sprünge gelten als ein Schritt zurück.
 
