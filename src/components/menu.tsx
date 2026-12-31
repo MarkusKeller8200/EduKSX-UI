@@ -78,7 +78,7 @@ function MenuList({ items, label, header, onClose, autoFocus, className, style, 
             ziel.focus();
         }
     };
-    const flaeche = 'z-(--layer-dropdown) min-w-48 max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg';
+    const flaeche = 'z-(--layer-dropdown) min-w-48 max-h-[min(28rem,80vh)] overflow-y-auto max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg';
     const menue = (
         <div
             ref={ref}

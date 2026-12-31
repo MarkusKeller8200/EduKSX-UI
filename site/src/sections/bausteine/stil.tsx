@@ -123,10 +123,11 @@ import { ModuleSymbol, PublicHero } from '@eduksx/ui/experimental';
 `}
             pruefen={[
                 'Oben im Fenster «Erscheinungsbild» den Stil wechseln: Theme, Inhalt und Bedienung bleiben gleich',
-                'Modul-Symbole unabhängig vom Stil wechseln; «Wie Stil» zeigt im Stil Campus die 2D-Symbole im Stil Bühne die flachen Bühne-Symbole und im Stil Clay die Clay-Symbole',
+                'Modul-Symbole unabhängig vom Stil wechseln; «Wie Stil» zeigt in den Stilen Campus und Glas die 2D-Symbole, im Stil Bühne die flachen Bühne-Symbole und im Stil Clay die Clay-Symbole',
                 'Fenster «Erscheinungsbild»: genau fünf Kacheln (Wie Stil, Klar, Campus 2D, Bühne, Clay); Campus 3D und Bühne Podest nur hier unten',
+                'Glas: Karten, Seitenleiste und Kopfzeile lassen den Verlauf durchscheinen; Fenster, Menüs und Felder bleiben deckend. Mit «Transparenz deaktivieren» und im Kontrastmodus ist alles deckend',
                 'Clay: Karten, Kacheln und Kennzahlen wirken plastisch ohne Rand, Felder und Knöpfe bleiben ruhig; Kopf- und Fusszeile in der Farbe der Seite',
-                'Alle vier Stile hell, dunkel und mit erhöhtem Kontrast; im Kontrastmodus ohne Verlauf und Schatten',
+                'Alle fünf Stile hell, dunkel und mit erhöhtem Kontrast; im Kontrastmodus ohne Verlauf und Schatten',
                 'Campus und Bühne: Titel in Space Grotesk, Fliesstext, Bedienung und Wortmarke in Inter',
                 'Startbild auf dem Handy: Text zuerst, Bild darunter, nichts läuft seitlich hinaus',
                 'Neu laden behält Stil und Symbole ohne Aufblitzen',

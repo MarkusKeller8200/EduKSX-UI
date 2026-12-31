@@ -209,7 +209,7 @@ export function RightsOverview({ data, identLoginHref, level = 2, labels, classN
                     title={t.localLinkedTitle}
                     action={
                         identLoginHref && (
-                            <a href={identLoginHref} className={buttonClasses({ variant: 'outline', size: 'sm' })}>
+                            <a href={identLoginHref} rel="external" className={buttonClasses({ variant: 'outline', size: 'sm' })}>
                                 {t.identLogin}
                             </a>
                         )

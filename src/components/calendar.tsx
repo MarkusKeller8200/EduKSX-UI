@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type DragEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type DragEvent, type HTMLAttributes, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import {
     MONTHS_DE,
@@ -294,7 +294,37 @@ export function MiniCalendar({ value, onChange, eventDays = [], marks = [], show
 
 /* ---------------- Termin-Chip ---------------- */
 
-function TerminChip({ occ, onSelect, kompakt, categories }: { occ: CalendarOccurrence; categories: CalendarCategory[]; onSelect?: (o: CalendarOccurrence) => void; kompakt?: boolean }) {
+type TerminFlaecheProps = Omit<HTMLAttributes<HTMLElement>, 'onSelect' | 'onClick'> & {
+    onSelect?: () => void;
+    /** ganzer Name, wenn der sichtbare Text gekürzt ist oder Angaben fehlen */
+    name?: string;
+};
+
+/** Termin als Knopf, ohne Aktion als Text: Was nichts auslöst, ist kein Bedienelement (#483). */
+function TerminFlaeche({ onSelect, name, tabIndex, className, children, ...rest }: TerminFlaecheProps) {
+    if (!onSelect)
+        return (
+            <div {...rest} className={className}>
+                {name === undefined ? (
+                    children
+                ) : (
+                    <>
+                        <span className="sr-only">{name}</span>
+                        <span aria-hidden="true" className="contents">
+                            {children}
+                        </span>
+                    </>
+                )}
+            </div>
+        );
+    return (
+        <button type="button" {...rest} tabIndex={tabIndex} aria-label={name} onClick={onSelect} className={cn('cursor-pointer hover:brightness-95 focus-visible:outline-2 focus-visible:outline-ring', className)}>
+            {children}
+        </button>
+    );
+}
+
+function TerminChip({ occ, onSelect, kompakt, umbrechen, categories }: { occ: CalendarOccurrence; categories: CalendarCategory[]; onSelect?: (o: CalendarOccurrence) => void; kompakt?: boolean; /** ganzer Titel statt gekürzt (#483) */ umbrechen?: boolean }) {
     useUiLanguage();
     const ev = occ.event;
     const c = terminFarbe(ev, categories);
@@ -303,20 +333,19 @@ function TerminChip({ occ, onSelect, kompakt, categories }: { occ: CalendarOccur
     // Beginnt mit dem sichtbaren Text «HH:MM Titel» (WCAG 2.5.3)
     const name = `${zeit}${ev.title}, ${ev.start ? (ev.end ? tr('bis {0}', ev.end) : tr('ohne Ende')) : tr('ganztägig')}${kategorie ? `, ${kategorie.label}` : ''}${ev.location ? `, ${ev.location}` : ''}${ev.tentative ? tr(', provisorisch') : ''}`;
     return (
-        <button
-            type="button"
+        <TerminFlaeche
+            onSelect={onSelect && (() => onSelect(occ))}
+            name={name}
             tabIndex={kompakt ? -1 : 0}
-            aria-label={name}
             title={name}
             data-edx="kalender"
             data-slot="calendar-event"
-            onClick={() => onSelect?.(occ)}
-            className={cn('block w-full cursor-pointer truncate rounded border px-1.5 py-0.5 text-left text-xs hover:brightness-95 focus-visible:outline-2 focus-visible:outline-ring', c.badge, kompakt && 'h-5.5', ev.tentative && 'border-dashed')}
+            className={cn('block w-full rounded border px-1.5 py-0.5 text-left text-xs', umbrechen ? 'wrap-break-word' : 'truncate', c.badge, kompakt && !umbrechen && 'h-5.5', ev.tentative && 'border-dashed')}
         >
             <KategorieSymbol kategorie={kategorie} className="mr-1 align-[-0.125rem]" />
             {zeit && <span className="font-mono tabular-nums">{zeit}</span>}
             {ev.title}
-        </button>
+        </TerminFlaeche>
     );
 }
 
@@ -377,10 +406,9 @@ export function Agenda({ events, from, days = 14, marks = [], onEventSelect, lev
                             .map((o) =>
                                 'event' in o ? (
                                     <li key={`${o.event.id}-${d}`}>
-                                        <button
-                                            type="button"
-                                            onClick={() => onEventSelect?.(o)}
-                                            className="grid w-full cursor-pointer grid-cols-[6.5rem_1fr] items-start gap-3 px-3 py-2 text-left text-sm hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                                        <TerminFlaeche
+                                            onSelect={onEventSelect && (() => onEventSelect(o))}
+                                            className={cn('grid w-full grid-cols-[6.5rem_1fr] items-start gap-3 px-3 py-2 text-left text-sm', onEventSelect && 'hover:bg-accent hover:brightness-100 focus-visible:-outline-offset-2')}
                                         >
                                             <span className="font-mono text-xs tabular-nums text-muted-foreground">{formatTimeRange(o.event.start, o.event.end)}</span>
                                             <span className="min-w-0">
@@ -408,7 +436,7 @@ export function Agenda({ events, from, days = 14, marks = [], onEventSelect, lev
                                                     </span>
                                                 )}
                                             </span>
-                                        </button>
+                                        </TerminFlaeche>
                                     </li>
                                 ) : (
                                     <li key={`belegt-${o.start}-${o.end}`} data-edx="kalender" data-slot="calendar-busy" className="grid grid-cols-[6.5rem_1fr] items-start gap-3 px-3 py-2 text-sm text-muted-foreground" style={SCHRAFFUR}>
@@ -429,6 +457,8 @@ export function Agenda({ events, from, days = 14, marks = [], onEventSelect, lev
 export type CalendarViewMode = 'jahr' | 'monat' | 'woche' | 'tag';
 
 export const CALENDAR_VIEW_LABELS: Record<CalendarViewMode, string> = texts({ jahr: 'Jahr', monat: 'Monat', woche: 'Woche', tag: 'Tag' });
+
+const CALENDAR_VIEWS: CalendarViewMode[] = ['jahr', 'monat', 'woche', 'tag'];
 
 export type CalendarViewProps = {
     view: CalendarViewMode;
@@ -462,6 +492,16 @@ export type CalendarViewProps = {
     onEventMove?: (move: CalendarMove) => void;
     /** Eintrag von ausserhalb abgelegt, siehe `calendarDragProps` */
     onExternalDrop?: (drop: CalendarDrop) => void;
+    /** Einträge je Tag im Monat, danach «+n weitere» (Vorgabe 3); `'all'` zeigt alle mit ganzem Titel (#483) */
+    monthEvents?: number | 'all';
+    /** Angebotene Ansichten (Vorgabe alle); mit nur einer entfällt die Auswahl (#483) */
+    views?: CalendarViewMode[];
+    /** `false` blendet Titel, Blättern und Ansichtswahl aus, wenn die Seite sie selbst anbietet; `actions` entfällt mit (#483) */
+    header?: boolean;
+    /** Höhe einer Stunde in Woche und Tag in Pixel (Vorgabe 48). Ab 80 sind 15 Minuten massstäblich und lesbar (#483) */
+    hourHeight?: number;
+    /** Samstag und Sonntag in der Woche: immer (Vorgabe) oder nur, wenn dort etwas steht (#483) */
+    weekend?: 'always' | 'auto';
     className?: string;
 };
 
@@ -490,14 +530,25 @@ export function CalendarView({
     slotMinutes = 15,
     onEventMove,
     onExternalDrop,
+    monthEvents = 3,
+    views = CALENDAR_VIEWS,
+    header = true,
+    hourHeight = 48,
+    weekend = 'always',
     className,
 }: CalendarViewProps) {
-    const planen = { categories, busy, onSlotSelect, slotMinutes, onEventMove, onExternalDrop };
+    const planen = { hourHeight, categories, busy, onSlotSelect, slotMinutes, onEventMove, onExternalDrop };
     useUiLanguage();
     const titelId = useId();
     const { y, m } = dateParts(date);
     const sj = schuljahrStart(date, cutoff);
     const wochenStart = startOfWeek(date);
+    const alleTage = eachDay(wochenStart, addDays(wochenStart, 6));
+    const amWochenende = (d: IsoDate) => occurrencesBetween(events, d, d).length > 0 || busy.some((b) => b.date === d) || marksOn(d, marks).some((x) => x.kind !== 'ferien');
+    // Samstag bleibt stehen, sobald am Sonntag etwas steht: Die Tage bleiben zusammenhängend
+    const letzter = weekend === 'always' || amWochenende(alleTage[6]!) ? 7 : amWochenende(alleTage[5]!) ? 6 : 5;
+    const wochenTage = alleTage.slice(0, letzter);
+    const wochenEnde = wochenTage[wochenTage.length - 1]!;
     const titel =
         view === 'jahr'
             ? yearMode === 'schuljahr'
@@ -506,13 +557,22 @@ export function CalendarView({
             : view === 'monat'
               ? `${MONTHS_DE[m - 1]} ${y}`
               : view === 'woche'
-                ? tr('KW {0} · {1}. {2} – {3}. {4} {5}', isoWeek(date), dateParts(wochenStart).d, MONTHS_DE[dateParts(wochenStart).m - 1], dateParts(addDays(wochenStart, 6)).d, MONTHS_DE[dateParts(addDays(wochenStart, 6)).m - 1], dateParts(addDays(wochenStart, 6)).y)
+                ? tr('KW {0} · {1}. {2} – {3}. {4} {5}', isoWeek(date), dateParts(wochenStart).d, MONTHS_DE[dateParts(wochenStart).m - 1], dateParts(wochenEnde).d, MONTHS_DE[dateParts(wochenEnde).m - 1], dateParts(wochenEnde).y)
                 : formatDayLong(date);
+    // In eine Ansicht führen nur Wege, die das Modul anbietet
+    const zurAnsicht = (v: CalendarViewMode) =>
+        views.includes(v)
+            ? (d: IsoDate) => {
+                  onDateChange(d);
+                  onViewChange(v);
+              }
+            : undefined;
     const schritt = (n: number) => onDateChange(view === 'jahr' ? addMonths(date, 12 * n) : view === 'monat' ? addMonths(date, n) : addDays(date, view === 'woche' ? 7 * n : n));
     const zeitraum = { jahr: tr('Jahr'), monat: tr('Monat'), woche: tr('Woche'), tag: tr('Tag') }[view];
 
     return (
         <section data-edx="kalender" data-slot="calendar" data-view={view} aria-labelledby={titelId} className={cn('space-y-3', className)}>
+            {header ? (
             <div className="flex flex-wrap items-center gap-2">
                 <Button variant="outline" size="sm" onClick={() => onDateChange(today)}>
                     {tr('Heute')}
@@ -522,14 +582,19 @@ export function CalendarView({
                 <h2 id={titelId} aria-live="polite" className="mr-auto text-base font-semibold">
                     {titel}
                 </h2>
-                <ToggleGroup
+                {views.length > 1 && <ToggleGroup
                     label={tr('Ansicht des Kalenders')}
                     value={view}
                     onChange={onViewChange}
-                    options={(Object.keys(CALENDAR_VIEW_LABELS) as CalendarViewMode[]).map((v) => ({ value: v, label: CALENDAR_VIEW_LABELS[v] }))}
-                />
+                    options={views.map((v) => ({ value: v, label: CALENDAR_VIEW_LABELS[v] }))}
+                />}
                 {actions}
             </div>
+            ) : (
+                <h2 id={titelId} aria-live="polite" className="sr-only">
+                    {titel}
+                </h2>
+            )}
             {view === 'jahr' && (
                 <Jahresansicht
                     start={yearMode === 'schuljahr' ? isoDate(sj, cutoff.month, 1) : isoDate(y, 1, 1)}
@@ -537,10 +602,7 @@ export function CalendarView({
                     marks={marks}
                     categories={categories}
                     today={today}
-                    onMonth={(d) => {
-                        onDateChange(d);
-                        onViewChange('monat');
-                    }}
+                    onMonth={zurAnsicht('monat')}
                 />
             )}
             {view === 'monat' && (
@@ -553,18 +615,13 @@ export function CalendarView({
                     titelId={titelId}
                     onDateChange={onDateChange}
                     onEventSelect={onEventSelect}
-                    onDay={(d) => {
-                        onDateChange(d);
-                        onViewChange('tag');
-                    }}
+                    onDay={zurAnsicht('tag')}
+                    max={monthEvents === 'all' ? Infinity : Math.max(1, monthEvents)}
                 />
             )}
             {view === 'woche' && (
                 <>
-                    <Zeitraster tage={eachDay(wochenStart, addDays(wochenStart, 6))} events={events} marks={marks} hours={hours} today={today} nowTime={nowTime} onEventSelect={onEventSelect} {...planen} className="hidden md:grid" onDay={(d) => {
-                        onDateChange(d);
-                        onViewChange('tag');
-                    }} />
+                    <Zeitraster tage={wochenTage} events={events} marks={marks} hours={hours} today={today} nowTime={nowTime} onEventSelect={onEventSelect} {...planen} className="hidden md:grid" onDay={zurAnsicht('tag')} />
                     {onSlotSelect && (
                         <Button variant="outline" className="w-full md:hidden" icon={<PlusSymbol />} onClick={() => onSlotSelect({ date })}>
                             {tr('Termin hinzufügen')}
@@ -622,17 +679,16 @@ function TerminBalken({ balken: k, datum, categories, onSelect }: { balken: Balk
     const name = `${zeit}${ev.title}, ${tr('{0} bis {1}', formatDayLong(k.von), formatDayLong(k.bis))}${kategorie ? `, ${kategorie.label}` : ''}${ev.location ? `, ${ev.location}` : ''}${ev.tentative ? tr(', provisorisch') : ''}`;
     const tage = k.b - k.a + 1;
     return (
-        <button
-            type="button"
+        <TerminFlaeche
+            onSelect={onSelect && (() => onSelect({ event: ev, date: datum }))}
             tabIndex={-1}
-            aria-label={name}
+            name={name}
             title={name}
             data-edx="kalender"
             data-slot="calendar-span"
             data-continues={[davor && 'before', danach && 'after'].filter(Boolean).join(' ') || undefined}
-            onClick={() => onSelect?.({ event: ev, date: datum })}
             className={cn(
-                'relative z-(--layer-raised) flex h-5.5 cursor-pointer items-center gap-1 border px-1.5 text-left text-xs hover:brightness-95 focus-visible:outline-2 focus-visible:outline-ring',
+                'relative z-(--layer-raised) flex h-5.5 items-center gap-1 border px-1.5 text-left text-xs',
                 terminFarbe(ev, categories).badge,
                 ev.tentative && 'border-dashed',
                 !davor && 'rounded-l',
@@ -648,7 +704,7 @@ function TerminBalken({ balken: k, datum, categories, onSelect }: { balken: Balk
                 {ev.title}
             </span>
             {danach && <ChevronRightSymbol className="-mr-1 size-3 shrink-0" />}
-        </button>
+        </TerminFlaeche>
     );
 }
 
@@ -662,7 +718,10 @@ function Monatsansicht({
     onDateChange,
     onEventSelect,
     onDay,
+    max: MAX,
 }: {
+    /** Plätze je Tag; `Infinity` zeigt alle mit ganzem Titel */
+    max: number;
     date: IsoDate;
     events: CalendarEvent[];
     marks: DayMark[];
@@ -671,7 +730,7 @@ function Monatsansicht({
     titelId: string;
     onDateChange: (d: IsoDate) => void;
     onEventSelect?: (o: CalendarOccurrence) => void;
-    onDay: (d: IsoDate) => void;
+    onDay?: (d: IsoDate) => void;
 }) {
     useUiLanguage();
     const raster = useRef<HTMLTableElement>(null);
@@ -684,7 +743,6 @@ function Monatsansicht({
         if (fokusSetzen.current) raster.current?.querySelector<HTMLElement>('button[tabindex="0"]')?.focus();
         fokusSetzen.current = false;
     }, [date]);
-    const MAX = 3;
     return (
         <div className="relative overflow-x-auto">
             <table ref={raster} role="grid" aria-labelledby={titelId} className="w-full min-w-[42rem] table-fixed border-collapse text-sm">
@@ -715,8 +773,10 @@ function Monatsansicht({
                                 const plaetze: (Balken | CalendarOccurrence | undefined)[] = [];
                                 for (const k of balken) if (k.a <= spalte && k.b >= spalte && k.spur < MAX) plaetze[k.spur] = k;
                                 for (const o of heute.filter((x) => !mehrtaegig(x.event))) {
-                                    const i = Array.from({ length: MAX }, (_, n) => n).find((n) => !plaetze[n]);
-                                    if (i === undefined) break;
+                                    // Mit ganzem Titel wächst ein Termin über seinen Platz: dann nur unter den Balken
+                                    let i = MAX === Infinity ? plaetze.length : 0;
+                                    while (plaetze[i]) i++;
+                                    if (i >= MAX) break;
                                     plaetze[i] = o;
                                 }
                                 const gezeigt = plaetze.filter(Boolean).length;
@@ -734,7 +794,7 @@ function Monatsansicht({
                                                 tabIndex={d === date ? 0 : -1}
                                                 aria-label={tagesName(d, marks, heute.length)}
                                                 aria-current={d === today ? 'date' : undefined}
-                                                onClick={() => onDay(d)}
+                                                onClick={() => (onDay ?? onDateChange)(d)}
                                                 onKeyDown={(e) => {
                                                     const n = rasterTaste(e, d);
                                                     if (n) {
@@ -765,7 +825,7 @@ function Monatsansicht({
                                                         </div>
                                                     )
                                                 ) : (
-                                                    <TerminChip key={p.event.id} occ={p} onSelect={onEventSelect} categories={categories} kompakt />
+                                                    <TerminChip key={p.event.id} occ={p} onSelect={onEventSelect} categories={categories} kompakt umbrechen={MAX === Infinity} />
                                                 ),
                                             )}
                                             {heute.length > gezeigt && <p className="px-1 text-2xs text-muted-foreground">+{heute.length - gezeigt} {tr('weitere')}</p>}
@@ -785,6 +845,9 @@ function Monatsansicht({
 /** Ende in Minuten; ohne Ende 30 Minuten */
 const endeVon = (ev: CalendarEvent) => (ev.end ? minutesOf(ev.end) : minutesOf(ev.start!) + 30);
 
+/** Kleinste Höhe eines Termins in Pixel, damit eine Zeile Text Platz hat; 15 Minuten bei 80 px je Stunde */
+const MIN_HOEHE = 18;
+
 function Zeitraster({
     tage,
     events,
@@ -800,11 +863,13 @@ function Zeitraster({
     slotMinutes,
     onEventMove,
     onExternalDrop,
+    hourHeight: PX,
     className,
 }: Pick<CalendarViewProps, 'onSlotSelect' | 'onEventMove' | 'onExternalDrop'> & {
     categories: CalendarCategory[];
     busy: CalendarBusy[];
     slotMinutes: number;
+    hourHeight: number;
     tage: IsoDate[];
     events: CalendarEvent[];
     marks: DayMark[];
@@ -817,7 +882,6 @@ function Zeitraster({
 }) {
     useUiLanguage();
     const rasterId = useId();
-    const PX = 48; // Höhe einer Stunde
     const occ = occurrencesBetween(events, tage[0], tage[tage.length - 1]);
     // Termine ausserhalb der sichtbaren Stunden erweitern das Raster (#451)
     const mitZeit = occ.filter((o) => o.event.start);
@@ -929,17 +993,23 @@ function Zeitraster({
                 ))}
             </div>
             {tage.map((d) => {
-                const tag = occ.filter((o) => o.date === d && o.event.start);
-                // Überschneidungen: Spuren nebeneinander
-                const enden: number[] = [];
-                const spur = tag.map((o) => {
+                const tag = occ.filter((o) => o.date === d && o.event.start).sort((a, b) => minutesOf(a.event.start!) - minutesOf(b.event.start!));
+                // Überschneidungen: Spuren nebeneinander, je Block; ein Termin ohne Überschneidung nutzt die ganze Breite
+                let enden: number[] = [];
+                let block: { spuren: number } = { spuren: 1 };
+                const platz = tag.map((o) => {
                     const s = minutesOf(o.event.start!);
+                    if (enden.every((e) => e <= s)) {
+                        enden = [];
+                        block = { spuren: 1 };
+                    }
                     let i = enden.findIndex((e) => e <= s);
                     if (i < 0) i = enden.push(0) - 1;
-                    enden[i] = endeVon(o.event);
-                    return i;
+                    // Kurze Termine sind höher gezeichnet als ihre Dauer: Der nächste steht dann daneben statt darunter (#483)
+                    enden[i] = Math.max(endeVon(o.event), s + ((MIN_HOEHE + 2) / PX) * 60);
+                    block.spuren = enden.length;
+                    return { spur: i, block };
                 });
-                const spuren = Math.max(1, enden.length);
                 return (
                     <div
                         key={d}
@@ -976,14 +1046,16 @@ function Zeitraster({
                             if (e <= h0 * 60 || s >= h1 * 60) return null;
                             const c = terminFarbe(o.event, categories);
                             const kategorie = kategorieVon(o.event, categories);
+                            const hoehe = Math.max(MIN_HOEHE, ((e - s) / 60) * PX - 2);
+                            // Unter 30 Minuten bei der Vorgabe: Zeit und Titel in einer Zeile
+                            const kurz = hoehe < 22;
                             const ziehbar = Boolean(o.event.draggable && onEventMove && !mehrtaegig(o.event));
                             return (
-                                <button
+                                <TerminFlaeche
                                     key={o.event.id}
-                                    type="button"
                                     data-edx="kalender"
                                     data-slot="calendar-event"
-                                    onClick={() => onEventSelect?.(o)}
+                                    onSelect={onEventSelect && (() => onEventSelect(o))}
                                     draggable={ziehbar || undefined}
                                     onDragStart={
                                         ziehbar
@@ -1005,17 +1077,18 @@ function Zeitraster({
                                               }
                                             : undefined
                                     }
-                                    className={cn('absolute cursor-pointer overflow-hidden rounded-md border px-1.5 py-0.5 text-left text-xs hover:brightness-95 focus-visible:z-(--layer-raised) focus-visible:outline-2 focus-visible:outline-ring', c.badge, o.event.tentative && 'border-dashed', ziehbar && 'cursor-grab active:cursor-grabbing', gezogen === `${o.event.id}-${d}` && 'opacity-50')}
-                                    style={{ top: ((s - h0 * 60) / 60) * PX + 1, height: Math.max(20, ((e - s) / 60) * PX - 2), left: `calc(${(spur[i] / spuren) * 100}% + 2px)`, width: `calc(${100 / spuren}% - 4px)` }}
+                                    className={cn('absolute overflow-hidden rounded-md border px-1.5 text-left text-xs focus-visible:z-(--layer-raised)', kurz ? 'truncate leading-4' : 'py-0.5', c.badge, o.event.tentative && 'border-dashed', ziehbar && 'cursor-grab active:cursor-grabbing', gezogen === `${o.event.id}-${d}` && 'opacity-50')}
+                                    style={{ top: ((s - h0 * 60) / 60) * PX + 1, height: hoehe, left: `calc(${(platz[i]!.spur / platz[i]!.block.spuren) * 100}% + 2px)`, width: `calc(${100 / platz[i]!.block.spuren}% - 4px)` }}
                                 >
-                                    <span className="block truncate font-medium">
+                                    {kurz && <span aria-hidden="true" className="mr-1 font-mono tabular-nums">{o.event.start}</span>}
+                                    <span className={kurz ? 'font-medium' : 'block truncate font-medium'}>
                                         <KategorieSymbol kategorie={kategorie} className="mr-1 align-[-0.125rem]" />
                                         {o.event.title}
                                     </span>
                                     {' '}
-                                    <span className="block truncate font-mono tabular-nums opacity-90">{formatTimeRange(o.event.start, o.event.end)}</span>
+                                    <span className={kurz ? 'sr-only' : 'block truncate font-mono tabular-nums opacity-90'}>{formatTimeRange(o.event.start, o.event.end)}</span>
                                     <span className="sr-only">{`, ${formatDayLong(d)}${kategorie ? `, ${kategorie.label}` : ''}${o.event.location ? `, ${o.event.location}` : ''}${o.event.tentative ? tr(', provisorisch') : ''}`}</span>
-                                </button>
+                                </TerminFlaeche>
                             );
                         })}
                         {vorschau?.date === d && (
@@ -1044,7 +1117,7 @@ function JetztLinie({ h0, h1, px, time }: { h0: number; h1: number; px: number; 
     return <div aria-hidden="true" data-edx="kalender" data-slot="now-line" className="pointer-events-none absolute inset-x-0 z-(--layer-raised) border-t-2 border-destructive" style={{ top: ((min - h0 * 60) / 60) * px }} />;
 }
 
-function Jahresansicht({ start, events, marks, categories, today, onMonth }: { categories: CalendarCategory[]; start: IsoDate; events: CalendarEvent[]; marks: DayMark[]; today: IsoDate; onMonth: (d: IsoDate) => void }) {
+function Jahresansicht({ start, events, marks, categories, today, onMonth }: { categories: CalendarCategory[]; start: IsoDate; events: CalendarEvent[]; marks: DayMark[]; today: IsoDate; onMonth?: (d: IsoDate) => void }) {
     useUiLanguage();
     const ende = addDays(addMonths(start, 12), -1);
     const alle = occurrencesBetween(events, start, ende);
@@ -1065,9 +1138,13 @@ function Jahresansicht({ start, events, marks, categories, today, onMonth }: { c
                 return (
                     <div key={ms} className="rounded-lg border border-border bg-card p-2">
                         <h3 className="mb-1 text-sm font-semibold">
+                            {onMonth ? (
                             <button type="button" onClick={() => onMonth(ms)} className="cursor-pointer rounded px-1 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring" aria-label={tr('{0} {1} öffnen', MONTHS_DE[m - 1], y)}>
                                 {MONTHS_DE[m - 1]} {y}
                             </button>
+                            ) : (
+                                `${MONTHS_DE[m - 1]} ${y}`
+                            )}
                         </h3>
                         <table className="w-full table-fixed border-collapse text-center text-2xs">
                             <thead>

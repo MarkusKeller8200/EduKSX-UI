@@ -11,6 +11,26 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Stil Glas (#463):** Fünfter Stil neben Klassisch, Campus, Bühne und Clay: durchscheinende Karten auf einem ruhigen Verlauf. Mit
+  «Transparenz deaktivieren», im Kontrastmodus und im Druck sind die Flächen deckend (KONZEPT-OBERFLAECHE §2.1a). `EDX-UI:stil`
+- **Links ohne Neuladen (#474):** `RouterLinks` einmal um den App-Rahmen legen, danach öffnet der Router alle eigenen Links darin.
+  `EDX-UI:links-ohne-neuladen`
+- **Rückfrage bei «Zurück» des Browsers (#477):** `installBackGuard()` vor dem Start des Routers und `useLeaveGuard` auf
+  Formularseiten. `EditSheet` und `SplitEditView` fragen dann von selbst auch bei «Zurück» und «Vor». `EDX-UI:zurueck-rueckfrage`,
+  `EDX-UI:seitenpanel`, `EDX-UI:geteilte-ansicht`
+- **Eintrag wechseln (#478):** `EntrySwitch` mit Pfeilen und Liste im Kopf einer Detailseite. `EDX-UI:eintrag-wechseln`
+- **Erneute Bestätigung (#476):** `StepUpDialog` und `useStepUp` fragen vor heiklen Aktionen den zweiten Faktor ab.
+  `OneTimeCodeForm` kennt `submitIcon` und `passkeyLabel`. `EDX-UI:erneute-bestaetigung`, `EDX-UI:anmeldung`
+- **Werkzeuge der Kopfzeile (#475):** `HeaderTools` bündelt Suche, Ansicht, Farbschema, Kontrast und Erscheinungsbild, auf dem Handy
+  im Fenster «Darstellung». `EDX-UI:kopfzeilen-werkzeuge`
+- **Umgebungsvariablen (#480):** `EnvironmentVariables` zeigt, ob Variablen gesetzt sind, Werte nur mit Freigabe des Servers.
+  `EDX-UI:umgebungsvariablen`
+- **Datenbankschema (#481):** `DatabaseSchema` zeigt Tabellen und Beziehungen als Diagramm und als Liste. `EDX-UI:datenbankschema`
+- **Zugriff je Seite (#482):** `PageAccess` zeigt je Seite das Recht und die Rollen. `EDX-UI:zugriff-je-seite`
+- **Kalender in der eigenen Umgebung (#483):** `CalendarView` kennt `monthEvents`, `views`, `header`, `hourHeight` und `weekend`.
+  `EDX-UI:kalender`
+- **Vorgaben zur Ausrichtung (#466):** `AppearanceButton` kennt `defaults.align` und `defaults.alignInHeader`. `EDX-UI:erscheinungsbild`,
+  `EDX-UI:ansicht`
 - **Systemzustand (#479):** `SystemStatus` zeigt Version, Umgebung und Prüfungen eines Moduls mit Zustand in Text und Farbe, dazu «Erneut
   prüfen». Er zeigt nur die übergebenen Felder, Hinweise bei Warnung und Fehler ungeprüft als Text.
   In Modulen erst einsetzen, wenn EduKSX-Core#603 umgesetzt ist. Experimenteller Einstieg. `EDX-UI:core-system`
@@ -25,8 +45,23 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Geändert
 
+- **Übernahme nötig:** `colorSchemeInitScript()` setzt neu auch den Stil Glas sowie ausdrücklich eingeschaltete Animationen und
+  Transparenz (#463, #467). Wer das Skript als Kopie im HTML hält oder per Hash in der CSP freigibt, übernimmt Text und Hash neu.
+  `EDX-UI:farbschema`, `EDX-UI:erscheinungsbild`
+- **Sitemap mit Einstieg (#465):** Seiten mit Platzhalter in der Adresse führen auf den Menüpunkt davor, der Link sagt, was er öffnet.
+  Je Seite mit `entry` anpassbar, ganz aus mit `buildSitemap(…, { entryLinks: false })`. `EDX-UI:sitemap`
+- **Termine ohne `onEventSelect` (#483)** sind Text statt Knöpfe ohne Wirkung. Kurze Termine stehen auf einer Zeile, und Termine ohne
+  Überschneidung nutzen die ganze Breite des Tages. `EDX-UI:kalender`
+- **Lange Aktionsmenüs** scrollen, statt über den Bildschirm hinauszulaufen. `EDX-UI:menue`
 - **Eingabefenster auf grossen Bildschirmen (#468):** `EditSheet` öffnet ab 1280 Pixel beim auslösenden Knopf oder in der Mitte statt am
   rechten Rand, «Speichern» steht direkt unter den Feldern. Ohne Anpassung im Modul. `EDX-UI:seitenpanel`
+
+### Behoben
+
+- **Fehler bei Tastenereignissen ohne Taste (#464):** Autovervollständigen des Browsers löst in Befehlspalette und Seitenleiste
+  keinen Fehler mehr aus. `EDX-UI:suche`, `EDX-UI:menue`
+- **Animationen und Transparenz beim Laden (#467):** Die eigene Wahl «an» gilt schon vor dem ersten Zeichnen, auch wenn das Modul «aus»
+  vorgibt. `EDX-UI:erscheinungsbild`
 
 ## [0.18.0] – 2026-12-27
 

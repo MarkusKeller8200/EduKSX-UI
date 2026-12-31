@@ -77,7 +77,7 @@ export function SitemapSeite() {
             code={`
 import { buildSitemap, Sitemap, type SitemapPage } from '@eduksx/ui';
 
-// Seiten ohne eigenen Menüpunkt je Menü-ID; Adressen mit {…} werden nie zu Links
+// Seiten ohne eigenen Menüpunkt je Menü-ID; Adressen mit {…} führen zur letzten Seite davor, die sich öffnen lässt
 const SITEMAP_PAGES: Record<string, SitemapPage[]> = {
   'p-klassen': [{ path: '/verwaltung/kinder/{kind}', label: 'Kind', reach: 'link', via: 'Klassen und Kinder › Klasse › Kind' }],
   'v-admin':   [{ path: '/admin/uebersicht', label: 'Administration', reach: 'menu' },   // echte Adresse hinter Weiterleitung
@@ -87,13 +87,15 @@ const SITEMAP_PAGES: Record<string, SitemapPage[]> = {
 // EDX-UI:sitemap
 const sections = buildSitemap(sekNav(auth.can), SITEMAP_PAGES);   // Menü schon nach Rechten gefiltert
 <Sitemap sections={[...sections, publicSection]} linkComponent={InertiaLink} />
+// ohne Einstieg: buildSitemap(menue, SITEMAP_PAGES, { entryLinks: false }) oder je Seite entry: false bzw. entry: '/adresse'
 <Sitemap sections={sections} defaultFilter={{ withoutMenuOnly: true }} showPaths={false} />
 `}
             pruefen={[
                 'Kopf: «Seiten» und «ohne Menüpunkt» mit Zahl, Suchfeld, Umschalter «Alle Seiten» / «Nur ohne Menüpunkt», Sprungleiste',
                 'Je Menügruppe ein Abschnitt mit Überschrift und Farbbalken links; verschachtelte Liste',
                 'Seiten ohne Menüpunkt: rote Randmarkierung und Kennzeichen mit Text («über Seite», «Ablauf», «Mail/Brief») und Weg',
-                'Adressen mit {…} sind kein Link; «Pensen» steht gedämpft mit «geplant», ohne Link',
+                '«Klasse» und «Kind» (Adressen mit {…}) öffnen «Klassen und Kinder»; der Hinweis «(öffnet «Klassen und Kinder»)» steht dabei',
+                '«Pensen» steht gedämpft mit «geplant», ohne Link',
                 '«Protokoll» (hidden) erscheint nicht',
                 'Suche nach «kind» oder «/zugang» findet Name bzw. Adresse; «xyz» zeigt «Keine Treffer.»',
                 'Handy 390 px: Adressen brechen um, kein waagrechtes Scrollen; hell, dunkel und hoher Kontrast lesbar',

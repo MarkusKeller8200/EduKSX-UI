@@ -26,6 +26,7 @@ const OHNE_KENNUNG: Record<string, string> = {
     TermText: 'zeichnet Text mit TermTrigger, der die Kennung trägt',
     LineChart: 'liegt in ChartFrame, der die Kennung trägt',
     Term: 'zeichnet TermTrigger, der die Kennung trägt',
+    HeaderTools: 'reiht die Werkzeuge der Kopfzeile auf, jedes trägt seine eigene Kennung',
     DeveloperMode: 'Anzeige selbst, wird nie gemessen',
 };
 

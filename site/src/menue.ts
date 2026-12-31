@@ -33,9 +33,9 @@ export const MENUE: MenueGruppe[] = [
         text: 'Was in jedem Modul gleich ist: Kopf, Fuss, Einstellungen und Einstieg.',
         kurz: 'Rahmen',
         unter: [
-            { titel: 'Kopf und Fuss', seiten: ['app-header', 'app-footer', 'module-switcher', 'neue-version'] },
+            { titel: 'Kopf und Fuss', seiten: ['app-header', 'kopfzeilen-werkzeuge', 'app-footer', 'module-switcher', 'neue-version'] },
             { titel: 'Einstellungen', seiten: ['farbschema', 'ansicht', 'erscheinungsbild', 'stil', 'sprache'] },
-            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung', 'zweiter-faktor'] },
+            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung', 'zweiter-faktor', 'erneute-bestaetigung'] },
         ],
     },
     {
@@ -44,7 +44,7 @@ export const MENUE: MenueGruppe[] = [
         symbol: Compass,
         text: 'Wie man sich in einem Modul bewegt und wie eine Seite aufgebaut ist.',
         kurz: 'Navigation',
-        seiten: ['menue', 'sitemap', 'seitenpanel', 'reiter', 'datensatz-reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht', 'abarbeiten', 'alphabet-leiste'],
+        seiten: ['menue', 'sitemap', 'seitenpanel', 'reiter', 'datensatz-reiter', 'seitenweise', 'schrittanzeige', 'umschalter', 'kontextmenue', 'geteilte-ansicht', 'abarbeiten', 'eintrag-wechseln', 'alphabet-leiste', 'links-ohne-neuladen', 'zurueck-rueckfrage'],
     },
     {
         id: 'eingabe',
@@ -82,7 +82,7 @@ export const MENUE: MenueGruppe[] = [
             { titel: 'Personen & Rechte', seiten: ['rechteuebersicht', 'rollenvergabe', 'zugehoerigkeiten', 'einladungen', 'listenvergleich', 'rollenzuordnung', 'antraege', 'ueberpruefung'] },
             { titel: 'Planner', seiten: ['kalender', 'termine', 'zeitstrahl', 'stundenplan'] },
             { titel: 'KI', seiten: ['ki-unterhaltung', 'ki-nachvollziehbarkeit', 'ki-datenschutz'] },
-            { titel: 'Verwaltung', seiten: ['recht', 'pruefergebnis', 'freigabeweg', 'aufgabeneingang', 'soll-ist', 'funktionendiagramm'] },
+            { titel: 'Verwaltung', seiten: ['recht', 'pruefergebnis', 'freigabeweg', 'aufgabeneingang', 'soll-ist', 'funktionendiagramm', 'zugriff-je-seite', 'umgebungsvariablen', 'datenbankschema'] },
             { titel: 'Ablage', seiten: ['ablage', 'abgleich'] },
             { titel: 'Core', seiten: ['core-mail', 'core-anmeldung', 'core-konten', 'core-rechte', 'core-einstellungen', 'core-system', 'core-protokoll'] },
         ],

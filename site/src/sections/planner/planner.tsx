@@ -26,6 +26,15 @@ function useMeldung() {
     return [anzeige, setText] as const;
 }
 
+const KURZ: CalendarEvent[] = [0, 15, 30, 45].map((m, i) => ({ id: `kurz-${i}`, title: `Gespräch ${i + 1}`, date: HEUTE, start: `10:${String(m).padStart(2, '0')}`, end: m === 45 ? '11:00' : `10:${m + 15}`, color: 'violet' }));
+
+/** Wünsche aus dem Planner (#483): nur ansehen, kurze Termine, alle Termine im Monat */
+function NurAnsehen() {
+    const [view, setView] = useState<CalendarViewMode>('woche');
+    const [datum, setDatum] = useState(HEUTE);
+    return <CalendarView view={view} onViewChange={setView} date={datum} onDateChange={setDatum} events={[...TERMINE, ...KURZ]} marks={MARKEN} today={HEUTE} nowTime={JETZT} views={['woche', 'monat']} monthEvents="all" hourHeight={80} weekend="auto" />;
+}
+
 export function KalenderSeite() {
     const [view, setView] = useState<CalendarViewMode>('monat');
     const [datum, setDatum] = useState(HEUTE);
@@ -57,6 +66,9 @@ export function KalenderSeite() {
                     </Example>
                     <PlanenBeispiel />
                     <KategorienBeispiel />
+                    <Example label="Nur ansehen: Woche und Monat, alle Termine, Wochenende bei Bedarf">
+                        <NurAnsehen />
+                    </Example>
                     <div className="grid gap-4 lg:grid-cols-[auto_1fr]">
                         <Example label="Mini-Kalender">
                             <MiniCalendar value={mini} onChange={setMini} eventDays={tageMitTermin} marks={MARKEN} today={HEUTE} />
@@ -77,6 +89,8 @@ import { CalendarView, MiniCalendar, Agenda } from '@eduksx/ui';
 <CalendarView … categories={kategorien} busy={belegt} onSlotSelect={(s) => formular(s)} onEventSelect={(o) => formular(o.event)}
   onEventMove={verschieben} onExternalDrop={setzen} />
 <li {...calendarDragProps({ id, title, minutes: 45 })}>…</li>   // @eduksx/ui/experimental
+// nur ansehen: ohne onEventSelect sind Termine Text; Kopf, Ansichten und Höhe wählbar
+<CalendarView … views={['woche', 'monat']} monthEvents="all" hourHeight={80} weekend="auto" header={false} />
 <MiniCalendar value={tag} onChange={setTag} eventDays={tageMitTermin} marks={ferienUndFeiertage} />
 <Agenda events={termine} from={tag} days={14} marks={ferienUndFeiertage} />
 `}
@@ -87,6 +101,8 @@ import { CalendarView, MiniCalendar, Agenda } from '@eduksx/ui';
                 'Woche und Tag: Termine nach Zeit, Überschneidungen nebeneinander, Jetzt-Linie rot',
                 'Woche planen: Klick in eine freie Stelle nennt die Zeit, Ziehen zeigt sie gestrichelt, «+» und Termin öffnen dasselbe Formular',
                 'Monat: mehrtägige Termine als Balken, Fortsetzung mit Pfeil, Kategorien mit Symbol in der Legende',
+                'Nur ansehen: nur Woche und Monat zur Wahl, Termine sind keine Knöpfe, der Monat zeigt am 16.03. alle Termine ohne «+ weitere»',
+                'Nur ansehen, Woche: Termine von 15 Minuten sind lesbar und überdecken sich nicht, das Wochenende erscheint nur mit Terminen',
                 'Auf dem Handy zeigt «Woche» eine Liste nach Tagen',
             ]}
         />

@@ -422,6 +422,66 @@
           "#0d1119"
         ]
       }
+    },
+    "glas": {
+        "name": "Glas",
+        "description": "durchscheinend, mit Verlauf",
+        "radius": {"sm": "0.5rem", "md": "0.625rem", "lg": "1rem", "xl": "1.25rem", "button": "0.75rem"},
+        "shadow": {
+            "card": {
+                "light": [
+                    {"color": "#3b4a8014", "offsetX": "0", "offsetY": "1px", "blur": "2px", "spread": "0"},
+                    {"color": "#3b4a8024", "offsetX": "0", "offsetY": "8px", "blur": "28px", "spread": "-8px"},
+                    {"color": "#ffffffcc", "offsetX": "0", "offsetY": "1px", "blur": "0", "spread": "0", "inset": true}
+                ],
+                "dark": [
+                    {"color": "#00000066", "offsetX": "0", "offsetY": "1px", "blur": "2px", "spread": "0"},
+                    {"color": "#00000080", "offsetX": "0", "offsetY": "8px", "blur": "28px", "spread": "-8px"},
+                    {"color": "#ffffff1f", "offsetX": "0", "offsetY": "1px", "blur": "0", "spread": "0", "inset": true}
+                ]
+            },
+            "flat": {
+                "light": [
+                    {"color": "#3b4a8014", "offsetX": "0", "offsetY": "1px", "blur": "2px", "spread": "0"},
+                    {"color": "#3b4a8024", "offsetX": "0", "offsetY": "8px", "blur": "28px", "spread": "-8px"},
+                    {"color": "#ffffffcc", "offsetX": "0", "offsetY": "1px", "blur": "0", "spread": "0", "inset": true}
+                ],
+                "dark": [
+                    {"color": "#00000066", "offsetX": "0", "offsetY": "1px", "blur": "2px", "spread": "0"},
+                    {"color": "#00000080", "offsetX": "0", "offsetY": "8px", "blur": "28px", "spread": "-8px"},
+                    {"color": "#ffffff1f", "offsetX": "0", "offsetY": "1px", "blur": "0", "spread": "0", "inset": true}
+                ]
+            },
+            "md": {
+                "light": [
+                    {"color": "#2a1a660f", "offsetX": "0", "offsetY": "2px", "blur": "4px", "spread": "-1px"},
+                    {"color": "#2a1a6624", "offsetX": "0", "offsetY": "12px", "blur": "28px", "spread": "-8px"}
+                ],
+                "dark": [
+                    {"color": "#00000066", "offsetX": "0", "offsetY": "2px", "blur": "4px", "spread": "-1px"},
+                    {"color": "#00000099", "offsetX": "0", "offsetY": "12px", "blur": "28px", "spread": "-8px"}
+                ]
+            },
+            "lg": {
+                "light": [
+                    {"color": "#2a1a6614", "offsetX": "0", "offsetY": "4px", "blur": "8px", "spread": "-2px"},
+                    {"color": "#2a1a6633", "offsetX": "0", "offsetY": "24px", "blur": "48px", "spread": "-12px"}
+                ],
+                "dark": [
+                    {"color": "#00000080", "offsetX": "0", "offsetY": "4px", "blur": "8px", "spread": "-2px"},
+                    {"color": "#000000b3", "offsetX": "0", "offsetY": "24px", "blur": "48px", "spread": "-12px"}
+                ]
+            }
+        },
+        "page": {
+            "light": ["#ebf8ff", "#faf5ff", "#fff6f0"],
+            "dark": ["#0f1c33", "#1d1838", "#2b1a30"]
+        },
+        "hero": {
+            "light": ["#e4f2ff", "#f4eeff", "#fff0ea"],
+            "dark": ["#102038", "#201a3e", "#301c34"]
+        },
+        "glass": true
     }
   }
 }

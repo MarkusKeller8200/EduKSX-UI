@@ -53,7 +53,7 @@ export const APPEARANCE_THEMES: ThemeOption[] = [
 ];
 
 export type StilOption = { key: Stil; name: string; description: string };
-/** Mitgelieferte Stile (DS20): Klassisch, Campus, Bühne, Clay. */
+/** Mitgelieferte Stile (DS20): Klassisch, Campus, Bühne, Clay, Glas. */
 export const APPEARANCE_STYLES: StilOption[] = STYLES.map((s) => ({ key: s.key, name: s.name, description: s.description }));
 
 export const MODULE_SYMBOLS_LABELS: Record<ModuleSymbols | ModuleSymbolSet, { name: string; description: string }> = texts({
@@ -392,8 +392,16 @@ export function AppearanceDialog({ open, onOpenChange, value, onChange, onReset,
     );
 }
 
+/** Vorgaben des Moduls bzw. der Schule für den Knopf, auch für die Ausrichtung der Seite (#466). */
+export type AppearanceDefaults = Appearance & {
+    /** Ausrichtung ohne eigene Wahl; ohne Angabe «Automatisch» */
+    align?: ViewAlign;
+    /** Ausrichtung ohne eigene Wahl in der Kopfzeile zeigen; ohne Angabe nein */
+    alignInHeader?: boolean;
+};
+
 export type AppearanceButtonProps = {
-    defaults?: Appearance;
+    defaults?: AppearanceDefaults;
     themes?: ThemeOption[];
     /** Freigegebene Stile (#287), z. B. nur Klassisch und Campus */
     styles?: StilOption[];
@@ -407,8 +415,8 @@ export function AppearanceButton({ defaults = APPEARANCE_DEFAULTS, themes = APPE
     useUiLanguage();
     const [open, setOpen] = useState(false);
     const [value, set, reset] = useAppearance(defaults, themes, styles);
-    const [align, setAlign] = useViewAlign();
-    const [alignInHeader, setAlignInHeader] = useViewAlignInHeader();
+    const [align, setAlign] = useViewAlign(undefined, defaults.align);
+    const [alignInHeader, setAlignInHeader] = useViewAlignInHeader(undefined, defaults.alignInHeader);
     // gemeinsamer Befehl «Erscheinungsbild …» aus der Suche (DS23)
     useEffect(() => {
         const show = () => setOpen(true);

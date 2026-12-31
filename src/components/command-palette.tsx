@@ -63,7 +63,8 @@ function isTyping(target: EventTarget | null): boolean {
 export function useCommandPaletteShortcut(open: () => void) {
     useEffect(() => {
         const onKey = (e: globalThis.KeyboardEvent) => {
-            if ((e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTyping(e.target))) {
+            // Beim Einfüllen durch den Passwortmanager schickt Chromium ein `keydown` ohne `key` (#464)
+            if ((e.key?.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTyping(e.target))) {
                 e.preventDefault();
                 open();
             }

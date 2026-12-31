@@ -87,7 +87,8 @@ import { AppearanceButton, colorSchemeInitScript } from '@eduksx/ui';
 <AppHeader product="Glossary" modules={modules}>
     <ColorSchemeToggle … /> <ContrastToggle … /> <ViewWidthToggle … />
     <AppearanceButton
-        defaults={{ theme: 'eduksx', density: 'normal', reduceMotion: false, reduceTransparency: false }}
+        defaults={{ theme: 'eduksx', density: 'normal', reduceMotion: false, reduceTransparency: false, stil: 'klassisch', moduleSymbols: 'stil',
+            align: 'center', alignInHeader: true }}      // Ausrichtung ohne eigene Wahl (#466)
         themes={freigegebeneThemes}       // DS11: vom Admin der Organisation freigegeben
     />
 </AppHeader>
@@ -102,6 +103,7 @@ import { AppearanceButton, colorSchemeInitScript } from '@eduksx/ui';
                 '«Animationen reduzieren»: keine Übergänge mehr (z. B. Hover, Dialog)',
                 '«Transparenz deaktivieren»: Hintergrund hinter dem Dialog deckend',
                 '«Auf Vorgabe zurücksetzen» stellt alles zurück; Neu laden behält die Wahl ohne Aufblitzen',
+                'Schreibt die Schule «Animationen reduzieren» oder «Transparenz deaktivieren» vor, hebt die eigene Wahl das auch nach dem Neuladen auf',
                 'Mit Tab und Pfeiltasten bedienbar, Optionen als Optionsfelder angesagt',
             ]}
         />
