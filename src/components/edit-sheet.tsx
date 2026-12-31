@@ -1,15 +1,16 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useId, type FormEvent, type ReactNode } from 'react';
 import { Button } from './button';
 import { ButtonRow } from './button-row';
-import { AlertDialog } from './dialog';
-import { SaveButton, useUnsavedChanges } from './form-page';
+import { SaveButton } from './form-page';
 import { Sheet, type SheetProps } from './sheet';
+import { useEditGuard } from '../lib/edit-guard';
 import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
- * Baustein «Bearbeiten im Seitenpanel» (KONZEPT-BAUSTEINE 2.18a, #441): Formular im `Sheet` mit «Abbrechen» und «Speichern»
- * im Fuss. Solange etwas geändert ist, fragt jeder Weg hinaus (Esc, Klick daneben, «Schliessen», «Abbrechen») nach. Während
- * gespeichert wird, bleibt das Panel offen.
+ * Baustein «Eingabefenster» (KONZEPT-BAUSTEINE 2.18a, #441, #468): Formular im `Sheet` mit «Abbrechen» und «Speichern»
+ * im Fuss. Auf grossen Bildschirmen öffnet es beim auslösenden Knopf oder in der Mitte, sonst am rechten Rand. Solange etwas
+ * geändert ist, fragt jeder Weg hinaus (Esc, Klick daneben, «Schliessen», «Abbrechen») nach. Während gespeichert wird,
+ * bleibt das Fenster offen.
  */
 
 export type EditSheetProps = Pick<SheetProps, 'title' | 'description' | 'size' | 'className' | 'open' | 'onOpenChange'> & {
@@ -26,27 +27,31 @@ export type EditSheetProps = Pick<SheetProps, 'title' | 'description' | 'size' |
     cancelLabel?: string;
 };
 
+/** Fuss mit Grund, «Abbrechen» und «Speichern»; auch in `SplitEditView`. */
+export function EditFooter({ formId, dirty, saving, saveLabel, cancelLabel, onCancel }: { formId: string; dirty: boolean; saving: boolean; saveLabel: string; cancelLabel: string; onCancel: () => void }) {
+    const grundId = useId();
+    return (
+        <div data-edx="seitenpanel" data-slot="edit-footer" className="grid w-full gap-2">
+            <p id={grundId} role="status" className="text-sm text-muted-foreground empty:hidden sm:text-right">
+                {!dirty && !saving && tr('Keine Änderungen zum Speichern')}
+            </p>
+            <ButtonRow className="sm:justify-self-end">
+                <Button variant="outline" disabled={saving} onClick={onCancel}>
+                    {cancelLabel}
+                </Button>
+                <SaveButton form={formId} dirty={dirty} saving={saving} reasonId={grundId}>
+                    {saveLabel}
+                </SaveButton>
+            </ButtonRow>
+        </div>
+    );
+}
+
 export function EditSheet({ open, onOpenChange, title, description, size, className, children, dirty, saving = false, onSave, onDiscard, saveLabel = tr('Speichern'), cancelLabel = tr('Abbrechen') }: EditSheetProps) {
     useUiLanguage();
     const formId = useId();
-    const grundId = useId();
-    const [frage, setFrage] = useState(false);
-    useUnsavedChanges(open && dirty);
-    useEffect(() => {
-        if (!open) setFrage(false);
-    }, [open]);
-    // Zuerst die Rückfrage schliessen, dann das Panel: Solange sie offen ist, kann der auslösende Knopf keinen Fokus erhalten
-    const verwerfen = useRef(false);
-    useEffect(() => {
-        if (frage || !verwerfen.current) return;
-        verwerfen.current = false;
-        onOpenChange(false);
-    }, [frage, onOpenChange]);
-    const hinaus = () => {
-        if (saving) return;
-        if (dirty) setFrage(true);
-        else onOpenChange(false);
-    };
+    const { leave, question } = useEditGuard({ open, dirty, saving, onDiscard });
+    const hinaus = () => leave(() => onOpenChange(false));
     const senden = (e: FormEvent) => {
         e.preventDefault();
         if (dirty && !saving) onSave();
@@ -59,39 +64,15 @@ export function EditSheet({ open, onOpenChange, title, description, size, classN
                 title={title}
                 description={description}
                 size={size}
+                placement="auto"
                 className={className}
-                footer={
-                    <div className="grid w-full gap-2">
-                        <p id={grundId} role="status" className="text-sm text-muted-foreground empty:hidden sm:text-right">
-                            {!dirty && !saving && tr('Keine Änderungen zum Speichern')}
-                        </p>
-                        <ButtonRow className="sm:justify-self-end">
-                            <Button variant="outline" disabled={saving} onClick={hinaus}>
-                                {cancelLabel}
-                            </Button>
-                            <SaveButton form={formId} dirty={dirty} saving={saving} reasonId={grundId}>
-                                {saveLabel}
-                            </SaveButton>
-                        </ButtonRow>
-                    </div>
-                }
+                footer={<EditFooter formId={formId} dirty={dirty} saving={saving} saveLabel={saveLabel} cancelLabel={cancelLabel} onCancel={hinaus} />}
             >
                 <form id={formId} data-edx="seitenpanel" data-slot="edit-sheet-form" noValidate onSubmit={senden} className="grid gap-4">
                     {children}
                 </form>
             </Sheet>
-            <AlertDialog
-                open={open && frage}
-                onOpenChange={setFrage}
-                title={tr('Änderungen verwerfen?')}
-                description={tr('Die Änderungen sind noch nicht gespeichert.')}
-                confirmLabel={tr('Verwerfen')}
-                cancelLabel={tr('Weiter bearbeiten')}
-                onConfirm={() => {
-                    verwerfen.current = true;
-                    onDiscard?.();
-                }}
-            />
+            {question}
         </>
     );
 }

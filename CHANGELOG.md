@@ -9,6 +9,17 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Liste mit einfahrender Eingabe (#469):** `SplitEditView`: Die Eingabe fährt neben der Liste herein, die Breite bleibt im Browser
+  gespeichert, der nächste Eintrag fragt bei ungespeicherten Änderungen nach. `EDX-UI:geteilte-ansicht`
+- **Ort des Seitenpanels (#468):** `Sheet` kennt `placement="auto"` für eigene Formulare. `EDX-UI:seitenpanel`
+
+### Geändert
+
+- **Eingabefenster auf grossen Bildschirmen (#468):** `EditSheet` öffnet ab 1280 Pixel beim auslösenden Knopf oder in der Mitte statt am
+  rechten Rand, «Speichern» steht direkt unter den Feldern. Ohne Anpassung im Modul. `EDX-UI:seitenpanel`
+
 ## [0.18.0] – 2026-12-27
 
 **In Kürze:** Im Wochenkalender lassen sich Termine jetzt planen und ziehen, im Monat laufen lange Termine als Balken. Beim

@@ -261,6 +261,7 @@ export const en: UiCatalog = {
         'Bitte {0} Angaben korrigieren': 'Please correct {0} entries',
         'Braucht jede Person ihre Zugehörigkeit und ihre Rollen noch? Was nicht bestätigt ist, wird nach der Frist gesperrt.': 'Does each person still need their membership and roles? Anything not confirmed is blocked after the deadline.',
         'Breit': 'Wide',
+        'Breite der Liste': 'List width',
         'Breite der Seitenleiste': 'Sidebar width',
         'Breite der Spalte {0}': 'Width of column {0}',
         'Breiten zurücksetzen': 'Reset widths',

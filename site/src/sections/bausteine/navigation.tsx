@@ -19,14 +19,16 @@ import {
     type SidebarOverlay,
 } from '../../../../src/components/side-nav';
 import { EditSheet } from '../../../../src/components/edit-sheet';
-import { Field, Input } from '../../../../src/components/field';
+import { Field, Input, Textarea } from '../../../../src/components/field';
 import { Pagination } from '../../../../src/components/pagination';
 import { Sheet, type SheetSide } from '../../../../src/components/sheet';
+import { SplitEditView } from '../../../../src/components/split-edit-view';
 import { SplitView } from '../../../../src/components/split-view';
 import { Stepper } from '../../../../src/components/stepper';
 import { CheckSymbol, InfoSymbol, LayoutGridSymbol, MenuSymbol } from '../../../../src/components/symbols';
 import { Tabs, type TabItem } from '../../../../src/components/tabs';
 import { Collapsible, Toggle, ToggleGroup } from '../../../../src/components/toggle';
+import { TextButton } from '../../../../src/components/text-button';
 import { AuswahlKnoepfeBeispiel, HilfeBeispiel } from './registry-runde-2';
 import { useTabParam } from '../../../../src/lib/tab-param';
 import { Example } from '../../ui';
@@ -404,7 +406,6 @@ function BearbeitenBeispiel() {
                 open={offen}
                 onOpenChange={setOffen}
                 title="Klasse bearbeiten"
-                description="Die Seite dahinter bleibt im Blick."
                 dirty={name !== gespeichert}
                 saving={speichert}
                 onDiscard={() => setName(gespeichert)}
@@ -420,6 +421,42 @@ function BearbeitenBeispiel() {
                 <Field label="Name der Klasse">
                     <Input value={name} onChange={(e) => setName(e.target.value)} />
                 </Field>
+            </EditSheet>
+        </Example>
+    );
+}
+
+type Ort = 'links' | 'rechts' | 'gross';
+
+/** Ort des Eingabefensters auf grossen Bildschirmen (#468): beim Klick, bei wenig Platz oben, rechtsbündig oder in der Mitte. */
+function OrtBeispiel() {
+    const [offen, setOffen] = useState(false);
+    const [ort, setOrt] = useState<Ort>('links');
+    const [frist, setFrist] = useState('');
+    const oeffnen = (o: Ort) => {
+        setOrt(o);
+        setFrist('');
+        setOffen(true);
+    };
+    const gross = ort === 'gross';
+    return (
+        <Example label="Eingabefenster beim Klick oder in der Mitte" className="grid gap-3">
+            <p className="text-sm text-muted-foreground">Ab 1280 Pixel Fensterbreite. Scrolle einen Link an den unteren Rand, dann öffnet das Fenster oberhalb.</p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <TextButton onClick={() => oeffnen('links')}>Frist ändern</TextButton>
+                <TextButton onClick={() => oeffnen('gross')}>Lehrperson zuweisen (gross)</TextButton>
+                <TextButton onClick={() => oeffnen('rechts')}>Frist am rechten Rand</TextButton>
+            </div>
+            <EditSheet open={offen} onOpenChange={setOffen} size={gross ? 'lg' : 'md'} title={gross ? 'Lehrperson zuweisen' : 'Frist ändern'} description="Klassenliste der Gemeinde Musterwil" dirty={frist !== ''} onSave={() => setOffen(false)}>
+                <Field label={gross ? 'Name' : 'Neue Frist'}>
+                    <Input value={frist} onChange={(e) => setFrist(e.target.value)} />
+                </Field>
+                {gross &&
+                    ['E-Mail', 'Telefon', 'Notiz'].map((f) => (
+                        <Field key={f} label={f}>
+                            {f === 'Notiz' ? <Textarea rows={4} /> : <Input />}
+                        </Field>
+                    ))}
             </EditSheet>
         </Example>
     );
@@ -474,6 +511,7 @@ export function SeitenpanelSeite() {
                         </Sheet>
                     </Example>
                     <BearbeitenBeispiel />
+                    <OrtBeispiel />
                     <HilfeBeispiel />
                 </div>
             }
@@ -482,7 +520,8 @@ import { Sheet } from '@eduksx/ui';
 
 <Sheet open={offen} onOpenChange={setOffen} side="right" title="Begriff" footer={<Button>Speichern</Button>}>…</Sheet>
 
-// Bearbeiten: Fuss, Eingabetaste und Rückfrage «Änderungen verwerfen?» sind dabei
+// Bearbeiten: Fuss, Eingabetaste und Rückfrage «Änderungen verwerfen?» sind dabei. Ab 1280 Pixel öffnet das Fenster beim
+// auslösenden Knopf (size sm, md) oder in der Mitte (lg). Eigene Formulare im Sheet: placement="auto"
 import { EditSheet } from '@eduksx/ui/experimental';
 <EditSheet open={offen} onOpenChange={setOffen} title="Klasse bearbeiten" dirty={dirty} saving={speichert} onSave={speichern} onDiscard={zuruecksetzen}>…</EditSheet>
 
@@ -490,7 +529,7 @@ import { EditSheet } from '@eduksx/ui/experimental';
 import { HelpSheet } from '@eduksx/ui/experimental';
 <HelpSheet label="Beurteilungskriterien anzeigen" title="Beurteilungskriterien" href="/anleitung">…</HelpSheet>
 `}
-            pruefen={['Esc, Klick daneben und «Schliessen» schliessen; Fokus zurück an den Knopf', 'Fokus bleibt im Panel, Seite dahinter gesperrt', 'Rechts Details/Bearbeiten, links Menü (Handy), unten Aktionen (Handy)']}
+            pruefen={['Esc, Klick daneben und «Schliessen» schliessen; Fokus zurück an den Knopf', 'Fokus bleibt im Panel, Seite dahinter gesperrt', 'Rechts Details, links Menü (Handy), unten Aktionen (Handy)', 'Eingabefenster ab 1280 Pixel: beim Klick unterhalb, ohne Platz oberhalb oder rechtsbündig, sonst in der Mitte; schmaler am rechten Rand']}
         />
     );
 }
@@ -694,50 +733,113 @@ import { ContextMenu, MoreMenu } from '@eduksx/ui';
     );
 }
 
+const GESPRAECHE = Array.from({ length: 24 }, (_, i) => ({ id: `g${i + 1}`, name: `Gespräch ${i + 1}`, klasse: i % 2 ? 'Klasse 6b' : 'Klasse 6a' }));
+
+/** Liste mit einfahrender Eingabe (#469) */
+function EinfahrendeEingabeBeispiel() {
+    const [raeume, setRaeume] = useState<Record<string, string>>({});
+    const [id, setId] = useState<string | null>(null);
+    const [raum, setRaum] = useState('');
+    const oeffnen = (n: string) => {
+        setId(n);
+        setRaum(raeume[n] ?? '');
+    };
+    const g = GESPRAECHE.find((x) => x.id === id);
+    return (
+        <Example label="Liste mit einfahrender Eingabe">
+            <SplitEditView
+                height="30rem"
+                open={g !== undefined}
+                onOpenChange={(o) => !o && setId(null)}
+                entryKey={id ?? undefined}
+                title={g ? `${g.name} planen` : ''}
+                description={g?.klasse}
+                dirty={g !== undefined && raum !== (raeume[g.id] ?? '')}
+                onDiscard={() => setRaum(id ? (raeume[id] ?? '') : '')}
+                onSave={() => {
+                    if (!id) return;
+                    setRaeume({ ...raeume, [id]: raum });
+                    setId(null);
+                }}
+                list={(leave) => (
+                    <ul aria-label="Gespräche" className="grid gap-1 p-1">
+                        {GESPRAECHE.map((x) => (
+                            <li key={x.id}>
+                                <button
+                                    type="button"
+                                    aria-current={x.id === id ? 'true' : undefined}
+                                    onClick={() => x.id !== id && leave(() => oeffnen(x.id))}
+                                    className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-[current=true]:bg-accent aria-[current=true]:font-semibold"
+                                >
+                                    <span>{x.name}</span>
+                                    <span className="text-muted-foreground">{raeume[x.id] ? `Raum ${raeume[x.id]}` : x.klasse}</span>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            >
+                <Field label="Raum">
+                    <Input value={raum} onChange={(e) => setRaum(e.target.value)} />
+                </Field>
+            </SplitEditView>
+        </Example>
+    );
+}
+
 export function GeteilteAnsichtSeite() {
     const eintraege = ['Lernziel', 'Kompetenz', 'Lernfeld', 'Leistungsziel', 'Modul'];
     const [gewaehlt, setGewaehlt] = useState(eintraege[0]);
     return (
         <BausteinSeite
             beispiele={
-                <Example label="Geteilte Ansicht" className="p-0">
-                    <SplitView
-                        label="Breite der Liste"
-                        defaultSize={35}
-                        min={20}
-                        max={70}
-                        height="18rem"
-                        start={
-                            <ul className="p-2">
-                                {eintraege.map((e) => (
-                                    <li key={e}>
-                                        <button
-                                            type="button"
-                                            aria-current={e === gewaehlt ? 'true' : undefined}
-                                            onClick={() => setGewaehlt(e)}
-                                            className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-[current=true]:bg-accent aria-[current=true]:font-semibold"
-                                        >
-                                            {e}
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
-                        }
-                        end={
-                            <div className="space-y-2 p-4">
-                                <h3 className="typo-h3">{gewaehlt}</h3>
-                                <p className="text-sm text-muted-foreground">Details zum gewählten Eintrag. Beispieltext ohne echte Daten.</p>
-                            </div>
-                        }
-                    />
-                </Example>
+                <div className="space-y-4">
+                    <Example label="Geteilte Ansicht" className="p-0">
+                        <SplitView
+                            label="Breite der Liste"
+                            defaultSize={35}
+                            min={20}
+                            max={70}
+                            height="18rem"
+                            start={
+                                <ul className="p-2">
+                                    {eintraege.map((e) => (
+                                        <li key={e}>
+                                            <button
+                                                type="button"
+                                                aria-current={e === gewaehlt ? 'true' : undefined}
+                                                onClick={() => setGewaehlt(e)}
+                                                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-[current=true]:bg-accent aria-[current=true]:font-semibold"
+                                            >
+                                                {e}
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            }
+                            end={
+                                <div className="space-y-2 p-4">
+                                    <h3 className="typo-h3">{gewaehlt}</h3>
+                                    <p className="text-sm text-muted-foreground">Details zum gewählten Eintrag. Beispieltext ohne echte Daten.</p>
+                                </div>
+                            }
+                        />
+                    </Example>
+                    <EinfahrendeEingabeBeispiel />
+                </div>
             }
             code={`
 import { SplitView } from '@eduksx/ui';
 
 <SplitView label="Breite der Liste" defaultSize={35} min={20} max={70} start={<Liste />} end={<Details />} />
+
+// Liste ohne Auswahl ganz breit, die Eingabe fährt von rechts herein. Felder gesteuert halten: Wird der Platz knapp,
+// wechselt die Eingabe ins Seitenpanel.
+import { SplitEditView } from '@eduksx/ui/experimental';
+<SplitEditView open={eintrag !== null} onOpenChange={schliessen} entryKey={eintrag?.id} title="Gespräch planen" dirty={dirty} saving={speichert} onSave={speichern} onDiscard={zuruecksetzen}
+  list={(leave) => <Liste onSelect={(e) => leave(() => setEintrag(e))} />}>…</SplitEditView>
 `}
-            pruefen={['Ziehen mit Maus und Touch', 'Pfeiltasten (Shift: grosse Schritte), Pos1/Ende an die Grenzen, Doppelklick/Enter zurück', 'Grenzen für kleinste und grösste Breite', 'Handy: Bereiche untereinander, ohne Trennlinie']}
+            pruefen={['Ziehen mit Maus und Touch', 'Pfeiltasten (Shift: grosse Schritte), Pos1/Ende an die Grenzen, Doppelklick/Enter zurück', 'Grenzen für kleinste und grösste Breite', 'Handy: Bereiche untereinander, ohne Trennlinie', 'Einfahrende Eingabe: Breite bleibt nach dem Neuladen, nächster Eintrag fragt bei Änderungen nach, unter 1000 Pixel Platz als Seitenpanel (Ansicht «Breit» wählen)']}
         />
     );
 }

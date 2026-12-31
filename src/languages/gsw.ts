@@ -261,6 +261,7 @@ export const gsw: UiCatalog = {
         'Bitte {0} Angaben korrigieren': 'Bitte {0} Aagabe korrigiere',
         'Braucht jede Person ihre Zugehörigkeit und ihre Rollen noch? Was nicht bestätigt ist, wird nach der Frist gesperrt.': 'Bruucht jedi Person iri Zueghörigkeit und iri Rolle no? Was nöd bestätiget isch, wird nach de Frischt gsperrt.',
         'Breit': 'Breit',
+        'Breite der Liste': 'Breiti vo de Lischte',
         'Breite der Seitenleiste': 'Breiti vo de Siiteleischte',
         'Breite der Spalte {0}': 'Breiti vo de Spalte {0}',
         'Breiten zurücksetzen': 'Breitene zruggsetze',

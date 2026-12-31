@@ -5,6 +5,18 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 28.12.2026 – Eingabefenster und geteilte Ansicht (#468, #469)
+
+- Auftrag vom 28.12.2026 (Kachel «Umsetzen, UI führt»): Regel und Bausteine entstehen hier für alle Module. Status: Im Test.
+- #468: `EditSheet` öffnet ab 1280 px beim auslösenden Knopf oder in der Mitte, ohne Anpassung im Modul. Status: Im Test.
+- #469: neuer Baustein `SplitEditView`, experimentell. Status: Im Test.
+- PR #471. Referenzbilder der Seiten «Seitenpanel» und «Geteilte Ansicht» neu, je mit einem zusätzlichen Beispiel. Status: Im Test.
+- DS-Entscheid für KONZEPT-DESIGN: EduKSX-Architektur#488 (`triage`). Status: Offen.
+- Noch zu bestätigen, aus der Umsetzung gewählt: 1280 px und Ableitung aus der Grösse (#468), eine Breite für das ganze Modul und
+  1000 px Platz (#469). Status: Offen.
+- Registry ersetzt ihre eigene Lösung nach dem nächsten Release durch diese Bausteine, eigener Auftrag dort. Status: Offen.
+- Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox, Windows-Scrollbalken. Status: Offen.
+
 ## Nachtrag 28.12.2026 – Version 0.18.0 «Kalender, Bearbeiten und Stil Clay»
 
 - Auftrag vom 28.12.2026: alle 26 Issues im Test abgehakt und geschlossen, alle im Meilenstein 0.18.0 (vorher «Prüfung mit echten
