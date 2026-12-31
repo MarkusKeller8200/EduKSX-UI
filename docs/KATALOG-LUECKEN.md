@@ -49,7 +49,7 @@ Seitenmuster (#146–#149) · **0.9.0** = Planner und KI (#150–#156) · **0.10
 | 16 KI | Unterhaltung, Nachvollziehbarkeit, Datenschutz und Freigabe (0.9.0) | Modell-/Agentenauswahl, Tokenverbrauch, KI-Nutzungsübersicht, KI-Richtlinien | EduKSX-AI |
 | 17 Einstellungen | Farbschema, Ansicht, Kontrast, Fenster «Erscheinungsbild» mit Theme, Dichte, Bewegung, Transparenz (da, DS20–DS22); Einstellungen (0.8.0) | Sprache, Benachrichtigungen, Tastenkürzel-Übersicht | |
 | 18 Drag & Drop | Drag & Drop mit Liste, Tafel, Dateiablage, Spalten (0.7.0) | Zoom/Verschieben einer Fläche, Rückgängig/Wiederholen, Ebenen- und Objektpanel | |
-| 19 Administration & Integrationen | Test-UI Core: `MailConnections` (da, #129); Import/Export (0.8.0) | Systemzustand, Verbindungs-Assistent, Feldzuordnung (mit Import/Export prüfen), Log-Ansicht, Webhooks, Sicherung; gebaut 0.10.0: Seitenmuster Entwickler mit `ApiEndpoint` | EduKSX-Core, alle Module |
+| 19 Administration & Integrationen | Test-UI Core: `MailConnections` (da, #129), `SystemStatus` (da, #479); Import/Export (0.8.0) | Verbindungs-Assistent, Feldzuordnung (mit Import/Export prüfen), Log-Ansicht, Webhooks, Sicherung; gebaut 0.10.0: Seitenmuster Entwickler mit `ApiEndpoint` | EduKSX-Core, alle Module |
 | 20 Hilfe & Recht | Fusszeile mit allen Pflichtlinks nach MV8 (da, `AppFooter`) | gebaut 0.17.0: Fehlerseiten 403/404/419/500 `ErrorPage` (#395); Willkommen/Onboarding, Neuigkeiten-Dialog, Kontexthilfe, Info-Dialog | |
 
 ## Grundlagen und Seitenmuster aus dem Katalog

@@ -7,6 +7,7 @@ import { useLokal } from '../../lokal';
 import { Code, Example } from '../../ui';
 import { BausteinSeite } from '../bausteine/vorlage';
 import { createDemoMailClient } from './mail-demo';
+import { Verbindlichkeit } from './verbindlichkeit';
 
 type Quelle = 'beispiel' | 'core';
 const CORE_PFAD = '/core/admin/mail-connections';
@@ -42,6 +43,7 @@ export function CoreMailSeite() {
         <BausteinSeite
             beispiele={
                 <div className="space-y-4">
+                    <Verbindlichkeit art="freiwillig" />
                     <div className="grid max-w-2xl gap-3">
                         <Quellenwahl quelle={quelle} setQuelle={(q) => { setQuelle(q); setSchluessel((s) => s + 1); }} />
                         {quelle === 'core' && (

@@ -11,6 +11,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Systemzustand (#479):** `SystemStatus` zeigt Version, Umgebung und Prüfungen eines Moduls mit Zustand in Text und Farbe, dazu «Erneut
+  prüfen». Er zeigt nur die übergebenen Felder, Hinweise bei Warnung und Fehler ungeprüft als Text.
+  In Modulen erst einsetzen, wenn EduKSX-Core#603 umgesetzt ist. Experimenteller Einstieg. `EDX-UI:core-system`
+- **Test-UI für den Core (#484):** Zwei neue Seiten in der Gruppe «Core» zum Bedienen mit Beispieldaten: «Systemzustand» und «Rechte und
+  Rollen». Jede Core-Seite nennt, ob der Baustein für Module Pflicht ist. `EDX-UI:core-system`, `EDX-UI:core-rechte`
 - **Liste mit einfahrender Eingabe (#469):** `SplitEditView`: Die Eingabe fährt neben der Liste herein, die Breite bleibt im Browser
   gespeichert, der nächste Eintrag fragt bei ungespeicherten Änderungen nach. `EDX-UI:geteilte-ansicht`
 - **Ort des Seitenpanels (#468):** `Sheet` kennt `placement="auto"` für eigene Formulare. `EDX-UI:seitenpanel`

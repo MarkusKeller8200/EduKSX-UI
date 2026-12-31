@@ -1586,6 +1586,19 @@ Status: Erledigt.
 - **Eingaben wandern nicht mit:** `WorklistItem` baut den Inhalt je Eintrag neu auf und setzt den Fokus auf den Titel, auch beim ersten Eintrag. Was das Modul ausserhalb hält,
   setzt es selbst zurück.
 
+### 2.91 Systemzustand (#479) – `SystemStatus`, `systemStatusOf`
+
+Kennung `EDX-UI:core-system`. Seite S1 aus EduKSX-Architektur KONZEPT-ADMINSEITEN, Daten aus EduKSX-Core (#603). Experimenteller Einstieg. Status: Im Test.
+
+- **Inhalt:** Version des Moduls und des Core, Umgebung (PHP nur, wenn der Server sie liefert), die Prüfungen je Bereich und auf Wunsch der Hinweis auf eine neue Version. Zuoberst
+  steht der schlechteste Zustand. Zustand immer mit Text und Symbol; ein unbekannter Zustand gilt als Warnung.
+- **Nur lesen:** Einzige Aktion ist «Erneut prüfen». Der Baustein fragt nichts selbst ab.
+- **Keine Werte der Umgebung (ADS8):** Der Hinweis einer bestandenen Prüfung erscheint nicht. Den Hinweis bei Warnung und Fehler zeigt der Baustein
+  ungeprüft als reinen Text; der Server liefert dort nur feste Texte.
+- **Pflicht für das Modul:** nur die Felder von `SystemStatusData` an den Browser geben, im Core `SystemOverview::page()` (kommt mit 0.16.0), nie `toArray()`. Die
+  Seite hat ein eigenes Recht, `administration.access` genügt nicht (ADS1).
+- **Einsatz in Modulen erst,** wenn EduKSX-Core die Daten ohne Werte der Umgebung liefert (EduKSX-Core#603). Status: Offen.
+
 ## 3. Technik und Tokens
 
 - **Keine neue Abhängigkeit:** Die Bausteine bauen auf HTML (`<dialog>`, `<select>`, `<input type="checkbox">`) und
@@ -1638,6 +1651,7 @@ Status: Erledigt.
 | #264 | Rollen im Modul vergeben (2.74), Ergänzung der Rechteübersicht (2.73) | Erledigt |
 | #386–#388 | UI-Review: Fehler, Campus und Kennzahl, Treffer vom Server und Feldzustände (2.30, 2.31, 2.38, 2.41, 2.57) | Erledigt |
 | #390 | Aktive Filter, Leiste für die Auswahl, Export-Menü (2.82–2.84) | Erledigt |
+| #479 | Systemzustand (2.91) | Im Test |
 | #391 | Datensatz-Reiter und geschützter Wert (2.85, 2.86) | Erledigt |
 | #392 | Zuordnen mit Plätzen, Sperren und Bestätigung (2.34) | Erledigt |
 | #393 | A–Z-Leiste (2.87) | Erledigt |

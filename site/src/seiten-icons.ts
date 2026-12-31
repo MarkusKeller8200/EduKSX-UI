@@ -1,4 +1,5 @@
 import {
+    Activity,
     ArrowDownAZ,
     ArrowLeftRight,
     BadgeCheck,
@@ -52,6 +53,7 @@ import {
     IdCard,
     Inbox,
     Info,
+    KeyRound,
     Layers2,
     LayoutDashboard,
     Languages,
@@ -241,6 +243,8 @@ export const SEITEN_ICONS: Record<string, LucideIcon> = {
     ablage: FolderOpen,
     abgleich: CloudDownload,
     'core-mail': Mail,
+    'core-system': Activity,
+    'core-rechte': KeyRound,
     'muster-liste': List,
     'muster-detail': FileSearch,
     'muster-liste-detail': PanelLeft,

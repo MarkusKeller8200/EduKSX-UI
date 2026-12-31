@@ -5,6 +5,16 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 31.12.2026 – Test-UI für den Core (#484, #479)
+
+- Auftrag vom 31.12.2026 (Kachel «Freigeben, mit zwei Seiten beginnen»): zuerst «Systemzustand» und «Rechte und Rollen». Status: Im Test.
+- Neuer Baustein `SystemStatus` (KONZEPT-BAUSTEINE §2.91), experimentell. Status: Im Test.
+- Datenschutzprüfung vor dem Bau: unbedenklich mit Auflagen für die Testseite. Auflagen für die Oberfläche sind umgesetzt. Status: Erledigt.
+- `SystemStatus` erst in Modulen einsetzen, wenn EduKSX-Core#603 die Daten ohne Werte der Umgebung liefert. Status: Offen.
+- Seiten Anmeldung, Konten, Einstellungen sowie Historie und Sicherheitsprotokoll (#484, Nr. 3 bis 6) nochmals vorlegen. Status: Offen.
+- Link von der Übersicht des Core auf diese Seiten (#484, Nr. 8), Arbeit in EduKSX-Core. Status: Offen.
+- Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox. Status: Offen.
+
 ## Nachtrag 28.12.2026 – Eingabefenster und geteilte Ansicht (#468, #469)
 
 - Auftrag vom 28.12.2026 (Kachel «Umsetzen, UI führt»): Regel und Bausteine entstehen hier für alle Module. Status: Im Test.
