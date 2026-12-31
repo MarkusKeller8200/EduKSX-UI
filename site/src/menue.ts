@@ -84,7 +84,7 @@ export const MENUE: MenueGruppe[] = [
             { titel: 'KI', seiten: ['ki-unterhaltung', 'ki-nachvollziehbarkeit', 'ki-datenschutz'] },
             { titel: 'Verwaltung', seiten: ['recht', 'pruefergebnis', 'freigabeweg', 'aufgabeneingang', 'soll-ist', 'funktionendiagramm'] },
             { titel: 'Ablage', seiten: ['ablage', 'abgleich'] },
-            { titel: 'Core', seiten: ['core-mail', 'core-system', 'core-rechte'] },
+            { titel: 'Core', seiten: ['core-mail', 'core-anmeldung', 'core-konten', 'core-rechte', 'core-einstellungen', 'core-system', 'core-protokoll'] },
         ],
     },
     {
