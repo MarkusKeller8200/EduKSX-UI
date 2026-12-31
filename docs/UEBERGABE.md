@@ -7,8 +7,8 @@ nachführen.
 
 ## Nachtrag 31.12.2026 – Test-UI für den Core (#484, #479)
 
-- Auftrag vom 31.12.2026 (Kachel «Freigeben, mit zwei Seiten beginnen»): zuerst «Systemzustand» und «Rechte und Rollen». Status: In Arbeit.
-- Neuer Baustein `SystemStatus` (KONZEPT-BAUSTEINE §2.91), experimentell. Status: In Arbeit.
+- Auftrag vom 31.12.2026 (Kachel «Freigeben, mit zwei Seiten beginnen»): zuerst «Systemzustand» und «Rechte und Rollen». Status: Im Test.
+- Neuer Baustein `SystemStatus` (KONZEPT-BAUSTEINE §2.91), experimentell. Status: Im Test.
 - Datenschutzprüfung vor dem Bau: unbedenklich mit Auflagen für die Testseite. Auflagen für die Oberfläche sind umgesetzt. Status: Erledigt.
 - `SystemStatus` erst in Modulen einsetzen, wenn EduKSX-Core#603 die Daten ohne Werte der Umgebung liefert. Status: Offen.
 - Seiten Anmeldung, Konten, Einstellungen sowie Historie und Sicherheitsprotokoll (#484, Nr. 3 bis 6) nochmals vorlegen. Status: Offen.

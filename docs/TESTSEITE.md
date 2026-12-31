@@ -69,8 +69,8 @@ EduKSX-Core `docs/TESTEN.md`). Erste Seite: «E-Mail-Versand» (`MailConnections
 | Seite | Inhalt | Status |
 | --- | --- | --- |
 | «E-Mail-Versand» (`core-mail`) | Beispieldaten oder Core-Testhost | Erledigt |
-| «Systemzustand» (`core-system`, #479) | nur Beispieldaten | In Arbeit |
-| «Rechte und Rollen» (`core-rechte`, #484) | nur Beispieldaten; Zuordnung, Matrix und Rechteübersicht am selben Stand | In Arbeit |
+| «Systemzustand» (`core-system`, #479) | nur Beispieldaten | Im Test |
+| «Rechte und Rollen» (`core-rechte`, #484) | nur Beispieldaten; Zuordnung, Matrix und Rechteübersicht am selben Stand | Im Test |
 | Anmeldung, Konten, Einstellungen, Historie und Sicherheitsprotokoll (#484) | erst nach Freigabe | Offen |
 
 Regeln für neue Core-Seiten: Der Stand bleibt nur im Arbeitsspeicher und ist nach dem Neuladen weg. Seiten zu Rechten nennen Funktionen und
