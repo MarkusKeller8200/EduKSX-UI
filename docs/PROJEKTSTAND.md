@@ -1,5 +1,8 @@
 # EduKSX-UI – Projektstand
 
+> Stand 31.12.2026 (Unveröffentlicht): Test-UI für den Core mit zwei neuen Seiten, «Systemzustand» (neuer Baustein `SystemStatus`, #479) und
+> «Rechte und Rollen» (#484), beide mit Beispieldaten im Browser. Status: In Arbeit.
+
 > Stand 28.12.2026 (Unveröffentlicht): Eingabefenster öffnen auf grossen Bildschirmen beim Klick oder in der Mitte (#468), neue Liste mit
 > einfahrender Eingabe (#469, KONZEPT-BAUSTEINE §2.18, §2.24a). Status: Im Test.
 

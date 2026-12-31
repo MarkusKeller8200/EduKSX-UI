@@ -187,3 +187,7 @@ export { useWorklist, worklistStep } from './lib/worklist';
 export type { Worklist, WorklistStep } from './lib/worklist';
 export { HelpSheet } from './components/help-sheet';
 export type { HelpSheetProps } from './components/help-sheet';
+
+// Systemzustand aus EduKSX-Core (#479, KONZEPT-BAUSTEINE 2.91)
+export { SYSTEM_STATUS_LABELS, SystemStatus, systemStatusOf } from './components/system-status';
+export type { SystemCheckStatus, SystemStage, SystemStatusCheck, SystemStatusData, SystemStatusLabels, SystemStatusProps } from './components/system-status';
