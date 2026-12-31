@@ -23,7 +23,8 @@ nachführen.
 - #399: axe-core und Namen für die Sprachsteuerung in Chromium geprüft. Echter Screenreader, echtes Handy, Authenticator-App und
   Passwort-Tresor. Status: Offen.
 - #398: Safari auf Mac und iPhone, dazu Firefox für die neuen Bausteine. Status: Offen.
-- DS-Entscheid zum Stil Glas in EduKSX-Architektur nachführen. Status: Offen.
+- DS-Entscheid zu Glas, Rückfrage bei «Zurück» und erneuter Bestätigung: EduKSX-Architektur#503 (`triage`). Status: Offen.
+- PR #486. Referenzbilder: acht neue Seiten, dazu Kalender, Sitemap, Stil, Erscheinungsbild und Sprache neu (Termine beginnen oben im Kasten). Status: Im Test.
 
 ## Nachtrag 31.12.2026 – Test-UI für den Core (#484, #479)
 
