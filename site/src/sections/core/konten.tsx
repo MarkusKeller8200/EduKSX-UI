@@ -182,7 +182,7 @@ function Ablauf() {
                 </Field>
             )}
 
-            <div ref={liste} tabIndex={-1} role="group" aria-label="Liste der Anfragen">
+            <div ref={liste} tabIndex={-1} className="min-w-0" role="group" aria-label="Liste der Anfragen">
                 <Table scrollLabel="Anfragen, scrollbar" aria-label="Einladungen und Registrierungen">
                     <TableHeader>
                         <TableRow>
