@@ -31,13 +31,15 @@ nachführen.
 
 ## Nachtrag 31.12.2026 – Test-UI für den Core (#484, #479)
 
-- Auftrag vom 31.12.2026 (Kachel «Freigeben, mit zwei Seiten beginnen»): zuerst «Systemzustand» und «Rechte und Rollen». Status: Im Test.
-- Neuer Baustein `SystemStatus` (KONZEPT-BAUSTEINE §2.91), experimentell. Status: Im Test.
+- Auftrag vom 31.12.2026 (Kachel «Freigeben, mit zwei Seiten beginnen»): zuerst «Systemzustand» und «Rechte und Rollen». Status: Erledigt.
+- Neuer Baustein `SystemStatus` (KONZEPT-BAUSTEINE §2.91), experimentell. Status: Erledigt.
 - Datenschutzprüfung vor dem Bau: unbedenklich mit Auflagen für die Testseite. Auflagen für die Oberfläche sind umgesetzt. Status: Erledigt.
-- `SystemStatus` erst in Modulen einsetzen, wenn EduKSX-Core#603 die Daten ohne Werte der Umgebung liefert. Status: Offen.
-- Seiten Anmeldung, Konten, Einstellungen sowie Historie und Sicherheitsprotokoll (#484, Nr. 3 bis 6) per Kachel «Alle vier bauen» freigegeben, in einem gemeinsamen Pull Request. Status: Im Test.
+- `SystemStatus` in Modulen erst ab EduKSX-Core 0.16.0 einsetzen: `SystemOverview::page()` liefert die Daten ohne Werte der Umgebung (EduKSX-Core#603). Status: Erledigt.
+- Seiten Anmeldung, Konten, Einstellungen sowie Historie und Sicherheitsprotokoll (#484, Nr. 3 bis 6) per Kachel «Alle vier bauen» freigegeben, in einem gemeinsamen Pull Request. Status: Erledigt.
 - Datenschutzprüfung dieser vier Seiten vor und nach dem Bau: unbedenklich, Auflagen umgesetzt. Status: Erledigt.
-- Link von der Übersicht des Core auf diese Seiten (#484, Nr. 8), Arbeit in EduKSX-Core. Status: Offen.
+- Link von der Übersicht des Core auf diese Seiten (#484, Nr. 8), umgesetzt in EduKSX-Core (PR 629). Status: Erledigt.
+- #484 und #479 per Kachel vom 31.12.2026 abgehakt und geschlossen. Status: Erledigt.
+- Core-Seiten auch mit dem Core-Testhost bedienen (#489, `triage`). Status: Offen.
 - Nicht geprüft: Screenreader, echtes Handy, Safari, Firefox. Status: Offen.
 
 ## Nachtrag 28.12.2026 – Eingabefenster und geteilte Ansicht (#468, #469)

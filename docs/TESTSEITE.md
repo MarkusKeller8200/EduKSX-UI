@@ -69,12 +69,12 @@ EduKSX-Core `docs/TESTEN.md`). Erste Seite: «E-Mail-Versand» (`MailConnections
 | Seite | Inhalt | Status |
 | --- | --- | --- |
 | «E-Mail-Versand» (`core-mail`) | Beispieldaten oder Core-Testhost | Erledigt |
-| «Systemzustand» (`core-system`, #479) | nur Beispieldaten | Im Test |
-| «Rechte und Rollen» (`core-rechte`, #484) | nur Beispieldaten; Zuordnung, Matrix und Rechteübersicht am selben Stand | Im Test |
-| «Ablauf der Anmeldung» (`core-anmeldung`, #484) | nur Beispieldaten; mit Absicht ohne Eingabefelder | Im Test |
-| «Konten» (`core-konten`, #484) | nur Beispieldaten; Adressen nur zur Auswahl | Im Test |
-| «Einstellungen und ihre Herkunft» (`core-einstellungen`, #484) | nur Beispieldaten; kein Wert aus der Umgebung, Geheimnis nur «gesetzt» | Im Test |
-| «Historie und Sicherheitsprotokoll» (`core-protokoll`, #484) | nur Beispieldaten; Personendaten nur als «geändert» | Im Test |
+| «Systemzustand» (`core-system`, #479) | nur Beispieldaten | Erledigt |
+| «Rechte und Rollen» (`core-rechte`, #484) | nur Beispieldaten; Zuordnung, Matrix und Rechteübersicht am selben Stand | Erledigt |
+| «Ablauf der Anmeldung» (`core-anmeldung`, #484) | nur Beispieldaten; mit Absicht ohne Eingabefelder | Erledigt |
+| «Konten» (`core-konten`, #484) | nur Beispieldaten; Adressen nur zur Auswahl | Erledigt |
+| «Einstellungen und ihre Herkunft» (`core-einstellungen`, #484) | nur Beispieldaten; kein Wert aus der Umgebung, Geheimnis nur «gesetzt» | Erledigt |
+| «Historie und Sicherheitsprotokoll» (`core-protokoll`, #484) | nur Beispieldaten; Personendaten nur als «geändert» | Erledigt |
 
 Regeln für neue Core-Seiten: Der Stand bleibt nur im Arbeitsspeicher und ist nach dem Neuladen weg. Seiten zu Rechten nennen Funktionen und
 Rollen, nie Personen. Zuoberst steht mit `Verbindlichkeit`, ob der Baustein für Module Pflicht ist, gleich wie in der
