@@ -21,8 +21,8 @@ nachführen.
 
 - Auftrag vom 28.12.2026: alle 26 Issues im Test abgehakt und geschlossen, alle im Meilenstein 0.18.0 (vorher «Prüfung mit echten
   Geräten»). Status: Erledigt.
-- Release 0.18.0 mit den Dependabot-Updates #460 und #461 (Kachel «Ja, mit Dependabot-Updates»). Status: In Arbeit bis zum Merge.
-- Danach das Paket auf npm freigeben (projektverantwortliche Person). Status: Offen.
+- Release 0.18.0 mit den Dependabot-Updates #460 und #461 (Kachel «Ja, mit Dependabot-Updates»), PR #462. Status: Erledigt.
+- Paket auf npm freigegeben, `latest` ist 0.18.0. Status: Erledigt.
 - Nächste Version «0.19.0 – Prüfung mit echten Geräten»: #368, #398, #399 (`triage`). Screenreader und echtes Handy für die neuen
   Bausteine aus Registry stehen neu in #399. Status: Offen.
 - Idee Switch edu-ID (#384) verworfen, als «Nicht geplant» geschlossen. Status: Erledigt.
