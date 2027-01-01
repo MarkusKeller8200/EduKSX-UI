@@ -11,7 +11,9 @@ nachführen.
 - #463–#467, #474–#478 und #480–#483 auf diese Anweisung abgehakt und geschlossen, Meilenstein 0.19.0. Status: Erledigt.
 - #368, #398 und #399 brauchen echte Geräte bzw. Excel. Status: Offen.
 - #488 (Icon für EduKSX-Finance) und #489 (Core-Seiten mit dem Core-Testhost), beide `triage`. Status: Offen.
-- #492 (`triage`): Blueprint-Einträge und je Modul ein Issue zur Übernahme nach dem Release. Status: Offen.
+- #492, Kachel «Jetzt umsetzen, dann Release»: Einstellungen von Hand als geprüft eingetragen, Projekt-Board als bewusste Abweichung.
+  Status: Erledigt.
+- Nach dem Release je Modul ein Issue zur Übernahme anlegen. Status: Offen.
 - PR #472 (Blueprint 0.17.0), #473 (Stand der Module) und #486 sind gemergt. «Einstellungen anwenden» lief am 01.01.2027 ohne
   Änderung. Status: Erledigt.
 
