@@ -255,7 +255,7 @@ Lässt sich etwas in der neuen Ansicht nicht zeigen, sagt ein Hinweis, was fehlt
 - Nur in den Ansichten Breit und Voll bzw. ab `desk`; schmal öffnet ein Eintrag das Detail als **eigene Seite** mit
   «Zurück zur Liste» (Detailspalte §3.6 bleibt für kurzes Ansehen über dem Inhalt).
 - **Bearbeiten statt ansehen (#469):** `SplitEditView`. Ohne Auswahl nutzt die Liste die ganze Breite, die Eingabe fährt beim Öffnen
-  von rechts herein; die Breite wird gemerkt (KONZEPT-BAUSTEINE 2.24a). Status: Im Test.
+  von rechts herein; die Breite wird gemerkt (KONZEPT-BAUSTEINE 2.24a). Status: Erledigt.
 - Gewählter Eintrag ist markiert (`aria-current`), ↑/↓ wechselt in der Liste, Enter öffnet; die Auswahl steht in der
   Adresse. Ohne Auswahl zeigt die Detailseite «Eintrag links wählen».
 

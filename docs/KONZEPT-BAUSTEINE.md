@@ -448,7 +448,7 @@ Das Fenster ist so hoch wie sein Inhalt, die Knöpfe stehen direkt unter den Fel
 rollen nur die Felder. Es folgt dem Auslöser, wenn die Seite rollt, und bleibt ganz im Bild. Unter 1280 px bleibt es am rechten
 Rand. `EditSheet` (2.18a) verhält sich immer so, ein eigenes Formular im `Sheet` setzt `placement="auto"`. Details, Filter, Menü
 und Hilfe (2.18b) bleiben am Rand (`edge`, Vorgabe), weil man sie neben der Seite liest. Die Grenze von 1280 px und die Ableitung
-aus der Grösse sind ein Vorschlag aus der Umsetzung, die Bestätigung steht noch aus. Status: Im Test.
+aus der Grösse sind seit dem 01.01.2027 bestätigt. Status: Erledigt.
 
 ### 2.18a Eingabefenster (#441, #468) – `EditSheet`
 
@@ -546,8 +546,7 @@ Animation. Fuss, Eingabetaste und Rückfrage wie `EditSheet`, die Knöpfe stehen
 - **Ab 1000 px Platz** neben der Seitenleiste, sonst öffnet die Eingabe als `EditSheet`. In der Ansicht «Darstellungsoptimiert» reicht
   der Platz oft nicht: solche Seiten für Breit und Voll anbieten. Felder gesteuert halten, damit Eingaben beim Wechsel bleiben.
 
-Die Grenze von 1000 px und die gemeinsame Breite sind ein Vorschlag aus der Umsetzung, die Bestätigung steht noch aus.
-Experimenteller Einstieg. Status: Im Test.
+Die Grenze von 1000 px und die gemeinsame Breite sind seit dem 01.01.2027 bestätigt. Experimenteller Einstieg. Status: Erledigt.
 
 **Befehlspalette** (#136 abgeglichen): `CommandPalette` (2.10, KONZEPT-OBERFLAECHE K1) erfüllt die Regeln des
 INTRANET bereits – Ctrl+K (Mac: Cmd+K) oder Knopf, Tippen filtert, Gruppen nach Art, Pfeiltasten und Enter.
