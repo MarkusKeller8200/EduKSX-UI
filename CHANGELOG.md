@@ -9,6 +9,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.19.0] – 2027-01-01
+
 **In Kürze:** Neu ist der Stil «Glas» mit durchscheinenden Karten. Wer ein Formular mit offenen Eingaben verlässt, wird jetzt auch
 bei der Zurück-Taste gefragt. Auf grossen Bildschirmen öffnet sich das Eingabefenster beim Knopf oder in der Mitte. Der
 Kalender zeigt im Monat auf Wunsch alle Termine. Für Fachleute gibt es neue Seiten zu Systemzustand, Datenbank und Zugriff. In
