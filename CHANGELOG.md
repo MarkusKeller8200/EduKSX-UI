@@ -9,8 +9,17 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.19.0] – 2027-01-01
+
+**In Kürze:** Neu ist der Stil «Glas» mit durchscheinenden Karten. Wer ein Formular mit offenen Eingaben verlässt, wird jetzt auch
+bei der Zurück-Taste gefragt. Auf grossen Bildschirmen öffnet sich das Eingabefenster beim Knopf oder in der Mitte. Der
+Kalender zeigt im Monat auf Wunsch alle Termine. Für Fachleute gibt es neue Seiten zu Systemzustand, Datenbank und Zugriff. In
+einigen Modulen ist beim Umstieg etwas anzupassen, das steht bei «Übernahme nötig».
+
 ### Hinzugefügt
 
+- **Icon EduKSX-Finance (#488):** Motiv «Tabelle mit Münze» in allen Varianten, dazu die Modul-Symbole für Campus, Bühne und Clay, Bundle
+  `finance`; Set mit 31 Icons. `EDX-UI:icons`
 - **Stil Glas (#463):** Fünfter Stil neben Klassisch, Campus, Bühne und Clay: durchscheinende Karten auf einem ruhigen Verlauf. Mit
   «Transparenz deaktivieren», im Kontrastmodus und im Druck sind die Flächen deckend (KONZEPT-OBERFLAECHE §2.1a). `EDX-UI:stil`
 - **Links ohne Neuladen (#474):** `RouterLinks` einmal um den App-Rahmen legen, danach öffnet der Router alle eigenen Links darin.

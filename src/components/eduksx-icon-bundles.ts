@@ -38,6 +38,7 @@ export const EDUKSX_ICON_BUNDLES = {
     ai: { title: 'EduKSX-AI', icons: ['ai'] },
     registry: { title: 'EduKSX-Registry', repo: 'EduKSX-Registry', icons: ['registry'] },
     healthcare: { title: 'EduKSX-Healthcare', icons: ['healthcare'] },
+    finance: { title: 'EduKSX-Finance', repo: 'EduKSX-Finance', icons: ['finance'] },
     website: {
         title: 'Website markussxch',
         repo: 'markussxch',

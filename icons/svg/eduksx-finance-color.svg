@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img">
+  <title>EduKSX-Finance</title>
+  <path d="M20.5 9.8V5.5a2 2 0 0 0-2-2h-13a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4.3" fill="none" stroke="#222222" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4.5 9h15M9 9.9v9.6M4.5 14.7H9" fill="none" stroke="#007EBB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16.7" cy="16.7" r="4.7" fill="#FF8A00"/>
+</svg>

@@ -85,10 +85,10 @@ Fachliche Stände ausserhalb dieser Reihe erhalten keine neue Farbe, sondern die
 | Änderungen eines Eintrags | `HistoryList` (Verlauf) | eigene Verlaufsansicht |
 | Eigene Rollen und Rechte im Konto | `RightsOverview` (Pflicht, Architektur RO29) | eigene Darstellung; Rollen nur mit Farbe oder Transparenz ausgrauen |
 | Rollen des Moduls vergeben, wenn Ident die Schule führt | `RoleAssignments` (Architektur RO30) | eigene Seite der Vergabe; Zuweisungen aus Ident im Modul speichern |
-| Umschalter und Suche in der Kopfzeile (#475, Im Test) | `HeaderTools` | einzelne Umschalter von Hand zusammenstellen |
-| Zum vorherigen oder nächsten Eintrag blättern (#478, Im Test) | `EntrySwitch`; zum Abarbeiten einer Liste `WorklistBar` | eigene Pfeile; beide Bausteine auf derselben Seite |
-| Seite mit ungespeicherten Eingaben verlassen (#477, Im Test) | `useLeaveGuard` mit `installBackGuard()`; in `EditSheet` und `SplitEditView` eingebaut | Rückfrage nur beim eigenen «Abbrechen» |
-| Heikle Aktion mit zweitem Faktor bestätigen (#476, Im Test) | `StepUpDialog` mit `useStepUp` | Passwort erneut abfragen; Entscheid im Browser |
+| Umschalter und Suche in der Kopfzeile (#475, Erledigt) | `HeaderTools` | einzelne Umschalter von Hand zusammenstellen |
+| Zum vorherigen oder nächsten Eintrag blättern (#478, Erledigt) | `EntrySwitch`; zum Abarbeiten einer Liste `WorklistBar` | eigene Pfeile; beide Bausteine auf derselben Seite |
+| Seite mit ungespeicherten Eingaben verlassen (#477, Erledigt) | `useLeaveGuard` mit `installBackGuard()`; in `EditSheet` und `SplitEditView` eingebaut | Rückfrage nur beim eigenen «Abbrechen» |
+| Heikle Aktion mit zweitem Faktor bestätigen (#476, Erledigt) | `StepUpDialog` mit `useStepUp` | Passwort erneut abfragen; Entscheid im Browser |
 | Kopfzeile | `AppHeader` mit `ModuleSwitcher` | eigene Kopfzeile je Modul |
 | Fusszeile | `AppFooter` (§4.1) | eigene Fusszeile je Modul; Links nur auf der Startseite |
 | Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |
@@ -108,10 +108,10 @@ Aus EduKSX-Registry übernommen, sie gelten in allen Modulen.
 
 | Nr. | Regel | Baustein | Status |
 | --- | --- | --- | --- |
-| 1 | **Knöpfe nebeneinander sind gleich gross** und fluchten waagrecht und senkrecht, in Tabellen auch über die Zeilen. Auf dem Handy stehen sie untereinander, die Hauptaktion oben. Symbol-Knöpfe und Umschalter sind nicht gemeint. | `ButtonRow`, in Tabellen mit `stack={false}` und `minWidth` | Im Test |
-| 2 | **Was nicht geht, bleibt sichtbar und inaktiv, mit Grund.** Der Grund steht als Text dabei und ist mit dem Knopf verknüpft (`aria-describedby`), nicht nur im Tooltip. | `SaveButton`, `MenuItem.disabledReason`, `ExportMenu unavailable` | Im Test |
-| 3 | **Fehlendes steht dort, wo man es ergänzt**, mit direkter Aktion. Leere Seiten erklären, wer was tut, und führen zum nächsten Schritt. | `TextButton`, `TabItem.hint`, `EmptyState` | Im Test |
-| 4 | **Stile unterscheiden sich nur in der Darstellung.** Funktionen, Rechte und Texte sind in Klassisch, Campus, Bühne, Clay und Glas gleich (KONZEPT-OBERFLAECHE §2.1a). | alle | Im Test |
+| 1 | **Knöpfe nebeneinander sind gleich gross** und fluchten waagrecht und senkrecht, in Tabellen auch über die Zeilen. Auf dem Handy stehen sie untereinander, die Hauptaktion oben. Symbol-Knöpfe und Umschalter sind nicht gemeint. | `ButtonRow`, in Tabellen mit `stack={false}` und `minWidth` | Erledigt |
+| 2 | **Was nicht geht, bleibt sichtbar und inaktiv, mit Grund.** Der Grund steht als Text dabei und ist mit dem Knopf verknüpft (`aria-describedby`), nicht nur im Tooltip. | `SaveButton`, `MenuItem.disabledReason`, `ExportMenu unavailable` | Erledigt |
+| 3 | **Fehlendes steht dort, wo man es ergänzt**, mit direkter Aktion. Leere Seiten erklären, wer was tut, und führen zum nächsten Schritt. | `TextButton`, `TabItem.hint`, `EmptyState` | Erledigt |
+| 4 | **Stile unterscheiden sich nur in der Darstellung.** Funktionen, Rechte und Texte sind in Klassisch, Campus, Bühne, Clay und Glas gleich (KONZEPT-OBERFLAECHE §2.1a). | alle | Erledigt |
 
 ## 4. Seitenaufbau und Layout (BESCHLOSSEN, KONZEPT-DESIGN 6, KONZEPT-TOKENS §3–4)
 

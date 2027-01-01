@@ -179,7 +179,7 @@ describe('Modul-Symbole', () => {
         await waitFor(() => expect(screen.getByRole('img', { name: 'B' })).toHaveAttribute('data-set', 'buehne-podest'));
     });
 
-    it('alle 30 Symbole gibt es in Campus, Bühne und Clay, hell und dunkel', async () => {
+    it('alle 31 Symbole gibt es in Campus, Bühne und Clay, hell und dunkel', async () => {
         const { EDUKSX_ICON_NAMES } = await import('../src');
         for (const set of [await import('../src/generated/campus-2d'), await import('../src/generated/campus-3d'), await import('../src/generated/buehne-flach'), await import('../src/generated/buehne-podest'), await import('../src/generated/clay-2d')]) {
             for (const f of [set.hell, set.dunkel]) {

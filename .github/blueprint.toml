@@ -459,7 +459,8 @@ label = "blueprint"
 startseite_geprueft = true   # geprüft (Issue #85, 06.12.2026)
 # Erledigte Einstellungen «von Hand» (Kennungen aus .github/blueprint/von_hand.py, z. B. ["release_immutability",
 # "push_limit"]). Auch durch einen KI-Agenten im eingebauten Browser – nur mit Zustimmung der verantwortlichen Person.
-von_hand_erledigt = ["auto_close_issues", "release_immutability", "push_limit", "code_review_limits", "sponsorships", "klassischer_branch_schutz"]   # geprüft 06.12.2026
+von_hand_erledigt = ["auto_close_issues", "release_immutability", "push_limit", "code_review_limits", "sponsorships", "klassischer_branch_schutz",
+    "social_preview", "archive_program", "codespaces", "interaction_limits"]   # geprüft 06.12.2026, letzte Zeile 01.01.2027 (#492)
 # Nach jeder Prüfung (auch nach dem Merge eines Update-PRs) das Ergebnis an den Blueprint melden, der seine Seite
 # «Projekte» nachführt. Secret BLUEPRINT_MELDE_TOKEN (nur my-github-blueprint, «Contents: Read and write») oder
 # BLUEPRINT_ADMIN_TOKEN mit Zugriff auf den Blueprint; private Repositorys melden ohne Namen.
@@ -467,7 +468,7 @@ melden = true
 # Bewusste Abweichungen mit Begründung (#169): Kennung aus von_hand.py oder Einstellung «abschnitt.schluessel» →
 # Begründung. Erscheinen auf der Seite «Repository-Einstellungen» als bewusste Ausnahme; ein Schalter «von Hand» gilt
 # dann nicht mehr als offen. Z. B. { release_immutability = "Beta-Installer werden ersetzt", "actions.sha_pinning" = "…" }
-abweichungen = {}
+abweichungen = { projekt_board = "Meilensteine und Labels genügen für die Planung (#492)" }
 # Prüfprofil (#198): «eduksx-modul» prüft zusätzlich «Sitemap vorhanden» (Seite /sitemap und Vollständigkeitstest,
 # EduKSX-Architektur KONZEPT-MODULVORLAGE §4.5); Module ohne routes/web.php (z. B. Core) sind ausgenommen, sonst
 # Ausnahme mit Begründung in abweichungen { sitemap = "…" }. «auto»: eduksx-modul, wenn [agenten] architektur_repo
