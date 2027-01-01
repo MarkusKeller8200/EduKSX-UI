@@ -916,10 +916,10 @@ zurück/vor, Titel (höfliche Live-Region), Umschalter Jahr/Monat/Woche/Tag, Pla
   die wichtigste und färbt in der Jahresansicht den Tag; der Text nennt alle.
 - **Balken im Monat** (#452): durchgehend über die Woche, Pfeile zeigen die Fortsetzung. Balken und Termine eines Tages teilen sich drei Plätze, der Rest
   steht als «+2 weitere».
-- **Eigene Umgebung** (#483, Status: Im Test): `views` begrenzt die Ansichten, `header={false}` lässt die Leiste weg, wenn das Modul eine eigene hat,
+- **Eigene Umgebung** (#483, Status: Erledigt): `views` begrenzt die Ansichten, `header={false}` lässt die Leiste weg, wenn das Modul eine eigene hat,
   `hourHeight` bestimmt die Höhe einer Stunde, `weekend="auto"` blendet Samstag und Sonntag aus, wenn dort nichts steht, `monthEvents` bestimmt die Zahl der Plätze je Tag im Monat (`all` = alle).
-- **Nur ansehen** (#483, Status: Im Test): Ohne `onEventSelect` sind Termine Text und nicht mit Tab erreichbar. Ein Knopf ohne Wirkung ist nicht erlaubt.
-- **Nebeneinander** stehen nur Termine, die sich überschneiden; alle anderen nutzen die ganze Breite des Tages (#483, Status: Im Test).
+- **Nur ansehen** (#483, Status: Erledigt): Ohne `onEventSelect` sind Termine Text und nicht mit Tab erreichbar. Ein Knopf ohne Wirkung ist nicht erlaubt.
+- **Nebeneinander** stehen nur Termine, die sich überschneiden; alle anderen nutzen die ganze Breite des Tages (#483, Status: Erledigt).
 
 ### 2.54 Termine bearbeiten (#151) – `EventCard`, `EventEditor`, `RecurrenceEditor`, `SlotPicker`, `Availability`
 
@@ -1147,7 +1147,7 @@ KONZEPT-MODULVORLAGE §4.5, Regeln S1–S7) und baut sie mit diesem Baustein, oh
 - Leere Suche: «Keine Treffer.»; die Trefferzahl wird angesagt (`aria-live="polite"`). Hell, dunkel, hoher Kontrast;
   ganz mit Tastatur; Handy ohne waagrechtes Scrollen. `data-slot="sitemap"`, `sitemap-section`, `sitemap-node`. Texte
   Deutsch (`SITEMAP_LABELS`), alle übersteuerbar.
-- **Einstieg bei Adressen mit Platzhalter** (#465, Status: Im Test): Der Name führt auf den letzten Menüpunkt davor, der sich direkt
+- **Einstieg bei Adressen mit Platzhalter** (#465, Status: Erledigt): Der Name führt auf den letzten Menüpunkt davor, der sich direkt
   öffnen lässt, und nennt ihn («öffnet «Klassen»»). `entry` je Seite wählt einen anderen Menüpunkt, `entry: false` lässt den Link weg,
   `entryLinks: false` gilt für alle. Nicht sichtbare und geplante Menüpunkte werden nie zum Einstieg.
 - **Nicht im Paket:** `sitemap.xml` und `robots.txt` entstehen auf dem Server des Moduls (Architektur S5/S6); UI liefert
@@ -1594,7 +1594,7 @@ Status: Erledigt.
 
 ### 2.91 Systemzustand (#479) – `SystemStatus`, `systemStatusOf`
 
-Kennung `EDX-UI:core-system`. Seite S1 aus EduKSX-Architektur KONZEPT-ADMINSEITEN, Daten aus EduKSX-Core (#603). Experimenteller Einstieg. Status: Im Test.
+Kennung `EDX-UI:core-system`. Seite S1 aus EduKSX-Architektur KONZEPT-ADMINSEITEN, Daten aus EduKSX-Core (#603). Experimenteller Einstieg. Status: Erledigt.
 
 - **Inhalt:** Version des Moduls und des Core, Umgebung (PHP nur, wenn der Server sie liefert), die Prüfungen je Bereich und auf Wunsch der Hinweis auf eine neue Version. Zuoberst
   steht der schlechteste Zustand. Zustand immer mit Text und Symbol; ein unbekannter Zustand gilt als Warnung.
@@ -1607,7 +1607,7 @@ Kennung `EDX-UI:core-system`. Seite S1 aus EduKSX-Architektur KONZEPT-ADMINSEITE
 
 ### 2.92 Links ohne Neuladen (#474) – `RouterLinks`, `routerLinkUrl`
 
-Kennung `EDX-UI:links-ohne-neuladen`. Experimenteller Einstieg, wie alle Bausteine bis 2.99. Status: Im Test.
+Kennung `EDX-UI:links-ohne-neuladen`. Experimenteller Einstieg, wie alle Bausteine bis 2.99. Status: Erledigt.
 
 - Einmal um den App-Rahmen legen: `<RouterLinks visit={(href) => router.visit(href)}>`. Danach öffnet der Router alle Links auf die
   eigene Adresse, auch in Bausteinen, Fenstern und Seitenpanels. Einzelne Bausteine brauchen kein `linkComponent` mehr.
@@ -1619,7 +1619,7 @@ Kennung `EDX-UI:links-ohne-neuladen`. Experimenteller Einstieg, wie alle Baustei
 
 ### 2.93 Rückfrage bei «Zurück» (#477) – `installBackGuard`, `useBackGuard`, `useLeaveGuard`, `leavePage`
 
-Kennung `EDX-UI:zurueck-rueckfrage`. Status: Im Test.
+Kennung `EDX-UI:zurueck-rueckfrage`. Status: Erledigt.
 
 - **Pflicht im Modul:** `installBackGuard()` einmal **vor** dem Start des Routers aufrufen (bei Inertia vor `createInertiaApp`). Fehlt der Aufruf,
   fragt der Browser nur beim Schliessen und Neuladen.
@@ -1632,7 +1632,7 @@ Kennung `EDX-UI:zurueck-rueckfrage`. Status: Im Test.
 
 ### 2.94 Eintrag wechseln (#478) – `EntrySwitch`, `neighbours`
 
-Kennung `EDX-UI:eintrag-wechseln`. Status: Im Test.
+Kennung `EDX-UI:eintrag-wechseln`. Status: Erledigt.
 
 - Pfeile zum vorherigen und nächsten Eintrag, in der Mitte ein Knopf mit der Liste aller Einträge. Reihenfolge wie in der Liste, aus der man kommt.
 - Am Rand bleibt der Pfeil sichtbar, gesperrt und mit Grund («Kein nächster Eintrag»). Mit weniger als zwei Einträgen erscheint nichts.
@@ -1640,7 +1640,7 @@ Kennung `EDX-UI:eintrag-wechseln`. Status: Im Test.
 
 ### 2.95 Erneute Bestätigung (#476) – `StepUpDialog`, `useStepUp`
 
-Kennung `EDX-UI:erneute-bestaetigung`. Status: Im Test. Datenschutz: Status Erledigt (geprüft 31.12.2026).
+Kennung `EDX-UI:erneute-bestaetigung`. Status: Erledigt. Datenschutz: Status Erledigt (geprüft 31.12.2026).
 
 - Vor heiklen Aktionen (Rechte ändern, Export, Löschen) bestätigt die Person mit Einmalcode oder Passkey. Ob das nötig ist und ob der Code stimmt,
   entscheidet immer der Server.
@@ -1650,7 +1650,7 @@ Kennung `EDX-UI:erneute-bestaetigung`. Status: Im Test. Datenschutz: Status Erle
 
 ### 2.96 Werkzeuge der Kopfzeile (#475) – `HeaderTools`, `pagesFromNav`
 
-Kennung `EDX-UI:kopfzeilen-werkzeuge`. Status: Im Test.
+Kennung `EDX-UI:kopfzeilen-werkzeuge`. Status: Erledigt.
 
 - Ein Baustein für Suche, Ansicht, Ausrichtung, Farbschema, Kontrast, Erscheinungsbild und Entwicklermodus, in der Reihenfolge der GUIDELINE §4.
   Dieselben Umschalter stehen als Befehle in der Suche. `omit` lässt beides weg.
@@ -1660,7 +1660,7 @@ Kennung `EDX-UI:kopfzeilen-werkzeuge`. Status: Im Test.
 
 ### 2.97 Umgebungsvariablen (#480) – `EnvironmentVariables`
 
-Kennung `EDX-UI:umgebungsvariablen`. Status: Im Test. Datenschutz: Status Erledigt (geprüft 31.12.2026).
+Kennung `EDX-UI:umgebungsvariablen`. Status: Erledigt. Datenschutz: Status Erledigt (geprüft 31.12.2026).
 
 - **Geheim als Vorgabe:** Ohne Angabe zeigt der Baustein nur «gesetzt» oder «nicht gesetzt». Einen Wert nimmt er nur mit `visible: true` an, das
   Modul gibt das aus einer Positivliste auf dem Server. Der Typ verbietet `value` ohne `visible`.
@@ -1669,7 +1669,7 @@ Kennung `EDX-UI:umgebungsvariablen`. Status: Im Test. Datenschutz: Status Erledi
 
 ### 2.98 Datenbankschema (#481) – `DatabaseSchema`
 
-Kennung `EDX-UI:datenbankschema`. Status: Im Test. Datenschutz: Status Erledigt (geprüft 31.12.2026).
+Kennung `EDX-UI:datenbankschema`. Status: Erledigt. Datenschutz: Status Erledigt (geprüft 31.12.2026).
 
 - **Zwei Ansichten:** Diagramm mit Beziehungen und Tabellen als Liste; auf dem Handy zuerst die Liste. Eine Tabelle im Diagramm ist ein Knopf und
   hebt ihre Beziehungen hervor.
@@ -1679,7 +1679,7 @@ Kennung `EDX-UI:datenbankschema`. Status: Im Test. Datenschutz: Status Erledigt 
 
 ### 2.99 Zugriff je Seite (#482) – `PageAccess`
 
-Kennung `EDX-UI:zugriff-je-seite`. Status: Im Test. Datenschutz: Status Erledigt (geprüft 31.12.2026).
+Kennung `EDX-UI:zugriff-je-seite`. Status: Erledigt. Datenschutz: Status Erledigt (geprüft 31.12.2026).
 
 - Tabelle mit Seite, Recht und Rollen, nach Bereich gruppiert, mit Filter nach Rolle. Die Daten liefert der Server aus Routen und Manifest,
   das Modul pflegt keine Liste von Hand.
@@ -1739,7 +1739,7 @@ Kennung `EDX-UI:zugriff-je-seite`. Status: Im Test. Datenschutz: Status Erledigt
 | #264 | Rollen im Modul vergeben (2.74), Ergänzung der Rechteübersicht (2.73) | Erledigt |
 | #386–#388 | UI-Review: Fehler, Campus und Kennzahl, Treffer vom Server und Feldzustände (2.30, 2.31, 2.38, 2.41, 2.57) | Erledigt |
 | #390 | Aktive Filter, Leiste für die Auswahl, Export-Menü (2.82–2.84) | Erledigt |
-| #479 | Systemzustand (2.91) | Im Test |
+| #479 | Systemzustand (2.91) | Erledigt |
 | #391 | Datensatz-Reiter und geschützter Wert (2.85, 2.86) | Erledigt |
 | #392 | Zuordnen mit Plätzen, Sperren und Bestätigung (2.34) | Erledigt |
 | #393 | A–Z-Leiste (2.87) | Erledigt |
@@ -1747,10 +1747,10 @@ Kennung `EDX-UI:zugriff-je-seite`. Status: Im Test. Datenschutz: Status Erledigt
 | #359 | Tabelle: Suche, Gruppen und Export von aussen, Umbruch in der Zelle (2.4a) | Erledigt |
 | #400 | Sprache der Bausteine: Englisch und Züritüütsch (2.89) | Erledigt |
 | #413–#416 | Registry-Cockpit: Fehler, Eintrag, Kennzahl, Avatar, Diagramme, Menü oben (2.17b, 2.37–2.39, 2.42) | Erledigt |
-| #465 | Sitemap: Einstieg bei Adressen mit Platzhalter (2.72) | Im Test |
-| #474–#478 | Links ohne Neuladen, Kopfzeile, erneute Bestätigung, Rückfrage bei «Zurück», Eintrag wechseln (2.92–2.96) | Im Test |
-| #480–#482 | Umgebungsvariablen, Datenbankschema, Zugriff je Seite (2.97–2.99) | Im Test |
-| #483 | Kalender in der eigenen Umgebung (2.53) | Im Test |
+| #465 | Sitemap: Einstieg bei Adressen mit Platzhalter (2.72) | Erledigt |
+| #474–#478 | Links ohne Neuladen, Kopfzeile, erneute Bestätigung, Rückfrage bei «Zurück», Eintrag wechseln (2.92–2.96) | Erledigt |
+| #480–#482 | Umgebungsvariablen, Datenbankschema, Zugriff je Seite (2.97–2.99) | Erledigt |
+| #483 | Kalender in der eigenen Umgebung (2.53) | Erledigt |
 
 ## 6. Lebenszyklus der Bausteine (GUI-Prototypen, DS13, DS25)
 

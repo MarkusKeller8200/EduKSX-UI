@@ -5,13 +5,23 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 01.01.2027 – Abschluss von Version 0.19.0
+
+- Auftrag vom 01.01.2027: Issues im Test abhaken und schliessen, danach die finale Version. Status: In Arbeit.
+- #463–#467, #474–#478 und #480–#483 auf diese Anweisung abgehakt und geschlossen, Meilenstein 0.19.0. Status: Erledigt.
+- #368, #398 und #399 brauchen echte Geräte bzw. Excel. Status: Offen.
+- #488 (Icon für EduKSX-Finance) und #489 (Core-Seiten mit dem Core-Testhost), beide `triage`. Status: Offen.
+- #492 (`triage`): Blueprint-Einträge und je Modul ein Issue zur Übernahme nach dem Release. Status: Offen.
+- PR #472 (Blueprint 0.17.0), #473 (Stand der Module) und #486 sind gemergt. «Einstellungen anwenden» lief am 01.01.2027 ohne
+  Änderung. Status: Erledigt.
+
 ## Nachtrag 31.12.2026 – Version 0.19.0 «Bausteine für die Module und Stil Glas»
 
-- Auftrag vom 31.12.2026: Meilensteine einheitlich benannt, alle offenen Issues in 0.19.0 und freigegeben, alles in einem Pull Request. Status: Im Test.
-- #463 Glas, #464, #466 und #467 Korrekturen, #465 Sitemap, #474–#478 und #480–#483 Bausteine (KONZEPT-BAUSTEINE §2.53, §2.72, §2.92–2.99). Status: Im Test.
-- #479 (Systemzustand) und #484 (Core auf der Testseite) kamen in einem eigenen Pull Request (#485, Kachel 31.12.2026). Status: Im Test.
+- Auftrag vom 31.12.2026: Meilensteine einheitlich benannt, alle offenen Issues in 0.19.0 und freigegeben, alles in einem Pull Request. Status: Erledigt.
+- #463 Glas, #464, #466 und #467 Korrekturen, #465 Sitemap, #474–#478 und #480–#483 Bausteine (KONZEPT-BAUSTEINE §2.53, §2.72, §2.92–2.99). Status: Erledigt.
+- #479 (Systemzustand) und #484 (Core auf der Testseite) kamen in einem eigenen Pull Request (#485, Kachel 31.12.2026). Status: Erledigt.
 - Datenschutz zu #476, #480, #481 und #482 unabhängig geprüft, nichts Blockierendes, drei Hinweise umgesetzt. Status: Erledigt.
-- Selbst gewählt, noch zu bestätigen. Status: Offen.
+- Selbst gewählt, mit dem Abhaken von #463, #465, #481 und #483 am 01.01.2027 übernommen. Status: Erledigt.
   - Glas nutzt die Symbole Campus 2D, Karten mit 65 % und Leisten mit 82 % Deckkraft.
   - Einstiegslinks in der Sitemap sind von selbst an.
   - Das Datenbankschema zeichnet der Baustein ohne Mermaid, ohne Vollbild und Download.
@@ -26,8 +36,8 @@ nachführen.
 - DS-Entscheid zu Glas, Rückfrage bei «Zurück» und erneuter Bestätigung: EduKSX-Architektur#503 (`triage`). Status: Offen.
 - Code-Review vor dem Merge (Kachel 31.12.2026): sechs Fehler behoben. Suche in «Zugriff je Seite» und «Umgebungsvariablen», Glas in Safari und
   Firefox, Balken im Monat mit `monthEvents="all"`, Rückfrage bei Links und Suche (`leavePage`), Anmeldung über Ident mit `RouterLinks`,
-  Menüs der Kopfzeile im Stil Glas. Status: Im Test.
-- PR #486. Referenzbilder: acht neue Seiten, dazu Kalender, Sitemap, Stil, Erscheinungsbild und Sprache neu (Termine beginnen oben im Kasten). Status: Im Test.
+  Menüs der Kopfzeile im Stil Glas. Status: Erledigt.
+- PR #486. Referenzbilder: acht neue Seiten, dazu Kalender, Sitemap, Stil, Erscheinungsbild und Sprache neu (Termine beginnen oben im Kasten). Status: Erledigt.
 
 ## Nachtrag 31.12.2026 – Test-UI für den Core (#484, #479)
 
@@ -106,7 +116,7 @@ nachführen.
   Status: Erledigt.
 - Gegenüber den Ansichtsbildern: Seite hell etwas heller (Kontrastprüfung), dunkel dunklere Seite mit den Kartenfarben des
   Farbschemas, weil ein Stil keine Farb-Tokens setzt. Status: Erledigt.
-- Glas ist nicht verworfen, bleibt vorgemerkt. Status: Offen.
+- Glas ist nicht verworfen, umgesetzt in 0.19.0 (#463). Status: Erledigt.
 - Übernahme in die Module mit dem nächsten Release, zusammen mit #427 (Text von `colorSchemeInitScript()`). Status: Offen.
 
 ## Nachtrag 27.12.2026 – Modul-Symbole: ein Satz je Stil (#427)
@@ -300,7 +310,7 @@ nachführen.
   Klar, Campus 2D, Campus 3D; Startbild `PublicHero`. Werte in `tokens/stile.json`. Status: Erledigt.
 - Nicht geprüft: Screenreader, Einbau in einem Modul (Schrift, CSP `img-src data:`, eigene Seitenfläche). Status: Offen.
 - Architektur DS20: Technik, Modul-Symbole und Vorgabe dort noch als «OFFEN» geführt, nachführen (Issue EduKSX-Architektur#450). Status: Offen.
-- Clay: umgesetzt, siehe Nachtrag 27.12.2026. Status: Erledigt. Glas: umgesetzt, siehe Nachtrag 31.12.2026. Status: Im Test.
+- Clay: umgesetzt, siehe Nachtrag 27.12.2026. Status: Erledigt. Glas: umgesetzt, siehe Nachtrag 31.12.2026. Status: Erledigt.
 - #260 (PR #261, Registry im Designlabor): Testliste im Browser durchgegangen, 20 Kombinationen hell und dunkel, Handy
   und Desktop, ohne Befund. Gemergt am 25.12.2026. Status: Erledigt.
 

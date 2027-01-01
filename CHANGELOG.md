@@ -9,6 +9,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+**In Kürze:** Neu ist der Stil «Glas» mit durchscheinenden Karten. Wer ein Formular mit offenen Eingaben verlässt, wird jetzt auch
+bei der Zurück-Taste gefragt. Auf grossen Bildschirmen öffnet sich das Eingabefenster beim Knopf oder in der Mitte. Der
+Kalender zeigt im Monat auf Wunsch alle Termine. Für Fachleute gibt es neue Seiten zu Systemzustand, Datenbank und Zugriff. In
+einigen Modulen ist beim Umstieg etwas anzupassen, das steht bei «Übernahme nötig».
+
 ### Hinzugefügt
 
 - **Stil Glas (#463):** Fünfter Stil neben Klassisch, Campus, Bühne und Clay: durchscheinende Karten auf einem ruhigen Verlauf. Mit
