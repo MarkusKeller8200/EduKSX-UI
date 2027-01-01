@@ -1,6 +1,6 @@
 # EduKSX-Icon-Set
 
-30 Icons der Produktfamilie EduKSX in den Farben des CI MarKusSXCH (CI-Manual v1.0, Markenfortschreibung v1.1).
+31 Icons der Produktfamilie EduKSX in den Farben des CI MarKusSXCH (CI-Manual v1.0, Markenfortschreibung v1.1).
 **Status: freigegeben** am 09.11.2026 (12 Icons) und 13.11.2026 (Intranet, Timetable, Staffing, Ops) und 22.11.2026 (Flow, Planner; Shop als Einkaufswagen, Portal als Elternteil und Kind, neun neue Icons, #52) durch Markus
 Keller. Änderungen an Motiven oder Farben brauchen eine neue Freigabe.
 
@@ -22,24 +22,24 @@ erstellen keine eigenen Icons; welches Modul welche Icons nutzt, steht in `src/c
 
 Namen: `eduksx` (Familie) und `eduksx-<schlüssel>` für glossary, codex, core, ident, shop, licence, portal, connect,
 services, sign, time, intranet, timetable, staffing, ops, flow, planner, websnapshot, api, aiconverter, mcp, bill,
-ticket, booking, checklist, absence, ai, registry, healthcare.
+ticket, booking, checklist, absence, ai, registry, healthcare, finance.
 
 ## Campus 2D und 3D (#287)
 
-`campus/2d`, `campus/2d-dark`, `campus/3d`, `campus/3d-dark`: alle 30 Motive als Modul-Symbole (in der Oberfläche wählbar ist 2D), übernommen aus
+`campus/2d`, `campus/2d-dark`, `campus/3d`, `campus/3d-dark`: alle 31 Motive als Modul-Symbole (in der Oberfläche wählbar ist 2D), übernommen aus
 dem Designlabor (Campus V4). Freigegeben am 25.12.2026 durch die projektverantwortliche Person. Nur in der Oberfläche über `ModuleSymbol`;
 App-Icons, Favicons und Logo bleiben im Set oben. `npm run tokens` macht daraus die nachladbaren Dateien des Pakets.
 
 ## Bühne flach und Podest
 
-`buehne/flach`, `buehne/flach-dark`, `buehne/podest`, `buehne/podest-dark`: alle 30 Motive aus vollen Flächen ohne
+`buehne/flach`, `buehne/flach-dark`, `buehne/podest`, `buehne/podest-dark`: alle 31 Motive aus vollen Flächen ohne
 Verlauf. Freigegeben am 27.12.2026 durch die projektverantwortliche Person. «Flach» ist in der Oberfläche wählbar,
 «Podest» und Campus 3D sind nur für Internet- und Produktseiten (`<ModuleSymbol set="buehne-podest" />`). Quelle ist
 `buehne/build.py` (braucht `pip install shapely`), danach `npm run tokens`.
 
 ## Clay
 
-`clay/2d`, `clay/2d-dark`: alle 30 Motive für den Stil Clay. Motive und Farben wie «Bühne flach», darüber Glanz und Schatten am Rand.
+`clay/2d`, `clay/2d-dark`: alle 31 Motive für den Stil Clay. Motive und Farben wie «Bühne flach», darüber Glanz und Schatten am Rand.
 Freigegeben am 27.12.2026 durch die projektverantwortliche Person. Quelle ist `clay/build.py`; nach einer Änderung an «Bühne flach»
 neu ausführen, danach `npm run tokens`.
 
@@ -82,6 +82,7 @@ neu ausführen, danach `npm run tokens`.
 | AI | Drei Funken (gewählt 23.11.2026, #61) |
 | Registry | Blatt mit drei Register-Reitern (gewählt 06.12.2026, #75) |
 | Healthcare | Schild mit Herz (gewählt 10.12.2026, #202) |
+| Finance | Tabelle mit Münze (gewählt 01.01.2027, #488) |
 
 ## Im Code
 

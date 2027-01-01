@@ -9,8 +9,9 @@ nachführen.
 
 - Auftrag vom 01.01.2027: Issues im Test abhaken und schliessen, danach die finale Version. Status: In Arbeit.
 - #463–#467, #474–#478 und #480–#483 auf diese Anweisung abgehakt und geschlossen, Meilenstein 0.19.0. Status: Erledigt.
-- #368, #398 und #399 brauchen echte Geräte bzw. Excel. Status: Offen.
-- #488 (Icon für EduKSX-Finance) und #489 (Core-Seiten mit dem Core-Testhost), beide `triage`. Status: Offen.
+- #368, #398 und #399 brauchen echte Geräte bzw. Excel, per Kachel nach 0.20.0 verschoben. Status: Offen.
+- #488: Icon EduKSX-Finance, Motiv H «Tabelle mit Münze» von Markus gewählt, in allen Varianten und Stilen. Status: Erledigt.
+- #489: Der Core-Testhost liefert heute nur den E-Mail-Versand, zuerst braucht es Daten-Adressen in EduKSX-Core. Status: Offen.
 - #492, Kachel «Jetzt umsetzen, dann Release»: Einstellungen von Hand als geprüft eingetragen, Projekt-Board als bewusste Abweichung.
   Status: Erledigt.
 - Nach dem Release je Modul ein Issue zur Übernahme anlegen. Status: Offen.

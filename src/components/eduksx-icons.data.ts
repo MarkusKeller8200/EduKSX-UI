@@ -310,6 +310,15 @@ export const eduksxIcons = {
       { tag: "path", role: "k", fill: true, attrs: {"d": "M12 16.2c-2.6-1.7-4-3.2-4-5 0-1.3 1-2.3 2.2-2.3.8 0 1.4.4 1.8 1 .4-.6 1-1 1.8-1 1.2 0 2.2 1 2.2 2.3 0 1.8-1.4 3.3-4 5Z"} },
     ],
   },
+  "finance": {
+    name: "EduKSX-Finance",
+    meaning: "Tabelle mit Münze: Budget und Kostenkontrolle",
+    elements: [
+      { tag: "path", role: "base", fill: false, attrs: {"d": "M20.5 9.8V5.5a2 2 0 0 0-2-2h-13a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4.3"} },
+      { tag: "path", role: "sx", fill: false, attrs: {"d": "M4.5 9h15M9 9.9v9.6M4.5 14.7H9"} },
+      { tag: "circle", role: "k", fill: true, attrs: {"cx": 16.7, "cy": 16.7, "r": 4.7} },
+    ],
+  },
 } satisfies Record<string, EduksxIconDef>;
 
 export type EduksxIconName = keyof typeof eduksxIcons;

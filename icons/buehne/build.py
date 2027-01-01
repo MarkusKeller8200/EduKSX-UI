@@ -1,4 +1,4 @@
-"""Modul-Symbole im Stil «Bühne»: 30 Motive, flach (Oberfläche) und auf dem Podest (Internet- und Produktseiten).
+"""Modul-Symbole im Stil «Bühne»: 31 Motive, flach (Oberfläche) und auf dem Podest (Internet- und Produktseiten).
 
 Freigegeben am 27.12.2026 durch die projektverantwortliche Person. Motive und Farben nur nach neuer Freigabe ändern.
 Rollen: e = Violett, k = Orange, sx = Blau, n = Neutral, w = Aussparung, P* = Podest.
@@ -96,8 +96,9 @@ M = {
 'ai': [('e',star(9.4,13.2,9.2),0),('k',star(18.8,5.4,4.6),0),('sx',star(19,18.6,3.4),0)],
 'registry': [('k',R(17,4,5,4.4,.8),0),('n',R(17,9.8,5,4.4,.8),0),('e',R(17,15.6,5,4.4,.8),0),('sx',R(2.6,1.8,16,20.4,1.5),1),('w',R(6,6,9.2,2.3,.6),2),('w',R(6,10.4,9.2,2.3,.6),2),('w',R(6,14.8,5.6,2.3,.6),2)],
 'healthcare': [('sx',shield,0),('w',heart.buffer(1.5),1),('k',heart,2)],
+'finance': [('e',R(1.8,2.2,19.4,18.4,1.6),0),('sx',R(1.8,2.2,19.4,5.4,1.4),1)]+[('w',R(x,y,w,3.6,.6),1) for x,w in ((4.3,3.6),(9.3,9.4)) for y in (9.7,14.7)]+[('k',C(17.2,17,5.2),2)],
 }
-AKZENT = {k: v for k, v in dict(core='e',ident='sx',shop='k',licence='k',portal='k',connect='sx',services='k',sign='sx',time='e',intranet='sx',timetable='e',staffing='sx',ops='e',flow='k',planner='sx',websnapshot='e',api='k',aiconverter='k',mcp='sx',bill='e',ticket='k',booking='sx',checklist='k',absence='e',ai='k',registry='sx',healthcare='sx',codex='e',glossary='e',eduksx='k').items()}
+AKZENT = {k: v for k, v in dict(core='e',ident='sx',shop='k',licence='k',portal='k',connect='sx',services='k',sign='sx',time='e',intranet='sx',timetable='e',staffing='sx',ops='e',flow='k',planner='sx',websnapshot='e',api='k',aiconverter='k',mcp='sx',bill='e',ticket='k',booking='sx',checklist='k',absence='e',ai='k',registry='sx',healthcare='sx',finance='e',codex='e',glossary='e',eduksx='k').items()}
 
 def polys(g): return [orient(p, 1) for p in (g.geoms if hasattr(g, 'geoms') else [g]) if p.geom_type == 'Polygon']
 f = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.')

@@ -385,6 +385,20 @@ EXTRA_HEALTHCARE = {
 }
 
 
+# EduKSX-Finance (#488, Motiv H «Tabelle mit Münze», gewählt von Markus 01.01.2027)
+EXTRA_FINANCE = {
+    "eduksx-finance": {
+        "name": "EduKSX-Finance",
+        "meaning": "Tabelle mit Münze: Budget und Kostenkontrolle",
+        "els": [
+            ("path", "base", dict(d="M20.5 9.8V5.5a2 2 0 0 0-2-2h-13a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4.3"), "s"),
+            ("path", "sx", dict(d="M4.5 9h15M9 9.9v9.6M4.5 14.7H9"), "s"),
+            ("circle", "k", dict(cx=16.7, cy=16.7, r=4.7), "f"),
+        ],
+    },
+}
+
+
 ICONS.update(EXTRA)
 ICONS.update(EXTRA_FLOW)
 ICONS.update(EXTRA_PLANNER)
@@ -392,6 +406,7 @@ ICONS.update(EXTRA_NEU)
 ICONS.update(EXTRA_AI)
 ICONS.update(EXTRA_REGISTRY)
 ICONS.update(EXTRA_HEALTHCARE)
+ICONS.update(EXTRA_FINANCE)
 DRAFTS = {}  # neue Entwürfe hier eintragen; erscheinen nicht in EduksxIcon
 
 
