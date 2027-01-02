@@ -11,6 +11,7 @@ nachführen.
   Release sind nicht freigegeben. Status: Im Test.
 - Grundlage ist EduKSX-Core PR #697, gelesen im Stand `4a52463`. Nach dessen Merge die Schnittstelle nochmals vergleichen. Status: Offen.
 - Ablauf mit einem echten Microsoft 365 und mit dem Core-Testhost prüfen. Status: Offen.
+- PR #523 (Entwurf). Referenzbilder der Seite «E-Mail-Versand» in allen vier Varianten neu. Status: Im Test.
 - Übernahme zuerst in EduKSX-Registry (EduKSX-Registry#1071), mit beiden Wegen. Status: Offen.
 
 ## Nachtrag 02.01.2027 – Anleitung zum Mailversand im Formular (#518)
