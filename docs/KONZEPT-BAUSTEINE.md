@@ -899,14 +899,14 @@ CSV mit Semikolon, Tabulator oder Komma (erkennt das Trennzeichen an der ersten 
 
 ### 2.52a CSV lesen und schreiben (#503) – `readTextFile`, `csvText`, `downloadCsv`
 
-Experimentell. Status: Im Test. `DataTable` («Exportieren», `toCsv`), «Liste einladen» (2.76) und «Liste importieren» (2.102) nutzen denselben Code.
+Experimentell. Status: Erledigt. `DataTable` («Exportieren», `toCsv`), «Liste einladen» (2.76) und «Liste importieren» (2.102) nutzen denselben Code.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | `readTextFile` liest UTF-8, UTF-16 mit Kennung und sonst Windows-1252, so speichert Excel «CSV» | Im Test |
-| 2 | `downloadCsv(name, zeilen)`: Semikolon, Zeilenende CRLF, mit BOM für die Umlaute | Im Test |
-| 3 | Beginnt ein Feld mit `=`, `+`, `-`, `@`, Tabulator oder Wagenrücklauf, auch nach Leerzeichen, steht «'» davor: Excel rechnet es nicht als Formel, sofern Semikolon das Trennzeichen ist (Vorgabe in der Schweiz). Gleiche Regel wie im Core, nur reine Zahlen wie `-5` bleiben Zahlen. Gilt auch für Titel | Im Test |
-| 4 | `ListInput` entfernt dieses Zeichen beim Einlesen wieder, sonst bekäme das Modul `'+41 …` | Im Test |
+| 1 | `readTextFile` liest UTF-8, UTF-16 mit Kennung und sonst Windows-1252, so speichert Excel «CSV» | Erledigt |
+| 2 | `downloadCsv(name, zeilen)`: Semikolon, Zeilenende CRLF, mit BOM für die Umlaute | Erledigt |
+| 3 | Beginnt ein Feld mit `=`, `+`, `-`, `@`, Tabulator oder Wagenrücklauf, auch nach Leerzeichen, steht «'» davor: Excel rechnet es nicht als Formel, sofern Semikolon das Trennzeichen ist (Vorgabe in der Schweiz). Gleiche Regel wie im Core, nur reine Zahlen wie `-5` bleiben Zahlen. Gilt auch für Titel | Erledigt |
+| 4 | `ListInput` entfernt dieses Zeichen beim Einlesen wieder, sonst bekäme das Modul `'+41 …` | Erledigt |
 
 Alles geschieht im Browser. Dateien mit Personendaten, die der Server erzeugt, kommen weiterhin aus dem Core (Rechte, Protokoll).
 
@@ -1750,17 +1750,17 @@ Umsetzung am 02.01.2027 durch den `privacy-reviewer` (KI-Agent, keine Rechtsausk
 
 ### 2.102 Liste importieren (#504) – `ListInput`, `ImportResult`
 
-Kennung `EDX-UI:listenimport`. Experimentell. Status: Im Test. Seitenmuster: KONZEPT-OBERFLAECHE §3.15. Datenschutz: am 02.01.2027
+Kennung `EDX-UI:listenimport`. Experimentell. Status: Erledigt. Seitenmuster: KONZEPT-OBERFLAECHE §3.15. Datenschutz: am 02.01.2027
 durch den `privacy-reviewer` (KI-Agent, keine Rechtsauskunft) geprüft, «mit Auflagen», unten eingearbeitet.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | `ListInput`: Datei wählen oder aus Excel einfügen, Titelzeile abwählbar, Spalten zuordnen (2.52). Die Zeilennummer ist die aus Excel, auch mit leeren Zeilen dazwischen; beim Einfügen zählt sie ab der ersten kopierten Zeile | Im Test |
-| 2 | Die Liste bleibt im Browser. Erst «Prüfen» gibt die Zeilen weiter, und nur die zugeordneten Spalten. Nichts wird gespeichert, beim Verlassen ist alles weg | Im Test |
-| 3 | Höchstens 500 Zeilen und 1 MB als Vorgabe, auch beim Einfügen. Das Feld ist ohne Rechtschreibprüfung, weil manche Browser den Text dafür an einen Dienst senden | Im Test |
-| 4 | `ImportResult` zeigt je Zeile Nummer, Status als Text (bereit, braucht Genehmigung, schon da, Fehler), Grund und die Spalten des Moduls, oben die Zusammenfassung, dazu «Nur Fehler» | Im Test |
-| 5 | Dieselbe Ansicht vor und nach dem Übernehmen (`applied`). Übernommen wird erst auf Knopfdruck, mit fehlerhaften Zeilen erst nach Rückfrage (O15) | Im Test |
-| 6 | «Fehler als CSV» enthält nur die Spalten des Moduls, Zeile und Grund. Ein Hinweis sagt, dass die Datei nach Gebrauch zu löschen ist | Im Test |
+| 1 | `ListInput`: Datei wählen oder aus Excel einfügen, Titelzeile abwählbar, Spalten zuordnen (2.52). Die Zeilennummer ist die aus Excel, auch mit leeren Zeilen dazwischen; beim Einfügen zählt sie ab der ersten kopierten Zeile | Erledigt |
+| 2 | Die Liste bleibt im Browser. Erst «Prüfen» gibt die Zeilen weiter, und nur die zugeordneten Spalten. Nichts wird gespeichert, beim Verlassen ist alles weg | Erledigt |
+| 3 | Höchstens 500 Zeilen und 1 MB als Vorgabe, auch beim Einfügen. Das Feld ist ohne Rechtschreibprüfung, weil manche Browser den Text dafür an einen Dienst senden | Erledigt |
+| 4 | `ImportResult` zeigt je Zeile Nummer, Status als Text (bereit, braucht Genehmigung, schon da, Fehler), Grund und die Spalten des Moduls, oben die Zusammenfassung, dazu «Nur Fehler» | Erledigt |
+| 5 | Dieselbe Ansicht vor und nach dem Übernehmen (`applied`). Übernommen wird erst auf Knopfdruck, mit fehlerhaften Zeilen erst nach Rückfrage (O15) | Erledigt |
+| 6 | «Fehler als CSV» enthält nur die Spalten des Moduls, Zeile und Grund. Ein Hinweis sagt, dass die Datei nach Gebrauch zu löschen ist | Erledigt |
 
 - **Beim Modul bleibt:** nur nötige Felder verlangen, Prüfung auf dem Server auch beim Übernehmen, Rechte (auch was «schon da» verrät),
   Protokoll ohne Inhalte, und die Zeilen bei `onRestart` und beim Verlassen verwerfen.
@@ -1768,21 +1768,21 @@ durch den `privacy-reviewer` (KI-Agent, keine Rechtsauskunft) geprüft, «mit Au
 
 ### 2.103 Seitenabschnitt und Kopfband (#502) – `PageSection`, `SectionNote`, `PageHeader` mit `variant="band"`
 
-Kennung `EDX-UI:seitenabschnitt`, Kopfband bei `EDX-UI:karten`. `PageSection` experimentell. Status: Im Test. Vorlage: Seitenstil D aus EduKSX-Ident.
+Kennung `EDX-UI:seitenabschnitt`, Kopfband bei `EDX-UI:karten`. `PageSection` experimentell. Status: Erledigt. Vorlage: Seitenstil D aus EduKSX-Ident.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | `PageHeader` kennt `back` (Rücksprung als Link), `badges` (Kennzeichen unter dem Titel) und `variant="band"` mit ruhiger Fläche. Ohne diese Angaben bleibt er unverändert | Im Test |
-| 2 | `PageSection`: Titel, wahlweise Nummer, Erklärung, Inhalt im Rahmen, ab «sm» zweispaltig oder mit `columns={1}` einspaltig | Im Test |
-| 3 | `SectionNote` in der Erklärung statt einer grossen Hinweisbox über der Seite | Im Test |
-| 4 | `framed={false}` für Inhalte mit eigenem Rahmen, z. B. Tabellen | Im Test |
-| 5 | Jeder Abschnitt ist nach seinem Titel benannt und mit `id` ein Sprungziel. Die Nummer wird nicht vorgelesen | Im Test |
+| 1 | `PageHeader` kennt `back` (Rücksprung als Link), `badges` (Kennzeichen unter dem Titel) und `variant="band"` mit ruhiger Fläche. Ohne diese Angaben bleibt er unverändert | Erledigt |
+| 2 | `PageSection`: Titel, wahlweise Nummer, Erklärung, Inhalt im Rahmen, ab «sm» zweispaltig oder mit `columns={1}` einspaltig | Erledigt |
+| 3 | `SectionNote` in der Erklärung statt einer grossen Hinweisbox über der Seite | Erledigt |
+| 4 | `framed={false}` für Inhalte mit eigenem Rahmen, z. B. Tabellen | Erledigt |
+| 5 | Jeder Abschnitt ist nach seinem Titel benannt und mit `id` ein Sprungziel. Die Nummer wird nicht vorgelesen | Erledigt |
 
 | Baustein | Wofür | Status |
 | --- | --- | --- |
-| `PageHeader` | Kopf jeder Seite; als Band über mehreren Abschnitten | Im Test |
+| `PageHeader` | Kopf jeder Seite; als Band über mehreren Abschnitten | Erledigt |
 | `PictureHeader` (2.38a) | Kopf mit Bild, hält die Höhe beim Seitenwechsel | Erledigt |
-| `PageSection` | Teil einer Seite, von oben nach unten gelesen | Im Test |
+| `PageSection` | Teil einer Seite, von oben nach unten gelesen | Erledigt |
 | `Card` (2.38) | einzelnes Stück in einem Raster | Erledigt |
 | `FieldGroup` (2.25) | Felder innerhalb eines Formulars, mit `legend` | Erledigt |
 

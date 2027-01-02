@@ -28,7 +28,9 @@ nachführen.
 - Nach dem Release Übernahme je Modul: eigene Dateien für Passkey, Betreiberin, Tabellenrahmen, Blättern und Startskript ersetzen. Für
   Glossary und Registry bestehen Issues (Glossary#964, Registry#1050). Status: Offen.
 - #502, #503 und #504 am 02.01.2027 freigegeben und aus 0.21.0 in 0.20.0 verschoben, PR #520 mit dem Fokus-Fix zu #498 (KONZEPT-BAUSTEINE §2.52a, §2.102, §2.103). Referenzbilder: zwei neue Seiten
-  («Liste importieren», «Seitenabschnitt»), alle bisherigen Seiten unverändert. Status: Im Test.
+  («Liste importieren», «Seitenabschnitt»), alle bisherigen Seiten unverändert. Gemergt, per Kachel abgehakt
+  und geschlossen. Status: Erledigt.
+- Nicht geprüft zu #502 bis #504: echtes Excel (mit #368 verbinden), Screenreader (#399), Übernahme in Ident. Status: Offen.
 - Meilenstein 0.21.0 ist damit leer. Status: Offen.
 - 0.22.0 bis 0.25.0 sind geplant, aber nicht freigegeben. #508 Nr. 4 (Download) widerspricht KONZEPT-ADMINSEITEN E3-1, Entscheid vor
   0.23.0. Status: Offen.
