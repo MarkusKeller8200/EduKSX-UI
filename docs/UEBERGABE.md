@@ -42,8 +42,8 @@ nachführen.
   («Liste importieren», «Seitenabschnitt»), alle bisherigen Seiten unverändert. Gemergt, per Kachel abgehakt
   und geschlossen. Status: Erledigt.
 - Nicht geprüft zu #502 bis #504: echtes Excel (mit #368 verbinden), Screenreader (#399), Übernahme in Ident. Status: Offen.
-- #522 (Mit Microsoft anmelden) ist in 0.20.0 enthalten. Das Issue bleibt für den Test mit einem echten Microsoft 365 offen und steht
-  darum in 0.25.0. Status: Im Test.
+- #522 (Mit Microsoft anmelden) ist in 0.20.0 enthalten und geschlossen. Der Versuch mit einem echten Microsoft 365 steht in #525.
+  Status: Offen.
 - 0.21.0 «Bausteine aus den Modulen und Adminseiten»: Auftrag vom 02.01.2027, so viel wie möglich, zuerst Wünsche aus Modulen und
   kleine Issues. Status: In Arbeit.
 - 0.22.0 bis 0.25.0 sind geplant, aber nicht freigegeben. #508 Nr. 4 (Download) widerspricht KONZEPT-ADMINSEITEN E3-1, Entscheid vor
