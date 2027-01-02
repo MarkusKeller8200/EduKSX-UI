@@ -61,6 +61,8 @@ export const DATEI_ZU_BAUSTEIN = {
     'wide-content': 'tabelle',
     'operator-details': 'betreiberin',
     'passkey-list': 'passkeys',
+    'list-import': 'listenimport',
+    'page-section': 'seitenabschnitt',
     stepper: 'schrittanzeige',
     toggle: 'umschalter',
     'split-view': 'geteilte-ansicht',

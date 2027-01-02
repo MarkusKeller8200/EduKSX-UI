@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { csvCell, saveCsv } from '../lib/csv';
 import { useHandy } from '../lib/use-handy';
 import { Alert } from './alert';
 import { ValueBadge, type ValueColor } from './badge';
@@ -161,11 +162,7 @@ export function nextSort(rules: SortRule[], key: string, add: boolean): SortRule
     return list.slice(0, 3);
 }
 
-function csvCell(s: string) {
-    return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
-
-/** CSV für Excel (Semikolon, Zahlen ohne Tausendertrennzeichen). */
+/** CSV für Excel (Semikolon, Zahlen ohne Tausendertrennzeichen). Kein Feld wird als Formel gelesen (#503). */
 export function toCsv<T extends DataRow>(rows: T[], columns: DataColumn<T>[]): string {
     const mit = columns.filter((c) => !c.action);
     const head = mit.map((c) => csvCell(c.label)).join(';');
@@ -1069,12 +1066,7 @@ export function DataTable<T extends DataRow>({
     };
 
     const exportCsv = () => {
-        const blob = new Blob(['﻿' + toCsv(gefiltert, cols)], { type: 'text/csv;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${exportName}.csv`;
-        a.click();
-        window.setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        saveCsv(`${exportName}.csv`, toCsv(gefiltert, cols));
     };
 
     const allShownSelected = shown.length > 0 && shown.every((r) => selected.includes(r.id));

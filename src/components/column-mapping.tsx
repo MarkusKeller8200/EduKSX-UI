@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { cn } from '../lib/cn';
 import { normalizeSearch } from './combobox';
 import { NativeSelect } from './field';
+import { parseCsv } from '../lib/csv';
 import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
@@ -16,45 +17,7 @@ export type ImportTarget = { key: string; label: string; required?: boolean; /**
 /** Zielfeld → Spaltenindex der Datei (oder `null` = nicht importieren) */
 export type ColumnMap = Record<string, number | null>;
 
-export function parseCsv(text: string, delimiter?: ';' | ',' | '\t'): string[][] {
-    return parseCsvRows(text, delimiter).filter((z) => z.some((f) => f.trim() !== ''));
-}
-
-/** Wie `parseCsv`, mit leeren Zeilen: Der Index entspricht der Zeile in Excel. Nicht Teil der Schnittstelle. */
-export function parseCsvRows(text: string, delimiter?: ';' | ',' | '\t'): string[][] {
-    const inhalt = text.replace(/^﻿/, '');
-    const ersteZeile = inhalt.split(/\r?\n/, 1)[0] ?? '';
-    const trenner = delimiter ?? ([';', '\t', ','] as const).reduce((best, d) => (ersteZeile.split(d).length > ersteZeile.split(best).length ? d : best), ';' as ';' | ',' | '\t');
-    const zeilen: string[][] = [];
-    let zeile: string[] = [];
-    let feld = '';
-    let inQuotes = false;
-    for (let i = 0; i < inhalt.length; i++) {
-        const c = inhalt[i];
-        if (inQuotes) {
-            if (c === '"' && inhalt[i + 1] === '"') {
-                feld += '"';
-                i++;
-            } else if (c === '"') inQuotes = false;
-            else feld += c;
-        } else if (c === '"') inQuotes = true;
-        else if (c === trenner) {
-            zeile.push(feld);
-            feld = '';
-        } else if (c === '\n' || c === '\r') {
-            if (c === '\r' && inhalt[i + 1] === '\n') i++;
-            zeile.push(feld);
-            zeilen.push(zeile);
-            zeile = [];
-            feld = '';
-        } else feld += c;
-    }
-    if (feld !== '' || zeile.length > 0) {
-        zeile.push(feld);
-        zeilen.push(zeile);
-    }
-    return zeilen;
-}
+export { parseCsv };
 
 export function guessMapping(headers: string[], targets: ImportTarget[]): ColumnMap {
     const norm = headers.map((h) => normalizeSearch(h).replace(/[^a-z0-9]/g, ''));

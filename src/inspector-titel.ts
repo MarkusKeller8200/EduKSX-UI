@@ -116,5 +116,7 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     zugehoerigkeiten: 'Zugehörigkeiten der Schule',
     'zweiter-faktor': 'Zweiten Faktor einrichten (TwoFactorSetup)',
     passkeys: 'Passkeys (PasskeyList)',
+    listenimport: 'Liste importieren (ListInput, ImportResult)',
+    seitenabschnitt: 'Seitenabschnitt (PageSection)',
     betreiberin: 'Angaben zur Betreiberin (OperatorDetails)',
 };

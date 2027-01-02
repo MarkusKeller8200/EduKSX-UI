@@ -1,7 +1,8 @@
 # EduKSX-UI – Projektstand
 
 > Stand 02.01.2027 (0.20.0 in Arbeit): Startskript als Datei (#496), Angaben zur Betreiberin (#497), Passkeys (#498), breite Tabellen (#501)
-> und Blättern ohne Gesamtzahl (#505), KONZEPT-BAUSTEINE §2.4, §2.20a, §2.100, §2.101. Status: Erledigt.
+> und Blättern ohne Gesamtzahl (#505), KONZEPT-BAUSTEINE §2.4, §2.20a, §2.100, §2.101. Status: Erledigt. Seitenabschnitte (#502), CSV (#503)
+> und Liste importieren (#504), §2.52a, §2.102, §2.103. Status: Im Test.
 >
 > Stand 02.01.2027 (nach 0.19.0): Hinweis zu geteilten Geräten vor «Passkey einrichten» (#510, KONZEPT-BAUSTEINE §2.81). Status: Erledigt.
 
