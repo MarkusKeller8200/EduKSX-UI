@@ -69,7 +69,7 @@ EduKSX-Core `docs/TESTEN.md`). Erste Seite: «E-Mail-Versand» (`MailConnections
 | Seite | Inhalt | Status |
 | --- | --- | --- |
 | «E-Mail-Versand» (`core-mail`) | Beispieldaten oder Core-Testhost | Erledigt |
-| «E-Mail-Versand»: Anleitungen für Microsoft 365 und Infomaniak (#518) | feste Texte im Baustein, allgemein für alle Schulen | Im Test |
+| «E-Mail-Versand»: Anleitungen für Microsoft 365 und Infomaniak (#518) | feste Texte im Baustein, allgemein für alle Schulen | Erledigt |
 | «Systemzustand» (`core-system`, #479) | nur Beispieldaten | Erledigt |
 | «Rechte und Rollen» (`core-rechte`, #484) | nur Beispieldaten; Zuordnung, Matrix und Rechteübersicht am selben Stand | Erledigt |
 | «Ablauf der Anmeldung» (`core-anmeldung`, #484) | nur Beispieldaten; mit Absicht ohne Eingabefelder | Erledigt |
