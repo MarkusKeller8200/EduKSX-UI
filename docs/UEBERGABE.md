@@ -7,9 +7,11 @@ nachführen.
 
 ## Nachtrag 02.01.2027 – Anleitung zum Mailversand im Formular (#518)
 
-- Auftrag vom 02.01.2027: Die Anleitung für Microsoft 365 und Infomaniak steht direkt in den Modulen, über `MailConnections`. Status: Im Test.
+- Auftrag vom 02.01.2027: Die Anleitung für Microsoft 365 und Infomaniak steht direkt in den Modulen, über `MailConnections`. PR #519 gemergt, #518 per Kachel
+  vom 02.01.2027 abgehakt und geschlossen, Meilenstein 0.20.0. Status: Erledigt.
 - Befehle für Exchange Online in einem echten Microsoft 365 prüfen (erster Fall: Registry Test, MarKusSX-Operation#445). Status: Offen.
-- Registry und Glossary erhalten die Anleitung mit dem Update auf die Version, die #518 enthält. Status: Offen.
+- Registry (EduKSX-Registry#1068) und Glossary (EduKSX-Glossary#972) erhalten die Anleitung mit dem Update auf 0.20.0, Issues mit `triage`.
+  Status: Offen.
 
 ## Nachtrag 02.01.2027 – Version 0.20.0 und Versionsplan bis 0.25.0
 
