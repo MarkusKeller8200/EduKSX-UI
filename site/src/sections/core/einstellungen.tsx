@@ -3,9 +3,11 @@ import { Alert } from '../../../../src/components/alert';
 import { Badge, type BadgeVariant } from '../../../../src/components/badge';
 import { Button } from '../../../../src/components/button';
 import { NativeSelect, SettingRow } from '../../../../src/components/field';
+import { ModuleSettings } from '../../../../src/components/module-settings';
 import { Switch } from '../../../../src/components/switch';
 import { Example } from '../../ui';
 import { BausteinSeite } from '../bausteine/vorlage';
+import { EINSTELLUNGEN } from './admin-demo';
 import { Verbindlichkeit } from './verbindlichkeit';
 
 /*
@@ -113,6 +115,24 @@ function Liste() {
     );
 }
 
+/** Einstellungen (#514): `ModuleSettings` mit erfundenen Daten */
+function Fertig() {
+    const [daten, setDaten] = useState(EINSTELLUNGEN);
+    return (
+        <ModuleSettings
+            data={daten}
+            onStep={async (s) =>
+                setDaten((d) => ({
+                    ...d,
+                    items: d.items.map((i) =>
+                        s.step === 'save' ? (i.key in s.values ? { ...i, value: s.values[i.key], source: 'administration' } : i) : i.key === s.key ? { ...i, set: s.value !== null, source: s.value !== null ? 'administration' : 'default' } : i,
+                    ),
+                }))
+            }
+        />
+    );
+}
+
 export function CoreEinstellungenSeite() {
     return (
         <BausteinSeite
@@ -122,6 +142,9 @@ export function CoreEinstellungenSeite() {
                     <Example label="Zum Bedienen">
                         <Liste />
                     </Example>
+                    <Example label="Fertiger Baustein mit Gruppen und letzten Änderungen (zum Bedienen)">
+                        <Fertig />
+                    </Example>
                 </div>
             }
             code={`
@@ -130,6 +153,10 @@ $settings->define('comments', ['type' => 'bool', 'label' => 'Kommentare', 'defau
 
 // Herkunft an die Oberfläche geben. Bei Umgebung und Geheimnis nie den Wert mitgeben
 $settings->source('comments')->label();
+
+// Fertige Seite: Seite «Einstellungen» aus EduKSX-Core ab 0.22.0, Prop settings
+import { ModuleSettings } from '@eduksx/ui/experimental';
+<ModuleSettings data={settings} onStep={(s) => senden(\`/admin/einstellungen/\${s.step}\`, s)} />
 `}
             pruefen={[
                 'Jeder Wert nennt seine Herkunft: Umgebung, Administration oder Vorgabe',

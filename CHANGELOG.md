@@ -19,6 +19,16 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `EDX-UI:core-sicherungen`
 - **Mail-Protokoll (#509):** `MailLog` zeigt gescheiterte, wartende und versandte Mails mit verständlichem Grund, Empfänger nur mit eigenem
   Recht. Experimenteller Einstieg. `EDX-UI:core-mail-protokoll`
+- **Konten verwalten (#495):** `AccountManagement` zeigt Konten, sperrt sie mit festem Grund und setzt den zweiten Faktor zurück, auch mit
+  zweiter Person. Experimenteller Einstieg. `EDX-UI:core-konten`
+- **Servicekonten (#507):** `ServiceAccounts` verwaltet Zugänge für Programme. Ein Token erscheint genau einmal. Experimenteller Einstieg.
+  `EDX-UI:core-servicekonten`
+- **Rollenanträge und Einstellungen (#514):** `RoleRequests` mit zweiter Person, `ModuleSettings` mit Herkunft und letzten Änderungen.
+  Experimenteller Einstieg. `EDX-UI:core-rollenantraege`, `EDX-UI:core-einstellungen`
+- **Laufzeit, Aufträge und Sicherheitsprotokoll (#515):** `RuntimeInfo`, `JobQueue` und `SecurityLogView`, das Protokoll erst nach Zweck und
+  Geschäftsnummer. Experimenteller Einstieg. `EDX-UI:core-laufzeit`, `EDX-UI:core-auftraege`, `EDX-UI:core-sicherheitsprotokoll`
+- **Auskunft, Papierkorb, Archiv und Löschfristen (#516):** `DisclosureRequests`, `TrashList`, `ArchiveOffers` und `RetentionPreview`.
+  Experimenteller Einstieg. `EDX-UI:core-auskunft`, `EDX-UI:core-papierkorb`, `EDX-UI:core-archiv`, `EDX-UI:core-loeschvorschau`
 
 ### Geändert
 

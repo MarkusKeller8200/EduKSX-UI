@@ -246,3 +246,28 @@ export type { BackupItem, BackupListProps, BackupProblem } from './components/ba
 export { MailLog } from './components/mail-log';
 export type { MailLogData, MailLogProps } from './components/mail-log';
 export type { StoredTimeZone } from './lib/server-time';
+
+// Administrationsseiten zu EduKSX-Core, 0.21.0 (#495, #507, #514, #515, #516, KONZEPT-BAUSTEINE 2.108 bis 2.119)
+export type { AdminAccountHit, AdminPageProps, AdminPerson, AdminStepAnswer } from './lib/admin-page';
+export { RuntimeInfo } from './components/runtime-info';
+export type { RuntimeInfoData, RuntimeInfoProps } from './components/runtime-info';
+export { JobQueue } from './components/job-queue';
+export type { JobQueueData, JobQueueProps, JobQueueStep } from './components/job-queue';
+export { RetentionPreview } from './components/retention-preview';
+export type { RetentionPreviewData, RetentionPreviewProps, SmallCount } from './components/retention-preview';
+export { TrashList } from './components/trash-list';
+export type { TrashListData, TrashListProps } from './components/trash-list';
+export { ArchiveOffers } from './components/archive-offers';
+export type { ArchiveOffersData, ArchiveOffersProps, ArchiveOffersStep } from './components/archive-offers';
+export { RoleRequests } from './components/role-requests';
+export type { RoleRequestStatus, RoleRequestsData, RoleRequestsProps, RoleRequestsStep } from './components/role-requests';
+export { ModuleSettings } from './components/module-settings';
+export type { ModuleSettingsData, ModuleSettingsProps, ModuleSettingsStep, SettingItem, SettingValue } from './components/module-settings';
+export { AccountManagement } from './components/account-management';
+export type { AccountManagementData, AccountManagementProps, AccountManagementStep, AccountResetResult, ExtraAccountRow, ManagedAccountItem } from './components/account-management';
+export { ServiceAccounts } from './components/service-accounts';
+export type { ServiceAccountItem, ServiceAccountsData, ServiceAccountsProps, ServiceAccountsStep, ServiceTokenItem, ServiceTokenResult } from './components/service-accounts';
+export { SecurityLogView } from './components/security-log';
+export type { SecurityLogData, SecurityLogEntry, SecurityLogFilter, SecurityLogPage, SecurityLogStep, SecurityLogSubject, SecurityLogViewProps } from './components/security-log';
+export { DisclosureRequests } from './components/disclosure-requests';
+export type { DisclosureItem, DisclosureRequestsData, DisclosureRequestsProps, DisclosureStep } from './components/disclosure-requests';
