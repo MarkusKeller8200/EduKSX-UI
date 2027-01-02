@@ -66,7 +66,7 @@ export const MENUE: MenueGruppe[] = [
         kurz: 'Daten',
         unter: [
             { titel: 'Tabellen und Listen', seiten: ['tabelle', 'tabellen', 'aktive-filter', 'auswahlleiste'] },
-            { titel: 'Text und Einträge', seiten: ['text', 'eintrag', 'karten', 'seitenabschnitt', 'begriff', 'codeblock', 'markdown', 'kurzbezeichnung', 'geschuetzter-wert'] },
+            { titel: 'Text und Einträge', seiten: ['text', 'textvergleich', 'eintrag', 'karten', 'seitenabschnitt', 'begriff', 'codeblock', 'markdown', 'kurzbezeichnung', 'geschuetzter-wert'] },
             { titel: 'Kennzahlen', seiten: ['badges', 'kleinzahl', 'fortschritt', 'diagramme'] },
             { titel: 'Verlauf und Gliederung', seiten: ['zeitleiste', 'history-list', 'akkordeon', 'scrollbereich'] },
         ],
@@ -84,7 +84,7 @@ export const MENUE: MenueGruppe[] = [
             { titel: 'KI', seiten: ['ki-unterhaltung', 'ki-nachvollziehbarkeit', 'ki-datenschutz'] },
             { titel: 'Verwaltung', seiten: ['recht', 'pruefergebnis', 'freigabeweg', 'aufgabeneingang', 'soll-ist', 'funktionendiagramm', 'zugriff-je-seite', 'umgebungsvariablen', 'datenbankschema'] },
             { titel: 'Ablage', seiten: ['ablage', 'abgleich'] },
-            { titel: 'Core', seiten: ['core-mail', 'core-anmeldung', 'core-konten', 'core-rechte', 'core-einstellungen', 'core-system', 'core-protokoll'] },
+            { titel: 'Core', seiten: ['core-mail', 'core-mail-protokoll', 'core-anmeldung', 'core-konten', 'core-rechte', 'core-einstellungen', 'core-system', 'core-sicherungen', 'core-protokoll'] },
         ],
     },
     {

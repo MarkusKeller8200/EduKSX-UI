@@ -12,6 +12,7 @@ import { HeaderTools, pagesFromNav, type HeaderTool } from '../../../../src/comp
 import { PageAccess, type PageAccessEntry } from '../../../../src/components/page-access';
 import { RouterLinks } from '../../../../src/components/router-links';
 import type { NavGroup } from '../../../../src/components/side-nav';
+import { FreshnessNotice, useFreshness } from '../../../../src/components/freshness';
 import { StepUpDialog, useStepUp, type StepUpAfter } from '../../../../src/components/step-up-dialog';
 import { ToggleGroup } from '../../../../src/components/toggle';
 import type { ViewWidth } from '../../../../src/components/view-width-toggle';
@@ -249,6 +250,35 @@ function BestaetigungBeispiel({ after, label }: { after: StepUpAfter; label: str
     );
 }
 
+/* Ablauf ausserhalb der Seite (#506): Der Server ist hier die Uhr des Browsers. */
+const jetzt = () => Date.now() / 1000;
+
+function AblaufBeispiel() {
+    const [auth, setAuth] = useState(() => ({ serverNow: jetzt(), freshUntil: jetzt() + 100 }));
+    const freshness = useFreshness(auth);
+    const gilt = (sekunden: number) => setAuth({ serverNow: jetzt(), freshUntil: jetzt() + sekunden });
+    return (
+        <Example label="Bestätigung beim Anmeldedienst: Hinweis vor und nach dem Ablauf" className="grid gap-4">
+            <FreshnessNotice freshness={freshness} href="#/erneute-bestaetigung" validMinutes={10} />
+            <Field label="Bemerkung" id="bestaetigung-ablauf" hint="Bleibt stehen, weil die Bestätigung im neuen Tab geschieht.">
+                <Input defaultValue="Bitte bis Freitag erledigen" />
+            </Field>
+            <div className="flex flex-wrap gap-2">
+                <Button disabled={!freshness.canChange}>Speichern</Button>
+                <Button variant="outline" onClick={() => gilt(600)}>
+                    Beispiel: bestätigt
+                </Button>
+                <Button variant="outline" onClick={() => gilt(100)}>
+                    Beispiel: läuft bald ab
+                </Button>
+                <Button variant="outline" onClick={() => gilt(0)}>
+                    Beispiel: abgelaufen
+                </Button>
+            </div>
+        </Example>
+    );
+}
+
 export function ErneuteBestaetigungSeite() {
     return (
         <BausteinSeite
@@ -257,6 +287,7 @@ export function ErneuteBestaetigungSeite() {
                     <Alert>Im Beispiel gilt der Code {RICHTIG}. Ob eine Bestätigung nötig ist und ob der Code stimmt, entscheidet im Modul allein der Server.</Alert>
                     <BestaetigungBeispiel after="manual" label="Aktion danach selbst nochmals auslösen" />
                     <BestaetigungBeispiel after="repeat" label="Aktion läuft danach von selbst weiter, mit Passkey" />
+                    <AblaufBeispiel />
                 </div>
             }
             code={`
@@ -273,6 +304,15 @@ if (antwort.status === 423) await stepUp.request();
 <StepUpDialog {...stepUp.dialog}                          // sagt von selbst, was danach geschieht
   onConfirm={async ({ code }) => (await pruefen(code)).fehler}   // Meldung bei Fehler, sonst nichts
   onPasskey={mitPasskey} />                                 // weglassen: ohne Passkey
+
+// Bestätigung beim Anmeldedienst (andere Seite): Zeiten vom Server in Sekunden, einmal je Seite
+const freshness = useFreshness({
+  serverNow: auth.now,
+  freshUntil: auth.freshUntil,
+  onRefresh: () => router.reload({ only: ['auth'] }),       // nie die ganze Seite, sonst gehen Eingaben verloren
+});
+<FreshnessNotice freshness={freshness} href="/portal/bestaetigen?zurueck=/portal/rollen" unsaved={dirty} validMinutes={10} />
+<Button disabled={!freshness.canChange}>Speichern</Button>  // nur Anzeigehilfe, der Server prüft immer
 `}
             pruefen={[
                 'Falscher Code: Meldung im Fenster, das Feld ist leer und hat den Fokus',
@@ -280,6 +320,7 @@ if (antwort.status === 423) await stepUp.request();
                 'Abbrechen, Esc und Klick daneben: «Abgebrochen, nichts geändert.»',
                 'Oben muss die Aktion nochmals gewählt werden, unten läuft sie von selbst weiter',
                 'Handy: Fenster ganz im Bild, Zifferntastatur',
+                'Ablauf: «läuft bald ab» und «abgelaufen» ändern den Hinweis und «Speichern», die Bemerkung und der Fokus bleiben',
             ]}
         />
     );

@@ -233,3 +233,16 @@ export type { PageSectionProps } from './components/page-section';
 // «Mit Microsoft anmelden» in MailConnections (#522, Core #695); stabil, sobald Core die Schnittstelle veröffentlicht hat
 export { MICROSOFT_SIGN_IN_LABELS } from './lib/core-mail';
 export type { MailAuthMethod, MicrosoftSignInResult } from './lib/core-mail';
+
+// Ablauf der Bestätigung, Textvergleich, Sicherungen und Mail-Protokoll, 0.21.0 (#499, #506, #508, #509, KONZEPT-BAUSTEINE 2.95, 2.105 bis 2.107)
+export { FreshnessNotice, useFreshness } from './components/freshness';
+export type { Freshness, FreshnessNoticeProps, FreshnessOptions, FreshnessState } from './components/freshness';
+export { TextComparison } from './components/text-comparison';
+export type { TextComparisonProps, TextComparisonView } from './components/text-comparison';
+export { compareTexts, textParagraphs } from './lib/text-diff';
+export type { TextChange } from './lib/text-diff';
+export { BackupList } from './components/backup-list';
+export type { BackupItem, BackupListProps, BackupProblem } from './components/backup-list';
+export { MailLog } from './components/mail-log';
+export type { MailLogData, MailLogProps } from './components/mail-log';
+export type { StoredTimeZone } from './lib/server-time';

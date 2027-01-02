@@ -1677,6 +1677,20 @@ Kennung `EDX-UI:erneute-bestaetigung`. Status: Erledigt. Datenschutz: Status Erl
   Person die Aktion selbst nochmals aus. Das Fenster sagt, was von beidem geschieht.
 - Esc, Klick daneben und Seite verlassen heissen abgebrochen: Es ändert sich nichts. Der Code wird nicht gespeichert.
 
+**Bestätigung beim Anmeldedienst (#506)** – `useFreshness`, `FreshnessNotice`. Status: Im Test. Datenschutz: am 02.01.2027 durch einen KI-Agenten
+geprüft (keine Rechtsauskunft), Auflagen umgesetzt.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| 1 | Die Restzeit rechnet mit der Uhr des Servers. Alte Angaben aus dem Verlauf des Browsers verlängern sie nicht | Im Test |
+| 2 | Hinweis zwei Minuten vor dem Ablauf und danach, mit Link zur Bestätigung. Er wird höflich angesagt, der Fokus bleibt | Im Test |
+| 3 | War die Bestätigung gültig oder sind Eingaben offen, öffnet der Link einen neuen Tab. Beim Zurückkehren fragt die Seite den Stand neu ab | Im Test |
+| 4 | `canChange` sagt Knöpfen, ob Ändern voraussichtlich geht. Der Server prüft jeden Schritt selbst | Im Test |
+| 5 | Verlinkt wird nur die eigene Herkunft oder `https`, ohne Zugangsdaten. Der Baustein hängt nichts an | Im Test |
+
+**Beim Modul bleibt:** `onRefresh` lädt nur die Angaben zur Anmeldung, sonst gehen Eingaben verloren. Rückkehrziel nur als Pfad, ohne
+Abfragewerte. Status: Offen.
+
 ### 2.96 Werkzeuge der Kopfzeile (#475) – `HeaderTools`, `pagesFromNav`
 
 Kennung `EDX-UI:kopfzeilen-werkzeuge`. Status: Erledigt.
@@ -1805,6 +1819,52 @@ Datenschutz: am 02.01.2027 durch einen KI-Agenten geprüft (keine Rechtsauskunft
 - **Beim Modul bleibt:** Recht und zweiter Faktor auf Start und Rückkehr, `code` und `state` nicht im Zugriffsprotokoll des Webservers. Status: Offen.
 - **Bei Schule und Betrieb bleibt:** Vertrag zu Microsoft 365, Löschfrist der gesendeten E-Mails; stellt der Betrieb die App, auch dessen
   Zugriff vertraglich regeln. Status: Offen.
+
+### 2.105 Textfassungen vergleichen (#499) – `TextComparison`, `compareTexts`
+
+Kennung `EDX-UI:textvergleich`. Status: Im Test.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| 1 | Absatz für Absatz: neu, gestrichen, geändert. Die Art steht als Wort am Absatz, dazu Balken und Strich | Im Test |
+| 2 | Geänderte Absätze zeigen die Wörter; unter 35 % gemeinsamer Wörter gilt ein Absatz als gestrichen und neu | Im Test |
+| 3 | «Nur Änderungen» blendet Gleiches aus und zeigt die Überschrift der Stelle | Im Test |
+| 4 | Fertige Änderungen vom Server (`changes`) im Format von EduKSX-Codex. Die Absätze zählt das Modul dann gleich wie der Server | Im Test |
+| 5 | Der Aufwand wächst mit der Zahl der Änderungen. Bei sehr vielen vergleicht `diffWords` zuerst Zeilen, darin Wörter | Im Test |
+
+`AiDiff` nutzt denselben Vergleich und dieselben Markierungen, Aussehen und Schnittstelle bleiben. Fussnoten, Tabellen und Anker zeichnet das
+Modul mit `renderParagraph`.
+
+### 2.106 Sicherungen (#508) – `BackupList`
+
+Kennung `EDX-UI:core-sicherungen`. Status: Im Test. Grundlage: KONZEPT-ADMINSEITEN S2, E3-1, E3-2; Daten `backups` aus EduKSX-Core ab 0.22.0.
+Datenschutz: am 02.01.2027 durch einen KI-Agenten geprüft (keine Rechtsauskunft), Auflagen umgesetzt.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| 1 | Erstellt, Zustand, Herkunft, Anlass, Grösse, aufbewahrt bis. Zustand immer als Text und Symbol | Im Test |
+| 2 | Nur ansehen: kein Download und kein Wiederherstellen (E3-1). Der Wunsch nach einem Download in #508 entfällt damit | Im Test |
+| 3 | Nie Dateiname, Pfad oder Kennung. Unbekannte Werte stehen als «unbekannt» | Im Test |
+| 4 | Eigene Meldung für: keine Ablage eingerichtet, Ablage nicht lesbar, keine Sicherung gefunden | Im Test |
+| 5 | Auf Wunsch Warnung, wenn die letzte brauchbare Sicherung zu alt ist (`warnAfterHours`) | Im Test |
+
+EduKSX-Core meldet heute nicht, ob die Ablage nicht lesbar ist. Status: Offen.
+
+### 2.107 Mail-Protokoll (#509) – `MailLog`
+
+Kennung `EDX-UI:core-mail-protokoll`. Status: Im Test. Grundlage: KONZEPT-ADMINSEITEN S3, E3-3, E3-7; Daten `MailLog::overview()` aus EduKSX-Core.
+Datenschutz: am 02.01.2027 durch einen KI-Agenten geprüft (keine Rechtsauskunft), Auflagen umgesetzt.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| 1 | Drei Bereiche: gescheitert, wartend, versandt | Im Test |
+| 2 | Empfänger nur mit dem Recht `mail_recipients.read` und nur maskiert wie im Core, sonst «ausgeblendet» mit Begründung | Im Test |
+| 3 | Fehlerschlüssel stehen als Satz da, unbekannte als allgemeiner Satz. Eigene Sätze mit `errorTexts` | Im Test |
+| 4 | «Erneut senden» und «Verwerfen» nur, wenn das Modul sie übergibt; sie erhalten nur die Kennung. Verwerfen fragt nach | Im Test |
+| 5 | Hinweis: weder Inhalt noch Betreff im Protokoll, Löschung spätestens nach 90 Tagen | Im Test |
+| 6 | Zeiten ohne Zone gelten als Schweizer Zeit, ausser das Modul sagt `storedIn="UTC"` | Im Test |
+
+**Beim Modul bleibt:** Rechte auf Route und Aktionen, `no-store`, Bezeichnungen der Mails und Verbindungen ohne Personendaten. Status: Offen.
 
 ## 3. Technik und Tokens
 

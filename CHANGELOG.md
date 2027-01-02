@@ -9,6 +9,21 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Textfassungen vergleichen (#499):** `TextComparison` zeigt zwei Fassungen Absatz für Absatz, auf Wunsch nur die Änderungen, und nimmt
+  fertige Änderungen vom Server. Experimenteller Einstieg. `EDX-UI:textvergleich`
+- **Hinweis vor Ablauf der Bestätigung (#506):** `useFreshness` und `FreshnessNotice` warnen, bevor eine Bestätigung beim Anmeldedienst
+  abläuft; Eingaben bleiben stehen. Experimenteller Einstieg. `EDX-UI:erneute-bestaetigung`
+- **Sicherungen (#508):** `BackupList` zeigt die Sicherungen aus EduKSX-Core ab 0.22.0, nur zum Ansehen. Experimenteller Einstieg.
+  `EDX-UI:core-sicherungen`
+- **Mail-Protokoll (#509):** `MailLog` zeigt gescheiterte, wartende und versandte Mails mit verständlichem Grund, Empfänger nur mit eigenem
+  Recht. Experimenteller Einstieg. `EDX-UI:core-mail-protokoll`
+
+### Geändert
+
+- **Vergleich langer Texte (#499):** `diffWords` und `AiDiff` stocken bei langen Texten nicht mehr. `EDX-UI:ki-nachvollziehbarkeit`
+
 ## [0.20.0] – 2027-01-02
 
 **In Kürze:** Listen lassen sich jetzt als Datei oder direkt aus Excel einlesen. Für jede Zeile steht da, was geschieht und was nicht

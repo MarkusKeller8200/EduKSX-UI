@@ -1,4 +1,7 @@
 import {
+    GitCompareArrows,
+    DatabaseBackup,
+    MailSearch,
     FileInput,
     ListOrdered,
     Building2,
@@ -185,6 +188,9 @@ export const SEITEN_ICONS: Record<string, LucideIcon> = {
     'zweiter-faktor': QrCode,
     passkeys: FingerprintPattern,
     listenimport: FileInput,
+    textvergleich: GitCompareArrows,
+    'core-sicherungen': DatabaseBackup,
+    'core-mail-protokoll': MailSearch,
     seitenabschnitt: ListOrdered,
     betreiberin: Building2,
     menue: Menu,

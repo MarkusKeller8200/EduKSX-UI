@@ -1,6 +1,8 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { Button } from './button';
+import { diffWords, type DiffPart } from '../lib/text-diff';
+import { DiffMark } from '../lib/diff-mark';
 import { ToggleGroup } from './toggle';
 import { ChevronDownSymbol, ErrorSymbol, FileSymbol, SearchSymbol, SparklesSymbol, SpinnerSymbol, SuccessSymbol, ClockSymbol, WrenchSymbol } from './symbols';
 import { texts, tr, tx, useUiLanguage } from '../lib/i18n';
@@ -181,37 +183,8 @@ export function AiTrace({ steps, defaultOpen = false, className }: { steps: AiTr
 
 /* ---------------- Änderungen vergleichen ---------------- */
 
-export type DiffPart = { kind: 'gleich' | 'neu' | 'weg'; text: string };
-
-/** Unterschied zweier Texte nach Wörtern (`woerter`) oder Zeilen (`zeilen`), kleinste Änderung (LCS). */
-export function diffWords(before: string, after: string, mode: 'woerter' | 'zeilen' = 'woerter'): DiffPart[] {
-    const teile = (s: string) => (mode === 'zeilen' ? s.split(/(?<=\n)/) : s.split(/(\s+)/).filter((x) => x !== ''));
-    const a = teile(before);
-    const b = teile(after);
-    const m = a.length;
-    const n = b.length;
-    const L: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
-    for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-    const out: DiffPart[] = [];
-    const add = (kind: DiffPart['kind'], text: string) => {
-        const last = out[out.length - 1];
-        if (last && last.kind === kind) last.text += text;
-        else out.push({ kind, text });
-    };
-    let i = 0;
-    let j = 0;
-    while (i < m && j < n) {
-        if (a[i] === b[j]) {
-            add('gleich', a[i]);
-            i++;
-            j++;
-        } else if (L[i + 1][j] >= L[i][j + 1]) add('weg', a[i++]);
-        else add('neu', b[j++]);
-    }
-    while (i < m) add('weg', a[i++]);
-    while (j < n) add('neu', b[j++]);
-    return out;
-}
+/** Vergleich und Markierung teilt sich `AiDiff` mit `TextComparison` (2.105). */
+export { diffWords, type DiffPart };
 
 export type AiDiffProps = {
     before: string;
@@ -227,24 +200,16 @@ export function AiDiff({ before, after, title, onAccept, onReject, className }: 
     useUiLanguage();
     const [mode, setMode] = useState<'woerter' | 'zeilen'>('woerter');
     const [ansicht, setAnsicht] = useState<'markiert' | 'nebeneinander'>('markiert');
-    const teile = diffWords(before, after, mode);
+    const teile = useMemo(() => diffWords(before, after, mode), [before, after, mode]);
     const neu = teile.filter((t) => t.kind === 'neu').length;
     const weg = teile.filter((t) => t.kind === 'weg').length;
     const stueck = (t: DiffPart, k: number) =>
         t.kind === 'gleich' ? (
             <span key={k}>{t.text}</span>
-        ) : t.kind === 'neu' ? (
-            <ins key={k} className="mx-px rounded-sm px-0.5 bg-success-soft text-foreground underline decoration-success decoration-2 underline-offset-2">
-                <span className="sr-only">{tr('[eingefügt:')} </span>
-                {t.text}
-                <span className="sr-only">]</span>
-            </ins>
         ) : (
-            <del key={k} className="mx-px rounded-sm px-0.5 bg-destructive-soft text-foreground line-through decoration-destructive decoration-2">
-                <span className="sr-only">{tr('[entfernt:')} </span>
+            <DiffMark key={k} kind={t.kind}>
                 {t.text}
-                <span className="sr-only">]</span>
-            </del>
+            </DiffMark>
         );
     return (
         <section data-edx="ki-nachvollziehbarkeit" data-slot="ai-diff" className={cn('rounded-lg border border-border bg-card', className)} aria-label={typeof title === 'string' ? title : tr('Änderungen der KI')}>
