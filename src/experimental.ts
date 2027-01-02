@@ -222,3 +222,7 @@ export { createPasskey, passkeyFailureText, signInWithPasskey } from './lib/pass
 export type { PasskeyFailure, PasskeyRequest, PasskeyResult } from './lib/passkey';
 export { PasskeyList } from './components/passkey-list';
 export type { PasskeyActionResult, PasskeyEntry, PasskeyListProps } from './components/passkey-list';
+
+// «Mit Microsoft anmelden» in MailConnections (#522, Core #695); stabil, sobald Core die Schnittstelle veröffentlicht hat
+export { MICROSOFT_SIGN_IN_LABELS } from './lib/core-mail';
+export type { MailAuthMethod, MicrosoftSignInResult } from './lib/core-mail';

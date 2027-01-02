@@ -5,18 +5,18 @@ import { Collapsible } from './toggle';
 
 /*
  * Anleitungen zum Einrichten des E-Mail-Versands (#518), direkt in `MailConnections`: Microsoft 365 (Graph, Senden
- * nur aus dem Absenderpostfach) und Infomaniak (SMTP). Allgemein für alle Module, ohne Angaben einzelner Schulen.
+ * nur aus dem Absenderpostfach, oder mit angemeldetem Versandkonto, #522) und Infomaniak (SMTP). Allgemein für alle Module, ohne Angaben einzelner Schulen.
  * Beim Ändern der Befehle gilt die Anleitung von Microsoft (Link unten).
  */
 
-export type MailGuideKind = 'microsoft' | 'infomaniak';
+export type MailGuideKind = 'microsoft' | 'microsoft-account' | 'infomaniak';
 
 const INFOMANIAK_HOST = 'mail.infomaniak.com';
 const MICROSOFT_RBAC = 'https://learn.microsoft.com/exchange/permissions-exo/application-rbac';
 
 /** Passende Anleitung zu den Angaben im Formular, sonst null. */
-export function mailGuideFor(provider: string, host: string): MailGuideKind | null {
-    if (provider === 'microsoft') return 'microsoft';
+export function mailGuideFor(provider: string, host: string, authMethod?: 'app' | 'account'): MailGuideKind | null {
+    if (provider === 'microsoft') return authMethod === 'account' ? 'microsoft-account' : 'microsoft';
     return provider === 'smtp' && host.trim().toLowerCase() === INFOMANIAK_HOST ? 'infomaniak' : null;
 }
 
@@ -80,6 +80,36 @@ function MicrosoftGuide() {
     );
 }
 
+function MicrosoftAccountGuide({ sharedApp }: { sharedApp: boolean }) {
+    return (
+        <div className="grid grid-cols-1 gap-4">
+            <Steps label={tr('In Microsoft 365 (Informatik der Schule)')}>
+                <li>{tx('Ein eigenes Konto mit Postfach nur für den Versand anlegen, z. B. {0}. Ein freigegebenes Postfach oder ein Alias genügt nicht.', <C>noreply@schule.example</C>)}</li>
+                <li>{tr('Das Konto schützen: eigenes, starkes Passwort und zweiter Faktor, Zugang nur für wenige Personen.')}</li>
+                {sharedApp ? (
+                    <li>{tr('Die App-Registrierung stellt der Betrieb. Eine eigene ist nur nötig, wenn die Schule das verlangt.')}</li>
+                ) : (
+                    <>
+                        <li>{tr('In Entra ID eine App nur für diesen Zweck und nur für den eigenen Mandanten registrieren, Plattform «Web», mit der Umleitungs-URI aus dem Formular.')}</li>
+                        <li>{tx('Die delegierte Berechtigung {0} von Microsoft Graph hinzufügen, nicht die Anwendungsberechtigung. Sie gälte für alle Postfächer.', <C>Mail.Send</C>)}</li>
+                        <li>{tr('Ein Clientgeheimnis erstellen und das Ablaufdatum im Kalender eintragen. Nach Ablauf werden keine E-Mails mehr verschickt.')}</li>
+                        <li>{tr('In Entra ID bei der Unternehmensanwendung «Zuweisung erforderlich» einschalten und nur das Versandkonto und den zustimmenden Admin zuweisen.')}</li>
+                    </>
+                )}
+            </Steps>
+            <Steps label={tr('Hier im Formular')}>
+                <li>{tr('Vorlage «Microsoft 365» wählen, dann «Mit dem Versandkonto anmelden».')}</li>
+                {!sharedApp && <li>{tr('Mandant, Client-ID und Client-Secret der App-Registrierung eintragen.')}</li>}
+                <li>{tr('Absender: Adresse des Versandkontos.')}</li>
+                <li>{tr('Speichern, «Mit Microsoft anmelden» und bei Microsoft das Versandkonto wählen. Verlangt Microsoft 365 die Zustimmung eines Admins, «Als Microsoft-Admin zustimmen» ankreuzen.')}</li>
+                <li>{tr('Eine Testmail senden.')}</li>
+            </Steps>
+            <p>{tr('Ein neues Passwort allein beendet die Anmeldung nicht sicher. Bei Verdacht auf Missbrauch in Entra ID die Sitzungen des Versandkontos widerrufen und hier neu anmelden.')}</p>
+            <p>{tr('Gesendete E-Mails liegen im Absenderpostfach unter «Gesendete Elemente». Die Schule legt fest, wer Zugriff hat und wann gelöscht wird.')}</p>
+        </div>
+    );
+}
+
 function InfomaniakGuide() {
     return (
         <div className="grid grid-cols-1 gap-4">
@@ -98,13 +128,18 @@ function InfomaniakGuide() {
     );
 }
 
-/** Aufklappbare Anleitung, zu Beginn geschlossen. */
-export function MailGuide({ kind }: { kind: MailGuideKind }) {
+const guideTitle = (kind: MailGuideKind) =>
+    kind === 'microsoft' ? tr('Anleitung: Versand über Microsoft 365')
+        : kind === 'microsoft-account' ? tr('Anleitung: Microsoft 365 mit angemeldetem Versandkonto')
+            : tr('Anleitung: Versand über Infomaniak');
+
+/** Aufklappbare Anleitung, zu Beginn geschlossen. `sharedApp`: Der Betrieb stellt die App-Registrierung. */
+export function MailGuide({ kind, sharedApp = false }: { kind: MailGuideKind; sharedApp?: boolean }) {
     useUiLanguage();
     return (
         <div data-edx="core-mail" data-slot="mail-guide" className="min-w-0">
-            <Collapsible title={kind === 'microsoft' ? tr('Anleitung: Versand über Microsoft 365') : tr('Anleitung: Versand über Infomaniak')}>
-                {kind === 'microsoft' ? <MicrosoftGuide /> : <InfomaniakGuide />}
+            <Collapsible title={guideTitle(kind)}>
+                {kind === 'microsoft' ? <MicrosoftGuide /> : kind === 'microsoft-account' ? <MicrosoftAccountGuide sharedApp={sharedApp} /> : <InfomaniakGuide />}
             </Collapsible>
         </div>
     );
