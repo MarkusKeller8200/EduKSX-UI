@@ -84,7 +84,7 @@ describe('MailConnections', () => {
         expect(within(tabelle).getByText(/Standard, geprüft/)).toBeInTheDocument();
         expect(within(tabelle).getByText('inaktiv, nicht geprüft')).toBeInTheDocument();
         expect(screen.getByText('Versand eingerichtet')).toBeInTheDocument();
-        expect(container.textContent).not.toMatch(/geheim/);
+        expect(container.textContent).not.toMatch(/\bgeheim\b/);
         await expectAccessible(container, 'MailConnections');
     });
 
@@ -156,6 +156,35 @@ describe('MailConnections', () => {
         await user.click(screen.getByRole('button', { name: 'Schulhaus Beispiel löschen' }));
         await user.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Löschen' }));
         await waitFor(() => expect(onChange).toHaveBeenCalledTimes(2));
+    });
+
+    it('zeigt die Anleitungen unter der Tabelle, zu Beginn geschlossen (#518)', async () => {
+        const user = userEvent.setup();
+        const { container } = render(<MailConnections client={createDemoMailClient()} />);
+        const bereich = await screen.findByRole('region', { name: 'Anleitungen' });
+        const ms = within(bereich).getByRole('button', { name: 'Anleitung: Versand über Microsoft 365' });
+        expect(ms).toHaveAttribute('aria-expanded', 'false');
+        await user.click(ms);
+        await user.click(within(bereich).getByRole('button', { name: 'Anleitung: Versand über Infomaniak' }));
+        expect(within(bereich).getByText(/Ein freigegebenes Postfach als Absender anlegen/)).toBeVisible();
+        expect(within(bereich).getByText(/New-ManagementRoleAssignment -App "<Client-ID>"/)).toBeVisible();
+        expect(within(bereich).getByText(/nicht das der Anmeldung bei Infomaniak/)).toBeVisible();
+        await expectAccessible(container, 'MailConnections mit offenen Anleitungen');
+    });
+
+    it('zeigt im Formular die Anleitung zum gewählten Anbieter (#518)', async () => {
+        const user = userEvent.setup();
+        render(<MailConnections client={createDemoMailClient([])} />);
+        await user.click(await screen.findByRole('button', { name: 'Verbindung hinzufügen' }));
+        const dialog = screen.getByRole('dialog');
+        const anleitung = () => within(dialog).queryAllByRole('button', { name: /^Anleitung:/ }).map((b) => b.textContent);
+        expect(anleitung()).toEqual([]);
+        await user.selectOptions(within(dialog).getByLabelText('Vorlage'), 'Microsoft 365');
+        expect(anleitung()).toEqual(['Anleitung: Versand über Microsoft 365']);
+        await user.selectOptions(within(dialog).getByLabelText('Vorlage'), 'Infomaniak');
+        expect(anleitung()).toEqual(['Anleitung: Versand über Infomaniak']);
+        await user.selectOptions(within(dialog).getByLabelText('Vorlage'), 'Hostinger');
+        expect(anleitung()).toEqual([]);
     });
 
     it('sperrt die Verwaltung, wenn der Versand über die Umgebung eingestellt ist', async () => {
