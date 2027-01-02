@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { cn } from '../lib/cn';
 import { IconButton, TOGGLE_GROUP_CLASSES } from './button';
 import { MoonSymbol, SunMoonSymbol, SunSymbol } from './symbols';
+import { COLOR_SCHEME_INIT_SCRIPT } from '../lib/init-script';
 import { texts, tr, useUiLanguage } from '../lib/i18n';
 
 /** Farbschema der Person: hell, dunkel oder wie das Betriebssystem (Vorgabe). */
@@ -32,11 +33,9 @@ export function resolveDark(scheme: ColorScheme): boolean {
  * nur den festen Schlüssel `eduksx:farbschema` aus `localStorage` (gleicher Speicher in allen Modulen, #72; kein
  * Cookie, nie `location` oder `location.hash`) und setzt `.dark` und `color-scheme`, bevor die Seite gezeichnet wird.
  * Setzt auch den Kontrastmodus (`eduksx:kontrast`, DS19) und das Erscheinungsbild (`eduksx:stil`, `eduksx:modul-symbole`, `eduksx:theme`, `eduksx:dichte`,
- * `eduksx:bewegung`, `eduksx:transparenz`, DS20–DS22). Der Text ist fest, ohne eingesetzte Werte (#77, CodeQL js/bad-code-sanitization). Bei einer Script-CSP mit Nonce
- * einbinden.
+ * `eduksx:bewegung`, `eduksx:transparenz`, DS20–DS22). Bei einer Script-CSP mit Nonce einbinden; erlaubt sie nur Dateien,
+ * `@eduksx/ui/startskript.js` im `<head>` vor dem CSS laden (#496, gleicher Text).
  */
-const COLOR_SCHEME_INIT_SCRIPT =
-    "(function(){try{var s=localStorage.getItem('eduksx:farbschema');if(s!=='light'&&s!=='dark')s='system';var d=s==='dark'||(s==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';if(localStorage.getItem('eduksx:kontrast')==='an')r.setAttribute('data-kontrast','an');var t=localStorage.getItem('eduksx:theme');if(t==='eduksx')r.removeAttribute('data-theme');else if(t&&/^[a-z0-9-]{1,40}$/.test(t))r.setAttribute('data-theme',t);var f=localStorage.getItem('eduksx:stil');if(f==='klassisch')r.removeAttribute('data-stil');else if(f==='campus'||f==='buehne'||f==='clay'||f==='glas')r.setAttribute('data-stil',f);var y=localStorage.getItem('eduksx:modul-symbole');if(y==='campus-3d')y='campus-2d';if(y==='stil')r.removeAttribute('data-symbole');else if(y==='klar'||y==='campus-2d'||y==='buehne-flach'||y==='clay')r.setAttribute('data-symbole',y);var k=localStorage.getItem('eduksx:dichte');if(k==='normal')r.removeAttribute('data-dichte');else if(k==='kompakt'||k==='komfortabel')r.setAttribute('data-dichte',k);var m=localStorage.getItem('eduksx:bewegung');if(m==='an')r.removeAttribute('data-bewegung');else if(m==='aus')r.setAttribute('data-bewegung','aus');var p=localStorage.getItem('eduksx:transparenz');if(p==='an')r.removeAttribute('data-transparenz');else if(p==='aus')r.setAttribute('data-transparenz','aus');}catch(e){}})();";
 
 export function colorSchemeInitScript(): string {
     return COLOR_SCHEME_INIT_SCRIPT;

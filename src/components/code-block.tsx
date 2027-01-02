@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { cn } from '../lib/cn';
 import { CheckSymbol, CopySymbol } from './symbols';
+import { useSidewaysScroll } from '../lib/sideways-scroll';
 import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
  * Baustein «Codeblock» (Daten anzeigen, KONZEPT-BAUSTEINE 2.45): Code, Konsolenausgabe und Vergleiche mit Kopfzeile,
  * Zeilennummern und «Kopieren» – für API-Tester, Plugins und Skripte. Schrift JetBrains Mono, nicht übersetzt
- * (translate="no"), lange Zeilen scrollen im Block (mit Tab erreichbar). Zeilennummern werden nicht mitkopiert.
+ * (translate="no"), lange Zeilen scrollen im Block (nur dann mit Tab erreichbar, #501). Zeilennummern werden nicht mitkopiert.
  * Vergleich: Zeilen mit «+» (neu) und «−/-» (entfernt) farbig und mit Zeichen; «Kopieren» übernimmt den neuen Stand.
  * Konsole: dunkle Fläche in beiden Modi, Eingabezeilen mit «$».
  */
@@ -49,6 +50,8 @@ export function CodeBlock({
 }) {
     useUiLanguage();
     const [copied, setCopied] = useState(false);
+    const pre = useRef<HTMLPreElement>(null);
+    const scrolls = useSidewaysScroll(pre);
     const lines = code.replace(/\n$/, '').split('\n');
     const consoleLike = variant === 'console';
     const copy = async () => {
@@ -75,7 +78,12 @@ export function CodeBlock({
                     <span aria-live="polite">{copied ? tr('Kopiert') : tr('Kopieren')}</span>
                 </button>
             </figcaption>
-            <pre tabIndex={0} className="overflow-x-auto p-3 font-mono text-xs leading-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring" translate="no">
+            <pre
+                ref={pre}
+                {...(scrolls ? { role: 'group', 'aria-label': tr('{0}, seitlich verschiebbar', title ?? language ?? (consoleLike ? tr('Konsole') : tr('Code'))), tabIndex: 0 } : {})}
+                className="overflow-x-auto p-3 font-mono text-xs leading-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                translate="no"
+            >
                 <code>
                     {lines.map((line, i) => {
                         const kind = variant === 'diff' ? diffKind(line) : null;

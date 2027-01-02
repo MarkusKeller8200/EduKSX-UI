@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { CodeBlock } from './code-block';
 import { ChevronDownSymbol, ChevronRightSymbol } from './symbols';
+import { WideContent } from './wide-content';
 import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
@@ -76,7 +77,7 @@ export function ApiEndpoint({ method, path, summary, description, parameters = [
                         </p>
                     )}
                     {parameters.length > 0 && (
-                        <div className="overflow-x-auto">
+                        <WideContent label={tr('Parameter')}>
                             <table className="w-full text-left text-xs">
                                 <caption className="sr-only">{tr('Parameter')}</caption>
                                 <thead className="text-muted-foreground">
@@ -101,7 +102,7 @@ export function ApiEndpoint({ method, path, summary, description, parameters = [
                                     ))}
                                 </tbody>
                             </table>
-                        </div>
+                        </WideContent>
                     )}
                     {request && <CodeBlock title={tr('Beispiel-Anfrage')} language="json" code={request} />}
                     {response && <CodeBlock title={tr('Beispiel-Antwort')} language="json" code={response} />}

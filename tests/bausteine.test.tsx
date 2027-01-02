@@ -240,7 +240,8 @@ describe('Tabelle', () => {
         expect(screen.getAllByRole('cell').map((c) => c.textContent)).toEqual(['Aarau', '12', 'Bern', '3']);
         await user.keyboard('{Enter}');
         expect(head).toHaveAttribute('aria-sort', 'descending');
-        expect(table.closest('[role="region"]')).toHaveAttribute('tabindex', '0');
+        // passt sie in die Seite, ist der Rahmen kein Halt für Tab (#501); breit: tests/bausteine-0-20.test.tsx
+        expect(table.closest('[data-slot="table-container"]')).not.toHaveAttribute('tabindex');
         expect(screen.getByRole('row', { selected: true })).toHaveTextContent('Aarau');
     });
 

@@ -5,12 +5,25 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 02.01.2027 – Version 0.20.0 und Versionsplan bis 0.25.0
+
+- Auftrag vom 02.01.2027: Versionen planen, Vorrang hat, was andere Module benötigen. Meilensteine 0.20.0 bis 0.25.0 angelegt. Status: Erledigt.
+- 0.20.0 per Kachel freigegeben: #496, #497, #498, #501 und #505 in einem Pull Request. Status: Im Test.
+- #498: DS44 per Kachel entschieden («Ja, Ablauf und Liste»), Datenschutz geprüft. Eintrag in KONZEPT-DESIGN: EduKSX-Architektur#534 (`triage`). Status: Offen.
+- Passkey-Ablauf in Chromium mit einem simulierten Gerät geprüft (einrichten, anmelden, schon eingerichtet, abgelehnt), Startskript unter
+  `script-src 'self'`. Status: Erledigt.
+- Nicht geprüft: echter Passkey in einem Modul mit Core (Safari, Sicherheitsschlüssel), Screenreader. Status: Offen.
+- Nach dem Release Übernahme je Modul: eigene Dateien für Passkey, Betreiberin, Tabellenrahmen, Blättern und Startskript ersetzen. Für
+  Glossary und Registry bestehen Issues (Glossary#964, Registry#1050). Status: Offen.
+- 0.21.0 bis 0.25.0 sind geplant, aber nicht freigegeben. #508 Nr. 4 (Download) widerspricht KONZEPT-ADMINSEITEN E3-1, Entscheid vor
+  0.23.0. Status: Offen.
+
 ## Nachtrag 02.01.2027 – Hinweis zu geteilten Geräten beim Passkey (#510)
 
 - Auftrag vom 02.01.2027: Issues, die keine Dritten brauchen, freigeben und umsetzen. Status: Erledigt.
 - #510: Hinweis in `TwoFactorSetup` steht vor dem Knopf und nennt eigenes Telefon und Sicherheitsschlüssel (KONZEPT-BAUSTEINE §2.81). Status: Erledigt.
 - PR #512. Referenzbilder der Seite «Zweiten Faktor einrichten» in allen vier Varianten neu. Gemergt, #510 per Kachel vom 02.01.2027 abgehakt und geschlossen. Status: Erledigt.
-- Der gemeinsame Passkey-Ablauf (#498, `triage`) übernimmt den Hinweis, sobald er entschieden ist. Status: Offen.
+- Der gemeinsame Passkey-Ablauf (#498) übernimmt den Hinweis. Status: Im Test.
 - Nicht geprüft: echter Screenreader (#399). Status: Offen.
 
 ## Nachtrag 01.01.2027 – Abschluss von Version 0.19.0

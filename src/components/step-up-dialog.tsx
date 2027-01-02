@@ -36,7 +36,7 @@ export function StepUpDialog({ open, onConfirm, onConfirmed, onCancel, onPasskey
     useEffect(() => {
         runde.current += 1;
     }, [open]);
-    const pruefen = async (weg: () => ReturnType<OneTimeCodeFormProps['onSubmit']>) => {
+    const pruefen = async <T,>(weg: () => T): Promise<Awaited<T>> => {
         const jetzt = runde.current;
         const meldung = await weg();
         if (!meldung && jetzt === runde.current) onConfirmed();

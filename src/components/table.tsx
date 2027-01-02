@@ -2,6 +2,7 @@ import type { HTMLAttributes, ReactNode, TdHTMLAttributes, ThHTMLAttributes } fr
 import { cn } from '../lib/cn';
 import { Button } from './button';
 import { ArrowDownSymbol, ArrowUpSymbol, ChevronsUpDownSymbol } from './symbols';
+import { WideContent } from './wide-content';
 import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
@@ -12,22 +13,18 @@ import { tr, useUiLanguage } from '../lib/i18n';
 
 export type TableProps = HTMLAttributes<HTMLTableElement> & {
     /**
-     * Name des Scrollbereichs. Gesetzt, wird der Bereich mit Tab erreichbar (Pfeiltasten scrollen) und als Region
-     * angesagt – nötig, wenn die Tabelle breiter als der Bildschirm werden kann.
+     * Name des Scrollbereichs, z. B. «Begriffe». Ob der Bereich mit Tab erreichbar ist (Pfeiltasten scrollen), misst die
+     * Tabelle selbst; ohne Namen steht dann «Tabelle, seitlich verschiebbar».
      */
     scrollLabel?: string;
 };
 
 export function Table({ className, scrollLabel, ...rest }: TableProps) {
+    useUiLanguage();
     return (
-        <div
-            data-edx="tabelle"
-            data-slot="table-container"
-            className="relative w-full overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            {...(scrollLabel ? { role: 'region', 'aria-label': scrollLabel, tabIndex: 0 } : {})}
-        >
+        <WideContent data-slot="table-container" label={scrollLabel} defaultLabel={tr('Tabelle, seitlich verschiebbar')}>
             <table data-edx="tabelle" data-slot="table" className={cn('w-full caption-bottom border-collapse text-sm', className)} {...rest} />
-        </div>
+        </WideContent>
     );
 }
 

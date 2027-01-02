@@ -83,6 +83,8 @@ export function ErscheinungsbildSeite() {
 import { AppearanceButton, colorSchemeInitScript } from '@eduksx/ui';
 
 // <head>: <script>{colorSchemeInitScript()}</script> setzt auch Theme, Dichte, Bewegung, Transparenz (kein Aufblitzen)
+//   mit CSP: nonce oder Hash am <script>. Erlaubt die CSP nur Dateien, stattdessen dist/startskript.js des Pakets (@eduksx/ui/startskript.js)
+//   beim Bauen kopieren und im <head> vor dem CSS laden: <script src="/startskript.js"></script>
 
 <AppHeader product="Glossary" modules={modules}>
     <ColorSchemeToggle … /> <ContrastToggle … /> <ViewWidthToggle … />

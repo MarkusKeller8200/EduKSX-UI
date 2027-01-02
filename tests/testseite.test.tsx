@@ -239,7 +239,7 @@ describe('Testseite', () => {
         expect(within(zeile).getByText(farbschema.nummer)).toBeInTheDocument();
 
         await user.selectOptions(screen.getByRole('combobox', { name: 'Gruppieren' }), 'Untergruppe');
-        expect(gruppen().slice(1, 4).map((g) => g.replace(/\s*\d+ Zeilen?$/, ''))).toEqual(['3.1–3.5 Kopf und Fuss', '3.6–3.10 Einstellungen', '3.11–3.16 Einstieg']);
+        expect(gruppen().slice(1, 4).map((g) => g.replace(/\s*\d+ Zeilen?$/, ''))).toEqual(['3.1–3.6 Kopf und Fuss', '3.7–3.11 Einstellungen', '3.12–3.18 Einstieg']);
         await user.selectOptions(screen.getByRole('combobox', { name: 'Gruppieren' }), 'Ohne');
         expect(gruppen()).toHaveLength(0);
         await user.click(tabelle().getByRole('button', { name: /^Überarbeitung/ }));

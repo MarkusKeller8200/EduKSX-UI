@@ -199,7 +199,13 @@ Für alle Module verbindlich – Weg der Registry (AD20/AD21):
    `light` / `dark` / `system`; **kein Cookie**, nicht im Konto, ohne Personenbezug. Kein Server-Code nötig; läuft
    ohne EduKSX-Plattform. Ein bisheriger Wert (Glossary `appearance`) wird einmalig übernommen.
 2. **Kein Aufblitzen:** Inline-Skript im `<head>` vor dem CSS (`colorSchemeInitScript()`), setzt `.dark` und
-   `color-scheme` vor dem ersten Zeichnen. Es liest weder `location` noch `location.hash`; bei Script-CSP mit Nonce.
+   `color-scheme` vor dem ersten Zeichnen. Es liest weder `location` noch `location.hash`. Zwei Wege mit gleichem Inhalt (#496,
+   Status: Im Test):
+   - **In der Seite:** `<script nonce="…">` mit dem Text von `colorSchemeInitScript()`. Statt der Nonce geht ein Hash in der CSP; er
+     ändert sich mit jeder Version, die den Text ändert, darum beim Bauen berechnen.
+   - **Als Datei**, wenn die CSP nur Skripte als Datei erlaubt (`script-src 'self'`): `@eduksx/ui/startskript.js` beim Bauen in den
+     öffentlichen Ordner kopieren und im `<head>` **vor dem CSS** laden, ohne `defer`, `async` oder `type="module"`, sonst blitzt
+     die Seite auf. Keine eigene Kopie im Repository halten. Den Dateinamen mit der Version versehen oder kurz zwischenspeichern.
 3. **PDFs und Ausdrucke bleiben immer hell**, unabhängig von der Wahl.
 4. **Zugänge für Externe** zeigen dieselben Umschalter (Farbschema und Ansicht) wie alle anderen.
 5. Farben nur über die Tokens von `@eduksx/ui` (Klasse `.dark`); Modul-eigene Dunkelfarben sind nicht erlaubt.

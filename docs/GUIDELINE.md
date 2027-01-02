@@ -91,7 +91,7 @@ Fachliche Stände ausserhalb dieser Reihe erhalten keine neue Farbe, sondern die
 | Heikle Aktion mit zweitem Faktor bestätigen (#476, Erledigt) | `StepUpDialog` mit `useStepUp` | Passwort erneut abfragen; Entscheid im Browser |
 | Kopfzeile | `AppHeader` mit `ModuleSwitcher` | eigene Kopfzeile je Modul |
 | Fusszeile | `AppFooter` (§4.1) | eigene Fusszeile je Modul; Links nur auf der Startseite |
-| Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |
+| Hell / Dunkel / Wie System | `ColorSchemeToggle` (Pflicht, DS8), `colorSchemeInitScript()` oder `@eduksx/ui/startskript.js` (#496) gegen Aufblitzen, nur `localStorage` (DS16) | Umschalter nur in den Einstellungen; Cookie für das Farbschema |
 | Seitenbreite, Vollbild | `ViewWidthToggle`, `ViewAlignToggle` (erscheint erst nach Einschalten im Erscheinungsbild, DS37), `FullscreenButton` (Pflicht auf dem Desktop, DS9); Seitenbereich mit `viewAlignClass` | feste Seitenbreite |
 | Erhöhter Kontrast | `ContrastToggle` mit `useContrast()`, nur `localStorage` `eduksx:kontrast` (DS19) | eigene Kontrastfarben im Modul |
 
