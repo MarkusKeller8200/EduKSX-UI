@@ -1,6 +1,6 @@
 # EduKSX-UI – Projektstand
 
-> Stand 02.01.2027 (nach 0.19.0): Hinweis zu geteilten Geräten vor «Passkey einrichten» (#510, KONZEPT-BAUSTEINE §2.81). Status: Im Test.
+> Stand 02.01.2027 (nach 0.19.0): Hinweis zu geteilten Geräten vor «Passkey einrichten» (#510, KONZEPT-BAUSTEINE §2.81). Status: Erledigt.
 
 > Stand 01.01.2027 (0.19.0): Version 0.19.0 «Bausteine für die Module und Stil Glas»: acht neue Bausteine (KONZEPT-BAUSTEINE §2.92–2.99),
 > Stil Glas (#463), Kalender und Sitemap erweitert (#483, #465), drei Korrekturen (#464, #466, #467). Status: Erledigt.
