@@ -104,7 +104,7 @@ Höhe behalten. Experimenteller Einstieg. Status: Erledigt.
 - Echte Tabellen-Elemente; `TableCaption` benennt die Tabelle (oben, sichtbar). Spaltenköpfe `scope="col"`.
 - **Breite Tabellen** scrollen in ihrem Bereich, nicht die Seite (WCAG 1.4.10). Die Tabelle misst selbst, auch nach einer Änderung von
   Fenster oder Inhalt: Nur wenn sie seitlich scrollt, ist der Bereich per Tab erreichbar und wird angesagt (WCAG 2.1.1).
-  `scrollLabel` gibt ihm einen Namen, sonst heisst er «Tabelle, seitlich verschiebbar» (#501, Status: Im Test).
+  `scrollLabel` gibt ihm einen Namen, sonst heisst er «Tabelle, seitlich verschiebbar» (#501, Status: Erledigt).
 - **Andere breite Inhalte** (Tabellen aus Markdown, Formeln, Schemas) erhalten denselben Rahmen mit `WideContent` (experimentell).
   `CodeBlock` verhält sich gleich.
 - **Sortieren:** `TableHead sort="asc|desc|none" onSort={…}` macht den Kopf zum Knopf mit Pfeil und setzt `aria-sort`;
@@ -494,7 +494,7 @@ Handy nur «Seite x von y» zwischen den Knöpfen. Über der Liste steht, was ge
 
 ### 2.20a Blättern ohne Gesamtzahl (#505) – `MorePages`
 
-Kennung `EDX-UI:seitenweise`. Experimentell. Status: Im Test.
+Kennung `EDX-UI:seitenweise`. Experimentell. Status: Erledigt.
 
 - Für Listen, die beim Lesen wachsen oder deren Zählen langsam ist (Protokolle), und für Blättern mit Zeiger (`CursorPagination` des
   Core). Ist die Zahl der Seiten bekannt, gilt `Pagination` (2.20). Eigener Baustein, weil er weder Seitenzahlen noch Sprünge kennt.
@@ -896,6 +896,19 @@ Pflichtfelder mit `*`, fehlende Zuordnung als Text «Pflichtfeld: Spalte wählen
 Bezeichnung und `aliases` vor (ohne Akzente, Gross/Klein, Satzzeichen), jede Spalte höchstens einmal. `parseCsv` liest
 CSV mit Semikolon, Tabulator oder Komma (erkennt das Trennzeichen an der ersten Zeile), Anführungszeichen und BOM.
 `missingTargets` liefert die Pflichtfelder ohne Zuordnung.
+
+### 2.52a CSV lesen und schreiben (#503) – `readTextFile`, `csvText`, `downloadCsv`
+
+Experimentell. Status: Im Test. `DataTable` («Exportieren», `toCsv`), «Liste einladen» (2.76) und «Liste importieren» (2.102) nutzen denselben Code.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| 1 | `readTextFile` liest UTF-8, UTF-16 mit Kennung und sonst Windows-1252, so speichert Excel «CSV» | Im Test |
+| 2 | `downloadCsv(name, zeilen)`: Semikolon, Zeilenende CRLF, mit BOM für die Umlaute | Im Test |
+| 3 | Beginnt ein Feld mit `=`, `+`, `-`, `@`, Tabulator oder Wagenrücklauf, auch nach Leerzeichen, steht «'» davor: Excel rechnet es nicht als Formel, sofern Semikolon das Trennzeichen ist (Vorgabe in der Schweiz). Gleiche Regel wie im Core, nur reine Zahlen wie `-5` bleiben Zahlen. Gilt auch für Titel | Im Test |
+| 4 | `ListInput` entfernt dieses Zeichen beim Einlesen wieder, sonst bekäme das Modul `'+41 …` | Im Test |
+
+Alles geschieht im Browser. Dateien mit Personendaten, die der Server erzeugt, kommen weiterhin aus dem Core (Rechte, Protokoll).
 
 ### 2.53 Kalenderansichten (#150, DS29) – `CalendarView`, `MiniCalendar`, `Agenda`
 
@@ -1705,7 +1718,7 @@ Kennung `EDX-UI:zugriff-je-seite`. Status: Erledigt. Datenschutz: Status Erledig
 
 ### 2.100 Angaben zur Betreiberin (#497) – `OperatorDetails`
 
-Kennung `EDX-UI:betreiberin`. Experimentell. Status: Im Test.
+Kennung `EDX-UI:betreiberin`. Experimentell. Status: Erledigt.
 
 - Name, Anschrift, Kontakt und Kontakt für den Datenschutz, für Impressum und Datenschutz (GUIDELINE W8). `fields` wählt aus, was auf
   der Seite nötig ist, `labels` ändert Bezeichnungen («Schule» statt «Betreiberin»).
@@ -1716,28 +1729,66 @@ Kennung `EDX-UI:betreiberin`. Experimentell. Status: Im Test.
 
 ### 2.101 Passkeys (#498) – `signInWithPasskey`, `createPasskey`, `PasskeyList`
 
-Kennung `EDX-UI:passkeys`. Experimentell. Status: Im Test. Entscheid DS44 (02.01.2027, EduKSX-Architektur#534): Der Ablauf im Browser
+Kennung `EDX-UI:passkeys`. Experimentell. Status: Erledigt. Entscheid DS44 (02.01.2027, EduKSX-Architektur#534): Der Ablauf im Browser
 kommt aus `@eduksx/ui`, nicht mehr aus dem Modul. Datenschutz: Plan und
 Umsetzung am 02.01.2027 durch den `privacy-reviewer` (KI-Agent, keine Rechtsauskunft) geprüft, «mit Auflagen», unten eingearbeitet.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Das Modul nennt die Adresse der Optionen und schickt die Antwort selbst an seinen Server. Aufgabe, Prüfung, Begrenzung der Versuche und Rechte bleiben bei Core und Modul | Im Test |
-| 2 | Nur die eigene Herkunft, geprüft vor dem Lesen des XSRF-Cookies, ohne Weiterleitung. Optionen und Antwort laufen unverändert durch, nichts wird gespeichert oder protokolliert (PK2) | Im Test |
-| 3 | Ergebnis `ok`, `cancelled`, `step-up` oder `error` mit festem Text. Ein Abbruch ist kein Fehler und gilt nie als Bestätigung | Im Test |
-| 4 | Texte von Server und Browser werden nie gezeigt; beim Anmelden verrät keine Meldung, ob es Konto oder Passkey gibt (PK6) | Im Test |
-| 5 | Antwortet der Server beim Einrichten mit 423, meldet der Ablauf `step-up`. `PasskeyList` fragt dann mit `stepUp` nach dem zweiten Faktor (§2.95). Entfernen und Umbenennen laufen danach einmal von selbst weiter, zum Einrichten braucht es einen neuen Klick (Safari) | Im Test |
-| 6 | Vor dem Knopf stehen der Hinweis zu geteilten Geräten (PP4) und der zu synchronisierten Passkeys (PK3). Für Lernende `sharedDeviceHint` ersetzen und `recommendSecond` ausschalten: kein privates Gerät, kein Weg übers Telefon (PL3) | Im Test |
-| 7 | Die Liste sieht nur die Person selbst, mit Tag statt Zeit (PK4). Bezeichnung höchstens 40 Zeichen, keine Personendaten. `locked` sperrt mit Grund, z. B. den letzten Passkey (PK7); der Server entscheidet | Im Test |
+| 1 | Das Modul nennt die Adresse der Optionen und schickt die Antwort selbst an seinen Server. Aufgabe, Prüfung, Begrenzung der Versuche und Rechte bleiben bei Core und Modul | Erledigt |
+| 2 | Nur die eigene Herkunft, geprüft vor dem Lesen des XSRF-Cookies, ohne Weiterleitung. Optionen und Antwort laufen unverändert durch, nichts wird gespeichert oder protokolliert (PK2) | Erledigt |
+| 3 | Ergebnis `ok`, `cancelled`, `step-up` oder `error` mit festem Text. Ein Abbruch ist kein Fehler und gilt nie als Bestätigung | Erledigt |
+| 4 | Texte von Server und Browser werden nie gezeigt; beim Anmelden verrät keine Meldung, ob es Konto oder Passkey gibt (PK6) | Erledigt |
+| 5 | Antwortet der Server beim Einrichten mit 423, meldet der Ablauf `step-up`. `PasskeyList` fragt dann mit `stepUp` nach dem zweiten Faktor (§2.95). Entfernen und Umbenennen laufen danach einmal von selbst weiter, zum Einrichten braucht es einen neuen Klick (Safari) | Erledigt |
+| 6 | Vor dem Knopf stehen der Hinweis zu geteilten Geräten (PP4) und der zu synchronisierten Passkeys (PK3). Für Lernende `sharedDeviceHint` ersetzen und `recommendSecond` ausschalten: kein privates Gerät, kein Weg übers Telefon (PL3) | Erledigt |
+| 7 | Die Liste sieht nur die Person selbst, mit Tag statt Zeit (PK4). Bezeichnung höchstens 40 Zeichen, keine Personendaten. `locked` sperrt mit Grund, z. B. den letzten Passkey (PK7); der Server entscheidet | Erledigt |
 
 - **Beim Modul bleibt:** Information der Betroffenen (PK3, PP12), Protokoll (PP13), `Cache-Control: no-store`, Wiederherstellungscodes. Wer
   `createPasskey` ohne `PasskeyList` oder `TwoFactorSetup` nutzt, zeigt den Hinweis aus Nr. 6 selbst.
 - **Browser ohne Passkeys** (oder ohne `parseRequestOptionsFromJSON`, z. B. Safari vor 18.4) erhalten einen Satz mit dem nächsten Schritt.
 - **Aus dem Klick aufrufen:** Safari fragt das Gerät sonst nicht.
 
+### 2.102 Liste importieren (#504) – `ListInput`, `ImportResult`
+
+Kennung `EDX-UI:listenimport`. Experimentell. Status: Im Test. Seitenmuster: KONZEPT-OBERFLAECHE §3.15. Datenschutz: am 02.01.2027
+durch den `privacy-reviewer` (KI-Agent, keine Rechtsauskunft) geprüft, «mit Auflagen», unten eingearbeitet.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| 1 | `ListInput`: Datei wählen oder aus Excel einfügen, Titelzeile abwählbar, Spalten zuordnen (2.52). Die Zeilennummer ist die aus Excel, auch mit leeren Zeilen dazwischen; beim Einfügen zählt sie ab der ersten kopierten Zeile | Im Test |
+| 2 | Die Liste bleibt im Browser. Erst «Prüfen» gibt die Zeilen weiter, und nur die zugeordneten Spalten. Nichts wird gespeichert, beim Verlassen ist alles weg | Im Test |
+| 3 | Höchstens 500 Zeilen und 1 MB als Vorgabe, auch beim Einfügen. Das Feld ist ohne Rechtschreibprüfung, weil manche Browser den Text dafür an einen Dienst senden | Im Test |
+| 4 | `ImportResult` zeigt je Zeile Nummer, Status als Text (bereit, braucht Genehmigung, schon da, Fehler), Grund und die Spalten des Moduls, oben die Zusammenfassung, dazu «Nur Fehler» | Im Test |
+| 5 | Dieselbe Ansicht vor und nach dem Übernehmen (`applied`). Übernommen wird erst auf Knopfdruck, mit fehlerhaften Zeilen erst nach Rückfrage (O15) | Im Test |
+| 6 | «Fehler als CSV» enthält nur die Spalten des Moduls, Zeile und Grund. Ein Hinweis sagt, dass die Datei nach Gebrauch zu löschen ist | Im Test |
+
+- **Beim Modul bleibt:** nur nötige Felder verlangen, Prüfung auf dem Server auch beim Übernehmen, Rechte (auch was «schon da» verrät),
+  Protokoll ohne Inhalte, und die Zeilen bei `onRestart` und beim Verlassen verwerfen.
+- Der Fokus geht auf das Ergebnis, sobald es erscheint (`autoFocus`).
+
+### 2.103 Seitenabschnitt und Kopfband (#502) – `PageSection`, `SectionNote`, `PageHeader` mit `variant="band"`
+
+Kennung `EDX-UI:seitenabschnitt`, Kopfband bei `EDX-UI:karten`. `PageSection` experimentell. Status: Im Test. Vorlage: Seitenstil D aus EduKSX-Ident.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| 1 | `PageHeader` kennt `back` (Rücksprung als Link), `badges` (Kennzeichen unter dem Titel) und `variant="band"` mit ruhiger Fläche. Ohne diese Angaben bleibt er unverändert | Im Test |
+| 2 | `PageSection`: Titel, wahlweise Nummer, Erklärung, Inhalt im Rahmen, ab «sm» zweispaltig oder mit `columns={1}` einspaltig | Im Test |
+| 3 | `SectionNote` in der Erklärung statt einer grossen Hinweisbox über der Seite | Im Test |
+| 4 | `framed={false}` für Inhalte mit eigenem Rahmen, z. B. Tabellen | Im Test |
+| 5 | Jeder Abschnitt ist nach seinem Titel benannt und mit `id` ein Sprungziel. Die Nummer wird nicht vorgelesen | Im Test |
+
+| Baustein | Wofür | Status |
+| --- | --- | --- |
+| `PageHeader` | Kopf jeder Seite; als Band über mehreren Abschnitten | Im Test |
+| `PictureHeader` (2.38a) | Kopf mit Bild, hält die Höhe beim Seitenwechsel | Erledigt |
+| `PageSection` | Teil einer Seite, von oben nach unten gelesen | Im Test |
+| `Card` (2.38) | einzelnes Stück in einem Raster | Erledigt |
+| `FieldGroup` (2.25) | Felder innerhalb eines Formulars, mit `legend` | Erledigt |
+
 ### 2.104 Mit Microsoft anmelden (#522) – `MailConnections`
 
-Kennung `EDX-UI:core-mail`. Status: Im Test. Grundlage: EduKSX-Core#695 (Entwurf, geplant für Core 0.23.0). Die Schnittstelle kann sich noch
+Kennung `EDX-UI:core-mail`. Status: Im Test. Grundlage: EduKSX-Core#695 (Entwurf, geplant für Core 0.22.0). Die Schnittstelle kann sich noch
 ändern, darum stehen die neuen Typen im experimentellen Einstieg.
 
 | Nr. | Regel | Status |

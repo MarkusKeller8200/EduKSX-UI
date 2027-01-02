@@ -26,9 +26,9 @@ export type MailConnection = {
     username: string | null;
     tenant_id: string | null;
     client_id: string | null;
-    /** Nur Microsoft 365, sonst null; fehlt vor Core 0.23 */
+    /** Nur Microsoft 365, sonst null; fehlt vor Core 0.22 */
     auth_method?: MailAuthMethod | null;
-    /** Das Versandkonto muss sich (erneut) bei Microsoft anmelden, vorher gehen keine Mails hinaus; fehlt vor Core 0.23 */
+    /** Das Versandkonto muss sich (erneut) bei Microsoft anmelden, vorher gehen keine Mails hinaus; fehlt vor Core 0.22 */
     sign_in_required?: boolean;
     /** Welche Zugangsdaten gesetzt sind – nie die Werte */
     secrets_set: MailSecret[];
@@ -54,7 +54,7 @@ export type MailOverview = {
     connections: MailConnection[];
     presets: Record<string, MailPreset>;
     /**
-     * «Mit Microsoft anmelden» (Core #695), fehlt vor Core 0.23. `shared_app`: Der Betrieb stellt die App-Registrierung;
+     * «Mit Microsoft anmelden» (Core #695), fehlt vor Core 0.22. `shared_app`: Der Betrieb stellt die App-Registrierung;
      * `redirect_uri`: Umleitungs-URI für die App-Registrierung, null = das Modul hat keine Route für den Rücksprung
      */
     microsoft?: { shared_app: boolean; redirect_uri: string | null };

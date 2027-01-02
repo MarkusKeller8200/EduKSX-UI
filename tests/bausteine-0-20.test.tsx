@@ -231,8 +231,14 @@ describe('Eigene Passkeys (#498)', () => {
     });
 
     it('richtet mit Bezeichnung ein; nach Abbruch bleibt sie stehen', async () => {
+        // Ein Bild kann vor dem Neuzeichnen kommen: Der Fokus darf nicht davon abhängen, dass der Knopf dann schon frei ist
+        vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => (cb(0), 0));
         const user = userEvent.setup();
-        const onCreate = vi.fn<(name: string) => Promise<PasskeyActionResult>>().mockResolvedValueOnce({ status: 'cancelled' }).mockResolvedValue({ status: 'ok' });
+        const onCreate = vi.fn<(name: string) => Promise<PasskeyActionResult>>().mockImplementationOnce(async () => {
+            // wie im Browser: Ein gesperrter Knopf verliert den Fokus
+            (document.activeElement as HTMLElement).blur();
+            return { status: 'cancelled' };
+        }).mockResolvedValue({ status: 'ok' });
         render(<PasskeyList passkeys={[]} onCreate={onCreate} onRemove={ok} />);
         const feld = screen.getByRole('textbox', { name: /Bezeichnung/ });
         await user.type(feld, ' Telefon ');

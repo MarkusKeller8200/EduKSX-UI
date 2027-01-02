@@ -1,4 +1,4 @@
-import { parseCsvRows } from '../components/column-mapping';
+import { parseCsvRows } from './csv';
 import { texts } from './i18n';
 
 /*
@@ -49,15 +49,6 @@ export type AddressCheck = {
     duplicates: { row: number; value: string; first: number }[];
     invalid: { row: number; value: string }[];
 };
-
-/** UTF-8, sonst die Kodierung, in der Excel unter Windows «CSV» speichert */
-export function decodeText(bytes: ArrayBuffer): string {
-    try {
-        return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-    } catch {
-        return new TextDecoder('windows-1252').decode(bytes);
-    }
-}
 
 /**
  * Behält nur Spalten, in denen mindestens eine Adresse steht, die mit den meisten zuerst. Die erste Zeile gilt als

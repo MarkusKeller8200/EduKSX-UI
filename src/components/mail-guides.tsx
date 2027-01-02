@@ -104,7 +104,7 @@ function MicrosoftAccountGuide({ sharedApp }: { sharedApp: boolean }) {
                 <li>{tr('Speichern, «Mit Microsoft anmelden» und bei Microsoft das Versandkonto wählen. Verlangt Microsoft 365 die Zustimmung eines Admins, «Als Microsoft-Admin zustimmen» ankreuzen.')}</li>
                 <li>{tr('Eine Testmail senden.')}</li>
             </Steps>
-            <p>{tr('Ein neues Passwort allein beendet die Anmeldung nicht sicher. Bei Verdacht auf Missbrauch in Entra ID die Sitzungen des Versandkontos widerrufen und hier neu anmelden.')}</p>
+            <p>{tr('Nach 90 Tagen ohne Versand läuft die Anmeldung ab. Ein neues Passwort allein beendet die Anmeldung nicht sicher. Bei Verdacht auf Missbrauch in Entra ID die Sitzungen des Versandkontos widerrufen und hier neu anmelden.')}</p>
             <p>{tr('Gesendete E-Mails liegen im Absenderpostfach unter «Gesendete Elemente». Die Schule legt fest, wer Zugriff hat und wann gelöscht wird.')}</p>
         </div>
     );

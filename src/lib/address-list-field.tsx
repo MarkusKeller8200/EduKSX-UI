@@ -1,7 +1,8 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { Field, FieldError, NativeSelect } from '../components/field';
 import { FileDrop } from '../components/file-upload';
-import { checkAddresses, decodeText, fill, readAddressRows, type AddressCheck, type AddressListLabels, type AddressRows } from './address-list';
+import { checkAddresses, fill, readAddressRows, type AddressCheck, type AddressListLabels, type AddressRows } from './address-list';
+import { readTextFile } from './csv';
 
 /*
  * Auswahl einer Datei mit Adressen, gemeinsam für «Liste einladen» und «Mit Liste vergleichen» (#293, SL2). Nicht Teil der
@@ -31,7 +32,7 @@ export function useAddressList(max: number, t: AddressListLabels) {
         const run = latest.current;
         setFiles(next);
         try {
-            const rows = readAddressRows(decodeText(await next[0].arrayBuffer()));
+            const rows = readAddressRows(await readTextFile(next[0]));
             if (run !== latest.current) return;
             if (rows.columns.length === 0) setError(t.listNoAddresses);
             else setContent(rows);

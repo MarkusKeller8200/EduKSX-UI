@@ -55,7 +55,7 @@ export const MENUE: MenueGruppe[] = [
             { titel: 'Knöpfe', seiten: ['button', 'knopfgruppe', 'export-menue', 'loeschen'] },
             { titel: 'Felder', seiten: ['formularfelder', 'eingabegruppe', 'einmalcode', 'dropdown', 'optionsfelder', 'schalter', 'schieberegler'] },
             { titel: 'Auswahl', seiten: ['auswahl-suche', 'mehrfachauswahl', 'datumsauswahl'] },
-            { titel: 'Weitere', seiten: ['datei-hochladen', 'drag-drop', 'fragebogen'] },
+            { titel: 'Weitere', seiten: ['datei-hochladen', 'listenimport', 'drag-drop', 'fragebogen'] },
         ],
     },
     {
@@ -66,7 +66,7 @@ export const MENUE: MenueGruppe[] = [
         kurz: 'Daten',
         unter: [
             { titel: 'Tabellen und Listen', seiten: ['tabelle', 'tabellen', 'aktive-filter', 'auswahlleiste'] },
-            { titel: 'Text und Einträge', seiten: ['text', 'eintrag', 'karten', 'begriff', 'codeblock', 'markdown', 'kurzbezeichnung', 'geschuetzter-wert'] },
+            { titel: 'Text und Einträge', seiten: ['text', 'eintrag', 'karten', 'seitenabschnitt', 'begriff', 'codeblock', 'markdown', 'kurzbezeichnung', 'geschuetzter-wert'] },
             { titel: 'Kennzahlen', seiten: ['badges', 'kleinzahl', 'fortschritt', 'diagramme'] },
             { titel: 'Verlauf und Gliederung', seiten: ['zeitleiste', 'history-list', 'akkordeon', 'scrollbereich'] },
         ],

@@ -2,7 +2,8 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { AccessRequests, Invitations, MembershipComparison, type InvitationListCheck, type InvitationProblem, type InvitationsData, type MembershipComparisonOutcome } from '../src/experimental';
-import { checkAddresses, decodeText, readAddressRows } from '../src/lib/address-list';
+import { checkAddresses, readAddressRows } from '../src/lib/address-list';
+import { decodeText } from '../src/lib/csv';
 import { expectAccessible } from './a11y';
 
 /* Ganze Liste einladen und mit einer neuen Liste vergleichen (#293, EduKSX-Architektur SL1–SL5): erfundene Daten. */

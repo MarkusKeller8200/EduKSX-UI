@@ -223,6 +223,13 @@ export type { PasskeyFailure, PasskeyRequest, PasskeyResult } from './lib/passke
 export { PasskeyList } from './components/passkey-list';
 export type { PasskeyActionResult, PasskeyEntry, PasskeyListProps } from './components/passkey-list';
 
+// Import und Seitenaufbau, 0.20.0 (#502, #503, #504, KONZEPT-BAUSTEINE 2.52a, 2.102, 2.103)
+export { csvText, downloadCsv, readTextFile } from './lib/csv';
+export { ImportResult, ListInput } from './components/list-import';
+export type { ImportLine, ImportResultProps, ImportRow, ImportStatus, ListInputProps } from './components/list-import';
+export { PageSection, SectionNote } from './components/page-section';
+export type { PageSectionProps } from './components/page-section';
+
 // «Mit Microsoft anmelden» in MailConnections (#522, Core #695); stabil, sobald Core die Schnittstelle veröffentlicht hat
 export { MICROSOFT_SIGN_IN_LABELS } from './lib/core-mail';
 export type { MailAuthMethod, MicrosoftSignInResult } from './lib/core-mail';

@@ -123,7 +123,7 @@ const client = createCoreMailClient('/admin/mail-connections');
 <MailConnections client={client} fallback="server" onChange={(overview) => reloadSettings(overview)} />
 
 // «Mit Microsoft anmelden»: nichts weiter nötig, das Ergebnis liest der Baustein aus der Adresse.
-// Im Modul eduksx.mail.microsoft_return_path auf diese Seite setzen (ab Core 0.23)
+// Im Modul eduksx.mail.microsoft_return_path auf diese Seite setzen (ab Core 0.22)
 `}
             pruefen={[
                 'Verbindung anlegen, ändern, zum Standard machen, aus- und einschalten, löschen (Rückfrage)',

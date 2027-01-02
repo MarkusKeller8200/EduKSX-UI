@@ -4,6 +4,7 @@ import { Badge } from '../../../../src/components/badge';
 import { Button } from '../../../../src/components/button';
 import { EmptyState, PageHeader } from '../../../../src/components/card';
 import { ColumnMapping, guessMapping, missingTargets, parseCsv, type ColumnMap, type ImportTarget } from '../../../../src/components/column-mapping';
+import { downloadCsv, readTextFile } from '../../../../src/lib/csv';
 import { normalizeSearch } from '../../../../src/components/combobox';
 import { AlertDialog } from '../../../../src/components/dialog';
 import { Field, FieldGroup, Input, NativeSelect, SettingRow } from '../../../../src/components/field';
@@ -215,14 +216,6 @@ function pruefeZeilen(daten: string[][], map: ColumnMap): Zeile[] {
     });
 }
 
-function herunterladen(name: string, text: string) {
-    const url = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: name });
-    a.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-const csvFeld = (s: string) => (/[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
-
 function ImportBeispiel() {
     const [dateien, setDateien] = useState<File[]>([]);
     const [roh, setRoh] = useState<string[][] | null>(null);
@@ -248,7 +241,7 @@ function ImportBeispiel() {
                 {fehlerhaft.length > 0 && <p className="text-sm">{fehlerhaft.length} Zeilen nicht importiert: Fehlerliste herunterladen, korrigieren und erneut importieren.</p>}
                 <div className="flex flex-wrap gap-2">
                     {fehlerhaft.length > 0 && (
-                        <Button variant="outline" onClick={() => herunterladen('geraete-fehler.csv', [[...kopf, 'Fehler'].join(';'), ...fehlerhaft.map((z) => [...(roh?.[z.nr - 1] ?? []), z.fehler.join(', ')].map(csvFeld).join(';'))].join('\r\n'))}>
+                        <Button variant="outline" onClick={() => downloadCsv('geraete-fehler.csv', [[...kopf, 'Fehler'], ...fehlerhaft.map((z) => [...(roh?.[z.nr - 1] ?? []), z.fehler.join(', ')])])}>
                             Fehlerliste herunterladen
                         </Button>
                     )}
@@ -283,7 +276,7 @@ function ImportBeispiel() {
                                     maxSize={1024 * 1024}
                                     onFilesChange={(f) => {
                                         setDateien(f);
-                                        if (f[0]) f[0].text().then(laden);
+                                        if (f[0]) void readTextFile(f[0]).then(laden);
                                         else setRoh(null);
                                     }}
                                 />
@@ -291,7 +284,7 @@ function ImportBeispiel() {
                                     <Button variant="outline" size="sm" onClick={() => (setDateien([]), laden(BEISPIEL_CSV))}>
                                         Beispieldatei laden
                                     </Button>
-                                    <Button variant="link" onClick={() => herunterladen('geraete-vorlage.csv', ZIELE.map((t) => t.label).join(';') + '\r\n')}>
+                                    <Button variant="link" onClick={() => downloadCsv('geraete-vorlage.csv', [ZIELE.map((t) => t.label)])}>
                                         Vorlage herunterladen
                                     </Button>
                                     {roh && <span className="text-muted-foreground">{roh.length - 1} Zeilen gelesen</span>}
@@ -397,7 +390,7 @@ function ExportBeispiel() {
             <div>
                 <Button
                     onClick={() => {
-                        herunterladen(`eduksx-inventory-${heute}.csv`, ZIELE.map((t) => t.label).join(';') + '\r\nLaptop 01;Laptop;INV-2023-001;Zimmer 12;\r\n');
+                        downloadCsv(`eduksx-inventory-${heute}.csv`, [ZIELE.map((t) => t.label), ['Laptop 01', 'Laptop', 'INV-2023-001', 'Zimmer 12', '']]);
                         melden('Export heruntergeladen (Beispiel mit einer Zeile).');
                     }}
                 >
@@ -500,8 +493,9 @@ export function MusterImportExportSeite() {
             ]}
             code={`
 import { Wizard, FileDrop, ColumnMapping, parseCsv, guessMapping, missingTargets, AlertDialog } from '@eduksx/ui';
+import { readTextFile } from '@eduksx/ui/experimental';
 
-const zeilen = parseCsv(await datei.text());
+const zeilen = parseCsv(await readTextFile(datei));
 const [map, setMap] = useState(guessMapping(zeilen[0], ZIELE));
 <ColumnMapping headers={zeilen[0]} targets={ZIELE} mapping={map} onMappingChange={setMap} sample={zeilen[1]} />
 // validate: () => missingTargets(ZIELE, map).length ? 'Spalte wählen für …' : null
