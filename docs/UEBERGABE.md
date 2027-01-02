@@ -46,7 +46,8 @@ nachführen.
   Status: Offen.
 - 0.21.0 «Bausteine aus den Modulen und Adminseiten»: Auftrag vom 02.01.2027, so viel wie möglich, zuerst Wünsche aus Modulen und
   kleine Issues. Alle neun Issues in einem PR: #499, #506, #508, #509, #495, #507, #514, #515, #516 (KONZEPT-BAUSTEINE §2.95, §2.105 bis
-  §2.119). Status: Im Test. Den Release von 0.21.0 gibt die projektverantwortliche Person frei. Status: Offen.
+  §2.119), PR #528. Referenzbilder: zwölf neue Seiten, dazu Konten, Einstellungen, erneute Bestätigung und KI-Nachvollziehbarkeit neu.
+  Status: Im Test. Den Release von 0.21.0 gibt die projektverantwortliche Person frei. Status: Offen.
 - #508 Nr. 4: kein Download von Sicherungen, KONZEPT-ADMINSEITEN E3-1 gilt. Status: Erledigt.
 - Nicht geprüft zu 0.21.0: in einem Modul mit echtem Core, Screenreader, Safari. Status: Offen.
 - Lücken im Core, die sich beim Bauen zeigten: Sicherungen melden nicht, ob die Ablage lesbar ist; Zeiten bei Aufträgen und Mails ohne Zone;
