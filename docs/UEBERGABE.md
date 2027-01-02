@@ -8,8 +8,8 @@ nachführen.
 ## Nachtrag 02.01.2027 – Hinweis zu geteilten Geräten beim Passkey (#510)
 
 - Auftrag vom 02.01.2027: Issues, die keine Dritten brauchen, freigeben und umsetzen. Status: Erledigt.
-- #510: Hinweis in `TwoFactorSetup` steht vor dem Knopf und nennt eigenes Telefon und Sicherheitsschlüssel (KONZEPT-BAUSTEINE §2.81). Status: Im Test.
-- PR #512. Referenzbilder der Seite «Zweiten Faktor einrichten» in allen vier Varianten neu. Status: Im Test.
+- #510: Hinweis in `TwoFactorSetup` steht vor dem Knopf und nennt eigenes Telefon und Sicherheitsschlüssel (KONZEPT-BAUSTEINE §2.81). Status: Erledigt.
+- PR #512. Referenzbilder der Seite «Zweiten Faktor einrichten» in allen vier Varianten neu. Gemergt, #510 per Kachel vom 02.01.2027 abgehakt und geschlossen. Status: Erledigt.
 - Der gemeinsame Passkey-Ablauf (#498, `triage`) übernimmt den Hinweis, sobald er entschieden ist. Status: Offen.
 - Nicht geprüft: echter Screenreader (#399). Status: Offen.
 
