@@ -11,7 +11,7 @@ nachführen.
   gemergt, #522 per Kachel abgehakt und geschlossen, Meilenstein 0.20.0. Status: Erledigt.
 - Per Kachel vom 02.01.2027 in Meilenstein 0.20.0. EduKSX-Core PR #697 ist gemergt (`b483247`), Core 0.22.0 noch nicht veröffentlicht. Status: Erledigt.
 - Schnittstelle gegen EduKSX-Core `main` (`b483247`) verglichen, unverändert. Status: Erledigt.
-- Ablauf mit einem echten Microsoft 365 prüfen: #525 (`triage`, Meilenstein 0.25.0), sobald Core 0.22.0 veröffentlicht ist. Status: Offen.
+- Ablauf mit einem echten Microsoft 365 prüfen: #525 (`triage`, Meilenstein 0.23.0), sobald Core 0.22.0 veröffentlicht ist. Status: Offen.
 - Referenzbilder der Seite «E-Mail-Versand» in allen vier Varianten neu. Status: Erledigt.
 - Übernahme zuerst in EduKSX-Registry (EduKSX-Registry#1071), mit beiden Wegen. Status: Offen.
 
@@ -25,7 +25,8 @@ nachführen.
 
 ## Nachtrag 02.01.2027 – Version 0.20.0 und Versionsplan bis 0.25.0
 
-- Auftrag vom 02.01.2027: Versionen planen, Vorrang hat, was andere Module benötigen. Meilensteine 0.20.0 bis 0.25.0 angelegt. Status: Erledigt.
+- Auftrag vom 02.01.2027: Versionen planen, Vorrang hat, was andere Module benötigen. Meilensteine 0.20.0 bis 0.25.0 angelegt,
+  am selben Tag auf 0.22.0 und 0.23.0 zusammengelegt (leere gelöscht). Status: Erledigt.
 - 0.20.0 per Kachel freigegeben: #496, #497, #498, #501 und #505 in PR #517. Referenzbilder: zwei neue Seiten, dazu Tabelle, Seitenweise
   Anzeige und Zweiten Faktor einrichten neu. Gemergt, am 02.01.2027 auf Anweisung abgehakt und geschlossen. Status: Erledigt.
 - #498: DS44 per Kachel entschieden («Ja, Ablauf und Liste»), Datenschutz geprüft. Eintrag in KONZEPT-DESIGN und
@@ -56,7 +57,7 @@ nachführen.
 - Lücken im Core, die sich beim Bauen zeigten: Sicherungen melden nicht, ob die Ablage lesbar ist; Zeiten bei Aufträgen und Mails ohne Zone;
   Namen bei den letzten Änderungen der Einstellungen; Personensuche für Servicekonten, Rollenanträge und Protokoll; Texte der Aktionen im
   Sicherheitsprotokoll; neutraler Text für den Entscheid «open» der Auskunft. Status: Offen.
-- Danach: 0.22.0 Core-Testhost (#489), 0.24.0 Karte (#500), 0.25.0 echte Geräte und Microsoft 365 (#368, #398, #399, #525). 0.23.0 ist leer.
+- Danach: 0.22.0 Core-Testhost (#489) und Karte (#500), 0.23.0 echte Geräte und Microsoft 365 (#368, #398, #399, #525).
   Nicht freigegeben ausser #489. Status: Offen.
 
 ## Nachtrag 02.01.2027 – Hinweis zu geteilten Geräten beim Passkey (#510)
