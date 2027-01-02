@@ -30,9 +30,9 @@ nachführen.
   Anzeige und Zweiten Faktor einrichten neu. Gemergt, am 02.01.2027 auf Anweisung abgehakt und geschlossen. Status: Erledigt.
 - #498: DS44 per Kachel entschieden («Ja, Ablauf und Liste»), Datenschutz geprüft. Eintrag in KONZEPT-DESIGN und
   KONZEPT-ANMELDUNG §3a: EduKSX-Architektur#534. Status: Erledigt.
-- Nach dem Release 0.20.0 den Stand von DS44 in EduKSX-Architektur nachführen (dort «In Arbeit»). Status: Offen.
-- Version 0.20.0: Auftrag vom 02.01.2027 («0.20.0 erstellen und auf npm freigeben»). Die Freigabe unter «Staged Packages» auf npm macht
-  die projektverantwortliche Person. Status: In Arbeit.
+- Den Stand von DS44 in EduKSX-Architektur nachführen (dort «In Arbeit»), 0.20.0 ist veröffentlicht. Status: Offen.
+- Version 0.20.0 am 02.01.2027 veröffentlicht (PR #527, Release v0.20.0, Meilenstein zu). Status: Erledigt. Das Paket liegt auf npm unter
+  «Staged Packages»; freigeben kann es nur die projektverantwortliche Person. Status: Offen.
 - Passkey-Ablauf in Chromium mit einem simulierten Gerät geprüft (einrichten, anmelden, schon eingerichtet, abgelehnt), Startskript unter
   `script-src 'self'`. Status: Erledigt.
 - Nicht geprüft: echter Passkey in einem Modul mit Core (Safari, Sicherheitsschlüssel), Screenreader. Status: Offen.
@@ -45,9 +45,16 @@ nachführen.
 - #522 (Mit Microsoft anmelden) ist in 0.20.0 enthalten und geschlossen. Der Versuch mit einem echten Microsoft 365 steht in #525.
   Status: Offen.
 - 0.21.0 «Bausteine aus den Modulen und Adminseiten»: Auftrag vom 02.01.2027, so viel wie möglich, zuerst Wünsche aus Modulen und
-  kleine Issues. Status: In Arbeit.
-- 0.22.0 bis 0.25.0 sind geplant, aber nicht freigegeben. #508 Nr. 4 (Download) widerspricht KONZEPT-ADMINSEITEN E3-1, Entscheid vor
-  0.23.0. Status: Offen.
+  kleine Issues. Alle neun Issues in einem PR: #499, #506, #508, #509, #495, #507, #514, #515, #516 (KONZEPT-BAUSTEINE §2.95, §2.105 bis
+  §2.119), PR #528. Referenzbilder: zwölf neue Seiten, dazu Konten, Einstellungen, erneute Bestätigung und KI-Nachvollziehbarkeit neu.
+  Per Kachel vom 02.01.2027 gemergt, abgehakt und geschlossen. Status: Erledigt. Den Release von 0.21.0 gibt die projektverantwortliche Person frei. Status: Offen.
+- #508 Nr. 4: kein Download von Sicherungen, KONZEPT-ADMINSEITEN E3-1 gilt. Status: Erledigt.
+- Nicht geprüft zu 0.21.0: in einem Modul mit echtem Core, Screenreader, Safari. Status: Offen.
+- Lücken im Core, die sich beim Bauen zeigten: Sicherungen melden nicht, ob die Ablage lesbar ist; Zeiten bei Aufträgen und Mails ohne Zone;
+  Namen bei den letzten Änderungen der Einstellungen; Personensuche für Servicekonten, Rollenanträge und Protokoll; Texte der Aktionen im
+  Sicherheitsprotokoll; neutraler Text für den Entscheid «open» der Auskunft. Status: Offen.
+- Danach: 0.22.0 Core-Testhost (#489), 0.24.0 Karte (#500), 0.25.0 echte Geräte und Microsoft 365 (#368, #398, #399, #525). 0.23.0 ist leer.
+  Nicht freigegeben ausser #489. Status: Offen.
 
 ## Nachtrag 02.01.2027 – Hinweis zu geteilten Geräten beim Passkey (#510)
 

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { AccountManagement } from '../../../../src/components/account-management';
 import { Alert } from '../../../../src/components/alert';
 import { Badge, type BadgeVariant } from '../../../../src/components/badge';
 import { Button } from '../../../../src/components/button';
@@ -6,6 +7,7 @@ import { Checkbox, Field, NativeSelect } from '../../../../src/components/field'
 import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '../../../../src/components/table';
 import { Example } from '../../ui';
 import { BausteinSeite } from '../bausteine/vorlage';
+import { KONTEN } from './admin-demo';
 import { Verbindlichkeit } from './verbindlichkeit';
 
 /*
@@ -114,7 +116,7 @@ function Ablauf() {
     };
 
     return (
-        <div className="grid gap-5">
+        <div data-slot="konten-ablauf" className="grid gap-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-semibold">Einladungen und Registrierungen</h3>
                 <Button variant="outline" onClick={() => { setStufe('approval'); setHinweis(true); setAnfragen(START); setMeldung(null); }}>
@@ -216,6 +218,22 @@ function Ablauf() {
     );
 }
 
+/** Konten verwalten (#495): `AccountManagement` mit erfundenen Daten */
+function Verwalten() {
+    const [daten, setDaten] = useState(KONTEN);
+    return (
+        <AccountManagement
+            data={daten}
+            onStep={async (s) => {
+                if (s.step === 'lock' || s.step === 'unlock') return setDaten((d) => ({ ...d, items: d.items.map((k) => (k.id === s.id ? { ...k, locked: s.step === 'lock', lock_reason: s.step === 'lock' ? s.reason : null } : k)) }));
+                setDaten((d) => ({ ...d, pending_resets: d.pending_resets.filter((z) => z.id !== s.id) }));
+                if (s.step === 'reject') return;
+                return { result: { reset: { status: 'issued', code: s.step === 'confirm' || ('with_code' in s && s.with_code) ? 'BEISPIEL-CODE' : null } } };
+            }}
+        />
+    );
+}
+
 export function CoreKontenSeite() {
     return (
         <BausteinSeite
@@ -225,6 +243,9 @@ export function CoreKontenSeite() {
                     <Example label="Zum Bedienen">
                         <Ablauf />
                     </Example>
+                    <Example label="Konten verwalten (zum Bedienen)">
+                        <Verwalten />
+                    </Example>
                 </div>
             }
             code={`
@@ -233,6 +254,10 @@ app(AccountRequests::class)->invite(…);
 app(AccountRequests::class)->approve(…);
 
 // Adresse und Name einer Anfrage nur an Personen mit diesen Rechten ausliefern
+
+// Konten verwalten: Seite «Konten» aus EduKSX-Core ab 0.22.0, Prop accounts
+import { AccountManagement } from '@eduksx/ui/experimental';
+<AccountManagement data={accounts} onStep={(s) => senden(\`/admin/konten/\${s.step}\`, s)} />
 `}
             pruefen={[
                 'Einladen als «Administration»: Es braucht zuerst eine zweite Person',
@@ -240,6 +265,7 @@ app(AccountRequests::class)->approve(…);
                 'Nach Annahme, Ablehnung, Widerruf und Verfall ist die Adresse gelöscht',
                 'Ohne Datenschutzhinweis bleibt die Registrierung aus, offene Anfragen lassen sich nur beenden',
                 'Es gibt kein freies Feld für eine Adresse; auf dem Handy lässt sich die Tabelle seitlich schieben',
+                'Konten verwalten: Sperren verlangt einen festen Grund, das eigene Konto hat keine Knöpfe, ein Code erscheint genau einmal',
                 'Nach dem Neuladen steht wieder die Ausgangslage',
             ]}
         />

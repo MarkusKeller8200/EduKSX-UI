@@ -162,15 +162,17 @@ describe('Seite «Ablauf der Anmeldung» (#484)', () => {
 });
 
 describe('Seite «Konten» (#484)', () => {
+    // Das zweite Beispiel (`AccountManagement`) prüft tests/adminseiten-0-21.test.tsx
+    const ablauf = () => within(document.querySelector<HTMLElement>('[data-slot=konten-ablauf]')!);
     const zeile = (text: string | RegExp) => screen.getByText(text, { selector: 'td' }).closest('tr')!;
 
     it('Abschluss löscht die Adresse, ein freies Adressfeld gibt es nicht (RG6)', async () => {
         const user = userEvent.setup();
         const { container } = render(<CoreKontenSeite />);
-        expect(container.querySelector('input[type=email], input[type=text], textarea')).toBeNull();
+        expect(container.querySelector('[data-slot=konten-ablauf] :is(input[type=email], input[type=text], textarea)')).toBeNull();
         await klick(user, /Annahme nachstellen: Einladung person-a/);
         expect(screen.getByRole('group', { name: 'Liste der Anfragen' })).toHaveFocus();
-        expect(within(screen.getByRole('table')).queryByText(/person-a@/)).toBeNull();
+        expect(within(ablauf().getByRole('table')).queryByText(/person-a@/)).toBeNull();
         await klick(user, /Ablehnen: Registrierung extern-a/);
         expect(container).not.toHaveTextContent('extern-a@');
     });
@@ -193,10 +195,10 @@ describe('Seite «Konten» (#484)', () => {
         await klick(user, /Adresse bestätigen .*extern-b/);
         expect(screen.getByRole('button', { name: /Freigeben: Registrierung extern-b/ })).toBeInTheDocument();
         await klick(user, 'Registrierung nachstellen');
-        expect(screen.getAllByRole('row')).toHaveLength(6);
+        expect(ablauf().getAllByRole('row')).toHaveLength(6);
         await klick(user, 'Fristen ablaufen lassen');
-        expect(screen.getAllByRole('row')).toHaveLength(5);
-        expect(within(screen.getByRole('table')).queryByText(/@/)).toBeNull();
+        expect(ablauf().getAllByRole('row')).toHaveLength(5);
+        expect(within(ablauf().getByRole('table')).queryByText(/@/)).toBeNull();
     });
 
     it('ohne Datenschutzhinweis bleibt die Registrierung aus (RG8)', async () => {
@@ -206,8 +208,8 @@ describe('Seite «Konten» (#484)', () => {
         expect(screen.getByText('Registrierung ist aus')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Einladen' })).toBeNull();
         // offene Anfragen lassen sich nur noch beenden
-        expect(screen.queryByRole('button', { name: /^(Freigeben|Annahme)/ })).toBeNull();
-        expect(screen.getByRole('button', { name: /^Ablehnen/ })).toBeInTheDocument();
+        expect(ablauf().queryByRole('button', { name: /^(Freigeben|Annahme)/ })).toBeNull();
+        expect(ablauf().getByRole('button', { name: /^Ablehnen/ })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /^Widerrufen/ })).toBeInTheDocument();
     });
 });
@@ -228,12 +230,13 @@ describe('Seite «Einstellungen» (#484)', () => {
     it('Umgebung und Geheimnis: gesperrt bzw. nur «gesetzt», kein Eingabefeld (ADS3, ADS8)', async () => {
         const user = userEvent.setup();
         const { container } = render(<CoreEinstellungenSeite />);
-        const umgebung = screen.getByText('Suche nach neuen Versionen').closest('[data-slot=setting-row]')!;
+        const liste = within(container.querySelector<HTMLElement>('[data-slot=einstellungen-liste]')!);
+        const umgebung = liste.getByText('Suche nach neuen Versionen').closest('[data-slot=setting-row]')!;
         expect(umgebung.querySelector('button, select, input')).toBeNull();
         expect(umgebung).not.toHaveTextContent(/true|false|ein$|aus$/);
-        expect(container.querySelector('input[type=password], input[type=text]')).toBeNull();
-        await klick(user, /^Entfernen: Schlüssel/);
-        expect(screen.getByText('nicht gesetzt')).toBeInTheDocument();
+        expect(container.querySelector('input[type=password], [data-slot=einstellungen-liste] input[type=text]')).toBeNull();
+        await user.click(liste.getByRole('button', { name: /^Entfernen: Schlüssel/ }));
+        expect(liste.getByText('nicht gesetzt')).toBeInTheDocument();
     });
 });
 
