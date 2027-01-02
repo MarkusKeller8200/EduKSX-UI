@@ -8,7 +8,8 @@ nachführen.
 ## Nachtrag 02.01.2027 – Version 0.20.0 und Versionsplan bis 0.25.0
 
 - Auftrag vom 02.01.2027: Versionen planen, Vorrang hat, was andere Module benötigen. Meilensteine 0.20.0 bis 0.25.0 angelegt. Status: Erledigt.
-- 0.20.0 per Kachel freigegeben: #496, #497, #498, #501 und #505 in einem Pull Request. Status: Im Test.
+- 0.20.0 per Kachel freigegeben: #496, #497, #498, #501 und #505 in PR #517. Referenzbilder: zwei neue Seiten, dazu Tabelle, Seitenweise
+  Anzeige und Zweiten Faktor einrichten neu. Status: Im Test.
 - #498: DS44 per Kachel entschieden («Ja, Ablauf und Liste»), Datenschutz geprüft. Eintrag in KONZEPT-DESIGN: EduKSX-Architektur#534 (`triage`). Status: Offen.
 - Passkey-Ablauf in Chromium mit einem simulierten Gerät geprüft (einrichten, anmelden, schon eingerichtet, abgelehnt), Startskript unter
   `script-src 'self'`. Status: Erledigt.
