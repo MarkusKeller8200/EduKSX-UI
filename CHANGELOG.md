@@ -38,6 +38,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 - **CSV lesen (#503):** Ein Anführungszeichen mitten im Feld («24"») verschluckt in `parseCsv` keine weiteren Spalten mehr.
   `EDX-UI:muster-import-export`
 - **Liste einladen (#503):** liest auch «Unicode-Text» aus Excel (UTF-16). Ohne Anpassung im Modul. `EDX-UI:einladungen`
+- **Anleitung zum Mailversand (#518):** `MailConnections` erklärt das Einrichten über Microsoft 365 und Infomaniak direkt unter der
+  Tabelle und im Formular, mit Befehlen zum Kopieren. Ohne Anpassung im Modul. `EDX-UI:core-mail`
 - **Breite Tabellen (#501):** `Table` misst selbst und ist nur mit Tab erreichbar, wenn sie seitlich scrollt; ohne `scrollLabel` heisst der
   Bereich «Tabelle, seitlich verschiebbar». `CodeBlock` verhält sich gleich. Ohne Anpassung im Modul; Tests, die den Bereich als Region
   suchen, finden ihn nur noch bei Überlauf. `EDX-UI:tabelle`, `EDX-UI:codeblock`

@@ -17,6 +17,7 @@ import { Alert } from './alert';
 import { Button } from './button';
 import { AlertDialog, Dialog } from './dialog';
 import { Checkbox, Field, Input, NativeSelect, Textarea } from './field';
+import { MailGuide, mailGuideFor } from './mail-guides';
 import { Table, TableBody, TableCaption, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from './table';
 import { texts, tr, useUiLanguage } from '../lib/i18n';
 
@@ -24,7 +25,8 @@ import { texts, tr, useUiLanguage } from '../lib/i18n';
  * Gemeinsames Formular «E-Mail-Versand» (#129, Core #85 Punkt 3): Verbindungen mit Standard und aktiv/inaktiv,
  * SMTP, Microsoft 365 (Graph) und Google Workspace (Gmail-API), Signatur, Antwortadresse und Testmail. Daten über
  * einen `MailClient` (z. B. `createCoreMailClient`); Recht und Seite legt das Modul fest. Zugangsdaten werden nie
- * angezeigt: nur «gesetzt», leer lassen = behalten.
+ * angezeigt: nur «gesetzt», leer lassen = behalten. Die Anleitungen für Microsoft 365 und
+ * Infomaniak (`MailGuide`, #518) stehen unter der Tabelle und im Formular.
  */
 
 export type MailConnectionsProps = {
@@ -265,6 +267,10 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
                             ))}
                         </TableBody>
                     </Table>
+                    <section aria-label={tr('Anleitungen')} className="grid min-w-0 grid-cols-1 gap-2">
+                        <MailGuide kind="microsoft" />
+                        <MailGuide kind="infomaniak" />
+                    </section>
                 </>
             )}
             {editing && (
@@ -328,6 +334,7 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
     const [preset, setPreset] = useState('');
     const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }));
     const has = (s: MailSecret) => connection !== null && connection.provider === d.provider && connection.secrets_set.includes(s);
+    const guide = mailGuideFor(d.provider, d.host);
     const formId = connection ? `mail-form-${connection.id}` : 'mail-form-neu';
 
     function applyPreset(name: string) {
@@ -407,6 +414,7 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
                         </NativeSelect>
                     </Field>
                 </div>
+                {guide && <MailGuide key={guide} kind={guide} />}
                 {d.provider === 'smtp' && (
                     <fieldset className="grid gap-4 sm:grid-cols-2">
                         <legend className="sr-only">{tr('Server')}</legend>

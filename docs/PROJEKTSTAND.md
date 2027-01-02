@@ -1,5 +1,7 @@
 # EduKSX-UI – Projektstand
 
+> Stand 02.01.2027 (0.21.0): Anleitungen für Microsoft 365 und Infomaniak direkt in `MailConnections` (#518). Status: Im Test.
+>
 > Stand 02.01.2027 (0.20.0 in Arbeit): Startskript als Datei (#496), Angaben zur Betreiberin (#497), Passkeys (#498), breite Tabellen (#501)
 > und Blättern ohne Gesamtzahl (#505), KONZEPT-BAUSTEINE §2.4, §2.20a, §2.100, §2.101. Status: Erledigt. Seitenabschnitte (#502), CSV (#503)
 > und Liste importieren (#504), §2.52a, §2.102, §2.103. Status: Im Test.

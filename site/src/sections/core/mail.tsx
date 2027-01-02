@@ -80,6 +80,7 @@ const client = createCoreMailClient('/admin/mail-connections');
             pruefen={[
                 'Verbindung anlegen, ändern, zum Standard machen, aus- und einschalten, löschen (Rückfrage)',
                 'Vorlage füllt Anbieter, Server, Port und Verschlüsselung',
+                'Anleitungen für Microsoft 365 und Infomaniak: unter der Tabelle und im Formular je nach Anbieter, Befehle lassen sich kopieren',
                 'Fehler erscheinen am Feld (z. B. leerer Absender), die Meldung oben nennt den Grund',
                 'Zugangsdaten nie im Klartext: nur «Gesetzt. Leer lassen = behalten.»',
                 'Testmail: Erfolg setzt «geprüft»; mit Core-Testhost kommt sie in Mailpit an',
