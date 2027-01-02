@@ -21,7 +21,7 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
   `EDX-UI:karten`
 - **Mit Microsoft anmelden (#522):** `MailConnections` meldet das Versandkonto bei Microsoft 365 an, auf Wunsch zuerst mit der Zustimmung
   eines Microsoft-Admins, zeigt den Stand und trennt es wieder. Der Weg mit Client-Secret bleibt. Erscheint erst mit EduKSX-Core ab
-  0.22 (geplant); mit eigenem `MailClient` zusätzlich `microsoftSignIn` und `microsoftSignOut` anbieten. `MailSecret` kennt neu
+  0.22; mit eigenem `MailClient` zusätzlich `microsoftSignIn` und `microsoftSignOut` anbieten. `MailSecret` kennt neu
   `refresh_token`. Ohne Anpassung im Modul, ausser `eduksx.mail.microsoft_return_path` in Core. `EDX-UI:core-mail`
 - **Passkeys (#498):** `signInWithPasskey` und `createPasskey` fragen das Gerät und geben die Antwort zurück, `PasskeyList` zeigt die eigenen
   Passkeys mit Einrichten, Umbenennen und Entfernen. Ein Abbruch ist kein Fehler, verlangt der Server eine frische Bestätigung, erfährt

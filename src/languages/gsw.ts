@@ -824,7 +824,7 @@ export const gsw: UiCatalog = {
         'Montag': 'Mäntig',
         'Nach Anzahl': 'Nach Aazahl',
         'Nach Art filtern': 'Nach Art filtere',
-        'Nach 90 Tagen ohne Versand läuft die Anmeldung ab. Ein neues Passwort allein beendet die Anmeldung nicht sicher. Bei Verdacht auf Missbrauch in Entra ID die Sitzungen des Versandkontos widerrufen und hier neu anmelden.': 'Nach 90 Täg ohni Versand lauft d Aamäldig ab. Es neus Passwort elei beändet d Aamäldig nöd sicher. Bi Verdacht uf Missbruuch in Entra ID d Sitzige vom Versandkonto widerruefe und da neu aamälde.',
+        'Nach 90 Tagen ohne Versand läuft die Anmeldung ab. Sie endet auch, wenn jemand die Sitzungen des Kontos widerruft oder ein Admin das Passwort im Microsoft 365 Admin Center zurücksetzt. Ändert das Konto sein Passwort selbst, bleibt sie gültig. Bei Verdacht auf Missbrauch in Entra ID die Sitzungen des Versandkontos widerrufen und hier neu anmelden.': 'Nach 90 Täg ohni Versand lauft d Aamäldig ab. Si hört au uf, wänn öpper d Sitzige vom Konto widerrueft oder en Admin s Passwort im Microsoft 365 Admin Center zruggsetzt. Änderet s Konto sis Passwort sälber, bliibt si gültig. Bi Verdacht uf Missbruuch in Entra ID d Sitzige vom Versandkonto widerruefe und da neu aamälde.',
         'Nach links verschieben': 'Nach links verschiebe',
         'Nach rechts verschieben': 'Nach rechts verschiebe',
         'Nötig bei einer App nur für die eigene Organisation oder wenn das Konto einen anderen Anmeldenamen als die Absenderadresse hat.': 'Nötig bi nere App nur für di eiget Organisation oder wänn s Konto en andere Aamäldename als d Absänderadrässe hät.',

@@ -824,7 +824,7 @@ export const en: UiCatalog = {
         'Montag': 'Monday',
         'Nach Anzahl': 'After count',
         'Nach Art filtern': 'Filter by type',
-        'Nach 90 Tagen ohne Versand läuft die Anmeldung ab. Ein neues Passwort allein beendet die Anmeldung nicht sicher. Bei Verdacht auf Missbrauch in Entra ID die Sitzungen des Versandkontos widerrufen und hier neu anmelden.': 'The sign-in expires after 90 days without sending. A new password alone does not reliably end the sign-in. If you suspect misuse, revoke the sessions of the sending account in Entra ID and sign in again here.',
+        'Nach 90 Tagen ohne Versand läuft die Anmeldung ab. Sie endet auch, wenn jemand die Sitzungen des Kontos widerruft oder ein Admin das Passwort im Microsoft 365 Admin Center zurücksetzt. Ändert das Konto sein Passwort selbst, bleibt sie gültig. Bei Verdacht auf Missbrauch in Entra ID die Sitzungen des Versandkontos widerrufen und hier neu anmelden.': 'The sign-in expires after 90 days without sending. It also ends if someone revokes the sessions of the account or an admin resets the password in the Microsoft 365 admin center. If the account changes its own password, it stays valid. If you suspect misuse, revoke the sessions of the sending account in Entra ID and sign in again here.',
         'Nach links verschieben': 'Move left',
         'Nach rechts verschieben': 'Move right',
         'Nötig bei einer App nur für die eigene Organisation oder wenn das Konto einen anderen Anmeldenamen als die Absenderadresse hat.': 'Required for an app limited to your own organisation, or if the account’s sign-in name differs from the sender address.',

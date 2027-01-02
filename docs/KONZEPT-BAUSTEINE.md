@@ -1788,8 +1788,8 @@ Kennung `EDX-UI:seitenabschnitt`, Kopfband bei `EDX-UI:karten`. `PageSection` ex
 
 ### 2.104 Mit Microsoft anmelden (#522) – `MailConnections`
 
-Kennung `EDX-UI:core-mail`. Status: Im Test. Grundlage: EduKSX-Core#695 (Entwurf, geplant für Core 0.22.0). Die Schnittstelle kann sich noch
-ändern, darum stehen die neuen Typen im experimentellen Einstieg.
+Kennung `EDX-UI:core-mail`. Status: Im Test. Grundlage: EduKSX-Core#695, auf `main`, mit Core 0.22.0. Die
+neuen Typen stehen bis zum Einsatz in einem Modul im experimentellen Einstieg.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
