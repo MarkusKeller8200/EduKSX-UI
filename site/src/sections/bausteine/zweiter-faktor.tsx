@@ -86,6 +86,7 @@ import { TwoFactorSetup } from '@eduksx/ui/experimental';
 />
 `}
             pruefen={[
+                'Vor «Passkey einrichten» steht der Hinweis zu geteilten Geräten mit eigenem Telefon und Sicherheitsschlüssel; das Vorleseprogramm liest ihn auch am Knopf vor',
                 'QR-Code lässt sich mit der Authenticator-App oder dem Passwort-Tresor scannen, auch dunkel',
                 '«Schlüssel kopieren» legt den Schlüssel ohne Leerzeichen in die Zwischenablage',
                 'Falscher Code: Meldung am Feld, Feld leer, Fokus im Feld',

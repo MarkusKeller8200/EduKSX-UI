@@ -128,6 +128,20 @@ describe('Zweiten Faktor einrichten (#374, §2.81)', () => {
         expect(screen.queryByText('Kopiert')).toBeNull();
     });
 
+    it('Passkey: Hinweis zu geteilten Geräten vor dem Knopf, am Knopf angesagt (#510, PP4)', async () => {
+        const { container } = aufbauen({ onPasskey: async () => ({}) });
+        const knopf = screen.getByRole('button', { name: 'Passkey einrichten' });
+        const hinweis = screen.getByText(/mehrere Personen nutzen/);
+        expect(hinweis.compareDocumentPosition(knopf) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(knopf).toHaveAccessibleDescription(/eigene Telefon oder einen Sicherheitsschlüssel/);
+        await expectAccessible(container);
+    });
+
+    it('ohne Passkey kein Hinweis zu geteilten Geräten (#510)', () => {
+        aufbauen();
+        expect(screen.queryByText(/mehrere Personen nutzen/)).toBeNull();
+    });
+
     it('Passkey: ohne neue Codes direkt fertig; fremde Adressen werden nicht verlinkt', async () => {
         const { user, onDone } = aufbauen({ uri: 'https://boese.example/', onPasskey: async () => ({}) });
         expect(screen.queryByRole('link')).toBeNull();

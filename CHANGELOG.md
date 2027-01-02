@@ -9,6 +9,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- **Passkey nicht auf geteilten Geräten (#510):** `TwoFactorSetup` zeigt den Hinweis neu als Hinweisbox vor dem Knopf «Passkey
+  einrichten» und nennt die Alternativen: eigenes Telefon oder Sicherheitsschlüssel. Ohne Anpassung im Modul. `EDX-UI:zweiter-faktor`
+
 ## [0.19.0] – 2027-01-01
 
 **In Kürze:** Neu ist der Stil «Glas» mit durchscheinenden Karten. Wer ein Formular mit offenen Eingaben verlässt, wird jetzt auch
