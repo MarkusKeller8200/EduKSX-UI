@@ -1,6 +1,6 @@
 # EduKSX-UI – Projektstand
 
-> Stand 02.01.2027 (nach 0.20.0): Textvergleich (#499), Hinweis vor Ablauf der Bestätigung (#506), Sicherungen (#508), Mail-Protokoll (#509) und
+> Stand 02.01.2027 (0.21.0): Textvergleich (#499), Hinweis vor Ablauf der Bestätigung (#506), Sicherungen (#508), Mail-Protokoll (#509) und
 > elf Administrationsseiten zum Core (#495, #507, #514, #515, #516), KONZEPT-BAUSTEINE §2.95, §2.105 bis §2.119. Status: Erledigt.
 >
 > Stand 02.01.2027: «Mit Microsoft anmelden» in `MailConnections` (#522, KONZEPT-BAUSTEINE §2.104). Status: Erledigt.
