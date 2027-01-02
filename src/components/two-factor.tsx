@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { cn } from '../lib/cn';
 import { COPY_FAILED, useCopy, type CopyState } from '../lib/copy';
 import { Alert } from './alert';
@@ -97,6 +97,7 @@ export function TwoFactorSetup({ uri, secret, onConfirm, onPasskey, onDone, leve
     const titel = useRef<HTMLHeadingElement>(null);
     const [state, copy] = useCopy(schluessel);
     const kannPasskey = usePasskeySupport();
+    const hinweisId = useId();
     const roh = secret.replace(/\s/g, '');
     // nur otpauth: verlinken, nie eine andere Adresse
     const tresor = uri.startsWith('otpauth://') ? uri : undefined;
@@ -147,17 +148,17 @@ export function TwoFactorSetup({ uri, secret, onConfirm, onPasskey, onDone, leve
                     <section className="grid grid-cols-1 gap-3">
                         <H className="text-lg font-semibold">{tr('Passkey (empfohlen)')}</H>
                         <p className="text-sm">{tr('Anmelden mit Fingerabdruck, Gesicht oder PIN des Geräts, ohne Code. Fingerabdruck und Gesicht bleiben auf dem Gerät.')}</p>
+                        {/* Geteilte Geräte erkennt das Modul nicht (PP4, #510): Hinweis vor dem Knopf und an ihm angesagt */}
+                        <Alert id={hinweisId}>{tr('Auf Geräten, die mehrere Personen nutzen, keinen Passkey speichern. Stattdessen das eigene Telefon oder einen Sicherheitsschlüssel wählen.')}</Alert>
                         {fehler?.ort === 'passkey' && (
                             <Alert variant="destructive" announce>
                                 {fehler.text}
                             </Alert>
                         )}
-                        <Button loading={laeuft === 'passkey'} disabled={laeuft === 'code'} icon={<KeySymbol />} onClick={() => ausfuehren('passkey', onPasskey)}>
+                        <Button loading={laeuft === 'passkey'} disabled={laeuft === 'code'} icon={<KeySymbol />} aria-describedby={hinweisId} onClick={() => ausfuehren('passkey', onPasskey)}>
                             {tr('Passkey einrichten')}
                         </Button>
-                        <p className="text-sm text-muted-foreground">
-                            {tr('Nicht auf Geräten speichern, die mehrere Personen nutzen. Synchronisierte Passkeys liegen beim Anbieter des Geräts oder des Passwort-Tresors.')}
-                        </p>
+                        <p className="text-sm text-muted-foreground">{tr('Synchronisierte Passkeys liegen beim Anbieter des Geräts oder des Passwort-Tresors.')}</p>
                     </section>
                     <OrDivider />
                 </>

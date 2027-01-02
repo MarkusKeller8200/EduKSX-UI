@@ -1433,8 +1433,10 @@ Kennung `EDX-UI:einmalcode`. Feld für Codes aus Ziffern (Input OTP), Vorgabe se
 Kennung `EDX-UI:zweiter-faktor`. Ein Ablauf für alle Module, nach EduKSX-Architektur KONZEPT-ANMELDUNG §3, §3a und §3d.
 Experimenteller Einstieg `@eduksx/ui/experimental`. Auftrag vom 26.12.2026. Status: Erledigt.
 
-1. **Passkey anbieten** (`onPasskey`), als empfohlenen Weg zuoberst. Dazu zwei Hinweise: nicht auf geteilten Geräten
-   speichern (PP4); synchronisierte Passkeys liegen beim Anbieter, biometrische Daten bleiben auf dem Gerät (PK3).
+1. **Passkey anbieten** (`onPasskey`), als empfohlenen Weg zuoberst. **Vor dem Knopf** steht als Hinweisbox: auf
+   geteilten Geräten keinen Passkey speichern, stattdessen eigenes Telefon oder Sicherheitsschlüssel (PP4, #510). Ein
+   Modul erkennt geteilte Geräte nicht, darum erscheint er immer; Vorleseprogramme lesen ihn auch am Knopf vor. Dazu:
+   synchronisierte Passkeys liegen beim Anbieter, biometrische Daten bleiben auf dem Gerät (PK3). Status #510: Im Test.
 2. **Einmalcode:** immer mit QR-Code, dazu der Schlüssel als Text (Gruppen zu vier Zeichen, kopiert ohne Leerzeichen) und
    der Link «Im Tresor öffnen» (`otpauth://`, öffnet den eingerichteten Tresor oder die App des Geräts).
 3. **Bestätigen** mit einem Einmalcode. Erst dann schaltet der Server den zweiten Faktor ein.
