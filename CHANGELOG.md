@@ -9,6 +9,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+**In Kürze:** Die Administrationsseiten zu EduKSX-Core gibt es jetzt fertig: Konten, Servicekonten, Rollenanträge, Einstellungen, Protokolle,
+Sicherungen, Auskunft, Papierkorb, Archiv und Löschfristen. Jedes Modul zeigt sie gleich und mit denselben Regeln zum Datenschutz. Zwei
+Fassungen eines Textes lassen sich nebeneinander lesen, und vor dem Ablauf einer Bestätigung erscheint ein Hinweis. Für Module ist beim
+Umstieg nichts zwingend anzupassen.
+
 ### Hinzugefügt
 
 - **Textfassungen vergleichen (#499):** `TextComparison` zeigt zwei Fassungen Absatz für Absatz, auf Wunsch nur die Änderungen, und nimmt
