@@ -235,7 +235,7 @@ describe('Seite «Einstellungen» (#484)', () => {
         expect(umgebung.querySelector('button, select, input')).toBeNull();
         expect(umgebung).not.toHaveTextContent(/true|false|ein$|aus$/);
         expect(container.querySelector('input[type=password], [data-slot=einstellungen-liste] input[type=text]')).toBeNull();
-        await klick(user, /^Entfernen: Schlüssel/);
+        await user.click(liste.getByRole('button', { name: /^Entfernen: Schlüssel/ }));
         expect(liste.getByText('nicht gesetzt')).toBeInTheDocument();
     });
 });

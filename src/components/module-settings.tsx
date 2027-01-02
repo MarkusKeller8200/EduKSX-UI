@@ -163,12 +163,12 @@ function Einstellung({ item: i, value, error, onChange, onSecret }: { item: Sett
                 <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={i.set ? 'success' : 'outline'}>{i.set ? tr('gesetzt') : tr('nicht gesetzt')}</Badge>
                     {!gesperrt && (
-                        <Button type="button" variant="outline" size="sm" aria-label={tr('{0}: neuen Wert setzen', i.label)} onClick={() => onSecret(false)}>
+                        <Button type="button" variant="outline" size="sm" aria-label={i.set ? tr('Ersetzen: {0}', i.label) : tr('Setzen: {0}', i.label)} onClick={() => onSecret(false)}>
                             {i.set ? tr('Ersetzen') : tr('Setzen')}
                         </Button>
                     )}
                     {!gesperrt && i.set && (
-                        <Button type="button" variant="ghost" size="sm" aria-label={tr('{0}: Wert entfernen', i.label)} onClick={() => onSecret(true)}>
+                        <Button type="button" variant="ghost" size="sm" aria-label={tr('Entfernen: {0}', i.label)} onClick={() => onSecret(true)}>
                             {tr('Entfernen')}
                         </Button>
                     )}
