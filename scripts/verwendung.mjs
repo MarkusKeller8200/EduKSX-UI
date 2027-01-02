@@ -47,6 +47,7 @@ export const DATEI_ZU_BAUSTEIN = {
     cockpit: 'startseite',
     workspace: 'arbeitsflaeche',
     'mail-connections': 'core-mail',
+    'mail-guides': 'core-mail',
     'system-status': 'core-system',
     banner: 'banner',
     loading: 'ladezustaende',

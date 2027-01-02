@@ -5,6 +5,12 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 02.01.2027 – Anleitung zum Mailversand im Formular (#518)
+
+- Auftrag vom 02.01.2027: Die Anleitung für Microsoft 365 und Infomaniak steht direkt in den Modulen, über `MailConnections`. Status: Im Test.
+- Befehle für Exchange Online in einem echten Microsoft 365 prüfen (erster Fall: Registry Test, MarKusSX-Operation#445). Status: Offen.
+- Registry und Glossary erhalten die Anleitung mit dem Update auf die Version, die #518 enthält. Status: Offen.
+
 ## Nachtrag 02.01.2027 – Version 0.20.0 und Versionsplan bis 0.25.0
 
 - Auftrag vom 02.01.2027: Versionen planen, Vorrang hat, was andere Module benötigen. Meilensteine 0.20.0 bis 0.25.0 angelegt. Status: Erledigt.
