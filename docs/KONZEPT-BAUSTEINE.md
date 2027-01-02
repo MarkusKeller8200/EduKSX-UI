@@ -1788,17 +1788,17 @@ Kennung `EDX-UI:seitenabschnitt`, Kopfband bei `EDX-UI:karten`. `PageSection` ex
 
 ### 2.104 Mit Microsoft anmelden (#522) – `MailConnections`
 
-Kennung `EDX-UI:core-mail`. Status: Im Test. Grundlage: EduKSX-Core#695, auf `main`, mit Core 0.22.0. Die
+Kennung `EDX-UI:core-mail`. Status: Erledigt. Grundlage: EduKSX-Core#695, auf `main`, mit Core 0.22.0. Die
 neuen Typen stehen bis zum Einsatz in einem Modul im experimentellen Einstieg.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Je Verbindung mit Microsoft 365 wählbar: App mit Client-Secret (`app`, Vorgabe) oder Anmeldung mit dem Versandkonto (`account`). Die Auswahl erscheint nur, wenn Core sie kennt; ohne Route für die Rückkehr ist der zweite Weg gesperrt, mit Grund | Im Test |
-| 2 | Vor dem Wechsel zu Microsoft sagt ein Dialog, welches Konto zu wählen ist. Dort lässt sich die Zustimmung eines Microsoft-Admins voranstellen | Im Test |
-| 3 | Nach der Rückkehr liest der Baustein `?mail_sign_in=…&connection=…` und nimmt beides aus der Adresse. Gezeigt wird nur der feste Text zum Code, unbekannte Codes gelten als gescheitert. Erfolg nur, wenn Core ihn bestätigt | Im Test |
-| 4 | Die Tabelle zeigt «Konto angemeldet», «Konto nicht angemeldet» oder «Anmeldung abgelaufen». Betrifft es die Standard-Verbindung, warnt die Meldung oben | Im Test |
-| 5 | «Trennen» fragt nach. Es löscht nur das im Core gespeicherte Token; die App bleibt in Microsoft 365 eingetragen | Im Test |
-| 6 | Das Token bleibt im Core, die Oberfläche erfährt nur, ob es gesetzt ist. Gewechselt wird nur zu einer `https`-Adresse (`http` nur, wenn die Seite selbst so läuft) | Im Test |
+| 1 | Je Verbindung mit Microsoft 365 wählbar: App mit Client-Secret (`app`, Vorgabe) oder Anmeldung mit dem Versandkonto (`account`). Die Auswahl erscheint nur, wenn Core sie kennt; ohne Route für die Rückkehr ist der zweite Weg gesperrt, mit Grund | Erledigt |
+| 2 | Vor dem Wechsel zu Microsoft sagt ein Dialog, welches Konto zu wählen ist. Dort lässt sich die Zustimmung eines Microsoft-Admins voranstellen | Erledigt |
+| 3 | Nach der Rückkehr liest der Baustein `?mail_sign_in=…&connection=…` und nimmt beides aus der Adresse. Gezeigt wird nur der feste Text zum Code, unbekannte Codes gelten als gescheitert. Erfolg nur, wenn Core ihn bestätigt | Erledigt |
+| 4 | Die Tabelle zeigt «Konto angemeldet», «Konto nicht angemeldet» oder «Anmeldung abgelaufen». Betrifft es die Standard-Verbindung, warnt die Meldung oben | Erledigt |
+| 5 | «Trennen» fragt nach. Es löscht nur das im Core gespeicherte Token; die App bleibt in Microsoft 365 eingetragen | Erledigt |
+| 6 | Das Token bleibt im Core, die Oberfläche erfährt nur, ob es gesetzt ist. Gewechselt wird nur zu einer `https`-Adresse (`http` nur, wenn die Seite selbst so läuft) | Erledigt |
 
 Datenschutz: am 02.01.2027 durch einen KI-Agenten geprüft (keine Rechtsauskunft), «mit Auflagen», in Anleitung und Rückfrage eingearbeitet.
 
