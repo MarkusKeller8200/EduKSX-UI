@@ -9,6 +9,8 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.21.0] – 2027-01-02
+
 **In Kürze:** Die Administrationsseiten zu EduKSX-Core gibt es jetzt fertig: Konten, Servicekonten, Rollenanträge, Einstellungen, Protokolle,
 Sicherungen, Auskunft, Papierkorb, Archiv und Löschfristen. Jedes Modul zeigt sie gleich und mit denselben Regeln zum Datenschutz. Zwei
 Fassungen eines Textes lassen sich nebeneinander lesen, und vor dem Ablauf einer Bestätigung erscheint ein Hinweis. Für Module ist beim
