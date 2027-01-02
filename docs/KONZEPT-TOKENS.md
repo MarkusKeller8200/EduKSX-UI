@@ -200,7 +200,7 @@ Für alle Module verbindlich – Weg der Registry (AD20/AD21):
    ohne EduKSX-Plattform. Ein bisheriger Wert (Glossary `appearance`) wird einmalig übernommen.
 2. **Kein Aufblitzen:** Inline-Skript im `<head>` vor dem CSS (`colorSchemeInitScript()`), setzt `.dark` und
    `color-scheme` vor dem ersten Zeichnen. Es liest weder `location` noch `location.hash`. Zwei Wege mit gleichem Inhalt (#496,
-   Status: Im Test):
+   Status: Erledigt):
    - **In der Seite:** `<script nonce="…">` mit dem Text von `colorSchemeInitScript()`. Statt der Nonce geht ein Hash in der CSP; er
      ändert sich mit jeder Version, die den Text ändert, darum beim Bauen berechnen.
    - **Als Datei**, wenn die CSP nur Skripte als Datei erlaubt (`script-src 'self'`): `@eduksx/ui/startskript.js` beim Bauen in den

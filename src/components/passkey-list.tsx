@@ -72,11 +72,17 @@ export function PasskeyList({ passkeys, onCreate, onRemove, onRename, stepUp, sh
     const [renaming, setRenaming] = useState<{ passkey: PasskeyEntry; name: string } | null>(null);
     const result = useRef<HTMLDivElement>(null);
     const trigger = useRef<HTMLElement | null>(null);
+    const [cancelled, setCancelled] = useState(0);
 
     // Nach dem Entfernen gibt es den Knopf nicht mehr: Der Fokus geht auf die Meldung, damit sie vorgelesen wird
     useEffect(() => {
         if (outcome) result.current?.focus();
     }, [outcome]);
+
+    // Abgebrochen: Der gesperrte Knopf hat den Fokus verloren. Er bekommt ihn zurück, sobald er wieder bedienbar ist
+    useEffect(() => {
+        if (cancelled) trigger.current?.focus();
+    }, [cancelled]);
 
     const act = async (key: string, action: () => Promise<PasskeyActionResult>, done: string): Promise<boolean> => {
         if (busy) return false;
@@ -101,8 +107,7 @@ export function PasskeyList({ passkeys, onCreate, onRemove, onRename, stepUp, sh
         setBusy(null);
         const text = !r ? undefined : r.status === 'ok' ? done : passkeyFailureText(r);
         if (text) setOutcome({ ok: r?.status === 'ok', text });
-        // Abgebrochen: Der gesperrte Knopf hat den Fokus verloren, er bekommt ihn zurück
-        else requestAnimationFrame(() => trigger.current?.focus());
+        else setCancelled((n) => n + 1);
         return r?.status === 'ok';
     };
 

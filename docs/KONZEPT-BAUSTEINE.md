@@ -104,7 +104,7 @@ Höhe behalten. Experimenteller Einstieg. Status: Erledigt.
 - Echte Tabellen-Elemente; `TableCaption` benennt die Tabelle (oben, sichtbar). Spaltenköpfe `scope="col"`.
 - **Breite Tabellen** scrollen in ihrem Bereich, nicht die Seite (WCAG 1.4.10). Die Tabelle misst selbst, auch nach einer Änderung von
   Fenster oder Inhalt: Nur wenn sie seitlich scrollt, ist der Bereich per Tab erreichbar und wird angesagt (WCAG 2.1.1).
-  `scrollLabel` gibt ihm einen Namen, sonst heisst er «Tabelle, seitlich verschiebbar» (#501, Status: Im Test).
+  `scrollLabel` gibt ihm einen Namen, sonst heisst er «Tabelle, seitlich verschiebbar» (#501, Status: Erledigt).
 - **Andere breite Inhalte** (Tabellen aus Markdown, Formeln, Schemas) erhalten denselben Rahmen mit `WideContent` (experimentell).
   `CodeBlock` verhält sich gleich.
 - **Sortieren:** `TableHead sort="asc|desc|none" onSort={…}` macht den Kopf zum Knopf mit Pfeil und setzt `aria-sort`;
@@ -494,7 +494,7 @@ Handy nur «Seite x von y» zwischen den Knöpfen. Über der Liste steht, was ge
 
 ### 2.20a Blättern ohne Gesamtzahl (#505) – `MorePages`
 
-Kennung `EDX-UI:seitenweise`. Experimentell. Status: Im Test.
+Kennung `EDX-UI:seitenweise`. Experimentell. Status: Erledigt.
 
 - Für Listen, die beim Lesen wachsen oder deren Zählen langsam ist (Protokolle), und für Blättern mit Zeiger (`CursorPagination` des
   Core). Ist die Zahl der Seiten bekannt, gilt `Pagination` (2.20). Eigener Baustein, weil er weder Seitenzahlen noch Sprünge kennt.
@@ -1705,7 +1705,7 @@ Kennung `EDX-UI:zugriff-je-seite`. Status: Erledigt. Datenschutz: Status Erledig
 
 ### 2.100 Angaben zur Betreiberin (#497) – `OperatorDetails`
 
-Kennung `EDX-UI:betreiberin`. Experimentell. Status: Im Test.
+Kennung `EDX-UI:betreiberin`. Experimentell. Status: Erledigt.
 
 - Name, Anschrift, Kontakt und Kontakt für den Datenschutz, für Impressum und Datenschutz (GUIDELINE W8). `fields` wählt aus, was auf
   der Seite nötig ist, `labels` ändert Bezeichnungen («Schule» statt «Betreiberin»).
@@ -1716,19 +1716,19 @@ Kennung `EDX-UI:betreiberin`. Experimentell. Status: Im Test.
 
 ### 2.101 Passkeys (#498) – `signInWithPasskey`, `createPasskey`, `PasskeyList`
 
-Kennung `EDX-UI:passkeys`. Experimentell. Status: Im Test. Entscheid DS44 (02.01.2027, EduKSX-Architektur#534): Der Ablauf im Browser
+Kennung `EDX-UI:passkeys`. Experimentell. Status: Erledigt. Entscheid DS44 (02.01.2027, EduKSX-Architektur#534): Der Ablauf im Browser
 kommt aus `@eduksx/ui`, nicht mehr aus dem Modul. Datenschutz: Plan und
 Umsetzung am 02.01.2027 durch den `privacy-reviewer` (KI-Agent, keine Rechtsauskunft) geprüft, «mit Auflagen», unten eingearbeitet.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Das Modul nennt die Adresse der Optionen und schickt die Antwort selbst an seinen Server. Aufgabe, Prüfung, Begrenzung der Versuche und Rechte bleiben bei Core und Modul | Im Test |
-| 2 | Nur die eigene Herkunft, geprüft vor dem Lesen des XSRF-Cookies, ohne Weiterleitung. Optionen und Antwort laufen unverändert durch, nichts wird gespeichert oder protokolliert (PK2) | Im Test |
-| 3 | Ergebnis `ok`, `cancelled`, `step-up` oder `error` mit festem Text. Ein Abbruch ist kein Fehler und gilt nie als Bestätigung | Im Test |
-| 4 | Texte von Server und Browser werden nie gezeigt; beim Anmelden verrät keine Meldung, ob es Konto oder Passkey gibt (PK6) | Im Test |
-| 5 | Antwortet der Server beim Einrichten mit 423, meldet der Ablauf `step-up`. `PasskeyList` fragt dann mit `stepUp` nach dem zweiten Faktor (§2.95). Entfernen und Umbenennen laufen danach einmal von selbst weiter, zum Einrichten braucht es einen neuen Klick (Safari) | Im Test |
-| 6 | Vor dem Knopf stehen der Hinweis zu geteilten Geräten (PP4) und der zu synchronisierten Passkeys (PK3). Für Lernende `sharedDeviceHint` ersetzen und `recommendSecond` ausschalten: kein privates Gerät, kein Weg übers Telefon (PL3) | Im Test |
-| 7 | Die Liste sieht nur die Person selbst, mit Tag statt Zeit (PK4). Bezeichnung höchstens 40 Zeichen, keine Personendaten. `locked` sperrt mit Grund, z. B. den letzten Passkey (PK7); der Server entscheidet | Im Test |
+| 1 | Das Modul nennt die Adresse der Optionen und schickt die Antwort selbst an seinen Server. Aufgabe, Prüfung, Begrenzung der Versuche und Rechte bleiben bei Core und Modul | Erledigt |
+| 2 | Nur die eigene Herkunft, geprüft vor dem Lesen des XSRF-Cookies, ohne Weiterleitung. Optionen und Antwort laufen unverändert durch, nichts wird gespeichert oder protokolliert (PK2) | Erledigt |
+| 3 | Ergebnis `ok`, `cancelled`, `step-up` oder `error` mit festem Text. Ein Abbruch ist kein Fehler und gilt nie als Bestätigung | Erledigt |
+| 4 | Texte von Server und Browser werden nie gezeigt; beim Anmelden verrät keine Meldung, ob es Konto oder Passkey gibt (PK6) | Erledigt |
+| 5 | Antwortet der Server beim Einrichten mit 423, meldet der Ablauf `step-up`. `PasskeyList` fragt dann mit `stepUp` nach dem zweiten Faktor (§2.95). Entfernen und Umbenennen laufen danach einmal von selbst weiter, zum Einrichten braucht es einen neuen Klick (Safari) | Erledigt |
+| 6 | Vor dem Knopf stehen der Hinweis zu geteilten Geräten (PP4) und der zu synchronisierten Passkeys (PK3). Für Lernende `sharedDeviceHint` ersetzen und `recommendSecond` ausschalten: kein privates Gerät, kein Weg übers Telefon (PL3) | Erledigt |
+| 7 | Die Liste sieht nur die Person selbst, mit Tag statt Zeit (PK4). Bezeichnung höchstens 40 Zeichen, keine Personendaten. `locked` sperrt mit Grund, z. B. den letzten Passkey (PK7); der Server entscheidet | Erledigt |
 
 - **Beim Modul bleibt:** Information der Betroffenen (PK3, PP12), Protokoll (PP13), `Cache-Control: no-store`, Wiederherstellungscodes. Wer
   `createPasskey` ohne `PasskeyList` oder `TwoFactorSetup` nutzt, zeigt den Hinweis aus Nr. 6 selbst.
