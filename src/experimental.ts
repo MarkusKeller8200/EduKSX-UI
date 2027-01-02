@@ -210,3 +210,15 @@ export { DatabaseSchema } from './components/database-schema';
 export type { DatabaseSchemaProps, SchemaColumn, SchemaTable } from './components/database-schema';
 export { PageAccess } from './components/page-access';
 export type { PageAccessEntry, PageAccessProps } from './components/page-access';
+
+// Bausteine für die Module, 0.20.0 (#497, #498, #501, #505, KONZEPT-BAUSTEINE 2.4, 2.20a, 2.100, 2.101)
+export { WideContent } from './components/wide-content';
+export type { WideContentProps } from './components/wide-content';
+export { MorePages } from './components/more-pages';
+export type { MorePagesProps } from './components/more-pages';
+export { OPERATOR_LABELS, OperatorDetails } from './components/operator-details';
+export type { OperatorData, OperatorDetailsProps, OperatorField } from './components/operator-details';
+export { createPasskey, passkeyFailureText, signInWithPasskey } from './lib/passkey';
+export type { PasskeyFailure, PasskeyRequest, PasskeyResult } from './lib/passkey';
+export { PasskeyList } from './components/passkey-list';
+export type { PasskeyActionResult, PasskeyEntry, PasskeyListProps } from './components/passkey-list';

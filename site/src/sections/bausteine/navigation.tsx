@@ -20,6 +20,7 @@ import {
 } from '../../../../src/components/side-nav';
 import { EditSheet } from '../../../../src/components/edit-sheet';
 import { Field, Input, Textarea } from '../../../../src/components/field';
+import { MorePages } from '../../../../src/components/more-pages';
 import { Pagination } from '../../../../src/components/pagination';
 import { Sheet, type SheetSide } from '../../../../src/components/sheet';
 import { SplitEditView } from '../../../../src/components/split-edit-view';
@@ -582,9 +583,11 @@ const [reiter, setReiter] = useTabParam(tabs);
 export function SeitenweiseSeite() {
     const [seite, setSeite] = useState(4);
     const [kurz, setKurz] = useState(1);
+    const [protokoll, setProtokoll] = useState(1);
     return (
         <BausteinSeite
             beispiele={
+                <div className="space-y-4">
                 <Example label="Seitenweise Anzeige" className="space-y-6">
                     <div className="space-y-2">
                         <p className="text-sm">Mitteilungen {seite * 10 - 9}–{seite * 10} von 120</p>
@@ -592,13 +595,32 @@ export function SeitenweiseSeite() {
                     </div>
                     <Pagination page={kurz} pageCount={4} onPageChange={setKurz} label="Seiten des Verlaufs" />
                 </Example>
+                <Example label="Ohne Gesamtzahl" className="space-y-6">
+                    <MorePages
+                        label="Seiten des Protokolls"
+                        page={protokoll}
+                        hasNext={protokoll < 3}
+                        previous={{ label: 'Neuere', onClick: () => setProtokoll((p) => p - 1) }}
+                        next={{ label: 'Ältere', onClick: () => setProtokoll((p) => p + 1) }}
+                    />
+                    <MorePages label="Seiten der Liste mit Zeiger" previous={{ href: null }} next={{ href: '#seitenweise' }} />
+                </Example>
+                </div>
             }
             code={`
 import { Pagination } from '@eduksx/ui';
+import { MorePages } from '@eduksx/ui/experimental';
 
 <Pagination page={seite} pageCount={12} onPageChange={setSeite} label="Seiten der Mitteilungen" />
+
+// Zahl der Seiten nicht bekannt, z. B. Protokoll
+<MorePages page={seite} hasNext={mehr} label="Seiten des Protokolls"
+  previous={{ label: 'Neuere', onClick: zurueck }} next={{ label: 'Ältere', onClick: weiter }} />
+
+// Zeiger (CursorPagination des Core): Adressen vom Server, null = gibt es nicht
+<MorePages previous={{ href: prev }} next={{ href: next }} />
 `}
-            pruefen={['Zurück/Weiter am Anfang bzw. Ende gesperrt', 'Lücken mit «…», erste und letzte Seite immer sichtbar', 'Aktuelle Seite mit aria-current="page"', 'Handy: nur «Seite x von y» zwischen den Knöpfen']}
+            pruefen={['Zurück/Weiter am Anfang bzw. Ende gesperrt', 'Lücken mit «…», erste und letzte Seite immer sichtbar', 'Aktuelle Seite mit aria-current="page"', 'Handy: nur «Seite x von y» zwischen den Knöpfen', 'Ohne Gesamtzahl: Erste, mittlere und letzte Seite sperren den nicht möglichen Knopf, der Fokus bleibt in der Navigation']}
         />
     );
 }

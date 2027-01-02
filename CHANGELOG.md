@@ -9,8 +9,27 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Passkeys (#498):** `signInWithPasskey` und `createPasskey` fragen das Gerät und geben die Antwort zurück, `PasskeyList` zeigt die eigenen
+  Passkeys mit Einrichten, Umbenennen und Entfernen. Ein Abbruch ist kein Fehler, verlangt der Server eine frische Bestätigung, erfährt
+  es das Modul. Eigene Dateien der Module entfallen damit. Experimenteller Einstieg. `EDX-UI:passkeys`, `EDX-UI:anmeldung`
+- **Angaben zur Betreiberin (#497):** `OperatorDetails` für Impressum und Datenschutz; was fehlt, steht als Warnung. Experimenteller
+  Einstieg. `EDX-UI:betreiberin`
+- **Blättern ohne Gesamtzahl (#505):** `MorePages` für Protokolle und Listen mit Zeiger, mit wählbarer Beschriftung. Experimenteller
+  Einstieg. `EDX-UI:seitenweise`
+- **Breite Inhalte (#501):** `WideContent` gibt Tabellen aus Markdown und anderem denselben Rahmen wie `Table`. Experimenteller Einstieg.
+  `EDX-UI:tabelle`
+- **Startskript als Datei (#496):** `@eduksx/ui/startskript.js` gegen das Aufblitzen, wenn die CSP kein Skript in der Seite erlaubt.
+  Gleicher Inhalt wie `colorSchemeInitScript()`, der Text ist unverändert. `EDX-UI:farbschema`
+
 ### Geändert
 
+- **Breite Tabellen (#501):** `Table` misst selbst und ist nur mit Tab erreichbar, wenn sie seitlich scrollt; ohne `scrollLabel` heisst der
+  Bereich «Tabelle, seitlich verschiebbar». `CodeBlock` verhält sich gleich. Ohne Anpassung im Modul; Tests, die den Bereich als Region
+  suchen, finden ihn nur noch bei Überlauf. `EDX-UI:tabelle`, `EDX-UI:codeblock`
+- **Anmeldung mit Passkey (#498):** `onPasskey` nimmt Ergebnisse von `signInWithPasskey` bzw. `createPasskey` ohne Erfolg unverändert
+  entgegen. `TwoFactorSetup` kennt `sharedDeviceHint`. `EDX-UI:anmeldung`, `EDX-UI:zweiter-faktor`, `EDX-UI:erneute-bestaetigung`
 - **Passkey nicht auf geteilten Geräten (#510):** `TwoFactorSetup` zeigt den Hinweis neu als Hinweisbox vor dem Knopf «Passkey
   einrichten» und nennt die Alternativen: eigenes Telefon oder Sicherheitsschlüssel. Ohne Anpassung im Modul. `EDX-UI:zweiter-faktor`
 

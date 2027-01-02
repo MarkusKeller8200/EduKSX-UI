@@ -102,8 +102,11 @@ Höhe behalten. Experimenteller Einstieg. Status: Erledigt.
 ### 2.4 Tabelle (3.1, einfache Tabelle) – `Table`, `TableCaption`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableEmpty`
 
 - Echte Tabellen-Elemente; `TableCaption` benennt die Tabelle (oben, sichtbar). Spaltenköpfe `scope="col"`.
-- **Breite Tabellen** scrollen in ihrem Bereich, nicht die Seite (WCAG 1.4.10). Mit `scrollLabel` wird der Bereich
-  per Tab erreichbar und als Region angesagt – setzen, sobald die Tabelle breiter als 320 px werden kann.
+- **Breite Tabellen** scrollen in ihrem Bereich, nicht die Seite (WCAG 1.4.10). Die Tabelle misst selbst, auch nach einer Änderung von
+  Fenster oder Inhalt: Nur wenn sie seitlich scrollt, ist der Bereich per Tab erreichbar und wird angesagt (WCAG 2.1.1).
+  `scrollLabel` gibt ihm einen Namen, sonst heisst er «Tabelle, seitlich verschiebbar» (#501, Status: Im Test).
+- **Andere breite Inhalte** (Tabellen aus Markdown, Formeln, Schemas) erhalten denselben Rahmen mit `WideContent` (experimentell).
+  `CodeBlock` verhält sich gleich.
 - **Sortieren:** `TableHead sort="asc|desc|none" onSort={…}` macht den Kopf zum Knopf mit Pfeil und setzt `aria-sort`;
   das Sortieren selbst macht das Modul.
 - **Zahlen** mit `numeric` rechtsbündig und gleich breiten Ziffern. **Gewählte Zeile** (`selected`): Fläche `accent`
@@ -489,6 +492,17 @@ Blättern in langen Listen ausserhalb der Tabelle (Mitteilungen, Verlauf; für T
 Nachbarn; `pageRange`). Die aktuelle Seite trägt `aria-current="page"`; am Anfang/Ende ist der Knopf gesperrt. Auf dem
 Handy nur «Seite x von y» zwischen den Knöpfen. Über der Liste steht, was gezeigt wird («Mitteilungen 31–40 von 120»).
 
+### 2.20a Blättern ohne Gesamtzahl (#505) – `MorePages`
+
+Kennung `EDX-UI:seitenweise`. Experimentell. Status: Im Test.
+
+- Für Listen, die beim Lesen wachsen oder deren Zählen langsam ist (Protokolle), und für Blättern mit Zeiger (`CursorPagination` des
+  Core). Ist die Zahl der Seiten bekannt, gilt `Pagination` (2.20). Eigener Baustein, weil er weder Seitenzahlen noch Sprünge kennt.
+- `previous` und `next` haben je eine Beschriftung (Vorgabe «Zurück», «Weiter»; im Protokoll «Neuere», «Ältere») und entweder `href`
+  (Link, `null` = gibt es nicht) oder `onClick`. Der nicht mögliche Knopf ist gesperrt, auf der einzigen Seite erscheint nichts.
+- `label` nennt den Bereich, `page` steht dazwischen und wird beim Wechsel angesagt. Sperrt sich der eben gedrückte Knopf, geht der
+  Fokus auf den anderen.
+
 ### 2.21 Schrittanzeige (#136) – `Stepper`
 
 Zeigt Abläufe in Schritten (Geräteausgabe, Import, Versand): **erledigt** (Haken, Primärfarbe), **aktuell** (fett,
@@ -776,7 +790,7 @@ ganze Seiten in einen Scrollbereich; auf dem Handy lieber die Seite scrollen las
 ### 2.45 Codeblock (#138) – `CodeBlock`
 
 Code, Konsolenausgabe und Vergleich (API-Tester, Plugins, Skripte) mit Kopfzeile (Titel oder Sprache) und
-«Kopieren». JetBrains Mono, `translate="no"`, lange Zeilen scrollen im Block (mit Tab erreichbar). Zeilennummern
+«Kopieren». JetBrains Mono, `translate="no"`, lange Zeilen scrollen im Block (nur dann mit Tab erreichbar, #501). Zeilennummern
 optional und nicht kopiert. **Konsole** dunkel in beiden Modi (Tokens `console`, `console-foreground`, `console-muted`, `console-accent`,
 `console-prompt`, #193), Eingaben mit «$». **Vergleich:** «+» neu (Erfolgsfläche),
 «−/-» entfernt (Fehlerfläche, durchgestrichen) – auch ohne Farbe lesbar; «Kopieren» übernimmt den neuen Stand.
@@ -814,8 +828,8 @@ Kopfzeile, keine Navigation.
 - **Womit anmelden** (`identifier`, #374): Benutzername, E-Mail oder beides; bestimmt Beschriftung und Handy-Tastatur.
 - **Reihenfolge** (#374): Passwort, «oder», Passkey, Anbieter. Mit Passkey-Pflicht (EduKSX-Architektur,
   KONZEPT-ANMELDUNG §3d) `password={false}`: Der Passkey ist dann der Hauptknopf, ohne Angabe eines Kontos.
-- **Passkey** (`onPasskey`): Den Ablauf (WebAuthn) macht das Modul. Bricht die Person ab, erscheint ein deutscher Satz statt
-  der Meldung des Browsers. Kann der Browser keine Passkeys, fehlt der Knopf; ist er der einzige Weg, steht ein Hinweis.
+- **Passkey** (`onPasskey`): Den Ablauf liefert `signInWithPasskey` (§2.101). Bricht die Person ab, erscheint damit keine Meldung, in
+  einem eigenen Ablauf des Moduls ein deutscher Satz statt der Meldung des Browsers. Kann der Browser keine Passkeys, fehlt der Knopf; ist er der einzige Weg, steht ein Hinweis.
 - **Anbieter** (`providers`): nur die eingeschalteten, in der Reihenfolge des Moduls. Ident, Microsoft, Google und Edulog
   bringen ihren Text mit, weitere brauchen `label`. Jeder Knopf ist ein Link im Modul (volle Navigation, kein `fetch`).
 - **Logos der Anbieter** (Kachel vom 26.12.2026): Ident, Microsoft und Google bringen ihr Logo mit, unverändert aus der
@@ -1450,7 +1464,7 @@ Experimenteller Einstieg `@eduksx/ui/experimental`. Auftrag vom 26.12.2026. Stat
 - **QR-Code immer Schwarz auf Weiss** mit Ruhezone, auch dunkel und in jedem Theme: Ausnahme von DS34, weil viele Kameras
   umgekehrte Codes nicht lesen.
 - **Neue Codes später** (z. B. in den Kontoeinstellungen): `RecoveryCodes` allein.
-- **Nicht im Baustein:** WebAuthn-Ablauf, Prüfung, Begrenzung der Versuche, Liste der eingerichteten Passkeys.
+- **Nicht im Baustein:** Prüfung und Begrenzung der Versuche. Der Ablauf im Browser und die Liste der Passkeys stehen in §2.101 (#498).
 
 ```tsx
 // EDX-UI:zweiter-faktor
@@ -1688,6 +1702,38 @@ Kennung `EDX-UI:zugriff-je-seite`. Status: Erledigt. Datenschutz: Status Erledig
 - Rollen, nie Personen. Die Zahl der Personen je Rolle (`roleCounts`) nur mit dem Recht der Benutzerverwaltung.
 - Seiten ohne eigenes Recht sagen, wer hineinkommt: «Ohne Anmeldung» oder «Alle Angemeldeten». `otherWays` nennt weitere Wege zu denselben Daten wie
   PDF oder Export.
+
+### 2.100 Angaben zur Betreiberin (#497) – `OperatorDetails`
+
+Kennung `EDX-UI:betreiberin`. Experimentell. Status: Im Test.
+
+- Name, Anschrift, Kontakt und Kontakt für den Datenschutz, für Impressum und Datenschutz (GUIDELINE W8). `fields` wählt aus, was auf
+  der Seite nötig ist, `labels` ändert Bezeichnungen («Schule» statt «Betreiberin»).
+- Was fehlt oder leer ist, nennt eine Warnung beim Namen; `missingHint` sagt, wo es erfasst wird.
+- Alle Angaben kommen aus den Einstellungen des Moduls. Im Paket und auf der Testseite stehen nur erfundene. Als Kontakt möglichst eine
+  Stelle statt einer Person nennen.
+- Eine Zeile, die nur aus einer E-Mail-Adresse oder einer `https`-Adresse besteht, wird zum Link.
+
+### 2.101 Passkeys (#498) – `signInWithPasskey`, `createPasskey`, `PasskeyList`
+
+Kennung `EDX-UI:passkeys`. Experimentell. Status: Im Test. Entscheid DS44 (02.01.2027, EduKSX-Architektur#534): Der Ablauf im Browser
+kommt aus `@eduksx/ui`, nicht mehr aus dem Modul. Datenschutz: Plan und
+Umsetzung am 02.01.2027 durch den `privacy-reviewer` (KI-Agent, keine Rechtsauskunft) geprüft, «mit Auflagen», unten eingearbeitet.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| 1 | Das Modul nennt die Adresse der Optionen und schickt die Antwort selbst an seinen Server. Aufgabe, Prüfung, Begrenzung der Versuche und Rechte bleiben bei Core und Modul | Im Test |
+| 2 | Nur die eigene Herkunft, geprüft vor dem Lesen des XSRF-Cookies, ohne Weiterleitung. Optionen und Antwort laufen unverändert durch, nichts wird gespeichert oder protokolliert (PK2) | Im Test |
+| 3 | Ergebnis `ok`, `cancelled`, `step-up` oder `error` mit festem Text. Ein Abbruch ist kein Fehler und gilt nie als Bestätigung | Im Test |
+| 4 | Texte von Server und Browser werden nie gezeigt; beim Anmelden verrät keine Meldung, ob es Konto oder Passkey gibt (PK6) | Im Test |
+| 5 | Antwortet der Server beim Einrichten mit 423, meldet der Ablauf `step-up`. `PasskeyList` fragt dann mit `stepUp` nach dem zweiten Faktor (§2.95). Entfernen und Umbenennen laufen danach einmal von selbst weiter, zum Einrichten braucht es einen neuen Klick (Safari) | Im Test |
+| 6 | Vor dem Knopf stehen der Hinweis zu geteilten Geräten (PP4) und der zu synchronisierten Passkeys (PK3). Für Lernende `sharedDeviceHint` ersetzen und `recommendSecond` ausschalten: kein privates Gerät, kein Weg übers Telefon (PL3) | Im Test |
+| 7 | Die Liste sieht nur die Person selbst, mit Tag statt Zeit (PK4). Bezeichnung höchstens 40 Zeichen, keine Personendaten. `locked` sperrt mit Grund, z. B. den letzten Passkey (PK7); der Server entscheidet | Im Test |
+
+- **Beim Modul bleibt:** Information der Betroffenen (PK3, PP12), Protokoll (PP13), `Cache-Control: no-store`, Wiederherstellungscodes. Wer
+  `createPasskey` ohne `PasskeyList` oder `TwoFactorSetup` nutzt, zeigt den Hinweis aus Nr. 6 selbst.
+- **Browser ohne Passkeys** (oder ohne `parseRequestOptionsFromJSON`, z. B. Safari vor 18.4) erhalten einen Satz mit dem nächsten Schritt.
+- **Aus dem Klick aufrufen:** Safari fragt das Gerät sonst nicht.
 
 ## 3. Technik und Tokens
 

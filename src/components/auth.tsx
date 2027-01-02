@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { passkeyFailureText, type PasskeyFailure } from '../lib/passkey';
 import { cn } from '../lib/cn';
 import { Alert } from './alert';
 import { BrandWordmark, type BrandWordmarkProps } from './brand-wordmark';
@@ -20,8 +21,9 @@ import { texts, tr, useUiLanguage } from '../lib/i18n';
  * Benutzer oder Passwort falsch war), Passwort leeren und Fokus zurück ins Passwortfeld; während der Prüfung ist der
  * Knopf gesperrt (`loading`).
  *
- * Passkey, Anbieter und Einmalcode (#374): Der Baustein zeigt nur, was das Modul übergibt. Den Passkey-Ablauf (WebAuthn)
- * und die Weiterleitung zum Anbieter macht das Modul; hier wird nichts gespeichert und nichts geprüft.
+ * Passkey, Anbieter und Einmalcode (#374): Der Baustein zeigt nur, was das Modul übergibt. Den Passkey-Ablauf
+ * liefern `signInWithPasskey` und `createPasskey` (#498, DS44), die Antwort schickt das Modul an seinen Server; die
+ * Weiterleitung zum Anbieter macht das Modul. Hier wird nichts gespeichert und nichts geprüft.
  */
 
 export type AuthLayoutProps = {
@@ -153,8 +155,8 @@ export type LoginFormProps = {
     submitLabel?: string;
     /** Anmeldung mit Passwort anbieten (Vorgabe). `false`: nur Passkey und Anbieter, z. B. bei Passkey-Pflicht */
     password?: boolean;
-    /** Startet die Anmeldung mit Passkey (WebAuthn im Modul). Fehlt sie, erscheint kein Knopf. */
-    onPasskey?: () => Pruefung;
+    /** Startet die Anmeldung mit Passkey, siehe `signInWithPasskey`. Fehlt sie, erscheint kein Knopf. */
+    onPasskey?: () => PasskeyPruefung;
     /** Eingeschaltete Anbieter; leer oder fehlend: keiner */
     providers?: LoginProvider[];
     /** Adresse von «Passwort vergessen?» */
@@ -166,14 +168,18 @@ export type LoginFormProps = {
     className?: string;
 };
 
+/** Wie `Pruefung`; ein Ergebnis von `signInWithPasskey` ohne Erfolg darf unverändert zurück (ein Abbruch bleibt ohne Meldung) */
+type PasskeyPruefung = Promise<string | void | PasskeyFailure> | string | void | PasskeyFailure;
+
 const LINK = 'text-link underline underline-offset-4 hover:decoration-2';
 const NICHT_MOEGLICH = 'Anmeldung nicht möglich. Bitte später nochmals versuchen.';
 const PASSKEY_ABGEBROCHEN = 'Die Anmeldung mit Passkey wurde abgebrochen oder ist nicht möglich.';
 
 /** Fehler des Browsers (abgebrochen, Zeit abgelaufen) sind englisch und technisch: dafür steht ein eigener Satz. */
-export async function runPasskey(starten: () => Pruefung, ersatz: string): Promise<string | void> {
+export async function runPasskey(starten: () => PasskeyPruefung, ersatz: string): Promise<string | void> {
     try {
-        return await starten();
+        const ergebnis = await starten();
+        return ergebnis && typeof ergebnis === 'object' ? passkeyFailureText(ergebnis) : ergebnis;
     } catch (err) {
         return err instanceof Error && !(err instanceof DOMException) && err.message ? err.message : ersatz;
     }
@@ -322,8 +328,8 @@ export type OneTimeCodeFormProps = {
     onChangeAccount?: () => void;
     /** Weg über einen Wiederherstellungscode anbieten (Vorgabe) */
     recovery?: boolean;
-    /** Passkey statt Code */
-    onPasskey?: () => Pruefung;
+    /** Passkey statt Code, siehe `signInWithPasskey` */
+    onPasskey?: () => PasskeyPruefung;
     /** Adresse, um den zweiten Faktor zurückzusetzen, falls das Modul das anbietet */
     resetHref?: string;
     submitLabel?: string;

@@ -96,7 +96,7 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     schrittanzeige: 'Schrittanzeige (Stepper)',
     scrollbereich: 'Scrollbereich (ScrollArea)',
     seitenpanel: 'Seitenpanel (Sheet)',
-    seitenweise: 'Seitenweise Anzeige (Pagination)',
+    seitenweise: 'Seitenweise Anzeige (Pagination, MorePages)',
     sitemap: 'Sitemap',
     'soll-ist': 'Soll, Ist, Saldo',
     startseite: 'Startseite: Kacheln und Cockpit',
@@ -115,4 +115,6 @@ export const BAUSTEIN_TITEL: Record<string, string> = {
     zeitstrahl: 'Zeitstrahl und Ressourcen',
     zugehoerigkeiten: 'Zugehörigkeiten der Schule',
     'zweiter-faktor': 'Zweiten Faktor einrichten (TwoFactorSetup)',
+    passkeys: 'Passkeys (PasskeyList)',
+    betreiberin: 'Angaben zur Betreiberin (OperatorDetails)',
 };

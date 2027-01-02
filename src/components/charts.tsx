@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { Button } from './button';
+import { WideContent } from './wide-content';
 import { tr, useUiLanguage } from '../lib/i18n';
 
 /*
@@ -78,7 +79,7 @@ function ChartFrame({ title, table, children, className }: { title: ReactNode; t
 function DataTable({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
     useUiLanguage();
     return (
-        <div className="overflow-x-auto">
+        <WideContent defaultLabel={tr('Tabelle, seitlich verschiebbar')}>
             <table className="w-full text-sm">
                 <thead>
                     <tr className="border-b border-border text-left">
@@ -107,7 +108,7 @@ function DataTable({ head, rows }: { head: string[]; rows: (string | number)[][]
                     ))}
                 </tbody>
             </table>
-        </div>
+        </WideContent>
     );
 }
 

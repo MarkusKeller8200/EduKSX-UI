@@ -39,7 +39,8 @@ zweite Akzentfarbe neben dem Theme; keine parallelen Oberflächen je Modul.
 
 - **Speicher:** nur im Browser, feste Werte, kein Cookie, nicht im Konto, ohne Personenbezug (wie DS15/DS16); läuft
   ohne EduKSX-Plattform. Die Vorgabe der Organisation ist der Startwert. Fehlt ein Schlüssel, gilt die Vorgabe.
-- **Kein Aufblitzen:** `colorSchemeInitScript()` setzt alle Attribute vor dem ersten Zeichnen.
+- **Kein Aufblitzen:** `colorSchemeInitScript()` setzt alle Attribute vor dem ersten Zeichnen, mit strenger CSP die Datei
+  `@eduksx/ui/startskript.js` (KONZEPT-TOKENS §4.4, #496).
 - **Fenster «Erscheinungsbild»** (Baustein `AppearanceDialog`): Stil, Modul-Symbole, Theme, Dichte, Ausrichtung der Seite, Animationen, Transparenz und der Knopf
   «Auf Vorgabe zurücksetzen». Alles wirkt sofort. Öffnet über einen Knopf in der Kopfzeile und über die Suche (§3.1).
 - **Stil** (Formensprache neben dem Theme, Entscheid 25.12.2026, ändert DS20): Start mit **Klassisch** (heute),

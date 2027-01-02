@@ -1,4 +1,6 @@
 import {
+    Building2,
+    FingerprintPattern,
     StepForward,
     PanelTopDashed,
     RotateCcwKey,
@@ -179,6 +181,8 @@ export const SEITEN_ICONS: Record<string, LucideIcon> = {
     arbeitsflaeche: SquareDashedKanban,
     anmeldung: LogIn,
     'zweiter-faktor': QrCode,
+    passkeys: FingerprintPattern,
+    betreiberin: Building2,
     menue: Menu,
     sitemap: Network,
     seitenpanel: PanelRight,

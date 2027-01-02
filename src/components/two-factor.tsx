@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { isPasskeyFailure, passkeyFailureText, type PasskeyFailure } from '../lib/passkey';
 import { COPY_FAILED, useCopy, type CopyState } from '../lib/copy';
 import { Alert } from './alert';
 import { OrDivider, runCheck, runPasskey, usePasskeySupport } from './auth';
@@ -73,8 +74,10 @@ export type TwoFactorSetupProps = {
     secret: string;
     /** Prüft den ersten Einmalcode auf dem Server und schaltet den zweiten Faktor ein */
     onConfirm: (code: string) => Promise<TwoFactorResult>;
-    /** Richtet einen Passkey ein (WebAuthn im Modul). Fehlt sie, wird keiner angeboten. */
-    onPasskey?: () => Promise<TwoFactorResult>;
+    /** Richtet einen Passkey ein, siehe `createPasskey`; dessen Ergebnis ohne Erfolg darf unverändert zurück. Fehlt sie, wird keiner angeboten. */
+    onPasskey?: () => Promise<TwoFactorResult | PasskeyFailure>;
+    /** Ersetzt den Hinweis zu geteilten Geräten, z. B. für Lernende ohne den Weg übers Telefon (PL3) */
+    sharedDeviceHint?: ReactNode;
     /** Nach dem Einrichten bzw. nachdem die Codes gespeichert sind */
     onDone: () => void;
     /** Ebene der Überschriften (Vorgabe 2) */
@@ -85,7 +88,7 @@ export type TwoFactorSetupProps = {
 const FEHLER = 'Einrichten nicht möglich. Bitte später nochmals versuchen.';
 const PASSKEY_FEHLER = 'Der Passkey wurde nicht eingerichtet: abgebrochen oder auf diesem Gerät nicht möglich.';
 
-export function TwoFactorSetup({ uri, secret, onConfirm, onPasskey, onDone, level = 2, className }: TwoFactorSetupProps) {
+export function TwoFactorSetup({ uri, secret, onConfirm, onPasskey, sharedDeviceHint, onDone, level = 2, className }: TwoFactorSetupProps) {
     useUiLanguage();
     const H = `h${level}` as 'h2';
     const [code, setCode] = useState('');
@@ -106,14 +109,16 @@ export function TwoFactorSetup({ uri, secret, onConfirm, onPasskey, onDone, leve
         if (codes) titel.current?.focus();
     }, [codes]);
 
-    const ausfuehren = async (ort: 'code' | 'passkey', los: () => Promise<TwoFactorResult>) => {
+    const ausfuehren = async (ort: 'code' | 'passkey', los: () => Promise<TwoFactorResult | PasskeyFailure>) => {
         if (laeuft) return;
         setLaeuft(ort);
         setFehler(null);
         let ergebnis: TwoFactorResult | undefined;
         const holen = async () => {
-            ergebnis = await los();
-            return 'error' in ergebnis ? ergebnis.error : undefined;
+            const r = await los();
+            if (isPasskeyFailure(r)) return passkeyFailureText(r);
+            ergebnis = r;
+            return 'error' in r ? r.error : undefined;
         };
         const meldung = await (ort === 'code' ? runCheck(holen, tr(FEHLER)) : runPasskey(holen, tr(PASSKEY_FEHLER)));
         setLaeuft(null);
@@ -125,7 +130,9 @@ export function TwoFactorSetup({ uri, secret, onConfirm, onPasskey, onDone, leve
             }
             return;
         }
-        const neue = ergebnis && 'codes' in ergebnis ? ergebnis.codes : undefined;
+        // ohne Ergebnis und ohne Meldung: von der Person abgebrochen
+        if (!ergebnis) return;
+        const neue = 'codes' in ergebnis ? ergebnis.codes : undefined;
         if (neue?.length) setCodes(neue);
         else onDone();
     };
@@ -149,7 +156,8 @@ export function TwoFactorSetup({ uri, secret, onConfirm, onPasskey, onDone, leve
                         <H className="text-lg font-semibold">{tr('Passkey (empfohlen)')}</H>
                         <p className="text-sm">{tr('Anmelden mit Fingerabdruck, Gesicht oder PIN des Geräts, ohne Code. Fingerabdruck und Gesicht bleiben auf dem Gerät.')}</p>
                         {/* Geteilte Geräte erkennt das Modul nicht (PP4, #510): Hinweis vor dem Knopf und an ihm angesagt */}
-                        <Alert id={hinweisId}>{tr('Auf Geräten, die mehrere Personen nutzen, keinen Passkey speichern. Stattdessen das eigene Telefon oder einen Sicherheitsschlüssel wählen.')}</Alert>
+                        <Alert id={hinweisId}>{sharedDeviceHint ?? tr('Auf Geräten, die mehrere Personen nutzen, keinen Passkey speichern. Stattdessen das eigene Telefon oder einen Sicherheitsschlüssel wählen.')}</Alert>
+                        <p className="text-sm text-muted-foreground">{tr('Synchronisierte Passkeys liegen beim Anbieter des Geräts oder des Passwort-Tresors.')}</p>
                         {fehler?.ort === 'passkey' && (
                             <Alert variant="destructive" announce>
                                 {fehler.text}
@@ -158,7 +166,6 @@ export function TwoFactorSetup({ uri, secret, onConfirm, onPasskey, onDone, leve
                         <Button loading={laeuft === 'passkey'} disabled={laeuft === 'code'} icon={<KeySymbol />} aria-describedby={hinweisId} onClick={() => ausfuehren('passkey', onPasskey)}>
                             {tr('Passkey einrichten')}
                         </Button>
-                        <p className="text-sm text-muted-foreground">{tr('Synchronisierte Passkeys liegen beim Anbieter des Geräts oder des Passwort-Tresors.')}</p>
                     </section>
                     <OrDivider />
                 </>

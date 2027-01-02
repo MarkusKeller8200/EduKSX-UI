@@ -33,9 +33,9 @@ export const MENUE: MenueGruppe[] = [
         text: 'Was in jedem Modul gleich ist: Kopf, Fuss, Einstellungen und Einstieg.',
         kurz: 'Rahmen',
         unter: [
-            { titel: 'Kopf und Fuss', seiten: ['app-header', 'kopfzeilen-werkzeuge', 'app-footer', 'module-switcher', 'neue-version'] },
+            { titel: 'Kopf und Fuss', seiten: ['app-header', 'kopfzeilen-werkzeuge', 'app-footer', 'betreiberin', 'module-switcher', 'neue-version'] },
             { titel: 'Einstellungen', seiten: ['farbschema', 'ansicht', 'erscheinungsbild', 'stil', 'sprache'] },
-            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung', 'zweiter-faktor', 'erneute-bestaetigung'] },
+            { titel: 'Einstieg', seiten: ['suche', 'startseite', 'arbeitsflaeche', 'anmeldung', 'zweiter-faktor', 'passkeys', 'erneute-bestaetigung'] },
         ],
     },
     {

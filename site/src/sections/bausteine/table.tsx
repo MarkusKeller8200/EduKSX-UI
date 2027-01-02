@@ -40,6 +40,24 @@ export function TableSeite() {
                             </TableBody>
                         </Table>
                     </Example>
+                    <Example label="Breite Tabelle">
+                        <Table scrollLabel="Stundenplan, Beispiel" className="min-w-[60rem]">
+                            <TableHeader>
+                                <TableRow>
+                                    {['Zeit', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'].map((t) => (
+                                        <TableHead key={t}>{t}</TableHead>
+                                    ))}
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                <TableRow>
+                                    {['08.15–09.00', 'Mathematik', 'Deutsch', 'Französisch', 'Natur und Technik', 'Englisch'].map((t) => (
+                                        <TableCell key={t}>{t}</TableCell>
+                                    ))}
+                                </TableRow>
+                            </TableBody>
+                        </Table>
+                    </Example>
                     <Example label="Leere Tabelle">
                         <Table scrollLabel="Leere Liste">
                             <TableHeader>
@@ -65,8 +83,12 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@
     </TableRow></TableHeader>
     <TableBody>…</TableBody>
 </Table>
+
+// Andere breite Inhalte, z. B. Tabellen aus Markdown
+import { WideContent } from '@eduksx/ui/experimental';
+<WideContent label="Notenschlüssel">{inhalt}</WideContent>
 `}
-            pruefen={['Sortierknopf per Tastatur, Richtung als aria-sort', 'Handy hoch: Tabelle scrollt in ihrem eigenen Bereich, die Seite nicht', 'Zahlen rechtsbündig mit gleich breiten Ziffern']}
+            pruefen={['Sortierknopf per Tastatur, Richtung als aria-sort', 'Handy hoch: Tabelle scrollt in ihrem eigenen Bereich, die Seite nicht', 'Mit Tab erreichbar nur, wenn die Tabelle seitlich scrollt; auch nach dem Verkleinern des Fensters', 'Zahlen rechtsbündig mit gleich breiten Ziffern']}
         />
     );
 }

@@ -5,6 +5,7 @@
  */
 
 import { tr, texts } from './i18n';
+import { cookie } from './cookie';
 
 export type MailProvider = 'smtp' | 'microsoft' | 'google' | 'log';
 export type MailEncryption = 'none' | 'starttls' | 'tls';
@@ -129,12 +130,6 @@ export type CoreMailClientOptions = {
     /** Vorgabe `same-origin`; Cookies der Sitzung gehen mit */
     credentials?: RequestCredentials;
 };
-
-function cookie(name: string): string | null {
-    if (typeof document === 'undefined') return null;
-    const hit = document.cookie.split('; ').find((c) => c.startsWith(`${name}=`));
-    return hit ? decodeURIComponent(hit.slice(name.length + 1)) : null;
-}
 
 /**
  * Client für die Endpunkte von Core unter `baseUrl` (Vorgabe in Core: `/admin/mail-connections`). Mit der
