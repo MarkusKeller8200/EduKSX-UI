@@ -3,7 +3,12 @@ import {
     MAIL_ENCRYPTION_LABELS,
     MAIL_PROVIDER_LABELS,
     MAIL_SECRET_LABELS,
+    MICROSOFT_SIGN_IN_LABELS,
     MailProblem,
+    clearMicrosoftSignIn,
+    isSignInUrl,
+    readMicrosoftSignIn,
+    type MailAuthMethod,
     type MailClient,
     type MailConnection,
     type MailConnectionInput,
@@ -14,12 +19,15 @@ import {
 } from '../lib/core-mail';
 import { formatDateTime } from '../lib/format';
 import { Alert } from './alert';
+import { Badge } from './badge';
 import { Button } from './button';
 import { AlertDialog, Dialog } from './dialog';
 import { Checkbox, Field, Input, NativeSelect, Textarea } from './field';
+import { CopyField } from './input-group';
 import { MailGuide, mailGuideFor } from './mail-guides';
+import { RadioGroup } from './radio-group';
 import { Table, TableBody, TableCaption, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from './table';
-import { texts, tr, useUiLanguage } from '../lib/i18n';
+import { texts, tr, tx, useUiLanguage } from '../lib/i18n';
 
 /*
  * Gemeinsames Formular «E-Mail-Versand» (#129, Core #85 Punkt 3): Verbindungen mit Standard und aktiv/inaktiv,
@@ -27,6 +35,10 @@ import { texts, tr, useUiLanguage } from '../lib/i18n';
  * einen `MailClient` (z. B. `createCoreMailClient`); Recht und Seite legt das Modul fest. Zugangsdaten werden nie
  * angezeigt: nur «gesetzt», leer lassen = behalten. Die Anleitungen für Microsoft 365 und
  * Infomaniak (`MailGuide`, #518) stehen unter der Tabelle und im Formular.
+ *
+ * «Mit Microsoft anmelden» (#522, Core #695): Mit `auth_method` = `account` meldet sich das Versandkonto bei Microsoft
+ * an. Die Seite wechselt zu Microsoft, Core leitet mit `?mail_sign_in=<Ergebnis>&connection=<ID>` zurück; der Baustein
+ * liest das Ergebnis beim Öffnen und nimmt es aus der Adresse. Das Token bleibt im Core.
  */
 
 export type MailConnectionsProps = {
@@ -44,6 +56,8 @@ export type MailConnectionsProps = {
     notConfiguredText?: ReactNode;
     /** Nach jeder erfolgreichen Änderung (Anlegen, Ändern, Löschen, Standard, aktiv/inaktiv, Testmail), mit der neuen Übersicht */
     onChange?: (overview: MailOverview) => void;
+    /** Seite zu Microsoft wechseln (#522); Vorgabe `window.location.assign` */
+    navigate?: (url: string) => void;
     className?: string;
 };
 
@@ -64,6 +78,8 @@ type Draft = {
     client_id: string;
     client_secret: string;
     service_account: string;
+    /** Nur Microsoft 365; fehlt bei einem Core ohne «Mit Microsoft anmelden» */
+    auth_method?: MailAuthMethod;
     remove_secrets: MailSecret[];
 };
 
@@ -103,6 +119,7 @@ function draftOf(c: MailConnection): Draft {
         username: c.username ?? '',
         tenant_id: c.tenant_id ?? '',
         client_id: c.provider === 'microsoft' ? (c.client_id ?? '') : '',
+        auth_method: c.auth_method ?? undefined,
     };
 }
 
@@ -123,6 +140,7 @@ export function mailInputOf(d: Draft, lockVersion?: number): MailConnectionInput
     } else if (d.provider === 'microsoft') {
         Object.assign(input, { tenant_id: d.tenant_id.trim(), client_id: d.client_id.trim() });
         if (d.client_secret !== '') input.client_secret = d.client_secret;
+        if (d.auth_method) input.auth_method = d.auth_method;
     } else if (d.provider === 'google' && d.service_account.trim() !== '') {
         input.service_account = d.service_account;
     }
@@ -135,11 +153,25 @@ function message(e: unknown): string {
     return e instanceof Error ? e.message : tr('Unbekannter Fehler.');
 }
 
+const usesAccount = (c: MailConnection) => c.provider === 'microsoft' && c.auth_method === 'account';
+/** Anmeldung nötig, bevor über diese Verbindung etwas hinausgeht */
+const needsSignIn = (c: MailConnection) => usesAccount(c) && c.sign_in_required === true;
+
+const openPage = (url: string) => window.location.assign(url);
+
+type Notice = { variant: 'success' | 'warning' | 'destructive'; text: string; /** Verbindung, für die ein Admin zustimmen muss */ consentFor?: string };
+
 /** Status einer Verbindung als Text (nie nur Farbe). */
 function StatusText({ c }: { c: MailConnection }) {
     useUiLanguage();
     const parts = [c.is_default ? tr('Standard') : c.is_active ? tr('aktiv') : tr('inaktiv'), c.verified_at ? tr('geprüft {0}', formatDateTime(c.verified_at)) : tr('nicht geprüft')];
-    return <span>{parts.join(', ')}</span>;
+    if (usesAccount(c) && !needsSignIn(c)) parts.push(tr('Konto angemeldet'));
+    return (
+        <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{parts.join(', ')}</span>
+            {needsSignIn(c) && <Badge variant="warning">{c.secrets_set.includes('refresh_token') ? tr('Anmeldung abgelaufen') : tr('Konto nicht angemeldet')}</Badge>}
+        </span>
+    );
 }
 
 /** Verwaltung der Verbindungen für den E-Mail-Versand (MailConnections). */
@@ -148,14 +180,17 @@ const NOT_CONFIGURED: Record<'none' | 'server', string> = texts({
     server: 'Eine Standard-Verbindung anlegen und mit einer Testmail prüfen. Bis dahin wird über die Einstellung des Servers (MAIL_*) versendet.',
 });
 
-export function MailConnections({ client, title = tr('Verbindungen für den E-Mail-Versand'), testRecipient = '', fallback = 'none', notConfiguredText, onChange, className }: MailConnectionsProps) {
+export function MailConnections({ client, title = tr('Verbindungen für den E-Mail-Versand'), testRecipient = '', fallback = 'none', notConfiguredText, onChange, navigate = openPage, className }: MailConnectionsProps) {
     useUiLanguage();
     const [data, setData] = useState<MailOverview | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
-    const [notice, setNotice] = useState<{ variant: 'success' | 'destructive'; text: string } | null>(null);
+    const [notice, setNotice] = useState<Notice | null>(null);
     const [editing, setEditing] = useState<MailConnection | 'neu' | null>(null);
     const [testing, setTesting] = useState<MailConnection | null>(null);
     const [deleting, setDeleting] = useState<MailConnection | null>(null);
+    const [signingIn, setSigningIn] = useState<{ connection: MailConnection; adminConsent: boolean } | null>(null);
+    const [signingOut, setSigningOut] = useState<MailConnection | null>(null);
+    const [returned, setReturned] = useState(() => (typeof window === 'undefined' ? null : readMicrosoftSignIn(window.location.search)));
     const [busy, setBusy] = useState<string | null>(null);
 
     const load = useCallback(async (): Promise<MailOverview | null> => {
@@ -180,6 +215,25 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
         void load();
     }, [load]);
 
+    useEffect(() => {
+        if (returned) clearMicrosoftSignIn();
+    }, [returned]);
+
+    // Rückkehr von Microsoft: das Ergebnis melden, sobald die Verbindungen da sind
+    useEffect(() => {
+        if (!data || !returned) return;
+        setReturned(null);
+        const c = data.connections.find((x) => x.id === returned.connection);
+        const { result } = returned;
+        // Die Adresse lässt sich von Hand schreiben: Erfolg nur melden, wenn Core ihn bestätigt
+        if (result === 'connected' && (!c || !usesAccount(c) || needsSignIn(c))) return;
+        setNotice({
+            variant: result === 'connected' ? 'success' : result === 'failed' || result === 'wrong_account' ? 'destructive' : 'warning',
+            text: c ? `«${c.name}»: ${MICROSOFT_SIGN_IN_LABELS[result]}` : MICROSOFT_SIGN_IN_LABELS[result],
+            consentFor: result === 'admin_consent_required' && c ? c.id : undefined,
+        });
+    }, [data, returned]);
+
     async function act(key: string, run: () => Promise<unknown>, success: string) {
         setBusy(key);
         try {
@@ -202,6 +256,11 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
     }
     if (!data) return <p data-edx="core-mail" className={className} role="status" aria-live="polite" aria-busy="true">{tr('Verbindungen werden geladen …')}</p>;
 
+    const canSignIn = Boolean(client.microsoftSignIn) && Boolean(data.microsoft?.redirect_uri);
+    const startSignIn = (connection: MailConnection, adminConsent = false) => setSigningIn({ connection, adminConsent });
+    const expiredDefault = data.connections.find((c) => c.is_default && needsSignIn(c));
+    const consentFor = canSignIn ? data.connections.find((c) => c.id === notice?.consentFor && usesAccount(c)) : undefined;
+
     return (
         <div data-edx="core-mail" data-slot="mail-connections" className={['grid gap-4', className].filter(Boolean).join(' ')}>
             {data.locked ? (
@@ -210,13 +269,19 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
                 </Alert>
             ) : data.configured ? (
                 <Alert variant="success" title={tr('Versand eingerichtet')}>{tr('Die Standard-Verbindung ist aktiv und geprüft.')}</Alert>
+            ) : expiredDefault ? (
+                <Alert variant="warning" title={tr('Anmeldung bei Microsoft nötig')}
+                    action={canSignIn ? <Button variant="outline" size="sm" onClick={() => startSignIn(expiredDefault)}>{tr('Mit Microsoft anmelden')}</Button> : undefined}>
+                    {tr('Das Versandkonto der Standard-Verbindung «{0}» ist bei Microsoft nicht angemeldet. Bis dahin gehen darüber keine E-Mails hinaus.', expiredDefault.name)}
+                </Alert>
             ) : (
                 <Alert variant="warning" title={tr('Versand noch nicht eingerichtet')}>
                     {notConfiguredText ?? NOT_CONFIGURED[fallback]}
                 </Alert>
             )}
             {notice && (
-                <Alert variant={notice.variant} announce onDismiss={() => setNotice(null)}>
+                <Alert variant={notice.variant} announce onDismiss={() => setNotice(null)}
+                    action={consentFor ? <Button variant="outline" size="sm" onClick={() => startSignIn(consentFor, true)}>{tr('Als Microsoft-Admin zustimmen')}</Button> : undefined}>
                     {notice.text}
                 </Alert>
             )}
@@ -246,6 +311,9 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
                                     <TableCell><StatusText c={c} /></TableCell>
                                     <TableCell>
                                         <div className="flex flex-wrap gap-1">
+                                            {needsSignIn(c) && canSignIn && (
+                                                <Button size="sm" onClick={() => startSignIn(c)} aria-label={tr('{0} mit Microsoft anmelden', c.name)}>{tr('Mit Microsoft anmelden')}</Button>
+                                            )}
                                             <Button size="sm" variant="outline" onClick={() => setEditing(c)} aria-label={tr('{0} bearbeiten', c.name)}>{tr('Bearbeiten')}</Button>
                                             <Button size="sm" variant="outline" onClick={() => setTesting(c)} aria-label={tr('Testmail über {0}', c.name)}>{tr('Testmail')}</Button>
                                             {!c.is_default && (
@@ -260,6 +328,9 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
                                                     {c.is_active ? tr('Ausschalten') : tr('Einschalten')}
                                                 </Button>
                                             )}
+                                            {usesAccount(c) && c.secrets_set.includes('refresh_token') && client.microsoftSignOut && (
+                                                <Button size="sm" variant="ghost" onClick={() => setSigningOut(c)} aria-label={tr('{0} von Microsoft trennen', c.name)}>{tr('Trennen')}</Button>
+                                            )}
                                             <Button size="sm" variant="ghost" onClick={() => setDeleting(c)} aria-label={tr('{0} löschen', c.name)}>{tr('Löschen')}</Button>
                                         </div>
                                     </TableCell>
@@ -269,6 +340,7 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
                     </Table>
                     <section aria-label={tr('Anleitungen')} className="grid min-w-0 grid-cols-1 gap-2">
                         <MailGuide kind="microsoft" />
+                        {canSignIn && <MailGuide kind="microsoft-account" sharedApp={data.microsoft?.shared_app} />}
                         <MailGuide kind="infomaniak" />
                     </section>
                 </>
@@ -277,11 +349,15 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
                 <ConnectionDialog
                     connection={editing === 'neu' ? null : editing}
                     presets={data.presets}
+                    microsoft={client.microsoftSignIn ? data.microsoft : undefined}
                     client={client}
                     onClose={() => setEditing(null)}
                     onSaved={(c, created) => {
                         setEditing(null);
-                        setNotice({ variant: 'success', text: created ? tr('«{0}» angelegt. Jetzt mit einer Testmail prüfen.', c.name) : tr('«{0}» gespeichert. Bitte erneut mit einer Testmail prüfen.', c.name) });
+                        if (needsSignIn(c) && canSignIn) {
+                            setNotice({ variant: 'success', text: tr('«{0}» gespeichert. Jetzt das Versandkonto mit Microsoft anmelden.', c.name) });
+                            startSignIn(c);
+                        } else setNotice({ variant: 'success', text: created ? tr('«{0}» angelegt. Jetzt mit einer Testmail prüfen.', c.name) : tr('«{0}» gespeichert. Bitte erneut mit einer Testmail prüfen.', c.name) });
                         void changed();
                     }}
                 />
@@ -293,6 +369,20 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
                     void changed();
                 }} />
             )}
+            {signingIn && <SignInDialog connection={signingIn.connection} initialConsent={signingIn.adminConsent} client={client} navigate={navigate} onClose={() => setSigningIn(null)} />}
+            <AlertDialog
+                open={signingOut !== null}
+                onOpenChange={(o) => !o && setSigningOut(null)}
+                title={tr('«{0}» von Microsoft trennen?', signingOut?.name ?? '')}
+                description={tr('Bis zur nächsten Anmeldung gehen über diese Verbindung keine E-Mails hinaus. Gelöscht wird nur die hier gespeicherte Anmeldung. Die App bleibt in Microsoft 365 eingetragen, dort entfernt sie ein Admin.')}
+                confirmLabel={tr('Trennen')}
+                onConfirm={async () => {
+                    const c = signingOut;
+                    if (!c) return;
+                    await act(`t${c.id}`, async () => client.microsoftSignOut?.(c.id), tr('«{0}» ist von Microsoft getrennt.', c.name));
+                    setSigningOut(null);
+                }}
+            />
             <AlertDialog
                 open={deleting !== null}
                 onOpenChange={(o) => !o && setDeleting(null)}
@@ -319,9 +409,11 @@ export function MailConnections({ client, title = tr('Verbindungen für den E-Ma
     );
 }
 
-function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
+function ConnectionDialog({ connection, presets, microsoft, client, onClose, onSaved }: {
     connection: MailConnection | null;
     presets: MailOverview['presets'];
+    /** Angaben zu «Mit Microsoft anmelden»; fehlt, wenn Core oder der Client es nicht kennen */
+    microsoft: MailOverview['microsoft'];
     client: MailClient;
     onClose: () => void;
     onSaved: (c: MailConnection, created: boolean) => void;
@@ -334,7 +426,10 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
     const [preset, setPreset] = useState('');
     const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }));
     const has = (s: MailSecret) => connection !== null && connection.provider === d.provider && connection.secrets_set.includes(s);
-    const guide = mailGuideFor(d.provider, d.host);
+    const account = d.provider === 'microsoft' && d.auth_method === 'account';
+    // Client-ID und Client-Secret braucht es, ausser der Betrieb stellt die App-Registrierung
+    const ownApp = !account || !microsoft?.shared_app || d.client_id.trim() !== '';
+    const guide = mailGuideFor(d.provider, d.host, d.auth_method);
     const formId = connection ? `mail-form-${connection.id}` : 'mail-form-neu';
 
     function applyPreset(name: string) {
@@ -368,7 +463,7 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
     }
 
     const secretField = (key: 'password' | 'client_secret', label: string) => (
-        <Field label={label} error={errors[key]} hint={has(key) ? tr('Gesetzt. Leer lassen = behalten.') : undefined} required={key === 'client_secret' && !has(key)}>
+        <Field label={label} error={errors[key]} hint={has(key) ? tr('Gesetzt. Leer lassen = behalten.') : undefined} required={key === 'client_secret' && ownApp && !has(key)}>
             <Input type="password" autoComplete="new-password" value={d[key]} onChange={(e) => set(key, e.target.value)} />
         </Field>
     );
@@ -398,7 +493,7 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
             <form id={formId} onSubmit={(e) => void submit(e)} className="grid gap-4" noValidate>
                 {error && <Alert variant="destructive" announce>{error}</Alert>}
                 {!connection && (
-                    <Field label={tr('Vorlage')} hint={presets[preset]?.hint ?? tr('Füllt Anbieter, Server und Port vor.')}>
+                    <Field label={tr('Vorlage')} hint={(account ? undefined : presets[preset]?.hint) ?? tr('Füllt Anbieter, Server und Port vor.')}>
                         <NativeSelect value={preset} placeholder={tr('Keine Vorlage')} onChange={(e) => applyPreset(e.target.value)}>
                             {Object.keys(presets).map((p) => <option key={p} value={p}>{p}</option>)}
                         </NativeSelect>
@@ -414,7 +509,27 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
                         </NativeSelect>
                     </Field>
                 </div>
-                {guide && <MailGuide key={guide} kind={guide} />}
+                {d.provider === 'microsoft' && (microsoft || account) && (
+                    <RadioGroup
+                        legend={tr('Zugriff bei Microsoft')}
+                        value={account ? 'account' : 'app'}
+                        onChange={(v) => set('auth_method', v as MailAuthMethod)}
+                        error={errors.auth_method}
+                        required
+                        options={[
+                            { value: 'app', label: tr('App mit Client-Secret'), hint: tr('Die App sendet selbst. In Exchange auf das Absenderpostfach beschränken.') },
+                            {
+                                value: 'account',
+                                label: tr('Mit dem Versandkonto anmelden'),
+                                hint: microsoft?.redirect_uri || account
+                                    ? tr('Das Konto meldet sich einmal bei Microsoft an, gesendet wird nur als dieses Konto. Mit geteilten Postfächern und Aliassen geht das nicht.')
+                                    : tr('In diesem Modul noch nicht eingerichtet: Die Adresse für die Rückkehr von Microsoft fehlt.'),
+                                disabled: !microsoft?.redirect_uri && !account,
+                            },
+                        ]}
+                    />
+                )}
+                {guide && <MailGuide key={guide} kind={guide} sharedApp={microsoft?.shared_app} />}
                 {d.provider === 'smtp' && (
                     <fieldset className="grid gap-4 sm:grid-cols-2">
                         <legend className="sr-only">{tr('Server')}</legend>
@@ -439,14 +554,20 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
                 {d.provider === 'microsoft' && (
                     <fieldset className="grid gap-4 sm:grid-cols-2">
                         <legend className="sr-only">Microsoft 365</legend>
-                        <Field label={tr('Mandant (Tenant-ID)')} error={errors.tenant_id} required>
+                        <Field label={tr('Mandant (Tenant-ID)')} error={errors.tenant_id} required={!account} className={account ? 'sm:col-span-2' : undefined}
+                            hint={account ? tr('Nötig bei einer App nur für die eigene Organisation oder wenn das Konto einen anderen Anmeldenamen als die Absenderadresse hat.') : undefined}>
                             <Input value={d.tenant_id} onChange={(e) => set('tenant_id', e.target.value)} placeholder="schule.example" autoComplete="off" />
                         </Field>
-                        <Field label="Client-ID" error={errors.client_id} required hint={tr('UUID der App-Registrierung')}>
+                        <Field label="Client-ID" error={errors.client_id} required={ownApp} hint={account && microsoft?.shared_app ? tr('Leer lassen = App des Betriebs') : tr('UUID der App-Registrierung')}>
                             <Input value={d.client_id} onChange={(e) => set('client_id', e.target.value)} autoComplete="off" />
                         </Field>
                         {secretField('client_secret', 'Client-Secret')}
                         {removeBox('client_secret')}
+                        {account && ownApp && microsoft?.redirect_uri && (
+                            <Field label={tr('Umleitungs-URI für die App-Registrierung')} hint={tr('In Entra ID bei der Plattform «Web» eintragen.')} className="sm:col-span-2">
+                                <CopyField value={microsoft.redirect_uri} />
+                            </Field>
+                        )}
                     </fieldset>
                 )}
                 {d.provider === 'google' && (
@@ -476,6 +597,68 @@ function ConnectionDialog({ connection, presets, client, onClose, onSaved }: {
                 </Field>
                 <Checkbox label={tr('Signatur ist HTML')} checked={d.signature_format === 'html'} onChange={(e) => set('signature_format', e.target.checked ? 'html' : 'text')} />
             </form>
+        </Dialog>
+    );
+}
+
+/** Vor dem Wechsel zu Microsoft: mit welchem Konto, und ob zuerst ein Admin zustimmt (#522). */
+function SignInDialog({ connection, initialConsent, client, navigate, onClose }: {
+    connection: MailConnection;
+    initialConsent: boolean;
+    client: MailClient;
+    navigate: (url: string) => void;
+    onClose: () => void;
+}) {
+    useUiLanguage();
+    const [adminConsent, setAdminConsent] = useState(initialConsent);
+    const [error, setError] = useState<string | null>(null);
+    const [busy, setBusy] = useState(false);
+
+    // «Zurück» bei Microsoft zeigt die Seite aus dem Zwischenspeicher des Browsers: der Knopf muss wieder gehen
+    useEffect(() => {
+        const shown = () => setBusy(false);
+        window.addEventListener('pageshow', shown);
+        return () => window.removeEventListener('pageshow', shown);
+    }, []);
+
+    async function start() {
+        setBusy(true);
+        setError(null);
+        try {
+            const url = (await client.microsoftSignIn?.(connection.id, { adminConsent }))?.url;
+            if (!isSignInUrl(url)) throw new Error(tr('Der Server hat keine gültige Adresse für die Anmeldung geliefert.'));
+            navigate(url);   // «lädt» bleibt, bis die Seite wechselt
+        } catch (e) {
+            setError(message(e));
+            setBusy(false);
+        }
+    }
+
+    return (
+        <Dialog
+            open
+            onOpenChange={(o) => !o && onClose()}
+            title={tr('«{0}» mit Microsoft anmelden', connection.name)}
+            description={tr('Die Seite wechselt zu Microsoft und kommt danach hierher zurück.')}
+            footer={
+                <>
+                    <Button variant="outline" onClick={onClose}>{tr('Abbrechen')}</Button>
+                    <Button loading={busy} onClick={() => void start()}>{tr('Weiter zu Microsoft')}</Button>
+                </>
+            }
+        >
+            <div className="grid gap-4">
+                {error && <Alert variant="destructive" announce>{error}</Alert>}
+                <p className="text-sm">
+                    {tx('Bei Microsoft das Versandkonto {0} wählen, nicht das eigene Konto.', <strong className="break-all">{connection.from_address}</strong>)}
+                </p>
+                <Checkbox
+                    label={tr('Als Microsoft-Admin zustimmen')}
+                    hint={tr('Nur nötig, wenn Microsoft 365 die Zustimmung eines Admins verlangt. Zuerst meldet sich der Admin an, danach gleich das Versandkonto.')}
+                    checked={adminConsent}
+                    onChange={(e) => setAdminConsent(e.target.checked)}
+                />
+            </div>
         </Dialog>
     );
 }

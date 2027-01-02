@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MailConnections, MailProblem, createCoreMailClient, mailInputOf } from '../src';
-import { createDemoMailClient } from '../site/src/sections/core/mail-demo';
+import { beispielVerbindungen, createDemoMailClient } from '../site/src/sections/core/mail-demo';
 import { expectAccessible } from './a11y';
 
 // Test-UI für Core: E-Mail-Versand (#129, Core #85, #88–#92). Nur erfundene Daten (*.example).
@@ -192,5 +192,128 @@ describe('MailConnections', () => {
         render(<MailConnections client={client} />);
         expect(await screen.findByText('Über die Umgebung eingestellt')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Verbindung hinzufügen' })).not.toBeInTheDocument();
+    });
+});
+
+describe('Mit Microsoft anmelden (#522, Core #695)', () => {
+    const KONTO = 'Microsoft 365 Versandkonto';
+    afterEach(() => window.history.replaceState(null, '', '/'));
+    const zurueck = (r: string, id = 'demo-3') => window.history.replaceState(null, '', `/admin?tab=mail&mail_sign_in=${r}&connection=${id}#x`);
+
+    it('ruft die Endpunkte von Core auf', async () => {
+        const fetchMock = vi.fn(async (_u: RequestInfo | URL, _i?: RequestInit) => antwort(200, { url: 'https://login.example/' }));
+        const client = createCoreMailClient('/m', { fetch: fetchMock as typeof fetch });
+        await client.microsoftSignIn?.('a', { adminConsent: true });
+        await client.microsoftSignOut?.('a');
+        expect(fetchMock.mock.calls.map(([u, i]) => `${i?.method} ${String(u)} ${String(i?.body ?? '')}`)).toEqual(['POST /m/a/microsoft {"admin_consent":true}', 'DELETE /m/a/microsoft ']);
+    });
+
+    it('wechselt zu Microsoft, auf Wunsch zuerst mit Zustimmung eines Admins', async () => {
+        const user = userEvent.setup();
+        const navigate = vi.fn();
+        render(<MailConnections client={createDemoMailClient()} navigate={navigate} />);
+        expect(within(await screen.findByRole('table')).getByText('Konto nicht angemeldet')).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: `${KONTO} mit Microsoft anmelden` }));
+        const dialog = screen.getByRole('dialog');
+        expect(within(dialog).getByText('versand@schule.example')).toBeInTheDocument();
+        await user.click(within(dialog).getByLabelText('Als Microsoft-Admin zustimmen'));
+        await expectAccessible(dialog, 'Dialog Mit Microsoft anmelden');
+        await user.click(within(dialog).getByRole('button', { name: 'Weiter zu Microsoft' }));
+        await waitFor(() => expect(navigate).toHaveBeenCalledTimes(1));
+        expect(navigate.mock.calls[0]![0]).toContain('admin_consent=true');
+    });
+
+    it.each(['javascript:alert(1)', 'data:text/html,x', '/relativ', undefined])('wechselt nicht zu einer unzulässigen Adresse (%s)', async (url) => {
+        const user = userEvent.setup();
+        const navigate = vi.fn();
+        render(<MailConnections client={{ ...createDemoMailClient(), microsoftSignIn: async () => ({ url: url as string }) }} navigate={navigate} />);
+        await user.click(await screen.findByRole('button', { name: `${KONTO} mit Microsoft anmelden` }));
+        await user.click(screen.getByRole('button', { name: 'Weiter zu Microsoft' }));
+        expect(await screen.findByText(/keine gültige Adresse/)).toBeInTheDocument();
+        expect(navigate).not.toHaveBeenCalled();
+    });
+
+    it('meldet den Erfolg nach der Rückkehr, räumt die Adresse auf und trennt nach Rückfrage', async () => {
+        const user = userEvent.setup();
+        const client = createDemoMailClient();
+        client.finishSignIn('demo-3', 'connected');
+        zurueck('connected');
+        render(<MailConnections client={client} />);
+        expect(await screen.findByText(/Das Versandkonto ist angemeldet/)).toBeInTheDocument();
+        expect(window.location.href).toMatch(/\/admin\?tab=mail#x$/);
+        expect(screen.getByText(/Konto angemeldet/)).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: `${KONTO} von Microsoft trennen` }));
+        await user.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Trennen' }));
+        expect(await screen.findByText(`«${KONTO}» ist von Microsoft getrennt.`)).toBeInTheDocument();
+        expect(await screen.findByText('Konto nicht angemeldet')).toBeInTheDocument();
+    });
+
+    it('glaubt der Adresse keinen Erfolg, den Core nicht bestätigt', async () => {
+        zurueck('connected');
+        render(<MailConnections client={createDemoMailClient()} />);
+        await screen.findByRole('table');
+        expect(screen.queryByText(/Das Versandkonto ist angemeldet/)).not.toBeInTheDocument();
+    });
+
+    it('bietet bei fehlender Zustimmung den Weg für den Admin an; unbekannte Codes gelten als gescheitert', async () => {
+        const user = userEvent.setup();
+        zurueck('admin_consent_required');
+        const { unmount } = render(<MailConnections client={createDemoMailClient()} />);
+        await user.click(await screen.findByRole('button', { name: 'Als Microsoft-Admin zustimmen' }));
+        expect(within(screen.getByRole('dialog')).getByLabelText('Als Microsoft-Admin zustimmen')).toBeChecked();
+        unmount();
+        zurueck('<b>neu</b>');
+        render(<MailConnections client={createDemoMailClient()} />);
+        expect(await screen.findByText(/Die Anmeldung ist gescheitert/)).toBeInTheDocument();
+    });
+
+    it('warnt oben, wenn die Anmeldung der Standard-Verbindung abgelaufen ist', async () => {
+        const c = { ...beispielVerbindungen()[2]!, is_default: true, verified_at: '2026-12-07T08:15:00Z', secrets_set: ['client_secret' as const, 'refresh_token' as const] };
+        render(<MailConnections client={createDemoMailClient([c])} />);
+        expect(await screen.findByText('Anmeldung bei Microsoft nötig')).toBeInTheDocument();
+        expect(screen.getByText('Anmeldung abgelaufen')).toBeInTheDocument();
+        expect(screen.queryByText('Versand noch nicht eingerichtet')).not.toBeInTheDocument();
+    });
+
+    it('wählt den Weg im Formular und beginnt nach dem Speichern die Anmeldung', async () => {
+        const user = userEvent.setup();
+        const client = createDemoMailClient([], { sharedApp: true });
+        const create = vi.spyOn(client, 'create');
+        render(<MailConnections client={client} />);
+        await user.click(await screen.findByRole('button', { name: 'Verbindung hinzufügen' }));
+        const dialog = screen.getByRole('dialog');
+        await user.selectOptions(within(dialog).getByLabelText('Vorlage'), 'Microsoft 365');
+        expect(within(dialog).getByLabelText(/^Client-ID/)).toBeRequired();
+        await user.click(within(dialog).getByLabelText('Mit dem Versandkonto anmelden'));
+        expect(within(dialog).getByLabelText(/^Client-ID/)).not.toBeRequired();
+        expect(within(dialog).getByLabelText(/^Mandant/)).not.toBeRequired();
+        expect(within(dialog).queryByLabelText(/^Umleitungs-URI/)).not.toBeInTheDocument();
+        await user.type(within(dialog).getByLabelText(/^Client-ID/), '6');
+        expect(within(dialog).getByLabelText(/^Client-Secret/)).toBeRequired();
+        expect(within(dialog).getByLabelText(/^Umleitungs-URI/)).toHaveValue('https://modul.schule.example/admin/mail-connections/microsoft/callback');
+        await user.clear(within(dialog).getByLabelText(/^Client-ID/));
+        await user.type(within(dialog).getByLabelText(/^Absender \(E-Mail\)/), 'versand@schule.example');
+        await expectAccessible(dialog, 'Formular mit Versandkonto');
+        await user.click(within(dialog).getByRole('button', { name: 'Speichern' }));
+        expect(await screen.findByRole('dialog', { name: '«Microsoft 365» mit Microsoft anmelden' })).toBeInTheDocument();
+        expect(create.mock.calls[0]![0]).toMatchObject({ provider: 'microsoft', auth_method: 'account' });
+    });
+
+    it('bleibt mit einem Core ohne diese Funktion wie bisher', async () => {
+        const user = userEvent.setup();
+        const demo = createDemoMailClient([{ ...beispielVerbindungen()[1]!, auth_method: undefined, sign_in_required: undefined }]);
+        render(<MailConnections client={{ ...demo, overview: async () => ({ ...(await demo.overview()), microsoft: undefined }) }} />);
+        await user.click(await screen.findByRole('button', { name: 'Microsoft 365 Verwaltung bearbeiten' }));
+        expect(within(screen.getByRole('dialog')).queryByText('Zugriff bei Microsoft')).not.toBeInTheDocument();
+        expect(screen.queryByText(/mit angemeldetem Versandkonto/)).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /mit Microsoft anmelden/ })).not.toBeInTheDocument();
+    });
+
+    it('sperrt den Weg, solange das Modul keine Route für die Rückkehr hat', async () => {
+        const user = userEvent.setup();
+        const demo = createDemoMailClient();
+        render(<MailConnections client={{ ...demo, overview: async () => ({ ...(await demo.overview()), microsoft: { shared_app: true, redirect_uri: null } }) }} />);
+        await user.click(await screen.findByRole('button', { name: 'Microsoft 365 Verwaltung bearbeiten' }));
+        expect(within(screen.getByRole('dialog')).getByLabelText('Mit dem Versandkonto anmelden')).toBeDisabled();
     });
 });

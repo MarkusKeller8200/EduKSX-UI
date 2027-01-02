@@ -229,3 +229,7 @@ export { ImportResult, ListInput } from './components/list-import';
 export type { ImportLine, ImportResultProps, ImportRow, ImportStatus, ListInputProps } from './components/list-import';
 export { PageSection, SectionNote } from './components/page-section';
 export type { PageSectionProps } from './components/page-section';
+
+// «Mit Microsoft anmelden» in MailConnections (#522, Core #695); stabil, sobald Core die Schnittstelle veröffentlicht hat
+export { MICROSOFT_SIGN_IN_LABELS } from './lib/core-mail';
+export type { MailAuthMethod, MicrosoftSignInResult } from './lib/core-mail';

@@ -1,5 +1,7 @@
 # EduKSX-UI – Projektstand
 
+> Stand 02.01.2027: «Mit Microsoft anmelden» in `MailConnections` (#522, KONZEPT-BAUSTEINE §2.104). Status: Im Test.
+>
 > Stand 02.01.2027 (0.20.0): Anleitungen für Microsoft 365 und Infomaniak direkt in `MailConnections` (#518). Status: Erledigt.
 >
 > Stand 02.01.2027 (0.20.0 in Arbeit): Startskript als Datei (#496), Angaben zur Betreiberin (#497), Passkeys (#498), breite Tabellen (#501)

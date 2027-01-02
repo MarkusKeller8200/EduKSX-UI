@@ -5,6 +5,16 @@ Stand: **06.12.2026 (13:15)**, Nachtrag 17.12.2026 (Blueprint 0.13.0) – siehe 
 nachführen.
 
 
+## Nachtrag 02.01.2027 – Mit Microsoft anmelden (#522)
+
+- Auftrag vom 02.01.2027 aus EduKSX-Core: `MailConnections` meldet das Versandkonto bei Microsoft 365 an (KONZEPT-BAUSTEINE §2.104). Merge und
+  Release sind nicht freigegeben. Status: Im Test.
+- Per Kachel vom 02.01.2027 in Meilenstein 0.20.0. EduKSX-Core PR #697 ist gemergt (`b483247`), Core 0.22.0 noch nicht veröffentlicht. Status: Erledigt.
+- Schnittstelle gegen EduKSX-Core `main` (`b483247`) verglichen, unverändert. Status: Erledigt.
+- Ablauf mit einem echten Microsoft 365 und mit dem Core-Testhost prüfen. Status: Offen.
+- PR #523 (Entwurf). Referenzbilder der Seite «E-Mail-Versand» in allen vier Varianten neu. Status: Im Test.
+- Übernahme zuerst in EduKSX-Registry (EduKSX-Registry#1071), mit beiden Wegen. Status: Offen.
+
 ## Nachtrag 02.01.2027 – Anleitung zum Mailversand im Formular (#518)
 
 - Auftrag vom 02.01.2027: Die Anleitung für Microsoft 365 und Infomaniak steht direkt in den Modulen, über `MailConnections`. PR #519 gemergt, #518 per Kachel
