@@ -9,6 +9,13 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ## [Unveröffentlicht]
 
+## [0.20.0] – 2027-01-02
+
+**In Kürze:** Listen lassen sich jetzt als Datei oder direkt aus Excel einlesen. Für jede Zeile steht da, was geschieht und was nicht
+stimmt. Passkeys richtest du in jedem Modul gleich ein und verwaltest sie an einem Ort. Breite Tabellen und lange Protokolle sind
+einfacher zu bedienen. Der E-Mail-Versand hat eine Anleitung, und das Versandkonto lässt sich direkt bei Microsoft anmelden. Für
+Module ist beim Umstieg nichts zwingend anzupassen.
+
 ### Hinzugefügt
 
 - **Liste importieren (#504):** `ListInput` liest eine Datei oder Zellen aus Excel und gibt nur die zugeordneten Spalten weiter,

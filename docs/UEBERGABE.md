@@ -31,7 +31,8 @@ nachführen.
 - #498: DS44 per Kachel entschieden («Ja, Ablauf und Liste»), Datenschutz geprüft. Eintrag in KONZEPT-DESIGN und
   KONZEPT-ANMELDUNG §3a: EduKSX-Architektur#534. Status: Erledigt.
 - Nach dem Release 0.20.0 den Stand von DS44 in EduKSX-Architektur nachführen (dort «In Arbeit»). Status: Offen.
-- Version 0.20.0 erst auf ausdrückliche Anweisung erstellen. Status: Offen.
+- Version 0.20.0: Auftrag vom 02.01.2027 («0.20.0 erstellen und auf npm freigeben»). Die Freigabe unter «Staged Packages» auf npm macht
+  die projektverantwortliche Person. Status: In Arbeit.
 - Passkey-Ablauf in Chromium mit einem simulierten Gerät geprüft (einrichten, anmelden, schon eingerichtet, abgelehnt), Startskript unter
   `script-src 'self'`. Status: Erledigt.
 - Nicht geprüft: echter Passkey in einem Modul mit Core (Safari, Sicherheitsschlüssel), Screenreader. Status: Offen.
@@ -41,7 +42,10 @@ nachführen.
   («Liste importieren», «Seitenabschnitt»), alle bisherigen Seiten unverändert. Gemergt, per Kachel abgehakt
   und geschlossen. Status: Erledigt.
 - Nicht geprüft zu #502 bis #504: echtes Excel (mit #368 verbinden), Screenreader (#399), Übernahme in Ident. Status: Offen.
-- Meilenstein 0.21.0 ist damit leer. Status: Offen.
+- #522 (Mit Microsoft anmelden) ist in 0.20.0 enthalten und geschlossen. Der Versuch mit einem echten Microsoft 365 steht in #525.
+  Status: Offen.
+- 0.21.0 «Bausteine aus den Modulen und Adminseiten»: Auftrag vom 02.01.2027, so viel wie möglich, zuerst Wünsche aus Modulen und
+  kleine Issues. Status: In Arbeit.
 - 0.22.0 bis 0.25.0 sind geplant, aber nicht freigegeben. #508 Nr. 4 (Download) widerspricht KONZEPT-ADMINSEITEN E3-1, Entscheid vor
   0.23.0. Status: Offen.
 
