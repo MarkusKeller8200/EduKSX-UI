@@ -1,4 +1,6 @@
 import {
+    FileInput,
+    ListOrdered,
     Building2,
     FingerprintPattern,
     StepForward,
@@ -182,6 +184,8 @@ export const SEITEN_ICONS: Record<string, LucideIcon> = {
     anmeldung: LogIn,
     'zweiter-faktor': QrCode,
     passkeys: FingerprintPattern,
+    listenimport: FileInput,
+    seitenabschnitt: ListOrdered,
     betreiberin: Building2,
     menue: Menu,
     sitemap: Network,

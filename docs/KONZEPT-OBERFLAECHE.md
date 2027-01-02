@@ -139,7 +139,7 @@ Gruppe «Seitenmuster»), keine starren Seitenbausteine; neu im Paket ist nur, w
 | Aufgabe | Seitenmuster | Pflicht-Bausteine | Handy |
 | --- | --- | --- | --- |
 | Datensätze finden und auswählen | Liste (§3.8) | `PageHeader`, `SearchField`, `Item`/`Table`, `Pagination`, `EmptyState` | Karten statt Spalten, Filter im `Sheet` |
-| Einen Datensatz ansehen | Detail (§3.9) | `Breadcrumbs`, `PageHeader`, `Card`, `MoreMenu` | Abschnitte untereinander, Aktionen im Menü |
+| Einen Datensatz ansehen | Detail (§3.9) | `Breadcrumbs`, `PageHeader`, `PageSection` oder `Card`, `MoreMenu` | Abschnitte untereinander, Aktionen im Menü |
 | Liste durchgehen und nebenbei ansehen | Liste mit Detail (§3.10) | `SplitView`, `Item` | Detail als eigene Seite mit «Zurück» |
 | Erfassen und bearbeiten | Formular (§3.11) | `Field`, `FieldGroup`, `ErrorSummary`, `FormActions` | einspaltig, Speichern unten |
 | Ablauf in Schritten | Assistent (§3.12) | `Wizard` (mit `Stepper`) | Schritte untereinander |
@@ -307,6 +307,8 @@ Lässt sich etwas in der neuen Ansicht nicht zeigen, sagt ein Hinweis, was fehlt
   ersten Zeilen, Zählung gültig/fehlerhaft, fehlerhafte Zeilen mit Grund), 4. Ergebnis.
 - **Fehlerhafte Zeilen (BESCHLOSSEN 07.12.2026, O15):** Die gültigen Zeilen werden erst nach Rückfrage importiert
   («12 von 14 Zeilen importieren?»); die fehlerhaften lassen sich als CSV herunterladen, korrigieren und erneut importieren.
+- **Alles auf einer Seite (#504, Status: Im Test):** Statt des Assistenten genügt für kurze Listen `ListInput` (Datei oder Einfügen aus Excel,
+  Zuordnung) und danach `ImportResult` für Vorschau und Ergebnis (KONZEPT-BAUSTEINE 2.102). O15 gilt gleich.
 - **Export:** Format wählen (CSV mit Semikolon für Excel, später XLSX/PDF), Umfang (alle / aktuelle Auswahl / Filter),
   Spalten; Dateiname mit Modul und Datum (`eduksx-<modul>-JJJJ-MM-TT.csv`). Personendaten nur, wenn die Rolle sie sehen darf.
 - Import ist rückgängig zu machen oder wird im Verlauf protokolliert (Modul entscheidet; ZU PRÜFEN je Modul).

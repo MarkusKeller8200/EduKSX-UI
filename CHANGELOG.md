@@ -11,6 +11,14 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Hinzugefügt
 
+- **Liste importieren (#504):** `ListInput` liest eine Datei oder Zellen aus Excel und gibt nur die zugeordneten Spalten weiter,
+  `ImportResult` zeigt Vorschau und Ergebnis je Zeile mit Status, Grund, «Nur Fehler» und CSV der fehlerhaften Zeilen. Experimenteller
+  Einstieg. `EDX-UI:listenimport`, `EDX-UI:muster-import-export`
+- **CSV lesen und schreiben (#503):** `readTextFile`, `csvText` und `downloadCsv`, mit Umlauten aus Excel und Schutz vor Formeln.
+  Experimenteller Einstieg. `EDX-UI:listenimport`
+- **Seitenabschnitte und Kopfband (#502):** `PageSection` und `SectionNote` gliedern eine Seite mit Titel, Nummer und Erklärung.
+  `PageHeader` kennt Rücksprung, Kennzeichen und `variant="band"`. Abschnitte im experimentellen Einstieg. `EDX-UI:seitenabschnitt`,
+  `EDX-UI:karten`
 - **Passkeys (#498):** `signInWithPasskey` und `createPasskey` fragen das Gerät und geben die Antwort zurück, `PasskeyList` zeigt die eigenen
   Passkeys mit Einrichten, Umbenennen und Entfernen. Ein Abbruch ist kein Fehler, verlangt der Server eine frische Bestätigung, erfährt
   es das Modul. Eigene Dateien der Module entfallen damit. Experimenteller Einstieg. `EDX-UI:passkeys`, `EDX-UI:anmeldung`
@@ -25,6 +33,11 @@ etwas anpassen, beginnt er mit «**Übernahme nötig:**» und sagt, was zu tun i
 
 ### Geändert
 
+- **CSV aus Tabellen (#503):** Was Excel als Formel rechnen würde, beginnt im Export von `DataTable` und in `toCsv` neu mit «'», z. B.
+  Telefonnummern mit «+». Reine Zahlen bleiben Zahlen. Ohne Anpassung im Modul; Tests mit solchen Werten nachführen. `EDX-UI:tabellen`
+- **CSV lesen (#503):** Ein Anführungszeichen mitten im Feld («24"») verschluckt in `parseCsv` keine weiteren Spalten mehr.
+  `EDX-UI:muster-import-export`
+- **Liste einladen (#503):** liest auch «Unicode-Text» aus Excel (UTF-16). Ohne Anpassung im Modul. `EDX-UI:einladungen`
 - **Anleitung zum Mailversand (#518):** `MailConnections` erklärt das Einrichten über Microsoft 365 und Infomaniak direkt unter der
   Tabelle und im Formular, mit Befehlen zum Kopieren. Ohne Anpassung im Modul. `EDX-UI:core-mail`
 - **Breite Tabellen (#501):** `Table` misst selbst und ist nur mit Tab erreichbar, wenn sie seitlich scrollt; ohne `scrollLabel` heisst der

@@ -1,6 +1,6 @@
 import { useId, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
-import { CheckSymbol } from './symbols';
+import { CheckSymbol, ChevronLeftSymbol } from './symbols';
 import { useUiLanguage } from '../lib/i18n';
 
 /*
@@ -17,13 +17,45 @@ export type PageHeaderProps = {
     actions?: ReactNode;
     /** Aktionen auf der Titelzeile, auch auf dem Handy; die Beschreibung läuft darunter über die ganze Breite */
     inline?: boolean;
+    /** Rücksprung zur übergeordneten Seite als Link, z. B. `<a href="/klassen">Klassen</a>` (#502) */
+    back?: ReactNode;
+    /** Kennzeichen unter dem Titel (`Badge`), z. B. Status oder Anzahl (#502) */
+    badges?: ReactNode;
+    /**
+     * `band`: Kopfband mit ruhiger Fläche für Seiten mit mehreren `PageSection` (#502). Soll es bis an den Rand reichen, hebt
+     * `className` den Innenabstand der Seite auf, z. B. `-mx-4 -mt-4 sm:-mx-6 sm:-mt-6`.
+     */
+    variant?: 'line' | 'band';
     className?: string;
 };
 
-export function PageHeader({ title, description, actions, inline = false, className }: PageHeaderProps) {
+export function PageHeader({ title, description, actions, inline = false, back, badges, variant = 'line', className }: PageHeaderProps) {
     useUiLanguage();
     const titel = <h1 className="min-w-0 text-2xl font-bold tracking-tight text-foreground text-balance">{title}</h1>;
     const text = description && <p className="text-sm text-muted-foreground text-pretty">{description}</p>;
+    if (variant === 'band' || back || badges)
+        return (
+            <header
+                data-edx="karten"
+                data-slot="page-header"
+                data-variant={variant}
+                data-inline={inline ? '' : undefined}
+                className={cn('flex flex-col gap-2 border-b border-border', variant === 'band' ? 'bg-muted/60 px-4 py-5 sm:px-6' : 'pb-4', className)}
+            >
+                {back && (
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground [&_a]:underline-offset-4 [&_a]:hover:text-foreground [&_a]:hover:underline">
+                        <ChevronLeftSymbol className="size-4 shrink-0" />
+                        {back}
+                    </div>
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                    {titel}
+                    {actions && <div className="ml-auto flex flex-wrap items-center justify-end gap-2">{actions}</div>}
+                </div>
+                {badges && <div className="flex flex-wrap items-center gap-2">{badges}</div>}
+                {description && <div className="max-w-3xl text-sm text-muted-foreground text-pretty">{description}</div>}
+            </header>
+        );
     if (inline)
         return (
             <header data-edx="karten" data-slot="page-header" data-inline="" className={cn('grid gap-1 border-b border-border pb-4', className)}>
