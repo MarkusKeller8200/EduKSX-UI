@@ -116,7 +116,7 @@ function Ablauf() {
     };
 
     return (
-        <div className="grid gap-5">
+        <div data-slot="konten-ablauf" className="grid gap-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-semibold">Einladungen und Registrierungen</h3>
                 <Button variant="outline" onClick={() => { setStufe('approval'); setHinweis(true); setAnfragen(START); setMeldung(null); }}>

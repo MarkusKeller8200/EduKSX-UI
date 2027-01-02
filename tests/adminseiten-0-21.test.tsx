@@ -123,6 +123,8 @@ describe('Rollenanträge, Einstellungen, Konten', () => {
         await klick('Suchen');
         expect(suche).not.toHaveBeenCalled();
         await waehlePerson('Pia Probe');
+        // auch nach der Suche steht keine Kennung eines Kontos im Dokument
+        expect(document.body.innerHTML.replace(/ class="[^"]*"/g, '')).not.toMatch(/\bp-[1239]\b/);
         fireEvent.change(screen.getByRole('combobox', { name: /^Rolle/ }), { target: { value: 'editor' } });
         fireEvent.change(screen.getByRole('combobox', { name: /^Grund/ }), { target: { value: 'entry' } });
         tippe(/^Geschäftsnummer/, 'Pia Probe');
@@ -176,6 +178,15 @@ describe('Servicekonten (#507)', () => {
         await klick('Fertig');
         await klick('Fertig');
         expect(document.body.innerHTML).not.toContain('edx_probe');
+    });
+    it('bleibt offen, bis das Token da ist', async () => {
+        let fertig = (_: unknown) => {};
+        render(<ServiceAccounts data={SERVICEKONTEN} onStep={() => new Promise<never>((r) => (fertig = r as typeof fertig))} />);
+        await klick('Erneuern: Server Stundenplan');
+        await klick('Erneuern', fenster());
+        fireEvent.click(fenster().getAllByRole('button', { name: 'Abbrechen' })[0]);
+        await act(async () => fertig({ result: { token: { id: 'k-9', plain: 'edx_probe', expires_at: '2036-01-01T00:00:00Z' } } }));
+        expect(screen.getByText('edx_probe')).toBeVisible();
     });
     it('warnt vor dem Ablauf, auch in Worten', () => {
         vi.useFakeTimers({ now: new Date('2027-03-16T10:00:00Z') });
@@ -255,6 +266,19 @@ describe('Sicherheitsprotokoll (#515)', () => {
         expect(onStep).toHaveBeenLastCalledWith({ step: 'subject', purpose: 'incident', case: 'ISV-2027-0042', account: 'p-2' });
         expect(fenster().getByText(/Verknüpfung mit EduKSX-Ident fehlt/)).toBeVisible();
         expect(fenster().getByText(/3 Mal/)).toBeVisible();
+        expect(fenster().getByText('Einträge zu Ben Beispiel')).toBeVisible();
+    });
+    it('verwirft eine späte Auskunft, wenn inzwischen eine andere Person gewählt ist', async () => {
+        let fertig = (_: unknown) => {};
+        const onStep = vi.fn((s: { step: string }) => (s.step === 'subject' ? new Promise<never>((r) => (fertig = r as typeof fertig)) : Promise.resolve({ result: EINTRAEGE })));
+        render(<SecurityLogView data={SICHERHEIT} onStep={onStep} onFindAccount={suchePerson} />);
+        await oeffnen();
+        await klick('Auskunft zu einer Person');
+        await waehlePerson('Ben Beispiel');
+        await klick('Einträge anzeigen', fenster());
+        fireEvent.click(screen.getByRole('radio', { name: /Pia Probe/ }));
+        await act(async () => fertig({ result: AUSKUNFT_PERSON }));
+        expect(fenster().queryByText(/^Einträge zu (Ben|Pia)/)).toBeNull();
     });
 });
 
@@ -264,7 +288,7 @@ describe('Auskunft (#516)', () => {
         render(<DisclosureRequests data={AUSKUNFT} onStep={onStep} />);
         await klick(/^Entscheid festhalten: Ben Beispiel/);
         expect(document.body.textContent).not.toMatch(/zurückgehalten/i);
-        fireEvent.click(screen.getByLabelText('Nur der Teil «zur Herausgabe»'));
+        fireEvent.click(screen.getByLabelText('Angaben herausgegeben'));
         await klick('Festhalten', fenster());
         expect(onStep).not.toHaveBeenCalled();
         fireEvent.click(screen.getByLabelText('Persönlich'));
@@ -274,7 +298,7 @@ describe('Auskunft (#516)', () => {
     it('gibt zurückgehaltene Angaben nur nach Bestätigung aus', async () => {
         const onStep = vi.fn().mockResolvedValue(undefined);
         render(<DisclosureRequests data={{ ...AUSKUNFT, items: [{ ...AUSKUNFT.items[1], can_export_withheld: true }] }} onStep={onStep} />);
-        await klick(/^Datei mit zurückgehaltenen Angaben/);
+        await klick(/^Nur zurückgehaltene Angaben/);
         await klick('Datei ausgeben', fenster());
         expect(onStep).not.toHaveBeenCalled();
         fireEvent.click(screen.getByLabelText(/nicht ungeprüft/));

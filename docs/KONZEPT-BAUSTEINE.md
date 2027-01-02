@@ -1876,7 +1876,7 @@ danach neu. Datenschutz: Plan und Umsetzung am 02.01.2027 durch einen KI-Agenten
 | --- | --- | --- |
 | 1 | Was eine Person tun darf, steht in den Daten (`can`, `can_…`). Ohne Recht fehlt der Knopf. Massgebend ist immer der Server | Im Test |
 | 2 | `onStep` gibt `{ problem }` mit dem festen Text des Servers zurück oder `{ result }`. Nach dem Schliessen oder Verlassen zählt eine späte Antwort nicht mehr | Im Test |
-| 3 | Code und Token im Klartext erscheinen genau einmal. Wer ohne Kopieren schliesst, wird einmal gewarnt | Im Test |
+| 3 | Code und Token im Klartext erscheinen genau einmal. Wer ohne Kopieren schliesst, wird einmal gewarnt. Solange die Antwort aussteht, bleibt das Fenster offen | Im Test |
 | 4 | Personen sucht man ab drei Zeichen und auf Knopfdruck, höchstens 20 Treffer. Eine Liste aller Personen gibt es nicht | Im Test |
 | 5 | Kennungen von Personen stehen nirgends im Dokument. Ohne Namen heisst es «Konto ohne Namen» | Im Test |
 | 6 | «unbekannt» steht nur für Unbekanntes. Verborgenes steht als «–» da und verrät keine Sperre | Im Test |
@@ -1899,7 +1899,7 @@ nicht verwerfen (`can_discard`). Verständliche Namen gibt das Modul mit `kindLa
 
 ### 2.111 Löschfristen (#516) – `RetentionPreview`
 
-Kennung `EDX-UI:core-loeschvorschau`. Nur Anzahlen; 1 bis 4 kommen schon vom Server als «< 5». Der Browser rechnet, summiert und sortiert
+Kennung `EDX-UI:core-loeschvorschau`. Nur Anzahlen; kleine Werte kommen schon vom Server als «< 5». Der Browser rechnet, summiert und sortiert
 nicht. Ausgeschalteter Löschlauf und unvollständige Zahlen stehen oben. Status: Im Test.
 
 ### 2.112 Papierkorb (#516) – `TrashList`
@@ -1914,8 +1914,8 @@ gelöscht. Status: Im Test.
 
 ### 2.114 Rollenanträge (#514) – `RoleRequests`
 
-Kennung `EDX-UI:core-rollenantraege`. Eine zweite Person bestätigt (`can_approve`), offene Anträge verfallen nach 30 Tagen. Der Grund steht nur
-da, solange der Antrag offen ist. Ohne `onFindAccount` fehlt «Rolle beantragen». `AccessRequests` (§2.97) bleibt für das Portal von
+Kennung `EDX-UI:core-rollenantraege`. Eine zweite Person bestätigt (`can_approve`), offene Anträge verfallen spätestens nach 30 Tagen. Der Grund steht
+nur da, solange der Antrag offen ist. Ohne `onFindAccount` fehlt «Rolle beantragen». `AccessRequests` (§2.97) bleibt für das Portal von
 EduKSX-Ident. Status: Im Test.
 
 ### 2.115 Einstellungen (#514) – `ModuleSettings`

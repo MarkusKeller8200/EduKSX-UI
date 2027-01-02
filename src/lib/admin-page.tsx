@@ -131,6 +131,7 @@ export function StepDialog({
     onSubmit,
     children,
     size,
+    hold,
 }: {
     open: boolean;
     onClose: () => void;
@@ -142,9 +143,12 @@ export function StepDialog({
     onSubmit: () => void;
     children?: ReactNode;
     size?: 'sm' | 'md' | 'lg';
+    /** Während des Sendens offen bleiben: Die Antwort bringt einen Code oder ein Token, das sonst niemand sähe */
+    hold?: boolean;
 }) {
     const form = useId();
     const close = () => {
+        if (hold && step.busy) return;
         step.clear();
         onClose();
     };
@@ -158,7 +162,7 @@ export function StepDialog({
             closeLabel={tr('Abbrechen')}
             footer={
                 <>
-                    <Button type="button" variant="outline" onClick={close} data-autofocus={tone === 'destructive' && !children ? '' : undefined}>
+                    <Button type="button" variant="outline" disabled={hold && step.busy} onClick={close} data-autofocus={tone === 'destructive' && !children ? '' : undefined}>
                         {tr('Abbrechen')}
                     </Button>
                     <Button type="submit" form={form} variant={tone} loading={step.busy}>
@@ -250,7 +254,7 @@ const MAX_HITS = 20;
  * Person suchen statt alle auflisten: ab drei Zeichen, erst auf Knopfdruck, höchstens 20 Treffer. Steht in einem `StepDialog`.
  * Die Suche ist auf die eigene Organisation begrenzt; das sorgt der Server.
  */
-export function AccountSearch({ onFind, value, onChange, label = tr('Person') }: { onFind: (query: string) => Promise<AdminAccountHit[]>; value: string | null; onChange: (id: string | null) => void; label?: string }) {
+export function AccountSearch({ onFind, value, onChange, label = tr('Person') }: { onFind: (query: string) => Promise<AdminAccountHit[]>; value: string | null; onChange: (id: string | null, name?: string) => void; label?: string }) {
     const name = useId();
     const [query, setQuery] = useState('');
     const [hits, setHits] = useState<AdminAccountHit[] | null>(null);
@@ -302,7 +306,8 @@ export function AccountSearch({ onFind, value, onChange, label = tr('Person') }:
             <div role="status" className="text-sm text-muted-foreground empty:hidden">
                 {hits && (hits.length === 0 ? tr('Niemand gefunden.') : hits.length === MAX_HITS ? tr('Die ersten {0} Treffer. Bitte genauer suchen, wenn die Person fehlt.', MAX_HITS) : tr('{0} gefunden', hits.length))}
             </div>
-            {hits && hits.length > 0 && <RadioGroup legend={tr('Treffer')} name={name} required options={hits.map((h) => ({ value: h.id, label: h.name, hint: h.email }))} value={value ?? ''} onChange={onChange} />}
+            {/* Die Kennung des Kontos bleibt im Speicher: RadioGroup schreibt `value` ins Dokument */}
+            {hits && hits.length > 0 && <RadioGroup legend={tr('Treffer')} name={name} required options={hits.map((h, n) => ({ value: String(n), label: h.name, hint: h.email }))} value={value === null ? '' : String(hits.findIndex((h) => h.id === value))} onChange={(n) => onChange(hits[Number(n)].id, hits[Number(n)].name)} />}
         </div>
     );
 }

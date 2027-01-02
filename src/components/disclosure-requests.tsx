@@ -131,7 +131,7 @@ function Inhalt({ data, onStep }: { data: DisclosureRequestsData; onStep: Disclo
                                         [tr('Erfasst'), `${personText(g.requested_by)}, ${serverTimeText(g.requested_at, undefined, true) ?? '–'}`],
                                         [tr('Freigegeben von'), personText(g.confirmed_by)],
                                         ...(['pending', 'ready', 'exported'].includes(g.status) ? ([[tr('Verfällt am'), serverTimeText(g.expires_at, undefined, true) ?? '–']] as [string, string][]) : []),
-                                        [tr('Entscheid'), text(data.decisions, g.decision)],
+                                        [tr('Entscheid'), g.decision === 'open' && !g.can_export_withheld ? tr('Angaben herausgegeben') : text(data.decisions, g.decision)],
                                         [tr('Übergabe'), text(data.handovers, g.handover)],
                                     ]}
                                 />
@@ -139,7 +139,7 @@ function Inhalt({ data, onStep }: { data: DisclosureRequestsData; onStep: Disclo
                                     <div className="flex flex-wrap gap-2">
                                         {g.can_release && knopf('release', tr('Freigeben'), 'default')}
                                         {g.can_export && knopf('export', tr('Datei ausgeben'), g.can_decide ? 'outline' : 'default')}
-                                        {g.can_export_withheld && knopf('withheld', tr('Datei mit zurückgehaltenen Angaben'))}
+                                        {g.can_export_withheld && knopf('withheld', tr('Nur zurückgehaltene Angaben'))}
                                         {g.can_decide && knopf('decide', tr('Entscheid festhalten'), 'default')}
                                         {g.can_reject && knopf('reject', tr('Ablehnen'), 'ghost')}
                                     </div>
@@ -183,7 +183,9 @@ function Schritt({ offen: { step: art, item }, data, onStep, onClose }: { offen:
     const [verstanden, setVerstanden] = useState(false);
     const wer = personText(item.person);
     // Ohne das Recht auf zurückgehaltene Angaben nennt auch die Auswahl sie nicht
-    const entscheide = Object.entries(data.decisions).filter(([key]) => key !== 'complete' || item.can_export_withheld);
+    const entscheide: [string, string][] = item.can_export_withheld
+        ? Object.entries(data.decisions)
+        : Object.entries(data.decisions).flatMap(([key, label]): [string, string][] => (key === 'complete' ? [] : [[key, key === 'open' ? tr('Angaben herausgegeben') : label]]));
     const brauchtWeg = entscheid !== '' && entscheid !== 'refused';
     const senden = async () => {
         setGeprueft(true);
@@ -201,8 +203,8 @@ function Schritt({ offen: { step: art, item }, data, onStep, onClose }: { offen:
     const texte: Record<Offen['step'], [string, string, string]> = {
         release: [tr('Gesuch von {0} freigeben?', wer), tr('Prüfen Sie Gesuch und Identität. Danach lässt sich die Datei mit den Daten der Person ausgeben.'), tr('Freigeben')],
         reject: [tr('Gesuch von {0} ablehnen?', wer), tr('Es wird keine Datei ausgegeben. Ein neues Gesuch ist jederzeit möglich.'), tr('Ablehnen')],
-        export: [tr('Datei für {0} ausgeben', wer), tr('Die Datei enthält alle Angaben zur Person. Sie liegt danach nur auf Ihrem Gerät. Die Ausgabe wird protokolliert und gemeldet.'), tr('Datei ausgeben')],
-        withheld: [tr('Datei mit zurückgehaltenen Angaben für {0}', wer), tr('Diese Angaben sind zum Schutz gesperrt und dürfen meist nicht herausgegeben werden. Die Datei dient Ihrer Prüfung.'), tr('Datei ausgeben')],
+        export: [tr('Datei für {0} ausgeben', wer), tr('Die Datei enthält Angaben zur Person. Sie liegt danach nur auf Ihrem Gerät. Die Ausgabe wird protokolliert und gemeldet.'), tr('Datei ausgeben')],
+        withheld: [tr('Nur die zurückgehaltenen Angaben zu {0}', wer), tr('Diese Angaben sind zum Schutz gesperrt und dürfen meist nicht herausgegeben werden. Die Datei dient Ihrer Prüfung.'), tr('Datei ausgeben')],
         decide: [tr('Entscheid zu {0} festhalten', wer), tr('Was haben Sie herausgegeben, und wie?'), tr('Festhalten')],
     };
     const wahl = (e: [string, string][]) => e.map(([value, label]) => ({ value, label }));

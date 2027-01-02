@@ -351,6 +351,7 @@ function NeuesToken({ konto, alt, maxDays, onStep, onClose }: { konto: ServiceAc
             title={alt ? tr('Token «{0}» erneuern', alt.name) : tr('Token für «{0}» ausstellen', konto.name)}
             description={alt ? tr('Das bisherige Token gilt noch kurze Zeit weiter, damit Sie das Programm umstellen können. Bei Verdacht auf Missbrauch widerrufen statt erneuern.') : tr('Das Token erscheint danach genau einmal.')}
             confirmLabel={alt ? tr('Erneuern') : tr('Ausstellen')}
+            hold
             step={step}
             onSubmit={() => void senden()}
         >

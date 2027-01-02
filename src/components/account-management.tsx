@@ -53,7 +53,7 @@ export type AccountManagementProps = AdminPageProps<AccountManagementData> & {
     /** Weitere Spalten; ohne letzte Anmeldung, Geräte, Rang und Hinweise auf einen Schutz. `null` für Zeilen aus `extraRows`. */
     extraColumns?: { key: string; label: string; cell: (account: ManagedAccountItem) => ReactNode }[];
     extraRows?: ExtraAccountRow[];
-    /** Weitere Einträge im Menü der Zeile, z. B. «Rollen bearbeiten» */
+    /** Weitere Einträge im Menü der Zeile, nie beim eigenen Konto, z. B. «Rollen bearbeiten» */
     rowItems?: (account: ManagedAccountItem) => MenuItem[];
 };
 
@@ -143,7 +143,7 @@ function Inhalt({ data, onStep, extraColumns = [], extraRows = [], rowItems }: {
             cell: ({ konto: k }) => {
                 if (!k) return '–';
                 const eintraege: MenuItem[] = [
-                    ...(rowItems?.(k) ?? []),
+                    ...(k.own ? [] : (rowItems?.(k) ?? [])),
                     ...(k.own
                         ? []
                         : [
@@ -241,6 +241,7 @@ function Inhalt({ data, onStep, extraColumns = [], extraRows = [], rowItems }: {
                 description={fall?.step === 'reject' ? tr('Der zweite Faktor von {0} bleibt, wie er ist.', fall.name) : tr('Der zweite Faktor von {0} wird zurückgesetzt. Danach erscheint ein Code, den Sie persönlich übergeben.', fall?.name ?? '')}
                 confirmLabel={fall?.step === 'reject' ? tr('Ablehnen') : tr('Bestätigen')}
                 step={schritt}
+                hold={fall?.step === 'confirm'}
                 onSubmit={() => void entscheiden()}
                 size="sm"
             />
@@ -278,10 +279,11 @@ function KontoSchritt({ offen: { step: art, konto }, data, onStep, onClose }: { 
                     ? tr('Die Person ist danach abgemeldet und kann sich nicht mehr anmelden.')
                     : art === 'unlock'
                       ? tr('Die Person kann sich danach wieder anmelden.')
-                      : tr('Die Person richtet beim nächsten Anmelden einen neuen zweiten Faktor ein.')
+                      : tr('Die Person erhält eine Mail und richtet damit einen neuen zweiten Faktor ein.')
             }
             confirmLabel={art === 'lock' ? tr('Sperren') : art === 'unlock' ? tr('Entsperren') : tr('Zurücksetzen')}
             tone={art === 'lock' ? 'destructive' : 'default'}
+            hold={art === 'reset'}
             step={step}
             onSubmit={() => void senden()}
         >

@@ -71,7 +71,7 @@ export function RoleRequests({ data, onStep, roleLabels = {}, onFindAccount, ...
                 <>
                     <StepNotice text={meldung} />
                     <div className="flex flex-wrap items-start justify-between gap-3">
-                        <p className="max-w-prose text-sm text-muted-foreground">{tr('Eine Rolle gilt erst, wenn eine zweite Person den Antrag bestätigt. Offene Anträge verfallen nach 30 Tagen.')}</p>
+                        <p className="max-w-prose text-sm text-muted-foreground">{tr('Eine Rolle gilt erst, wenn eine zweite Person den Antrag bestätigt. Offene Anträge verfallen spätestens nach 30 Tagen.')}</p>
                         {data!.can.request && onFindAccount && (
                             <Button icon={<PlusSymbol />} onClick={() => setNeu(true)}>
                                 {tr('Rolle beantragen')}

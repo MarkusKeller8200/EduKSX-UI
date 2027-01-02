@@ -93,7 +93,7 @@ function Liste() {
     const [werte, setWerte] = useState<Record<string, Wert | undefined>>({ idle: '20', service_key: true });
     const [meldung, setMeldung] = useState<string | null>(null);
     return (
-        <div className="grid gap-4">
+        <div data-slot="einstellungen-liste" className="grid gap-4">
             <h3 className="text-lg font-semibold">Einstellungen des Moduls</h3>
             <div>
                 {DEFINITIONEN.map((d) => (

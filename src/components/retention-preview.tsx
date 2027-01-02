@@ -44,7 +44,7 @@ export function RetentionPreview({ data, ...frame }: RetentionPreviewProps) {
                         </Alert>
                     )}
                     {!data!.complete && <Alert variant="warning">{tr('Nicht alle Arten liessen sich zählen. Die Liste ist unvollständig.')}</Alert>}
-                    <p className="max-w-prose text-sm text-muted-foreground">{tr('Nur Anzahlen, ohne Namen. Werte von 1 bis 4 stehen als «< 5», damit niemand erkennbar ist.')}</p>
+                    <p className="max-w-prose text-sm text-muted-foreground">{tr('Nur Anzahlen, ohne Namen. Kleine Werte stehen als «< 5», damit niemand erkennbar ist.')}</p>
                     <AdminTable
                         caption={tr('Was der Löschlauf löscht')}
                         empty={tr('Keine Löschfristen hinterlegt.')}

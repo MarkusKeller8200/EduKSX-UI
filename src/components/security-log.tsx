@@ -300,6 +300,7 @@ function Export({ zweck, filter, onStep, onClose }: { zweck: Zweck; filter: Secu
 function Auskunft({ zweck, onStep, onFindAccount, actionLabels = {}, onClose }: { zweck: Zweck; onFindAccount: NonNullable<Teile['onFindAccount']>; onClose: () => void } & Pick<Teile, 'onStep' | 'actionLabels'>) {
     const step = useAdminStep(onStep);
     const [person, setPerson] = useState<string | null>(null);
+    const [name, setName] = useState('');
     const [fehlt, setFehlt] = useState(false);
     const [daten, setDaten] = useState<SecurityLogSubject['subject'] | null>(null);
     const senden = async () => {
@@ -321,8 +322,11 @@ function Auskunft({ zweck, onStep, onFindAccount, actionLabels = {}, onClose }: 
             <AccountSearch
                 onFind={onFindAccount}
                 value={person}
-                onChange={(id) => {
+                onChange={(id, neu) => {
+                    // Eine laufende Abfrage zur vorherigen Person zählt nicht mehr
+                    step.clear();
                     setPerson(id);
+                    setName(neu ?? '');
                     setDaten(null);
                 }}
             />
@@ -332,7 +336,7 @@ function Auskunft({ zweck, onStep, onFindAccount, actionLabels = {}, onClose }: 
                 </p>
             )}
             {daten && (
-                <PageSection title={tr('Einträge')} level={3} columns={1}>
+                <PageSection title={tr('Einträge zu {0}', name)} level={3} columns={1}>
                     {!daten.complete && <Alert variant="warning">{tr('Es gibt mehr Einträge, als sich anzeigen lassen. Die Auskunft ist unvollständig.')}</Alert>}
                     {daten.unlinked && <Alert variant="warning">{tr('Die Verknüpfung mit EduKSX-Ident fehlt. Einträge unter der anderen Kennung können fehlen.')}</Alert>}
                     {daten.ambiguous && <Alert variant="warning">{tr('Das Konto war mit mehreren Personen verknüpft. Handlungen aus dieser Zeit lassen sich nicht sicher zuordnen.')}</Alert>}
