@@ -7,12 +7,12 @@ nachführen.
 
 ## Nachtrag 02.01.2027 – Mit Microsoft anmelden (#522)
 
-- Auftrag vom 02.01.2027 aus EduKSX-Core: `MailConnections` meldet das Versandkonto bei Microsoft 365 an (KONZEPT-BAUSTEINE §2.104). Merge und
-  Release sind nicht freigegeben. Status: Im Test.
+- Auftrag vom 02.01.2027 aus EduKSX-Core: `MailConnections` meldet das Versandkonto bei Microsoft 365 an (KONZEPT-BAUSTEINE §2.104). PR #523 per Kachel
+  gemergt, #522 per Kachel abgehakt und geschlossen, Meilenstein 0.20.0. Status: Erledigt.
 - Per Kachel vom 02.01.2027 in Meilenstein 0.20.0. EduKSX-Core PR #697 ist gemergt (`b483247`), Core 0.22.0 noch nicht veröffentlicht. Status: Erledigt.
 - Schnittstelle gegen EduKSX-Core `main` (`b483247`) verglichen, unverändert. Status: Erledigt.
-- Ablauf mit einem echten Microsoft 365 und mit dem Core-Testhost prüfen. Status: Offen.
-- PR #523 (Entwurf). Referenzbilder der Seite «E-Mail-Versand» in allen vier Varianten neu. Status: Im Test.
+- Ablauf mit einem echten Microsoft 365 prüfen: #525 (`triage`, Meilenstein 0.25.0), sobald Core 0.22.0 veröffentlicht ist. Status: Offen.
+- Referenzbilder der Seite «E-Mail-Versand» in allen vier Varianten neu. Status: Erledigt.
 - Übernahme zuerst in EduKSX-Registry (EduKSX-Registry#1071), mit beiden Wegen. Status: Offen.
 
 ## Nachtrag 02.01.2027 – Anleitung zum Mailversand im Formular (#518)
@@ -47,7 +47,7 @@ nachführen.
 - 0.21.0 «Bausteine aus den Modulen und Adminseiten»: Auftrag vom 02.01.2027, so viel wie möglich, zuerst Wünsche aus Modulen und
   kleine Issues. Alle neun Issues in einem PR: #499, #506, #508, #509, #495, #507, #514, #515, #516 (KONZEPT-BAUSTEINE §2.95, §2.105 bis
   §2.119), PR #528. Referenzbilder: zwölf neue Seiten, dazu Konten, Einstellungen, erneute Bestätigung und KI-Nachvollziehbarkeit neu.
-  Status: Im Test. Den Release von 0.21.0 gibt die projektverantwortliche Person frei. Status: Offen.
+  Per Kachel vom 02.01.2027 gemergt, abgehakt und geschlossen. Status: Erledigt. Den Release von 0.21.0 gibt die projektverantwortliche Person frei. Status: Offen.
 - #508 Nr. 4: kein Download von Sicherungen, KONZEPT-ADMINSEITEN E3-1 gilt. Status: Erledigt.
 - Nicht geprüft zu 0.21.0: in einem Modul mit echtem Core, Screenreader, Safari. Status: Offen.
 - Lücken im Core, die sich beim Bauen zeigten: Sicherungen melden nicht, ob die Ablage lesbar ist; Zeiten bei Aufträgen und Mails ohne Zone;

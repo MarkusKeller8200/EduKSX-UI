@@ -1677,16 +1677,16 @@ Kennung `EDX-UI:erneute-bestaetigung`. Status: Erledigt. Datenschutz: Status Erl
   Person die Aktion selbst nochmals aus. Das Fenster sagt, was von beidem geschieht.
 - Esc, Klick daneben und Seite verlassen heissen abgebrochen: Es ändert sich nichts. Der Code wird nicht gespeichert.
 
-**Bestätigung beim Anmeldedienst (#506)** – `useFreshness`, `FreshnessNotice`. Status: Im Test. Datenschutz: am 02.01.2027 durch einen KI-Agenten
+**Bestätigung beim Anmeldedienst (#506)** – `useFreshness`, `FreshnessNotice`. Status: Erledigt. Datenschutz: am 02.01.2027 durch einen KI-Agenten
 geprüft (keine Rechtsauskunft), Auflagen umgesetzt.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Die Restzeit rechnet mit der Uhr des Servers. Alte Angaben aus dem Verlauf des Browsers verlängern sie nicht | Im Test |
-| 2 | Hinweis zwei Minuten vor dem Ablauf und danach, mit Link zur Bestätigung. Er wird höflich angesagt, der Fokus bleibt | Im Test |
-| 3 | War die Bestätigung gültig oder sind Eingaben offen, öffnet der Link einen neuen Tab. Beim Zurückkehren fragt die Seite den Stand neu ab | Im Test |
-| 4 | `canChange` sagt Knöpfen, ob Ändern voraussichtlich geht. Der Server prüft jeden Schritt selbst | Im Test |
-| 5 | Verlinkt wird nur die eigene Herkunft oder `https`, ohne Zugangsdaten. Der Baustein hängt nichts an | Im Test |
+| 1 | Die Restzeit rechnet mit der Uhr des Servers. Alte Angaben aus dem Verlauf des Browsers verlängern sie nicht | Erledigt |
+| 2 | Hinweis zwei Minuten vor dem Ablauf und danach, mit Link zur Bestätigung. Er wird höflich angesagt, der Fokus bleibt | Erledigt |
+| 3 | War die Bestätigung gültig oder sind Eingaben offen, öffnet der Link einen neuen Tab. Beim Zurückkehren fragt die Seite den Stand neu ab | Erledigt |
+| 4 | `canChange` sagt Knöpfen, ob Ändern voraussichtlich geht. Der Server prüft jeden Schritt selbst | Erledigt |
+| 5 | Verlinkt wird nur die eigene Herkunft oder `https`, ohne Zugangsdaten. Der Baustein hängt nichts an | Erledigt |
 
 **Beim Modul bleibt:** `onRefresh` lädt nur die Angaben zur Anmeldung, sonst gehen Eingaben verloren. Rückkehrziel nur als Pfad, ohne
 Abfragewerte. Status: Offen.
@@ -1802,17 +1802,17 @@ Kennung `EDX-UI:seitenabschnitt`, Kopfband bei `EDX-UI:karten`. `PageSection` ex
 
 ### 2.104 Mit Microsoft anmelden (#522) – `MailConnections`
 
-Kennung `EDX-UI:core-mail`. Status: Im Test. Grundlage: EduKSX-Core#695, auf `main`, mit Core 0.22.0. Die
+Kennung `EDX-UI:core-mail`. Status: Erledigt. Grundlage: EduKSX-Core#695, auf `main`, mit Core 0.22.0. Die
 neuen Typen stehen bis zum Einsatz in einem Modul im experimentellen Einstieg.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Je Verbindung mit Microsoft 365 wählbar: App mit Client-Secret (`app`, Vorgabe) oder Anmeldung mit dem Versandkonto (`account`). Die Auswahl erscheint nur, wenn Core sie kennt; ohne Route für die Rückkehr ist der zweite Weg gesperrt, mit Grund | Im Test |
-| 2 | Vor dem Wechsel zu Microsoft sagt ein Dialog, welches Konto zu wählen ist. Dort lässt sich die Zustimmung eines Microsoft-Admins voranstellen | Im Test |
-| 3 | Nach der Rückkehr liest der Baustein `?mail_sign_in=…&connection=…` und nimmt beides aus der Adresse. Gezeigt wird nur der feste Text zum Code, unbekannte Codes gelten als gescheitert. Erfolg nur, wenn Core ihn bestätigt | Im Test |
-| 4 | Die Tabelle zeigt «Konto angemeldet», «Konto nicht angemeldet» oder «Anmeldung abgelaufen». Betrifft es die Standard-Verbindung, warnt die Meldung oben | Im Test |
-| 5 | «Trennen» fragt nach. Es löscht nur das im Core gespeicherte Token; die App bleibt in Microsoft 365 eingetragen | Im Test |
-| 6 | Das Token bleibt im Core, die Oberfläche erfährt nur, ob es gesetzt ist. Gewechselt wird nur zu einer `https`-Adresse (`http` nur, wenn die Seite selbst so läuft) | Im Test |
+| 1 | Je Verbindung mit Microsoft 365 wählbar: App mit Client-Secret (`app`, Vorgabe) oder Anmeldung mit dem Versandkonto (`account`). Die Auswahl erscheint nur, wenn Core sie kennt; ohne Route für die Rückkehr ist der zweite Weg gesperrt, mit Grund | Erledigt |
+| 2 | Vor dem Wechsel zu Microsoft sagt ein Dialog, welches Konto zu wählen ist. Dort lässt sich die Zustimmung eines Microsoft-Admins voranstellen | Erledigt |
+| 3 | Nach der Rückkehr liest der Baustein `?mail_sign_in=…&connection=…` und nimmt beides aus der Adresse. Gezeigt wird nur der feste Text zum Code, unbekannte Codes gelten als gescheitert. Erfolg nur, wenn Core ihn bestätigt | Erledigt |
+| 4 | Die Tabelle zeigt «Konto angemeldet», «Konto nicht angemeldet» oder «Anmeldung abgelaufen». Betrifft es die Standard-Verbindung, warnt die Meldung oben | Erledigt |
+| 5 | «Trennen» fragt nach. Es löscht nur das im Core gespeicherte Token; die App bleibt in Microsoft 365 eingetragen | Erledigt |
+| 6 | Das Token bleibt im Core, die Oberfläche erfährt nur, ob es gesetzt ist. Gewechselt wird nur zu einer `https`-Adresse (`http` nur, wenn die Seite selbst so läuft) | Erledigt |
 
 Datenschutz: am 02.01.2027 durch einen KI-Agenten geprüft (keine Rechtsauskunft), «mit Auflagen», in Anleitung und Rückfrage eingearbeitet.
 
@@ -1822,66 +1822,66 @@ Datenschutz: am 02.01.2027 durch einen KI-Agenten geprüft (keine Rechtsauskunft
 
 ### 2.105 Textfassungen vergleichen (#499) – `TextComparison`, `compareTexts`
 
-Kennung `EDX-UI:textvergleich`. Status: Im Test.
+Kennung `EDX-UI:textvergleich`. Status: Erledigt.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Absatz für Absatz: neu, gestrichen, geändert. Die Art steht als Wort am Absatz, dazu Balken und Strich | Im Test |
-| 2 | Geänderte Absätze zeigen die Wörter; unter 35 % gemeinsamer Wörter gilt ein Absatz als gestrichen und neu | Im Test |
-| 3 | «Nur Änderungen» blendet Gleiches aus und zeigt die Überschrift der Stelle | Im Test |
-| 4 | Fertige Änderungen vom Server (`changes`) im Format von EduKSX-Codex. Die Absätze zählt das Modul dann gleich wie der Server | Im Test |
-| 5 | Der Aufwand wächst mit der Zahl der Änderungen. Bei sehr vielen vergleicht `diffWords` zuerst Zeilen, darin Wörter | Im Test |
+| 1 | Absatz für Absatz: neu, gestrichen, geändert. Die Art steht als Wort am Absatz, dazu Balken und Strich | Erledigt |
+| 2 | Geänderte Absätze zeigen die Wörter; unter 35 % gemeinsamer Wörter gilt ein Absatz als gestrichen und neu | Erledigt |
+| 3 | «Nur Änderungen» blendet Gleiches aus und zeigt die Überschrift der Stelle | Erledigt |
+| 4 | Fertige Änderungen vom Server (`changes`) im Format von EduKSX-Codex. Die Absätze zählt das Modul dann gleich wie der Server | Erledigt |
+| 5 | Der Aufwand wächst mit der Zahl der Änderungen. Bei sehr vielen vergleicht `diffWords` zuerst Zeilen, darin Wörter | Erledigt |
 
 `AiDiff` nutzt denselben Vergleich und dieselben Markierungen, Aussehen und Schnittstelle bleiben. Fussnoten, Tabellen und Anker zeichnet das
 Modul mit `renderParagraph`.
 
 ### 2.106 Sicherungen (#508) – `BackupList`
 
-Kennung `EDX-UI:core-sicherungen`. Status: Im Test. Grundlage: KONZEPT-ADMINSEITEN S2, E3-1, E3-2; Daten `backups` aus EduKSX-Core ab 0.22.0.
+Kennung `EDX-UI:core-sicherungen`. Status: Erledigt. Grundlage: KONZEPT-ADMINSEITEN S2, E3-1, E3-2; Daten `backups` aus EduKSX-Core ab 0.22.0.
 Datenschutz: am 02.01.2027 durch einen KI-Agenten geprüft (keine Rechtsauskunft), Auflagen umgesetzt.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Erstellt, Zustand, Herkunft, Anlass, Grösse, aufbewahrt bis. Zustand immer als Text und Symbol | Im Test |
-| 2 | Nur ansehen: kein Download und kein Wiederherstellen (E3-1). Der Wunsch nach einem Download in #508 entfällt damit | Im Test |
-| 3 | Nie Dateiname, Pfad oder Kennung. Unbekannte Werte stehen als «unbekannt» | Im Test |
-| 4 | Eigene Meldung für: keine Ablage eingerichtet, Ablage nicht lesbar, keine Sicherung gefunden | Im Test |
-| 5 | Auf Wunsch Warnung, wenn die letzte brauchbare Sicherung zu alt ist (`warnAfterHours`) | Im Test |
+| 1 | Erstellt, Zustand, Herkunft, Anlass, Grösse, aufbewahrt bis. Zustand immer als Text und Symbol | Erledigt |
+| 2 | Nur ansehen: kein Download und kein Wiederherstellen (E3-1). Der Wunsch nach einem Download in #508 entfällt damit | Erledigt |
+| 3 | Nie Dateiname, Pfad oder Kennung. Unbekannte Werte stehen als «unbekannt» | Erledigt |
+| 4 | Eigene Meldung für: keine Ablage eingerichtet, Ablage nicht lesbar, keine Sicherung gefunden | Erledigt |
+| 5 | Auf Wunsch Warnung, wenn die letzte brauchbare Sicherung zu alt ist (`warnAfterHours`) | Erledigt |
 
 EduKSX-Core meldet heute nicht, ob die Ablage nicht lesbar ist. Status: Offen.
 
 ### 2.107 Mail-Protokoll (#509) – `MailLog`
 
-Kennung `EDX-UI:core-mail-protokoll`. Status: Im Test. Grundlage: KONZEPT-ADMINSEITEN S3, E3-3, E3-7; Daten `MailLog::overview()` aus EduKSX-Core.
+Kennung `EDX-UI:core-mail-protokoll`. Status: Erledigt. Grundlage: KONZEPT-ADMINSEITEN S3, E3-3, E3-7; Daten `MailLog::overview()` aus EduKSX-Core.
 Datenschutz: am 02.01.2027 durch einen KI-Agenten geprüft (keine Rechtsauskunft), Auflagen umgesetzt.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Drei Bereiche: gescheitert, wartend, versandt | Im Test |
-| 2 | Empfänger nur mit dem Recht `mail_recipients.read` und nur maskiert wie im Core, sonst «ausgeblendet» mit Begründung | Im Test |
-| 3 | Fehlerschlüssel stehen als Satz da, unbekannte als allgemeiner Satz. Eigene Sätze mit `errorTexts` | Im Test |
-| 4 | «Erneut senden» und «Verwerfen» nur, wenn das Modul sie übergibt; sie erhalten nur die Kennung. Verwerfen fragt nach | Im Test |
-| 5 | Hinweis: weder Inhalt noch Betreff im Protokoll, Löschung spätestens nach 90 Tagen | Im Test |
-| 6 | Zeiten ohne Zone gelten als Schweizer Zeit, ausser das Modul sagt `storedIn="UTC"` | Im Test |
+| 1 | Drei Bereiche: gescheitert, wartend, versandt | Erledigt |
+| 2 | Empfänger nur mit dem Recht `mail_recipients.read` und nur maskiert wie im Core, sonst «ausgeblendet» mit Begründung | Erledigt |
+| 3 | Fehlerschlüssel stehen als Satz da, unbekannte als allgemeiner Satz. Eigene Sätze mit `errorTexts` | Erledigt |
+| 4 | «Erneut senden» und «Verwerfen» nur, wenn das Modul sie übergibt; sie erhalten nur die Kennung. Verwerfen fragt nach | Erledigt |
+| 5 | Hinweis: weder Inhalt noch Betreff im Protokoll, Löschung spätestens nach 90 Tagen | Erledigt |
+| 6 | Zeiten ohne Zone gelten als Schweizer Zeit, ausser das Modul sagt `storedIn="UTC"` | Erledigt |
 
 **Beim Modul bleibt:** Rechte auf Route und Aktionen, `no-store`, Bezeichnungen der Mails und Verbindungen ohne Personendaten. Status: Offen.
 
 ### 2.108 Administrationsseiten zum Core: gemeinsame Regeln (#495, #507, #514, #515, #516)
 
-Status: Im Test. Grundlage: KONZEPT-ADMINSEITEN (Architektur); Daten und Schritte aus EduKSX-Core ab 0.22.0. Jede Seite nimmt die Daten des
+Status: Erledigt. Grundlage: KONZEPT-ADMINSEITEN (Architektur); Daten und Schritte aus EduKSX-Core ab 0.22.0. Jede Seite nimmt die Daten des
 Core unverändert als `data` und meldet jeden Schritt mit `onStep({ step, … })`. Das Modul sendet ihn per POST an `<Seite>/<step>` und lädt
 danach neu. Datenschutz: Plan und Umsetzung am 02.01.2027 durch einen KI-Agenten geprüft (keine Rechtsauskunft), Auflagen umgesetzt.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Was eine Person tun darf, steht in den Daten (`can`, `can_…`). Ohne Recht fehlt der Knopf. Massgebend ist immer der Server | Im Test |
-| 2 | `onStep` gibt `{ problem }` mit dem festen Text des Servers zurück oder `{ result }`. Nach dem Schliessen oder Verlassen zählt eine späte Antwort nicht mehr | Im Test |
-| 3 | Code und Token im Klartext erscheinen genau einmal. Wer ohne Kopieren schliesst, wird einmal gewarnt. Solange die Antwort aussteht, bleibt das Fenster offen | Im Test |
-| 4 | Personen sucht man ab drei Zeichen und auf Knopfdruck, höchstens 20 Treffer. Eine Liste aller Personen gibt es nicht | Im Test |
-| 5 | Kennungen von Personen stehen nirgends im Dokument. Ohne Namen heisst es «Konto ohne Namen» | Im Test |
-| 6 | «unbekannt» steht nur für Unbekanntes. Verborgenes steht als «–» da und verrät keine Sperre | Im Test |
-| 7 | Geschäftsnummern haben die Form des Core und nie einen Namen. Gründe kommen aus festen Listen, nie als Freitext | Im Test |
-| 8 | Die Tabellen haben weder Export noch Spaltenwahl | Im Test |
+| 1 | Was eine Person tun darf, steht in den Daten (`can`, `can_…`). Ohne Recht fehlt der Knopf. Massgebend ist immer der Server | Erledigt |
+| 2 | `onStep` gibt `{ problem }` mit dem festen Text des Servers zurück oder `{ result }`. Nach dem Schliessen oder Verlassen zählt eine späte Antwort nicht mehr | Erledigt |
+| 3 | Code und Token im Klartext erscheinen genau einmal. Wer ohne Kopieren schliesst, wird einmal gewarnt. Solange die Antwort aussteht, bleibt das Fenster offen | Erledigt |
+| 4 | Personen sucht man ab drei Zeichen und auf Knopfdruck, höchstens 20 Treffer. Eine Liste aller Personen gibt es nicht | Erledigt |
+| 5 | Kennungen von Personen stehen nirgends im Dokument. Ohne Namen heisst es «Konto ohne Namen» | Erledigt |
+| 6 | «unbekannt» steht nur für Unbekanntes. Verborgenes steht als «–» da und verrät keine Sperre | Erledigt |
+| 7 | Geschäftsnummern haben die Form des Core und nie einen Namen. Gründe kommen aus festen Listen, nie als Freitext | Erledigt |
+| 8 | Die Tabellen haben weder Export noch Spaltenwahl | Erledigt |
 
 **Beim Modul bleibt:** Rechte und Organisation auf jeder Route, erneute Bestätigung, Protokoll, `no-store`, keine Eingaben oder Kennungen in
 Adresse und Verlauf (Inertia-Verlauf verschlüsseln), Dateien per POST laden und die Objekt-Adresse sofort freigeben, Antworten nie
@@ -1890,45 +1890,45 @@ protokollieren, Folgenabschätzung (E4-5, #22). Status: Offen.
 ### 2.109 Laufzeit (#515) – `RuntimeInfo`
 
 Kennung `EDX-UI:core-laufzeit`. Nur ansehen: Versionen, Art der Treiber, Schalter und Migrationen, nie Hostnamen oder Pfade. Eine eingeschaltete
-Fehleranzeige ausserhalb der Entwicklung und ausstehende Migrationen fallen auf. Status: Im Test.
+Fehleranzeige ausserhalb der Entwicklung und ausstehende Migrationen fallen auf. Status: Erledigt.
 
 ### 2.110 Aufträge (#515) – `JobQueue`
 
 Kennung `EDX-UI:core-auftraege`. Nur Art und Fehlerklasse, nie der Inhalt. Wiederholen und Verwerfen fragen nach; Löschaufträge lassen sich
-nicht verwerfen (`can_discard`). Verständliche Namen gibt das Modul mit `kindLabels`. Status: Im Test.
+nicht verwerfen (`can_discard`). Verständliche Namen gibt das Modul mit `kindLabels`. Status: Erledigt.
 
 ### 2.111 Löschfristen (#516) – `RetentionPreview`
 
 Kennung `EDX-UI:core-loeschvorschau`. Nur Anzahlen; kleine Werte kommen schon vom Server als «< 5». Der Browser rechnet, summiert und sortiert
-nicht. Ausgeschalteter Löschlauf und unvollständige Zahlen stehen oben. Status: Im Test.
+nicht. Ausgeschalteter Löschlauf und unvollständige Zahlen stehen oben. Status: Erledigt.
 
 ### 2.112 Papierkorb (#516) – `TrashList`
 
 Kennung `EDX-UI:core-papierkorb`. Ansehen und wiederherstellen, kein endgültiges Löschen von Hand. Ein gesperrter Eintrag sagt nur «zurzeit
-nicht möglich». Titel gehören nicht in Adresse oder Protokoll. Status: Im Test.
+nicht möglich». Titel gehören nicht in Adresse oder Protokoll. Status: Erledigt.
 
 ### 2.113 Archivangebote (#516) – `ArchiveOffers`
 
 Kennung `EDX-UI:core-archiv`. Die Rückfrage nennt das Löschen und die Sicherungen. Kein Feld für Notizen. Ohne Entscheid wird nichts
-gelöscht. Status: Im Test.
+gelöscht. Status: Erledigt.
 
 ### 2.114 Rollenanträge (#514) – `RoleRequests`
 
 Kennung `EDX-UI:core-rollenantraege`. Eine zweite Person bestätigt (`can_approve`), offene Anträge verfallen spätestens nach 30 Tagen. Der Grund steht
 nur da, solange der Antrag offen ist. Ohne `onFindAccount` fehlt «Rolle beantragen». `AccessRequests` (§2.97) bleibt für das Portal von
-EduKSX-Ident. Status: Im Test.
+EduKSX-Ident. Status: Erledigt.
 
 ### 2.115 Einstellungen (#514) – `ModuleSettings`
 
 Kennung `EDX-UI:core-einstellungen`. Jede Einstellung nennt ihre Herkunft. Legt die Umgebung den Wert fest, steht nur der Name der Variablen
 da; bei Schaltern, Zahlen und Auswahl auch der Wert. Geheimnisse erscheinen nie. Der Verlauf zeigt alt und neu nur bei Schaltern, Zahlen und
-Auswahl. Status: Im Test.
+Auswahl. Status: Erledigt.
 
 ### 2.116 Konten (#495) – `AccountManagement`
 
 Kennung `EDX-UI:core-konten`. Name, E-Mail, Rollen, Zustand und zweiter Faktor. Nie letzte Anmeldung, Geräte, Rang oder Hinweise auf einen
 Schutz, auch nicht in `extraColumns`. Sperren nur mit festem Grund. Das eigene Konto hat keine Knöpfe, den eigenen Antrag bestätigt niemand
-selbst. Status: Im Test.
+selbst. Status: Erledigt.
 
 ### 2.117 Servicekonten (#507) – `ServiceAccounts`
 
@@ -1936,11 +1936,11 @@ Kennung `EDX-UI:core-servicekonten`.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Name, Zweck und Name des Tokens nennen nie eine Person; der Hinweis steht am Feld | Im Test |
-| 2 | Ein Token erscheint genau einmal, danach nur sein Anfang. Dauer höchstens `max_days` | Im Test |
-| 3 | 30 Tage vor dem Ablauf warnt das Token in Worten (`warnDays`) | Im Test |
-| 4 | Erneuern lässt das alte Token kurz weiter gelten. Bei Verdacht auf Missbrauch widerrufen | Im Test |
-| 5 | Verantwortung und Stellvertretung nimmt die Person selbst an. Vorher steht da, was mit den Token geschieht | Im Test |
+| 1 | Name, Zweck und Name des Tokens nennen nie eine Person; der Hinweis steht am Feld | Erledigt |
+| 2 | Ein Token erscheint genau einmal, danach nur sein Anfang. Dauer höchstens `max_days` | Erledigt |
+| 3 | 30 Tage vor dem Ablauf warnt das Token in Worten (`warnDays`) | Erledigt |
+| 4 | Erneuern lässt das alte Token kurz weiter gelten. Bei Verdacht auf Missbrauch widerrufen | Erledigt |
+| 5 | Verantwortung und Stellvertretung nimmt die Person selbst an. Vorher steht da, was mit den Token geschieht | Erledigt |
 
 ### 2.118 Sicherheitsprotokoll (#515) – `SecurityLogView`
 
@@ -1948,11 +1948,11 @@ Kennung `EDX-UI:core-sicherheitsprotokoll`.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Ohne Zweck und Geschäftsnummer keine Einträge. Beides geht mit jedem Schritt mit und ist mit «Abfrage beenden» weg | Im Test |
-| 2 | Personen stehen als «Person 1», «Person 2» da, nur für diese Abfrage. Gekürzte Kennungen sind untersagt: Ihr Anfang ist ein Zeitstempel | Im Test |
-| 3 | Auskunft zu einer Person hängt nicht am Recht zum Export und warnt, wenn sie unvollständig sein kann | Im Test |
-| 4 | Export nur mit eigenem Recht und Begründung ohne Namen, mit dem gezeigten Filter. An- und Abmeldungen sind nicht vorgewählt | Im Test |
-| 5 | Verständliche Namen der Aktionen gibt das Modul mit `actionLabels` | Im Test |
+| 1 | Ohne Zweck und Geschäftsnummer keine Einträge. Beides geht mit jedem Schritt mit und ist mit «Abfrage beenden» weg | Erledigt |
+| 2 | Personen stehen als «Person 1», «Person 2» da, nur für diese Abfrage. Gekürzte Kennungen sind untersagt: Ihr Anfang ist ein Zeitstempel | Erledigt |
+| 3 | Auskunft zu einer Person hängt nicht am Recht zum Export und warnt, wenn sie unvollständig sein kann | Erledigt |
+| 4 | Export nur mit eigenem Recht und Begründung ohne Namen, mit dem gezeigten Filter. An- und Abmeldungen sind nicht vorgewählt | Erledigt |
+| 5 | Verständliche Namen der Aktionen gibt das Modul mit `actionLabels` | Erledigt |
 
 ### 2.119 Auskunft (#516) – `DisclosureRequests`
 
@@ -1960,11 +1960,11 @@ Kennung `EDX-UI:core-auskunft`.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| 1 | Gesuch erst nach geprüfter Identität, mit Geschäftsnummer. Die Anleitung des Core (`hints`) steht oben | Im Test |
-| 2 | Ohne `can_export_withheld` steht nirgends etwas von zurückgehaltenen Angaben, auch nicht in der Auswahl der Entscheide | Im Test |
-| 3 | Mit diesem Recht braucht die Ausgabe eine eigene Bestätigung | Im Test |
-| 4 | Ein verborgener Entscheid steht als «–» da | Im Test |
-| 5 | Übergabe persönlich, eingeschrieben oder verschlüsselt. Danach erinnert die Seite an das Löschen der Kopie | Im Test |
+| 1 | Gesuch erst nach geprüfter Identität, mit Geschäftsnummer. Die Anleitung des Core (`hints`) steht oben | Erledigt |
+| 2 | Ohne `can_export_withheld` steht nirgends etwas von zurückgehaltenen Angaben, auch nicht in der Auswahl der Entscheide | Erledigt |
+| 3 | Mit diesem Recht braucht die Ausgabe eine eigene Bestätigung | Erledigt |
+| 4 | Ein verborgener Entscheid steht als «–» da | Erledigt |
+| 5 | Übergabe persönlich, eingeschrieben oder verschlüsselt. Danach erinnert die Seite an das Löschen der Kopie | Erledigt |
 
 ## 3. Technik und Tokens
 
